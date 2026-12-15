@@ -1,0 +1,47 @@
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../../shared/lib.js'));
+  else root.SmallApp = factory(root.SmallLib);
+})(typeof self !== 'undefined' ? self : this, function (L) {
+  'use strict';
+  const meta = { slug: 'prime-number-checker', name: 'Prime Number Checker', tagline: 'Test primes and list primes in a range',
+    features: ['Exact test for numbers up to 2⁵³ (deterministic Miller–Rabin)', 'Smallest factor when not prime', 'List all primes in a range (up to 1 million wide)'] };
+  function modpow(b, e, m) { let r = 1n; b %= m; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+  function isPrime(n) {
+    if (n < 2) return false;
+    for (const p of [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]) { if (n === p) return true; if (n % p === 0) return false; }
+    const N = BigInt(n); let d = N - 1n, s = 0; while (!(d & 1n)) { d >>= 1n; s++; }
+    for (const a of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) {
+      let x = modpow(a, d, N); if (x === 1n || x === N - 1n) continue;
+      let comp = true; for (let i = 1; i < s; i++) { x = x * x % N; if (x === N - 1n) { comp = false; break; } }
+      if (comp) return false;
+    }
+    return true;
+  }
+  function smallestFactor(n) { if (n % 2 === 0) return 2; for (let i = 3; i * i <= n; i += 2) { if (n % i === 0) return i; if (i > 3e6) return null; } return n; }
+  function primesIn(a, b) {
+    if (b - a > 1e6) L.fail('The range can be at most 1,000,000 numbers wide.');
+    const lo = Math.max(2, a), size = b - lo + 1; if (size <= 0) return [];
+    const mark = new Uint8Array(size), lim = Math.floor(Math.sqrt(b));
+    const base = new Uint8Array(lim + 1);
+    for (let i = 2; i <= lim; i++) if (!base[i]) { for (let j = i * i; j <= lim; j += i) base[j] = 1; let s = Math.max(i * i, Math.ceil(lo / i) * i); for (let j = s; j <= b; j += i) mark[j - lo] = 1; }
+    const out = []; for (let i = 0; i < size; i++) if (!mark[i]) out.push(lo + i); return out;
+  }
+  const spec = {
+    inputs: [
+      { id: 'n', label: 'Number to test', type: 'number', value: '97' },
+      { id: 'from', label: 'List primes from', type: 'number', value: '1' },
+      { id: 'to', label: 'to', type: 'number', value: '100' }
+    ],
+    compute(v) {
+      const n = L.num(v.n, 'Number', { integer: true, min: 0, max: Number.MAX_SAFE_INTEGER });
+      const a = L.num(v.from || '0', 'From', { integer: true, min: 0, max: Number.MAX_SAFE_INTEGER }), b = L.num(v.to || '0', 'To', { integer: true, min: 0, max: Number.MAX_SAFE_INTEGER });
+      if (b < a) L.fail('"to" must be at least "from".');
+      const p = isPrime(n), list = primesIn(a, b);
+      const items = [{ label: L.fmt(n, 0), value: p ? 'is prime' : 'is not prime' }];
+      if (!p && n > 1) { const f = smallestFactor(n); if (f) items.push({ label: 'Smallest factor', value: L.fmt(f, 0) + ' (' + L.fmt(f, 0) + ' × ' + L.fmt(n / f, 0) + ')' }); }
+      items.push({ label: `Primes from ${L.fmt(a, 0)} to ${L.fmt(b, 0)}`, value: L.fmt(list.length, 0) });
+      return { items, text: list.slice(0, 20000).join(', ') + (list.length > 20000 ? ' …' : ''), filename: 'primes.txt' };
+    }
+  };
+  return { meta, spec, isPrime, primesIn, smallestFactor };
+});

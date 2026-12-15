@@ -174,6 +174,11 @@
     toolbar.textContent = '';
     lastResult = r;
     if (!r) return;
+    if (r.swatch && /^#[0-9a-f]{6}$/i.test(r.swatch)) {
+      const sw = el('div', { class: 'sa-swatch', role: 'img', 'aria-label': 'Colour preview ' + r.swatch });
+      sw.style.background = r.swatch;
+      results.appendChild(sw);
+    }
     if (r.items && r.items.length) {
       const dl = el('dl', { class: 'sa-items' });
       r.items.forEach((it, i) => {
@@ -238,15 +243,23 @@
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
   }
 
+  let runId = 0;
+  function fail(e) {
+    if (e && e.name === 'InputError') renderError(e.message);
+    else { renderError('Something went wrong. Please check your inputs.'); if (window.console) console.error(e); }
+  }
   function run(force) {
     if (spec.button && !force) return;
+    const id = ++runId;
     try {
       const r = spec.compute(Object.assign({}, values));
-      renderResult(r);
-    } catch (e) {
-      if (e && e.name === 'InputError') renderError(e.message);
-      else { renderError('Something went wrong. Please check your inputs.'); if (window.console) console.error(e); }
-    }
+      if (r && typeof r.then === 'function') {
+        // Async apps (hashing, image work): ignore results of older runs.
+        results.setAttribute('aria-busy', 'true');
+        r.then(x => { if (id === runId) { results.removeAttribute('aria-busy'); renderResult(x); } },
+               e => { if (id === runId) { results.removeAttribute('aria-busy'); fail(e); } });
+      } else renderResult(r);
+    } catch (e) { fail(e); }
   }
 
   let timer = null;

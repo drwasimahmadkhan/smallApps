@@ -1,0 +1,55 @@
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../../shared/lib.js'));
+  else root.SmallApp = factory(root.SmallLib);
+})(typeof self !== 'undefined' ? self : this, function (L) {
+  'use strict';
+  const meta = { slug: 'color-converter', name: 'Color Converter', tagline: 'HEX, RGB and HSL conversion with preview',
+    features: ['Accepts #hex, rgb(), hsl() or a colour picker', 'Outputs HEX, RGB, HSL and CSS variables', 'Short hex and alpha supported'] };
+  function parse(input) {
+    const s = String(input || '').trim().toLowerCase();
+    let m;
+    if ((m = /^#?([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.exec(s))) {
+      let h = m[1]; if (h.length <= 4) h = h.split('').map(c => c + c).join('');
+      return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16), a: h.length === 8 ? parseInt(h.slice(6), 16) / 255 : 1 };
+    }
+    if ((m = /^rgba?\(\s*(\d+)\s*[, ]\s*(\d+)\s*[, ]\s*(\d+)\s*(?:[,/]\s*([\d.]+%?))?\s*\)$/.exec(s))) {
+      const [r, g, b] = [m[1], m[2], m[3]].map(Number); if ([r, g, b].some(x => x > 255)) L.fail('RGB values must be 0 to 255.');
+      return { r, g, b, a: alpha(m[4]) };
+    }
+    if ((m = /^hsla?\(\s*([\d.]+)(?:deg)?\s*[, ]\s*([\d.]+)%\s*[, ]\s*([\d.]+)%\s*(?:[,/]\s*([\d.]+%?))?\s*\)$/.exec(s))) {
+      const h = Number(m[1]) % 360, sat = Number(m[2]), l = Number(m[3]); if (sat > 100 || l > 100) L.fail('Saturation and lightness must be 0 to 100%.');
+      return Object.assign(hslToRgb(h, sat, l), { a: alpha(m[4]) });
+    }
+    L.fail('Enter a colour like #3554d1, rgb(53, 84, 209) or hsl(228, 62%, 51%).');
+  }
+  function alpha(s) { if (s === undefined) return 1; const v = s.endsWith('%') ? parseFloat(s) / 100 : parseFloat(s); if (!(v >= 0 && v <= 1)) L.fail('Alpha must be 0 to 1.'); return v; }
+  function hslToRgb(h, s, l) {
+    s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+    const f = n => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1))));
+    return { r: f(0), g: f(8), b: f(4) };
+  }
+  function rgbToHsl({ r, g, b }) {
+    r /= 255; g /= 255; b /= 255; const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+    let h = 0, s = 0;
+    if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360; }
+    return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+  }
+  const hex2 = n => n.toString(16).padStart(2, '0');
+  function formats(c) {
+    const hsl = rgbToHsl(c), a = Math.round(c.a * 100) / 100;
+    return {
+      hex: '#' + hex2(c.r) + hex2(c.g) + hex2(c.b) + (c.a < 1 ? hex2(Math.round(c.a * 255)) : ''),
+      rgb: c.a < 1 ? `rgba(${c.r}, ${c.g}, ${c.b}, ${a})` : `rgb(${c.r}, ${c.g}, ${c.b})`,
+      hsl: c.a < 1 ? `hsla(${hsl.h}, ${hsl.s}%, ${hsl.l}%, ${a})` : `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`
+    };
+  }
+  const spec = {
+    inputs: [{ id: 'picker', label: 'Pick a colour', type: 'color', value: '#3554d1' }, { id: 'text', label: 'Or type a colour (overrides the picker)', type: 'text', value: '' }],
+    compute(v) {
+      const c = parse(String(v.text).trim() || v.picker), f = formats(c);
+      return { items: [{ label: 'HEX', value: f.hex }, { label: 'RGB', value: f.rgb }, { label: 'HSL', value: f.hsl }], highlightFirst: false,
+        swatch: f.hex.slice(0, 7), text: `--color: ${f.hex};\n--color-rgb: ${c.r}, ${c.g}, ${c.b};` };
+    }
+  };
+  return { meta, spec, parse, formats, rgbToHsl, hslToRgb };
+});

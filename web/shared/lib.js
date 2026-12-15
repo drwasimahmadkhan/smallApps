@@ -124,21 +124,17 @@
     return new Date(Date.UTC(ty, tm, d));
   }
 
-  /** Exact years/months/days from a to b (a <= b). */
+  /**
+   * Exact years/months/days from a to b (a <= b). Whole months are counted
+   * with addMonths (clamping month ends), the rest are days, so the result is
+   * never negative: Jan 31 -> Mar 1 is 1 month 1 day.
+   */
   function ymdDiff(a, b) {
     if (b < a) fail('The end date must be after the start date.');
-    let years = b.getUTCFullYear() - a.getUTCFullYear();
-    let months = b.getUTCMonth() - a.getUTCMonth();
-    let days = b.getUTCDate() - a.getUTCDate();
-    if (days < 0) {
-      months -= 1;
-      // borrow days from the month before b
-      const pm = (b.getUTCMonth() + 11) % 12;
-      const py = b.getUTCMonth() === 0 ? b.getUTCFullYear() - 1 : b.getUTCFullYear();
-      days += daysInMonth(py, pm);
-    }
-    if (months < 0) { years -= 1; months += 12; }
-    return { years, months, days };
+    let months = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + (b.getUTCMonth() - a.getUTCMonth());
+    while (months > 0 && addMonths(a, months) > b) months--;
+    const days = daysBetween(addMonths(a, months), b);
+    return { years: Math.floor(months / 12), months: months % 12, days };
   }
 
   function todayISO() { return formatDate(new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))); }
@@ -211,7 +207,40 @@
     return a;
   }
 
+  /**
+   * Unit converter helper. `units` is a list of {id, label, factor} where factor
+   * is the size of one unit in the base unit. Returns the value in every unit.
+   */
+  function convertUnits(units, value, fromId) {
+    const from = units.find(u => u.id === fromId);
+    if (!from) fail('Choose a unit to convert from.');
+    const base = value * from.factor;
+    return units.map(u => ({ id: u.id, label: u.label, value: base / u.factor }));
+  }
+
+  /** Spec + compute for a simple unit converter app. */
+  function unitConverterSpec(units, opts) {
+    const o = opts || {};
+    return {
+      inputs: [
+        { id: 'value', label: 'Value', type: 'number', value: o.value || '1' },
+        { id: 'from', label: 'From', type: 'select', value: o.from || units[0].id, options: units.map(u => ({ value: u.id, label: u.label })) }
+      ],
+      compute(v) {
+        const x = num(v.value, 'Value', o.allowNegative ? {} : { min: 0 });
+        const rows = convertUnits(units, x, v.from);
+        const pick = rows.filter(r => r.id !== v.from);
+        return {
+          items: pick.slice(0, 4).map(r => ({ label: r.label, value: fmtSmart(r.value, Math.abs(r.value) < 1 ? 8 : 4) })),
+          table: { caption: 'All units', columns: ['Unit', 'Value'], rows: rows.map(r => [r.label, fmtSmart(r.value, Math.abs(r.value) < 1 ? 10 : 6)]) },
+          note: o.note || ''
+        };
+      }
+    };
+  }
+
   return {
+    convertUnits, unitConverterSpec,
     InputError, fail, toNumber, num, optionalNum, round, fmt, fmtSmart, money, pct, sum, pmt,
     parseDate, formatDate, longDate, daysBetween, addDays, addMonths, ymdDiff, isLeapYear, daysInMonth, todayISO,
     WEEKDAYS, MONTHS, csvEscape, toCSV, parseCSV, lines, rng, randInt, shuffle, DAY_MS

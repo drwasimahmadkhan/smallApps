@@ -27,7 +27,7 @@ function defaults(spec) {
 const TYPES = new Set(['number', 'text', 'textarea', 'select', 'date', 'time', 'checkbox', 'color', 'rows', 'file', 'datetime-local']);
 
 for (const slug of slugs) {
-  test(`${slug}: contract`, () => {
+  test(`${slug}: contract`, async () => {
     const mod = require(path.join(appsDir, slug, 'logic.js'));
     const idea = ideas.get(slug);
     assert.ok(idea, 'app is in the catalog');
@@ -44,7 +44,7 @@ for (const slug of slugs) {
       if (inp.type === 'select') assert.ok(inp.options && inp.options.length, `${inp.id} has options`);
       if (inp.type === 'rows') assert.ok(inp.columns && inp.columns.length, `${inp.id} has columns`);
     }
-    const r = mod.spec.compute(defaults(mod.spec));
+    const r = await mod.spec.compute(defaults(mod.spec));
     assert.ok(r && typeof r === 'object', 'compute returns a result for defaults');
     assert.ok(r.items || r.text !== undefined || r.table || r.bars, 'result has content');
   });
@@ -62,7 +62,7 @@ for (const slug of slugs) {
     const { window } = dom;
     // jsdom lacks some APIs every modern browser has.
     window.TextEncoder = TextEncoder; window.TextDecoder = TextDecoder;
-    if (!window.crypto || !window.crypto.getRandomValues) window.crypto = require('crypto').webcrypto;
+    if (!window.crypto || !window.crypto.getRandomValues || !window.crypto.subtle) Object.defineProperty(window, 'crypto', { value: require('crypto').webcrypto, configurable: true });
     if (html.includes('data-custom')) {
       // Custom apps ship their own script list; load it in order.
       const scripts = [...window.document.querySelectorAll('script[src]')].map(s => s.getAttribute('src'));
@@ -73,6 +73,7 @@ for (const slug of slugs) {
       }
     }
     await new Promise(r => setTimeout(r, 30));
+    for (let i = 0; i < 40 && window.document.querySelector('.sa-results[aria-busy]'); i++) await new Promise(r => setTimeout(r, 25));
     const doc = window.document;
     assert.deepEqual(errors, []);
     const h1 = doc.querySelector('h1');

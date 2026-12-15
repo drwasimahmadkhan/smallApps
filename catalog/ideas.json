@@ -1,12 +1,12 @@
 {
  "summary": {
   "total": 1000,
-  "built": 36,
+  "built": 55,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 27
+    "built": 46
    },
    "windows": {
     "label": "Windows",
@@ -618,7 +618,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "SHA-1, SHA-256 and SHA-512 hashes of text",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/hash-generator"
   },
   {
@@ -648,7 +648,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "HEX, RGB and HSL conversion with preview",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/color-converter"
   },
   {
@@ -1688,7 +1688,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Days, weeks and months between two dates",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/date-difference-calculator"
   },
   {
@@ -1708,7 +1708,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Date after adding or subtracting days",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/add-days-to-date"
   },
   {
@@ -1718,7 +1718,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Exact age in years, months and days",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/age-calculator"
   },
   {
@@ -2048,7 +2048,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Roots of ax²+bx+c with steps",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/quadratic-equation-solver"
   },
   {
@@ -2098,7 +2098,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Test primes and list primes in a range",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/prime-number-checker"
   },
   {
@@ -2108,7 +2108,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Least common multiple and highest common factor",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/lcm-and-hcf-calculator"
   },
   {
@@ -2458,7 +2458,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Running pace, time and distance",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/pace-calculator"
   },
   {
@@ -2838,7 +2838,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Markup and margin conversion",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/markup-calculator"
   },
   {
@@ -3178,7 +3178,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Metres, feet, inches, miles and more",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/length-converter"
   },
   {
@@ -3188,7 +3188,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Kilograms, pounds, tolas and more",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/weight-converter"
   },
   {
@@ -3198,7 +3198,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Celsius, Fahrenheit and Kelvin",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/temperature-converter"
   },
   {
@@ -3208,7 +3208,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Square feet, marla, kanal, acres and hectares",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/area-converter"
   },
   {
@@ -3218,7 +3218,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Litres, gallons, cups and more",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/volume-converter"
   },
   {
@@ -3228,7 +3228,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "km/h, mph, m/s and knots",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/speed-converter"
   },
   {
@@ -3248,7 +3248,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Bits and bytes in decimal and binary",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/data-size-converter"
   },
   {
@@ -3638,7 +3638,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "WCAG contrast ratio for text and background",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/contrast-checker"
   },
   {
@@ -4378,7 +4378,7 @@
    "platform": "web",
    "category": "Security & Privacy",
    "tagline": "Strong random passwords with options",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/password-generator"
   },
   {
