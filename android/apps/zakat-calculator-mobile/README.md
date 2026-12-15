@@ -2,7 +2,7 @@
 
 Zakat on assets with nisab.
 
-- **Platform:** Android 7.0+ (API 24), no special permissions
+- **Platform:** Android 8.0+ (API 26), no special permissions
 - **Category:** Finance
 - **Package:** `com.smallapps.zakatcalculatormobile`
 

@@ -3,5 +3,5 @@ description: Android apps (Kotlin, framework Views, no AndroidX)
 globs: android/**
 ---
 - Logic lives in `src/main/logic/com/smallapps/<pkg>/` as plain Kotlin with no `android.*` imports so it is tested on the JVM by `android/jvm-check`.
-- UI is `MainActivity : SpecActivity` returning `buildSpec()`. minSdk 24, targetSdk 35; do not add permissions unless the app truly needs them and explain why in its README.
+- UI is `MainActivity : SpecActivity` returning `buildSpec()`. minSdk 26 (Android 8.0, needed for java.time), targetSdk 35; do not add permissions unless the app truly needs them and explain why in its README.
 - Money and measurements: validate with `Num.parse`, throw `fail()` for invalid input; no `!!` on user input.

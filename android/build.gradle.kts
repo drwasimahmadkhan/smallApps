@@ -37,7 +37,7 @@ subprojects {
             compileSdk = 35
             defaultConfig {
                 applicationId = "com.smallapps.$pkg"
-                minSdk = 24
+                minSdk = 26
                 targetSdk = 35
                 versionCode = 1
                 versionName = "1.0"
@@ -69,7 +69,7 @@ subprojects {
         extensions.configure<LibraryExtension> {
             namespace = "com.smallapps.common"
             compileSdk = 35
-            defaultConfig { minSdk = 24 }
+            defaultConfig { minSdk = 26 }
             sourceSets.getByName("main") { java.srcDirs("src/main/logic") }
             compileOptions {
                 sourceCompatibility = JavaVersion.VERSION_17

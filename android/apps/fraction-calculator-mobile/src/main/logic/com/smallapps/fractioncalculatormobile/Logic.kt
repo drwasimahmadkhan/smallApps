@@ -1,0 +1,69 @@
+package com.smallapps.fractioncalculatormobile
+
+import com.smallapps.common.AppSpec
+import com.smallapps.common.Field
+import com.smallapps.common.FieldType
+import com.smallapps.common.Num
+import com.smallapps.common.Output
+import com.smallapps.common.fail
+import java.math.BigInteger
+
+/** Exact fraction with BigInteger so results never overflow. Always reduced, denominator > 0. */
+data class Frac(val n: BigInteger, val d: BigInteger) {
+    init { require(d.signum() > 0) }
+    operator fun plus(o: Frac) = of(n * o.d + o.n * d, d * o.d)
+    operator fun minus(o: Frac) = of(n * o.d - o.n * d, d * o.d)
+    operator fun times(o: Frac) = of(n * o.n, d * o.d)
+    operator fun div(o: Frac): Frac { if (o.n.signum() == 0) fail("Cannot divide by zero."); return of(n * o.d, d * o.n) }
+    override fun toString() = if (d == BigInteger.ONE) n.toString() else "$n/$d"
+    fun mixed(): String {
+        if (d == BigInteger.ONE || n.abs() < d) return toString()
+        val (q, r) = n.abs().divideAndRemainder(d)
+        return (if (n.signum() < 0) "-" else "") + "$q $r/$d"
+    }
+    fun toDouble() = n.toDouble() / d.toDouble()
+
+    companion object {
+        fun of(n: BigInteger, d: BigInteger): Frac {
+            if (d.signum() == 0) fail("Denominator cannot be zero.")
+            val g = n.gcd(d).let { if (it.signum() == 0) BigInteger.ONE else it }
+            val s = if (d.signum() < 0) BigInteger.ONE.negate() else BigInteger.ONE
+            return Frac(n / g * s, d / g * s)
+        }
+
+        /** "3/4", "-1 1/2", "2", "0.75" */
+        fun parse(text: String?, label: String): Frac {
+            val t = text?.trim() ?: ""
+            Regex("""^(-?)(\d+)\s+(\d+)/(\d+)$""").matchEntire(t)?.let { m ->
+                val whole = BigInteger(m.groupValues[2]); val nn = BigInteger(m.groupValues[3]); val dd = BigInteger(m.groupValues[4])
+                val f = of(whole * dd + nn, dd)
+                return if (m.groupValues[1] == "-") of(f.n.negate(), f.d) else f
+            }
+            Regex("""^(-?\d+)/(-?\d+)$""").matchEntire(t)?.let { return of(BigInteger(it.groupValues[1]), BigInteger(it.groupValues[2])) }
+            Regex("""^(-?)(\d+)(?:\.(\d+))?$""").matchEntire(t)?.let { m ->
+                val dec = m.groupValues[3]
+                val f = of(BigInteger(m.groupValues[2] + dec), BigInteger.TEN.pow(dec.length))
+                return if (m.groupValues[1] == "-") of(f.n.negate(), f.d) else f
+            }
+            fail("Write $label like 3/4, 1 1/2 or 0.75.")
+        }
+    }
+}
+
+fun calc(a: Frac, op: String, b: Frac): Frac = when (op) {
+    "+" -> a + b; "−" -> a - b; "×" -> a * b; "÷" -> a / b
+    else -> fail("Choose an operation.")
+}
+
+fun buildSpec() = AppSpec(
+    title = "Fraction Calculator (mobile)",
+    tagline = "Fraction arithmetic",
+    fields = listOf(
+        Field("a", "First fraction", FieldType.TEXT, "1 1/2"),
+        Field("op", "Operation", FieldType.SELECT, "+", listOf("+", "−", "×", "÷")),
+        Field("b", "Second fraction", FieldType.TEXT, "3/4"),
+    ),
+) { v ->
+    val r = calc(Frac.parse(v["a"], "the first fraction"), v["op"] ?: "+", Frac.parse(v["b"], "the second fraction"))
+    Output(items = listOf("Result" to r.toString(), "Mixed number" to r.mixed(), "Decimal" to Num.fmtSmart(r.toDouble(), 8)))
+}

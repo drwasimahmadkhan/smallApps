@@ -1,7 +1,7 @@
 {
  "summary": {
   "total": 1000,
-  "built": 55,
+  "built": 73,
   "by_platform": {
    "web": {
     "label": "Web",
@@ -16,7 +16,7 @@
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 1
+    "built": 19
    }
   }
  },
@@ -7708,7 +7708,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Pace, time and distance",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/running-pace-calculator"
   },
   {
@@ -7928,7 +7928,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Installment and schedule",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/loan-emi-calculator-mobile"
   },
   {
@@ -7998,7 +7998,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Tip and split",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/tip-calculator-mobile"
   },
   {
@@ -8008,7 +8008,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Sale price after discounts",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/discount-calculator-mobile"
   },
   {
@@ -8018,7 +8018,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Value by tola and karat",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/gold-rate-calculator"
   },
   {
@@ -8058,7 +8058,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Share ride fuel costs",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/petrol-cost-splitter"
   },
   {
@@ -8088,7 +8088,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Count notes by denomination",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/cash-counter"
   },
   {
@@ -8108,7 +8108,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Cost, price and margin",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/profit-calculator"
   },
   {
@@ -8168,7 +8168,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "RD maturity value",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/recurring-deposit-calculator"
   },
   {
@@ -8608,7 +8608,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Length, weight, area and more",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/unit-converter"
   },
   {
@@ -8688,7 +8688,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Common percentage sums",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/percentage-calculator-mobile"
   },
   {
@@ -8698,7 +8698,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Exact age and next birthday",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/age-calculator-mobile"
   },
   {
@@ -8708,7 +8708,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Days between dates",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/date-calculator"
   },
   {
@@ -8958,7 +8958,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Semester GPA",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/gpa-calculator-mobile"
   },
   {
@@ -8968,7 +8968,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Cumulative GPA",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/cgpa-calculator-mobile"
   },
   {
@@ -9058,7 +9058,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Classes needed for target",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/attendance-calculator-mobile"
   },
   {
@@ -9188,7 +9188,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Mean, median and SD",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/statistics-calculator-mobile"
   },
   {
@@ -9198,7 +9198,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Fraction arithmetic",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/fraction-calculator-mobile"
   },
   {

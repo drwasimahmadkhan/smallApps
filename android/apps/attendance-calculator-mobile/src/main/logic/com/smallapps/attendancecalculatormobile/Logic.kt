@@ -1,0 +1,45 @@
+package com.smallapps.attendancecalculatormobile
+
+import com.smallapps.common.AppSpec
+import com.smallapps.common.Dates
+import com.smallapps.common.Field
+import com.smallapps.common.FieldType
+import com.smallapps.common.Num
+import com.smallapps.common.Output
+import com.smallapps.common.fail
+
+data class Attendance(val pct: Double, val needToAttend: Int, val canMiss: Int)
+
+/** Classes needed in a row to reach target, or how many can be missed while staying at target. */
+fun attendance(attended: Int, held: Int, targetPct: Double): Attendance {
+    if (attended > held) fail("Attended classes cannot be more than classes held.")
+    val t = targetPct / 100
+    val pct = if (held == 0) 0.0 else attended * 100.0 / held
+    if (t >= 1.0 && attended < held) return Attendance(pct, Int.MAX_VALUE, 0)
+    val need = if (attended >= t * held) 0 else Math.ceil((t * held - attended) / (1 - t) - 1e-9).toInt()
+    val miss = if (t == 0.0) Int.MAX_VALUE else maxOf(0, Math.floor(attended / t - held + 1e-9).toInt())
+    return Attendance(pct, need, miss)
+}
+
+fun buildSpec() = AppSpec(
+    title = "Attendance Calculator (mobile)",
+    tagline = "Classes needed for target",
+    fields = listOf(
+        Field("attended", "Classes attended", default = "42"),
+        Field("held", "Classes held so far", default = "60"),
+        Field("target", "Required attendance (%)", default = "75"),
+    ),
+) { v ->
+    val a = attendance(
+        Num.parseInt(v["attended"], "Classes attended", min = 0, max = 100000),
+        Num.parseInt(v["held"], "Classes held", min = 0, max = 100000),
+        Num.parse(v["target"], "Required attendance", min = 1.0, max = 100.0),
+    )
+    Output(
+        items = listOf(
+            "Current attendance" to Num.pct(a.pct),
+            "Attend in a row to reach target" to if (a.needToAttend == Int.MAX_VALUE) "Not possible" else a.needToAttend.toString(),
+            "Classes you can still miss" to a.canMiss.toString(),
+        ),
+    )
+}

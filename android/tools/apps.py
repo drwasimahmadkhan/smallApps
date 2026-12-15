@@ -28,7 +28,7 @@ def readme(idea: dict) -> str:
 
 {idea['tagline']}.
 
-- **Platform:** Android 7.0+ (API 24), no special permissions
+- **Platform:** Android 8.0+ (API 26), no special permissions
 - **Category:** {idea['category']}
 - **Package:** `com.smallapps.{package(idea['slug'])}`
 
