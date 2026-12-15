@@ -1,7 +1,7 @@
 {
  "summary": {
   "total": 1000,
-  "built": 73,
+  "built": 83,
   "by_platform": {
    "web": {
     "label": "Web",
@@ -11,7 +11,7 @@
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 8
+    "built": 18
    },
    "android": {
     "label": "Android",
@@ -5428,7 +5428,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Combine PDFs in any order",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pdf-merger"
   },
   {
@@ -5438,7 +5438,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Split a PDF by pages or ranges",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pdf-splitter"
   },
   {
@@ -5448,7 +5448,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Rotate selected PDF pages",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pdf-page-rotator"
   },
   {
@@ -5458,7 +5458,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Save chosen pages as a new PDF",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pdf-page-extractor"
   },
   {
@@ -5488,7 +5488,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Add a password to a PDF",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pdf-password-protect"
   },
   {
@@ -5498,7 +5498,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Remove a known password from your PDF",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pdf-unlocker-own-files"
   },
   {
@@ -5508,7 +5508,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Pull text from PDFs",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pdf-text-extractor"
   },
   {
@@ -5518,7 +5518,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Stamp text on every page",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pdf-watermark"
   },
   {
@@ -5528,7 +5528,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Add page numbers to a PDF",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pdf-page-numberer"
   },
   {
@@ -5538,7 +5538,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Edit title and author",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pdf-metadata-editor"
   },
   {

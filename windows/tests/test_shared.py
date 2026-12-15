@@ -25,3 +25,38 @@ def test_input_validation():
         Input("a", "A", type="nope")
     with pytest.raises(ValueError):
         Input("a", "A", type="select")
+
+
+def test_files_helpers(tmp_path):
+    from smallapps_win.files import output_file, page_ranges, split_paths, unique_path
+
+    a = tmp_path / "a.pdf"
+    a.write_text("x")
+    assert split_paths(f'"{a}";\n{a}') == [a, a]
+    with pytest.raises(InputError):
+        split_paths("", "PDFs")
+    with pytest.raises(InputError):
+        split_paths(str(tmp_path / "missing.pdf"))
+    with pytest.raises(InputError):
+        split_paths(str(a), suffixes=(".png",))
+    assert unique_path(a).name == "a (2).pdf"
+    assert output_file("", a, ".pdf").name == "a (2).pdf"
+    assert output_file(str(tmp_path / "out"), a, ".pdf").name == "out.pdf"
+    assert page_ranges("1-3, 5, 8-", 9) == [0, 1, 2, 4, 7, 8]
+    assert page_ranges("all", 2) == [0, 1]
+    for bad in ("0", "3-1", "10", "x", "-"):
+        with pytest.raises(InputError):
+            page_ranges(bad, 9)
+
+
+def test_password_input_type_and_stamp_text():
+    from smallapps_win.pdf import check_stamp_text, text_width
+    from smallapps_win.spec import Input, InputError
+
+    assert Input("pw", "Password", "password").type == "password"
+    assert check_stamp_text("  Draft  ") == "Draft"
+    assert abs(text_width("Hello", 10) - 22.78) < 1e-9
+    import pytest
+
+    with pytest.raises(InputError):
+        check_stamp_text("")

@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-INPUT_TYPES = {"text", "number", "multiline", "select", "check", "folder", "file", "files", "savefile"}
+INPUT_TYPES = {"text", "number", "multiline", "select", "check", "folder", "file", "files", "savefile", "password"}
 
 
 class InputError(Exception):

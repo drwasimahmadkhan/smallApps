@@ -104,7 +104,7 @@ class SpecApp:
             v = tk.StringVar(value=str(inp.value))
             row = ttk.Frame(box, style="Card.TFrame")
             row.pack(fill="x")
-            ttk.Entry(row, textvariable=v).pack(side="left", fill="x", expand=True)
+            ttk.Entry(row, textvariable=v, show="•" if inp.type == "password" else "").pack(side="left", fill="x", expand=True)
             if inp.type in ("folder", "file", "files", "savefile"):
                 ttk.Button(row, text="Browse…", command=lambda i=inp, var=v: self._browse(i, var)).pack(side="left", padx=(6, 0))
             self.vars[inp.id] = v
