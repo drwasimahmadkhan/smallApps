@@ -1,12 +1,12 @@
 {
  "summary": {
   "total": 1000,
-  "built": 22,
+  "built": 36,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 13
+    "built": 27
    },
    "windows": {
     "label": "Windows",
@@ -48,7 +48,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Future value of a monthly investment plan at an expected return",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/sip-investment-planner"
   },
   {
@@ -68,7 +68,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "What today's money will be worth after years of inflation",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/inflation-impact-calculator"
   },
   {
@@ -138,7 +138,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Months and interest to clear a card balance at a set payment",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/credit-card-payoff-calculator"
   },
   {
@@ -148,7 +148,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Monthly amount needed to reach a goal by a target date",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/savings-goal-tracker"
   },
   {
@@ -258,7 +258,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Tip and per-person share with rounding options",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/tip-calculator"
   },
   {
@@ -318,7 +318,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Trip fuel cost from distance, mileage and fuel price",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/fuel-cost-calculator"
   },
   {
@@ -1128,7 +1128,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Words, characters, sentences and reading time",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/word-counter"
   },
   {
@@ -1138,7 +1138,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "UPPER, lower, Title and Sentence case",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/case-converter"
   },
   {
@@ -1148,7 +1148,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Clean repeated lines from a list",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/remove-duplicate-lines"
   },
   {
@@ -1158,7 +1158,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Sort text lines alphabetically, numerically or by length",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/sort-lines"
   },
   {
@@ -1978,7 +1978,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Semester GPA from grades and credit hours",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/gpa-calculator"
   },
   {
@@ -2008,7 +2008,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Percentage and grade from obtained marks",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/marks-percentage-calculator"
   },
   {
@@ -2278,7 +2278,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "X% of Y, percentage change and more",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/percentage-calculator"
   },
   {
@@ -2378,7 +2378,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Body mass index with healthy range",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/bmi-calculator"
   },
   {
