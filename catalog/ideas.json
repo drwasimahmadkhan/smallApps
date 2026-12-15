@@ -1,7 +1,7 @@
 {
  "summary": {
   "total": 1000,
-  "built": 13,
+  "built": 20,
   "by_platform": {
    "web": {
     "label": "Web",
@@ -11,7 +11,7 @@
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 0
+    "built": 7
    },
    "android": {
     "label": "Android",
@@ -4528,7 +4528,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Rename many files with patterns, numbering and preview",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/bulk-file-renamer"
   },
   {
@@ -4538,7 +4538,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Find duplicate files by content hash and free space",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/duplicate-file-finder"
   },
   {
@@ -4548,7 +4548,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "See which folders take the most disk space",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/folder-size-analyzer"
   },
   {
@@ -4558,7 +4558,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Find and remove empty folders safely",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/empty-folder-cleaner"
   },
   {
@@ -4568,7 +4568,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Sort a messy folder into subfolders by file type",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/file-organizer-by-type"
   },
   {
@@ -4578,7 +4578,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Move photos and files into year/month folders",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/file-organizer-by-date"
   },
   {
@@ -4588,7 +4588,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "List the biggest files on a drive",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/large-file-finder"
   },
   {

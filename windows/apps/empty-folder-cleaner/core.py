@@ -1,0 +1,38 @@
+"""Find (and optionally remove) folders that contain no files at any depth."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from smallapps_win.spec import fail
+
+JUNK = {"thumbs.db", "desktop.ini", ".ds_store"}
+
+
+def find_empty(root: Path, ignore_junk: bool = True) -> list[Path]:
+    """Empty folders, deepest first, never including root itself."""
+    if not root.is_dir():
+        fail("Choose a folder that exists.")
+    empty: set[Path] = set()
+    for dirpath, dirs, files in os.walk(root, topdown=False):
+        p = Path(dirpath)
+        real_files = [f for f in files if not (ignore_junk and f.lower() in JUNK)]
+        if real_files:
+            continue
+        if all((p / d) in empty for d in dirs) and p != root:
+            empty.add(p)
+    return sorted(empty, key=lambda p: (-len(p.parts), str(p).lower()))
+
+
+def remove(folders: list[Path]) -> int:
+    removed = 0
+    for p in folders:  # deepest first, so parents are empty by the time we reach them
+        for junk in p.iterdir() if p.exists() else []:
+            if junk.is_file() and junk.name.lower() in JUNK:
+                junk.unlink()
+        try:
+            p.rmdir()
+            removed += 1
+        except OSError:
+            pass
+    return removed
