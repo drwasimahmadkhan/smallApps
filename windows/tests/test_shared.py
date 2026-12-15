@@ -60,3 +60,24 @@ def test_password_input_type_and_stamp_text():
 
     with pytest.raises(InputError):
         check_stamp_text("")
+
+
+def test_images_collect_and_save(tmp_path):
+    import pytest
+    from PIL import Image
+
+    from smallapps_win.images import collect, make_test_image, save_image, size_text
+    from smallapps_win.spec import InputError
+
+    a = make_test_image(tmp_path / "B.jpg")
+    make_test_image(tmp_path / "a.png", mode="RGBA")
+    (tmp_path / "x.txt").write_text("x")
+    got = collect(str(a), str(tmp_path))
+    assert [p.name for p in got] == ["B.jpg", "a.png"]  # picked file first, no repeats
+    with pytest.raises(InputError):
+        collect("", "")
+    with pytest.raises(InputError):
+        collect("", str(tmp_path / "missing"))
+    out = save_image(Image.open(tmp_path / "a.png"), tmp_path / "flat.jpg")
+    assert Image.open(out).mode == "RGB" and not (tmp_path / "flat.jpg.part").exists()
+    assert size_text(512) == "512 bytes" and size_text(2048) == "2.0 KB"

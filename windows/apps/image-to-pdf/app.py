@@ -1,0 +1,40 @@
+"""Image to PDF — combine images into one PDF."""
+import core
+from smallapps_win.files import output_file
+from smallapps_win.images import FILETYPES, collect
+from smallapps_win.spec import Input, Result, number
+
+
+def compute(v: dict) -> Result:
+    paths = collect(v["files"], v["folder"], False)
+    if v["order"] == "By file name":
+        paths = sorted(paths, key=lambda p: p.name.lower())
+    margin = number(v["margin"] or "0", "Margin", minimum=0, maximum=50)
+    out = output_file(v["out"], paths[0].with_name(f"{paths[0].stem} and more.pdf" if len(paths) > 1
+                                                    else f"{paths[0].stem}.pdf"), ".pdf")
+    n, skipped = core.build(paths, out, v["page"], margin, v["orientation"])
+    return Result(items=[("Pages", str(n)), ("Saved as", str(out))],
+                  rows=[[s] for s in skipped], columns=["Skipped"] if skipped else [])
+
+
+SPEC = {
+    "slug": "image-to-pdf",
+    "name": "Image to PDF",
+    "tagline": "Combine images into one PDF",
+    "button": "Make PDF",
+    "inputs": [
+        Input("files", "Images (in page order)", "files", filetypes=FILETYPES),
+        Input("folder", "Or a folder of images", "folder"),
+        Input("order", "Page order", "select", value="As listed", options=["As listed", "By file name"]),
+        Input("page", "Page size", "select", value="A4", options=list(core.PAGES)),
+        Input("orientation", "Orientation", "select", value="Auto", options=["Auto", "Portrait", "Landscape"]),
+        Input("margin", "Margin (mm)", value="10"),
+        Input("out", "Save as (empty = next to the first image)", "savefile", filetypes=[("PDF files", "*.pdf")]),
+    ],
+    "compute": compute,
+}
+
+if __name__ == "__main__":
+    from smallapps_win.gui import run
+
+    run(SPEC)

@@ -8,9 +8,9 @@ Each idea is listed on the showcase website with its status. An idea is marked *
 | Platform | Ideas | Built and tested |
 |---|---:|---:|
 | Web | 450 | 46 |
-| Windows | 300 | 18 |
+| Windows | 300 | 33 |
 | Android | 250 | 19 |
-| **Total** | **1000** | **83** |
+| **Total** | **1000** | **98** |
 <!-- counts:end -->
 
 ## Using the apps
