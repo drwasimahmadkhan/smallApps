@@ -1,7 +1,7 @@
 {
  "summary": {
   "total": 1000,
-  "built": 21,
+  "built": 22,
   "by_platform": {
    "web": {
     "label": "Web",
@@ -11,7 +11,7 @@
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 7
+    "built": 8
    },
    "android": {
     "label": "Android",
@@ -5168,7 +5168,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Extract frames or slides from videos",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/video-to-images"
   },
   {

@@ -1,3 +1,5 @@
 # Runtime libraries used by some Windows apps (pinned for reproducible builds)
 Pillow==13.0.0
 pypdf==6.17.0
+opencv-python-headless==5.1.0.95
+numpy==2.5.3
