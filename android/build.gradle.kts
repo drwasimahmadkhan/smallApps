@@ -22,6 +22,8 @@ fun appTitle(slug: String): String {
 fun packageOf(slug: String) = slug.replace("-", "").replace(Regex("^(\\d)"), "a$1")
 
 subprojects {
+    // ":apps" is only the folder that holds the app modules; it has no build of its own.
+    if (path == ":apps") return@subprojects
     val isApp = path.startsWith(":apps:")
     if (isApp) apply(plugin = "com.android.application") else apply(plugin = "com.android.library")
     apply(plugin = "org.jetbrains.kotlin.android")
