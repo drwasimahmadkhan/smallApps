@@ -1,7 +1,7 @@
 {
  "summary": {
   "total": 1000,
-  "built": 20,
+  "built": 21,
   "by_platform": {
    "web": {
     "label": "Web",
@@ -16,7 +16,7 @@
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 0
+    "built": 1
    }
   }
  },
@@ -7918,7 +7918,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Zakat on assets with nisab",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/zakat-calculator-mobile"
   },
   {
