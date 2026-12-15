@@ -1,12 +1,12 @@
 {
  "summary": {
   "total": 1000,
-  "built": 7,
+  "built": 13,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 7
+    "built": 13
    },
    "windows": {
     "label": "Windows",
@@ -528,7 +528,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Pretty-print, minify and find errors in JSON",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/json-formatter-and-validator"
   },
   {
@@ -568,7 +568,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Encode or decode Base64 text safely with Unicode",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/base64-encoder-decoder"
   },
   {
@@ -578,7 +578,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Percent-encode or decode URLs and query strings",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/url-encoder-decoder"
   },
   {
@@ -588,7 +588,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Read JWT header and payload with expiry check",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/jwt-decoder"
   },
   {
@@ -608,7 +608,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Generate v4 UUIDs in bulk",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/uuid-generator"
   },
   {
@@ -628,7 +628,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Convert between Unix time and readable dates",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/unix-timestamp-converter"
   },
   {

@@ -60,6 +60,9 @@ for (const slug of slugs) {
       runScripts: 'outside-only', virtualConsole: vc, pretendToBeVisual: true
     });
     const { window } = dom;
+    // jsdom lacks some APIs every modern browser has.
+    window.TextEncoder = TextEncoder; window.TextDecoder = TextDecoder;
+    if (!window.crypto || !window.crypto.getRandomValues) window.crypto = require('crypto').webcrypto;
     if (html.includes('data-custom')) {
       // Custom apps ship their own script list; load it in order.
       const scripts = [...window.document.querySelectorAll('script[src]')].map(s => s.getAttribute('src'));
