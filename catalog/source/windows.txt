@@ -1,0 +1,317 @@
+## Files & Folders
+Bulk File Renamer | Rename many files with patterns, numbering and preview
+Duplicate File Finder | Find duplicate files by content hash and free space
+Folder Size Analyzer | See which folders take the most disk space
+Empty Folder Cleaner | Find and remove empty folders safely
+File Organizer by Type | Sort a messy folder into subfolders by file type
+File Organizer by Date | Move photos and files into year/month folders
+Large File Finder | List the biggest files on a drive
+Folder Compare | Compare two folders and show differences
+Folder Sync (Mirror) | One-way mirror of a folder to a backup drive
+File Extension Changer | Change extensions in bulk
+File Splitter & Joiner | Split big files into parts and join them back
+Zip Batch Compressor | Zip each subfolder into its own archive
+Archive Extractor | Extract zip archives in bulk
+Recent Files Finder | Files changed in the last days
+File Search by Content | Search text inside files in a folder
+Folder Tree Exporter | Export a folder tree as text
+File Lister to CSV | List files with size and dates to CSV
+Old File Archiver | Move files older than N days to an archive
+Downloads Folder Cleaner | Tidy the Downloads folder on a rule
+Filename Cleaner | Remove illegal characters and spaces from names
+Long Path Finder | Find paths longer than Windows limits
+Hidden Files Viewer | List hidden and system files
+File Timestamp Editor | Change created and modified dates
+File Attribute Manager | Set read-only, hidden and archive flags in bulk
+Checksum Verifier | Compute and verify file hashes
+Folder Watcher | Log when files are added or changed
+Batch File Copier | Copy files matching patterns to a target
+Symlink Creator | Create links between folders easily
+Disk Usage Report | HTML report of disk usage
+Photo Deduplicator (visual) | Find near-duplicate photos
+File Version Keeper | Keep timestamped copies of a file
+Folder Lock (password) | Encrypt a folder into a password archive
+Text File Merger | Merge many text files into one
+CSV Merger | Combine CSV files with the same columns
+CSV Splitter | Split a big CSV into smaller files
+Encoding Converter | Convert text files to UTF-8
+Line Ending Converter | CRLF and LF conversion in bulk
+File Shredder | Overwrite files before deleting
+Batch Print Files | Print many documents in order
+Startup Folder Manager | Manage startup shortcuts
+Shortcut Creator | Create desktop shortcuts in bulk
+File Type Statistics | Count files and size by extension
+Broken Shortcut Cleaner | Remove shortcuts pointing nowhere
+Temp Files Cleaner | Clear temp folders safely
+Path Copier | Copy full paths of selected files
+Recycle Bin Reporter | Size and age of recycle bin contents
+Image Folder Gallery Exporter | Export a folder of photos to an HTML gallery
+Media Library Indexer | Index music and video files to a list
+File Hash Database | Save hashes and detect file changes later
+Backup Scheduler | Plan and run folder backups
+
+## Images & Media
+Batch Image Resizer | Resize many images at once
+Batch Image Converter | Convert images between JPG, PNG and WebP
+Image Compressor | Reduce photo size with quality control
+Batch Watermark | Add text or logo watermarks to many photos
+Photo Renamer by EXIF Date | Rename photos to their taken date
+EXIF Cleaner | Remove location and camera metadata in bulk
+Image Cropper (batch) | Crop many images to one ratio
+Thumbnail Generator | Make thumbnails for a folder
+Contact Sheet Maker | One sheet with many photo previews
+Screenshot Tool | Capture region and save with timestamp
+Screen Color Picker | Pick any colour on screen
+Icon Converter (ICO) | Make .ico files from PNG
+Image to PDF | Combine images into one PDF
+GIF Maker | Make GIFs from image frames
+Video to Images | Extract frames or slides from videos
+Video Thumbnail Extractor | Save a frame from many videos
+Audio Converter | Convert audio formats with FFmpeg
+Audio Normalizer | Even out loudness of audio files
+MP3 Tag Editor | Edit title, artist and album in bulk
+Video Cutter | Trim video clips without re-encoding
+Video Merger | Join video clips
+Video Compressor | Shrink videos for sharing
+Subtitle Shifter | Shift SRT subtitle timing
+Subtitle Converter | Convert SRT and VTT
+Slideshow Maker | Make a video slideshow from photos
+Photo Rotator by EXIF | Fix sideways photos in bulk
+Image Grayscale Converter | Convert photos to black and white
+Image Border Adder | Add borders to many photos
+Image Splitter (grid) | Split an image into tiles
+Photo Collage Builder | Grid collage from photos
+Background Remover (simple) | Remove plain backgrounds
+Color Palette Extractor | Extract main colours from an image
+Image Metadata Viewer | View EXIF and file info
+Webcam Snapshot | Take timed webcam photos
+Screen Recorder | Record screen to MP4
+Audio Recorder | Record microphone to WAV/MP3
+Image Duplicate Finder | Find duplicate images by hash
+Wallpaper Changer | Rotate desktop wallpapers from a folder
+Photo Print Layout | Fit passport and 4x6 prints on a page
+Passport Photo Maker | Crop photos to passport sizes
+
+## Documents & PDF
+PDF Merger | Combine PDFs in any order
+PDF Splitter | Split a PDF by pages or ranges
+PDF Page Rotator | Rotate selected PDF pages
+PDF Page Extractor | Save chosen pages as a new PDF
+PDF Compressor | Shrink PDF file size
+PDF to Images | Export PDF pages as images
+PDF Password Protect | Add a password to a PDF
+PDF Unlocker (own files) | Remove a known password from your PDF
+PDF Text Extractor | Pull text from PDFs
+PDF Watermark | Stamp text on every page
+PDF Page Numberer | Add page numbers to a PDF
+PDF Metadata Editor | Edit title and author
+Word to PDF (batch) | Convert DOCX files to PDF
+Excel to CSV (batch) | Export sheets to CSV
+CSV to Excel | Convert CSV files to XLSX
+Mail Merge (Excel + Template) | Personalised letters from a sheet
+Certificate Generator | Bulk certificates from a name list
+ID Card Generator | Staff or student ID cards from a sheet
+Invoice Generator (desktop) | Invoices saved as PDF offline
+Label Printer | Address labels from a list
+Markdown to PDF | Convert Markdown notes to PDF
+Document Word Counter | Count words in many DOCX files
+Find and Replace in Documents | Replace text across DOCX files
+Resume Formatter | Clean resume PDF from a form
+Report Card Generator | Student report cards from marks sheet
+Receipt Printer (thermal) | Print receipts on thermal printers
+Barcode Label Maker | Product barcode labels to print
+Notes to Text Exporter | Export OneNote-like notes to text files
+E-book Converter (TXT to EPUB) | Make simple EPUBs from text
+Scanned Page Cleaner | Straighten and clean scanned pages
+Document Template Filler | Fill placeholders in DOCX templates
+Contract Clause Finder | Search clauses across documents
+Table Extractor from PDF | Pull tables from text PDFs to CSV
+Bulk Document Renamer | Rename documents by title inside
+Print Queue Manager | View and clear stuck print jobs
+
+## System & Maintenance
+System Info Viewer | CPU, RAM, disk and OS details at a glance
+Startup Apps Manager | Enable or disable startup programs
+Installed Apps Lister | List installed programs to CSV
+Battery Health Report | Battery capacity and wear
+Disk Health Check | SMART status of drives
+Network Speed Test | Download and upload speed
+Wi‑Fi Password Viewer | Saved Wi-Fi passwords on your PC
+Wi‑Fi Analyzer | Nearby networks and signal strength
+Ping and Port Checker | Check hosts and open ports
+IP Address Info | Local and public IP details
+Hosts File Editor | Edit hosts entries safely
+DNS Changer | Switch DNS servers quickly
+Process Monitor | Top processes by CPU and memory
+Uptime Tracker | How long the PC has been on
+Shutdown Timer | Schedule shutdown, restart or sleep
+Keep Awake | Stop the PC from sleeping
+Clipboard Manager | History of copied text
+Hotkey Launcher | Open apps with keyboard shortcuts
+Window Always on Top | Pin any window on top
+Brightness Control | Adjust screen brightness quickly
+Volume Mixer Shortcuts | Per-app volume control
+Driver Lister | Installed drivers report
+Windows Update History | Recent updates list
+Event Log Viewer (errors) | Recent system errors
+Service Manager | Start and stop services
+Environment Variables Editor | Edit PATH and variables safely
+Font Viewer | Preview installed fonts
+Registry Backup Tool | Back up registry keys
+Power Plan Switcher | Change power plans quickly
+Desktop Icon Saver | Save and restore icon layout
+Display Resolution Switcher | Change resolution quickly
+Bluetooth Device Lister | Paired devices list
+Printer Manager | Default printer and queue
+Temperature Monitor | CPU temperature display
+Internet Usage Monitor | Data used per day
+
+## Developer Tools
+JSON Viewer (desktop) | Tree view for large JSON files
+Log File Viewer | Tail and filter big log files
+Regex Tester (desktop) | Test regex against files
+Port Killer | Free a busy port by stopping its process
+Local Web Server | Serve a folder over HTTP
+API Tester | Send HTTP requests and see responses
+SQLite Browser (lite) | Browse SQLite tables
+CSV Editor | Edit CSV files in a grid
+Base64 File Encoder | Encode files to Base64
+Hash Calculator | MD5, SHA-1, SHA-256 of files
+Git Repo Stats | Commits and contributors summary
+Code Line Counter | Lines of code by language
+Env Switcher | Switch .env profiles
+SSH Key Generator | Create SSH keys with a GUI
+Color Picker for Devs | Pick colours and copy HEX
+Screenshot to Code Notes | Annotate screenshots for bug reports
+Snippet Library | Store code snippets offline
+Markdown Editor | Edit Markdown with live preview
+Diff Tool | Compare two files side by side
+UUID and Token Generator | Generate IDs and secrets
+Timestamp Converter | Epoch to date and back
+Cron Helper | Build and explain cron lines
+Python Venv Manager | Create and list virtual environments
+Requirements Checker | Find outdated pip packages
+Node Modules Cleaner | Delete node_modules folders to free space
+Project Template Generator | Scaffold common project layouts
+README Generator | Make a README from a form
+License Header Adder | Add license headers to source files
+TODO Comment Finder | Find TODO and FIXME across a project
+Dependency Graph Viewer | Python import graph of a project
+Build Artifact Cleaner | Remove build and cache folders
+Mock Server | Return fixed JSON for endpoints
+Webhook Receiver | Capture incoming webhooks locally
+Database Backup Helper | Dump MySQL or Postgres on schedule
+Character Map | Browse and copy Unicode characters
+
+## Productivity
+Sticky Notes | Desktop sticky notes that persist
+Pomodoro Timer (tray) | Focus timer in the system tray
+To-Do Desktop | Simple tasks with reminders
+Reminder Popup | Timed reminders with messages
+Time Tracker (desktop) | Track time per project
+App Usage Tracker | Time spent per application
+Break Reminder | Remind to stand and stretch
+Daily Planner (desktop) | Plan your day in blocks
+Quick Notes Hotkey | Pop up a note with a hotkey
+Text Expander | Expand abbreviations into text
+Calculator with History | Calculator that keeps a tape
+Unit Converter (desktop) | Offline unit conversion
+World Clock (desktop) | Several time zones at once
+Countdown Widget | Countdown to an event on the desktop
+Alarm Clock | Alarms with snooze
+Habit Tracker (desktop) | Daily habits with streaks
+Journal (desktop) | Private diary with search
+Password-protected Notes | Encrypted notes file
+Meeting Timer | Agenda timer for meetings
+Presentation Timer | Speaker timer with warnings
+Typing Speed Test (desktop) | WPM test offline
+Focus Mode Blocker | Block distracting sites for a period
+Contacts Book | Offline address book
+Expense Tracker (desktop) | Personal expenses with reports
+Bill Reminder (desktop) | Recurring bill alerts
+Inventory Manager (shop) | Stock and sales for a small shop
+Attendance Register | Daily attendance for a class or team
+Library Manager | Books issued and returned
+Gym Member Manager | Members, fees and expiry
+Clinic Appointment Book | Patient appointments for a small clinic
+Fee Collection Register | School fee receipts and dues
+Rent Collection Manager | Tenants, rent and receipts
+Quick Launcher | Launch apps by typing
+Bookmark Manager (desktop) | Organise links offline
+Mind Map Maker | Simple mind maps saved as files
+
+## Security & Privacy
+Password Manager (local) | Encrypted password vault on your PC
+Password Generator (desktop) | Strong passwords offline
+File Encryptor | Encrypt files with a password
+Text Encryptor (desktop) | Encrypt text snippets
+Secure File Shredder | Overwrite files before delete
+Browser History Cleaner | Clear history from installed browsers
+Privacy Cleaner | Clear recent documents and temp data
+USB Autorun Guard | Warn about autorun files on USB drives
+Hash Verifier for Downloads | Check downloaded files against hashes
+Firewall Rule Helper | Block an app with one click
+Open Ports Viewer | Which apps listen on which ports
+Startup Malware Checker | Flag suspicious startup entries
+Webcam Usage Monitor | See which app used the camera
+2FA Code Generator (TOTP) | Offline authenticator codes
+Encrypted Backup | Backup folders into encrypted archives
+Steganography Tool | Hide text inside images
+Secure Clipboard Clear | Clear clipboard after a timeout
+Wi‑Fi Device Scanner | Devices on your network
+Certificate Viewer | View SSL certificates of sites
+Login Event Viewer | Recent sign-ins on this PC
+Screen Locker Timer | Lock screen after inactivity
+Sensitive Data Finder | Find card numbers and IDs in files
+Secure Notes Vault | Encrypted notes with a master password
+Random Key Generator | Secure keys and tokens
+Permission Auditor | Files shared with everyone on a folder
+
+## Business
+Point of Sale (POS) Lite | Billing counter for small shops
+Customer Ledger (Khata) | Customer credit and payments book
+Supplier Ledger | Purchases and payments to suppliers
+Sales Register | Daily sales with totals
+Quotation Generator (desktop) | Quotes saved as PDF
+Delivery Challan Maker | Delivery notes to print
+Payroll Manager | Staff salaries and slips
+GST/Sales Tax Report | Tax summary from sales
+Stock Valuation | Inventory value by average cost
+Barcode Scanner Billing | Scan barcodes into a bill
+Order Tracker | Customer orders and status
+Expense Book (business) | Business expenses by category
+Cash Book | Daily cash in and out
+Bank Reconciliation Helper | Match bank statement to book
+Customer Database | Customers with search and export
+Loyalty Points Tracker | Points per customer
+Rental Equipment Tracker | Items rented and due back
+Workshop Job Cards | Repair jobs with parts and labour
+Pharmacy Stock Expiry Tracker | Medicines nearing expiry
+Restaurant Order Taker | Table orders and kitchen slips
+Tailor Order Book | Measurements and delivery dates
+School Result Processor | Marks entry and results
+Real Estate Listings Manager | Properties with details and status
+Event Ticket Generator | Numbered tickets with QR codes
+Business Dashboard (CSV) | Charts from sales CSV
+
+## Education
+Flashcards (desktop) | Spaced repetition offline
+Quiz Maker (desktop) | Make and take quizzes offline
+Exam Timetable Maker | Exam schedule without clashes
+Class Timetable Generator | Teachers and rooms timetable
+Marks Sheet Calculator | Totals, grades and positions
+Question Paper Generator | Random papers from a question bank
+Typing Tutor (desktop) | Typing lessons offline
+Math Worksheet Printer | Printable arithmetic sheets
+Vocabulary Trainer | Words with spaced practice
+Periodic Table (desktop) | Elements with details
+Graph Plotter | Plot functions of x
+Matrix Solver | Matrix operations and equations
+Equation Solver | Linear systems and quadratics
+Unit Circle Trainer | Practise trig values
+Quran Reading Tracker | Track daily recitation progress
+Study Planner (desktop) | Subjects and revision plan
+Student Attendance (desktop) | Attendance with reports
+Lecture Notes Organizer | Notes by subject and date
+Pronunciation Practice | Hear and repeat words
+Kids Learning Games | Counting and alphabet games

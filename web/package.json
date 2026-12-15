@@ -1,0 +1,15 @@
+{
+  "name": "smallapps-web",
+  "private": true,
+  "description": "Web apps of the smallApps collection",
+  "license": "MIT",
+  "scripts": {
+    "gen": "node tools/gen.js",
+    "test": "node tools/gen.js --check && node --test \"apps/**/*.test.js\" \"tests/*.test.js\"",
+    "serve": "node tools/serve.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  },
+  "engines": { "node": ">=20" }
+}

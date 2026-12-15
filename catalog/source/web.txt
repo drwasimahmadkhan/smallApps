@@ -1,0 +1,473 @@
+## Finance
+Loan EMI Calculator | Monthly installment, total interest and full amortization schedule
+Compound Interest Calculator | Growth of savings with monthly deposits and any compounding
+SIP Investment Planner | Future value of a monthly investment plan at an expected return
+Retirement Corpus Planner | How much you need to retire and the monthly saving to get there
+Inflation Impact Calculator | What today's money will be worth after years of inflation
+Zakat Calculator | Zakat due on cash, gold, silver, stock and receivables with nisab check
+Income Tax Estimator (Pakistan) | Salaried income tax by slab for the current tax year
+Salary Breakdown Calculator | Gross to net monthly pay with deductions and allowances
+Budget Planner 50/30/20 | Split monthly income into needs, wants and savings
+Expense Splitter | Share group trip costs fairly and see who owes whom
+Debt Snowball Planner | Order debts by snowball or avalanche and see the payoff date
+Credit Card Payoff Calculator | Months and interest to clear a card balance at a set payment
+Savings Goal Tracker | Monthly amount needed to reach a goal by a target date
+Mortgage Affordability Calculator | Maximum home price you can afford from income and debts
+Rent vs Buy Comparator | Total cost of renting versus buying over the years you stay
+Car Loan Calculator | Car financing installment with down payment and trade-in
+Net Worth Calculator | Assets minus liabilities with a simple breakdown chart
+Emergency Fund Calculator | Months of expenses covered and target fund size
+Break-even Calculator | Units and revenue needed to cover fixed costs
+Profit Margin Calculator | Margin, markup and price from cost and target margin
+Discount Calculator | Final price after one or more stacked discounts
+Sales Tax / GST Calculator | Add or remove tax from a price at any rate
+Currency Denomination Counter | Count cash by note and coin to a grand total
+Tip Calculator | Tip and per-person share with rounding options
+ROI Calculator | Return on investment and annualized return between two dates
+CAGR Calculator | Compound annual growth rate between two values
+Fixed Deposit Calculator | Maturity amount for a term deposit with payout options
+Gold Price Calculator | Price of gold by weight, karat and rate per tola or gram
+Committee (ROSCA) Planner | Payout schedule and fairness check for a rotating savings committee
+Fuel Cost Calculator | Trip fuel cost from distance, mileage and fuel price
+Electricity Bill Estimator | Monthly bill from units with slab-based tariff
+Freelancer Rate Calculator | Hourly rate needed to hit an annual income target
+Invoice Late Fee Calculator | Late fee and interest on overdue invoices
+Stock Average Calculator | Average buy price after multiple purchases
+Dividend Yield Calculator | Yield and annual income from dividend holdings
+Bill Reminder Planner | List recurring bills with due dates and a monthly calendar
+Subscription Cost Auditor | Total yearly spend on subscriptions and what to cut
+Price per Unit Comparator | Compare pack sizes to find the cheapest per unit
+Pay Raise Calculator | New salary and difference after a percentage raise
+Hourly to Salary Converter | Convert between hourly, daily, monthly and yearly pay
+Simple Interest Calculator | Interest and total for simple-interest loans
+Loan Comparison Tool | Compare two or three loan offers side by side
+Prepayment Savings Calculator | Interest saved by prepaying a loan
+Rule of 72 Calculator | Years to double money at a given return
+Depreciation Calculator | Straight-line and declining balance depreciation schedules
+Lease vs Loan Calculator | Compare leasing and financing a car or equipment
+Wedding Budget Planner | Plan and track wedding costs by category
+Pocket Money Planner | Weekly allowance plan with saving goals for kids
+Expense Category Analyzer | Paste transactions and get totals per category
+Currency Converter (offline rates) | Convert between currencies with editable rates
+
+## Developer Tools
+JSON Formatter & Validator | Pretty-print, minify and find errors in JSON
+JSON to CSV Converter | Flatten JSON arrays into a downloadable CSV
+CSV to JSON Converter | Turn CSV with headers into JSON objects
+YAML ↔ JSON Converter | Convert between YAML and JSON both ways
+Base64 Encoder/Decoder | Encode or decode Base64 text safely with Unicode
+URL Encoder/Decoder | Percent-encode or decode URLs and query strings
+JWT Decoder | Read JWT header and payload with expiry check
+Regex Tester | Test regular expressions with live highlighted matches and groups
+UUID Generator | Generate v4 UUIDs in bulk
+Hash Generator | SHA-1, SHA-256 and SHA-512 hashes of text
+Unix Timestamp Converter | Convert between Unix time and readable dates
+Cron Expression Explainer | Describe a cron schedule in plain words with next run times
+Color Converter | HEX, RGB and HSL conversion with preview
+Text Diff Checker | Compare two texts line by line with changes highlighted
+SQL Formatter | Format SQL queries for readability
+HTML Entity Encoder | Escape and unescape HTML entities
+Markdown Previewer | Write Markdown and see the rendered HTML
+Lorem Ipsum Generator | Placeholder paragraphs, sentences or words
+Query String Parser | Break a URL into parts and query parameters
+HTTP Status Code Reference | Searchable list of status codes with meaning
+Number Base Converter | Binary, octal, decimal and hexadecimal conversion
+Chmod Calculator | Convert Unix permissions between symbolic and octal
+.gitignore Builder | Build a .gitignore from common language templates
+Mock Data Generator | Generate fake names, emails and addresses as JSON or CSV
+CSS Gradient Generator | Build linear gradients and copy the CSS
+Box Shadow Generator | Design CSS box shadows visually
+Meta Tag Generator | SEO and social meta tags for a web page
+Robots.txt Generator | Create a robots.txt with allow and disallow rules
+Sitemap XML Generator | Build sitemap.xml from a list of URLs
+JSON Schema Validator | Check JSON against a simple schema
+XML Formatter | Pretty-print and validate XML
+Semantic Version Comparator | Compare versions and see which is newer
+Password Hash Strength Checker | Estimate how long a password takes to crack
+Byte Size Converter | Convert between bytes, KB, MB, GB with binary or decimal
+Epoch Batch Converter | Convert many timestamps at once
+Text Escape Tool | Escape strings for JSON, JavaScript or SQL
+API Request Builder | Compose a curl command from method, headers and body
+Env File Validator | Find duplicate or malformed keys in a .env file
+Dockerfile Linter | Flag common Dockerfile mistakes
+Git Commit Message Helper | Write conventional commit messages
+Slug Generator | Turn titles into clean URL slugs
+Case Converter for Code | camelCase, snake_case, kebab-case and PascalCase
+Unicode Inspector | See code points and names of every character
+CSV Viewer | Open a CSV as a sortable table in the browser
+Table to Markdown | Convert pasted spreadsheet rows to a Markdown table
+SVG Optimizer | Remove metadata and whitespace from SVG files
+Image to Base64 | Convert an image into a data URI
+Responsive Breakpoint Tester | Preview a URL at common device widths
+Keycode Finder | Press a key to see its key and code values
+Crontab Generator | Pick schedule options and get a cron line
+HTML to Markdown Converter | Turn HTML snippets into Markdown
+Markdown Table Generator | Build Markdown tables with a grid editor
+Port Number Reference | Common network ports and their services
+MIME Type Lookup | Find the MIME type for a file extension
+IP Subnet Calculator | Network, broadcast and host range from CIDR
+Big-O Cheat Sheet | Complexity of common algorithms and data structures
+JSON Path Tester | Query JSON with simple path expressions
+Snippet Manager | Save and search reusable code snippets in the browser
+String Length Counter | Characters, bytes and lines of any text
+License Picker | Choose an open-source license by your needs
+
+## Text & Writing
+Word Counter | Words, characters, sentences and reading time
+Case Converter | UPPER, lower, Title and Sentence case
+Remove Duplicate Lines | Clean repeated lines from a list
+Sort Lines | Sort text lines alphabetically, numerically or by length
+Find and Replace | Bulk find and replace with regex support
+Text Cleaner | Strip extra spaces, line breaks and invisible characters
+Readability Score | Flesch reading ease and grade level of your text
+Keyword Density Checker | Most used words and phrases in an article
+Roman Urdu to Urdu Helper | Common Roman Urdu words mapped to Urdu script
+Text to Speech Reader | Read any text aloud with the browser voice
+Character Counter for Social | Limits for X, Instagram, LinkedIn captions
+Paragraph Counter | Count paragraphs and average sentence length
+Email Template Builder | Fill reusable email templates with variables
+Cover Letter Builder | Structured cover letter from your details
+Resume Builder | Clean one-page resume exported to print
+Citation Generator | APA and MLA citations for books and websites
+Bulk Text Prefix/Suffix | Add text to the start or end of every line
+Line Numberer | Add line numbers to any text
+Text Reverser | Reverse characters, words or lines
+Whitespace Visualizer | Show tabs, spaces and line endings
+Acronym Generator | Make an acronym from a phrase
+Anagram Finder | Check if two words are anagrams
+Palindrome Checker | Check words and sentences for palindromes
+Word Frequency Counter | Rank words by how often they appear
+Text to Columns Splitter | Split text by a delimiter into a table
+Number to Words | Write numbers in English words for cheques
+Number to Urdu Words | Write amounts in Urdu words
+Plain Text Table Formatter | Align columns in plain text
+List Randomizer | Shuffle a list of names or items
+Name Picker | Pick random winners from a list
+Text Summarizer (extractive) | Pick key sentences from a long text
+Sentence Splitter | Break text into one sentence per line
+Typing Speed Test | Measure words per minute and accuracy
+Story Prompt Generator | Random prompts for writing practice
+Headline Analyzer | Score headlines for length and power words
+Meeting Minutes Template | Structured minutes with actions and owners
+Letter Writer | Formal letters for leave, complaint and request
+Speech Timer Estimator | Speaking time of a script
+Hashtag Generator | Hashtags from keywords for posts
+Emoji Picker | Search and copy emoji by name
+Morse Code Translator | Text to Morse and back with audio
+Braille Translator | Text to Grade 1 Braille characters
+ROT13 / Caesar Cipher | Classic ciphers for puzzles and teaching
+Text Statistics Report | Full text report with charts
+Invisible Character Detector | Find zero-width and non-breaking characters
+
+## Productivity
+Pomodoro Timer | Focus and break cycles with sound and stats
+To-Do List | Simple tasks with due dates saved in the browser
+Kanban Board | Drag tasks between columns, stored locally
+Habit Tracker | Daily habits with streaks and a calendar view
+Eisenhower Matrix | Sort tasks by urgent and important
+Daily Planner | Time-block your day by the hour
+Meeting Cost Calculator | Live cost of a meeting from attendees and rates
+Countdown Timer | Count down to any date and time
+Stopwatch with Laps | Precise stopwatch with lap times
+World Clock | Current time in several cities
+Time Zone Meeting Planner | Find overlapping working hours across zones
+Date Difference Calculator | Days, weeks and months between two dates
+Working Days Calculator | Business days between dates excluding holidays
+Add Days to Date | Date after adding or subtracting days
+Age Calculator | Exact age in years, months and days
+Week Number Finder | ISO week number of any date
+Notes Pad | Quick notes autosaved in the browser
+Checklist Maker | Reusable checklists you can tick and reset
+Goal Planner (OKR) | Objectives with key results and progress
+Decision Matrix | Score options against weighted criteria
+Pros and Cons List | Weigh a decision with scored pros and cons
+Time Tracker | Track time per project and export CSV
+Shift Schedule Planner | Rotate staff shifts across a week
+Reading List Tracker | Books to read with progress
+Bookmark Organizer | Save links with tags in the browser
+Weekly Review Template | Guided weekly reflection questions
+Focus Sound Generator | White, pink and brown noise in the browser
+Simple Calendar | Month calendar with notes per day
+Event RSVP Counter | Track guests and responses for an event
+Daily Journal | Private daily entries stored locally
+Gratitude Journal | Three good things a day with history
+Recurring Task Planner | Tasks that repeat daily, weekly or monthly
+Timesheet Calculator | Weekly hours from start and end times with breaks
+Hours and Minutes Calculator | Add and subtract time durations
+Sleep Calculator | Best bedtime or wake time by sleep cycles
+Packing List Generator | Packing list by trip type and length
+Grocery List | Shared-format grocery list with categories
+Meal Planner | Weekly meals with an auto grocery list
+Chore Chart | Assign rotating household chores
+Password-free Quick Links | Start page of your favourite links
+
+## Education & Study
+GPA Calculator | Semester GPA from grades and credit hours
+CGPA Calculator | Cumulative GPA across semesters
+Percentage to CGPA Converter | Convert between marks percentage and CGPA
+Marks Percentage Calculator | Percentage and grade from obtained marks
+Flashcards | Make decks and study with spaced repetition
+Multiplication Table Generator | Printable tables for any number
+Math Practice Generator | Random arithmetic worksheets with answers
+Quadratic Equation Solver | Roots of ax²+bx+c with steps
+Fraction Calculator | Add, subtract, multiply and divide fractions
+Scientific Calculator | Trig, logs and powers in the browser
+Unit Circle Reference | Angles with sine, cosine and tangent values
+Periodic Table | Search elements with key properties
+Prime Number Checker | Test primes and list primes in a range
+LCM and HCF Calculator | Least common multiple and highest common factor
+Statistics Calculator | Mean, median, mode, variance and standard deviation
+Probability Calculator | Combinations, permutations and basic probability
+Matrix Calculator | Add, multiply and find determinant and inverse
+Equation Balancer (Chemistry) | Balance simple chemical equations
+Molar Mass Calculator | Molar mass from a chemical formula
+Physics Formula Solver | Speed, force, energy and power solved for any unknown
+Exam Countdown Planner | Days left and a study plan per subject
+Study Timetable Maker | Weekly study schedule by subject priority
+Quiz Maker | Create multiple-choice quizzes and take them
+Vocabulary Builder | Word lists with meanings and practice
+Spelling Practice | Hear a word and type it
+Times Table Quiz | Timed multiplication practice for kids
+Typing Tutor | Lessons for home row and beyond
+Roman Numeral Converter | Convert numbers to Roman numerals and back
+Significant Figures Calculator | Round to significant figures
+Scientific Notation Converter | Standard and scientific notation
+Percentage Calculator | X% of Y, percentage change and more
+Ratio Calculator | Simplify and scale ratios
+Average Calculator | Simple and weighted averages
+Grade Curve Calculator | Curve class marks to a target average
+Attendance Percentage Calculator | Classes needed to reach required attendance
+Islamic Inheritance Calculator | Shares of heirs under Islamic law
+Hijri Date Converter | Convert between Gregorian and Hijri dates
+Geometry Calculator | Area and perimeter of common shapes
+Volume Calculator | Volume of cubes, cylinders, spheres and cones
+Pythagoras Calculator | Missing side of a right triangle
+
+## Health & Fitness
+BMI Calculator | Body mass index with healthy range
+BMR & Calorie Calculator | Daily calories to maintain, lose or gain weight
+Body Fat Calculator | Body fat percentage by the US Navy method
+Ideal Weight Calculator | Healthy weight range for your height
+Water Intake Calculator | Daily water target from weight and activity
+Pregnancy Due Date Calculator | Due date and week-by-week progress
+Ovulation Calculator | Fertile window from cycle length
+Heart Rate Zone Calculator | Training zones from age and resting heart rate
+Pace Calculator | Running pace, time and distance
+One Rep Max Calculator | Estimated 1RM from reps and weight
+Macro Calculator | Protein, carbs and fat targets
+Sleep Debt Calculator | Hours of sleep owed over a week
+Blood Pressure Log | Record readings and see the category
+Blood Sugar Log | Track glucose readings with averages
+Medicine Schedule Planner | Doses and times as a printable chart
+Calories Burned Calculator | Calories by activity, time and weight
+Steps to Distance Converter | Steps to kilometres and calories
+Waist-to-Hip Ratio | Health risk from waist and hip measurement
+Child Growth Percentile | Height and weight percentile for children
+Baby Feeding Log | Feeds, sleep and diapers tracker
+Vaccination Schedule (Child) | EPI schedule dates from date of birth
+Fasting Timer | Intermittent fasting windows and progress
+Ramadan Hydration Planner | Water plan between iftar and sehri
+Workout Timer (HIIT) | Interval timer with rounds and rest
+Stretching Routine Timer | Guided stretches with timers
+Eye Break Reminder (20-20-20) | Reminders to rest your eyes
+Posture Reminder | Gentle reminders to sit straight
+Breathing Exercise | Box and 4-7-8 breathing guide
+Calorie Counter | Log foods and calories per day
+Protein Intake Calculator | Daily protein need for your goal
+Alcohol-free Days Tracker | Count healthy streak days
+Mood Tracker | Rate your mood daily and see trends
+Symptom Diary | Note symptoms with severity and dates
+Dosage by Weight Calculator | mg/kg dosing arithmetic for caregivers
+Period Tracker | Cycle dates and predictions stored privately
+
+## Business
+Invoice Generator | Professional invoices with tax and print to PDF
+Quotation Maker | Price quotes with items, discount and validity
+Receipt Generator | Simple payment receipts to print
+Purchase Order Generator | POs with supplier and items
+Salary Slip Generator | Monthly payslips for staff
+Business Name Generator | Name ideas from keywords
+Profit and Loss Statement | Simple P&L from income and expenses
+Cash Flow Forecast | 12-month cash in and out projection
+Inventory Tracker | Stock levels with reorder alerts
+Customer List (Mini CRM) | Contacts, notes and follow-up dates
+Pricing Calculator | Selling price from cost, margin and tax
+Markup Calculator | Markup and margin conversion
+Payroll Calculator | Gross, deductions and net for a team
+Sales Commission Calculator | Tiered commission on sales
+Employee Leave Tracker | Leave balance per employee
+Startup Cost Calculator | One-time and monthly startup costs
+Customer Lifetime Value | CLV from revenue, margin and churn
+Churn Rate Calculator | Monthly churn and retention
+Conversion Rate Calculator | Visitors to sales conversion
+Ad Spend ROI (ROAS) | Return on ad spend and cost per acquisition
+Email Signature Generator | HTML email signatures
+QR Code Generator | QR codes for links, text and Wi‑Fi
+Barcode Generator | Code 128 barcodes for products
+Business Card Maker | Print-ready business cards
+Letterhead Maker | Company letterhead to print
+Meeting Agenda Builder | Agenda with time per item
+SWOT Analysis Builder | Strengths, weaknesses, opportunities and threats
+Business Model Canvas | Fill the nine blocks and print
+Lean Canvas | One-page startup plan
+Job Description Generator | Structured job posts
+Interview Scorecard | Score candidates on criteria
+Shipping Cost Calculator | Cost by weight and dimensions
+Volumetric Weight Calculator | Courier dimensional weight
+Restaurant Menu Maker | Printable menus with prices
+Table Booking Sheet | Simple reservations list for a small restaurant
+Price List Maker | Shop price lists to print
+Delivery Note Generator | Delivery challans with items
+Expense Claim Form | Staff expense claim with totals
+Petty Cash Book | Track petty cash in and out
+Customer Feedback Form Builder | Simple feedback forms to print
+Gross Margin Calculator | Gross margin by product
+Unit Economics Calculator | Revenue, cost and margin per unit
+Working Capital Calculator | Current ratio and working capital
+Loan Amortization for Business | Schedule for business loans
+Freelance Project Estimator | Estimate project price from tasks and rate
+
+## Converters & Calculators
+Length Converter | Metres, feet, inches, miles and more
+Weight Converter | Kilograms, pounds, tolas and more
+Temperature Converter | Celsius, Fahrenheit and Kelvin
+Area Converter | Square feet, marla, kanal, acres and hectares
+Volume Converter | Litres, gallons, cups and more
+Speed Converter | km/h, mph, m/s and knots
+Time Converter | Seconds to years and in between
+Data Size Converter | Bits and bytes in decimal and binary
+Pressure Converter | Pascal, bar, psi and atm
+Energy Converter | Joules, calories, kWh and BTU
+Power Converter | Watts, horsepower and more
+Fuel Economy Converter | km/l, l/100km and mpg
+Cooking Measurement Converter | Cups, spoons and grams by ingredient
+Shoe Size Converter | US, UK, EU and PK shoe sizes
+Clothing Size Converter | International clothing sizes
+Angle Converter | Degrees, radians and gradians
+Frequency Converter | Hz, kHz, MHz and GHz
+Land Area Calculator (Marla/Kanal) | Plot size from dimensions in local units
+Construction Material Estimator | Bricks, cement and sand for a wall
+Paint Calculator | Paint needed for walls
+Tile Calculator | Tiles needed for a floor
+Concrete Calculator | Concrete volume and bags
+Air Conditioner Size Calculator | AC tonnage by room size
+Solar Panel Calculator | Panels and battery for daily load
+UPS Backup Calculator | Battery backup time for a load
+Wire Size Calculator | Cable size for current and length
+Ohm's Law Calculator | Voltage, current, resistance and power
+Resistor Color Code | Resistance value from bands
+Electricity Cost of Appliance | Running cost per appliance
+Water Tank Capacity | Capacity of round and rectangular tanks
+Percentage Change Calculator | Increase or decrease between values
+Random Number Generator | Random numbers in a range without repeats
+Dice Roller | Roll any dice for games
+Coin Flipper | Fair coin toss with history
+Time Duration Calculator | Duration between two times
+Date to Day Finder | Weekday of any date
+Leap Year Checker | Check leap years and list them
+Aspect Ratio Calculator | Resize keeping aspect ratio
+Screen Size Calculator | Width and height from diagonal
+PPI Calculator | Pixel density of a screen
+Grade Calculator (Weighted) | Final grade from weighted parts
+Speed Distance Time | Solve any of the three
+Mileage Log Calculator | Fuel efficiency over fill-ups
+Household Gas Usage Estimator | Monthly gas cost from usage
+Recipe Scaler | Scale recipe quantities for servings
+
+## Design & Media
+Color Palette Generator | Harmonious palettes from a base colour
+Contrast Checker | WCAG contrast ratio for text and background
+Image Resizer | Resize images in the browser
+Image Compressor | Shrink JPEG and PNG size locally
+Image Format Converter | Convert between PNG, JPEG and WebP
+Image Cropper | Crop images to common ratios
+Favicon Generator | Favicons in all sizes from one image
+Placeholder Image Generator | Custom size placeholder images
+Meme Generator | Add top and bottom text to images
+Photo Collage Maker | Simple grid collages
+Watermark Adder | Add text watermark to photos
+EXIF Viewer | Read photo metadata
+EXIF Remover | Strip location and camera data
+Color Picker from Image | Pick colours from an uploaded image
+Gradient Wallpaper Maker | Make gradient wallpapers for any screen
+Font Pairing Preview | Preview heading and body font pairs
+CSS Button Generator | Design buttons and copy CSS
+Border Radius Previewer | Visual border radius editor
+Icon Search (open icons) | Search open-source icons and copy SVG
+Screen Recorder (browser) | Record screen to a video file
+Audio Recorder | Record voice notes in the browser
+Audio Trimmer | Cut audio clips
+Video to GIF | Convert short clips to GIF
+Video Frame Grabber | Save frames from a video
+Signature Pad | Draw a signature and save PNG
+Drawing Pad | Simple sketching canvas
+Pixel Art Editor | Make pixel art and export PNG
+ASCII Art Generator | Turn text into ASCII banners
+Image to ASCII | Convert images to ASCII art
+Social Media Image Sizes | Recommended sizes per platform
+Thumbnail Maker | YouTube thumbnail layouts
+Profile Picture Cropper | Round avatars from photos
+Color Blindness Simulator | Preview images for colour blindness
+SVG to PNG Converter | Rasterize SVG at any size
+Mockup Frame Generator | Place screenshots in device frames
+
+## Home & Family
+Family Expense Tracker | Shared household spending log
+Kids Reward Chart | Stars and rewards for good habits
+Baby Name Finder | Search names by meaning and origin
+Recipe Box | Save and search family recipes
+Home Inventory | List valuables for insurance
+Plant Watering Schedule | Watering reminders by plant
+Utility Meter Log | Track electricity and gas readings
+Rent Receipt Generator | Monthly rent receipts
+Tenant Rent Tracker | Rent paid and due per tenant
+Event Planner | Plan a party with guests, tasks and budget
+Birthday Reminder List | Upcoming birthdays with ages
+Gift Ideas Tracker | Gift ideas per person
+Family Tree Builder | Simple family tree chart
+Emergency Contacts Card | Printable emergency info card
+Maintenance Log | Home and car service history
+Pet Care Tracker | Feeding, vaccines and vet visits
+Car Service Reminder | Oil change and service intervals
+Laundry Symbol Guide | Meaning of care label symbols
+Moving Checklist | Tasks before and after moving house
+School Fee Planner | Fees per child per term
+Tuition Fee Tracker | Track tutor payments
+Electricity Load Planner | Plan appliance use within a load limit
+Water Usage Calculator | Daily household water use
+Guest List Manager | Guests with headcount and dietary needs
+Secret Gift Exchange | Random gift exchange pairs
+
+## Travel
+Trip Budget Planner | Plan costs per day of a trip
+Travel Itinerary Builder | Day-by-day plan to print
+Visa Document Checklist | Common visa documents checklist
+Jet Lag Planner | Sleep shift plan before travel
+Distance Calculator | Distance between coordinates
+Travel Packing Weight | Check luggage within limits
+Currency Cash Planner | Cash to carry per currency
+Road Trip Fuel Splitter | Share fuel cost among riders
+Flight Time Calculator | Duration across time zones
+Hotel Cost Comparator | Compare nightly cost with taxes
+Hajj & Umrah Checklist | Packing and ritual checklist
+Travel Phrasebook | Common phrases in several languages
+Time Zone Converter | Convert a time across zones
+Holiday Planner | Leave days to maximise holidays
+Trip Expense Log | Record spending while travelling
+
+## Security & Privacy
+Password Generator | Strong random passwords with options
+Passphrase Generator | Memorable word passphrases
+Password Strength Meter | Check strength and common mistakes
+Text Encryptor (AES) | Encrypt text with a password in the browser
+Secure Note Shredder | Make text unreadable before sharing
+2FA Backup Code Formatter | Organise backup codes to print
+Random PIN Generator | Random PINs without patterns
+Phishing Link Checker | Spot suspicious signs in a URL
+Email Header Analyzer | Read routing and auth results of an email header
+Data Breach Hygiene Checklist | Steps after an account leak
+Privacy Policy Generator | Basic privacy policy for small sites
+Terms of Service Generator | Simple terms for small sites
+File Hash Checker | Verify a download's SHA-256
+QR Code Reader | Read QR codes from images safely
+Cookie Banner Generator | Simple consent banner code

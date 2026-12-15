@@ -1,0 +1,267 @@
+## Health & Fitness
+Water Reminder | Daily water goal with reminders and a progress ring
+Step Counter | Count steps with the phone sensor
+BMI & Body Tracker | Weight log with BMI trend
+Calorie Tracker | Log meals and see daily calories
+Workout Log | Sets, reps and weights by exercise
+HIIT Interval Timer | Rounds of work and rest with beeps
+Medicine Reminder | Alarms for doses with taken log
+Blood Pressure Diary | Readings with category and trend
+Blood Sugar Diary | Glucose readings and averages
+Period & Cycle Tracker | Private cycle predictions
+Pregnancy Week Tracker | Due date and weekly info
+Baby Care Log | Feeds, sleep and diapers
+Sleep Timer & Log | Bedtime log and sleep duration
+Meditation Timer | Silent timer with interval bells
+Breathing Coach | Guided breathing patterns
+Fasting Tracker | Intermittent fasting timer
+Eye Exercise Reminder | 20-20-20 eye breaks
+Posture Reminder (mobile) | Periodic posture nudges
+Running Pace Calculator | Pace, time and distance
+Heart Rate Zones | Zones from age
+Mood Diary | Daily mood with notes
+Symptom Tracker | Symptoms with severity over time
+Vaccination Card | Family vaccine records
+Doctor Visit Notes | Notes and prescriptions per visit
+First Aid Guide (offline) | Steps for common emergencies
+Pill Count Tracker | Tablets left and refill date
+Weight Loss Goal | Target date and weekly progress
+Push-up Counter | Count push-ups using proximity sensor
+Squat Challenge | 30-day challenge tracker
+Plank Timer | Plank holds with progress
+Hydration for Ramadan | Water plan between iftar and sehri
+Health Records Vault | Store reports and results offline
+Allergy Card | Allergies and emergency info card
+Body Measurements Log | Chest, waist, hips over time
+Calories Burned Estimator | Calories by activity
+
+## Finance
+Expense Tracker | Quick daily expenses with categories
+Budget Planner | Monthly budget with category limits
+Udhaar (Credit) Book | Track money given and taken
+Committee (BC) Tracker | Rotating savings committee records
+Zakat Calculator (mobile) | Zakat on assets with nisab
+Loan EMI Calculator (mobile) | Installment and schedule
+Savings Goals | Multiple goals with progress
+Bill Reminders | Utility bill due dates
+Subscription Tracker | Recurring payments and renewal alerts
+Split Bills | Split expenses among friends
+Shopping Price Compare | Compare unit prices in store
+Currency Converter (mobile) | Offline currency conversion
+Tip Calculator (mobile) | Tip and split
+Discount Calculator (mobile) | Sale price after discounts
+Gold Rate Calculator | Value by tola and karat
+Fuel Expense Log | Fill-ups and mileage
+Salary Calculator | Net pay from gross
+Income Tax Calculator (PK) | Salaried tax by slab
+Petrol Cost Splitter | Share ride fuel costs
+Net Worth Tracker | Assets and liabilities over time
+Daily Sales Book | Shopkeeper daily sales log
+Cash Counter | Count notes by denomination
+Invoice Maker (mobile) | Make and share PDF invoices
+Profit Calculator | Cost, price and margin
+Wallet Balance Tracker | Balances across cash and accounts
+Debt Payoff Planner | Snowball payoff schedule
+Rent Tracker | Rent received or paid
+Kids Pocket Money | Allowance and savings for kids
+Receipts Keeper | Photograph and store receipts
+Recurring Deposit Calculator | RD maturity value
+Credit Card Due Tracker | Cards, limits and due dates
+Electricity Bill Calculator (PK) | Bill estimate from units
+Wedding Expense Tracker | Track wedding spending
+Donation Tracker | Charity given through the year
+Stock Portfolio Notes | Holdings and average price
+
+## Productivity
+To-Do & Tasks | Tasks with due dates and reminders
+Notes | Fast notes with search
+Checklists | Reusable checklists
+Habit Tracker | Daily habits with streaks
+Pomodoro Focus | Focus timer with stats
+Daily Planner | Plan your day by time blocks
+Voice Notes | Record and label voice notes
+Meeting Notes | Notes with action items
+Reminder by Location | Reminders when you reach a place
+Event Countdown | Days left to events
+Stopwatch & Lap Timer | Laps with export
+Timer Presets | Named timers for cooking and more
+Clipboard Notes | Save copied text for later
+Quick Contacts Dial | One-tap favourite contacts
+Shopping List | Lists with categories and ticks
+Goal Tracker | Goals with milestones
+Journal | Private daily journal with lock
+Time Tracker | Track time by project
+Shift Calendar | Work shifts and rotations
+Study Timer | Subject-wise study time
+Reading Tracker | Pages read and books finished
+Password-free Bookmarks | Saved links with tags
+Decision Maker | Pick from options randomly
+Daily Quote Widget | Motivational quote each day
+Simple Calendar Notes | Notes per calendar day
+Pros and Cons | Score a decision
+Contact Follow-up | Remind to call people back
+Parking Spot Saver | Save where you parked
+Do Not Disturb Scheduler | Quiet hours schedule
+Car Maintenance Log | Services and reminders
+Birthday Reminder | Birthdays with notifications
+Gift Planner | Gift ideas and budget
+Packing Checklist | Trip packing lists
+Chore Rotation | Rotate chores in a family
+Hours Worked Log | Daily hours and overtime
+
+## Utilities
+Flashlight with SOS | Torch with strobe and SOS
+QR & Barcode Scanner | Scan codes with the camera
+QR Code Maker | Create QR codes to share
+Unit Converter | Length, weight, area and more
+Compass | Digital compass with heading
+Spirit Level | Bubble level using sensors
+Sound Meter | Measure noise level in dB
+Magnifier | Zoom with the camera
+Ruler | On-screen ruler in cm and inches
+Protractor | Measure angles on screen
+Calculator with History | Calculator that keeps the tape
+Percentage Calculator (mobile) | Common percentage sums
+Age Calculator (mobile) | Exact age and next birthday
+Date Calculator | Days between dates
+Random Number & Dice | Dice, coin and numbers
+Battery Info | Battery health and temperature
+Device Info | Phone model, OS and storage
+Storage Cleaner Guide | Find big files to delete
+Wi‑Fi QR Share | Share Wi-Fi via QR
+Text Scanner (OCR) | Copy text from photos
+Document Scanner | Scan pages to PDF
+PDF Viewer (lite) | Open PDFs offline
+Screen Ruler for Plots | Measure plot sizes on maps
+Area Measure (Marla) | Land area in local units
+Tip & Split Calculator | Split a bill quickly
+Morse Flashlight | Send Morse with the flash
+Speedometer (GPS) | Speed with GPS
+Altimeter | Altitude from GPS and pressure
+World Clock (mobile) | Times in several cities
+Metronome | Beat keeper for music
+Guitar Tuner | Tune with the microphone
+Counter (Tally) | Tap counter for anything
+Tasbeeh Counter | Digital tasbeeh with targets
+Night Light | Dim screen light
+Whiteboard | Draw and share notes
+
+## Education
+Flashcards (mobile) | Study decks with spaced repetition
+Multiplication Tables | Learn and quiz tables
+Math Quiz | Timed arithmetic practice
+GPA Calculator (mobile) | Semester GPA
+CGPA Calculator (mobile) | Cumulative GPA
+Vocabulary Builder (mobile) | Daily new words
+English to Urdu Dictionary (offline) | Common words offline
+Periodic Table (mobile) | Elements reference
+Formula Book | Math and physics formulas
+Unit Circle Quiz | Trig values practice
+Exam Countdown | Days to exams with plan
+Class Timetable | Weekly class schedule
+Homework Tracker | Assignments and due dates
+Attendance Calculator (mobile) | Classes needed for target
+Quiz Maker (mobile) | Make quizzes and share
+Typing Practice | Typing drills on phone
+Kids ABC | Alphabet with sounds
+Kids Counting | Numbers and counting games
+Spelling Bee | Hear and spell words
+Quran Recitation Tracker | Daily reading progress
+Islamic Duas Collection | Daily duas offline
+Hadith of the Day | One hadith each day
+Learn Arabic Letters | Letters with sounds
+Science Facts | Daily science fact
+Chemistry Molar Mass | Molar mass from formula
+Physics Solver | Basic physics formulas solved
+Statistics Calculator (mobile) | Mean, median and SD
+Fraction Calculator (mobile) | Fraction arithmetic
+Equation Solver (mobile) | Linear and quadratic
+Study Pomodoro | Focus timer for students
+
+## Home & Family
+Family Shopping List | Shared list for the house
+Recipe Book | Save recipes with ingredients
+Meal Planner (mobile) | Weekly meals
+Grocery Budget | Monthly grocery spending
+Kids Reward Stars | Reward chart for kids
+Baby Growth Tracker | Height and weight percentiles
+Family Contacts Card | Emergency contacts
+Home Maintenance | Service reminders for appliances
+Plant Care | Watering schedule
+Pet Care | Feeding and vet reminders
+Milk Delivery Log | Daily milk quantity and bill
+Maid Attendance | Domestic help attendance and pay
+Newspaper Bill Log | Daily paper and monthly bill
+Utility Meter Readings | Electricity and gas readings
+Tenant Manager | Tenants and rent
+School Fee Tracker | Fees per child
+Laundry Tracker | Clothes given to laundry
+Water Tanker Log | Tanker deliveries and cost
+Gas Cylinder Tracker | Refill dates and usage
+Load Shedding Schedule | Outage times reminder
+Emergency SOS | Send location to contacts
+Family Calendar | Shared events
+Party Planner | Guests and tasks
+Wardrobe Organizer | Clothes inventory
+Home Inventory (mobile) | Valuables list
+
+## Travel
+Trip Planner | Itinerary by day
+Travel Expenses | Spend per trip
+Packing List | Trip packing
+Currency Quick Convert | Convert while travelling
+Phrasebook | Useful phrases offline
+Time Zone Helper | Times at home and away
+Fuel Stops Planner | Fuel needed for a route
+Parking Timer | Meter expiry reminder
+Hotel Booking Notes | Confirmations in one place
+Travel Documents Vault | Passport and ticket info
+Hajj & Umrah Guide | Rituals and checklist offline
+Qibla Finder | Direction of Qibla with compass
+Prayer Times | Accurate prayer times by location
+Hijri Calendar | Islamic dates and events
+Road Trip Splitter | Share costs among riders
+Visa Checklist | Documents per visa type
+Luggage Weight Check | Limits per airline
+Flight Countdown | Time to departure
+Places Visited Log | Cities visited with notes
+Offline Notes for Trips | Notes per destination
+
+## Religion & Lifestyle
+Ramadan Timetable | Sehri and iftar times
+Namaz Tracker | Daily prayers log
+Azkar Counter | Morning and evening adhkar
+99 Names of Allah | Names with meanings
+Islamic Inheritance (mobile) | Shares of heirs
+Fasting Days Tracker | Missed fasts to make up
+Sadaqah Tracker | Charity log
+Daily Gratitude | Three good things
+Quotes Collection | Save favourite quotes
+Digital Detox Timer | Time away from phone
+Daily Affirmations | Positive reminders
+Habit Breaker | Days without a bad habit
+Screen Time Notes | Daily screen time goals
+Kindness Challenge | Daily kind act ideas
+Life Goals Board | Vision board of goals
+
+## Business
+Shop Khata | Customer credit ledger
+Order Book | Customer orders and delivery
+Inventory (mobile) | Stock with low alerts
+Sales Counter | Quick sales tally
+Expense Book | Business expenses
+Quotation Maker (mobile) | Share quotes as PDF
+Receipt Maker | Share receipts
+Customer List | Contacts with notes
+Delivery Tracker | Deliveries and status
+Staff Attendance | Staff present and absent
+Salary Book | Staff payments
+Supplier Payments | Dues to suppliers
+Price List | Product prices to share
+Profit Margin (mobile) | Cost and price helper
+Daily Cash Book | Cash in and out
+Service Job Tracker | Repair jobs and status
+Appointments Book | Bookings for salons and clinics
+Tailor Measurements | Customer measurements
+Rental Tracker | Items rented out
+Field Visit Log | Client visits with notes
