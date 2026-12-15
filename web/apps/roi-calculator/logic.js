@@ -1,0 +1,37 @@
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../../shared/lib.js'));
+  else root.SmallApp = factory(root.SmallLib);
+})(typeof self !== 'undefined' ? self : this, function (L) {
+  'use strict';
+  const meta = { slug: 'roi-calculator', name: 'ROI Calculator', tagline: 'Return on investment and annualized return between two dates',
+    features: ['Profit and ROI in one place', 'Counts extra income like rent or dividends and costs like fees', 'Annualized return when you give the dates', 'Works for property, shares or a business'] };
+  function roi(invested, returned, income, costs) {
+    const cost = invested + costs, gain = returned + income - cost;
+    return { gain, roi: gain / cost };
+  }
+  const spec = {
+    inputs: [
+      { id: 'invested', label: 'Amount invested', type: 'number', value: '2,000,000' },
+      { id: 'returned', label: 'Value now / sale price', type: 'number', value: '2,600,000' },
+      { id: 'income', label: 'Income received meanwhile (rent, dividends)', type: 'number', value: '180,000' },
+      { id: 'costs', label: 'Extra costs (fees, taxes, repairs)', type: 'number', value: '90,000' },
+      { id: 'from', label: 'Bought on (optional)', type: 'date', value: '' },
+      { id: 'to', label: 'Sold / valued on (optional)', type: 'date', value: '' }
+    ],
+    compute(v) {
+      const inv = L.num(v.invested, 'Amount invested', { positive: true });
+      const ret = L.num(v.returned, 'Value now', { min: 0 });
+      const r = roi(inv, ret, L.optionalNum(v.income, 0), L.optionalNum(v.costs, 0));
+      const items = [{ label: 'ROI', value: L.pct(r.roi * 100), highlight: true }, { label: r.gain >= 0 ? 'Profit' : 'Loss', value: L.fmt(Math.abs(r.gain)) }];
+      if (String(v.from || '').trim() && String(v.to || '').trim()) {
+        const a = L.parseDate(v.from, 'Bought on'), b = L.parseDate(v.to, 'Sold on');
+        if (b <= a) L.fail('The sale date must be after the purchase date.');
+        const yrs = L.daysBetween(a, b) / 365.2425;
+        if (1 + r.roi > 0) items.push({ label: 'Per year (annualized)', value: L.pct((Math.pow(1 + r.roi, 1 / yrs) - 1) * 100) });
+        items.push({ label: 'Held for', value: L.fmt(yrs, 2) + ' years' });
+      }
+      return { items };
+    }
+  };
+  return { meta, spec, roi };
+});
