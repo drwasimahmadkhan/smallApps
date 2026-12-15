@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>smallApps · 1000 useful small apps for Windows, Web and Android</title>
+  <meta name="description" content="A curated collection of 1000 genuinely useful small apps for everyday needs, each built and tested, free and open source.">
+  <link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site/app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href="./"><img src="site/favicon.svg" alt="" width="28" height="28"> smallApps</a>
+      <nav><a href="#apps">Apps</a><a href="#about">About</a><a id="repo-link" href="#">GitHub</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Free · Open source · Private by design</p>
+      <h1>Small apps for the things you do every day.</h1>
+      <p class="lead">A curated list of <strong>1000</strong> genuinely useful tools for Windows, the web and Android.
+        Every app marked <em>Built</em> has its code, tests and a working build in one repository.</p>
+      <div class="stats" id="stats" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <main class="wrap" id="apps">
+    <div class="controls">
+      <div class="tabs" role="tablist" id="platform-tabs"></div>
+      <label class="search"><span class="sr-only">Search apps</span>
+        <input id="q" type="search" placeholder="Search 1000 apps… e.g. zakat, pdf, json" autocomplete="off">
+      </label>
+      <select id="status" aria-label="Filter by status">
+        <option value="all">All apps</option>
+        <option value="built" selected>Built and tested</option>
+        <option value="planned">Planned</option>
+      </select>
+    </div>
+    <div class="chips" id="categories" aria-label="Categories"></div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button id="more" class="btn" hidden>Show more</button></div>
+  </main>
+
+  <section class="about wrap" id="about">
+    <h2>How it works</h2>
+    <div class="cols">
+      <div><h3>Useful first</h3><p>Every idea solves a real everyday need: money, study, health, files, work and home. No filler, no duplicates.</p></div>
+      <div><h3>Built properly</h3><p>Each app has automated tests. CI runs them on every change and builds Windows .exe files and Android APKs.</p></div>
+      <div><h3>Private</h3><p>Web apps run fully in your browser. Desktop and mobile apps work offline. Nothing you type is uploaded.</p></div>
+    </div>
+  </section>
+
+  <footer class="foot"><div class="wrap">smallApps · MIT licensed · <span id="foot-built"></span></div></footer>
+
+  <noscript><p class="wrap">Turn on JavaScript to browse the catalog, or open <a href="catalog/ideas.json">catalog/ideas.json</a>.</p></noscript>
+  <script src="site/app.js"></script>
+</body>
+</html>

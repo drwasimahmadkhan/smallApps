@@ -1,0 +1,9 @@
+---
+description: Windows desktop apps (Python + tkinter, packaged with PyInstaller)
+globs: windows/**
+---
+- `core.py` holds pure logic with no tkinter import. `app.py` defines `SPEC` and imports the GUI only under `if __name__ == "__main__":`.
+- File-changing tools default to a preview, ask for confirmation through `SPEC["confirm"]`, never delete permanently (move to a folder or the Recycle Bin) and write an undo log where it makes sense.
+- Handle Windows specifics: reserved names (CON, NUL...), invalid characters, long paths, case-insensitive name clashes, locked files (PermissionError must be reported, not crash).
+- Tests use `tmp_path`; never touch real user folders.
+- Pin new third-party packages in the app's `requirements.txt` and `windows/requirements.txt`.

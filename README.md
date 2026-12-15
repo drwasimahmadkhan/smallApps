@@ -1,0 +1,59 @@
+# smallApps
+
+A curated catalog of **1000 small, genuinely useful apps** for Web, Windows and Android, in one repository. Every idea solves a real everyday problem (money, files, study, health, work, home); filler ideas were left out.
+
+Each idea is listed on the showcase website with its status. An idea is marked **built** only when its code is in this repository and its tests pass in CI.
+
+<!-- counts:start -->
+| Platform | Ideas | Built and tested |
+|---|---:|---:|
+| Web | 450 | 13 |
+| Windows | 300 | 7 |
+| Android | 250 | 1 |
+| **Total** | **1000** | **21** |
+<!-- counts:end -->
+
+## Using the apps
+
+- **Web apps** open in any browser, work offline and keep your data on your device. Browse them on the showcase site (GitHub Pages) or open `web/apps/<app>/index.html` directly.
+- **Windows apps** are single `.exe` files attached to each [release](../../releases/latest). To run from source: `cd windows && pip install -r requirements.txt && run.bat <app>`.
+- **Android apps** are `.apk` files attached to each [release](../../releases/latest).
+
+## Repository layout
+
+| Folder | What is in it |
+|---|---|
+| `catalog/` | The 1000 ideas (`source/*.txt`) and the generated `ideas.json` the site reads |
+| `web/` | Web apps (`apps/<slug>/logic.js` + tests) and the shared form runtime |
+| `windows/` | Windows apps (`apps/<slug>/core.py`, `app.py`, tests) and the shared tkinter shell |
+| `android/` | Android apps (Kotlin) and the shared form activity |
+| `site/`, `index.html` | The showcase website |
+| `.github/workflows/` | CI, website deploy and release builds |
+| `.cursor/` | Rules and review guide for Cursor |
+
+## Development
+
+```bash
+# Web: generate pages and run all tests
+cd web && npm ci && npm test
+
+# Windows: logic and contract tests (GUI tests run on Windows CI)
+cd windows && pip install -r requirements-dev.txt && python -m pytest
+
+# Android: logic tests on the JVM, then full APK build (needs the Android SDK)
+cd android/jvm-check && gradle check
+cd android && ./gradlew testDebugUnitTest assembleRelease
+
+# Catalog and README counts
+python catalog/build_catalog.py
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add an app.
+
+## Releases
+
+Push a tag such as `v1.0.0`. The release workflow tests and builds every Windows `.exe` and Android `.apk` and attaches them to a GitHub release.
+
+## License
+
+[MIT](LICENSE)

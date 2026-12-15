@@ -109,16 +109,40 @@ def build() -> dict:
     return {"summary": summary, "ideas": [{k: i[k] for k in keys} for i in all_ideas]}
 
 
+README_START = "<!-- counts:start -->"
+README_END = "<!-- counts:end -->"
+
+
+def readme_with_counts(readme: str, summary: dict) -> str:
+    """Replace the counts table between the markers in the root README."""
+    if README_START not in readme or README_END not in readme:
+        return readme
+    rows = ["| Platform | Ideas | Built and tested |", "|---|---:|---:|"]
+    for v in summary["by_platform"].values():
+        rows.append(f"| {v['label']} | {v['total']} | {v['built']} |")
+    rows.append(f"| **Total** | **{summary['total']}** | **{summary['built']}** |")
+    head, rest = readme.split(README_START, 1)
+    _, tail = rest.split(README_END, 1)
+    return head + README_START + "\n" + "\n".join(rows) + "\n" + README_END + tail
+
+
 def main() -> None:
     data = build()
     out = ROOT / "catalog" / "ideas.json"
     text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    readme_path = ROOT / "README.md"
+    readme = readme_path.read_text(encoding="utf-8") if readme_path.exists() else ""
+    new_readme = readme_with_counts(readme, data["summary"])
     if "--check" in sys.argv:
         if not out.exists() or out.read_text(encoding="utf-8") != text:
             raise SystemExit("catalog/ideas.json is out of date: run python catalog/build_catalog.py")
+        if new_readme != readme:
+            raise SystemExit("README.md counts are out of date: run python catalog/build_catalog.py")
         print("catalog up to date:", data["summary"]["built"], "built of", data["summary"]["total"])
         return
     out.write_text(text, encoding="utf-8")
+    if new_readme != readme:
+        readme_path.write_text(new_readme, encoding="utf-8")
     s = data["summary"]
     print(f"{s['total']} ideas, {s['built']} built:",
           ", ".join(f"{v['label']} {v['built']}/{v['total']}" for v in s["by_platform"].values()))

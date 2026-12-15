@@ -1,0 +1,53 @@
+name: Release
+
+# Push a tag like v1.0.0 to build every Windows .exe and Android APK and attach them to a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Test then build all apps
+        working-directory: windows
+        run: |
+          pip install -r requirements-dev.txt
+          python -m pytest
+          cmd /c build.bat all
+      - uses: actions/upload-artifact@v4
+        with: { name: windows-exe, path: windows/dist/*.exe }
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Test then build all APKs
+        working-directory: android
+        run: |
+          ./gradlew testDebugUnitTest assembleRelease --console=plain
+          mkdir -p ../apk && for f in apps/*/build/outputs/apk/release/*.apk; do cp "$f" "../apk/$(echo "$f" | cut -d/ -f2).apk"; done
+      - uses: actions/upload-artifact@v4
+        with: { name: android-apk, path: apk/*.apk }
+
+  publish:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out }
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" out/windows-exe/*.exe out/android-apk/*.apk --repo "${GITHUB_REPOSITORY}" --title "smallApps ${GITHUB_REF_NAME}" --generate-notes

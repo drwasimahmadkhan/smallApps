@@ -1,0 +1,9 @@
+---
+description: Web apps (HTML/JS, no build step)
+globs: web/**
+---
+- Each app is `web/apps/<slug>/logic.js` in UMD form exporting `{ meta, inputs, compute, button? }` plus helpers used by tests; it must run in Node and on `file://`.
+- Use `SmallLib` helpers (`num`, `fail`, `money`, dates in UTC) instead of re-implementing parsing. Throw `L.fail(message)` for bad input, never `alert`.
+- Results are rendered with `textContent` only. Never build HTML from user input.
+- Dates are calendar dates in UTC; never use local-time `Date` arithmetic.
+- Run `npm run gen` after adding an app, then `npm test`.
