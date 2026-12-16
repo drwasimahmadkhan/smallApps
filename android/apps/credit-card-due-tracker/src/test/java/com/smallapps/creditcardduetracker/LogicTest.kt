@@ -18,6 +18,28 @@ class LogicTest {
     }
     @Test fun shortMonth() { assertEquals("2027-02-28", nextDue(31, LocalDate.parse("2027-02-10")).toString()); assertEquals("2026-12-16", nextDue(16, LocalDate.parse("2026-12-16")).toString()) }
     @Test fun customMinimum() { assertEquals("1,000", run(mapOf("cards" to "Card, 50000, 10000, 1, 10")).rows[0][5]) }
+    @Test fun zeroBalanceIsNotNextDue() {
+        // UBL is due today (16th). Without it, Visa is due first (20 Dec) but owes nothing, so the next payment is the Mastercard on 5 Jan.
+        val o = run(mapOf("cards" to "Visa, 100000, 0, 20\nMastercard, 50000, 12000, 5\nUBL, 80000, 4000, 16"))
+        assertEquals("UBL, Wednesday, 16 December 2026", o.items[2].second); assertEquals("Today", o.rows[0][2])
+        val o2 = run(mapOf("cards" to "Visa, 100000, 0, 20\nMastercard, 50000, 12000, 5"))
+        assertEquals("Mastercard, Tuesday, 5 January 2027", o2.items[2].second)
+        assertEquals("Nothing to pay", run(mapOf("cards" to "Visa, 100000, 0, 20")).items[2].second)
+    }
+
+    @Test fun warningLevel() {
+        // Visa 45,000 / 200,000 = 22.5%, Mastercard 62%: at 20% both are flagged, at 70% neither.
+        assertTrue(run(mapOf("alert" to "20")).note.startsWith("Visa gold, Mastercard above 20%"))
+        assertTrue(run(mapOf("alert" to "70")).note.startsWith("Paying only the minimum"))
+        assertThrows(InputError::class.java) { run(mapOf("alert" to "0")) }
+    }
+
+    @Test fun overLimit() {
+        // 110,000 used on a 100,000 limit: 110% used, nothing available, minimum 5% = 5,500.
+        val o = run(mapOf("cards" to "Visa, 100000, 110000, 28"))
+        assertEquals("110%", o.items[1].second); assertEquals("0", o.items[4].second); assertEquals("5,500", o.items[5].second)
+    }
+
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseCards("Visa, 100, 10, 32") }
         assertThrows(InputError::class.java) { parseCards("Visa, 0, 10, 5") }

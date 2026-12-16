@@ -1,0 +1,49 @@
+package com.smallapps.allergycard
+
+import com.smallapps.common.InputError
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class LogicTest {
+    private fun run(m: Map<String, String> = emptyMap()) = buildSpec().let { it.compute(it.defaults() + m) }
+
+    @Test fun summary() {
+        val o = run()
+        assertEquals("Peanuts (anaphylaxis)", o.items[0].second)
+        assertEquals("3 (1 anaphylaxis, 1 severe, 1 mild)", o.items[1].second)
+        assertEquals("Ammi, 0300-1234567", o.items[2].second)
+        assertEquals("Penicillin: also avoid other penicillins such as amoxicillin, ampicillin and co-amoxiclav (Augmentin)", o.items[3].second)
+        assertEquals(listOf("Peanuts", "anaphylaxis", "throat swelling"), o.rows[0])
+        assertEquals(listOf("Dust", "mild", "sneezing"), o.rows[2])
+    }
+
+    @Test fun card() {
+        val lines = run().text!!.lines()
+        assertEquals("Name: Ayesha Khan", lines[1]); assertEquals("Blood group: B+", lines[2])
+        assertEquals("! Peanuts - ANAPHYLAXIS: throat swelling", lines[5])
+        assertEquals("  Dust - mild: sneezing", lines[7])
+        assertTrue(lines.contains("Bilal (husband): +92 321 7654321"))
+        assertEquals("Rescue 1122 / Edhi ambulance 115", lines.last())
+    }
+
+    @Test fun phonesAndPen() {
+        assertEquals("042-35761234".replace("-", ""), parsePhone("042-35761234", "x")); assertEquals("1122", parsePhone("1122", "x"))
+        assertEquals("+92 300 1234567", parsePhone("0092 300 1234567", "x"))
+        val o = run(mapOf("pen" to "false", "allergies" to "Aspirin, moderate, wheezing\nBee sting, anaphylaxis"))
+        assertEquals("Not carried: ask your doctor whether you should carry one", o.items[4].second)
+        assertTrue(o.items[3].second.startsWith("Aspirin: ask before other anti-inflammatory painkillers"))
+        assertEquals("No known allergies", run(mapOf("allergies" to "")).items[0].second)
+    }
+
+    @Test fun badInput() {
+        assertThrows(InputError::class.java) { parseAllergies("Penicillin, very bad") }
+        assertThrows(InputError::class.java) { parsePhone("0300-12345", "x") }
+        assertThrows(InputError::class.java) { parsePhone("call me", "x") }
+        assertThrows(InputError::class.java) { run(mapOf("contacts" to "")) }
+        assertThrows(InputError::class.java) { run(mapOf("contacts" to "Ammi 03001234567")) }
+        val e = assertThrows(InputError::class.java) { run(mapOf("name" to " ")) }
+        assertEquals("Enter the name for the card.", e.message)
+    }
+}

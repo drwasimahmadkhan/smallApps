@@ -9,18 +9,25 @@ import com.smallapps.common.fail
 
 import kotlin.random.Random
 
-/** Options one per line; "Pizza x3" gives that option three times the chance. */
+/**
+ * Options one per line; "Pizza x3" gives that option three times the chance. The x needs a space before it,
+ * so names like "Matrix 4" or "Xbox 360" stay as they are. The same option written twice is merged.
+ */
 fun parseOptions(text: String?): List<Pair<String, Int>> {
-    val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.map { line ->
-        val m = Regex("""^(.*?)\s*[x×]\s*(\d+)$""").matchEntire(line)
-        if (m != null && m.groupValues[1].isNotBlank()) {
+    val out = LinkedHashMap<String, Pair<String, Int>>()
+    text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEach { line ->
+        val m = Regex("""^(.*?)(?:\s+[xX]|\s*×)\s*(\d+)$""").matchEntire(line)
+        val (name, w) = if (m != null && m.groupValues[1].isNotBlank()) {
             val w = m.groupValues[2].toIntOrNull() ?: 0
             if (w !in 1..100) fail("The weight after x must be from 1 to 100 (\"$line\").")
-            m.groupValues[1] to w
+            m.groupValues[1].trim() to w
         } else line to 1
+        val old = out[name.lowercase()]
+        out[name.lowercase()] = (old?.first ?: name) to (old?.second ?: 0) + w
     }
-    if (out.size < 2) fail("Add at least two options, one per line.")
-    return out
+    if (out.size < 2) fail("Add at least two different options, one per line.")
+    if (out.size > 500) fail("Keep the list to 500 options or fewer.")
+    return out.values.toList()
 }
 
 fun pick(options: List<Pair<String, Int>>, rnd: Random): String {

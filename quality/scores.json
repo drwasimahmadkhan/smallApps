@@ -1,6 +1,6 @@
 {
  "pass_mark": 70,
- "average": 94.0,
+ "average": 93.9,
  "apps": [
   {
    "key": "web/loan-emi-calculator",
@@ -3587,6 +3587,38 @@
    "problems": []
   },
   {
+   "key": "android/bmi-and-body-tracker",
+   "name": "BMI & Body Tracker",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 623
+   },
+   "note": "Checked: 5'7 = 170.18 cm, h2 = 2.8961; 79.4 kg = BMI 27.4 (Asian obese from 25, international overweight); healthy 53.6-66.3 kg (Asian) or 53.6-72.1 (international); -4.6 kg over 105 days = -0.31 kg/week; goal 72 kg reached 169 days after 15 Dec = 2 Jun 2027. Category uses the BMI rounded as shown, so 22.96 shows 23.0 Overweight (Asian). Limits: kg only; BMI not for children or pregnancy (noted).",
+   "problems": []
+  },
+  {
    "key": "android/calorie-tracker",
    "name": "Calorie Tracker",
    "platform": "android",
@@ -3622,14 +3654,14 @@
    "key": "android/workout-log",
    "name": "Workout Log",
    "platform": "android",
-   "score": 91,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
     "asserts": 10,
     "errors": 10,
     "validate": 10,
-    "depth": 8,
+    "depth": 10,
     "docs": 5
    },
    "review": {
@@ -3639,15 +3671,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 16,
-    "errors": 3,
+    "tests": 8,
+    "asserts": 28,
+    "errors": 5,
     "validate": 5,
-    "inputs": 2,
+    "inputs": 3,
     "outputs": 7,
     "readme": 591
    },
-   "note": "Checked volume 4*6*80+3*8*60+3*10*50 = 4,860 kg and Epley 1RM 80*(1+6/30) = 96. Change column said 'Same' when reps or sets dropped; now shows fewer reps/sets.",
+   "note": "Re-audit: checked volume 4x6x80 + 3x8x60 + 3x10x50 = 4,860 kg, last time 4,725 -> +135 kg, Epley 1RM 80 x (1 + 6/30) = 96. 62.5 kg vs 60 kg for 3x5 gives +37.5 kg. Limit: one weight per exercise line; ramping sets need one line each. In lb: 3x10x45 + 3x12x25 = 2,250 lb, 1RM 45 x (1 + 10/30) = 60.",
    "problems": []
   },
   {
@@ -3779,6 +3811,38 @@
    "problems": []
   },
   {
+   "key": "android/baby-care-log",
+   "name": "Baby Care Log",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 24,
+    "errors": 6,
+    "validate": 12,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 590
+   },
+   "note": "Checked the default day: bottles 90+100+110 = 300 ml, breastfeeds 20+15+20+15 = 70 min, 7 feeds; sleep 150+75+45+120 = 6 h 30 min, longest 2 h 30; 4 wet (3 + one 'both') and 2 dirty in 5 changes; last feed 20:30, at 21:30 next due 23:30; across midnight 23:00 -> 00:40 = 1 h 40 min. Formula guide 150 ml/kg/day for 4.5 kg = 675 ml. Limits: one day per log; it is a log, not a timer.",
+   "problems": []
+  },
+  {
    "key": "android/sleep-timer-and-log",
    "name": "Sleep Timer & Log",
    "platform": "android",
@@ -3808,6 +3872,38 @@
     "readme": 623
    },
    "note": "Checked nights 430+375+455+350+520 = 2,130/5 = 426 min = 7h6m and bed-by 06:45 - 7.5h - 15m = 23:00. Fixed 'x h 60 min' rounding and same bed/wake time now refused.",
+   "problems": []
+  },
+  {
+   "key": "android/fasting-tracker",
+   "name": "Fasting Tracker",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 20,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 7,
+    "outputs": 10,
+    "readme": 603
+   },
+   "note": "Checked: start 15 Dec 20:00, now 16 Dec 10:30 = 14 h 30 min = 870/960 = 91% of 16:8, 1 h 30 min left until 12:00, eating window 12:00-20:00. History 16h30+15h+18h30+16h+16h = 4,920 min / 5 = 16 h 24 min, 4 of 5 met, streak 3. Honest limit: Android framework here cannot run a live countdown or ring, so the 'timer' works from the start time and the time now you enter; the note says so. Safety note on who should not fast; custom plans capped at 36 h.",
    "problems": []
   },
   {
@@ -3872,6 +3968,102 @@
     "readme": 595
    },
    "note": "Checked Tanaka 208-0.7*40 = 180, Karvonen rest 60/max 200 zone 2 = 144-158. Added the % effort column to the table.",
+   "problems": []
+  },
+  {
+   "key": "android/mood-diary",
+   "name": "Mood Diary",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 3,
+    "outputs": 10,
+    "readme": 573
+   },
+   "note": "Checked: 10-16 Dec moods 3+4+5+4+2+3+4 = 25/7 = 3.6 (good); 8-9 Dec average 2.5 so +1.1; #family days 4, 5, 4 = 4.3; streak 8-16 Dec = 9 days. Two entries on one day are averaged (great + bad = 3.5). A gentle 'talk to someone' line appears when the average is 2 or lower over 3+ days; no helpline numbers are invented.",
+   "problems": []
+  },
+  {
+   "key": "android/symptom-tracker",
+   "name": "Symptom Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 609
+   },
+   "note": "Checked 3-16 Dec: headache on 6 days, 30/6 = 5.0, worst 8 on Mon 7 Dec; first half 7.0 vs second half 3.0 = getting better; back pain 3 then 5 = worse; symptom-free 3 of 14 days; severe (7+) on 2 days. Ties in frequency go to the higher average. States clearly it is a log for the doctor, not a diagnosis, with urgent-care red flags.",
+   "problems": []
+  },
+  {
+   "key": "android/vaccination-card",
+   "name": "Vaccination Card",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 25,
+    "errors": 7,
+    "validate": 15,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 604
+   },
+   "note": "Checked for Ali born 1 May 2026 on 16 Dec 2026: IPV-1 at 14 weeks = 7 Aug, 131 days overdue; MR-1, TCV and IPV-2 at 9 months = 1 Feb 2027 (47 days); MR-2 at 15 months = 1 Aug 2027 (228 days); 14 of 19 EPI doses recorded. Ammi's yearly flu from 20 Oct 2025 is 57 days late; Abbu's Td every 10 years is due 1 Mar 2027. Names like Penta-I, polio 3, Measles-II are matched. Limit: the EPI list is Pakistan's routine schedule as I know it (birth; 6, 10, 14 weeks; 9 and 15 months); the note tells parents the EPI card and doctor come first. No alarms.",
    "problems": []
   },
   {
@@ -3971,6 +4163,38 @@
    "problems": []
   },
   {
+   "key": "android/plank-timer",
+   "name": "Plank Timer",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 24,
+    "errors": 6,
+    "validate": 11,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 582
+   },
+   "note": "Checked: best 1:05 on 14 Dec; next target 65 + 10% rounded to 5 s = 1:10, easier holds 80% = 0:55; 65/120 = 54%; +35 s over 21 days = 12 s a week; 55 s to go at 35/21 s a day = 33 days -> Sat 16 Jan 2027; total held 827 s = 13 min 47 s. Honest limit: the framework cannot run a live stopwatch or beep, so holds are timed with the phone's stopwatch and logged; the field help says so.",
+   "problems": []
+  },
+  {
    "key": "android/hydration-for-ramadan",
    "name": "Hydration for Ramadan",
    "platform": "android",
@@ -4000,6 +4224,38 @@
     "readme": 640
    },
    "note": "Checked 2.5 l / 250 ml = 10 glasses spread over 420 awake minutes: first 17:51, last 04:54. Someone who sleeps through sehri was scheduled glasses while asleep; fixed.",
+   "problems": []
+  },
+  {
+   "key": "android/allergy-card",
+   "name": "Allergy Card",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 25,
+    "errors": 6,
+    "validate": 11,
+    "inputs": 6,
+    "outputs": 8,
+    "readme": 595
+   },
+   "note": "Checked: allergies sorted anaphylaxis > severe > mild (peanuts, penicillin, dust); severe ones marked '!' in capitals on the card; 0300 1234567 tidied to 0300-1234567 and +92 321 7654321 kept; penicillin note names amoxicillin, ampicillin, co-amoxiclav (Augmentin). Limit: no PDF or image in the framework, so the card is plain text to copy (note says how to keep it); drug-family notes cover only four well-known groups and tell the person to ask.",
    "problems": []
   },
   {
@@ -4550,14 +4806,14 @@
    "key": "android/fuel-expense-log",
    "name": "Fuel Expense Log",
    "platform": "android",
-   "score": 91,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
     "asserts": 10,
     "errors": 10,
     "validate": 10,
-    "depth": 8,
+    "depth": 10,
     "docs": 5
    },
    "review": {
@@ -4567,15 +4823,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 12,
-    "errors": 3,
-    "validate": 7,
-    "inputs": 1,
+    "tests": 7,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 10,
+    "inputs": 3,
     "outputs": 8,
     "readme": 592
    },
-   "note": "Checked 810 km / 61 L = 13.3 km/L, last leg 390/29 = 13.4, cost per km (8,480+7,772)/810 = 20.06 (full-tank method). Added L/100 km and input caps.",
+   "note": "Re-audit: 810 km on 32 + 29 = 61 L = 13.3 km/L (7.5 L/100 km), last leg 390/29 = 13.4, spent 7,860 + 8,480 + 7,772 = Rs 24,112, cost per km (8,480 + 7,772)/810 = Rs 20.06 (full-tank method). With one price missing, spent counts the priced fills only (Rs 15,632) and says so.",
    "problems": []
   },
   {
@@ -4739,6 +4995,38 @@
    "problems": []
   },
   {
+   "key": "android/invoice-maker-mobile",
+   "name": "Invoice Maker (mobile)",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 23,
+    "errors": 6,
+    "validate": 11,
+    "inputs": 9,
+    "outputs": 8,
+    "readme": 621
+   },
+   "note": "Checked defaults: 27,000 + 6,400 + 18,500 + 7,500 = 59,400; 5% off 2,970 -> 56,430; 16% tax 9,028.80 -> 65,458.80; less 20,000 advance = 45,458.80, due 31 Dec. Honest limit: the framework cannot make PDF files, so it makes a complete text invoice to copy into WhatsApp, SMS or email; the note says so.",
+   "problems": []
+  },
+  {
    "key": "android/profit-calculator",
    "name": "Profit Calculator",
    "platform": "android",
@@ -4774,32 +5062,32 @@
    "key": "android/wallet-balance-tracker",
    "name": "Wallet Balance Tracker",
    "platform": "android",
-   "score": 91,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
     "asserts": 10,
     "errors": 10,
     "validate": 10,
-    "depth": 8,
+    "depth": 10,
     "docs": 5
    },
    "review": {
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 13,
-    "errors": 4,
-    "validate": 9,
-    "inputs": 2,
-    "outputs": 7,
+    "tests": 6,
+    "asserts": 23,
+    "errors": 7,
+    "validate": 11,
+    "inputs": 3,
+    "outputs": 6,
     "readme": 635
    },
-   "note": "Checked defaults by hand: Cash 25,500, Bank 210,000, JazzCash 1,300, Easypaisa 200 = 237,000; transfers excluded from in/out. A transfer to the same account is now refused; amounts capped.",
+   "note": "Re-audit. Defaults re-checked: Cash 25,500, Bank 210,000, JazzCash 1,300, Easypaisa 200 = 237,000. New check: 'Bank > Cash, 20,000' and 'Cash, -1,500' with thousands commas: Bank 85,000 - 20,000 = 65,000, Cash 1,000 + 20,000 - 1,500 = 19,500 (23%).",
    "problems": []
   },
   {
@@ -4934,14 +5222,14 @@
    "key": "android/credit-card-due-tracker",
    "name": "Credit Card Due Tracker",
    "platform": "android",
-   "score": 91,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
     "asserts": 10,
     "errors": 10,
     "validate": 10,
-    "depth": 8,
+    "depth": 10,
     "docs": 5
    },
    "review": {
@@ -4951,15 +5239,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 14,
-    "errors": 3,
-    "validate": 7,
-    "inputs": 2,
+    "tests": 7,
+    "asserts": 24,
+    "errors": 4,
+    "validate": 8,
+    "inputs": 3,
     "outputs": 9,
     "readme": 633
    },
-   "note": "Checked 107,000 of 300,000 = 36%, Mastercard due 5 Jan, minimum 5% = 3,100; 31st in February -> 28 Feb. Added available credit and total minimum payments.",
+   "note": "Re-audit: 107,000 of 300,000 = 35.7% -> 36%; Visa due 28 Dec, Mastercard 5 Jan 2027, minimums 2,250 + 3,100 = 5,350; due day 31 in February -> 28 Feb. Over-limit card: 110% used, 0 available, minimum 5,500.",
    "problems": []
   },
   {
@@ -5027,17 +5315,81 @@
    "problems": []
   },
   {
-   "key": "android/event-countdown",
-   "name": "Event Countdown",
+   "key": "android/to-do-and-tasks",
+   "name": "To-Do & Tasks",
    "platform": "android",
-   "score": 91,
+   "score": 92,
    "passed": true,
    "auto": {
     "tests": 15,
     "asserts": 10,
     "errors": 10,
     "validate": 10,
-    "depth": 8,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 6,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 13,
+    "readme": 603
+   },
+   "note": "Checked by hand for 16 Dec 2026 with a 2-day reminder window: electricity (15 Dec) overdue 1 day, plumber due today, shoes (17 Dec) and bus tickets (18 Dec) in the window, token tax (31 Dec) 15 days away, fridge undated; 6 open, 2 high priority, 1 of 7 done. Same-day tasks sort high, normal, low. Honest limit: the framework cannot fire alarms or notifications, so 'reminders' are the overdue / due today / coming-up lists you see when you open the app; the note says so.",
+   "problems": []
+  },
+  {
+   "key": "android/checklists",
+   "name": "Checklists",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 6,
+    "readme": 568
+   },
+   "note": "Checked the default 'Before leaving home' list: 8 items in 3 sections, ticks 1-2 and 4 give 3 of 8 = 37.5%, shown as 38%; Doors is the only complete section; next item 3. Switch off geyser. Reuse works by clearing the ticked numbers while the items stay saved. Ticks out of range, reversed ranges and words are refused with the item named.",
+   "problems": []
+  },
+  {
+   "key": "android/habit-tracker",
+   "name": "Habit Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
     "docs": 5
    },
    "review": {
@@ -5048,28 +5400,60 @@
    },
    "measured": {
     "tests": 5,
-    "asserts": 11,
-    "errors": 3,
-    "validate": 5,
-    "inputs": 2,
-    "outputs": 5,
-    "readme": 592
+    "asserts": 24,
+    "errors": 5,
+    "validate": 10,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 588
    },
-   "note": "Checked 16 Dec 2026 -> 1 Mar 2027 = 75 days (10 w 5 d); 29 Feb birthday falls on 28 Feb in 2027. A misspelt 'every year' silently made a one-off event; now refused. Added the 'turns N years' column for yearly events.",
+   "note": "Checked for 16 Dec 2026: Fajr marked 1-15 Dec with one miss on 4 Dec -> streak 11, best 11, 14/15 = 93%, today still to mark; Walk YY-YN then 6 Y -> streak 6, 9/10 = 90% (rest day not counted); No sugar last marked 12 Dec -> 3 unmarked days end the streak, best 6, 10/12 = 83% flagged below 85%. Marks past today, future start dates and letters other than Y, N, - are refused. Limit: you add one letter a day by hand; there is no tap-to-tick button.",
    "problems": []
   },
   {
-   "key": "android/time-tracker",
-   "name": "Time Tracker",
+   "key": "android/daily-planner",
+   "name": "Daily Planner",
    "platform": "android",
-   "score": 91,
+   "score": 92,
    "passed": true,
    "auto": {
     "tests": 15,
     "asserts": 10,
     "errors": 10,
     "validate": 10,
-    "depth": 8,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 591
+   },
+   "note": "Checked the default day: blocks total 30+60+300+60+180+60+60+30 = 780 min = 13 h; 05:30-23:00 is 1,050 min so 4 h 30 min free in four gaps (07:00-08:00, 17:00-17:30, 18:30-20:00, 21:00-22:30). At 15:10 the office block has 1 h 50 min left and Kids' homework at 17:30 is next. Overlapping blocks are flagged, not double counted (09:00-10:30 and 10:00-11:00 cover 2 h). Plans stay within one day; 24:00 is allowed only as an end time. The 'time now' box is filled when the app opens and does not tick by itself.",
+   "problems": []
+  },
+  {
+   "key": "android/event-countdown",
+   "name": "Event Countdown",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
     "docs": 5
    },
    "review": {
@@ -5079,15 +5463,111 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 13,
-    "errors": 3,
+    "tests": 6,
+    "asserts": 17,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 592
+   },
+   "note": "Re-audit. Re-checked 16 Dec 2026 -> 1 Mar 2027 = 75 days (10 w 5 d) and 29 Feb birthday -> 28 Feb 2027. Found that a yearly event whose first date is still ahead (2028-05-01, every year) showed 2027-05-01, before it ever happens; now it starts on its own date. Added counts for the next 30 days and for events already passed.",
+   "problems": []
+  },
+  {
+   "key": "android/shopping-list",
+   "name": "Shopping List",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 6,
     "validate": 7,
-    "inputs": 2,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 594
+   },
+   "note": "Checked the default list: to buy 1,250 + 3x560 + 6x220 + 2x120 + 3x90 + 450 = Rs 5,210; bought 2x150 + 360 = Rs 660; whole list Rs 5,870, Rs 130 under a 6,000 budget (Rs 870 over a 5,000 one). Grouped by category with items to buy before bought ones; quantity, category and price are optional and missing prices are listed instead of counted as zero silently.",
+   "problems": []
+  },
+  {
+   "key": "android/goal-tracker",
+   "name": "Goal Tracker",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 5,
+    "validate": 12,
+    "inputs": 3,
     "outputs": 7,
     "readme": 579
    },
-   "note": "Checked 315+65+80 = 460 min = 7h40, billable 395 min (86%), earned 5.25x3,000 + 1.33x2,500 = 19,083. Added average per billable hour and rate cap.",
+   "note": "Checked for 16 Dec 2026: Umrah goal 1 Jul 2026 - 30 Jun 2027 is 364 days, 168 used = 46%, 2 of 5 milestones = 40%, within the 15-point margin -> On track, 196 days left. IELTS goal 1 Oct - 28 Feb is 150 days, 76 used = 51%, 1 of 3 = 33% -> Behind; on 5 Jan its 31 Dec milestone is reported overdue. Achieved and past-target goals are labelled. Limit: every milestone counts equally.",
+   "problems": []
+  },
+  {
+   "key": "android/time-tracker",
+   "name": "Time Tracker",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 23,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 579
+   },
+   "note": "Re-audit. Defaults re-checked: 315 + 65 + 80 = 460 min = 7 h 40, billable 395 min (86%), 5.25 x 3,000 + 1.33 x 2,500 = 19,083. Found a silent wrong answer: a rate written '3,000' was read as project 'Client website, 3' with rate 0, so the work showed as unbillable. Now 2 h at '3,000' = 6,000, and rate lines that match no project are listed in the note.",
    "problems": []
   },
   {
@@ -5120,6 +5600,38 @@
     "readme": 593
    },
    "note": "Checked 6-day rotation from 1 Dec: 16 Dec = position 3 = Night, 1 Jan = position 1 = Day, next off 17 Dec; dates before the start wrap correctly. Had no bad-input test; added.",
+   "problems": []
+  },
+  {
+   "key": "android/study-timer",
+   "name": "Study Timer",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 7,
+    "validate": 13,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 576
+   },
+   "note": "Checked 10-16 Dec: Maths 90+45+90 = 225 min, Chemistry 75+35 = 110, Physics 50+40 = 90, English 30; total 7 h 35 min, 65 min a day, 7-day streak; Maths 225 of 360 target min = 62.5% -> 63%; over 2 days the 6 h weekly target scales to 103 min. 23:30-01:00 counts as 90 min across midnight; future dates, zero minutes and more than 24 h on one day are refused. Honest limit: there is no running stopwatch in this framework; it is a subject-wise study log, and the note says so.",
    "problems": []
   },
   {
@@ -5158,7 +5670,7 @@
    "key": "android/decision-maker",
    "name": "Decision Maker",
    "platform": "android",
-   "score": 89,
+   "score": 90,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -5172,18 +5684,18 @@
     "useful": 6,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 11,
-    "errors": 3,
-    "validate": 4,
+    "tests": 6,
+    "asserts": 17,
+    "errors": 4,
+    "validate": 5,
     "inputs": 2,
     "outputs": 5,
     "readme": 594
    },
-   "note": "Checked weights: defaults 1+1+2+1 = 5 so karahi 40%; 4,000 seeded draws with 1:3 weights land near 75%. 'x0' was silently turned into x1; now refused. Added 'all in random order' (turn order) and the chance of the pick.",
+   "note": "Re-audit: weights 1+1+2+1 = 5 so karahi 40%; 4,000 seeded draws at 1:3 land near 75%. Found that the weight pattern matched any x followed by a number, so 'Matrix 4' became option 'Matri' with weight 4 and 'Xbox 360' was refused; and a name typed twice made 'All, in random order' crash (empty list) and showed the wrong chance. Now 'Biryani' twice = one option with weight 2 (2 of 3 = 67%).",
    "problems": []
   },
   {
@@ -5216,6 +5728,38 @@
     "readme": 578
    },
    "note": "Checked defaults: pros 4+3+1 = 8 vs cons 5 -> leaning yes, 62% of the weight; strong/even verdicts tested. Added pros share line.",
+   "problems": []
+  },
+  {
+   "key": "android/contact-follow-up",
+   "name": "Contact Follow-up",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 608
+   },
+   "note": "Checked for 16 Dec 2026: Usman last called 1 Oct, every 60 days -> 30 Nov, 16 days overdue and 76 days since the call; Bilal 12 Dec + 3 = 15 Dec and Ahmed's 15 Dec date both 1 day overdue; Phupho 20 Nov + 30 = 20 Dec in 4 days. Call-back dates before the last call and last-call dates after today are refused. Limit: no notification; you open the app to see who to call.",
    "problems": []
   },
   {
@@ -5304,14 +5848,78 @@
    },
    "measured": {
     "tests": 4,
-    "asserts": 12,
-    "errors": 3,
+    "asserts": 14,
+    "errors": 4,
     "validate": 5,
     "inputs": 2,
     "outputs": 9,
     "readme": 579
    },
-   "note": "Checked bought 4,500+2,200 = 6,700, plan 24,800 vs 25,000 budget leaves 200, 18,100 still to buy. No bugs; added people count, caps and tests.",
+   "note": "Re-audit: bought 4,500 + 2,200 = 6,700; plan 24,800 against 25,000 leaves 200; 18,100 still to buy for 4 gifts; a 20,000 budget is 4,800 over. Formulas correct. Only issue: '4,500' in a price split the line and gave a vague error; the message now says to write prices without commas.",
+   "problems": []
+  },
+  {
+   "key": "android/packing-checklist",
+   "name": "Packing Checklist",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 6,
+    "outputs": 8,
+    "readme": 601
+   },
+   "note": "Checked a 5-day cold trip for 2 with no washing: shirts 10, trousers 3x2 = 6, underwear 6x2 = 12, socks 10 ... base 48 pieces, cold-weather 15, own items 3 = 66 pieces on 19 lines; ticks 1-3 and 12 = 4 of 19 (21%). With washing, a 10-day trip packs clothes for 4 days. Quantities are a sensible starting point, not a rule.",
+   "problems": []
+  },
+  {
+   "key": "android/chore-rotation",
+   "name": "Chore Rotation",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 6,
+    "outputs": 8,
+    "readme": 593
+   },
+   "note": "Checked weekly rotation from Mon 7 Dec for Ali, Sara, Hamza and 4 chores: 16 Dec is turn 1 (14-20 Dec), chore i goes to person (i+1) mod 3 -> dishes Sara, sweep Hamza, rubbish Ali, plants Sara; turn 2 Hamza, Ali, Sara, Hamza; change on Monday 21 Dec. Daily rotation, more people than chores and duplicate names checked.",
    "problems": []
   },
   {
@@ -5731,6 +6339,70 @@
    "problems": []
   },
   {
+   "key": "android/class-timetable",
+   "name": "Class Timetable",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 28,
+    "errors": 6,
+    "validate": 11,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 591
+   },
+   "note": "Checked Wednesday 16 Dec 2026 at 09:10: Chemistry (09:00-09:45, Lab 1) now, Computer at 09:45 next, 4 classes 08:00-10:30. Week: 5 assemblies x 15 + 14 periods x 45 = 705 min = 11 h 45 min in 19 periods; Maths 4 x 45 = 3 h. Day ranges like Mon-Fri, full day names and clashes (10:00-11:00 vs 10:30-11:15) checked.",
+   "problems": []
+  },
+  {
+   "key": "android/homework-tracker",
+   "name": "Homework Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 600
+   },
+   "note": "Checked for 16 Dec 2026: work left Urdu 2 (overdue), Physics 1.5 (tomorrow), Maths 2 x 50% = 1, English 3, Computer 6 x 75% = 4.5 = 12 h. Earliest-deadline pace: 2/1, 3.5/1, 4.5/2, 7.5/5, 12/20 -> 3.5 h a day until 17 Dec, so 2 h a day is 1.5 h short. Assumes work is finished the day before it is due; overdue and due-today work counts as today's.",
+   "problems": []
+  },
+  {
    "key": "android/attendance-calculator-mobile",
    "name": "Attendance Calculator (mobile)",
    "platform": "android",
@@ -5955,6 +6627,134 @@
    "problems": []
   },
   {
+   "key": "android/kids-reward-stars",
+   "name": "Kids Reward Stars",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 17,
+    "errors": 7,
+    "validate": 14,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 604
+   },
+   "note": "Checked: Ali earns 3 (6 Dec) + 6 - 1 + 5 + 5 = 18, 15 this week, claimed ice cream 10, balance 8 so 2 more for the next ice cream; Sara 21, can claim ice cream or the cartoon hour, park trip needs 9 more; namaz done 10 times this week; 2 stars lost for fighting.",
+   "problems": []
+  },
+  {
+   "key": "android/home-maintenance",
+   "name": "Home Maintenance",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 19,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 3,
+    "outputs": 12,
+    "readme": 611
+   },
+   "note": "Checked on 16 Dec 2026: AC 10 Apr + 6 months = 10 Oct (67 days late), geyser 15 Nov (31), solar 15 Dec (1); due within 30 days UPS 20 Dec, tank and filter 1 Jan; money needed now 12,800 for 6 jobs; yearly 7,000 + 8,000 + 2,500 + 7,200 + 12,000 + 4,400 + 1,500 = Rs 42,600 = 3,550 a month. 31 Jan + 1 month = 28 Feb. No alarms (noted).",
+   "problems": []
+  },
+  {
+   "key": "android/plant-care",
+   "name": "Plant Care",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 4,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 566
+   },
+   "note": "Checked: aloe 25 Nov + 14 = 9 Dec (7 days late) and rose 12 Dec + 3 = 15 Dec (1 day late) are both watered today; money plant and tulsi on 17 Dec; 7-day plan 16-22 Dec has 10 waterings (rose 16/19/22, tulsi 17/19/21, money plant 17/21, aloe 16, snake plant 22). Hot weather shortens intervals by a third (4 -> 3, 14 -> 9). The weather factor is a stated rule of thumb; no alarms (noted).",
+   "problems": []
+  },
+  {
+   "key": "android/pet-care",
+   "name": "Pet Care",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 22,
+    "errors": 7,
+    "validate": 15,
+    "inputs": 10,
+    "outputs": 14,
+    "readme": 564
+   },
+   "note": "Checked by hand on 16 Dec 2026: 70 g in 2 meals = 35 g at 08:00 and 20:00; a 1.2 kg bag lasts 1200/70 = 17 days so from 1 Dec it runs out 18 Dec; 30 days cost 2,100 g = 1.75 bags x Rs 2,400 = Rs 4,200. Deworming 10 Sep + 3 months = 10 Dec (6 days late), rabies 20 Jan + 1 year = 35 days away. Honest limit: no alarms or notifications in the framework, so 'reminders' are a due/overdue list as of today, and the note says so.",
+   "problems": []
+  },
+  {
    "key": "android/milk-delivery-log",
    "name": "Milk Delivery Log",
    "platform": "android",
@@ -6083,13 +6883,77 @@
    "problems": []
   },
   {
+   "key": "android/tenant-manager",
+   "name": "Tenant Manager",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 25,
+    "errors": 7,
+    "validate": 15,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 585
+   },
+   "note": "Checked by hand for 16 Dec 2026, rent due on the 5th: Asif moved in 1 Jun, so Jun + 5 Jul..5 Dec = 7 months x 35,000 = 245,000 - 210,000 paid = 35,000 due; Nadia 4 months all paid; Bilal's agreement ended 30 Nov so 12 months (Dec 2025 to Nov 2026) x 50,000 = 600,000, paid. Received this month 28,000 + 300,000 = 328,000. Limits: one fixed rent per tenant (no yearly increase), and no rent is counted after the agreement end date, which is flagged as expired so the landlord renews it.",
+   "problems": []
+  },
+  {
    "key": "android/school-fee-tracker",
    "name": "School Fee Tracker",
    "platform": "android",
-   "score": 88,
+   "score": 94,
    "passed": true,
    "auto": {
-    "tests": 10,
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 19,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 602
+   },
+   "note": "Re-audit: at month 6 Ali owes 12,500 and Hassan 2 x 7,500 = 27,500 due; year 29,800 x 12 + 3 x 8,000 = 381,600; paid 151,300, left 206,300. With nothing paid, 6 x 29,800 = 178,800 due and 357,600 left. Found that 14 months paid in a 12-month year was accepted and silently capped; now refused. Limit: 'Due now' covers monthly fees only; yearly charges are in the whole-year total.",
+   "problems": []
+  },
+  {
+   "key": "android/laundry-tracker",
+   "name": "Laundry Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
     "asserts": 10,
     "errors": 10,
     "validate": 10,
@@ -6103,15 +6967,47 @@
     "edges": 8
    },
    "measured": {
-    "tests": 3,
-    "asserts": 13,
-    "errors": 4,
+    "tests": 4,
+    "asserts": 19,
+    "errors": 6,
+    "validate": 15,
+    "inputs": 6,
+    "outputs": 7,
+    "readme": 598
+   },
+   "note": "Checked defaults by hand: suits 5 given / 4 back, shirts 9 / 4, bedsheets 2 / 1, dupattas 3 / 3 -> 7 pieces out; bill on pieces back 4x150 + 4x60 + 1x100 + 3x50 = 1,090, paid 500 -> 590. First-in-first-out puts the oldest piece out (bedsheet, 1 Dec) at 15 days; 2 pieces out more than 7 days. Limit: the bill counts pieces that came back, not pieces given.",
+   "problems": []
+  },
+  {
+   "key": "android/water-tanker-log",
+   "name": "Water Tanker Log",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 20,
+    "errors": 5,
     "validate": 8,
     "inputs": 4,
-    "outputs": 9,
-    "readme": 602
+    "outputs": 10,
+    "readme": 604
    },
-   "note": "Checked by hand: at month 6 Ali owes 12,500 and Hassan 2 x 7,500, total 27,500; year 29,800 x 12 + 3 x 8,000 = 381,600; fees paid 151,300 and left 206,300. At month 3 all three have paid ahead.",
+   "note": "Checked defaults: December 5,500 + 5,500 = 11,000 for 6,000 gallons; all 33,800 / 20,000 gal = 1,690 per 1,000; gaps 12+13+12+11+11+11 = 70/6 = 11.7 days; 3,000 gal / 250 a day = 12 days after 12 Dec = 24 Dec; price per 1,000 went 1,500 -> 1,833 = +22.2%. With one delivery and no daily use it says what to add instead of guessing.",
    "problems": []
   },
   {
@@ -6144,6 +7040,38 @@
     "readme": 620
    },
    "note": "Checked by hand: gaps 35, 33, 36 days average 34.67, so the next refill is 35 days after 2 Dec 2026 = Wed 6 Jan 2027, 21 days after 16 Dec; 11.8 kg / 34.67 = 0.34 kg a day; 3,200 x 30 / 34.67 = 2,769.23 a month and 33,692 a year.",
+   "problems": []
+  },
+  {
+   "key": "android/travel-expenses",
+   "name": "Travel Expenses",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 22,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 581
+   },
+   "note": "Checked defaults: Murree 9,000 + 24,000 + 11,500 = 44,500 of 50,000 (5,500 left, 11,125 each for 4); Umrah 380,000 + 6,400 SAR x 75 = 860,000, 60,000 over budget, 430,000 each for 2; Hotel 339,000 / 904,500 = 37%. Foreign amounts need a rate; an unknown currency code is refused, not counted as rupees. Limit: one rate per currency, not per day.",
    "problems": []
   },
   {
@@ -6307,6 +7235,38 @@
    "problems": []
   },
   {
+   "key": "android/namaz-tracker",
+   "name": "Namaz Tracker",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 25,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 588
+   },
+   "note": "Checked defaults (7 days, 35 prayers): one missed and one qaza Fajr -> prayed 34/35 = 97.1%, on time 33 = 94.3%, jamaat 5+1+1+7+5 = 19, full days 5, streak 14-16 Dec = 3, Fajr 5/7 = 71%. Unlogged days are left out, not counted as missed, and the period line says how many days it covers. It is a log, not a reminder: it cannot alert at prayer times.",
+   "problems": []
+  },
+  {
    "key": "android/fasting-days-tracker",
    "name": "Fasting Days Tracker",
    "platform": "android",
@@ -6336,6 +7296,38 @@
     "readme": 628
    },
    "note": "Checked by hand: 3 + 7 + 5 = 15 missed, 4 made up leaves 11; fasting Mondays and Thursdays from Mon 14 Dec 2026 the 11th fast is Mon 18 Jan 2027; every day it is Thu 24 Dec; with 2 left on weekends it ends Sun 20 Dec.",
+   "problems": []
+  },
+  {
+   "key": "android/sadaqah-tracker",
+   "name": "Sadaqah Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 5,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 592
+   },
+   "note": "Checked defaults: target 5% of 120,000 = 6,000; December 3,000 + 1,500 = 4,500 -> 1,500 still to give, 3.75% of income; Oct 6,500 met, Nov 3,000 and Dec 4,500 short; 14,000 over 3 months = 4,667 a month. Target can be an amount or a percent of income. Differs from Donation Tracker by tracking a monthly habit against a target.",
    "problems": []
   },
   {
@@ -6400,6 +7392,102 @@
     "readme": 566
    },
    "note": "Checked by hand on 16 Dec 2026: Rashid 3,200 + 1,800 \u2212 3,000 = 2,000, last paid 1 Nov (45 days, flagged); Naseem Bibi 6,500 over the 5,000 limit and unpaid for 92 days since 15 Sep; Haji Sahib clear; Kamran 950 (6 days, OK). Total 9,450, credit given 14,850, payments 5,400.",
+   "problems": []
+  },
+  {
+   "key": "android/order-book",
+   "name": "Order Book",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 572
+   },
+   "note": "Checked defaults for 16 Dec: to deliver Kamran (1 day late), Mrs Rizvi (today), Sana (2 days), Ayesha (6 days); balances 4,500 + 0 + 13,000 + 2,600 + 0 + 2,000 = 22,100; value without the cancelled order 36,900, advances 13,000 (36,900 - 13,000 - 1,800 collected = 22,100). Unknown words after the date and an advance above the amount are refused.",
+   "problems": []
+  },
+  {
+   "key": "android/receipt-maker",
+   "name": "Receipt Maker",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 10,
+    "outputs": 6,
+    "readme": 573
+   },
+   "note": "Checked amount in words in Pakistani style: 125,000 = One Lakh Twenty Five Thousand; 23,456,789 = Two Crore Thirty Four Lakh Fifty Six Thousand Seven Hundred Eighty Nine; 700.50 = Seven Hundred and Fifty Paisa. Balance: 200,000 - 50,000 - 125,000 = 25,000. Shares as text (no PDF).",
+   "problems": []
+  },
+  {
+   "key": "android/delivery-tracker",
+   "name": "Delivery Tracker",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 24,
+    "errors": 5,
+    "validate": 13,
+    "inputs": 5,
+    "outputs": 11,
+    "readme": 595
+   },
+   "note": "Checked defaults for 16 Dec: COD owed by courier 2,800 + 2,600 = 5,400; on the way 5,100 + 3,900 + 1,800 = 10,800; LEO-2002 booked 9 Dec is 7 days > 5 so late; 3 delivered of 4 finished = 75%; return loss 250 + 150 = 400; charges 7 x 250 + 150 = 1,900. Built for online sellers using TCS, Leopards and similar with cash on delivery. Limit: one flat courier charge, not per city or weight.",
    "problems": []
   },
   {
@@ -6499,6 +7587,38 @@
    "problems": []
   },
   {
+   "key": "android/price-list",
+   "name": "Price List",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 24,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 6,
+    "outputs": 7,
+    "readme": 567
+   },
+   "note": "Checked +5% rounded to the nearest 5: 1,850 -> 1,942.5 -> 1,945, 165 -> 173.25 -> 175, 220 -> 231 -> 230; whole list 3,835 -> 4,030 = +5.1%. Builds a WhatsApp-ready text list with headings and phone. 'Eggs, 420, 12' (number where the unit goes) is refused rather than read as 42,012.",
+   "problems": []
+  },
+  {
    "key": "android/profit-margin-mobile",
    "name": "Profit Margin (mobile)",
    "platform": "android",
@@ -6560,6 +7680,38 @@
     "readme": 583
    },
    "note": "Checked by hand: 15,000 + 24,050 in \u2212 6,100 out = 32,950 in the book, net +17,950, counted 32,900 so 50 short; the biggest payment is supplier Ahmed 3,500; with 100 opening and 500 paid out first the balance dips below zero at line 1 and the app says so.",
+   "problems": []
+  },
+  {
+   "key": "android/tailor-measurements",
+   "name": "Tailor Measurements",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 24,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 20,
+    "readme": 610
+   },
+   "note": "Checked conversions: 40 in = 101.6 cm, 42 in = 106.68 -> 106.7, 15.5 in = 39.37 -> 39.4, 102 cm = 40.16 in. Search by part of a name; a slip for one customer is ready to copy to the karigar. Values far outside usual ranges (like chest 4) are flagged as likely typos. Limit: only one set of measurements per customer, no history.",
    "problems": []
   }
  ]

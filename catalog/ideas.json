@@ -1,7 +1,7 @@
 {
  "summary": {
   "total": 1000,
-  "built": 205,
+  "built": 241,
   "by_platform": {
    "web": {
     "label": "Web",
@@ -16,7 +16,7 @@
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 93
+    "built": 129
    }
   }
  },
@@ -7548,7 +7548,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Weight log with BMI trend",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/bmi-and-body-tracker"
   },
   {
@@ -7638,7 +7638,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Feeds, sleep and diapers",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/baby-care-log"
   },
   {
@@ -7678,7 +7678,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Intermittent fasting timer",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/fasting-tracker"
   },
   {
@@ -7728,7 +7728,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Daily mood with notes",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/mood-diary"
   },
   {
@@ -7738,7 +7738,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Symptoms with severity over time",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/symptom-tracker"
   },
   {
@@ -7748,7 +7748,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Family vaccine records",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/vaccination-card"
   },
   {
@@ -7818,7 +7818,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Plank holds with progress",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/plank-timer"
   },
   {
@@ -7848,7 +7848,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Allergies and emergency info card",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/allergy-card"
   },
   {
@@ -8098,7 +8098,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Make and share PDF invoices",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/invoice-maker-mobile"
   },
   {
@@ -8228,7 +8228,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Tasks with due dates and reminders",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/to-do-and-tasks"
   },
   {
@@ -8248,7 +8248,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Reusable checklists",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/checklists"
   },
   {
@@ -8258,7 +8258,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Daily habits with streaks",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/habit-tracker"
   },
   {
@@ -8278,7 +8278,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Plan your day by time blocks",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/daily-planner"
   },
   {
@@ -8368,7 +8368,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Lists with categories and ticks",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/shopping-list"
   },
   {
@@ -8378,7 +8378,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Goals with milestones",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/goal-tracker"
   },
   {
@@ -8418,7 +8418,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Subject-wise study time",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/study-timer"
   },
   {
@@ -8488,7 +8488,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Remind to call people back",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/contact-follow-up"
   },
   {
@@ -8548,7 +8548,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Trip packing lists",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/packing-checklist"
   },
   {
@@ -8558,7 +8558,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Rotate chores in a family",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/chore-rotation"
   },
   {
@@ -9038,7 +9038,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Weekly class schedule",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/class-timetable"
   },
   {
@@ -9048,7 +9048,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Assignments and due dates",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/homework-tracker"
   },
   {
@@ -9268,7 +9268,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Reward chart for kids",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/kids-reward-stars"
   },
   {
@@ -9298,7 +9298,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Service reminders for appliances",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/home-maintenance"
   },
   {
@@ -9308,7 +9308,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Watering schedule",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/plant-care"
   },
   {
@@ -9318,7 +9318,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Feeding and vet reminders",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/pet-care"
   },
   {
@@ -9368,7 +9368,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Tenants and rent",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/tenant-manager"
   },
   {
@@ -9388,7 +9388,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Clothes given to laundry",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/laundry-tracker"
   },
   {
@@ -9398,7 +9398,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Tanker deliveries and cost",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/water-tanker-log"
   },
   {
@@ -9488,7 +9488,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Spend per trip",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/travel-expenses"
   },
   {
@@ -9688,7 +9688,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Daily prayers log",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/namaz-tracker"
   },
   {
@@ -9738,7 +9738,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Charity log",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/sadaqah-tracker"
   },
   {
@@ -9838,7 +9838,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Customer orders and delivery",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/order-book"
   },
   {
@@ -9888,7 +9888,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Share receipts",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/receipt-maker"
   },
   {
@@ -9908,7 +9908,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Deliveries and status",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/delivery-tracker"
   },
   {
@@ -9948,7 +9948,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Product prices to share",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/price-list"
   },
   {
@@ -9998,7 +9998,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Customer measurements",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/tailor-measurements"
   },
   {

@@ -27,7 +27,7 @@ fun parseEvents(text: String?): List<Event> {
 }
 
 fun nextDate(e: Event, today: LocalDate): LocalDate {
-    if (!e.yearly) return e.date
+    if (!e.yearly || !e.date.isBefore(today)) return e.date   // a yearly event that has not happened yet starts on its own date
     var d = e.date.withYear(today.year)
     if (d.isBefore(today)) d = e.date.withYear(today.year + 1)
     return d
@@ -38,10 +38,12 @@ fun buildSpec() = AppSpec(
     tagline = "Days left to events",
     fields = listOf(
         Field("events", "Events: name, YYYY-MM-DD", FieldType.MULTILINE, "Exams, 2027-03-01\nAmmi's birthday, 1965-08-20, every year\nNew Year, 2028-01-01"),
+        Field("soon", "Coming up means within (days)", default = "30"),
         Field("today", "Today", FieldType.DATE, Dates.today()),
     ),
 ) { v ->
     val today = Dates.parse(v["today"], "Today")
+    val soon = Num.parseInt(v["soon"] ?: "30", "Coming up days", min = 1, max = 3650)
     val list = parseEvents(v["events"]).map { it to nextDate(it, today) }.sortedBy { it.second }
     val rows = list.map { (e, d) ->
         val days = ChronoUnit.DAYS.between(today, d)
@@ -51,7 +53,9 @@ fun buildSpec() = AppSpec(
     val next = list.firstOrNull { !it.second.isBefore(today) }
     Output(
         items = listOf("Next" to (next?.let { "${it.first.name}, ${Dates.long(it.second)}" } ?: "Nothing ahead"),
-            "Days left" to (next?.let { "${ChronoUnit.DAYS.between(today, it.second)}" } ?: "—")),
+            "Days left" to (next?.let { "${ChronoUnit.DAYS.between(today, it.second)}" } ?: "—"),
+            "Within the next $soon days" to "${list.count { ChronoUnit.DAYS.between(today, it.second) in 0..soon.toLong() }}",
+            "Already passed" to "${list.count { it.second.isBefore(today) }}"),
         columns = listOf("Event", "Date", "Left", "Weeks", "Turns"), rows = rows,
     )
 }

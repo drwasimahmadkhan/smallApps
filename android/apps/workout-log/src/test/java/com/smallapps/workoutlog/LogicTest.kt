@@ -17,10 +17,33 @@ class LogicTest {
     @Test fun epley() { assertEquals(80.0, oneRepMax(60.0, 10), 1e-9); assertEquals(100.0, oneRepMax(100.0, 1), 1e-9) }
     @Test fun fewerReps() {
         val o = spec.compute(mapOf("today" to "Squat, 4x6, 80", "last" to "squat, 4x8, 80"))
-        assertEquals("−2 reps", o.rows[0][4]); assertEquals("-640 kg", o.items[3].second)
+        assertEquals("−2 reps", o.rows[0][4]); assertEquals("−640 kg", o.items[3].second)
         assertEquals("+1 sets", spec.compute(mapOf("today" to "Dips, 4x10", "last" to "Dips, 3x10")).rows[0][4])
     }
     @Test fun noLast() { assertEquals(3, spec.compute(mapOf("today" to "Plank, 3x1, 0", "last" to "")).items.size) }
+    @Test fun tinyChangeIsNotMinusZero() {
+        // 1x1x80.25 vs 1x1x80.3: the 0.05 kg drop rounds to nothing, which used to show as "-0 kg".
+        assertEquals("Same volume", spec.compute(mapOf("today" to "Curl, 1x1, 80.25", "last" to "Curl, 1x1, 80.3")).items[3].second)
+        // 3x5x62.5 = 937.5 vs 3x5x60 = 900: +37.5 kg is kept, not rounded away.
+        assertEquals("+37.5 kg", spec.compute(mapOf("today" to "Squat, 3x5, 62.5", "last" to "Squat, 3x5, 60")).items[3].second)
+        assertEquals("−0.4 kg", versus(-0.44))
+    }
+
+    @Test fun poundsAndRepLimit() {
+        // Today 3x10x45 + 3x12x25 = 1,350 + 900 = 2,250 lb; last time 3x10x40 = 1,200, so +1,050 lb. 1RM 45 x (1 + 10/30) = 60; 12 reps is past the Epley range.
+        val o = spec.compute(mapOf("today" to "Dumbbell press, 3x10, 45\nCurl, 3x12, 25", "last" to "Dumbbell press, 3x10, 40", "unit" to "lb"))
+        assertEquals("2,250 lb", o.items[0].second); assertEquals("+1,050 lb", o.items[3].second)
+        assertEquals(listOf("Dumbbell press", "3×10", "45", "60.0", "+5 lb"), o.rows[0]); assertEquals("—", o.rows[1][3])
+        assertEquals("lb", o.columns[2])
+        assertThrows(InputError::class.java) { parseSets("Squat, 1x1, 1500") }
+        assertEquals(1500.0, parseSets("Squat, 1x1, 1500", maxWeight = 2200.0)[0].kg, 0.0)
+    }
+
+    @Test fun errorsNameTheBox() {
+        val e = assertThrows(InputError::class.java) { spec.compute(mapOf("today" to "Squat, 4x6, 80", "last" to "Squat, 4 sets, 80")) }
+        assertTrue(e.message!!.startsWith("Last time, line 1"))
+    }
+
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseSets("Squat, 4 sets, 80") }
         assertThrows(InputError::class.java) { parseSets("Squat, 4x6, -10") }

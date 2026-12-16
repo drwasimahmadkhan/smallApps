@@ -18,15 +18,18 @@ Review (scored by a reviewer against the app's purpose, 40 points), from quality
 
 An app passes when it meets every automated minimum, has a review, and scores at least 70.
 
-**205 of 205 built apps pass. Average score 94.0/100.**
+**241 of 241 built apps pass. Average score 93.9/100.**
 
 Regenerate with `python quality/score.py`. CI runs `python quality/score.py --check`.
 
 | App | Platform | Score | Result |
 |---|---|---|---|
 | Age Calculator (mobile) | android | 92 | pass |
+| Allergy Card | android | 92 | pass |
 | Area Measure (Marla) | android | 95 | pass |
 | Attendance Calculator (mobile) | android | 94 | pass |
+| BMI & Body Tracker | android | 94 | pass |
+| Baby Care Log | android | 93 | pass |
 | Bill Reminders | android | 92 | pass |
 | Birthday Reminder | android | 93 | pass |
 | Blood Pressure Diary | android | 92 | pass |
@@ -38,84 +41,117 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Calories Burned Estimator | android | 93 | pass |
 | Car Maintenance Log | android | 93 | pass |
 | Cash Counter | android | 92 | pass |
+| Checklists | android | 92 | pass |
 | Chemistry Molar Mass | android | 91 | pass |
+| Chore Rotation | android | 93 | pass |
+| Class Timetable | android | 93 | pass |
 | Committee (BC) Tracker | android | 94 | pass |
-| Credit Card Due Tracker | android | 91 | pass |
+| Contact Follow-up | android | 92 | pass |
+| Credit Card Due Tracker | android | 93 | pass |
 | Currency Converter (mobile) | android | 93 | pass |
 | Daily Cash Book | android | 93 | pass |
+| Daily Planner | android | 92 | pass |
 | Daily Sales Book | android | 95 | pass |
 | Date Calculator | android | 94 | pass |
 | Debt Payoff Planner | android | 94 | pass |
-| Decision Maker | android | 89 | pass |
+| Decision Maker | android | 90 | pass |
+| Delivery Tracker | android | 94 | pass |
 | Discount Calculator (mobile) | android | 94 | pass |
 | Donation Tracker | android | 93 | pass |
 | Equation Solver (mobile) | android | 92 | pass |
-| Event Countdown | android | 91 | pass |
+| Event Countdown | android | 93 | pass |
 | Exam Countdown | android | 93 | pass |
 | Expense Tracker | android | 94 | pass |
 | Fasting Days Tracker | android | 93 | pass |
+| Fasting Tracker | android | 92 | pass |
 | Flight Countdown | android | 93 | pass |
 | Fraction Calculator (mobile) | android | 95 | pass |
-| Fuel Expense Log | android | 91 | pass |
+| Fuel Expense Log | android | 93 | pass |
 | Fuel Stops Planner | android | 93 | pass |
 | GPA Calculator (mobile) | android | 95 | pass |
 | Gas Cylinder Tracker | android | 93 | pass |
 | Gift Planner | android | 90 | pass |
+| Goal Tracker | android | 92 | pass |
 | Gold Rate Calculator | android | 94 | pass |
 | Grocery Budget | android | 93 | pass |
 | Habit Breaker | android | 92 | pass |
+| Habit Tracker | android | 93 | pass |
 | Heart Rate Zones | android | 93 | pass |
+| Home Maintenance | android | 93 | pass |
+| Homework Tracker | android | 93 | pass |
 | Hours Worked Log | android | 93 | pass |
 | Hydration for Ramadan | android | 93 | pass |
+| Invoice Maker (mobile) | android | 93 | pass |
 | Kids Pocket Money | android | 92 | pass |
+| Kids Reward Stars | android | 92 | pass |
+| Laundry Tracker | android | 93 | pass |
 | Loan EMI Calculator (mobile) | android | 97 | pass |
 | Luggage Weight Check | android | 93 | pass |
 | Maid Attendance | android | 93 | pass |
 | Milk Delivery Log | android | 93 | pass |
+| Mood Diary | android | 92 | pass |
 | Multiplication Tables | android | 93 | pass |
+| Namaz Tracker | android | 94 | pass |
 | Net Worth Tracker | android | 93 | pass |
 | Newspaper Bill Log | android | 93 | pass |
+| Order Book | android | 94 | pass |
+| Packing Checklist | android | 93 | pass |
 | Percentage Calculator (mobile) | android | 94 | pass |
 | Period & Cycle Tracker | android | 94 | pass |
+| Pet Care | android | 93 | pass |
 | Petrol Cost Splitter | android | 94 | pass |
 | Physics Solver | android | 91 | pass |
 | Pill Count Tracker | android | 94 | pass |
+| Plank Timer | android | 92 | pass |
+| Plant Care | android | 92 | pass |
 | Pregnancy Week Tracker | android | 94 | pass |
+| Price List | android | 93 | pass |
 | Profit Calculator | android | 94 | pass |
 | Profit Margin (mobile) | android | 94 | pass |
 | Pros and Cons | android | 91 | pass |
 | Random Number & Dice | android | 92 | pass |
 | Reading Tracker | android | 92 | pass |
+| Receipt Maker | android | 94 | pass |
 | Recurring Deposit Calculator | android | 94 | pass |
 | Rent Tracker | android | 93 | pass |
 | Road Trip Splitter | android | 93 | pass |
 | Running Pace Calculator | android | 95 | pass |
+| Sadaqah Tracker | android | 93 | pass |
 | Salary Book | android | 93 | pass |
 | Salary Calculator | android | 93 | pass |
 | Savings Goals | android | 92 | pass |
-| School Fee Tracker | android | 88 | pass |
+| School Fee Tracker | android | 94 | pass |
 | Shift Calendar | android | 93 | pass |
 | Shop Khata | android | 94 | pass |
+| Shopping List | android | 94 | pass |
 | Shopping Price Compare | android | 93 | pass |
 | Sleep Timer & Log | android | 93 | pass |
 | Split Bills | android | 93 | pass |
 | Squat Challenge | android | 91 | pass |
 | Staff Attendance | android | 93 | pass |
 | Statistics Calculator (mobile) | android | 92 | pass |
+| Study Timer | android | 92 | pass |
 | Subscription Tracker | android | 94 | pass |
 | Supplier Payments | android | 93 | pass |
-| Time Tracker | android | 91 | pass |
+| Symptom Tracker | android | 93 | pass |
+| Tailor Measurements | android | 93 | pass |
+| Tenant Manager | android | 94 | pass |
+| Time Tracker | android | 94 | pass |
 | Time Zone Helper | android | 94 | pass |
 | Tip & Split Calculator | android | 93 | pass |
 | Tip Calculator (mobile) | android | 92 | pass |
+| To-Do & Tasks | android | 92 | pass |
+| Travel Expenses | android | 93 | pass |
 | Udhaar (Credit) Book | android | 92 | pass |
 | Unit Circle Quiz | android | 92 | pass |
 | Unit Converter | android | 94 | pass |
 | Utility Meter Readings | android | 93 | pass |
-| Wallet Balance Tracker | android | 91 | pass |
+| Vaccination Card | android | 93 | pass |
+| Wallet Balance Tracker | android | 94 | pass |
+| Water Tanker Log | android | 93 | pass |
 | Wedding Expense Tracker | android | 93 | pass |
 | Weight Loss Goal | android | 93 | pass |
-| Workout Log | android | 91 | pass |
+| Workout Log | android | 93 | pass |
 | Zakat Calculator (mobile) | android | 95 | pass |
 | Add Days to Date | web | 97 | pass |
 | Age Calculator | web | 95 | pass |

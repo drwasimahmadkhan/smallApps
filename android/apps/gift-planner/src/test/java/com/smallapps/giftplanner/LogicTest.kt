@@ -21,5 +21,7 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseGifts("A, b, 5, maybe") }
         assertThrows(InputError::class.java) { parseGifts("A, b") }
         assertThrows(InputError::class.java) { parseGifts("A, b, -5") }
+        assertEquals("Line 1: write person, idea, price, bought, like \"Ammi, shawl, 4500, yes\" (no commas inside the price).",
+            assertThrows(InputError::class.java) { parseGifts("Ammi, shawl, 4,500, yes") }.message)
     }
 }

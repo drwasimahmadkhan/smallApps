@@ -22,9 +22,19 @@ class LogicTest {
         assertEquals(listOf("2027-08-20", "62 years"), listOf(o.rows[1][1], o.rows[1][4]))
     }
     @Test fun past() { val o = spec.compute(mapOf("events" to "Trip, 2026-12-01", "today" to "2026-12-16")); assertEquals("15 days ago", o.rows[0][2]); assertEquals("Nothing ahead", o.items[0].second) }
+    @Test fun yearlyStartingLater() {
+        // A yearly event first held on 2028-05-01 must not show a 2027 date that is before it ever happens.
+        val e = Event("Shop anniversary", LocalDate.of(2028, 5, 1), true)
+        assertEquals(LocalDate.of(2028, 5, 1), nextDate(e, LocalDate.of(2026, 12, 16)))
+        val o = spec.compute(mapOf("events" to "Shop anniversary, 2028-05-01, every year\nTrip, 2026-12-30\nOld, 2026-01-01", "today" to "2026-12-16"))
+        assertEquals("", o.rows.first { it[0] == "Shop anniversary" }[4]); assertEquals("1", o.items[2].second); assertEquals("1", o.items[3].second)
+        // Within 10 days of 16 Dec the 30 Dec trip (14 days) no longer counts.
+        assertEquals("Within the next 10 days" to "0", spec.compute(mapOf("events" to "Trip, 2026-12-30", "soon" to "10", "today" to "2026-12-16")).items[2])
+    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseEvents("Exams") }
         assertThrows(InputError::class.java) { parseEvents("Exams, 2027-03-01, every month") }
         assertThrows(InputError::class.java) { parseEvents("Exams, 2027-02-30") }
+        assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("soon" to "0")) }
     }
 }

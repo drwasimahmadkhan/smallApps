@@ -38,20 +38,22 @@ fun buildSpec() = AppSpec(
     fields = listOf(
         Field("cards", "Cards: name, limit, used, due day", FieldType.MULTILINE, "Visa gold, 200000, 45000, 28\nMastercard, 100000, 62000, 5"),
         Field("today", "Today", FieldType.DATE, Dates.today()),
+        Field("alert", "Warn when a card uses more than (% of its limit)", default = "30", help = "Keeping use under about 30% is usually advised."),
     ),
 ) { v ->
     val today = Dates.parse(v["today"], "Today")
     val cards = parseCards(v["cards"]).map { it to nextDue(it.dueDay, today) }.sortedBy { it.second }
     val limit = cards.sumOf { it.first.limit }; val used = cards.sumOf { it.first.used }
-    val high = cards.filter { it.first.used / it.first.limit > 0.3 }
+    val alert = Num.parse(v["alert"], "Warning level", min = 1.0, max = 100.0)
+    val high = cards.filter { it.first.used / it.first.limit * 100 > alert }
     Output(
         items = listOf("Total used" to "${Num.fmt(used, 0)} of ${Num.fmt(limit, 0)}", "Use of limit" to Num.pct(used / limit * 100, 0),
-            "Next due" to cards.first().let { "${it.first.name}, ${Dates.long(it.second)}" },
+            "Next payment due" to (cards.firstOrNull { it.first.used > 0 }?.let { "${it.first.name}, ${Dates.long(it.second)}" } ?: "Nothing to pay"),
             "Pay in full" to Num.fmt(used, 0), "Credit still available" to Num.fmt(cards.sumOf { maxOf(0.0, it.first.limit - it.first.used) }, 0),
             "Minimum payments" to Num.fmt(cards.sumOf { it.first.used * it.first.minPct / 100 }, 0)),
         columns = listOf("Card", "Due", "Days", "Used", "Use %", "Minimum"),
-        rows = cards.map { (c, d) -> listOf(c.name, d.toString(), "${ChronoUnit.DAYS.between(today, d)}", Num.fmt(c.used, 0), Num.pct(c.used / c.limit * 100, 0), Num.fmt(c.used * c.minPct / 100, 0)) },
-        note = (if (high.isNotEmpty()) "${high.joinToString { it.first.name }} above 30% of the limit. " else "") +
+        rows = cards.map { (c, d) -> listOf(c.name, d.toString(), ChronoUnit.DAYS.between(today, d).let { if (it == 0L) "Today" else "$it" }, Num.fmt(c.used, 0), Num.pct(c.used / c.limit * 100, 0), Num.fmt(c.used * c.minPct / 100, 0)) },
+        note = (if (high.isNotEmpty()) "${high.joinToString { it.first.name }} above ${Num.fmtSmart(alert)}% of the limit. " else "") +
             "Paying only the minimum adds interest on the rest. Check each statement for the exact due amount.",
     )
 }
