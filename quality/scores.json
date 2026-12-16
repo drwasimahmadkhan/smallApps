@@ -99,6 +99,38 @@
    "problems": []
   },
   {
+   "key": "web/retirement-corpus-planner",
+   "name": "Retirement Corpus Planner",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 28,
+    "errors": 7,
+    "validate": 11,
+    "inputs": 9,
+    "outputs": 10,
+    "readme": 852
+   },
+   "note": "Checked by hand: age 30 to 60 to 80 at Rs 100,000/month with no growth needs 100,000 x 12 x 20 = 24,000,000, saved as 66,666.67 a month over 360 months; with returns equal to inflation (10%) the corpus is 50,000 x 1.1^10 = 129,687.12 x 240 = 31,124,909.52 and the monthly saving 31,124,909.52 / 199.86386 = 155,730.55; a 100% yearly step-up over 2 years gives 36S = 360,000. The projection table runs to zero at the end age. Limits: one flat inflation and return assumption, no tax, no pension or lump-sum income.",
+   "problems": []
+  },
+  {
    "key": "web/inflation-impact-calculator",
    "name": "Inflation Impact Calculator",
    "platform": "web",
@@ -160,6 +192,38 @@
     "readme": 677
    },
    "note": "Checked defaults by hand: 200,000 cash + 2 tola (23.3276 g) gold at 30,000/g = 899,828, silver nisab 612.36 g x 350 = 214,326, zakat 2.5% = 22,495.70. Nisab weights 87.48 g / 612.36 g and tola 11.6638 g are the usual figures.",
+   "problems": []
+  },
+  {
+   "key": "web/salary-breakdown-calculator",
+   "name": "Salary Breakdown Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 20,
+    "errors": 7,
+    "validate": 12,
+    "inputs": 13,
+    "outputs": 13,
+    "readme": 829
+   },
+   "note": "Checked the slab tax against the published fixed-plus-rate formulas of the example Pakistan salaried slabs (tax year 2025): 1,800,000 a year = 30,000 + 15% of 600,000 = 120,000; 5,000,000 = 700,000 + 35% of 900,000 = 1,015,000. Defaults by hand: gross 160,000, taxable 150,000/month, tax 10,000, PF 10% of basic 10,000, EOBI 370, net 139,630. Slabs are an editable labelled example, not a claim of current law; exemptions, rebates and bonus taxation are not modelled.",
    "problems": []
   },
   {
@@ -227,6 +291,38 @@
    "problems": []
   },
   {
+   "key": "web/debt-snowball-planner",
+   "name": "Debt Snowball Planner",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 18,
+    "errors": 5,
+    "validate": 11,
+    "inputs": 8,
+    "outputs": 9,
+    "readme": 758
+   },
+   "note": "Checked by hand: 0% debts of 500 and 1,000 with 50 minimums each and 100 extra (200 a month): the small debt clears in month 4 (150+150+150+50) and everything in month 8; 1,000 at 12% paying 600 costs 10 + 4.10 = 14.10 interest over 2 months; avalanche picks the highest rate first and pays less interest than snowball on a 0% vs 24% pair. Payoff month counts the first payment month as month 1 (8 payments from January 2027 = August 2027).",
+   "problems": []
+  },
+  {
    "key": "web/credit-card-payoff-calculator",
    "name": "Credit Card Payoff Calculator",
    "platform": "web",
@@ -288,6 +384,70 @@
     "readme": 628
    },
    "note": "Checked 450,000 gap over 24 months = 18,750/month, and at 6% a year 50,000 grows to 56,357.99 so 17,444.27/month is needed (sinking-fund formula).",
+   "problems": []
+  },
+  {
+   "key": "web/mortgage-affordability-calculator",
+   "name": "Mortgage Affordability Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 21,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 9,
+    "outputs": 13,
+    "readme": 811
+   },
+   "note": "Checked by hand: 28% of 100,000 = 28,000 a month, at 0% over 120 months = 3,360,000; at 12% for 240 months the standard annuity factor 90.8194 gives a 2,542,943.65 loan; with 15,000 of debts the 36% limit leaves 21,000, minus 1,000 property costs = 20,000 = 2,400,000 at 0%; a 300,000 down payment with 75% financing caps the price at 300,000 / 0.25 = 1,200,000. Rule-of-thumb estimate, labelled as such; ratios and rate are editable examples.",
+   "problems": []
+  },
+  {
+   "key": "web/rent-vs-buy-comparator",
+   "name": "Rent vs Buy Comparator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 4,
+    "validate": 12,
+    "inputs": 12,
+    "outputs": 13,
+    "readme": 804
+   },
+   "note": "Checked by hand: a 10,000,000 cash purchase with nothing changing over 5 years costs 0, renting costs 50,000 x 60 = 3,000,000; a 1,200,000 home with 20% down and a 0% loan (8,000/month) over 2 years leaves 768,000 owing and costs exactly the 2% buying + 2% selling fees (48,000) while renting costs 5,000 x 24 = 120,000; rent rising 10% gives 600,000 + 660,000 in two years. Both sides start with the same cash and invest whatever they save each month, so the comparison is fair. Limits: no tax on gains, upkeep based on value at the start of each year, negative 'cost' (ending ahead) needs the note to read correctly.",
    "problems": []
   },
   {
@@ -515,6 +675,38 @@
    "problems": []
   },
   {
+   "key": "web/currency-denomination-counter",
+   "name": "Currency Denomination Counter",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 5,
+    "validate": 3,
+    "inputs": 13,
+    "outputs": 8,
+    "readme": 785
+   },
+   "note": "Checked by hand: 2 x 5,000 + 3 x 1,000 + 500 + 4 x 100 + 7 Rs 10 coins = 13,970 = 'thirteen thousand nine hundred seventy'; the defaults add up to 29,635 and are short by 365 against 30,000; 1,25,000 reads 'one lakh twenty-five thousand' and 50,000,000,000 'five thousand crore'. Rupee notes and coins only (incl. the Rs 75 commemorative note); other currencies would need their own lists.",
+   "problems": []
+  },
+  {
    "key": "web/tip-calculator",
    "name": "Tip Calculator",
    "platform": "web",
@@ -611,6 +803,70 @@
    "problems": []
   },
   {
+   "key": "web/fixed-deposit-calculator",
+   "name": "Fixed Deposit Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 15,
+    "errors": 5,
+    "validate": 10,
+    "inputs": 7,
+    "outputs": 10,
+    "readme": 777
+   },
+   "note": "Checked by hand: 100,000 at 12% compounded quarterly for a year = 100,000 x 1.03^4 = 112,550.88; with 10% tax on each credit the quarter grows 2.7%, 1.027^4 -> 111,245.33; monthly payout on 1,000,000 at 12% = 10,000, 8,500 after 15% tax, 102,000 a year; 500,000 at 10% for 90 days = 12,328.77; 4 months with quarterly compounding = 103,000 then 1,030 simple = 104,030. Banks' exact day counts and rounding can differ by a few rupees; tax rate is an editable example.",
+   "problems": []
+  },
+  {
+   "key": "web/committee-rosca-planner",
+   "name": "Committee (ROSCA) Planner",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 17,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 5,
+    "outputs": 10,
+    "readme": 814
+   },
+   "note": "Checked by hand: 2 members paying 1,000 with money worth 1% a month: first turn 2,000 - (1,000 + 1,000/1.01) = +9.90, second 2,000/1.01 - 1,990.10 = -9.90; at 0% everyone breaks even and gains always sum to zero; monthly dates from 31 Jan clamp to 28 Feb and 31 Mar; fortnightly adds 14 days. Assumes everyone pays and the payout happens on the same date; does not model bidding committees or defaults.",
+   "problems": []
+  },
+  {
    "key": "web/fuel-cost-calculator",
    "name": "Fuel Cost Calculator",
    "platform": "web",
@@ -640,6 +896,70 @@
     "readme": 632
    },
    "note": "Checked defaults: 380 km x 2 / 12 km/l = 63.3 l x 265 = 16,783.33, 22.08 per km; 8 l/100 km over 200 km = 16 l.",
+   "problems": []
+  },
+  {
+   "key": "web/freelancer-rate-calculator",
+   "name": "Freelancer Rate Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 9,
+    "outputs": 15,
+    "readme": 780
+   },
+   "note": "Checked by hand: (1,200,000 + 120,000) / (48 x 25 = 1,200 hours) = 1,100 an hour and 8,800 a day; with a 10% platform fee 1,320,000 / 0.9 = 1,466,666.67 = 1,222.22 an hour (rounded up to 1,223), about 4.37 at 280 per USD; keeping 900,000 after 10% tax with 200,000 costs and a 20% margin needs 1,440,000 = 1,200 an hour over 1,200 hours. Tax rate and exchange rate are user inputs, not claims.",
+   "problems": []
+  },
+  {
+   "key": "web/stock-average-calculator",
+   "name": "Stock Average Calculator",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 20,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 7,
+    "outputs": 11,
+    "readme": 776
+   },
+   "note": "Checked by hand: 100 at 50 + 200 at 35 = 12,000 / 300 = 40 average; selling 100 at 45 realises 500 and keeps the 40 average; 200 shares at 42 are worth 8,400 (400 or 5% unrealised); to reach a 38 average buying at 30 needs (8,000 - 38 x 200) / (38 - 30) = 50 shares; defaults 84,000 / 400 = 210 and 134 shares at 190 for a 205 average. Average-cost method only (no FIFO lots), no capital gains tax.",
    "problems": []
   },
   {
@@ -835,6 +1155,38 @@
    "problems": []
   },
   {
+   "key": "web/regex-tester",
+   "name": "Regex Tester",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 7,
+    "outputs": 7,
+    "readme": 726
+   },
+   "note": "Checked by hand: (\\d{4})-(\\d{2}) on 'Due 2024-05 and 2025-12' finds index 4 and 16 with groups 2025/12; defaults find 3 dates and the third is at index 52, line 2 column 28 (line 2 starts at 25 and 27 characters precede it); x* on 'ab' gives 3 empty matches. The runtime shows plain text, so matches are marked with \u27e6 \u27e7 brackets rather than coloured highlighting (the closest honest version). JavaScript regex flavour only; a catastrophic-backtracking pattern can still freeze the page.",
+   "problems": []
+  },
+  {
    "key": "web/uuid-generator",
    "name": "UUID Generator",
    "platform": "web",
@@ -931,6 +1283,38 @@
    "problems": []
   },
   {
+   "key": "web/cron-expression-explainer",
+   "name": "Cron Expression Explainer",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 8,
+    "validate": 16,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 807
+   },
+   "note": "Checked by hand: '*/15 9-17 * * 1-5' from Friday 18 Dec 2026 16:50 (351 days after Thursday 1 Jan 2026) gives 17:00, 17:15, 17:30, 17:45 then Monday 21 Dec 09:00; '0 0 29 2 *' next runs Tuesday 29 Feb 2028; '0 12 13 * 5' follows cron's OR rule (Fri 1, Fri 8, Wed 13, Fri 15 Jan 2027); '0 0 31 2 *' never runs and says so. Standard 5-field Vixie cron only (no seconds, L, W or #); times are plain clock times without daylight-saving shifts.",
+   "problems": []
+  },
+  {
    "key": "web/color-converter",
    "name": "Color Converter",
    "platform": "web",
@@ -960,6 +1344,38 @@
     "readme": 670
    },
    "note": "Checked hsl(120,100%,50%) = #00ff00, rgba(0,0,0,.5) = #00000080, CMYK of #3554d1 = 75/60/0/18 by hand, 50% tint/shade of red = #ff8080/#800000. Added CMYK and a tints/shades table.",
+   "problems": []
+  },
+  {
+   "key": "web/text-diff-checker",
+   "name": "Text Diff Checker",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 18,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 5,
+    "outputs": 9,
+    "readme": 783
+   },
+   "note": "Checked by hand: apple/banana/cherry vs apple/blueberry/cherry/date gives -banana, +blueberry, +date with 2 unchanged lines and similarity 2 x 2 / 7 = 57.1%; the default shopping lists show Eggs 12 -> 24 as a removed and an added line, Tea removed and Rice added. Line-level diff only (no word-level highlighting, marks are - and + because the page shows plain text); very different large texts (over about 2,000 x 2,000 differing lines) are refused rather than freezing the page.",
    "problems": []
   },
   {
@@ -1120,6 +1536,70 @@
     "readme": 650
    },
    "note": "Checked 755 <-> rwxr-xr-x, 4755 = rwsr-xr-x, 1777 = rwxrwxrwt, 2640 = rw-r-S---, drwxrwsr-x = 2775, 754 = u=rwx,g=rx,o=r. Added folder wording and the u=/g=/o= form.",
+   "problems": []
+  },
+  {
+   "key": "web/semantic-version-comparator",
+   "name": "Semantic Version Comparator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 7,
+    "validate": 9,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 802
+   },
+   "note": "Checked against the semver.org section 11 example: 1.0.0-alpha < alpha.1 < alpha.beta < beta < beta.2 < beta.11 < rc.1 < 1.0.0, and sorting the reversed list restores that order; 2.10.0 > 2.9.12 (numbers, not text); build metadata ignored; 21-digit numbers compared exactly as digit strings. Version ranges (^1.2, ~1.2) are not supported.",
+   "problems": []
+  },
+  {
+   "key": "web/ip-subnet-calculator",
+   "name": "IP Subnet Calculator",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 30,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 3,
+    "outputs": 11,
+    "readme": 752
+   },
+   "note": "Checked by hand: 192.168.1.10/24 = 192.168.1.0 to .255, hosts .1-.254 (254); 10.0.0.77/27 with mask 255.255.255.224 = network 10.0.0.64, broadcast 10.0.0.95, host number 13; 172.20.5.4/12 = 172.16.0.0 to 172.31.255.255 with 2^20 - 2 = 1,048,574 hosts; /31 gives 2 hosts (RFC 3021), /32 one, /0 4,294,967,296 addresses; a /26 splits into four /28s. IPv4 only.",
    "problems": []
   },
   {
@@ -1329,28 +1809,28 @@
     "docs": 5
    },
    "review": {
-    "useful": 7,
-    "complete": 9,
+    "useful": 8,
+    "complete": 8,
     "correct": 8,
     "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 16,
+    "tests": 9,
+    "asserts": 29,
     "errors": 2,
     "validate": 3,
     "inputs": 2,
     "outputs": 13,
     "readme": 676
    },
-   "note": "Checked Flesch by hand on 'The cat sat on the mat today. It was a very happy cat.': 13 words, 2 sentences, 16 syllables, ease 96.11, grade 1.47. Added Gunning Fog, ARI and a target-audience verdict. Syllables are a heuristic.",
+   "note": "Re-audit. Rechecked 'The cat sat on the mat today. It was a very happy cat.' = 13 words, 16 syllables, ease 96.11, grade 1.47, and 'Dogs bark. Cats run quickly.' = 5 words, 6 syllables, ease 102.78 (shown clamped to 100) and grade -0.46 (shown 0.0). Syllables remain a heuristic, so scores can differ slightly from other tools; abbreviations like 'Dr.' still end a sentence.",
    "problems": []
   },
   {
    "key": "web/keyword-density-checker",
    "name": "Keyword Density Checker",
    "platform": "web",
-   "score": 92,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -1361,21 +1841,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 7,
+    "useful": 8,
     "complete": 8,
     "correct": 9,
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 9,
+    "tests": 6,
+    "asserts": 12,
     "errors": 1,
     "validate": 3,
     "inputs": 4,
     "outputs": 6,
     "readme": 680
    },
-   "note": "Checked the default article by hand: 24 words, 'solar panels' 3 times = 6/24 = 25%, 'panels' 3 = 12.5%; Urdu tokens and apostrophes kept.",
+   "note": "Re-audit. Rechecked the defaults by hand: 24 words, 'solar panels' 3 times = 3 x 2 / 24 = 25%; and '\u0939\u093f\u0928\u094d\u0926\u0940' 3 times in 6 Hindi words = 50%. Density is (times x words in the phrase) / total words; stop-word list is English only.",
    "problems": []
   },
   {
@@ -1958,7 +2438,7 @@
    "key": "web/markup-calculator",
    "name": "Markup Calculator",
    "platform": "web",
-   "score": 92,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -1969,21 +2449,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 7,
+    "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 13,
-    "errors": 3,
-    "validate": 5,
+    "tests": 8,
+    "asserts": 17,
+    "errors": 5,
+    "validate": 7,
     "inputs": 5,
     "outputs": 4,
     "readme": 625
    },
-   "note": "Checked 25% markup and 20% margin on 800 both give 1,000; 40% margin on 600 = 1,000 with 66.67% markup.",
+   "note": "Re-audit. Rechecked 800 at 25% markup = 1,000 = 20% margin, 600 at 40% margin = 1,000 (66.67% markup) and 1,500 at 30% markup = 1,950 with margin 450 / 1,950 = 23.08%. Simple conversion; no tax or discount stacking.",
    "problems": []
   },
   {
@@ -2755,6 +3235,326 @@
    "problems": []
   },
   {
+   "key": "windows/folder-compare",
+   "name": "Folder Compare",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 24,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 770
+   },
+   "note": "Checked by hand: A and B with same.txt equal, changed.txt 3 vs 4 bytes, newer.txt same bytes but A saved an hour later, Photo.JPG vs photo.jpg, only_a.txt, only_b.txt and a folder sub/ (3 + 5 bytes) only in A -> Same 2, Changed 2, Only in A 1 file + 1 folder ('2 file(s) inside', 8 B), Only in B 1, Differences 5; content mode turns newer.txt into Same (3 same, 1 changed); 2-second difference counts as same (FAT), 3 seconds does not. Limits: size-and-date mode treats a file with the same size and time but different bytes as the same (content mode catches it); FAT drives that shift times by an hour after a daylight-saving change show as 'newer' (Pakistan has no DST, but use content mode then); hidden files such as Thumbs.db are compared too. Read-only: never copies or deletes.",
+   "problems": []
+  },
+  {
+   "key": "windows/file-extension-changer",
+   "name": "File Extension Changer",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 25,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 896
+   },
+   "note": "Checked: a.jpeg, b.JPEG, c.png, notes.jpeg.txt with jpeg -> jpg renames only a.jpeg and b.JPEG; x.JPG -> x.jpg (case-only, via a temporary name) while y.jpeg is skipped because y.jpg exists and y.jpg is untouched; r.htm + r.html -> txt: second one skipped; README with 'none' -> README.txt and .gitignore left alone; backup.tar.gz -> backup.tgz; change then undo restores every name and content. Limit: it only renames, it does not convert formats (the result note says so).",
+   "problems": []
+  },
+  {
+   "key": "windows/file-splitter-and-joiner",
+   "name": "File Splitter & Joiner",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 10,
+    "validate": 20,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 968
+   },
+   "note": "Checked by hand: 2,500 bytes in 1 KB parts -> 1,024 + 1,024 + 452 bytes (.001 .002 .003); plan_split(10, 3) -> 3,3,3,1; join from any part gives byte-identical output and its SHA-256 equals hashlib's of the original; flipping one byte in .002 -> 'DOES NOT MATCH'; deleting .002 -> refused with 'a.bin.002 is missing'; 1,000 parts of 1 KB refused (max 999) and no parts left behind. Parts use the 7-Zip/HJSplit .001 naming so either tool can join them. Limits: at most 999 parts; joining without the .sha256 file says it could not check.",
+   "problems": []
+  },
+  {
+   "key": "windows/recent-files-finder",
+   "name": "Recent Files Finder",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 22,
+    "errors": 6,
+    "validate": 4,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 924
+   },
+   "note": "Checked with a fixed 'now': files 1 hour, 3 days, 10 days and 7 days + 1 second old, one dated 2 days in the future, one in .git -> last 7 days lists camera.jpg (future, flagged), report.docx '1 hour ago', budget.xlsx '3 days ago'; total 1 + 5 + 3 = 9 B; 0.5 days = last 12 hours; types 'xlsx, .PDF' over 30 days -> budget.xlsx, old.pdf. Limits: 'days' means N x 24 hours back from now, not calendar days; uses the modified date, not created.",
+   "problems": []
+  },
+  {
+   "key": "windows/file-search-by-content",
+   "name": "File Search by Content",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 21,
+    "errors": 7,
+    "validate": 7,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 940
+   },
+   "note": "Checked: 'invoice' found in a UTF-8 file (lines 1 and 3, line 3 twice), a Windows-1252 file (Caf\u00e9 invoices), a UTF-16 Notepad 'Unicode' file (line 2), an old-Mac CR file (line 2) and a subfolder log -> 5 files, 6 lines, 7 matches; the PNG skipped as binary; match case keeps 2, whole word drops 'invoices'; Urdu '\u0631\u0648\u067e\u06d2' found on line 1; regex Rs\\s*[\\d,]+ finds 'total due: Rs 5,000' on line 2. Limits: .docx/.xlsx/.pdf hold compressed text and are skipped as binary (the note says so); UTF-16 files without a BOM look binary; files over the size cap (max 500 MB) are skipped.",
+   "problems": []
+  },
+  {
+   "key": "windows/folder-tree-exporter",
+   "name": "Folder Tree Exporter",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 20,
+    "errors": 5,
+    "validate": 4,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 863
+   },
+   "note": "Checked the drawing by hand for Project/{A/{x.txt 100 B, deep/y.txt 200 B}, b.txt 10 B, Z.doc 1 B, .hidden 5 B}: folders first then files ignoring case, \u251c\u2500\u2500 \u2502 \u2514\u2500\u2500 prefixes exactly as written in the test; depth 1 -> 'A\\  (2 file(s), 1 folder(s) inside, not shown)'; sizes: root 311 B, A 300 B, with hidden 316 B; saved file is UTF-8 with BOM and CRLF so Notepad shows the lines and Urdu names; never overwrites (tree (2).txt). Limits: reads the whole tree even at a low depth so totals are right, which takes a while on a full drive; stops at 200,000 lines and 300 levels.",
+   "problems": []
+  },
+  {
+   "key": "windows/file-lister-to-csv",
+   "name": "File Lister to CSV",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 19,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 814
+   },
+   "note": "Checked: a.txt 1,536 B -> Size (KB) 1.5 and modified as the local time of the fixed timestamp; Photos/b.JPG 2,048 B -> 2.0 KB, extension jpg, folder Photos; total 1,536 + 2,048 + 10 + 100 = 3,694 B = 3.6 KB; biggest-first order 2048, 1536, 100, 10; Urdu name \u0631\u067e\u0648\u0631\u0679.pdf kept (UTF-8 BOM so Excel shows it). Limits: 'Created' is blank where the system keeps no creation time (Linux); names starting with = + - @ get a leading apostrophe so Excel does not run them as formulas; a previous 'file list.csv' in the folder is listed like any other file.",
+   "problems": []
+  },
+  {
+   "key": "windows/filename-cleaner",
+   "name": "Filename Cleaner",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 30,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 908
+   },
+   "note": "Checked by hand: 'My  Report  final .PDF' -> My_Report_final.PDF; 'Invoice - March.pdf' -> Invoice-March.pdf (not Invoice_-_March); 'x #1 & 50%.jpg' web-safe with dashes -> x-1-50.jpg; 'Caf\u00e9 Menu.docx' ASCII + lowercase -> cafe-menu.docx; Urdu names kept unless ASCII only; con.txt -> con_.txt; .env stays .env; a:b*c?\"d<e>f|g.txt -> 'a b c d e f g.txt'; '???.txt' -> file.txt; 300-char name cut to 255. Clash test: 'a  b.txt' and 'a b.txt' beside a_b.txt -> a_b_2.txt, a_b_3.txt and a_b.txt untouched; LOUD.TXT -> loud.txt (case-only rename works). Undo restores everything. Limit: cleans file names only, not folder names (said in the preview).",
+   "problems": []
+  },
+  {
+   "key": "windows/checksum-verifier",
+   "name": "Checksum Verifier",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 17,
+    "errors": 6,
+    "validate": 12,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 961
+   },
+   "note": "Checked against the published FIPS 180 / RFC 1321 vectors for 'abc': MD5 900150983cd24fb0d6963f7d28e17f72, SHA-1 a9993e36..., SHA-256 ba7816bf..., SHA-512 ddaf35a1...; empty file SHA-256 e3b0c442...b855. A pasted SHA-1 in capitals with a space in it matches and picks SHA-1 automatically; saved list 'hash *name' re-verifies OK, then MISSING and MISMATCH after deleting and changing files; BSD 'SHA1 (x) = hash' lines read; '../secret.txt' in a list is skipped. Limit: verifying a list only checks files in the list's own folder or below.",
+   "problems": []
+  },
+  {
+   "key": "windows/csv-merger",
+   "name": "CSV Merger",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 21,
+    "errors": 8,
+    "validate": 17,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 859
+   },
+   "note": "Checked by hand: jan.csv (comma, UTF-8: Ali,Lahore,500; Sara,Karachi,\"1,200\") + feb.csv (semicolon, Windows-1252, columns 'amount; name ;CITY': 750;Jos\u00e9;Multan and 500;Ali;Lahore) -> Name,City,Amount with 4 rows in that order, 1,200 kept as one value, Jos\u00e9 intact; duplicates option drops the second Ali row; 'All columns' with mar.csv adds Phone and leaves Amount blank for Zara; trailing comma accepted, pasted header line skipped, short row padded, a row with an extra value refused naming file and row. Limits: up to 500 MB per file and 1 GB in total (read into memory); output is always comma-separated.",
+   "problems": []
+  },
+  {
    "key": "windows/batch-image-resizer",
    "name": "Batch Image Resizer",
    "platform": "windows",
@@ -2967,15 +3767,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 14,
+    "tests": 6,
+    "asserts": 17,
     "errors": 4,
-    "validate": 5,
+    "validate": 6,
     "inputs": 10,
     "outputs": 3,
     "readme": 893
    },
-   "note": "Checked layout by hand: cell 100 -> gap 6, caption 20; 7 photos in 3 columns -> 324x384 px (+32 with a title); 7 photos at 4 per sheet -> sheets of 4 and 3; 5 photos at 3 per sheet -> 2-page PDF.",
+   "note": "Re-audit, checked by hand: layout for cell 100 -> gap 6, caption 20; 7 photos in 3 columns -> 324x384 (+32 with a title); 7 photos at 4 per sheet -> 4 and 3; 5 photos at 3 per sheet -> 2-page PDF; half-transparent red over white -> pink. New: a second run with subfolders on placed '3 of 3' because it picked up the first run's 'contact sheets/contact sheet 01' - now 2 of 2; a 16-bit grey PNG showed as a white square - now grey (116 of 255). Limit: PDF sheets are held in memory until saved.",
    "problems": []
   },
   {
@@ -3159,15 +3959,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 14,
+    "tests": 6,
+    "asserts": 17,
     "errors": 4,
     "validate": 5,
     "inputs": 8,
     "outputs": 3,
     "readme": 858
    },
-   "note": "Checked: 200x100 + 10 px -> 220x120; 5% of the 100 px side -> 210x110; 3% of 333 = 9.99 -> 10 px; pad to square: 200x100 + 10 px -> 220x220 with 60 px top and bottom; transparent PNG keeps its transparent middle.",
+   "note": "Re-audit, checked by hand: 200x100 + 10 px -> 220x120; 5% of 100 -> 210x110; 3% of 333 = 9.99 -> 10 px; square pad 200x100 + 10 px -> 220x220 with 60 px top and bottom. New: a 120x80 photo with orientation 6 -> 80x120 upright + 5 px -> 90x130 and the date taken 2024:05:06 07:08:09 is kept (orientation reset to 1); 16-bit grey 30000 -> 116 (was 255). Limit: animated GIFs keep only the first frame.",
    "problems": []
   },
   {
@@ -3223,15 +4023,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 15,
+    "tests": 6,
+    "asserts": 18,
     "errors": 5,
     "validate": 2,
     "inputs": 3,
     "outputs": 3,
     "readme": 710
    },
-   "note": "Checked: 100x100 red with a 25-row blue band -> #ff0000 75.0%, #0000ff 25.0%; blue logo on white -> white 96.0%, and with 'ignore white/black' #1e90ff 100%; text colour by WCAG luminance: #777777 (0.184) -> black, #757575 (0.178) -> white.",
+   "note": "Re-audit, checked by hand: 10x10 image of 50 px #336699, 30 px #ffcc00, 20 px black -> #336699 50.0%, #ffcc00 30.0%, #000000 20.0%; with 'ignore white/black' -> 62.5% and 37.5% (50/80, 30/80). Earlier checks still hold (75/25 flag, 96% white logo, WCAG text colour #777777 -> black, #757575 -> white). A 16-bit grey PNG at 30000/65535 now gives about #747474 (30000 x 255 / 65535 = 116.7). Limit: shares are measured on a 300 px thumbnail; similar shades are merged by median cut.",
    "problems": []
   },
   {
@@ -3671,15 +4471,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 8,
-    "asserts": 28,
+    "tests": 9,
+    "asserts": 32,
     "errors": 5,
     "validate": 5,
     "inputs": 3,
     "outputs": 7,
     "readme": 591
    },
-   "note": "Re-audit: checked volume 4x6x80 + 3x8x60 + 3x10x50 = 4,860 kg, last time 4,725 -> +135 kg, Epley 1RM 80 x (1 + 6/30) = 96. 62.5 kg vs 60 kg for 3x5 gives +37.5 kg. Limit: one weight per exercise line; ramping sets need one line each. In lb: 3x10x45 + 3x12x25 = 2,250 lb, 1RM 45 x (1 + 10/30) = 60.",
+   "note": "Re-audit 16 Dec: volume 4x6x80 + 3x8x60 + 3x10x50 = 1,920 + 1,440 + 1,500 = 4,860 kg vs 4,725 last time (+135); Epley 80 x (1 + 6/30) = 96. Ramping sets: warm-up 1x5x60 then 3x5x100 vs 3x5x95 now shows Same and +5 kg, volume +75 kg. Limit: one weight per line, so drop sets need a line each.",
    "problems": []
   },
   {
@@ -4023,15 +4823,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 23,
+    "tests": 6,
+    "asserts": 27,
     "errors": 5,
     "validate": 7,
     "inputs": 4,
     "outputs": 9,
     "readme": 609
    },
-   "note": "Checked 3-16 Dec: headache on 6 days, 30/6 = 5.0, worst 8 on Mon 7 Dec; first half 7.0 vs second half 3.0 = getting better; back pain 3 then 5 = worse; symptom-free 3 of 14 days; severe (7+) on 2 days. Ties in frequency go to the higher average. States clearly it is a log for the doctor, not a diagnosis, with urgent-care red flags.",
+   "note": "Re-audit 16 Dec, 14 days (3-16 Dec): headache 7, 6, 8, 4, 3, 2 = 5.0 average on 6 days; first half 7.0, second 3.0 = getting better; 11 days with symptoms = 3 symptom-free. Logging Headache 6 then 0, 0 now gives 1 day with a headache, 13 free days and an average of 2.0. Limit: a log for the doctor, not a diagnosis (stated).",
    "problems": []
   },
   {
@@ -5987,6 +6787,38 @@
    "problems": []
   },
   {
+   "key": "android/calculator-with-history",
+   "name": "Calculator with History",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 38,
+    "errors": 11,
+    "validate": 18,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 639
+   },
+   "note": "Checked by hand: 1,250 + 340 = 1,590, x 3 = 4,770, - 500 = 4,270; 12,500 / 4 = 3,125, + 17% = 3,656.25; 45 x 120 = 5,400, - 10% = 4,860; M (280) x 3 = 840; GT 4,270 + 3,656.25 + 4,860 + 840 = 13,626.25. Also 2 + 3 x 4 = 14, -2^2 = -4, 2^3^2 = 512, 2,000 + 10% = 2,200 like a pocket calculator, 1,25,000 read as 125,000. Division by zero, square roots of negatives and results over 1e15 are refused.",
+   "problems": []
+  },
+  {
    "key": "android/percentage-calculator-mobile",
    "name": "Percentage Calculator (mobile)",
    "platform": "android",
@@ -6179,10 +7011,42 @@
    "problems": []
   },
   {
-   "key": "android/multiplication-tables",
-   "name": "Multiplication Tables",
+   "key": "android/tasbeeh-counter",
+   "name": "Tasbeeh Counter",
    "platform": "android",
-   "score": 93,
+   "score": 89,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 6,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 31,
+    "errors": 8,
+    "validate": 13,
+    "inputs": 6,
+    "outputs": 10,
+    "readme": 598
+   },
+   "note": "Checked by hand: Tasbeeh-e-Fatimah 33 + 33 + 34 = 100; 45 counted = SubhanAllah done and 12 of 33 Alhamdulillah; on a 33-bead tasbih 45 = 1 round + 12 and 100 = 3 rounds + 1; daily targets: Durood 70 + 30 on 15 Dec counts as met, so all targets met 14-15 Dec = 2 days; last 7 days 300 + 300 + 133 = 733. Honest limit: the framework has no tap button, so this is not a tap counter; the user types the count from their beads or hand counter and the app shows where they are and tracks daily targets. The note says this plainly.",
+   "problems": []
+  },
+  {
+   "key": "android/flashcards-mobile",
+   "name": "Flashcards (mobile)",
+   "platform": "android",
+   "score": 91,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -6194,20 +7058,84 @@
    },
    "review": {
     "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 27,
+    "errors": 8,
+    "validate": 11,
+    "inputs": 6,
+    "outputs": 9,
+    "readme": 616
+   },
+   "note": "Checked by hand with waits 1,2,4,8,16 days: box 3 studied 12 Dec is due 16 Dec, box 5 from 5 Dec is due 21 Dec, box 2 from 15 Dec is due 17 Dec, new cards are due; after marking 1, 2, 6 right and 4 wrong, card 1 moves to box 4 (next 24 Dec), card 4 back to box 1 (17 Dec), score 3 of 4. Honest limit: the screen cannot flip cards or write back to the deck, so answers are hidden behind a 'Show answers' tick and the updated deck is copied from the result and pasted back; the help says so.",
+   "problems": []
+  },
+  {
+   "key": "android/multiplication-tables",
+   "name": "Multiplication Tables",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
     "complete": 8,
     "correct": 10,
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 11,
-    "errors": 2,
-    "validate": 4,
-    "inputs": 3,
-    "outputs": 5,
+    "tests": 6,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 8,
+    "inputs": 6,
+    "outputs": 7,
     "readme": 621
    },
-   "note": "Checked 7x10 = 70, 12x12 = 144, -3x2 = -6; quiz questions unique and multiples of the table. Added a mixed quiz across tables 2..N, the usual next step for children.",
+   "note": "Checked by hand: 7x3 = 21, 7x10 = 70, 12x12 = 144, -3x2 = -6; quiz questions are unique multiples of the table; a 5-question quiz answered with one wrong and one blank scores 3 of 4, each expected answer worked out from the question text in the test.",
+   "problems": []
+  },
+  {
+   "key": "android/math-quiz",
+   "name": "Math Quiz",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 34,
+    "errors": 7,
+    "validate": 9,
+    "inputs": 7,
+    "outputs": 9,
+    "readme": 565
+   },
+   "note": "Checked by hand: 7+8=15, 10-7=3, 7x8=56, 63/7=9; tests work each generated question out from its printed text, check subtraction never goes below zero and division is exact for every level, and score 8 of 9 with 1:30 for 9 answers = 10 s each, 4 s over a 6 s target. Honest limit: the framework has no live timer, so the user times themselves with the phone stopwatch and types the time (the field and note say so); a quiz number keeps questions fixed while answers are typed.",
    "problems": []
   },
   {
@@ -6435,6 +7363,38 @@
    "problems": []
   },
   {
+   "key": "android/quran-recitation-tracker",
+   "name": "Quran Recitation Tracker",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 37,
+    "errors": 6,
+    "validate": 11,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 636
+   },
+   "note": "Checked by hand: pages 1-162 of the 604-page Madani mushaf = 26.8%; page 163 is in Juz 9 (Juz n starts at page 20(n-1)+2, Juz 30 at 582); read today so 17 Dec to 15 Jan = 30 days for 442 pages = 15 a day; last 7 days 72 pages = 10.3 a day -> about 43 days (28 Jan 2027); a 30-page booklet read 1-20, 21-30 then 1-5 counts one khatam and 16.7%. Other mushaf sizes give approximate Juz, labelled 'about'.",
+   "problems": []
+  },
+  {
    "key": "android/chemistry-molar-mass",
    "name": "Chemistry Molar Mass",
    "platform": "android",
@@ -6470,14 +7430,14 @@
    "key": "android/physics-solver",
    "name": "Physics Solver",
    "platform": "android",
-   "score": 91,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
     "asserts": 10,
     "errors": 10,
     "validate": 10,
-    "depth": 8,
+    "depth": 10,
     "docs": 5
    },
    "review": {
@@ -6487,15 +7447,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 8,
-    "asserts": 19,
-    "errors": 6,
-    "validate": 6,
-    "inputs": 2,
+    "tests": 10,
+    "asserts": 31,
+    "errors": 8,
+    "validate": 7,
+    "inputs": 3,
     "outputs": 6,
     "readme": 594
    },
-   "note": "Checked by hand: F = 12 x 2.5 = 30 N; R = 230/23 = 10 ohm; KE 18 J with m 4 kg gives v = 3 m/s; PE 98.1 J with 2 kg gives h = 5 m; weight of 70 kg = 686.7 N; 2 A for 30 s = 60 C; T 0.02 s = 50 Hz.",
+   "note": "Checked by hand: F = 12 x 2.5 = 30 N; R = 230 / 23 = 10 ohm; KE 18 J with 4 kg gives 3 m/s; light at 3e8 m/s and 6e14 Hz has wavelength 5 x 10^-7 m; with g = 10, 70 kg weighs 700 N and 2 kg raised 5 m stores 100 J.",
    "problems": []
   },
   {
@@ -6592,6 +7552,102 @@
     "readme": 626
    },
    "note": "Checked by hand: x\u00b2 \u2212 5x + 6 has D = 1, roots 2 and 3, vertex (2.5, \u22120.25), sum 5, product 6; 2x\u00b2 \u2212 5x \u2212 3 gives \u22120.5 and 3; x\u00b2 + 2x + 5 gives \u22121 \u00b1 2i; 4x \u2212 10 = 0 gives 2.5. The stable formula keeps the small root of x\u00b2 \u2212 1e8x + 1 at 1e-8.",
+   "problems": []
+  },
+  {
+   "key": "android/family-shopping-list",
+   "name": "Family Shopping List",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 8,
+    "validate": 9,
+    "inputs": 3,
+    "outputs": 11,
+    "readme": 623
+   },
+   "note": "Checked by hand: still to buy atta 1,250 + oil 3 x 560 + milk 6 x 220 + tomatoes 2 x 120 + milk 2 x 220 + shampoo 650 = Rs 5,580 (6 items); bought eggs 360 + sugar 2 x 150 = 660; whole list 6,240 is 240 over a 6,000 budget; Bilal still buys 1,250 + 1,680 + 440 = 3,370; milk asked for twice (Sara 6, Ammi 2). Honest limit: the phone keeps one list and cannot sync between family phones; sharing is by Copy result into the family WhatsApp group, and the note says so.",
+   "problems": []
+  },
+  {
+   "key": "android/recipe-book",
+   "name": "Recipe Book",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 35,
+    "errors": 9,
+    "validate": 12,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 583
+   },
+   "note": "Checked: karahi written for 4, cooked for 6 (x 1.5): 1 kg -> 1 1/2 kg, 1/2 cup -> 3/4 cup, 1 1/2 tsp -> 2 1/4 tsp, 6 chillies -> 9. Kheer for 3 (x 1/2): 1/8 cup rice; for 4 (x 2/3): 1/6 cup shown as 0.17, 4 cardamoms -> 2 2/3. Limit: one text box holds all recipes; no photos; amounts like '2-3' are refused rather than guessed.",
+   "problems": []
+  },
+  {
+   "key": "android/meal-planner-mobile",
+   "name": "Meal Planner (mobile)",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 8,
+    "validate": 11,
+    "inputs": 4,
+    "outputs": 12,
+    "readme": 607
+   },
+   "note": "Checked: 13 of 21 meals planned; daal chawal 3 times (over a limit of 2); rice 3 x 500 g + 2 x 1 kg = 3.5 kg, chicken 1 kg + 2 x 750 g = 2.5 kg, onions 3 + 2 + 4 + 1 = 10, atta 1.5 kg, eggs 8; 600 g + 0.5 kg = 1.1 kg and 250 ml + 1 litre = 1.25 litre. Limit: three meals a day only (no separate sehri/iftar slots); amounts are per cooking, not per person.",
    "problems": []
   },
   {
@@ -6743,15 +7799,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 22,
-    "errors": 7,
+    "tests": 5,
+    "asserts": 25,
+    "errors": 8,
     "validate": 15,
     "inputs": 10,
     "outputs": 14,
     "readme": 564
    },
-   "note": "Checked by hand on 16 Dec 2026: 70 g in 2 meals = 35 g at 08:00 and 20:00; a 1.2 kg bag lasts 1200/70 = 17 days so from 1 Dec it runs out 18 Dec; 30 days cost 2,100 g = 1.75 bags x Rs 2,400 = Rs 4,200. Deworming 10 Sep + 3 months = 10 Dec (6 days late), rabies 20 Jan + 1 year = 35 days away. Honest limit: no alarms or notifications in the framework, so 'reminders' are a due/overdue list as of today, and the note says so.",
+   "note": "Re-audit 16 Dec: 70 g in 2 meals = 35 g at 08:00 and 20:00; 1.2 kg lasts 1200/70 = 17.1 days, so from 1 Dec it runs out 18 Dec; 30 days = 2,100 g = 1.75 bags x 2,400 = Rs 4,200; deworming 10 Sep + 3 months = 10 Dec (6 days late), rabies 20 Jan + 1 year = 35 days away. Limit: no alarms; the list shows what is due when opened.",
    "problems": []
   },
   {
@@ -7043,6 +8099,102 @@
    "problems": []
   },
   {
+   "key": "android/load-shedding-schedule",
+   "name": "Load Shedding Schedule",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 34,
+    "errors": 9,
+    "validate": 10,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 629
+   },
+   "note": "Checked by hand: cuts 07-08, 12-13, 16:30-18, 23:00-00:30 = 5 h off, 19 h on; at 11:15 the next cut is 45 min away and 'get ready' (30 min before) is 11:30; at 12:20 power is back at 13:00 and the next cut 16:30 is 40 min + 3 h 30 = 4 h 10 min away; at 00:10 the overnight cut ends in 20 min; longest stretch with power 00:30-07:00 = 6 h 30; a 1 h UPS is 30 min short for the 1.5 h cuts. Honest limits: the framework has no alarms or notifications, so 'reminder' is a get-ready time to read or set on the phone clock (stated in the note); one daily schedule, not a weekly rota.",
+   "problems": []
+  },
+  {
+   "key": "android/party-planner",
+   "name": "Party Planner",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 30,
+    "errors": 9,
+    "validate": 16,
+    "inputs": 7,
+    "outputs": 12,
+    "readme": 580
+   },
+   "note": "Checked by hand: coming 7 adults + 5 children (12); maybes 4 and no-reply 2; at 50% adults 7 + 5 x 0.5 = 9.5 -> 10, children 5 + 0.5 -> 6; portions 10 + 6 x 0.5 = 13 x Rs 1,500 = Rs 19,500; 'buy decorations' due 15 Dec is 1 day overdue on 16 Dec; party on Sunday 20 Dec is 4 days away. Food cost is a rough per-head guide and the note says so.",
+   "problems": []
+  },
+  {
+   "key": "android/trip-planner",
+   "name": "Trip Planner",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 27,
+    "errors": 7,
+    "validate": 12,
+    "inputs": 5,
+    "outputs": 10,
+    "readme": 568
+   },
+   "note": "Checked by hand: 22 Dec 2026 is a Tuesday, 4 days end Friday 25 Dec (3 nights); costs day 1 4,000 + 36,000 = 40,000, day 2 11,500, day 3 6,000, day 4 20,000 = Rs 77,500 / 4 people = Rs 19,375; on 23 Dec it shows day 2's plan; a 3-day plan with nothing on day 2 and two 10:00 items flags both. Honest limit: clashes are same start time only (no durations).",
+   "problems": []
+  },
+  {
    "key": "android/travel-expenses",
    "name": "Travel Expenses",
    "platform": "android",
@@ -7072,6 +8224,38 @@
     "readme": 581
    },
    "note": "Checked defaults: Murree 9,000 + 24,000 + 11,500 = 44,500 of 50,000 (5,500 left, 11,125 each for 4); Umrah 380,000 + 6,400 SAR x 75 = 860,000, 60,000 over budget, 430,000 each for 2; Hotel 339,000 / 904,500 = 37%. Foreign amounts need a rate; an unknown currency code is refused, not counted as rupees. Limit: one rate per currency, not per day.",
+   "problems": []
+  },
+  {
+   "key": "android/currency-quick-convert",
+   "name": "Currency Quick Convert",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 8,
+    "validate": 8,
+    "inputs": 7,
+    "outputs": 7,
+    "readme": 625
+   },
+   "note": "Checked by hand: 250 AED x 76.5 = 19,125 PKR, plus 4% = 765 -> 19,890 PKR, effective 79.56 per AED; the other way 10,000 PKR / 76.5 = 130.72 AED, after the charge 10,000 / 79.56 = 125.69 AED; 37.5 SAR x 74.9 = 2,808.75. Rate and card charge are inputs labelled as examples, not live rates. Differs from the existing Currency Converter by the travel card/exchange charge and the quick price table.",
    "problems": []
   },
   {
@@ -7139,6 +8323,38 @@
    "problems": []
   },
   {
+   "key": "android/hijri-calendar",
+   "name": "Hijri Calendar",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 26,
+    "errors": 8,
+    "validate": 10,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 586
+   },
+   "note": "Checked against announced dates: 1 Ramadan 1446 = 1 Mar 2025, Eid ul Fitr = 30 Mar 2025 (so Ramadan had 29 days), Eid ul Adha 1446 = 6 Jun 2025, 1 Muharram 1447 = 26 Jun 2025, 1 Ramadan 1447 = 18 Feb 2026 (48 days after 1 Jan 2026). With -1 for Pakistan: Ramadan 2 Mar, Eid 31 Mar, Eid ul Adha 7 Jun 2025, which match Ruet-e-Hilal's 2025 dates. Honest limit: Umm al-Qura is a calculated calendar; local sighting can shift a date by a day, which the adjustment and note cover.",
+   "problems": []
+  },
+  {
    "key": "android/road-trip-splitter",
    "name": "Road Trip Splitter",
    "platform": "android",
@@ -7191,15 +8407,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 15,
+    "tests": 6,
+    "asserts": 20,
     "errors": 4,
     "validate": 9,
     "inputs": 6,
     "outputs": 9,
     "readme": 609
    },
-   "note": "Checked by hand: checked 24.2 + 12.6 = 36.8 of 40 kg (3.2 left), cabin 7.5 of 7, big suitcase 1.2 over the 23 kg piece limit and the small one has 10.4 kg room, so moving 1.2 kg fixes it; 45 kg checked on a 40 kg allowance at 2,000 per kg costs 10,000.",
+   "note": "Checked by hand: checked 24.2 + 12.6 = 36.8 of 40 kg; big suitcase 1.2 over 23 kg, small has 10.4 kg room; cabin 7.5 is 0.5 over 7 and fits in the small suitcase; 26 + 22 = 48 kg is 8 over with no bag able to take the 3 kg extra; 45 kg checked at 2,000 per kg over 40 = 10,000.",
    "problems": []
   },
   {
@@ -7232,6 +8448,38 @@
     "readme": 589
    },
    "note": "Checked by hand: from 16 Dec 13:00 to 20 Dec 21:40 is 4 d 8 h 40 min; 3 h early and 45 min drive means leave 17:55, reach 18:40; online check-in opens Sat 19 Dec 21:40; a 02:15 flight with 4 h early means leaving 21:30 the night before.",
+   "problems": []
+  },
+  {
+   "key": "android/places-visited-log",
+   "name": "Places Visited Log",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 606
+   },
+   "note": "Checked by hand: 6 visits = 5 cities in 3 countries; 2026 trips Lahore and Istanbul; Lahore stars (5 + 4) / 2 = 4.5; best rated Istanbul and Skardu at 5; last trip 5 Nov to 16 Dec = 41 days; sort orders and the 'Mosque' search (Istanbul, Lahore) checked. Future dates and stars outside 1-5 are refused.",
    "problems": []
   },
   {
@@ -7331,6 +8579,38 @@
    "problems": []
   },
   {
+   "key": "android/daily-gratitude",
+   "name": "Daily Gratitude",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 28,
+    "errors": 6,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 598
+   },
+   "note": "Checked by hand: 10-16 Dec counts 3,2,3,3,3,3,2 = 19; today has 2 of 3 so the streak counts back from 15 Dec: 15,14,13,12 = 4 (11 Dec had 2); with a goal of 2 it is 7; 'Ammi' appears on 4 days, 'chai' on 3; 16 Dec is day 350 so the prompt is the first of ten; on 18 Dec the newest entry a week old is 11 Dec.",
+   "problems": []
+  },
+  {
    "key": "android/habit-breaker",
    "name": "Habit Breaker",
    "platform": "android",
@@ -7427,6 +8707,134 @@
    "problems": []
   },
   {
+   "key": "android/inventory-mobile",
+   "name": "Inventory (mobile)",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 28,
+    "errors": 9,
+    "validate": 15,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 597
+   },
+   "note": "Checked by hand on 16 Dec 2026 with a 14-day window (3-16 Dec): sugar 40-10-12+20-25 = 13, sold 37 in the window = 2.64/day, 13/2.64 = 4.9 -> 4 days left, order 37 + 15 - 13 = 39; oil 9 left, 8 days, order 16; rice out of stock, order 8 + 5 = 13. Stock value 18,865, order cost 35,610. Honest limit: the tagline's 'alerts' are the low/out-of-stock list shown when the app is opened; the framework has no notifications, and the note says so.",
+   "problems": []
+  },
+  {
+   "key": "android/sales-counter",
+   "name": "Sales Counter",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 27,
+    "errors": 8,
+    "validate": 12,
+    "inputs": 5,
+    "outputs": 10,
+    "readme": 576
+   },
+   "note": "Checked: chai 57 x 60 = 3,420 (720 online), samosa 1,200, paratha 1,760, anda paratha 2,100 online, lassi 1,080, water 420: total 9,980, online 2,820, cash 7,160; drawer 2,000 + 7,160 = 9,160, counted 9,000 = short by 160; with 500 paid out the drawer should hold 8,660. Limit: no discounts or returns per sale; adjust the quantity instead.",
+   "problems": []
+  },
+  {
+   "key": "android/expense-book",
+   "name": "Expense Book",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 32,
+    "errors": 8,
+    "validate": 11,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 571
+   },
+   "note": "Checked: December 60,000 + 23,450 + 90,000 + 2,500 + 1,800 + 3,200 + 4,500 + 2,100 = 187,550; November 177,800, so up 9,750 = 5.5%; 16 days so far = 11,722 a day; Salaries share 48.0%; Repairs 4,500 is outside the budget list; with a 5,000 transport budget, over by 700. November uses all 30 days (5,927/day). Limit: one currency, no receipts or photos.",
+   "problems": []
+  },
+  {
+   "key": "android/quotation-maker-mobile",
+   "name": "Quotation Maker (mobile)",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 8,
+    "validate": 16,
+    "inputs": 9,
+    "outputs": 6,
+    "readme": 624
+   },
+   "note": "Checked: 3 x 18,500 + 64,000 + 48 x 210 + 12,000 = 141,580; 5% = 7,079; + 2,500 delivery = 137,001 = 'one lakh thirty-seven thousand one'; with 18% tax on 134,501 = 24,210, total 161,211. Line amounts, discount and tax are rounded to whole rupees so the printed quote adds up. Words checked for 12,50,000 and 123,45,67,890 (crore/lakh system). Honest limit: the tagline promises PDF sharing, which the framework cannot do (no PDF, no share intent); the app builds the full quote as text for Copy result to paste into WhatsApp/email, and the note says so plainly.",
+   "problems": []
+  },
+  {
    "key": "android/receipt-maker",
    "name": "Receipt Maker",
    "platform": "android",
@@ -7456,6 +8864,38 @@
     "readme": 573
    },
    "note": "Checked amount in words in Pakistani style: 125,000 = One Lakh Twenty Five Thousand; 23,456,789 = Two Crore Thirty Four Lakh Fifty Six Thousand Seven Hundred Eighty Nine; 700.50 = Seven Hundred and Fifty Paisa. Balance: 200,000 - 50,000 - 125,000 = 25,000. Shares as text (no PDF).",
+   "problems": []
+  },
+  {
+   "key": "android/customer-list",
+   "name": "Customer List",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 7,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 578
+   },
+   "note": "Checked on 16 Dec: Shahid last contact 2 Sep = 28 + 31 + 30 + 16 = 105 days, Farah 28 Oct = 49, Bilal 15 Nov = 31, so 3 due at a 30-day limit. '+92 321 7654321', '0092 321...' and '3217654321' all become 0321-7654321; the same number typed two ways is flagged as a duplicate. Search 'rice saddar' finds only Haji Aslam. Limit: no call/WhatsApp button (framework has no intents); numbers can be copied.",
    "problems": []
   },
   {
@@ -7683,6 +9123,70 @@
    "problems": []
   },
   {
+   "key": "android/service-job-tracker",
+   "name": "Service Job Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 33,
+    "errors": 9,
+    "validate": 16,
+    "inputs": 3,
+    "outputs": 11,
+    "readme": 610
+   },
+   "note": "Checked on 16 Dec: ready jobs Imran 6,500 - 2,000 = 4,500 and Nasir 3,500 - 1,000 = 2,500 (collect 7,000); Nasir ready since 4 Dec = 12 days, so flagged at 7; Sadia promised 15 Dec = 1 day late; open balance 16,500, advances 6,000; Amna received 8 Dec, delivered 9 Dec = 1 day. Limit: a delivered job counts as fully paid (stated in the note); no SMS to customers.",
+   "problems": []
+  },
+  {
+   "key": "android/appointments-book",
+   "name": "Appointments Book",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 32,
+    "errors": 8,
+    "validate": 12,
+    "inputs": 5,
+    "outputs": 10,
+    "readme": 610
+   },
+   "note": "Checked 16 Dec, 10:00-20:00, 1 chair: Sara 10:00-10:45 and Hina 10:30-11:30 overlap 10:30-10:45; busy 90 + 90 + 30 + 120 = 330 min = 5 h 30 of 10 h; free 11:30-12:00, 13:30-15:00, 15:30-16:00, 18:00-20:00 (330 + 270 = 600). With 2 chairs there is no clash. Cancelling Hina frees 10:45-12:00 (75 min). Limit: no reminders or alarms; bookings must end by midnight.",
+   "problems": []
+  },
+  {
    "key": "android/tailor-measurements",
    "name": "Tailor Measurements",
    "platform": "android",
@@ -7712,6 +9216,70 @@
     "readme": 610
    },
    "note": "Checked conversions: 40 in = 101.6 cm, 42 in = 106.68 -> 106.7, 15.5 in = 39.37 -> 39.4, 102 cm = 40.16 in. Search by part of a name; a slip for one customer is ready to copy to the karigar. Values far outside usual ranges (like chest 4) are flagged as likely typos. Limit: only one set of measurements per customer, no history.",
+   "problems": []
+  },
+  {
+   "key": "android/rental-tracker",
+   "name": "Rental Tracker",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 30,
+    "errors": 8,
+    "validate": 15,
+    "inputs": 3,
+    "outputs": 10,
+    "readme": 580
+   },
+   "note": "Checked on 16 Dec: crockery 2 x 800 x 6 days = 9,600 (4 days late), generator 3,000 x 3 = 9,000 - 5,000 deposit = 4,000, shamiana 2,500 x 3 = 7,500 returned 1 day late; Akram owes 13,600, Rizwan 7,500 = 21,100; rent earned 34,100. With a 200/day/item late fine: Akram 15,400, Rizwan 7,700. Limit: rent is per whole day (minimum 1), no hourly rates.",
+   "problems": []
+  },
+  {
+   "key": "android/field-visit-log",
+   "name": "Field Visit Log",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 8,
+    "validate": 15,
+    "inputs": 6,
+    "outputs": 9,
+    "readme": 592
+   },
+   "note": "Checked 1-16 Dec: 4 visits to 3 clients, orders 45,000 + 120,000 = 165,000 on 2 of 4 visits (50%), 12 + 18 + 25 + 12 = 67 km x 15 = 1,005 claim; Hamza last visited 20 Oct = 57 days, Fazal 10 Nov = 36 days. A follow-up date in the past shows as missed. Limit: the per-km rate is an example input, not a company rate; no GPS.",
    "problems": []
   }
  ]

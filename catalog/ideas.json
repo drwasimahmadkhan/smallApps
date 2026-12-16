@@ -1,22 +1,22 @@
 {
  "summary": {
   "total": 1000,
-  "built": 241,
+  "built": 290,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 79
+    "built": 94
    },
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 33
+    "built": 43
    },
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 129
+    "built": 153
    }
   }
  },
@@ -58,7 +58,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "How much you need to retire and the monthly saving to get there",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/retirement-corpus-planner"
   },
   {
@@ -98,7 +98,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Gross to net monthly pay with deductions and allowances",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/salary-breakdown-calculator"
   },
   {
@@ -128,7 +128,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Order debts by snowball or avalanche and see the payoff date",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/debt-snowball-planner"
   },
   {
@@ -158,7 +158,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Maximum home price you can afford from income and debts",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/mortgage-affordability-calculator"
   },
   {
@@ -168,7 +168,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Total cost of renting versus buying over the years you stay",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/rent-vs-buy-comparator"
   },
   {
@@ -248,7 +248,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Count cash by note and coin to a grand total",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/currency-denomination-counter"
   },
   {
@@ -288,7 +288,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Maturity amount for a term deposit with payout options",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/fixed-deposit-calculator"
   },
   {
@@ -308,7 +308,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Payout schedule and fairness check for a rotating savings committee",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/committee-rosca-planner"
   },
   {
@@ -338,7 +338,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Hourly rate needed to hit an annual income target",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/freelancer-rate-calculator"
   },
   {
@@ -358,7 +358,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Average buy price after multiple purchases",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/stock-average-calculator"
   },
   {
@@ -598,7 +598,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Test regular expressions with live highlighted matches and groups",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/regex-tester"
   },
   {
@@ -638,7 +638,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Describe a cron schedule in plain words with next run times",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/cron-expression-explainer"
   },
   {
@@ -658,7 +658,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Compare two texts line by line with changes highlighted",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/text-diff-checker"
   },
   {
@@ -838,7 +838,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Compare versions and see which is newer",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/semantic-version-comparator"
   },
   {
@@ -1068,7 +1068,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Network, broadcast and host range from CIDR",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/ip-subnet-calculator"
   },
   {
@@ -4598,7 +4598,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Compare two folders and show differences",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/folder-compare"
   },
   {
@@ -4618,7 +4618,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Change extensions in bulk",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/file-extension-changer"
   },
   {
@@ -4628,7 +4628,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Split big files into parts and join them back",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/file-splitter-and-joiner"
   },
   {
@@ -4658,7 +4658,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Files changed in the last days",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/recent-files-finder"
   },
   {
@@ -4668,7 +4668,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Search text inside files in a folder",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/file-search-by-content"
   },
   {
@@ -4678,7 +4678,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Export a folder tree as text",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/folder-tree-exporter"
   },
   {
@@ -4688,7 +4688,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "List files with size and dates to CSV",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/file-lister-to-csv"
   },
   {
@@ -4718,7 +4718,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Remove illegal characters and spaces from names",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/filename-cleaner"
   },
   {
@@ -4768,7 +4768,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Compute and verify file hashes",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/checksum-verifier"
   },
   {
@@ -4858,7 +4858,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Combine CSV files with the same columns",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/csv-merger"
   },
   {
@@ -8678,7 +8678,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Calculator that keeps the tape",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/calculator-with-history"
   },
   {
@@ -8898,7 +8898,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Digital tasbeeh with targets",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/tasbeeh-counter"
   },
   {
@@ -8928,7 +8928,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Study decks with spaced repetition",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/flashcards-mobile"
   },
   {
@@ -8948,7 +8948,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Timed arithmetic practice",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/math-quiz"
   },
   {
@@ -9118,7 +9118,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Daily reading progress",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/quran-recitation-tracker"
   },
   {
@@ -9228,7 +9228,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Shared list for the house",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/family-shopping-list"
   },
   {
@@ -9238,7 +9238,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Save recipes with ingredients",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/recipe-book"
   },
   {
@@ -9248,7 +9248,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Weekly meals",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/meal-planner-mobile"
   },
   {
@@ -9418,7 +9418,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Outage times reminder",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/load-shedding-schedule"
   },
   {
@@ -9448,7 +9448,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Guests and tasks",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/party-planner"
   },
   {
@@ -9478,7 +9478,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Itinerary by day",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/trip-planner"
   },
   {
@@ -9508,7 +9508,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Convert while travelling",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/currency-quick-convert"
   },
   {
@@ -9608,7 +9608,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Islamic dates and events",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/hijri-calendar"
   },
   {
@@ -9658,7 +9658,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Cities visited with notes",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/places-visited-log"
   },
   {
@@ -9748,7 +9748,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Three good things",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/daily-gratitude"
   },
   {
@@ -9848,7 +9848,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Stock with low alerts",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/inventory-mobile"
   },
   {
@@ -9858,7 +9858,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Quick sales tally",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/sales-counter"
   },
   {
@@ -9868,7 +9868,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Business expenses",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/expense-book"
   },
   {
@@ -9878,7 +9878,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Share quotes as PDF",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/quotation-maker-mobile"
   },
   {
@@ -9898,7 +9898,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Contacts with notes",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/customer-list"
   },
   {
@@ -9978,7 +9978,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Repair jobs and status",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/service-job-tracker"
   },
   {
@@ -9988,7 +9988,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Bookings for salons and clinics",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/appointments-book"
   },
   {
@@ -10008,7 +10008,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Items rented out",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/rental-tracker"
   },
   {
@@ -10018,7 +10018,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Client visits with notes",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/field-visit-log"
   }
  ]

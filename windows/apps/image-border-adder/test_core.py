@@ -60,3 +60,20 @@ def test_bad_inputs(tmp_path):
     with pytest.raises(InputError, match="Colour"):
         app.compute({**base, "color": ""})
     assert core.parse_color("Cream") == (255, 253, 208)
+
+
+def test_keeps_date_taken_and_16_bit_grey(tmp_path):
+    from PIL import Image
+
+    make_test_image(tmp_path / "p.jpg", (120, 80), exif_orientation=6, taken="2024:05:06 07:08:09")
+    base = {"files": str(tmp_path / "p.jpg"), "folder": "", "recursive": False, "size": "5", "unit": "pixels",
+            "color": "black", "out": str(tmp_path / "o")}
+    app.compute(base)
+    out = Image.open(tmp_path / "o" / "p.jpg")
+    assert out.size == (80 + 10, 120 + 10)                 # turned upright, then 5 px each side
+    ex = out.getexif()
+    assert ex.get_ifd(0x8769).get(0x9003) == "2024:05:06 07:08:09" and ex.get(0x0112) == 1
+    Image.new("I;16", (20, 10), 30000).save(tmp_path / "g16.png")
+    app.compute({**base, "files": str(tmp_path / "g16.png"), "out": str(tmp_path / "g")})
+    px = Image.open(tmp_path / "g" / "g16.png").convert("RGB").getpixel((10, 10))
+    assert 115 <= px[0] <= 117  # 30000 * 255 / 65535 = 116.7, was clipped to 255 (white)

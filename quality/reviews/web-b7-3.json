@@ -1,0 +1,110 @@
+{
+ "web/retirement-corpus-planner": {
+  "useful": 9, "complete": 9, "correct": 9, "edges": 8,
+  "note": "Checked by hand: age 30 to 60 to 80 at Rs 100,000/month with no growth needs 100,000 x 12 x 20 = 24,000,000, saved as 66,666.67 a month over 360 months; with returns equal to inflation (10%) the corpus is 50,000 x 1.1^10 = 129,687.12 x 240 = 31,124,909.52 and the monthly saving 31,124,909.52 / 199.86386 = 155,730.55; a 100% yearly step-up over 2 years gives 36S = 360,000. The projection table runs to zero at the end age. Limits: one flat inflation and return assumption, no tax, no pension or lump-sum income.",
+  "fixed": ["added an optional yearly step-up of the saving (most people raise savings with salary)", "blank savings counted as 0 while unreadable text is refused"],
+  "drop": false
+ },
+ "web/salary-breakdown-calculator": {
+  "useful": 9, "complete": 9, "correct": 9, "edges": 8,
+  "note": "Checked the slab tax against the published fixed-plus-rate formulas of the example Pakistan salaried slabs (tax year 2025): 1,800,000 a year = 30,000 + 15% of 600,000 = 120,000; 5,000,000 = 700,000 + 35% of 900,000 = 1,015,000. Defaults by hand: gross 160,000, taxable 150,000/month, tax 10,000, PF 10% of basic 10,000, EOBI 370, net 139,630. Slabs are an editable labelled example, not a claim of current law; exemptions, rebates and bonus taxation are not modelled.",
+  "fixed": ["slab table must ascend and end with an open-ended slab, otherwise a friendly error", "deductions larger than gross pay are refused instead of showing a negative net"],
+  "drop": false
+ },
+ "web/debt-snowball-planner": {
+  "useful": 9, "complete": 9, "correct": 9, "edges": 9,
+  "note": "Checked by hand: 0% debts of 500 and 1,000 with 50 minimums each and 100 extra (200 a month): the small debt clears in month 4 (150+150+150+50) and everything in month 8; 1,000 at 12% paying 600 costs 10 + 4.10 = 14.10 interest over 2 months; avalanche picks the highest rate first and pays less interest than snowball on a 0% vs 24% pair. Payoff month counts the first payment month as month 1 (8 payments from January 2027 = August 2027).",
+  "fixed": ["payments that do not cover the first month's interest are refused with the amounts shown", "plans longer than 50 years are refused instead of looping"],
+  "drop": false
+ },
+ "web/mortgage-affordability-calculator": {
+  "useful": 8, "complete": 9, "correct": 9, "edges": 8,
+  "note": "Checked by hand: 28% of 100,000 = 28,000 a month, at 0% over 120 months = 3,360,000; at 12% for 240 months the standard annuity factor 90.8194 gives a 2,542,943.65 loan; with 15,000 of debts the 36% limit leaves 21,000, minus 1,000 property costs = 20,000 = 2,400,000 at 0%; a 300,000 down payment with 75% financing caps the price at 300,000 / 0.25 = 1,200,000. Rule-of-thumb estimate, labelled as such; ratios and rate are editable examples.",
+  "fixed": ["limit labels clarified as housing budgets that include property costs", "explains which of the three limits is binding"],
+  "drop": false
+ },
+ "web/rent-vs-buy-comparator": {
+  "useful": 9, "complete": 9, "correct": 8, "edges": 8,
+  "note": "Checked by hand: a 10,000,000 cash purchase with nothing changing over 5 years costs 0, renting costs 50,000 x 60 = 3,000,000; a 1,200,000 home with 20% down and a 0% loan (8,000/month) over 2 years leaves 768,000 owing and costs exactly the 2% buying + 2% selling fees (48,000) while renting costs 5,000 x 24 = 120,000; rent rising 10% gives 600,000 + 660,000 in two years. Both sides start with the same cash and invest whatever they save each month, so the comparison is fair. Limits: no tax on gains, upkeep based on value at the start of each year, negative 'cost' (ending ahead) needs the note to read correctly.",
+  "fixed": ["added 'you end up with' lines so a negative cost is easy to understand"],
+  "drop": false
+ },
+ "web/currency-denomination-counter": {
+  "useful": 9, "complete": 9, "correct": 10, "edges": 9,
+  "note": "Checked by hand: 2 x 5,000 + 3 x 1,000 + 500 + 4 x 100 + 7 Rs 10 coins = 13,970 = 'thirteen thousand nine hundred seventy'; the defaults add up to 29,635 and are short by 365 against 30,000; 1,25,000 reads 'one lakh twenty-five thousand' and 50,000,000,000 'five thousand crore'. Rupee notes and coins only (incl. the Rs 75 commemorative note); other currencies would need their own lists.",
+  "fixed": ["empty boxes count as zero but text, fractions and negative piece counts are refused"],
+  "drop": false
+ },
+ "web/fixed-deposit-calculator": {
+  "useful": 9, "complete": 9, "correct": 9, "edges": 8,
+  "note": "Checked by hand: 100,000 at 12% compounded quarterly for a year = 100,000 x 1.03^4 = 112,550.88; with 10% tax on each credit the quarter grows 2.7%, 1.027^4 -> 111,245.33; monthly payout on 1,000,000 at 12% = 10,000, 8,500 after 15% tax, 102,000 a year; 500,000 at 10% for 90 days = 12,328.77; 4 months with quarterly compounding = 103,000 then 1,030 simple = 104,030. Banks' exact day counts and rounding can differ by a few rupees; tax rate is an editable example.",
+  "fixed": ["payout yield shown as simple yield (payouts are not reinvested) instead of a compounded figure", "removed a claim about the current withholding tax rate; it is now labelled an example", "terms in days only allowed with profit at maturity, part-months refused"],
+  "drop": false
+ },
+ "web/committee-rosca-planner": {
+  "useful": 9, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand: 2 members paying 1,000 with money worth 1% a month: first turn 2,000 - (1,000 + 1,000/1.01) = +9.90, second 2,000/1.01 - 1,990.10 = -9.90; at 0% everyone breaks even and gains always sum to zero; monthly dates from 31 Jan clamp to 28 Feb and 31 Mar; fortnightly adds 14 days. Assumes everyone pays and the payout happens on the same date; does not model bidding committees or defaults.",
+  "fixed": ["replaced a filler 'money in = money out' line with the total collected", "members listed twice are summarised as holding two shares"],
+  "drop": false
+ },
+ "web/freelancer-rate-calculator": {
+  "useful": 9, "complete": 9, "correct": 9, "edges": 8,
+  "note": "Checked by hand: (1,200,000 + 120,000) / (48 x 25 = 1,200 hours) = 1,100 an hour and 8,800 a day; with a 10% platform fee 1,320,000 / 0.9 = 1,466,666.67 = 1,222.22 an hour (rounded up to 1,223), about 4.37 at 280 per USD; keeping 900,000 after 10% tax with 200,000 costs and a 20% margin needs 1,440,000 = 1,200 an hour over 1,200 hours. Tax rate and exchange rate are user inputs, not claims.",
+  "fixed": ["rounding up no longer adds a rupee when the rate is exact (float noise)", "exchange rate optional but unreadable text refused"],
+  "drop": false
+ },
+ "web/stock-average-calculator": {
+  "useful": 9, "complete": 9, "correct": 10, "edges": 9,
+  "note": "Checked by hand: 100 at 50 + 200 at 35 = 12,000 / 300 = 40 average; selling 100 at 45 realises 500 and keeps the 40 average; 200 shares at 42 are worth 8,400 (400 or 5% unrealised); to reach a 38 average buying at 30 needs (8,000 - 38 x 200) / (38 - 30) = 50 shares; defaults 84,000 / 400 = 210 and 134 shares at 190 for a 205 average. Average-cost method only (no FIFO lots), no capital gains tax.",
+  "fixed": ["default target was unreachable at the default price; changed to a reachable example", "selling more shares than held is refused", "unreachable targets explained instead of giving a negative share count"],
+  "drop": false
+ },
+ "web/regex-tester": {
+  "useful": 9, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand: (\\d{4})-(\\d{2}) on 'Due 2024-05 and 2025-12' finds index 4 and 16 with groups 2025/12; defaults find 3 dates and the third is at index 52, line 2 column 28 (line 2 starts at 25 and 27 characters precede it); x* on 'ab' gives 3 empty matches. The runtime shows plain text, so matches are marked with ⟦ ⟧ brackets rather than coloured highlighting (the closest honest version). JavaScript regex flavour only; a catastrophic-backtracking pattern can still freeze the page.",
+  "fixed": ["my own expected column for the third default match was off by one; recounted by hand", "zero-length matches handled without looping", "text length and listed matches capped"],
+  "drop": false
+ },
+ "web/cron-expression-explainer": {
+  "useful": 9, "complete": 9, "correct": 9, "edges": 9,
+  "note": "Checked by hand: '*/15 9-17 * * 1-5' from Friday 18 Dec 2026 16:50 (351 days after Thursday 1 Jan 2026) gives 17:00, 17:15, 17:30, 17:45 then Monday 21 Dec 09:00; '0 0 29 2 *' next runs Tuesday 29 Feb 2028; '0 12 13 * 5' follows cron's OR rule (Fri 1, Fri 8, Wed 13, Fri 15 Jan 2027); '0 0 31 2 *' never runs and says so. Standard 5-field Vixie cron only (no seconds, L, W or #); times are plain clock times without daylight-saving shifts.",
+  "fixed": ["'0 */2' read 'at 0 minutes past'; now 'every 2 hours, on the hour'", "month named with the day only when the weekday rule cannot make it ambiguous", "note no longer mentions a server time zone"],
+  "drop": false
+ },
+ "web/text-diff-checker": {
+  "useful": 9, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand: apple/banana/cherry vs apple/blueberry/cherry/date gives -banana, +blueberry, +date with 2 unchanged lines and similarity 2 x 2 / 7 = 57.1%; the default shopping lists show Eggs 12 -> 24 as a removed and an added line, Tea removed and Rice added. Line-level diff only (no word-level highlighting, marks are - and + because the page shows plain text); very different large texts (over about 2,000 x 2,000 differing lines) are refused rather than freezing the page.",
+  "fixed": ["a trailing newline no longer counts as an extra blank line", "common prefix and suffix trimmed before the LCS so long, similar files stay fast"],
+  "drop": false
+ },
+ "web/ip-subnet-calculator": {
+  "useful": 9, "complete": 9, "correct": 10, "edges": 9,
+  "note": "Checked by hand: 192.168.1.10/24 = 192.168.1.0 to .255, hosts .1-.254 (254); 10.0.0.77/27 with mask 255.255.255.224 = network 10.0.0.64, broadcast 10.0.0.95, host number 13; 172.20.5.4/12 = 172.16.0.0 to 172.31.255.255 with 2^20 - 2 = 1,048,574 hosts; /31 gives 2 hosts (RFC 3021), /32 one, /0 4,294,967,296 addresses; a /26 splits into four /28s. IPv4 only.",
+  "fixed": ["leading-zero octets refused (ambiguous octal)", "non-contiguous masks refused", "splits capped at 256 listed subnets"],
+  "drop": false
+ },
+ "web/semantic-version-comparator": {
+  "useful": 8, "complete": 9, "correct": 10, "edges": 9,
+  "note": "Checked against the semver.org section 11 example: 1.0.0-alpha < alpha.1 < alpha.beta < beta < beta.2 < beta.11 < rc.1 < 1.0.0, and sorting the reversed list restores that order; 2.10.0 > 2.9.12 (numbers, not text); build metadata ignored; 21-digit numbers compared exactly as digit strings. Version ranges (^1.2, ~1.2) are not supported.",
+  "fixed": ["feature text claimed 4-part versions were accepted; corrected to what relaxed mode really allows"],
+  "drop": false
+ },
+ "web/readability-score": {
+  "useful": 8, "complete": 8, "correct": 8, "edges": 8,
+  "note": "Re-audit. Rechecked 'The cat sat on the mat today. It was a very happy cat.' = 13 words, 16 syllables, ease 96.11, grade 1.47, and 'Dogs bark. Cats run quickly.' = 5 words, 6 syllables, ease 102.78 (shown clamped to 100) and grade -0.46 (shown 0.0). Syllables remain a heuristic, so scores can differ slightly from other tools; abbreviations like 'Dr.' still end a sentence.",
+  "fixed": ["'wanted', 'needed', 'boxes', 'pages', 'uses' were counted one syllable short (-ed after t/d and -es after s, x, z, c, g, h are spoken)", "a heading on its own paragraph was glued to the next sentence; blank lines now end a sentence"],
+  "drop": false
+ },
+ "web/keyword-density-checker": {
+  "useful": 8, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Re-audit. Rechecked the defaults by hand: 24 words, 'solar panels' 3 times = 3 x 2 / 24 = 25%; and 'हिन्दी' 3 times in 6 Hindi words = 50%. Density is (times x words in the phrase) / total words; stop-word list is English only.",
+  "fixed": ["words with vowel signs or diacritics (Hindi, Urdu with aerab) were split into fragments although the app claims other scripts work; combining marks now stay inside words"],
+  "drop": false
+ },
+ "web/markup-calculator": {
+  "useful": 8, "complete": 8, "correct": 9, "edges": 9,
+  "note": "Re-audit. Rechecked 800 at 25% markup = 1,000 = 20% margin, 600 at 40% margin = 1,000 (66.67% markup) and 1,500 at 30% markup = 1,950 with margin 450 / 1,950 = 23.08%. Simple conversion; no tax or discount stacking.",
+  "fixed": ["a zero cost with a percentage showed '—%' as the margin; now refused with a friendly message", "an unknown mode was silently treated as the percentage mode"],
+  "drop": false
+ }
+}
