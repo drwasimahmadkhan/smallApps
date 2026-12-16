@@ -1,7 +1,9 @@
 """Sort files in a folder into subfolders by type (Images, Documents, ...)."""
 from __future__ import annotations
 
+import os
 import shutil
+import stat
 from pathlib import Path
 
 from smallapps_win.spec import fail
@@ -21,8 +23,24 @@ TYPES = {
 }
 OTHER = "Other"
 # Downloads still in progress and system files are never moved.
-SKIP_EXT = {".crdownload", ".part", ".partial", ".download", ".tmp"}
+SKIP_EXT = {".crdownload", ".part", ".partial", ".download", ".tmp", ".opdownload", ".!ut", ".!qb", ".aria2",
+            ".crswap"}
 SKIP_NAMES = {"desktop.ini", "thumbs.db", ".ds_store"}
+
+
+def skipped(p: Path) -> bool:
+    """Files that must stay where they are: links, unfinished downloads, Windows system files and the
+    "~$name.docx" lock files Office keeps beside an open document (moving one confuses Office)."""
+    name = p.name.lower()
+    if name in SKIP_NAMES or p.suffix.lower() in SKIP_EXT or name.startswith("~$"):
+        return True
+    try:
+        st = os.lstat(p)
+    except OSError:
+        return True
+    if not stat.S_ISREG(st.st_mode) or getattr(st, "st_reparse_tag", 0):
+        return True  # a symlink, junction or other reparse point, or not a regular file
+    return bool(getattr(st, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_SYSTEM)  # Windows only; 0 elsewhere
 
 
 def category(path: Path) -> str:
@@ -47,7 +65,7 @@ def plan(folder: Path, include_other: bool = True) -> list[tuple[Path, str]]:
         fail(f"Folder not found: {folder}")
     out = []
     for p in sorted(folder.iterdir(), key=lambda x: x.name.lower()):
-        if not p.is_file() or p.is_symlink() or p.name.lower() in SKIP_NAMES or p.suffix.lower() in SKIP_EXT:
+        if skipped(p):
             continue
         cat = category(p)
         if cat == OTHER and not include_other:

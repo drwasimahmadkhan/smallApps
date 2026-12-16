@@ -21,3 +21,16 @@ test('rejects zero weight and unknown units', () => {
   assert.throws(() => spec.compute({ units: 'metric', weight: '0', height: '170', asian: true }), /greater than 0/);
   assert.throws(() => spec.compute({ units: 'stone', weight: '70', height: '170', asian: true }), /units/);
 });
+
+test('re-audit: category matches the BMI shown, imperial height limits and plain numbers only', () => {
+  // 72.13 kg at 1.70 m: 72.13 / 2.89 = 24.958, shown as 25.0, so it must read Overweight (WHO 25 to 29.9), not Healthy
+  const r = spec.compute({ units: 'metric', weight: '72.13', height: '170', inches: '0', asian: false });
+  assert.equal(r.items[0].value, '25.0');
+  assert.equal(r.items[1].value, 'Overweight');
+  // 0 ft 11 in is far too short to be an adult height
+  assert.throws(() => spec.compute({ units: 'imperial', weight: '150', height: '0', inches: '11', asian: false }), /between 1 ft 8 in and 8 ft 11 in/);
+  // 5 ft 9 in = 69 in = 1.7526 m; 154 lb = 69.853 kg; BMI 22.7
+  assert.equal(spec.compute({ units: 'imperial', weight: '154', height: '5', inches: '9', asian: false }).items[0].value, '22.7');
+  assert.throws(() => spec.compute({ units: 'metric', weight: '0x48', height: '172', asian: true }), /valid number for Weight/);
+  assert.throws(() => spec.compute({ units: 'metric', weight: '72', height: '1.72e2', asian: true }), /valid number for Height/);
+});

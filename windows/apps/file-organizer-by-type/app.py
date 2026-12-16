@@ -34,7 +34,8 @@ SPEC = {
     "tagline": "Sort a messy folder into subfolders by file type",
     "button": "Organize",
     "inputs": [
-        Input("folder", "Folder to organize", "folder", help="Only files directly in this folder are moved."),
+        Input("folder", "Folder to organize", "folder", help="Only files directly in this folder are moved. Unfinished downloads, Office "
+                                                             "lock files (~$...), links and system files stay."),
         Input("other", "Also move unknown types into 'Other'", "check", True),
         Input("apply", "Move the files", "check", False),
     ],

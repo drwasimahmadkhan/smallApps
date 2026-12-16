@@ -69,3 +69,17 @@ def test_bad_inputs(tmp_path):
         app.compute({"file": str(one), "mode": "Every N pages", "every": "1.5", "ranges": "", "out": ""})
     with pytest.raises(InputError, match="outside 1 to 1"):
         app.compute({"file": str(one), "mode": "Custom ranges", "every": "", "ranges": "1-2", "out": ""})
+
+
+def test_long_names_are_shortened_and_comma_ranges_explained(tmp_path):
+    long_stem = ("Annual report of the district education office for the session 2025 to 2026 " * 2)[:120].strip()
+    src = make_pdf(tmp_path / (long_stem + ".pdf"), ["P1", "P2", "P3"])
+    r = app.compute({"file": str(src), "mode": "Custom ranges", "every": "", "ranges": "1-2, 3",
+                     "out": str(tmp_path / "o")})
+    name = r.rows[0][0]
+    assert name.endswith("~ part 01 (p1-3).pdf") and len(name) <= 80 + len("~ part 01 (p1-3).pdf")
+    assert pdf_texts(tmp_path / "o" / name) == ["P1", "P2", "P3"]
+    assert "separated by commas" in r.note
+    r = app.compute({"file": str(src), "mode": "Custom ranges", "every": "", "ranges": "1-2; 3",
+                     "out": str(tmp_path / "o")})
+    assert r.note == "" and len(r.rows) == 2

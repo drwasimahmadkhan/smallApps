@@ -92,3 +92,57 @@ def test_bad_inputs(tmp_path):
         app.compute(base(tmp_path, max_side="big"))
     with pytest.raises(InputError, match="Choose some images"):
         app.compute(base(tmp_path, folder=""))
+
+
+def test_colour_profile_is_kept_and_cmyk_profile_is_not_put_on_rgb(tmp_path):
+    from PIL import Image, ImageCms
+
+    srgb = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+    Image.new("RGB", (64, 48), (10, 200, 30)).save(tmp_path / "p3.jpg", quality=95, icc_profile=srgb)
+    app.compute(base(tmp_path, max_side="32", strip=True))
+    out = Image.open(tmp_path / "o" / "p3.jpg")
+    assert out.info.get("icc_profile") == srgb and out.size == (32, 24)
+    app.compute(base(tmp_path, max_side="32", format="WebP"))
+    assert Image.open(tmp_path / "o" / "p3.webp").info.get("icc_profile") == srgb
+    # a profile for other colours (here a fake CMYK one) must not be attached to RGB pixels
+    fake = bytearray(srgb)
+    fake[16:20] = b"CMYK"
+    assert core._icc_for(Image.new("RGB", (1, 1)), bytes(fake)) is None
+
+
+def test_16_bit_greyscale_png_is_not_turned_white(tmp_path):
+    import numpy as np
+    from PIL import Image
+
+    noise = np.random.default_rng(1).integers(0, 65536, size=(64, 64)).astype(np.uint16)  # 16-bit grey noise
+    Image.fromarray(noise).save(tmp_path / "scan.png")
+    for fmt, name in (("Same as original", "scan.png"), ("JPG", "scan.jpg")):
+        r = app.compute(base(tmp_path, quality="70", max_side="0", format=fmt))
+        assert "kept original" not in r.rows[0][3]
+        px = np.asarray(core.to_8bit(Image.open(tmp_path / "o" / name)).convert("RGBA").convert("L"), dtype=np.float64)
+        # noise over the whole range: about half grey on average, darkest pixels near black
+        assert 100 < px.mean() < 155 and px.min() < 10, (fmt, px.mean(), px.min())
+
+
+def test_subfolders_keep_their_layout_and_skip_links_and_earlier_output(tmp_path):
+    import os
+
+    src = tmp_path / "photos"
+    (src / "2024").mkdir(parents=True)
+    (src / "compressed").mkdir()
+    noisy(src / "a.jpg", (40, 40))
+    noisy(src / "2024" / "a.jpg", (40, 40))
+    noisy(src / "compressed" / "old.jpg", (40, 40))
+    outside = tmp_path / "elsewhere"
+    outside.mkdir()
+    noisy(outside / "private.jpg", (40, 40))
+    try:
+        os.symlink(outside, src / "link", target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pass  # no symlink rights (Windows without developer mode): the rest still runs
+    r = app.compute({"files": "", "folder": str(src), "recursive": True, "quality": "60", "max_side": "0",
+                     "format": "Same as original", "strip": True, "out": ""})
+    assert sorted(row[0] for row in r.rows) == [str(Path("2024") / "a.jpg"), "a.jpg"]
+    assert (src / "compressed (2)" / "2024" / "a.jpg").exists() and (src / "compressed (2)" / "a.jpg").exists()
+    assert not (src / "compressed (2)" / "link").exists()
+    assert core.is_link(src / "link") or not (src / "link").exists()

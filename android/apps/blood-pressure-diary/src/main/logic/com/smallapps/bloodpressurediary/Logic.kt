@@ -55,7 +55,7 @@ fun buildSpec() = AppSpec(
     }
     val pulses = recent.mapNotNull { it.pulse }
     Output(
-        items = listOf("Average" to "${Math.round(s)}/${Math.round(d)}", "Category" to category(Math.round(s).toInt(), Math.round(d).toInt()), "Trend (top number)" to trend) +
+        items = listOf("Average of the last ${recent.size}" to "${Math.round(s)}/${Math.round(d)}", "Category" to category(Math.round(s).toInt(), Math.round(d).toInt()), "Trend (top number)" to trend) +
             (if (pulses.isNotEmpty()) listOf("Average pulse" to "${Math.round(pulses.average())}") else emptyList()),
         columns = listOf("Date", "Reading", "Pulse", "Category"),
         rows = all.map { listOf(it.date.toString(), "${it.sys}/${it.dia}", it.pulse?.toString() ?: "", category(it.sys, it.dia)) },

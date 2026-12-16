@@ -1,13 +1,13 @@
 """Batch Image Converter — convert images between JPG, PNG and WebP."""
 import core
-from smallapps_win.images import FILETYPES, FORMATS, collect, output_dir, run_batch
+from smallapps_win.images import FILETYPES, FORMATS, output_dir, run_batch
 from smallapps_win.spec import Input, Result, fail, number
 
 
 def compute(v: dict) -> Result:
     if v["format"] not in FORMATS:
         fail(f"Choose a format to convert to: {', '.join(FORMATS)}.")
-    paths = collect(v["files"], v["folder"], bool(v["recursive"]))
+    paths, skipped = core.collect_images(v["files"], v["folder"], bool(v["recursive"]), v["out"], core.OUT_NAMES)
     q = int(number(v["quality"], "JPG/WebP quality", integer=True, minimum=10, maximum=100))
     suffix = FORMATS[v["format"]]
     out = output_dir(v["out"], paths[0], f"converted {v['format']}")
@@ -24,6 +24,9 @@ def compute(v: dict) -> Result:
         notes.append("Transparent areas become white in JPG and BMP.")
     if any(p.suffix.lower() == ".gif" for p in paths):
         notes.append("Animated GIFs keep their first frame only.")
+    if skipped:
+        notes.append(f"{skipped} subfolder(s) were not searched: links/junctions, the output folder, or "
+                     "'converted …' folders from earlier runs.")
     return Result(items=[("Images converted", f"{ok} of {len(paths)}"), ("Folder", str(out)),
                          ("Total size before → after", f"{_size(before)} → {_size(after)}")],
                   columns=["Image", "Saved as", "Size", "File size"], rows=rows, note=" ".join(notes))

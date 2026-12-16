@@ -10,6 +10,19 @@ core = loader.load(Path(__file__).with_name("core.py"))
 app = loader.load(Path(__file__).with_name("app.py"))
 
 
+def link_folder(target, link):
+    """A Windows junction (what the apps must not follow; needs no admin rights) or, elsewhere, a symlink."""
+    import os
+    if os.name == "nt":
+        import _winapi
+        _winapi.CreateJunction(str(target), str(link))
+        return
+    try:
+        os.symlink(target, link, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("this system does not allow folder links")
+
+
 def test_sizes():
     m = core.MODES
     assert core.new_size(4000, 3000, m[0], 1920, 1080, 0, False) == (1440, 1080)
@@ -95,3 +108,45 @@ def test_note_when_small_images_not_enlarged(tmp_path):
     assert r.rows[0][2] == "40×30" and r.note.startswith("1 image(s)")
     r = app.compute({**v, "upscale": True})
     assert r.rows[0][2] == "400×300" and r.note == ""
+
+
+def _v(tmp_path, **kw):
+    v = {"files": "", "folder": str(tmp_path), "recursive": False, "mode": core.MODES[4], "width": "", "height": "",
+         "percent": "50", "upscale": False, "format": "Same as original", "quality": "90", "out": str(tmp_path / "o")}
+    v.update(kw)
+    return v
+
+
+def test_big_endian_16_bit_tiff_resized_like_little_endian(tmp_path):
+    import numpy as np
+    from PIL import Image
+
+    # left half 1028 (= 4 x 257), right half 59881 (= 233 x 257); 16x4 halved to 8x2
+    a = np.array([[1028] * 8 + [59881] * 8] * 4, dtype=np.uint16)
+    Image.frombytes("I;16B", (16, 4), a.astype(">u2").tobytes()).save(tmp_path / "be.tif")
+    Image.fromarray(a).save(tmp_path / "le.tif")
+    app.compute(_v(tmp_path))
+    be, le = Image.open(tmp_path / "o" / "be.tif"), Image.open(tmp_path / "o" / "le.tif")
+    assert be.mode == le.mode == "I;16" and be.size == (8, 2)  # before the fix: white RGB
+    assert be.get_flattened_data() == le.get_flattened_data()
+    row = be.get_flattened_data()[:8]
+    assert row[0] == 1028 and row[7] == 59881  # far from the edge between the halves nothing is mixed in
+    app.compute(_v(tmp_path, format="BMP", out=str(tmp_path / "b")))
+    px = list(Image.open(tmp_path / "b" / "be.bmp").tobytes())
+    assert px[0] == 4 and px[7] == 233  # 1028 * 255 / 65535 = 4, 59881 * 255 / 65535 = 233
+
+
+def test_recursive_skips_links_and_earlier_resized_folders(tmp_path):
+    import os
+
+    make_test_image(tmp_path / "a.jpg", (40, 40))
+    outside = tmp_path.parent / (tmp_path.name + "_other")
+    outside.mkdir()
+    make_test_image(outside / "x.jpg", (40, 40))
+    link_folder(outside, tmp_path / "shortcut")
+    v = _v(tmp_path, recursive=True, out="")
+    assert app.compute(v).items[0] == ("Images resized", "1 of 1")
+    r = app.compute(v)  # the 'resized' folder from the first run is not resized again
+    assert r.items[0] == ("Images resized", "1 of 1") and "not searched" in r.note
+    with pytest.raises(InputError, match="format"):
+        app.compute(_v(tmp_path, format="GIF"))

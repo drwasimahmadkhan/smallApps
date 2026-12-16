@@ -16,11 +16,14 @@ data class Age(val period: Period, val days: Long, val next: LocalDate, val unti
 
 fun age(birth: LocalDate, on: LocalDate): Age {
     if (on.isBefore(birth)) fail("Date of birth must be before the 'age on' date.")
+    if (ChronoUnit.YEARS.between(birth, on) > 150) fail("That is an age over 150 years. Check the year of birth.")
     val p = Period.between(birth, on)
     var next = birth.plusYears((p.years + 1).toLong())
     if (p.months == 0 && p.days == 0) next = on
     return Age(p, ChronoUnit.DAYS.between(birth, on), next, ChronoUnit.DAYS.between(on, next))
 }
+
+fun plural(n: Int, word: String) = "$n $word" + if (n == 1) "" else "s"
 
 fun buildSpec() = AppSpec(
     title = "Age Calculator (mobile)",
@@ -33,8 +36,8 @@ fun buildSpec() = AppSpec(
     val a = age(Dates.parse(v["dob"], "Date of birth"), Dates.parse(v["on"], "Age on date"))
     Output(
         items = listOf(
-            "Age" to "${a.period.years} years, ${a.period.months} months, ${a.period.days} days",
-            "Next birthday" to if (a.untilNext == 0L) "Today! Happy birthday" else "${Dates.long(a.next)} (in ${a.untilNext} days)",
+            "Age" to "${plural(a.period.years, "year")}, ${plural(a.period.months, "month")}, ${plural(a.period.days, "day")}",
+            "Next birthday" to if (a.untilNext == 0L) "Today! Happy birthday" else "${Dates.long(a.next)} (in ${plural(a.untilNext.toInt(), "day")}), turning ${a.period.years + 1}",
             "Total days" to Num.fmtSmart(a.days.toDouble()),
             "Total weeks" to Num.fmtSmart((a.days / 7).toDouble()),
             "Total months" to Num.fmtSmart((a.period.toTotalMonths()).toDouble()),

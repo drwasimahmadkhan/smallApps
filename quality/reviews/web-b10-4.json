@@ -1,0 +1,200 @@
+{
+ "web/decision-matrix": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the default by hand: weights 5/3/2, Flat A = (5x8+3x5+2x7)/10 = 6.9, Flat B = (30+27+14)/10 = 7.1, Flat C = 6.1, so B wins by 0.20. Weights are relative (doubling all changes nothing), ties share a rank. Limit: scores are typed as a comma list per criterion because the form's rows have fixed columns, so the order must follow the options list (the error says how many scores are expected).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/pros-and-cons-list": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Default checked by hand: pros 8+5+3 = 16, cons 7+4 = 11, net +5, pro share 16/27 = 59.3%, gap 18.5% of the weight, beyond the 10% close-call margin, so 'Leans yes'. 6 vs 5 (gap 9.1%) reads 'Close call'. Limit: the verdict only sums the weights the user gives; it is a thinking aid, as the note says.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/shift-schedule-planner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "7 staff, 3 shifts of 2 worked by hand: day 1 Morning Ali, Sara; Evening Bilal, Hina; Night Usman, Ayesha; Off Kamran; day 2 everyone moves one place forward (Morning Ali, Kamran; Off Ayesha). Everyone works 6 shifts (2 of each) and has 1 day off. 6 staff and 3 single shifts in week 2: A, B, F work 4 and C, D, E work 3 (21 slots). Limits: a simple forward rotation, not a solver for leave requests or skills; with exactly enough staff it warns that nobody gets a day off.",
+  "fixed": [
+   "My first week-2 test expected week 1's split; reworked the offsets by hand (A, B and F work 4 in week 2) and corrected the test; the code was right"
+  ],
+  "drop": false
+ },
+ "web/recurring-task-planner": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "January 2026 by hand: plants every 2 days from 1 Jan = 16 times (odd dates), gym every Monday from 5 Jan = 4, rent monthly from 31 Dec 2025 = 31 Jan only; total 21, busiest days 5, 19 and 31 Jan with 2 tasks. Monthly on the 31st gives 31 Jan, 28 Feb, 31 Mar, 30 Apr (no drift to the 28th), 29 Feb in 2028. Fortnightly from 2024-01-01 lands on 12 and 26 Jan 2026 (742 days = 53 fortnights).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/cgpa-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "By hand: (3.2x18 + 3.5x17 + 2.8x15) / 50 = 159.1 / 50 = 3.18 (plain average 3.17 shown for contrast); running CGPA after two semesters 117.1/35 = 3.35. Needed for 3.30 with 20 credits left: (3.3x70 - 159.1)/20 = 3.595 -> 3.60. Unreachable target shows the best possible final CGPA (3.32), an already-met target says so. Limit: rounds to 2 decimals; some universities truncate (stated in the note).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/percentage-to-cgpa-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Proportional: 3.2/4 = 80%, 75% = 3.00/4; CBSE: 8.6 x 9.5 = 81.7%, 76% = 8.00; custom 7.1 x 8 + 11 = 67.8% and back. Honest limit: there is no single official formula; Pakistani universities often use grade tables, so the app offers proportional, CBSE and a custom a x CGPA + b formula and says so. The custom defaults are labelled as example values only.",
+  "fixed": [
+   "Removed an unverified claim that 7.1 x CGPA + 11 is a particular university's formula; the custom defaults are now labelled as example values only"
+  ],
+  "drop": false
+ },
+ "web/fraction-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "By hand: 1/2 + 1/3 = 3/6 + 2/6 = 5/6 = 0.8(3); 2 1/3 - 3 1/2 = 14/6 - 21/6 = -7/6 = -1 1/6; 2/3 x 9/4 = 18/12 = 3/2; 3/4 / 1 1/2 = 1/2; 1/7 = 0.(142857). Uses BigInt so large values stay exact. Limit: two fractions at a time, no expressions.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/statistics-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Textbook set 2,4,4,4,5,5,7,9: mean 5, median 4.5, mode 4, population variance 32/8 = 4 and SD 2, sample variance 32/7 = 4.5714 and SD 2.1381. Large values (1e9+4 ... 1e9+16) keep variance 30 thanks to the two-pass sum. Limit: no quartiles (methods differ), commas separate values so thousands separators must be left out.",
+  "fixed": [
+   "Commas separate values, so 1,234 would silently become 1 and 234; the result now carries a warning when that pattern appears"
+  ],
+  "drop": false
+ },
+ "web/probability-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "49C6 = 13,983,816, 49P6 = 10,068,347,520, 49^6 = 13,841,287,201, 54C6 = 25,827,165, 52C5 = 2,598,960 (standard values). A six in 4 rolls: 1 - (5/6)^4 = 671/1296 = 51.7747%, never 48.2253%, every time 0.0772%. 1000C500 shown as about 2.7029 x 10^299 (300 digits).",
+  "fixed": [
+   "Huge counts were cut off rather than rounded in scientific form (2.7028 instead of 2.7029 x 10^299)",
+   "Combinations with repetition for n = 0, r = 0 gave 0; now 1"
+  ],
+  "drop": false
+ },
+ "web/matrix-calculator": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "By hand for A=[[1,2],[3,4]], B=[[5,6],[7,8]]: A+B=[[6,8],[10,12]], AB=[[19,22],[43,50]], det A = -2, inverse [[-2,1],[3/2,-1/2]]. det [[6,1,1],[4,-2,5],[2,8,7]] = -306; [[2,0,1],[1,3,2],[1,1,1]] has det 0 and its inverse is refused. Exact fractions throughout. Limit: up to 8 x 8; no eigenvalues.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/molar-mass-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "By hand with IUPAC abridged weights: H2O = 2x1.008 + 15.999 = 18.015; NaCl = 58.44; CO2 = 44.009; C6H12O6 = 180.156; Ca(OH)2 = 74.092; K4[Fe(CN)6] = 368.345; CuSO4.5H2O = 249.677; 36.03 g of water = 2 mol = 1.2044 x 10^24 molecules. Limits: atomic weights to about 5 significant figures (textbook precision); synthetic elements use the mass number of a long-lived isotope and are flagged; isotopes such as D and charges are not supported (charges are refused with an explanation).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/roman-numeral-converter": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 10,
+  "edges": 10,
+  "note": "2026 = MMXXVI, 1994 = MCMXCIV, 49 = XLIX, 444 = CDXLIV, 3999 = MMMCMXCIX; every number 1 to 3999 round-trips in the tests. IIII is refused with the hint that it would be 4, written IV; IC suggests XCIX. Limit: 1 to 3,999 only (no overline notation for bigger numbers), stated in the error.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/significant-figures-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "By hand: 0.004567 to 2 = 0.0046 (4.6 x 10^-3); 123456 to 3 = 123000 (1.23 x 10^5, flagged as ambiguous); 2.675 to 3 = 2.68 (a float would give 2.67); 9.996 to 3 = 10.0; 2.665 half-even = 2.66, half-up = 2.67; -45.65 = -45.7 / -45.6. Count as written: 0.00450 has 3, 1200 has 2 to 4, 1.20e3 has 3.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/ratio-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "12:18:30 simplifies by 6 to 2:3:5, 1 : 1.5 : 2.5, 20/30/50%; Rs 50,000 shared = 10,000 / 15,000 / 25,000; scaled so part 1 = 6 gives 6:9:15; 1.5 : 2.25 = 2 : 3. 100 in 1:1:1 = 33.34 + 33.33 + 33.33 (largest remainder), so shares always add to the total.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/average-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Weighted by hand: (80x20 + 90x30 + 70x50)/100 = 78, simple 240/3 = 80. Needed next value: weighted (80 x 125 - 7800)/25 = 88; simple 85 x 4 - 240 = 100. Credit-hour weights (3.0 x 3 + 4.0 x 1)/4 = 3.25 show weights need not add to 100.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/base64-encoder-decoder": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 10,
+  "note": "Re-audit. RFC 4648 vectors (f = Zg==, foobar = Zm9vYmFy) and Unicode round trips match Node's Buffer; 'AAH/' decodes to bytes 00 01 ff and is shown as hex. Limit: non-canonical trailing bits (Zh== reads as 'f') are accepted, as many decoders do.",
+  "fixed": [
+   "Wrong padding such as Zm9v= or Zg=== was silently accepted; now refused",
+   "A pasted data: URL (data:text/plain;base64,...) is decoded instead of rejected",
+   "For binary output the third result showed the length of the hex text as 'Characters'; now shows the byte count"
+  ],
+  "drop": false
+ },
+ "web/bmi-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit. 72 kg at 1.72 m = 72/2.9584 = 24.3, Overweight on the Asian cut-off (23), healthy range 54.7-68.0 kg; 5 ft 9 in and 154 lb = 69.853 kg / 1.7526^2 = 22.7. Limit: adults only (now stated); BMI ignores muscle and build.",
+  "fixed": [
+   "Category was decided on the unrounded BMI, so 24.96 showed '25.0' with 'Healthy'; now uses the BMI shown",
+   "Imperial heights such as 0 ft 11 in were accepted; now limited to 1 ft 8 in to 8 ft 11 in like the metric 50-272 cm",
+   "Hex and exponent numbers (0x48, 1.72e2) refused",
+   "Unknown units checked before any maths",
+   "Note says it is for adults"
+  ],
+  "drop": false
+ },
+ "web/break-even-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit. 350,000 / (1,200 - 700) = 700 units, 840,000 sales; (350,000 + 100,000)/500 = 900 units for the target; at 800 units profit 50,000 and margin of safety 100 units = 12.5%. 1000/7 = 142.86 rounds up to 143.",
+  "fixed": [
+   "L.num read 0x4B0 as 1200 and a typo like 7,0 as 70; now only plain numbers with thousands or lakh commas (3,50,000) are accepted",
+   "Added margin of safety at expected sales"
+  ],
+  "drop": false
+ },
+ "web/cagr-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit. 500,000 to 1,250,000 in 6 years = 2.5^(1/6) - 1 = 16.50%; 100 to 121 from 1 Jan 2021 to 1 Jan 2023 = exactly 2 years = 10.00% (was 10.01%); 1 Jan 2024 to 2 Jul 2025 = 1 + 182/365 = 1.50 years; 100 to 50 in 2 years halves every 2.0 years.",
+  "fixed": [
+   "Dates were divided by 365.2425, so two calendar years counted as 1.9987 and gave 10.01% instead of 10.00%; now whole anniversaries plus the fraction of the next year",
+   "Hex and exponent inputs (0x10, 1e1) refused; lakh commas accepted",
+   "A note says which period is used when both years and dates are filled",
+   "Added the halving time for negative CAGR"
+  ],
+  "drop": false
+ }
+}
