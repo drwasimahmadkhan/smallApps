@@ -47,3 +47,48 @@ def test_png_palette(tmp_path):
     app.compute({"files": str(tmp_path / "s.png"), "folder": "", "recursive": False, "quality": "70",
                  "max_side": "0", "format": "Same as original", "strip": True, "out": str(tmp_path / "o")})
     assert (tmp_path / "o" / "s.png").exists()
+
+
+def base(tmp_path, **kw):
+    return {"files": "", "folder": str(tmp_path), "recursive": False, "quality": "75", "max_side": "2560",
+            "format": "Same as original", "strip": True, "out": str(tmp_path / "o"), **kw}
+
+
+def test_small_image_with_size_limit_never_grows(tmp_path):
+    noisy(tmp_path / "tiny.jpg", (64, 64), quality=30)
+    r = app.compute(base(tmp_path, quality="100", strip=False))  # 64 px is under the 2560 limit
+    assert (tmp_path / "o" / "tiny.jpg").read_bytes() == (tmp_path / "tiny.jpg").read_bytes()
+    assert r.items[3] == ("Saved", "0%")
+
+
+def test_location_removed_even_if_file_does_not_shrink(tmp_path):
+    from PIL import Image
+
+    make_test_image(tmp_path / "gps.jpg", (64, 64), gps=True)
+    r = app.compute(base(tmp_path, quality="100", max_side="0", strip=True))
+    out = Image.open(tmp_path / "o" / "gps.jpg")
+    assert not out.getexif().get_ifd(0x8825)  # no GPS block left
+    assert "kept original" not in r.rows[0][3]
+
+
+def test_webp_and_totals(tmp_path):
+    from PIL import Image
+
+    noisy(tmp_path / "a.jpg", (300, 200))
+    r = app.compute(base(tmp_path, format="WebP", max_side="150", quality="50"))
+    assert Image.open(tmp_path / "o" / "a.webp").size == (150, 100)
+    before, after = (tmp_path / "a.jpg").stat().st_size, (tmp_path / "o" / "a.webp").stat().st_size
+    assert r.items[3] == ("Saved", f"{(1 - after / before) * 100:.0f}%")
+    assert r.items[0] == ("Images", "1 of 1")
+
+
+def test_bad_inputs(tmp_path):
+    noisy(tmp_path / "a.jpg", (32, 32))
+    with pytest.raises(InputError, match="Quality"):
+        app.compute(base(tmp_path, quality="0"))
+    with pytest.raises(InputError, match="at least 16"):
+        app.compute(base(tmp_path, max_side="5"))
+    with pytest.raises(InputError, match="valid number"):
+        app.compute(base(tmp_path, max_side="big"))
+    with pytest.raises(InputError, match="Choose some images"):
+        app.compute(base(tmp_path, folder=""))

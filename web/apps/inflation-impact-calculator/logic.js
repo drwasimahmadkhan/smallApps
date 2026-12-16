@@ -18,6 +18,7 @@
     compute(v) {
       const a = L.num(v.amount, 'Amount', { positive: true });
       const r = L.num(v.rate, 'Inflation', { min: -20, max: 200 });
+      if (a > 1e15) L.fail('Amount is too large; enter at most 1,000,000,000,000,000.');
       const y = L.num(v.years, 'Years', { integer: true, min: 1, max: 100 });
       const res = impact(a, r, y);
       const rows = [];
@@ -26,7 +27,8 @@
         items: [
           { label: 'Same things will cost', value: L.fmt(res.futureCost) },
           { label: 'Your ' + L.fmt(a, 0) + ' will buy what costs today', value: L.fmt(res.buyingPower) },
-          { label: 'Buying power lost', value: L.pct(res.lossPct, 1) }
+          res.lossPct >= 0 ? { label: 'Buying power lost', value: L.pct(res.lossPct, 1) } : { label: 'Buying power gained (deflation)', value: L.pct(-res.lossPct, 1) },
+          { label: 'Prices double in', value: r > 0 ? L.fmt(Math.log(2) / Math.log(1 + r / 100), 1) + ' years' : 'never (no inflation)' }
         ],
         table: { caption: 'Year by year', columns: ['Year', 'Cost of the same things', 'Value of your money today'], rows }
       };

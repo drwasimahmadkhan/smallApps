@@ -1,7 +1,26 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const app = require('./logic.js');
-test('add and remove are inverses', () => {
-  const g = app.addTax(1000, 18).gross; assert.equal(g, 1180);
-  assert.ok(Math.abs(app.removeTax(g, 18).net - 1000) < 1e-9);
+
+test('adding 18% to 1,000 gives 1,180 with 180 tax', () => {
+  const r = app.addTax(1000, 18);
+  assert.equal(r.gross, 1180); assert.equal(r.tax, 180);
+});
+test('removing 18% from 1,180 gives 1,000 (not 1,180 x 0.82)', () => {
+  const r = app.removeTax(1180, 18);
+  assert.ok(Math.abs(r.net - 1000) < 1e-9); assert.ok(Math.abs(r.tax - 180) < 1e-9);
+});
+test('compute in both directions: 17% on 2,500 and out of 2,925', () => {
+  const add = app.spec.compute({ amount: '2,500', rate: '17', mode: 'net' });
+  assert.equal(add.items[0].value, '2,925.00'); assert.equal(add.items[1].value, '425.00');
+  const rem = app.spec.compute({ amount: '2,925', rate: '17', mode: 'gross' });
+  assert.equal(rem.items[0].value, '2,500.00'); assert.equal(rem.items[1].value, '425.00');
+});
+test('zero rate and zero amount are fine', () => {
+  assert.equal(app.spec.compute({ amount: '0', rate: '18', mode: 'net' }).items[0].value, '0.00');
+  assert.equal(app.spec.compute({ amount: '99', rate: '0', mode: 'gross' }).items[1].value, '0.00');
+});
+test('rejects negative and non-numeric input', () => {
+  assert.throws(() => app.spec.compute({ amount: '-1', rate: '18', mode: 'net' }), /at least 0/);
+  assert.throws(() => app.spec.compute({ amount: '100', rate: 'gst', mode: 'net' }), /valid number/);
 });

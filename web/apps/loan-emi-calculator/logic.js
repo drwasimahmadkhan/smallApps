@@ -39,7 +39,7 @@
       { id: 'unit', label: 'Tenure unit', type: 'select', value: 'years', options: [{ value: 'years', label: 'Years' }, { value: 'months', label: 'Months' }] }
     ],
     compute(v) {
-      const P = L.num(v.amount, 'Loan amount', { positive: true });
+      const P = L.num(v.amount, 'Loan amount', { positive: true, max: 1e13 });
       const rate = L.num(v.rate, 'Interest rate', { min: 0, max: 100 });
       const t = L.num(v.tenure, 'Tenure', { positive: true });
       const months = Math.round(v.unit === 'months' ? t : t * 12);

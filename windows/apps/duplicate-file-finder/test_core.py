@@ -39,9 +39,43 @@ def test_move_keeps_one_copy(tmp_path):
     r = app.compute({"folders": str(tmp_path), "min_kb": "0", "move": True, "target": str(tmp_path / "dups")})
     assert r.items[2] == ("Extra copies", "2")
     assert len(list(tmp_path.glob("*.txt"))) == 1
-    assert len(list((tmp_path / "dups").iterdir())) == 2
+    assert len(list((tmp_path / "dups").glob("*.txt"))) == 2
 
 
 def test_missing_folder(tmp_path):
     with pytest.raises(InputError):
         core.find_duplicates([tmp_path / "nope"])
+
+
+def test_rescan_skips_duplicates_folder_and_logs_moves(tmp_path):
+    for n in ("a.txt", "bb.txt"):
+        (tmp_path / n).write_text("same")
+    base = {"folders": str(tmp_path), "min_kb": "0", "move": True, "target": ""}
+    r = app.compute(base)
+    dup = tmp_path / "_duplicates"
+    assert r.items[0] == ("Space you can free", "4 B")  # 4 bytes, one extra copy
+    assert (dup / "bb.txt").exists() and (tmp_path / "a.txt").exists()
+    log = (dup / "moved-duplicates.csv").read_text(encoding="utf-8")
+    assert str(tmp_path / "bb.txt") in log
+    r2 = app.compute(base)  # the moved copy inside _duplicates is not found again
+    assert r2.items[1] == ("Duplicate groups", "0")
+
+
+def test_wasted_space_and_min_size(tmp_path):
+    for n in ("1", "2", "3"):
+        (tmp_path / n).write_bytes(b"z" * 3000)
+    (tmp_path / "s1").write_bytes(b"q" * 100)
+    (tmp_path / "s2").write_bytes(b"q" * 100)
+    r = app.compute({"folders": str(tmp_path), "min_kb": "1", "move": False, "target": ""})
+    # only the 3000-byte group counts: 2 extra copies x 3000 = 6000 bytes = 5.9 KB
+    assert r.items == [("Space you can free", "5.9 KB"), ("Duplicate groups", "1"), ("Extra copies", "2")]
+    assert [row[1] for row in r.rows] == ["keep", "duplicate", "duplicate"]
+
+
+def test_bad_inputs(tmp_path):
+    with pytest.raises(InputError, match="at least one folder"):
+        app.compute({"folders": " ; ", "min_kb": "1", "move": False, "target": ""})
+    with pytest.raises(InputError, match="valid number"):
+        app.compute({"folders": str(tmp_path), "min_kb": "abc", "move": False, "target": ""})
+    with pytest.raises(InputError, match="at least 0"):
+        app.compute({"folders": str(tmp_path), "min_kb": "-5", "move": False, "target": ""})

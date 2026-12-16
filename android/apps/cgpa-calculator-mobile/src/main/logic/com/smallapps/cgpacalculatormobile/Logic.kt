@@ -40,13 +40,13 @@ fun buildSpec() = AppSpec(
 ) { v ->
     val c = cgpa(v["sems"] ?: "")
     val items = mutableListOf("CGPA" to Num.fmt(c.cgpa), "Total credit hours" to Num.fmtSmart(c.credits))
-    val target = Num.optional(v["target"])
+    val target = v["target"]?.takeIf { it.isNotBlank() }?.let { Num.parse(it, "Target CGPA", min = 0.0, max = 4.0) }
     if (target != null && target > 0) {
-        if (target > 4) fail("Target CGPA must be at most 4.")
         val next = Num.parse(v["next"], "Next semester credit hours", positive = true, max = 40.0)
+        items += "Best CGPA after next semester" to Num.fmt((c.cgpa * c.credits + 4.0 * next) / (c.credits + next))
         val need = neededGpa(c, next, target)
-        items += "GPA needed next semester for $target" to when {
-            need <= 0 -> "Already reached"
+        items += "GPA needed next semester for ${Num.fmtSmart(target)}" to when {
+            need <= 0 -> "Reached even with a 0 GPA"
             need > 4 -> "Not possible in one semester (needs ${Num.fmt(need)})"
             else -> Num.fmt(need)
         }

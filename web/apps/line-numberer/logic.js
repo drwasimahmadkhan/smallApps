@@ -30,10 +30,11 @@
     ],
     compute(v) {
       if (!String(v.text).trim()) L.fail('Paste some text.');
-      const o = { start: L.num(v.start, 'Start', { integer: true }), step: L.num(v.step, 'Step', { integer: true }), sep: SEPS[v.sep] || '. ', pad: v.pad, skipBlank: v.skipBlank };
+      const o = { start: L.num(v.start, 'Start', { integer: true, min: -1e9, max: 1e9 }), step: L.num(v.step, 'Step', { integer: true, min: -1e6, max: 1e6 }), sep: SEPS[v.sep] || '. ', pad: v.pad, skipBlank: v.skipBlank };
       if (o.step === 0) L.fail('Step cannot be 0.');
       const out = number(v.text, o);
-      return { items: [{ label: 'Lines', value: String(L.lines(out).length) }], text: out, filename: 'numbered.txt' };
+      const numbered = L.lines(String(v.text).replace(/\n$/, '')).filter(l => !o.skipBlank || l.trim()).length;
+      return { items: [{ label: 'Lines', value: String(L.lines(out).length) }, { label: 'Numbered', value: String(numbered) }, { label: 'Last number', value: String(o.start + (numbered - 1) * o.step) }], text: out, filename: 'numbered.txt' };
     }
   };
   return { meta, spec, number };

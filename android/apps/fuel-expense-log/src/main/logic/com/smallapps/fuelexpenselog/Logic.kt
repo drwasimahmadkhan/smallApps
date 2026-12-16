@@ -17,8 +17,8 @@ fun parseFills(text: String?): List<Fill> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size !in 3..4) fail("Line ${i + 1}: write date, odometer, litres (and price per litre).")
-        Fill(Dates.parse(p[0], "the date on line ${i + 1}"), Num.parse(p[1], "Odometer on line ${i + 1}", min = 0.0),
-            Num.parse(p[2], "Litres on line ${i + 1}", positive = true), p.getOrNull(3)?.let { Num.parse(it, "Price on line ${i + 1}", positive = true) })
+        Fill(Dates.parse(p[0], "the date on line ${i + 1}"), Num.parse(p[1], "Odometer on line ${i + 1}", min = 0.0, max = 1e7),
+            Num.parse(p[2], "Litres on line ${i + 1}", positive = true, max = 1000.0), p.getOrNull(3)?.let { Num.parse(it, "Price on line ${i + 1}", positive = true, max = 1e5) })
     }.sortedBy { it.odo }
     if (out.size < 2) fail("Add at least two fill-ups.")
     out.zipWithNext().forEach { (a, b) -> if (b.odo == a.odo) fail("Two fill-ups have the same odometer reading.") }
@@ -40,7 +40,7 @@ fun buildSpec() = AppSpec(
     val spent = f.filter { it.price != null }.sumOf { it.litres * it.price!! }
     val legCost = f.drop(1).takeIf { l -> l.all { it.price != null } }?.sumOf { it.litres * it.price!! }
     Output(
-        items = listOf("Average" to "${Num.fmt(km / litres, 1)} km/L", "Distance" to "${Num.fmtSmart(km)} km",
+        items = listOf("Average" to "${Num.fmt(km / litres, 1)} km/L (${Num.fmt(litres / km * 100, 1)} L/100 km)", "Distance" to "${Num.fmtSmart(km)} km",
             "Last fill-up" to "${Num.fmt(legs.last().third, 1)} km/L", "Total spent" to Num.fmt(spent)) +
             (if (legCost != null) listOf("Cost per km" to Num.fmt(legCost / km)) else emptyList()),
         columns = listOf("Date", "km", "Litres", "km/L"), rows = legs.map { (b, d, e) -> listOf(b.date.toString(), Num.fmtSmart(d), Num.fmtSmart(b.litres, 2), Num.fmt(e, 1)) },

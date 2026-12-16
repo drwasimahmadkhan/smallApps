@@ -19,10 +19,13 @@
       { id: 'to', label: 'Sold / valued on (optional)', type: 'date', value: '' }
     ],
     compute(v) {
-      const inv = L.num(v.invested, 'Amount invested', { positive: true });
-      const ret = L.num(v.returned, 'Value now', { min: 0 });
-      const r = roi(inv, ret, L.optionalNum(v.income, 0), L.optionalNum(v.costs, 0));
-      const items = [{ label: 'ROI', value: L.pct(r.roi * 100), highlight: true }, { label: r.gain >= 0 ? 'Profit' : 'Loss', value: L.fmt(Math.abs(r.gain)) }];
+      const opt = (x, label) => (x === undefined || x === null || String(x).trim() === '') ? 0 : L.num(x, label, { min: 0, max: 1e15 });
+      const inv = L.num(v.invested, 'Amount invested', { positive: true, max: 1e15 });
+      const ret = L.num(v.returned, 'Value now', { min: 0, max: 1e15 });
+      const r = roi(inv, ret, opt(v.income, 'Income received'), opt(v.costs, 'Extra costs'));
+      const items = [{ label: 'ROI', value: L.pct(r.roi * 100), highlight: true }, { label: r.gain >= 0 ? 'Profit' : 'Loss', value: L.fmt(Math.abs(r.gain)) },
+        { label: 'Total put in (invested + costs)', value: L.fmt(inv + opt(v.costs, 'Extra costs')) }];
+      if (!!String(v.from || '').trim() !== !!String(v.to || '').trim()) L.fail('Enter both dates for an annualized return, or leave both empty.');
       if (String(v.from || '').trim() && String(v.to || '').trim()) {
         const a = L.parseDate(v.from, 'Bought on'), b = L.parseDate(v.to, 'Sold on');
         if (b <= a) L.fail('The sale date must be after the purchase date.');

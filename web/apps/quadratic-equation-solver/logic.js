@@ -12,6 +12,7 @@
       return { kind: 'linear', roots: [-c / b], steps: ['a = 0, so this is linear: ' + f(b) + 'x + ' + f(c) + ' = 0', 'x = ' + f(-c / b)] };
     }
     const D = b * b - 4 * a * c;
+    if (!Number.isFinite(D)) L.fail('The numbers are too large to work with; scale the equation down.');
     const steps = ['Discriminant D = b² − 4ac = ' + f(b) + '² − 4×' + f(a) + '×' + f(c) + ' = ' + f(D)];
     const vertex = { x: -b / (2 * a), y: c - b * b / (4 * a) };
     if (Math.abs(D) < 1e-12) { steps.push('D = 0, so there is one repeated root: x = −b / 2a = ' + f(-b / (2 * a))); return { kind: 'double', roots: [-b / (2 * a)], D, vertex, steps }; }
@@ -35,7 +36,8 @@
       const items = r.kind === 'complex' ? [{ label: 'Roots', value: f(r.re) + ' ± ' + f(r.im) + 'i' }]
         : r.kind === 'none' ? [{ label: 'Roots', value: 'No solution' }] : r.kind === 'all' ? [{ label: 'Roots', value: 'Any x' }]
         : [{ label: r.roots.length > 1 ? 'Roots' : 'Root', value: r.roots.map(f).join(' and ') }];
-      if (r.vertex) items.push({ label: 'Vertex', value: '(' + f(r.vertex.x) + ', ' + f(r.vertex.y) + ')' });
+      if (r.vertex) items.push({ label: 'Vertex', value: '(' + f(r.vertex.x) + ', ' + f(r.vertex.y) + ')' }, { label: 'Axis of symmetry', value: 'x = ' + f(r.vertex.x) },
+        { label: 'Discriminant', value: f(r.D) }, { label: 'Opens', value: a > 0 ? 'upward (minimum at the vertex)' : 'downward (maximum at the vertex)' });
       return { items, text: r.steps.join('\n') };
     }
   };

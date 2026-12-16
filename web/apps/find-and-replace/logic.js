@@ -23,7 +23,20 @@
       let re;
       try { re = new RegExp(src, 'gu' + (o.matchCase ? '' : 'i') + (o.regex ? 'm' : '')); } catch (e) { L.fail(`"${find}" is not a valid regular expression: ${e.message}`); }
       let n = 0;
-      out = out.replace(re, (...args) => { n++; if (!o.regex) return rep; return rep.replace(/\$(\d+|&)/g, (m, g) => g === '&' ? args[0] : (args[Number(g)] === undefined || typeof args[Number(g)] !== 'string' ? '' : args[Number(g)])); });
+      out = out.replace(re, (...args) => {
+        n++;
+        if (!o.regex) return rep;
+        // args = [match, group1..groupN, offset, input, (namedGroups)]
+        const tail = typeof args[args.length - 1] === 'object' && args[args.length - 1] !== null ? 3 : 2;
+        const groups = args.slice(1, args.length - tail);
+        return rep.replace(/\$(\$|&|\d{1,2})/g, (m, g) => {
+          if (g === '$') return '$';
+          if (g === '&') return args[0];
+          const k = Number(g);
+          if (k < 1 || k > groups.length) return m; // no such group: keep "$9" as typed, like String.replace
+          return groups[k - 1] === undefined ? '' : groups[k - 1];
+        });
+      });
       counts.push([find, rep, n]);
     }
     return { text: out, counts };
@@ -37,9 +50,14 @@
       { id: 'whole', label: 'Whole words only', type: 'checkbox', value: false }
     ],
     compute(v) {
-      const r = replaceAll(v.text, parsePairs(v.pairs), v);
+      const pairs = parsePairs(v.pairs);
+      if (!pairs.length) L.fail('Add at least one pair like  old => new');
+      const r = replaceAll(v.text, pairs, v);
       const total = r.counts.reduce((a, c) => a + c[2], 0);
-      return { items: [{ label: 'Replacements', value: String(total) }], text: r.text, filename: 'replaced.txt',
+      const before = L.lines(v.text), after = L.lines(r.text);
+      const changedLines = before.length === after.length ? before.filter((l, i) => l !== after[i]).length : null;
+      return { items: [{ label: 'Replacements', value: String(total) }, { label: 'Lines changed', value: changedLines === null ? 'line count changed' : String(changedLines) }, { label: 'Characters', value: `${String(v.text).length} → ${r.text.length}` }],
+        text: r.text, filename: 'replaced.txt',
         table: { columns: ['Find', 'Replace with', 'Changes'], rows: r.counts } };
     }
   };

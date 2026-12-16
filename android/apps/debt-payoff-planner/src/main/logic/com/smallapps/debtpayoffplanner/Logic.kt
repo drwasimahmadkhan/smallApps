@@ -15,7 +15,7 @@ fun parseDebts(text: String?): List<Debt> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size != 4) fail("Line ${i + 1}: write name, balance, yearly rate %, minimum payment.")
-        Debt(p[0].ifEmpty { "Debt ${i + 1}" }, Num.parse(p[1], "Balance on line ${i + 1}", positive = true),
+        Debt(p[0].ifEmpty { "Debt ${i + 1}" }, Num.parse(p[1], "Balance on line ${i + 1}", positive = true, max = 1e11),
             Num.parse(p[2], "Rate on line ${i + 1}", min = 0.0, max = 100.0), Num.parse(p[3], "Minimum on line ${i + 1}", positive = true))
     }
     if (out.isEmpty()) fail("Add at least one debt.")
@@ -52,11 +52,11 @@ fun buildSpec() = AppSpec(
     ),
 ) { v ->
     val debts = parseDebts(v["debts"])
-    val budget = Num.parse(v["budget"], "Monthly budget", positive = true)
+    val budget = Num.parse(v["budget"], "Monthly budget", positive = true, max = 1e11)
     val r = payoff(debts, budget, v["method"] ?: "")
     val other = payoff(debts, budget, if (v["method"]?.startsWith("Avalanche") == true) "Snowball" else "Avalanche (highest rate first)")
     Output(
-        items = listOf("Debt-free in" to "${r.months / 12} years ${r.months % 12} months", "Total interest" to Num.fmt(r.interest), "Other method's interest" to Num.fmt(other.interest)),
+        items = listOf("Debt-free in" to "${r.months / 12} years ${r.months % 12} months", "Total interest" to Num.fmt(r.interest), "Total you will pay" to Num.fmt(debts.sumOf { it.balance } + r.interest), "Other method's interest" to Num.fmt(other.interest)),
         columns = listOf("Paid off", "Month"), rows = r.order.map { listOf(it.first, "${it.second}") },
         note = "Snowball gives quick wins; avalanche usually costs less interest. Interest is worked out monthly.",
     )

@@ -32,10 +32,19 @@ fun buildSpec() = AppSpec(
 ) { v ->
     val km = Num.parse(v["km"], "Distance", positive = true, max = 50000.0)
     val p = plan(km, Num.parse(v["avg"], "Average", min = 1.0, max = 100.0), Num.parse(v["tank"], "Tank size", min = 5.0, max = 500.0),
-        Num.parse(v["start"], "Start"), Num.parse(v["reserve"], "Reserve"), Num.parse(v["price"], "Price", min = 0.0))
+        Num.parse(v["start"], "Start"), Num.parse(v["reserve"], "Reserve"), Num.parse(v["price"], "Price", min = 0.0, max = 1e5))
+    val tank = Num.parse(v["tank"], "Tank size", min = 5.0, max = 500.0); val avg = Num.parse(v["avg"], "Average", min = 1.0, max = 100.0)
+    val start = Num.parse(v["start"], "Start", min = 0.0, max = 100.0); val reserve = Num.parse(v["reserve"], "Reserve", min = 0.0, max = 90.0)
+    val firstLeg = ((start - reserve) / 100 * tank).coerceAtLeast(0.0) * avg
+    val toBuy = (p.litres - (start - reserve).coerceAtLeast(0.0) / 100 * tank).coerceAtLeast(0.0)
+    val stopsAt = (0 until minOf(p.stops, 30)).map { firstLeg + it * p.stopEvery }
     Output(
         items = listOf("Fuel stops" to "${p.stops}", "Fuel needed" to "${Num.fmt(p.litres, 1)} L", "Fuel cost" to Num.fmt(p.cost, 0),
-            "Refill at least every" to "${Num.fmt(p.stopEvery, 0)} km"),
+            "Refill at least every" to "${Num.fmt(p.stopEvery, 0)} km",
+            "First fill-up by" to if (p.stops == 0) "Not needed" else if (firstLeg <= 0.0) "Before you leave" else "km ${Num.fmt(firstLeg, 0)}",
+            "Fuel to buy on the way (at least)" to "${Num.fmt(toBuy, 1)} L"),
+        columns = if (p.stops > 0) listOf("Stop", "Latest at km") else emptyList(),
+        rows = stopsAt.mapIndexed { i, k -> listOf("${i + 1}", Num.fmt(k, 0)) },
         note = "Hills, AC, traffic and heavy loads lower the average. On long empty roads, fill up when you can.",
     )
 }

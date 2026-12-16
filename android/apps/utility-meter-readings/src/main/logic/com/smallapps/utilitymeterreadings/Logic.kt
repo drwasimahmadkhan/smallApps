@@ -18,7 +18,7 @@ fun parseReadings(text: String?): List<Reading> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(Regex("""[\s,]+"""))
         if (p.size != 2) fail("Line ${i + 1}: write the date and the meter reading, like \"2026-11-01 12345\".")
-        Reading(Dates.parse(p[0], "the date on line ${i + 1}"), Num.parse(p[1], "Reading on line ${i + 1}", min = 0.0))
+        Reading(Dates.parse(p[0], "the date on line ${i + 1}"), Num.parse(p[1], "Reading on line ${i + 1}", min = 0.0, max = 1e12))
     }.sortedBy { it.date }
     if (out.size < 2) fail("Add at least two readings.")
     out.zipWithNext().forEach { (a, b) ->
@@ -38,14 +38,16 @@ fun buildSpec() = AppSpec(
     ),
 ) { v ->
     val rs = parseReadings(v["r"])
-    val price = Num.optional(v["price"])
+    val price = v["price"]?.takeIf { it.isNotBlank() }?.let { Num.parse(it, "Price per unit", min = 0.0, max = 1e6) }
     val unit = v["kind"].orEmpty().substringAfter("(").substringBefore(")")
     val periods = rs.zipWithNext().map { (a, b) -> Triple(a, b, ChronoUnit.DAYS.between(a.date, b.date)) }
     val lastRate = periods.last().let { (it.second.value - it.first.value) / it.third }
     val avgRate = (rs.last().value - rs.first().value) / ChronoUnit.DAYS.between(rs.first().date, rs.last().date)
     Output(
         items = listOf("Used since last reading" to "${Num.fmtSmart(rs.last().value - rs[rs.size - 2].value, 2)} $unit",
-            "Per day lately" to Num.fmt(lastRate, 1), "Per day overall" to Num.fmt(avgRate, 1), "30-day estimate" to "${Num.fmt(lastRate * 30, 0)} $unit") +
+            "Per day lately" to Num.fmt(lastRate, 1), "Per day overall" to Num.fmt(avgRate, 1), "30-day estimate" to "${Num.fmt(lastRate * 30, 0)} $unit",
+            "Total used" to "${Num.fmtSmart(rs.last().value - rs.first().value, 2)} $unit over ${ChronoUnit.DAYS.between(rs.first().date, rs.last().date)} days",
+            "Expected reading 30 days after the last" to Num.fmt(rs.last().value + lastRate * 30, 0)) +
             (if (price != null) listOf("30-day cost estimate" to Num.fmt(lastRate * 30 * price)) else emptyList()),
         columns = listOf("From", "To", "Days", "Used", "Per day"),
         rows = periods.map { (a, b, d) -> listOf(a.date.toString(), b.date.toString(), "$d", Num.fmtSmart(b.value - a.value, 2), Num.fmt((b.value - a.value) / d, 1)) },

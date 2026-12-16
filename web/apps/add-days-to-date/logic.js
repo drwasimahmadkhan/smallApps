@@ -29,8 +29,13 @@
     ],
     compute(v) {
       const n = L.num(v.n, 'Amount', { integer: true, min: -100000, max: 100000 });
-      const r = shift(v.date, n, v.unit, String(v.weekend).split(',').map(Number));
-      return { items: [{ label: 'Result', value: L.longDate(r) }, { label: 'Date', value: L.formatDate(r) }] };
+      const wk = String(v.weekend === undefined ? '0,6' : v.weekend).split(',').map(Number);
+      if (v.unit === 'business' && wk.some(d => !Number.isInteger(d) || d < 0 || d > 6)) L.fail('Choose the weekend days.');
+      const r = shift(v.date, n, v.unit, wk);
+      if (r.getUTCFullYear() < 1 || r.getUTCFullYear() > 9999) L.fail('The result is outside the years 1 to 9999.');
+      const start = L.parseDate(v.date, 'Date');
+      return { items: [{ label: 'Result', value: L.longDate(r) }, { label: 'Date', value: L.formatDate(r) }, { label: 'Calendar days from start', value: L.fmt(L.daysBetween(start, r), 0) },
+        { label: 'Start date was', value: L.longDate(start) }] };
     }
   };
   return { meta, spec, shift };

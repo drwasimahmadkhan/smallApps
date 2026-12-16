@@ -9,7 +9,7 @@ Combine PDFs in any order.
 ## Options
 
 - **PDF files (in order, separated by ;)** — Edit the list to change the order. Each file is added in full.
-- **Order**
+- **Order** — By file name puts part2 before part10
 - **Add a bookmark for each file**
 - **Save as (empty = merged.pdf next to the first file)**
 

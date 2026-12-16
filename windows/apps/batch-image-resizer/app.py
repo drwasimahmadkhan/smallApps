@@ -1,25 +1,42 @@
 """Batch Image Resizer — resize many images at once."""
 import core
 from smallapps_win.images import FILETYPES, FORMATS, collect, open_image, output_dir, run_batch
-from smallapps_win.spec import Input, Result, number
+from smallapps_win.spec import Input, Result, fail, number
 
 
 def compute(v: dict) -> Result:
-    paths = collect(v["files"], v["folder"], bool(v["recursive"]))
     mode = v["mode"]
+    if mode not in core.MODES:
+        fail("Choose how to resize.")
+    paths = collect(v["files"], v["folder"], bool(v["recursive"]))
     tw = int(number(v["width"], "Width", integer=True, minimum=1, maximum=20000)) if "width" in mode else 0
     th = int(number(v["height"], "Height", integer=True, minimum=1, maximum=20000)) if "height" in mode else 0
     pct = number(v["percent"], "Percent", minimum=1, maximum=1000) if mode == core.MODES[4] else 100
     q = int(number(v["quality"], "Quality", integer=True, minimum=10, maximum=100))
     out = output_dir(v["out"], paths[0], "resized")
 
+    small = []
+
     def work(p):
-        img = core.resize(open_image(p), mode, tw, th, pct, bool(v["upscale"]))
-        return img, FORMATS.get(v["format"], p.suffix.lower()), q
+        src = open_image(p)
+        img = core.resize(src, mode, tw, th, pct, bool(v["upscale"]))
+        if not v["upscale"] and img.width <= src.width and img.height <= src.height and (
+                mode != core.MODES[1] and core.new_size(src.width, src.height, mode, tw, th, pct, True)[0] > src.width
+                or mode == core.MODES[1] and (src.width < tw or src.height < th)):
+            small.append(p.name)
+        suffix = FORMATS.get(v["format"], p.suffix.lower())
+        if suffix in (".jpg", ".jpeg", ".webp", ".bmp", ".gif"):
+            img = core.to_8bit(img)
+        return img, suffix, q
 
     rows, ok = run_batch(paths, out, work)
-    return Result(items=[("Images resized", f"{ok} of {len(paths)}"), ("Folder", str(out))],
-                  columns=["Image", "Saved as", "New size", "File size"], rows=rows)
+    note = ""
+    if small:
+        note = (f"{len(small)} image(s) were smaller than the target and were not enlarged "
+                "(tick 'Allow making small images bigger' to enlarge them).")
+    return Result(items=[("Images resized", f"{ok} of {len(paths)}"), ("Skipped", str(len(paths) - ok)),
+                         ("Folder", str(out))],
+                  columns=["Image", "Saved as", "New size", "File size"], rows=rows, note=note)
 
 
 SPEC = {

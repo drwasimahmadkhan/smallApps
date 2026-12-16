@@ -13,11 +13,21 @@ class LogicTest {
         assertEquals(40.0, get("Weight", 1.0, "Maund", "Seer"), 1e-9)
         assertEquals(20.0, get("Area", 1.0, "Kanal (20 marla)", "Marla (225 sq ft)"), 1e-9)
         assertEquals(1024.0, get("Data", 1.0, "KiB", "Bytes"), 0.0)
+        assertEquals(80.0, get("Weight", 1.0, "Seer", "Tola"), 1e-9)
     }
-    @Test fun wrongUnitForCategory() { assertThrows(InputError::class.java) { convert("Length", 1.0, "Kilograms") } }
+    @Test fun temperature() {
+        assertEquals(212.0, get("Temperature", 100.0, "Celsius", "Fahrenheit"), 1e-9); assertEquals(-40.0, get("Temperature", -40.0, "Fahrenheit", "Celsius"), 1e-9)
+        assertEquals(0.0, get("Temperature", 273.15, "Kelvin", "Celsius"), 1e-9); assertEquals(37.0, get("Temperature", 98.6, "Fahrenheit", "Celsius"), 1e-9)
+    }
     @Test fun spec() {
         val s = buildSpec()
         assertTrue(s.compute(s.defaults()).items.isNotEmpty())
         assertEquals("2.204623", s.compute(mapOf("value" to "1", "from" to "Weight · Kilograms")).items.first { it.first == "Pounds" }.second)
+        assertEquals("6.214e-07", s.compute(mapOf("value" to "1", "from" to "Length · Millimetres")).items.first { it.first == "Miles" }.second)
+    }
+    @Test fun wrongInput() {
+        assertThrows(InputError::class.java) { convert("Length", 1.0, "Kilograms") }
+        assertThrows(InputError::class.java) { convert("Length", -1.0, "Metres") }
+        assertThrows(InputError::class.java) { convert("Temperature", -500.0, "Celsius") }
     }
 }

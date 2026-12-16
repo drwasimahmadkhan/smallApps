@@ -35,7 +35,7 @@ fun buildSpec() = AppSpec(
         else -> "Leaning no"
     }
     Output(
-        items = listOf("Verdict" to verdict, "Pros score" to "$p", "Cons score" to "$c"),
+        items = listOf("Verdict" to verdict, "Pros score" to "$p", "Cons score" to "$c", "Pros share of all weight" to Num.pct(p * 100.0 / (p + c), 0)),
         columns = listOf("Point", "Weight"), rows = (pros + cons).sortedByDescending { Math.abs(it.second) }.map { listOf(it.first, (if (it.second > 0) "+" else "") + it.second) },
         note = v["q"].orEmpty().ifBlank { "" }.let { if (it.isBlank()) "" else "Decision: $it" },
     )

@@ -28,12 +28,15 @@ fun buildSpec() = AppSpec(
         Field("extras", "Tolls and parking", default = "0"),
         Field("riders", "Passengers sharing", default = "3"),
         Field("driver", "Driver also pays a share", FieldType.CHECK, "true"),
+        Field("round", "Round trip (double the distance)", FieldType.CHECK, "false"),
     ),
 ) { v ->
+    val km = Num.parse(v["km"], "Distance", positive = true, max = 100_000.0) * (if (v["round"] == "true") 2 else 1)
     val s = split(
-        Num.parse(v["km"], "Distance", positive = true), Num.parse(v["avg"], "Car average", positive = true),
-        Num.parse(v["price"], "Petrol price", positive = true), Num.parse(v["extras"]?.ifBlank { "0" }, "Tolls and parking", min = 0.0),
+        km, Num.parse(v["avg"], "Car average", positive = true, max = 200.0),
+        Num.parse(v["price"], "Petrol price", positive = true, max = 1e5), Num.parse(v["extras"]?.ifBlank { "0" }, "Tolls and parking", min = 0.0, max = 1e8),
         Num.parseInt(v["riders"], "Passengers", min = 0, max = 50), v["driver"] == "true",
     )
-    Output(items = listOf("Each person pays" to Num.fmt(s.each), "Total cost" to Num.fmt(s.total), "Petrol used" to Num.fmt(s.litres) + " litres"))
+    Output(items = listOf("Each person pays" to Num.fmt(s.each), "Total cost" to Num.fmt(s.total), "Petrol used" to Num.fmt(s.litres) + " litres",
+        "Distance counted" to Num.fmtSmart(km) + " km", "Fuel cost per km" to Num.fmt(s.fuelCost / km)))
 }

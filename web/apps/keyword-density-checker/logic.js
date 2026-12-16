@@ -35,7 +35,9 @@
     compute(v) {
       const tok = tokens(v.text);
       if (tok.length < 5) L.fail('Paste at least a few sentences.');
-      const n = Number(v.size) || 1;
+      const n = Number(v.size === undefined ? 1 : v.size);
+      if (![1, 2, 3].includes(n)) L.fail('Choose single words, 2-word or 3-word phrases.');
+      if (tok.length > 1000000) L.fail('The text is too long (over 1,000,000 words).');
       const top = ngrams(tok, n, v.stop).slice(0, 25);
       const items = [{ label: 'Total words', value: String(tok.length) }, { label: 'Unique words', value: String(new Set(tok).size) }];
       let note = '';

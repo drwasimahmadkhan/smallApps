@@ -28,6 +28,8 @@ jobs:
         run: |
           python windows/tools/gen_readme.py --check
           python android/tools/apps.py check
+      - name: every built app meets the quality scorecard (QUALITY.md)
+        run: python quality/score.py --check
 
   web:
     name: Web apps (Node)

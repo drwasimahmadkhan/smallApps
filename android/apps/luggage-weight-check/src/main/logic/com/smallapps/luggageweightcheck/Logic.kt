@@ -29,24 +29,41 @@ fun buildSpec() = AppSpec(
         Field("pieces", "Checked pieces allowed (0 for any)", default = "2"),
         Field("piece", "Most per checked piece (kg, 0 for none)", default = "23"),
         Field("cabin", "Cabin allowance (kg)", default = "7"),
+        Field("fee", "Excess fee per kg (optional)", default = ""),
     ),
 ) { v ->
     val bags = parseBags(v["bags"])
     val checked = bags.filter { !it.cabin }; val hand = bags.filter { it.cabin }
-    val allow = Num.parse(v["total"], "Checked allowance", min = 0.0)
+    if (bags.size > 30) fail("Add at most 30 bags.")
+    val allow = Num.parse(v["total"], "Checked allowance", min = 0.0, max = 500.0)
     val pieces = Num.parseInt(v["pieces"], "Pieces", min = 0, max = 20)
-    val perPiece = Num.parse(v["piece"], "Most per piece", min = 0.0)
-    val cabinAllow = Num.parse(v["cabin"], "Cabin allowance", min = 0.0)
+    val perPiece = Num.parse(v["piece"], "Most per piece", min = 0.0, max = 200.0)
+    val cabinAllow = Num.parse(v["cabin"], "Cabin allowance", min = 0.0, max = 100.0)
+    val fee = v["fee"]?.takeIf { it.isNotBlank() }?.let { Num.parse(it, "Excess fee per kg", min = 0.0, max = 1e6) }
     val cw = checked.sumOf { it.kg }; val hw = hand.sumOf { it.kg }
     val problems = mutableListOf<String>()
     if (cw > allow + 1e-9) problems += "Checked bags are ${Num.fmtSmart(cw - allow, 2)} kg over."
     if (pieces > 0 && checked.size > pieces) problems += "${checked.size} checked pieces; only $pieces allowed."
     if (perPiece > 0) checked.filter { it.kg > perPiece + 1e-9 }.forEach { problems += "${it.name} is ${Num.fmtSmart(it.kg - perPiece, 2)} kg over the ${Num.fmtSmart(perPiece, 2)} kg piece limit." }
     if (hw > cabinAllow + 1e-9) problems += "Cabin bags are ${Num.fmtSmart(hw - cabinAllow, 2)} kg over."
+    // Simple fixes: move the extra from a heavy checked bag into one with room under the piece limit.
+    val tips = mutableListOf<String>()
+    if (perPiece > 0) {
+        val room = checked.associate { it.name to (perPiece - it.kg) }.toMutableMap()
+        checked.filter { it.kg > perPiece + 1e-9 }.forEach { b ->
+            val extra = b.kg - perPiece
+            val to = checked.firstOrNull { it != b && (room[it.name] ?: 0.0) >= extra - 1e-9 }
+            if (to != null) { tips += "Move ${Num.fmtSmart(extra, 2)} kg from ${b.name} to ${to.name}."; room[to.name] = room.getValue(to.name) - extra }
+        }
+    }
+    if (hw > cabinAllow + 1e-9 && cw + (hw - cabinAllow) <= allow + 1e-9 && checked.isNotEmpty()) tips += "Move ${Num.fmtSmart(hw - cabinAllow, 2)} kg from the cabin bag into a checked bag."
+    val overKg = (cw - allow).coerceAtLeast(0.0)
     Output(
         items = listOf("Verdict" to if (problems.isEmpty()) "Within limits" else "Over the limit", "Checked" to "${Num.fmtSmart(cw, 2)} of ${Num.fmtSmart(allow, 2)} kg",
-            "Room left" to "${Num.fmtSmart((allow - cw).coerceAtLeast(0.0), 2)} kg", "Cabin" to "${Num.fmtSmart(hw, 2)} of ${Num.fmtSmart(cabinAllow, 2)} kg"),
-        text = problems.joinToString("\n").ifEmpty { null },
+            "Room left" to "${Num.fmtSmart((allow - cw).coerceAtLeast(0.0), 2)} kg", "Cabin" to "${Num.fmtSmart(hw, 2)} of ${Num.fmtSmart(cabinAllow, 2)} kg",
+            "Total of all bags" to "${Num.fmtSmart(cw + hw, 2)} kg") +
+            (if (fee != null) listOf("Excess fee for checked weight" to Num.fmt(overKg * fee)) else emptyList()),
+        text = (problems + tips).joinToString("\n").ifEmpty { null },
         columns = listOf("Bag", "kg", "Type"), rows = bags.map { listOf(it.name, Num.fmtSmart(it.kg, 2), if (it.cabin) "Cabin" else "Checked") },
         note = "Allowances differ by airline, route and fare. Check the baggage line on your e-ticket, and weigh with a little margin.",
     )

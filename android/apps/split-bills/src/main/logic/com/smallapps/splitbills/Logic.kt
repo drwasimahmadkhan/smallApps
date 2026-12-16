@@ -16,7 +16,7 @@ fun parseExpenses(text: String?, people: List<String>): List<Expense> {
         val m = re.matchEntire(line) ?: fail("Line ${i + 1}: write it like \"Ali paid 3000 for dinner\".")
         val payer = find(people, m.groupValues[1], i)
         val among = m.groupValues[3].takeIf { it.isNotBlank() }?.split(",")?.map { find(people, it, i) }?.distinct() ?: people
-        Expense(payer, Num.parse(m.groupValues[2], "Amount on line ${i + 1}", positive = true), among)
+        Expense(payer, Num.parse(m.groupValues[2], "Amount on line ${i + 1}", positive = true, max = 1e10), among)
     }
     if (out.isEmpty()) fail("Add at least one expense.")
     return out
@@ -56,7 +56,8 @@ fun buildSpec() = AppSpec(
     val exp = parseExpenses(v["exp"], people)
     val (net, moves) = settle(people, exp)
     Output(
-        items = listOf("Total spent" to Num.fmt(exp.sumOf { it.amount }), "Transfers needed" to "${moves.size}"),
+        items = listOf("Total spent" to Num.fmt(exp.sumOf { it.amount }), "Transfers needed" to "${moves.size}",
+            "Biggest payer" to exp.groupBy { it.payer }.mapValues { (_, l) -> l.sumOf { it.amount } }.maxBy { it.value }.let { "${it.key} (${Num.fmt(it.value)})" }),
         columns = listOf("Who pays", "To", "Amount"), rows = moves.map { listOf(it.first, it.second, Num.fmt(it.third)) },
         text = people.joinToString("\n") { p -> val n = net[p]!!; "$p: " + if (n >= 0) "gets back ${Num.fmt(n)}" else "owes ${Num.fmt(-n)}" },
     )

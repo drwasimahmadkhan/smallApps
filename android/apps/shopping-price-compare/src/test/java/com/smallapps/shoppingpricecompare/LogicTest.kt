@@ -7,7 +7,23 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LogicTest {
-    @Test fun multipack() = assertEquals(1200.0, parseOffers("A, 100, 3x400\nB, 1, 1")[0].qty, 1e-9)
-    @Test fun best() { val s = buildSpec(); val o = s.compute(s.defaults()); assertEquals("Large pack", o.items[0].second); assertEquals("420.00", o.items[1].second) }
-    @Test fun needsTwo() { assertThrows(InputError::class.java) { parseOffers("A, 100, 1") } }
+    private val spec = buildSpec()
+    @Test fun multipack() { assertEquals(1200.0, parseOffers("A, 100, 3x400\nB, 1, 1")[0].qty, 1e-9); assertEquals(1500.0, parseSize("1.5kg", 1.0, "s"), 1e-9) }
+    @Test fun best() {
+        // 180/400 g = 450/kg, 420/1000 g = 420/kg, 520/1200 g = 433.33/kg; best saves 1 - 420/450 = 6.7%.
+        val o = spec.compute(spec.defaults())
+        assertEquals("Large pack", o.items[0].second); assertEquals("420.00", o.items[1].second); assertEquals("7%", o.items[2].second)
+        assertEquals(listOf("Multi-pack", "433.33", "+3%"), o.rows[1]); assertEquals(listOf("Small pack", "450.00", "+7%"), o.rows[2])
+    }
+    @Test fun mixedUnits() {
+        // 450 for 1.5 kg = 300/kg beats 160 for 500 g = 320/kg.
+        val o = spec.compute(mapOf("items" to "Rice A, 450, 1.5kg\nRice B, 160, 500g", "unit" to "g / ml")); assertEquals("Rice A", o.items[0].second); assertEquals("300.00", o.items[1].second)
+        assertEquals("320.00", spec.compute(mapOf("items" to "A, 300, 1\nB, 160, 500g", "unit" to "kg / litre")).rows[1][1])
+    }
+    @Test fun pieces() { val o = spec.compute(mapOf("items" to "Eggs 12, 420, 12\nEggs 30, 990, 30", "unit" to "pieces")); assertEquals("Eggs 30", o.items[0].second); assertEquals("33.00", o.items[1].second) }
+    @Test fun bad() {
+        assertThrows(InputError::class.java) { parseOffers("A, 100, 1") }
+        assertThrows(InputError::class.java) { parseOffers("A, 100, 0\nB, 5, 1") }
+        assertThrows(InputError::class.java) { parseOffers("A, 100, big\nB, 5, 1") }
+    }
 }

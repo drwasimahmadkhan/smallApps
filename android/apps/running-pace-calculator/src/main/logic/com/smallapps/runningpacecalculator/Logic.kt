@@ -10,10 +10,11 @@ import com.smallapps.common.fail
 fun parseTime(s: String?, label: String): Double {
     val t = s?.trim() ?: ""
     if (!Regex("""^\d+(:\d{1,2}){0,2}$""").matches(t)) fail("Enter $label as h:mm:ss or mm:ss.")
-    val p = t.split(":").map { it.toInt() }
+    val p = t.split(":").map { it.toIntOrNull()?.takeIf { n -> n <= 100_000 } ?: fail("$label is too long.") }
     if (p.drop(1).any { it >= 60 }) fail("Minutes and seconds in $label must be below 60.")
     val sec = when (p.size) { 3 -> p[0] * 3600 + p[1] * 60 + p[2]; 2 -> p[0] * 60 + p[1]; else -> p[0] * 60 }
     if (sec <= 0) fail("$label must be more than zero.")
+    if (sec > 1_000_000) fail("$label is too long.")
     return sec.toDouble()
 }
 

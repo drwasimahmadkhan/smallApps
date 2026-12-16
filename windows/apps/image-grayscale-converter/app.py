@@ -1,16 +1,24 @@
 """Image Grayscale Converter — convert photos to black and white."""
 import core
 from smallapps_win.images import FILETYPES, collect, output_dir, run_batch
-from smallapps_win.spec import Input, Result, number
+from smallapps_win.spec import Input, Result, fail, number
 
 
 def compute(v: dict) -> Result:
+    style = v["style"]
+    if style not in core.STYLES:
+        fail("Choose a style.")
+    t = 128
+    if style == core.STYLES[1]:
+        t = int(number(v["threshold"], "Threshold", integer=True, minimum=1, maximum=254))
+    auto = bool(v.get("auto", False))
     paths = collect(v["files"], v["folder"], bool(v["recursive"]))
-    t = int(number(v["threshold"], "Threshold", integer=True, minimum=1, maximum=254))
-    out = output_dir(v["out"], paths[0], v["style"].split(" (")[0].lower())
-    rows, ok = run_batch(paths, out, lambda p: (core.convert(p, v["style"], t), p.suffix.lower(), 92))
-    return Result(items=[("Images converted", f"{ok} of {len(paths)}"), ("Folder", str(out))],
-                  columns=["Image", "Saved as", "Size", "File size"], rows=rows)
+    out = output_dir(v["out"], paths[0], style.split(" (")[0].lower())
+    rows, ok = run_batch(paths, out, lambda p: (core.convert(p, style, t, auto), p.suffix.lower(), 92))
+    return Result(items=[("Images converted", f"{ok} of {len(paths)}"), ("Skipped", str(len(paths) - ok)),
+                         ("Folder", str(out))],
+                  columns=["Image", "Saved as", "Size", "File size"], rows=rows,
+                  note="Your originals are unchanged.")
 
 
 SPEC = {
@@ -23,7 +31,9 @@ SPEC = {
         Input("folder", "Or a folder of images", "folder"),
         Input("recursive", "Include subfolders", "check", value=False),
         Input("style", "Style", "select", value=core.STYLES[0], options=core.STYLES),
-        Input("threshold", "Black and white threshold (1-254, for scans)", value="128"),
+        Input("threshold", "Black and white threshold (1-254, for scans)", value="128",
+              help="Pixels at least this bright become white; used by the black and white style only"),
+        Input("auto", "Stretch contrast (good for faded scans)", "check", value=False),
         Input("out", "Save into folder (empty = a new folder next to the images)", "folder"),
     ],
     "compute": compute,

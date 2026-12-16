@@ -24,6 +24,7 @@ fun buildSpec() = AppSpec(
 ) { v ->
     val pages = Num.parseInt(v["pages"], "Total pages", min = 1, max = 100000)
     val log = v["log"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
+        if (line.contains(':')) Dates.parse(line.substringBefore(':'), "the date on line ${i + 1}")
         Num.parseInt(line.substringAfterLast(":").substringAfterLast(" ").trim(), "Pages on line ${i + 1}", min = 0, max = 100000)
     }
     val read = log.sum().coerceAtMost(pages)

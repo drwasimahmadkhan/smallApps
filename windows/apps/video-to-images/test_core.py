@@ -111,3 +111,32 @@ def test_invalid_inputs(tmp_path):
     v.update(video=str(tmp_path / "x.mp4"), sensitivity="0")
     with pytest.raises(InputError):
         app.compute(v)
+
+
+def test_every_n_seconds_mode(tmp_path):
+    # 3 slides of 2 s each at 20 fps (frames 0-39 A, 40-79 B, 80-119 C); every 1.5 s -> t = 0, 1.5, 3, 4.5
+    a, b, c = slide(1), slide(2), slide(3)
+    vid = make_video(tmp_path / "v.avi", [(a, 2, 0), (b, 2, 0), (c, 2, 0)])
+    v = {i.id: i.value for i in app.SPEC["inputs"]}
+    v.update(video=str(vid), out=str(tmp_path / "every"), mode=app.MODES[1], every="1.5")
+    r = app.compute(v)
+    assert r.items[0] == ("Images saved", "4")
+    assert [row[1] for row in r.rows] == ["00:00.00", "00:01.50", "00:03.00", "00:04.50"]
+    truth = {"A": a, "B": b, "C": c}
+    files = sorted((tmp_path / "every").iterdir())
+    assert [nearest(cv2.imread(str(f)), truth) for f in files] == ["A", "A", "B", "C"]
+    assert r.items[2] == ("Video length", "0m 6s")
+
+
+def test_every_mode_bad_interval(tmp_path, video):
+    v = {i.id: i.value for i in app.SPEC["inputs"]}
+    v.update(video=str(video), mode=app.MODES[1], every="0")
+    with pytest.raises(InputError, match="at least 0.05"):
+        app.compute(v)
+    v.update(every="abc")
+    with pytest.raises(InputError, match="valid number"):
+        app.compute(v)
+    (tmp_path / "afile").write_text("x")
+    v.update(every="1", out=str(tmp_path / "afile"))
+    with pytest.raises(InputError, match="is a file"):
+        app.compute(v)

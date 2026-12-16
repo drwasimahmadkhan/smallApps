@@ -22,14 +22,18 @@ fun buildSpec() = AppSpec(
         Field("qty", "Items sold (optional)", default = ""),
     ),
 ) { v ->
-    val cost = Num.parse(v["cost"], "Cost", positive = true)
+    val cost = Num.parse(v["cost"], "Cost", positive = true, max = 1e12)
     val price = when (v["mode"]) {
         "Cost and margin I want" -> priceForMargin(cost, Num.parse(v["pct"], "Margin", min = -1000.0, max = 99.99))
-        "Cost and markup I want" -> priceForMarkup(cost, Num.parse(v["pct"], "Markup", min = -100.0, max = 100000.0))
-        else -> Num.parse(v["price"], "Selling price", positive = true)
+        "Cost and markup I want" -> priceForMarkup(cost, Num.parse(v["pct"], "Markup", min = -99.99, max = 100000.0))
+        else -> Num.parse(v["price"], "Selling price", positive = true, max = 1e12)
     }
     val profit = price - cost
-    val items = mutableListOf("Selling price" to Num.fmt(price), "Profit per item" to Num.fmt(profit), "Margin" to Num.pct(profit / price * 100), "Markup" to Num.pct(profit / cost * 100))
-    v["qty"]?.takeIf { it.isNotBlank() }?.let { val q = Num.parse(it, "Items sold", min = 0.0); items += "Total profit" to Num.fmt(profit * q) }
+    val items = mutableListOf("Selling price" to Num.fmt(price), "Profit per item" to Num.fmt(profit), "Margin" to Num.pct(profit / price * 100), "Markup" to Num.pct(profit / cost * 100),
+        "Largest discount before a loss" to if (profit > 0) "${Num.pct(profit / price * 100)} (${Num.fmt(profit)} off)" else "None: already at or below cost")
+    v["qty"]?.takeIf { it.isNotBlank() }?.let {
+        val q = Num.parse(it, "Items sold", min = 0.0, max = 1e9)
+        items += "Total sales" to Num.fmt(price * q); items += "Total cost" to Num.fmt(cost * q); items += "Total profit" to Num.fmt(profit * q)
+    }
     Output(items = items, note = if (profit < 0) "You are selling below cost." else "A 25% margin is the same as a 33.3% markup: margin divides by price, markup by cost.")
 }

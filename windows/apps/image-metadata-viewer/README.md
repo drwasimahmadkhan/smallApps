@@ -9,6 +9,8 @@ View EXIF and file info.
 ## Options
 
 - **Image**
+- **Include the camera maker's private note (MakerNote)**
+- **Also save as a CSV file (optional)**
 
 ## Run from source
 

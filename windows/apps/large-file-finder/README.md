@@ -11,6 +11,7 @@ List the biggest files on a drive.
 - **Folder or drive**
 - **How many files**
 - **Minimum size (MB)**
+- **Only these file types (optional)** — Example: mp4, mkv, iso. Blank = all files
 
 ## Run from source
 

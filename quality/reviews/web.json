@@ -1,0 +1,963 @@
+{
+ "web/loan-emi-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 500,000 at 12% for 12 months: EMI 44,424.39, and 1,000,000 at 12% for 60 months: EMI 22,244.45, interest 334,666.86, first month split 12,244.45/10,000 by the annuity formula. Added a cap on absurd amounts and bad-input tests.",
+  "fixed": [
+   "absurdly large loan amounts now refused"
+  ],
+  "drop": false
+ },
+ "web/compound-interest-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 1,000 at 12% monthly for 1 year = 1,126.83, 10,000 at 8% quarterly for 5 years = 14,859.47, 100/month at 1%/month for 12 months = 1,268.25 (ordinary annuity), and defaults 2,319,153.94. Added effective annual rate and deposit-timing note.",
+  "fixed": [
+   "terms under one month silently returned the principal",
+   "unknown compounding silently fell back to monthly",
+   "all-zero input accepted"
+  ],
+  "drop": false
+ },
+ "web/sip-investment-planner": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 10,000/month at 12% for 10 years = 2,323,390.76 with the annuity-due SIP formula (matches common SIP calculators), and a 10% step-up case worked out year by year (28,524.13).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/inflation-impact-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 100,000 at 10% for 10 years: cost 259,374.25, buying power 38,554.33, loss 61.4%, doubling time ln2/ln1.1 = 7.3 years. Added doubling time; deflation now shown as buying power gained instead of a negative loss.",
+  "fixed": [
+   "negative inflation showed a negative 'loss'",
+   "huge amounts refused"
+  ],
+  "drop": false
+ },
+ "web/zakat-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked defaults by hand: 200,000 cash + 2 tola (23.3276 g) gold at 30,000/g = 899,828, silver nisab 612.36 g x 350 = 214,326, zakat 2.5% = 22,495.70. Nisab weights 87.48 g / 612.36 g and tola 11.6638 g are the usual figures.",
+  "fixed": [
+   "a zero metal price silently made nisab 0 and zakat 0; now asks for the price",
+   "unknown unit/standard refused",
+   "added total assets and metal value lines"
+  ],
+  "drop": false
+ },
+ "web/budget-planner-50-30-20": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 150,000 splits to 75,000/45,000/30,000 and a 60/30/10 split of 2,000. Actual-spending comparison checked by hand.",
+  "fixed": [
+   "non-numeric actual spending was silently ignored",
+   "overspending showed a negative 'left to save'"
+  ],
+  "drop": false
+ },
+ "web/expense-splitter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked defaults: 12,000 among 3 = 4,000 each, Bilal pays Ali 4,000 and Sara pays Ali 1,000; 100 split 3 ways gives 33.33 + 33.33 and balances sum to exactly 0. Added per-expense 'shared by' and per-person paid/share/balance lines.",
+  "fixed": [
+   "uneven splits left a stray unsettled cent (now worked in whole cents)",
+   "no way to split an expense among only some people",
+   "empty expense list accepted"
+  ],
+  "drop": false
+ },
+ "web/credit-card-payoff-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 150,000 at 36% APR paying 10,000: 21 months, interest 52,279.33, last payment 2,279.33 (simulated by hand), and payment to clear in 12 months 15,069.31 by the annuity formula.",
+  "fixed": [
+   "payments barely above interest reported a fake 1200-month payoff; now says more than 100 years",
+   "added total paid"
+  ],
+  "drop": false
+ },
+ "web/savings-goal-tracker": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 450,000 gap over 24 months = 18,750/month, and at 6% a year 50,000 grows to 56,357.99 so 17,444.27/month is needed (sinking-fund formula).",
+  "fixed": [
+   "compute depended on the real clock (tests can now pass a fixed start)",
+   "targets beyond 100 years refused",
+   "added total deposits and return earned"
+  ],
+  "drop": false
+ },
+ "web/car-loan-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 6,500,000 with 30% down: loan 4,550,000, 16% for 60 months EMI 110,647.16, interest 2,088,829.59 by the annuity formula; insurance and fee totals by hand.",
+  "fixed": [
+   "negative or non-numeric trade-in, insurance and fee were silently accepted or ignored",
+   "invalid loan length gave NaN"
+  ],
+  "drop": false
+ },
+ "web/net-worth-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults by hand: assets 16,150,000 - debts 4,585,000 = 11,565,000, debt-to-assets 28.4%. Blank rows ignored, bad and negative rows named in the error.",
+  "fixed": [
+   "absurd amounts capped"
+  ],
+  "drop": false
+ },
+ "web/emergency-fund-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults: 6 x 120,000 = 720,000 target, 200,000 covers 1.7 months, 520,000 / 12 = 43,333.33 a month; 9-month case 1,080,000.",
+  "fixed": [
+   "negative or non-numeric savings were silently used/ignored",
+   "unknown income type silently became 6 months",
+   "target line now shows how many months it covers"
+  ],
+  "drop": false
+ },
+ "web/break-even-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults: 350,000 / (1,200 - 700) = 700 units, sales 840,000, margin 41.7%, 900 units for 100,000 profit, 50,000 profit at 800 units; 1,000 / 7 rounds up to 143.",
+  "fixed": [
+   "zero fixed costs showed '-0' units",
+   "negative or non-numeric target and expected units were silently ignored"
+  ],
+  "drop": false
+ },
+ "web/profit-margin-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 800 -> 1,000: margin 20%, markup 25%; 25% margin on 800 = 1,066.67 (markup 33.33%); 25% markup + 18% tax = 1,180.",
+  "fixed": [
+   "non-numeric or negative tax was silently ignored",
+   "unknown mode refused"
+  ],
+  "drop": false
+ },
+ "web/discount-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 5,000 less 20% then 10% = 3,600 (28% combined, not 30%); with 200 coupon and 17% tax = 3,978. Added flat coupon and sales tax inputs.",
+  "fixed": [
+   "empty discount list message kept, '%' signs now accepted",
+   "added coupon and tax so the app has the expected inputs"
+  ],
+  "drop": false
+ },
+ "web/sales-tax-gst-calculator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 17% on 2,500 = 425 tax, 2,925 gross, and removing 17% from 2,925 gives 2,500 (divide by 1.17, not multiply by 0.83). Tests strengthened from 1 to 5.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/tip-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults: 4,850 + 10% = 5,335 / 3 = 1,778.33 rounded up to 1,780; with 16% tax and tip after tax: tax 776, tip 562.60, total 6,188.60.",
+  "fixed": [
+   "the advertised 'tip before or after tax' option did not exist; added tax input and tip base choice"
+  ],
+  "drop": false
+ },
+ "web/roi-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults: 2,600,000 + 180,000 - (2,000,000 + 90,000) = 690,000 profit, ROI 33.01%; 100 -> 121 over 730 days annualizes to 10.01%.",
+  "fixed": [
+   "negative or non-numeric income and costs were silently ignored",
+   "giving only one date was silently ignored"
+  ],
+  "drop": false
+ },
+ "web/cagr-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 500,000 -> 1,250,000 in 6 years = 2.5^(1/6)-1 = 16.50%, doubling 4.5 years; 100 -> 200 in 5 years = 14.87%; added a year-by-year value table.",
+  "fixed": [
+   "tiny periods with big growth showed Infinity%",
+   "missing years and dates gave a confusing date error"
+  ],
+  "drop": false
+ },
+ "web/fuel-cost-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults: 380 km x 2 / 12 km/l = 63.3 l x 265 = 16,783.33, 22.08 per km; 8 l/100 km over 200 km = 16 l.",
+  "fixed": [
+   "unknown mileage unit silently treated as km/l",
+   "absurd distances capped"
+  ],
+  "drop": false
+ },
+ "web/markup-calculator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 25% markup and 20% margin on 800 both give 1,000; 40% margin on 600 = 1,000 with 66.67% markup.",
+  "fixed": [
+   "selling below cost showed a negative 'Profit' instead of a loss",
+   "unknown percentage kind silently treated as markup"
+  ],
+  "drop": false
+ },
+ "web/json-formatter-and-validator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 2/4-space/tab/minified output against JSON.stringify by hand, key sorting, and that a trailing comma is reported at line 3, column 1. Added a summary (top-level kind, value count, depth) and a warning for integers over 15 digits that JSON.parse silently rounds.",
+  "fixed": [
+   "integers like 12345678901234567890 were silently rounded with no warning",
+   "unknown output option silently used"
+  ],
+  "drop": false
+ },
+ "web/json-to-csv-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the default sample by hand: columns name,city,address.zip,tags,phone in first-seen order, quoting of commas and doubled quotes per RFC 4180. Added semicolon and tab separators (Excel in many locales).",
+  "fixed": [
+   "empty input gave a raw JSON.parse message",
+   "no separator choice for semicolon-locale Excel"
+  ],
+  "drop": false
+ },
+ "web/csv-to-json-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked quoted commas, escaped quotes and line breaks inside fields, delimiter detection, type detection (007 and 20-digit ids stay text). Now warns when rows have more cells than the header instead of dropping them silently.",
+  "fixed": [
+   "extra cells beyond the header were dropped silently"
+  ],
+  "drop": false
+ },
+ "web/base64-encoder-decoder": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked all RFC 4648 test vectors (f=Zg==, foobar=Zm9vYmFy), Unicode against Buffer, URL-safe '??>>' = Pz8-Pg. Binary payloads now show as hex instead of an error.",
+  "fixed": [
+   "'=' in the middle of input decoded to garbage",
+   "binary data could not be seen at all",
+   "added size/variant lines"
+  ],
+  "drop": false
+ },
+ "web/url-encoder-decoder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 'a b&c' -> a%20b%26c, 'é' -> %C3%A9, encodeURI keeps :/?=, + as space. Added double-encoding warning and length lines.",
+  "fixed": [
+   "a lone surrogate character crashed encoding with a raw URIError"
+  ],
+  "drop": false
+ },
+ "web/jwt-decoder": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the jwt.io sample (HS256, John Doe, iat 1516239022) and exp 1700000000 = 2023-11-14T22:13:20Z giving 'Not expired, 2 h left' at 20:13 and 'Expired' a day later. Added check time, clock-skew leeway and time left/ago.",
+  "fixed": [
+   "a non-numeric or out-of-range exp/iat crashed with RangeError",
+   "status depended on the real clock only"
+  ],
+  "drop": false
+ },
+ "web/uuid-generator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked v4 version/variant bits on 500 ids and uniqueness; v7 timestamp 1700000000000 ms encodes as 018bcfe5-6800 (hex by hand) and ids sort in creation order. Added v7.",
+  "fixed": [
+   "only random v4 was offered; added time-ordered v7"
+  ],
+  "drop": false
+ },
+ "web/hash-generator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 8,
+  "note": "Checked FIPS 180 'abc' vectors for SHA-1/SHA-256 and RFC 1321 MD5 vectors ('', abc, message digest, 80 digits). Added MD5 (still common for download checksums) and an expected-hash checker.",
+  "fixed": [
+   "tagline/features promised more than shown; added MD5 and verification",
+   "unknown format silently treated as hex"
+  ],
+  "drop": false
+ },
+ "web/unix-timestamp-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 1700000000 = 2023-11-14T22:13:20Z, 2024-02-29 = 1709164800 (19782 days x 86400), offsets +05:00. Microsecond and nanosecond stamps now recognised.",
+  "fixed": [
+   "date-only/zone-less input was read as UTC or local time depending on the format (Date.parse); now always UTC and stated",
+   "16- and 19-digit stamps were misread as milliseconds",
+   "invalid dates like 2023-02-29 were rolled over silently"
+  ],
+  "drop": false
+ },
+ "web/color-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked hsl(120,100%,50%) = #00ff00, rgba(0,0,0,.5) = #00000080, CMYK of #3554d1 = 75/60/0/18 by hand, 50% tint/shade of red = #ff8080/#800000. Added CMYK and a tints/shades table.",
+  "fixed": [
+   "Added CMYK output",
+   "Added a tints and shades table with a steps choice",
+   "Tests with hand-checked values"
+  ],
+  "drop": false
+ },
+ "web/html-entity-encoder": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked escaping of < > & \" ' and decoding of named, decimal and hex entities including emoji; invalid code points left alone. Added entity counts and a size guard.",
+  "fixed": [
+   "unknown mode silently escaped"
+  ],
+  "drop": false
+ },
+ "web/lorem-ipsum-generator": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked exact word counts, the classic 'Lorem ipsum dolor sit amet' start, sentence counts and that the same seed repeats the text. Added a sentence count line.",
+  "fixed": [
+   "unknown kind silently made paragraphs",
+   "seed had no upper bound"
+  ],
+  "drop": false
+ },
+ "web/query-string-parser": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked the default shop URL by hand: q='winter jacket' (+ as space), size repeated twice, utm_source flagged and removed in the clean link; broken % sequences left as typed. Added sort and on/off options for the clean link.",
+  "fixed": [
+   "tracking parameters only appeared inside the table; now listed"
+  ],
+  "drop": false
+ },
+ "web/number-base-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 0xff=255, 0b1010=10, 777 octal=511, ZZ base36=1295, 30-digit decimal round-trips exactly, -1 = FF and -128 = 80 at 8 bits, -2 = FFFE at 16 bits. Added two's complement view.",
+  "fixed": [
+   "negative numbers had no two's complement form"
+  ],
+  "drop": false
+ },
+ "web/chmod-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 755 <-> rwxr-xr-x, 4755 = rwsr-xr-x, 1777 = rwxrwxrwt, 2640 = rw-r-S---, drwxrwsr-x = 2775, 754 = u=rwx,g=rx,o=r. Added folder wording and the u=/g=/o= form.",
+  "fixed": [
+   "x was described the same for files and folders"
+  ],
+  "drop": false
+ },
+ "web/word-counter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the default text by hand: 19 words, 3 sentences, 2 paragraphs; 19 words at 230 wpm = 5 s, at 140 wpm = 8 s; 460 words = 2 min. Urdu words and the Urdu full stop counted. Added adjustable reading/speaking speeds and average word length.",
+  "fixed": [
+   "reading and speaking speeds were fixed"
+  ],
+  "drop": false
+ },
+ "web/case-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 'the lord of the rings' -> 'The Lord of the Rings', last word capitalised ('What Is It For'), code cases (camel/snake/kebab/constant/pascal), toggle. Acronyms like NASA/PDF are now kept.",
+  "fixed": [
+   "Title/Sentence case turned NASA into Nasa",
+   "a small last word stayed lower case"
+  ],
+  "drop": false
+ },
+ "web/remove-duplicate-lines": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked the default list by hand: apple, Banana, cherry kept; 2 duplicates and 1 empty line removed; case/space options. Added a table of which lines repeated and how often.",
+  "fixed": [
+   "empty input gave an empty result with no hint"
+  ],
+  "drop": false
+ },
+ "web/sort-lines": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked natural order item1 < item2 < item10, case-insensitive A-Z, numeric with 1,200 and -5, length and descending, stable ties.",
+  "fixed": [
+   "added lines-removed count and size guard"
+  ],
+  "drop": false
+ },
+ "web/find-and-replace": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the default (3 replacements on 2 lines), regex groups, whole-word with Urdu, case options. A $n for a group that does not exist used to insert the whole input text; now kept literally like String.replace; $$ gives $.",
+  "fixed": [
+   "$3 with fewer groups inserted the entire text",
+   "no pairs was accepted silently"
+  ],
+  "drop": false
+ },
+ "web/text-cleaner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked invisible characters (U+200B..U+200D, U+FEFF, soft hyphen, bidi marks), odd spaces (U+00A0, U+2000-U+200A, U+3000), curly quotes and dashes, CRLF handling, blank-line squeeze.",
+  "fixed": [
+   "German low quotes „ and ‚ were not straightened",
+   "empty input accepted silently"
+  ],
+  "drop": false
+ },
+ "web/readability-score": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked Flesch by hand on 'The cat sat on the mat today. It was a very happy cat.': 13 words, 2 sentences, 16 syllables, ease 96.11, grade 1.47. Added Gunning Fog, ARI and a target-audience verdict. Syllables are a heuristic.",
+  "fixed": [
+   "Added Gunning Fog and ARI grades",
+   "Added a target-audience input and verdict",
+   "Size guard and tests with hand-counted values"
+  ],
+  "drop": false
+ },
+ "web/keyword-density-checker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked the default article by hand: 24 words, 'solar panels' 3 times = 6/24 = 25%, 'panels' 3 = 12.5%; Urdu tokens and apostrophes kept.",
+  "fixed": [
+   "an unknown phrase size silently fell back to single words"
+  ],
+  "drop": false
+ },
+ "web/bulk-text-prefix-suffix": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the default codes become 'PK-1001', 'PK-1002', 'PK-1003' with the blank line skipped, O'Brien escaped as O''Brien for SQL, \"hi\" escaped for code, prefix/suffix per line.",
+  "fixed": [
+   "a typed \\n in the join box was inserted literally",
+   "unknown wrap option silently ignored"
+  ],
+  "drop": false
+ },
+ "web/line-numberer": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the default list numbers 1-3 with the blank line kept unnumbered, padding to two digits at 10+ lines, start 10 step 10.",
+  "fixed": [
+   "huge start/step values printed as 1e+21"
+  ],
+  "drop": false
+ },
+ "web/date-difference-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 2024-01-01 to 2025-01-01 = 366 days; 2026-01-01 to 2026-12-25 = 358 days = 11 months 24 days, 256 weekdays (51 weeks x 5 + one Thursday); Jan 31 -> Mar 1 = 1 month 1 day; end-date-inclusive and swap.",
+  "fixed": [
+   "'1 days' grammar",
+   "added total months"
+  ],
+  "drop": false
+ },
+ "web/add-days-to-date": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 2026-12-15 + 90 days = Monday 2027-03-15 (16+31+28+15), + 10 business days = 2026-12-29, Jan 31 + 1 month = Feb 28, Feb 29 + 1 year = Feb 28, Friday-only weekend.",
+  "fixed": [
+   "results past year 9999 were shown as garbage dates",
+   "added day count and start weekday"
+  ],
+  "drop": false
+ },
+ "web/age-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 1990-06-15 on 2026-12-15: 36 years 6 months 0 days, 13,332 days (36x365 + 9 leap days + 183), born on a Friday, next birthday Tuesday 2027-06-15 in 182 days; 29 Feb birthday falls on 28 Feb in common years.",
+  "fixed": [
+   "ages over 150 years accepted silently",
+   "added weekday born and the age being turned"
+  ],
+  "drop": false
+ },
+ "web/gpa-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked defaults by hand: (4x3 + 3.33x4 + 3.67x2) / 9 = 32.66/9 = 3.63; new CGPA from 3.20 over 60 credits = 224.66/69 = 3.26. Added cumulative GPA and a per-course table.",
+  "fixed": [
+   "no way to work out the cumulative GPA (CGPA)"
+  ],
+  "drop": false
+ },
+ "web/marks-percentage-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 935/1100 = 85% grade A, 55 more marks for 90%; subject-wise 78/100 + 45/50 + 60/75 = 183/225 = 81.33%.",
+  "fixed": [
+   "advertised subject-wise marks did not exist; added",
+   "a target already reached showed '0' instead of saying so",
+   "target above 100% of total now says not possible"
+  ],
+  "drop": false
+ },
+ "web/quadratic-equation-solver": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked x²-3x+2 -> 1 and 2, vertex (1.5, -0.25), D = 1; x²+2x+1 double root -1; x²+2x+5 -> -1 ± 2i; x² - 1e8 x + 1 small root 1e-8 (stable form); linear and degenerate cases.",
+  "fixed": [
+   "huge coefficients overflowed to Infinity/NaN roots",
+   "added axis of symmetry, discriminant and direction"
+  ],
+  "drop": false
+ },
+ "web/prime-number-checker": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked isPrime against a sieve for 0..10,000, Carmichael 561 and strong pseudoprime 3215031751 rejected, 25 primes below 100, 600851475143 = 71 × 839 × 1471 × 6857 and 2^53-1 = 6361 × 69431 × 20394401 (multiplied back). Added full factorisation and nearest primes.",
+  "fixed": [
+   "composites with no factor under 3 million showed no factor at all",
+   "listing primes near 2^53 tried to allocate ~95 MB; now capped at 10^12"
+  ],
+  "drop": false
+ },
+ "web/lcm-and-hcf-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 12, 18, 30: HCF 6, LCM 180; 123456789012345678 = 2 × 3^3 × 21491747 × 106377431 (multiplied back). Added HCF/LCM factorisations, co-prime check and LCM ÷ each number.",
+  "fixed": [
+   "numbers with two prime factors above 100,000 showed a composite as if it were prime"
+  ],
+  "drop": false
+ },
+ "web/percentage-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 15% of 2,400 = 360, 30 of 200 = 15%, 80 -> 100 = +25%, 100 -> 80 = -20%, 117 incl. 17% = 100 before. Added the remaining/added amount and the formula used.",
+  "fixed": [
+   "huge inputs could show Infinity",
+   "only one result line"
+  ],
+  "drop": false
+ },
+ "web/bmi-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 72 kg / 1.72 m² = 24.3 (WHO healthy, Asian overweight at 23), healthy range 54.7-68.0 kg, imperial 5 ft 9 in / 154.32 lb equals 70 kg / 175.26 cm. Added kg to gain/lose and BMI Prime.",
+  "fixed": [
+   "unknown units silently treated as metric"
+  ],
+  "drop": false
+ },
+ "web/ideal-weight-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 170 cm: BMI 18.5-22.9 range = 53.5-66.2 kg (118-146 lb); Devine male 50 + 2.3 x 6.93 in = 65.9 kg, Robinson female 60.8 kg; 5 ft 7 in = 170.18 cm.",
+  "fixed": [
+   "non-numeric inches were silently treated as 0",
+   "unknown sex silently used female constants",
+   "added pounds and a note that the formulas bottom out below 5 ft"
+  ],
+  "drop": false
+ },
+ "web/water-intake-calculator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 7,
+  "edges": 9,
+  "note": "Checked 70 kg: 33 ml/kg = 2.31 l + 0.35 l per 30 min exercise = 2.66 l, 11 glasses of 250 ml (10.64 up), one every 87 min over 16 h; hot weather +0.5 l. The 33 ml/kg rule is a common guideline, not a medical standard.",
+  "fixed": [
+   "non-numeric exercise minutes were silently ignored",
+   "added base vs extra breakdown"
+  ],
+  "drop": false
+ },
+ "web/pregnancy-due-date-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked Naegele's rule: LMP 2026-01-01 + 280 days = Thursday 2026-10-08; 10w0d on 2026-03-12 with 210 days to go; 32-day cycle shifts LMP by 4 days; IVF day-5 transfer = LMP + 19, day-3 = + 17; weeks 37-42 window 2026-09-17 to 2026-10-22.",
+  "fixed": [
+   "an unknown embryo age or method produced an invalid date",
+   "added arrival window and conception date"
+  ],
+  "drop": false
+ },
+ "web/heart-rate-zone-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked Tanaka 208 - 0.7 x 35 = 183.5 -> 184, zones 50-100% of max (zone 2 110-129), Karvonen 60 + (180-60) x 70-80% = 144-156.",
+  "fixed": [
+   "non-numeric resting pulse or maximum were silently ignored"
+  ],
+  "drop": false
+ },
+ "web/pace-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 10 km in 55:00 = 5:30/km, 8:51/mile, 10.91 km/h, Riegel half 2:01:21 and marathon 4:13:01 by hand; 26.2 mi at 9:00/mi = 3:55:48.",
+  "fixed": [
+   "Unknown 'find' or unit now rejected",
+   "Absurd distances/times refused instead of giving silly results",
+   "Tests for Riegel predictions, mile pace and bad input"
+  ],
+  "drop": false
+ },
+ "web/one-rep-max-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "80 kg x 5: Epley 93.3, Brzycki 90.0, average 91.7 rounded to 92.5 kg; 80% row 72.5 kg checked by hand.",
+  "fixed": [
+   "Unit validated",
+   "Shows the estimate in the other unit (kg/lb)",
+   "Tests rewritten with hand-checked values and bad-input cases"
+  ],
+  "drop": false
+ },
+ "web/length-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 1 m = 3.2808399 ft, 1 mi = 1.609344 km, 5 ft = 152.4 cm, 1.75 m = 5 ft 8.9 in by hand against exact definitions (1 in = 2.54 cm).",
+  "fixed": [
+   "Added a 'To' unit with the answer shown first",
+   "Feet-and-inches line for heights",
+   "Tiny/huge results shown as powers of ten instead of rounding to 0",
+   "Overflow and unknown units give a friendly error",
+   "Tests with hand-checked values and bad input"
+  ],
+  "drop": false
+ },
+ "web/weight-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 1 kg = 2.2046226 lb = 2 lb 3.3 oz = 85 tola 8 masha 6.6 ratti; 1 tola = 96 ratti; 1 maund = 40 seer; 10 g = 10 masha 2.3 ratti.",
+  "fixed": [
+   "Added a 'To' unit",
+   "Pounds-and-ounces and tola/masha/ratti breakdown lines",
+   "Overflow/unknown unit errors",
+   "Tests rewritten with hand values and bad input"
+  ],
+  "drop": false
+ },
+ "web/temperature-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 100 °C = 212 °F = 373.15 K, -40 °F = -40 °C, 300 K = 26.85 °C = 80.33 °F; a change of 10 °C = 18 °F.",
+  "fixed": [
+   "Added temperature-change mode (no offset), a common mistake",
+   "Decimal places input",
+   "Reference points table and comparison with body temperature",
+   "Huge input refused; tests with hand values"
+  ],
+  "drop": false
+ },
+ "web/area-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 1 kanal (225) = 4,500 sq ft = 500 sq yd = 418.06368 m²; 1 acre = 193.6 marla = 9 kanal 13.6 marla; 1 ha = 2.4710538 acres.",
+  "fixed": [
+   "Unknown marla size was silently treated as 225; now refused",
+   "Added a 'To' unit and a kanal-and-marla line",
+   "Note states which marla size was used",
+   "Overflow errors and tests"
+  ],
+  "drop": false
+ },
+ "web/volume-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 1 L = 0.26417205 US gal, 1 UK gal = 4.54609 L = 1.2009499 US gal, 1 tbsp = 3 tsp, 1 cup = 250 ml.",
+  "fixed": [
+   "Added a 'To' unit and a water-weight line",
+   "Note on US vs UK gallons and metric vs US cups",
+   "Overflow/unknown unit errors and tests"
+  ],
+  "drop": false
+ },
+ "web/speed-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 100 km/h = 62.137119 mph, 36 km/h = 10 m/s, 1 knot = 1.852 km/h; 50 km/h covers 100 km in 2 h.",
+  "fixed": [
+   "The promised 'Time to cover 100 km' feature was missing; added it plus pace per km",
+   "Speed 0 says 'Never' instead of Infinity",
+   "Added a 'To' unit; tests with hand values"
+  ],
+  "drop": false
+ },
+ "web/time-converter": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 36 h = 2,160 min = 1.5 d, 1 yr = 365.2425 d, 100,000 s = 1 d 3 h 46 min 40 s.",
+  "fixed": [
+   "Added a 'To' unit and a days/hours/minutes/seconds breakdown",
+   "Overflow/unknown unit errors",
+   "Tests rewritten"
+  ],
+  "drop": false
+ },
+ "web/data-size-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 1 TB = 931.32257 GiB, 1 KiB = 1,024 B, 1 Gb = 125 MB; 1 TB at 100 Mbps = 80,000 s = 22 h 13 min 20 s.",
+  "fixed": [
+   "Added a 'To' unit and download time at a chosen connection speed",
+   "Note explains megabits vs megabytes",
+   "Zero speed, overflow and unknown units refused; tests"
+  ],
+  "drop": false
+ },
+ "web/pressure-converter": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 32 psi = 2.2063223 bar, 1 atm = 101.325 kPa, 1 bar = 14.503774 psi; mmHg uses the conventional 133.322387 Pa so 1 atm shows 759.99989 mmHg.",
+  "fixed": [
+   "Added a 'To' unit and water-column line",
+   "Note now says 1 atm ≈ 760 mmHg",
+   "Overflow/unknown unit errors; tests"
+  ],
+  "drop": false
+ },
+ "web/energy-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 1 kWh = 860.42065 kcal = 3,412.1416 BTU, 1 kcal = 4.184 kJ; 1 eV in kWh now shows 4.45049 × 10⁻²⁶ instead of 0.",
+  "fixed": [
+   "Very small values (eV) used to display as 0; now shown with powers of ten",
+   "Added a 'To' unit and a 100 W bulb comparison",
+   "Overflow/unknown unit errors; tests"
+  ],
+  "drop": false
+ },
+ "web/power-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 1.5 AC ton = 18,000 BTU/h = 5.2752793 kW, 1 hp = 745.69987 W, 100 kW = 134.10221 hp.",
+  "fixed": [
+   "Added a 'To' unit and energy-per-hour line",
+   "Note clarifies AC tons are cooling output, not power drawn",
+   "Overflow/unknown unit errors; tests"
+  ],
+  "drop": false
+ },
+ "web/angle-converter": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 90° = π/2 = 1.5707963 rad = 100 grad = 0.25 turn; -30.5125° = -30° 30′ 45″, same direction as 329.4875°.",
+  "fixed": [
+   "Added a 'To' unit, degrees-minutes-seconds and 0–360° lines",
+   "Huge values refused; tests"
+  ],
+  "drop": false
+ },
+ "web/land-area-calculator-marla-kanal": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 10 marla (225) = 0.5 kanal = 2,250 sq ft; 30 x 75 ft = 10 marla; 35 x 70 ft = 2,450 sq ft = 10 marla 8 sarsai; 10 x 15 gaz = 6 marla; 8 kanal at 272.25 = 1 acre = 43,560 sq ft.",
+  "fixed": [
+   "Unknown marla size or mode silently gave blank results; now refused",
+   "Plot sides can be in feet, gaz or metres",
+   "Kanal-marla-sarsai breakdown and square yards line",
+   "Tests with hand values and bad input"
+  ],
+  "drop": false
+ },
+ "web/paint-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 37.1 m² walls x 2 coats / 10 x 1.1 = 8.2 L -> 2 x 4 L + 1 x 1 L; with ceiling 51.1 m² -> 11.2 L. Tin search verified on 11 L with 4/10 L tins (12 L beats 14 L).",
+  "fixed": [
+   "Tin search was exponential and could freeze the page on large jobs or small tin sizes; replaced with a bounded table (big jobs now take milliseconds)",
+   "Shows paint left over and the walls/ceiling split",
+   "At most 8 tin sizes; tests"
+  ],
+  "drop": false
+ },
+ "web/tile-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 4 x 3 m with 60 cm tiles: 12 / 0.36 x 1.1 = 36.7 -> 37 tiles, 10 boxes of 4, 25,000 total, 2,083.33 per m²; 10 x 10 ft with 12 in tiles at 5% = 105.",
+  "fixed": [
+   "Text in tiles-per-box or price was silently ignored and negative prices accepted; now refused",
+   "Unit and extra-percent choices validated",
+   "Added cost per m² and a rows x columns straight-lay check",
+   "Tests"
+  ],
+  "drop": false
+ },
+ "web/contrast-checker": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked WCAG ratios by hand: #777 on white 4.478 (shown 4.47, fail), #7a7a7a 4.29, red on white 3.998; suggested #767676 is the known lightest grey passing AA on white (4.54).",
+  "fixed": [
+   "Suggestion only tried one direction and could miss a passing colour; now tries darker and lighter and picks the smaller change",
+   "Added text-size input with a plain verdict and an AAA suggestion",
+   "Says so when no text colour can pass",
+   "Tests"
+  ],
+  "drop": false
+ },
+ "web/password-generator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked pool sizes 86 and 81 (without look-alikes) and 16 chars = 101 bits; guess time 2^39 / 1e10 = 55 s. Uses crypto randomness; randomness itself can only be spot-checked.",
+  "fixed": [
+   "Added characters-to-leave-out input (for sites that refuse some symbols)",
+   "Shows pool size and average time to guess",
+   "Clear error when exclusions empty a chosen set",
+   "Tests extended"
+  ],
+  "drop": false
+ }
+}

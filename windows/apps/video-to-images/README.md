@@ -10,6 +10,8 @@ Extract frames or slides from videos.
 
 - **Video file**
 - **Save to folder (empty = next to the video)**
+- **What to save**
+- **Interval for 'every N seconds' (seconds)**
 - **Sensitivity (1 = only big changes, 10 = tiny changes)**
 - **Minimum time on screen (seconds)**
 - **Remove pictures that appear again later**

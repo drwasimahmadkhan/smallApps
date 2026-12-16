@@ -4,13 +4,15 @@ from pathlib import Path
 import core
 from smallapps_win.spec import Input, Result, fail, number
 
-LOG = "rename-log.csv"
+LOG = core.LOG
 
 
 def compute(v: dict) -> Result:
-    folder = Path(v["folder"].strip())
-    if not v["folder"].strip():
+    if not (v["folder"] or "").strip():
         fail("Choose a folder.")
+    folder = Path(v["folder"].strip().strip('"'))
+    if not folder.is_dir():
+        fail(f"Folder not found: {folder}")
     if v["mode"] == "Undo last rename":
         log = folder / LOG
         if not log.exists():
@@ -47,7 +49,7 @@ SPEC = {
     "button": "Run",
     "inputs": [
         Input("folder", "Folder", "folder"),
-        Input("pattern", "Only files matching", value="*", help="Example: *.jpg"),
+        Input("pattern", "Only files matching", value="*", help="Example: *.jpg or *.jpg;*.png"),
         Input("template", "New name template", value="{name}",
               help="Tokens: {name} original name, {n} or {n:3} counter, {date} modified date, {ext} extension"),
         Input("start", "Counter starts at", value="1"),

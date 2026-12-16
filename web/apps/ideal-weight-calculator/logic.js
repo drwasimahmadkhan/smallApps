@@ -7,8 +7,9 @@
     features: ['Healthy range from BMI 18.5 to 24.9', 'Asian cut-off option (18.5 to 22.9)', 'Height in cm or feet and inches', 'Shows the common formulas side by side'] };
   function heightCm(v) {
     if (v.unit === 'ftin') {
-      const ft = L.num(v.feet, 'Feet', { min: 2, max: 8 }), inch = L.optionalNum(v.inches, 0);
-      if (inch < 0 || inch >= 12) L.fail('Inches must be from 0 to 11.');
+      const ft = L.num(v.feet, 'Feet', { min: 2, max: 8 });
+      const inch = String(v.inches === undefined ? '' : v.inches).trim() === '' ? 0 : L.num(v.inches, 'Inches', { min: 0 });
+      if (inch >= 12) L.fail('Inches must be from 0 to 11.');
       return (ft * 12 + inch) * 2.54;
     }
     return L.num(v.cm, 'Height', { min: 60, max: 250 });
@@ -28,10 +29,13 @@
       { id: 'asian', label: 'Use Asian BMI cut-offs (South Asian, East Asian)', type: 'checkbox', value: true }
     ],
     compute(v) {
+      if (v.sex !== 'male' && v.sex !== 'female') L.fail('Choose male or female for the formulas.');
       const cm = heightCm(v), [lo, hi] = range(cm, v.asian), f = formulas(cm, v.sex);
-      return { items: [{ label: 'Healthy weight range', value: `${L.fmt(lo, 1)} – ${L.fmt(hi, 1)} kg`, highlight: true }, { label: 'Height', value: L.fmt(cm, 1) + ' cm' }],
+      const mid = (lo + hi) / 2;
+      return { items: [{ label: 'Healthy weight range', value: `${L.fmt(lo, 1)} – ${L.fmt(hi, 1)} kg`, highlight: true }, { label: 'In pounds', value: `${L.fmt(lo / 0.45359237, 0)} – ${L.fmt(hi / 0.45359237, 0)} lb` },
+        { label: 'Middle of the range', value: L.fmt(mid, 1) + ' kg' }, { label: 'Height', value: L.fmt(cm, 1) + ' cm' }],
         table: { caption: 'Classic formulas (single values, less reliable than the range)', columns: ['Formula', 'kg'], rows: Object.entries(f).map(([k, x]) => [k, L.fmt(x, 1)]) },
-        note: 'A range for adults. It does not account for muscle, pregnancy or age; a doctor can advise for your situation.' };
+        note: 'A range for adults. It does not account for muscle, pregnancy or age; a doctor can advise for your situation.' + (cm < 152.4 ? ' The classic formulas start at 5 feet (152.4 cm), so below that they only give their base value.' : '') };
     }
   };
   return { meta, spec, range, heightCm, formulas };

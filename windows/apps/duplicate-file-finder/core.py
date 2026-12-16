@@ -1,6 +1,7 @@
 """Find duplicate files by size, then a quick partial hash, then a full SHA-256."""
 from __future__ import annotations
 
+import csv
 import hashlib
 import os
 import shutil
@@ -27,29 +28,34 @@ def _hash(path: Path, limit: int | None = None) -> str:
     return h.hexdigest()
 
 
-def walk_files(folder: Path, min_size: int = 1):
-    for dirpath, _dirs, files in os.walk(folder):
+def walk_files(folder: Path, min_size: int = 1, skip: Path | None = None):
+    """(path, size, stat) of regular files under folder, skipping links and the `skip` folder."""
+    skip_key = os.path.normcase(str(skip.resolve())) if skip else None
+    for dirpath, dirs, files in os.walk(folder):
+        if skip_key:
+            dirs[:] = [d for d in dirs if os.path.normcase(str((Path(dirpath) / d).resolve())) != skip_key]
         for name in files:
             p = Path(dirpath) / name
             try:
                 if p.is_symlink():
                     continue
-                size = p.stat().st_size
+                st = p.stat()
             except OSError:
                 continue
-            if size >= min_size:
-                yield p, size
+            if st.st_size >= min_size:
+                yield p, st.st_size, st
 
 
-def find_duplicates(folders: list[Path], min_size: int = 1) -> list[list[Path]]:
-    """Groups of identical files (each group sorted, oldest-path first)."""
+def find_duplicates(folders: list[Path], min_size: int = 1, skip: Path | None = None) -> list[list[Path]]:
+    """Groups of identical files; each group starts with the copy to keep (shortest path)."""
     by_size: dict[int, list[Path]] = defaultdict(list)
-    seen: set[str] = set()
+    seen: set = set()
     for folder in folders:
         if not folder.is_dir():
             fail(f"Folder not found: {folder}")
-        for p, size in walk_files(folder, min_size):
-            key = os.path.normcase(str(p.resolve()))
+        for p, size, st in walk_files(folder, min_size, skip):
+            # The same file reached twice (overlapping folders or a hard link) is not a duplicate.
+            key = (st.st_dev, st.st_ino) if st.st_ino else os.path.normcase(str(p.resolve()))
             if key not in seen:
                 seen.add(key)
                 by_size[size].append(p)
@@ -72,21 +78,46 @@ def find_duplicates(folders: list[Path], min_size: int = 1) -> list[list[Path]]:
                     by_full[_hash(p) if size > 64 * 1024 else "same"].append(p)
                 except OSError:
                     continue
-            groups += [sorted(g, key=lambda x: (len(str(x)), str(x).lower())) for g in by_full.values() if len(g) > 1]
-    return sorted(groups, key=lambda g: -g[0].stat().st_size * (len(g) - 1))
+            groups += [(size, sorted(g, key=lambda x: (len(str(x)), str(x).lower())))
+                       for g in by_full.values() if len(g) > 1]
+    groups.sort(key=lambda sg: (-sg[0] * (len(sg[1]) - 1), str(sg[1][0]).lower()))
+    return [g for _, g in groups]
 
 
-def move_extras(groups: list[list[Path]], target: Path) -> int:
-    """Keep the first file of each group; move the others to target (never deletes)."""
-    target.mkdir(parents=True, exist_ok=True)
-    moved = 0
+LOG = "moved-duplicates.csv"
+
+
+def move_extras(groups: list[list[Path]], target: Path) -> tuple[int, int]:
+    """Keep the first file of each group; move the others to target (never deletes).
+
+    Writes moved-duplicates.csv in the target listing where each file came from.
+    Returns (moved, failed)."""
+    try:
+        target.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        fail(f"Cannot create the duplicates folder {target} ({e.strerror or e}).")
+    moved = failed = 0
+    log_rows = []
     for g in groups:
         for p in g[1:]:
             dest = target / p.name
-            i = 1
+            i = 2
             while dest.exists():
                 dest = target / f"{p.stem} ({i}){p.suffix}"
                 i += 1
-            shutil.move(str(p), str(dest))
+            try:
+                shutil.move(str(p), str(dest))
+            except OSError:
+                failed += 1
+                continue
+            log_rows.append([dest.name, str(p), str(g[0])])
             moved += 1
-    return moved
+    if log_rows:
+        log = target / LOG
+        new = not log.exists()
+        with open(log, "a", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            if new:
+                w.writerow(["moved file", "original location", "identical copy kept at"])
+            w.writerows(log_rows)
+    return moved, failed

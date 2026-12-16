@@ -18,12 +18,14 @@
     ],
     compute(v) {
       const age = L.num(v.age, 'Age', { min: 10, max: 100 });
-      const rest = L.optionalNum(v.rest, null), own = L.optionalNum(v.max, null);
+      const opt = (x, label, o) => (x === undefined || x === null || String(x).trim() === '') ? null : L.num(x, label, o);
+      const rest = opt(v.rest, 'Resting pulse'), own = opt(v.max, 'Maximum heart rate');
       if (rest !== null && (rest < 30 || rest > 120)) L.fail('Resting pulse should be between 30 and 120.');
       if (own !== null && (own < 100 || own > 230)) L.fail('Maximum heart rate should be between 100 and 230.');
       const max = own !== null ? Math.round(own) : maxHR(age);
       if (rest !== null && rest >= max) L.fail('Resting pulse must be lower than the maximum.');
-      return { items: [{ label: 'Maximum heart rate', value: max + ' bpm', highlight: true }, { label: 'Method', value: rest !== null ? 'Karvonen (uses resting pulse)' : 'Percent of maximum' }],
+      return { items: [{ label: 'Maximum heart rate', value: max + ' bpm', highlight: true }, { label: 'Method', value: rest !== null ? 'Karvonen (uses resting pulse)' : 'Percent of maximum' },
+        { label: 'Max from', value: own !== null ? 'your tested maximum' : 'Tanaka formula 208 − 0.7 × age' }, { label: 'Easy endurance (zone 2)', value: zones(max, rest)[1][1] + '–' + zones(max, rest)[1][2] + ' bpm' }],
         table: { caption: 'Your zones', columns: ['Zone', 'From (bpm)', 'To (bpm)'], rows: zones(max, rest) },
         note: 'Formulas are averages and can be off by 10 or more beats. If you have a heart condition or take medicine that changes your pulse, ask your doctor first.' };
     }

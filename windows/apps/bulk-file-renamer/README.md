@@ -9,7 +9,7 @@ Rename many files with patterns, numbering and preview.
 ## Options
 
 - **Folder**
-- **Only files matching** — Example: *.jpg
+- **Only files matching** — Example: *.jpg or *.jpg;*.png
 - **New name template** — Tokens: {name} original name, {n} or {n:3} counter, {date} modified date, {ext} extension
 - **Counter starts at**
 - **Find in name**

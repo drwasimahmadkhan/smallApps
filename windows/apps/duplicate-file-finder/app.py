@@ -6,24 +6,37 @@ from smallapps_win.spec import Input, Result, fail, human_size, number
 
 
 def compute(v: dict) -> Result:
-    folders = [Path(p.strip()) for p in v["folders"].split(";") if p.strip()]
+    folders = [Path(p.strip().strip('"')) for p in (v["folders"] or "").split(";") if p.strip().strip('"')]
     if not folders:
         fail("Choose at least one folder.")
-    min_kb = number(v["min_kb"], "Minimum size (KB)", minimum=0)
-    groups = core.find_duplicates(folders, max(1, int(min_kb * 1024)))
-    wasted = sum(g[0].stat().st_size * (len(g) - 1) for g in groups)
+    min_kb = number(v["min_kb"], "Ignore files smaller than (KB)", minimum=0, maximum=100 * 1024 * 1024)
+    target = None
+    if v["move"]:
+        target = Path((v["target"] or "").strip().strip('"') or str(folders[0] / "_duplicates"))
+    groups = core.find_duplicates(folders, max(1, int(min_kb * 1024)), skip=target)
+    sizes = [_size(g[0]) for g in groups]
+    wasted = sum(s * (len(g) - 1) for s, g in zip(sizes, groups))
     rows = []
-    for gi, g in enumerate(groups, 1):
+    for gi, (g, size) in enumerate(zip(groups, sizes), 1):
         for j, p in enumerate(g):
-            rows.append([gi, "keep" if j == 0 else "duplicate", human_size(p.stat().st_size), str(p)])
+            rows.append([gi, "keep" if j == 0 else "duplicate", human_size(size), str(p)])
     items = [("Space you can free", human_size(wasted)), ("Duplicate groups", str(len(groups))),
              ("Extra copies", str(sum(len(g) - 1 for g in groups)))]
-    note = "Nothing was changed."
-    if v["move"] and groups:
-        target = Path(v["target"].strip() or str(folders[0] / "_duplicates"))
-        n = core.move_extras(groups, target)
-        note = f"Moved {n} extra copies to {target}. Review them, then delete if you are sure."
+    note = "Nothing was changed." if groups else "No duplicate files found."
+    if target and groups:
+        n, bad = core.move_extras(groups, target)
+        note = (f"Moved {n} extra copies to {target} (see {core.LOG} there for where each came from). "
+                "Review them, then delete if you are sure.")
+        if bad:
+            note += f" {bad} file(s) could not be moved (in use or read-only)."
     return Result(items=items, columns=["Group", "Action", "Size", "Path"], rows=rows, note=note)
+
+
+def _size(p: Path) -> int:
+    try:
+        return p.stat().st_size
+    except OSError:
+        return 0
 
 
 def confirm(v: dict):

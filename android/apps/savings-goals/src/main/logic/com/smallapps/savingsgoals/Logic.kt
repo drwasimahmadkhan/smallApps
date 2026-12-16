@@ -18,7 +18,7 @@ fun parseGoals(text: String?): List<Goal> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size != 4) fail("Line ${i + 1}: write name, target, saved so far, YYYY-MM-DD.")
-        Goal(p[0].ifEmpty { "Goal ${i + 1}" }, Num.parse(p[1], "Target on line ${i + 1}", positive = true), Num.parse(p[2], "Saved on line ${i + 1}", min = 0.0),
+        Goal(p[0].ifEmpty { "Goal ${i + 1}" }, Num.parse(p[1], "Target on line ${i + 1}", positive = true, max = 1e12), Num.parse(p[2], "Saved on line ${i + 1}", min = 0.0, max = 1e12),
             Dates.parse(p[3], "the date on line ${i + 1}"))
     }
     if (out.isEmpty()) fail("Add at least one goal.")
@@ -38,13 +38,13 @@ fun buildSpec() = AppSpec(
     val rows = gs.map { g ->
         val left = (g.target - g.saved).coerceAtLeast(0.0)
         val months = ChronoUnit.DAYS.between(today, g.by) / 30.4375
-        listOf(g.name, Num.pct(minOf(100.0, g.saved / g.target * 100), 0), Num.fmt(left, 0),
+        listOf(g.name, Num.pct(minOf(100.0, g.saved / g.target * 100), 0), Num.fmt(left, 0), if (months > 0) Num.fmt(months, 1) else "0",
             when { left == 0.0 -> "Done"; months <= 0 -> "Date passed"; else -> Num.fmt(left / maxOf(months, 1.0), 0) })
     }
     val monthly = gs.sumOf { g -> val left = (g.target - g.saved).coerceAtLeast(0.0); val m = ChronoUnit.DAYS.between(today, g.by) / 30.4375; if (left > 0 && m > 0) left / maxOf(m, 1.0) else 0.0 }
     Output(
         items = listOf("Saved in all" to Num.fmt(gs.sumOf { it.saved }, 0), "Still needed" to Num.fmt(gs.sumOf { (it.target - it.saved).coerceAtLeast(0.0) }, 0),
             "Save per month for all" to Num.fmt(monthly, 0)),
-        columns = listOf("Goal", "Done", "Left", "Per month"), rows = rows,
+        columns = listOf("Goal", "Done", "Left", "Months left", "Per month"), rows = rows,
     )
 }

@@ -7,14 +7,23 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LogicTest {
-    val d = buildSpec().defaults() + ("today" to "2026-12-16")
+    private val spec = buildSpec()
+    val d = spec.defaults() + ("today" to "2026-12-16")
     @Test fun defaults() {
-        val o = buildSpec().compute(d)
+        // Oil: 48,200 + 5,000 - 52,900 = 300 km left = 6 days at 1,500 km/month -> 22 Dec, due soon.
+        // Air filter: 2,900 km over -> 59 days ago = 18 Oct. Brakes 2,100 km -> 43 days -> 28 Jan.
+        val o = spec.compute(d)
         assertEquals("Air filter, Battery", o.items[0].second); assertEquals("Engine oil", o.items[1].second); assertEquals("Brake pads by 2027-01-28", o.items[2].second)
         assertEquals(listOf("Engine oil", "300 km left", "2026-12-22", "Due soon"), o.rows.first { it[0] == "Engine oil" })
         assertEquals(listOf("Brake pads", "2,100 km left", "2027-01-28", "OK"), o.rows.first { it[0] == "Brake pads" })
         assertEquals(listOf("Air filter", "2,900 km over", "2026-10-18", "Overdue"), o.rows[0])
         assertEquals(listOf("Tuning", "7,100 km left", "2027-04-05", "OK"), o.rows.first { it[0] == "Tuning" })
     }
-    @Test fun needsLimit() { assertThrows(InputError::class.java) { parseServices("Oil, 100, -, 2026-01-01, -") } }
+    @Test fun timeOnly() { val o = spec.compute(d + ("list" to "Token tax, 0, -, 2026-07-01, 12")); assertEquals(listOf("Token tax", "—", "2027-07-01", "OK"), o.rows[0]) }
+    @Test fun dateDue() { assertEquals("Due soon", spec.compute(d + ("list" to "Insurance, 0, -, 2026-01-10, 12")).rows[0][3]) }
+    @Test fun bad() {
+        assertThrows(InputError::class.java) { parseServices("Oil, 100, -, 2026-01-01, -") }
+        assertThrows(InputError::class.java) { spec.compute(d + ("list" to "Oil, 60000, 5000, 2026-01-01, 6")) }
+        assertThrows(InputError::class.java) { spec.compute(d + ("perMonth" to "0")) }
+    }
 }

@@ -26,8 +26,31 @@ def test_remove(tmp_path):
     (tmp_path / "x" / "desktop.ini").write_text("x")
     r = app.compute({"folder": str(tmp_path), "junk": True, "remove": True})
     assert r.items[0] == ("Folders removed", "3")
+    assert r.items[1] == ("Could not remove", "0")
     assert list(tmp_path.iterdir()) == []
 
 
 def test_root_never_removed(tmp_path):
     assert core.find_empty(tmp_path) == []
+
+
+def test_preview_counts_and_depth(tmp_path):
+    (tmp_path / "a" / "b" / "c").mkdir(parents=True)
+    (tmp_path / "d").mkdir()
+    (tmp_path / "full" / "e").mkdir(parents=True)
+    (tmp_path / "full" / "x.txt").write_text("x")
+    r = app.compute({"folder": str(tmp_path), "junk": True, "remove": False})
+    # a, a/b, a/b/c, d, full/e are empty; full is not. Top-level groups: a, d, full/e
+    assert r.items == [("Empty folders found", "5"), ("Top-level empty folders", "3")]
+    assert r.rows[0][1] == 3  # deepest first
+    assert (tmp_path / "a" / "b" / "c").is_dir()  # preview changes nothing
+
+
+def test_bad_folder_and_drive_root(tmp_path):
+    with pytest.raises(InputError, match="Choose a folder"):
+        app.compute({"folder": " ", "junk": True, "remove": False})
+    with pytest.raises(InputError, match="not found"):
+        app.compute({"folder": str(tmp_path / "missing"), "junk": True, "remove": False})
+    root = Path(tmp_path.resolve().anchor)
+    with pytest.raises(InputError, match="whole drive"):
+        app.compute({"folder": str(root), "junk": True, "remove": True})

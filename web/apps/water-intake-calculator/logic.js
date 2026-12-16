@@ -15,11 +15,13 @@
       { id: 'hours', label: 'Waking hours', type: 'number', value: '16' }
     ],
     compute(v) {
-      const kg = L.num(v.kg, 'Weight', { min: 20, max: 300 }), ex = L.optionalNum(v.ex, 0);
-      if (ex < 0 || ex > 600) L.fail('Exercise must be 0 to 600 minutes.');
+      const kg = L.num(v.kg, 'Weight', { min: 20, max: 300 });
+      const ex = String(v.ex === undefined ? '' : v.ex).trim() === '' ? 0 : L.num(v.ex, 'Exercise minutes', { min: 0 });
+      if (ex > 600) L.fail('Exercise must be 0 to 600 minutes.');
       const litres = target(kg, ex, v.hot), glass = L.num(v.glass, 'Glass size', { min: 50, max: 2000 }), hours = L.num(v.hours, 'Waking hours', { min: 4, max: 24 });
       const glasses = Math.ceil(litres * 1000 / glass);
-      return { items: [{ label: 'Daily water', value: L.fmt(litres, 1) + ' litres', highlight: true }, { label: 'Glasses', value: `${glasses} × ${L.fmtSmart(glass)} ml` }, { label: 'One glass about every', value: L.fmt(hours * 60 / glasses, 0) + ' minutes' }],
+      return { items: [{ label: 'Daily water', value: L.fmt(litres, 1) + ' litres', highlight: true }, { label: 'Glasses', value: `${glasses} × ${L.fmtSmart(glass)} ml` }, { label: 'One glass about every', value: L.fmt(hours * 60 / glasses, 0) + ' minutes' },
+        { label: 'Base for your weight', value: L.fmt(kg * 0.033, 2) + ' litres (33 ml per kg)' }, { label: 'Extra for exercise and heat', value: L.fmt(litres - kg * 0.033, 2) + ' litres' }],
         note: 'A general guide that includes drinks; food also provides water. People with kidney or heart conditions should follow their doctor\'s advice.' };
     }
   };

@@ -33,3 +33,33 @@ def test_drop_metadata(tmp_path):
     app.compute({"files": str(tmp_path / "b.jpg"), "folder": "", "recursive": False, "format": "WebP",
                  "quality": "80", "keep": False, "out": str(tmp_path / "o")})
     assert not Image.open(tmp_path / "o" / "b.webp").getexif()
+
+
+def base(tmp_path, **kw):
+    return {"files": "", "folder": str(tmp_path), "recursive": False, "format": "JPG", "quality": "90",
+            "keep": True, "out": str(tmp_path / "out"), **kw}
+
+
+def test_16_bit_png_is_scaled_not_clipped(tmp_path):
+    import numpy as np
+    from PIL import Image
+
+    a = np.array([[0, 32896, 65535, 16448]], dtype=np.uint16)  # 0%, 50%, 100%, 25% of full scale
+    Image.fromarray(a).save(tmp_path / "deep.png")
+    app.compute(base(tmp_path, format="BMP"))
+    px = list(Image.open(tmp_path / "out" / "deep.bmp").convert("L").tobytes())
+    assert px == [0, 128, 255, 64]  # v * 255 / 65535: 32896 -> 128, 16448 -> 64
+
+
+def test_bad_inputs_and_skipped_files(tmp_path):
+    with pytest.raises(InputError, match="Choose some images"):
+        app.compute(base(tmp_path, folder=""))
+    make_test_image(tmp_path / "ok.png")
+    (tmp_path / "broken.jpg").write_bytes(b"not an image")
+    with pytest.raises(InputError, match="quality"):
+        app.compute(base(tmp_path, quality="5"))
+    with pytest.raises(InputError, match="format"):
+        app.compute(base(tmp_path, format="GIF"))
+    r = app.compute(base(tmp_path))
+    assert r.items[0] == ("Images converted", "1 of 2")
+    assert r.rows[0][1].startswith("Skipped")  # broken.jpg sorts first

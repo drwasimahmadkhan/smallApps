@@ -22,7 +22,7 @@ def test_organize_with_name_clash(tmp_path):
     (tmp_path / "Images" / "photo.jpg").write_text("old")
     r = app.compute({"folder": str(tmp_path), "other": True, "apply": True})
     assert r.items[0] == ("Files moved", "4")
-    assert (tmp_path / "Images" / "photo (1).jpg").read_text() == "photo.jpg"
+    assert (tmp_path / "Images" / "photo (2).jpg").read_text() == "photo.jpg"
     assert (tmp_path / "Images" / "photo.jpg").read_text() == "old"
     assert (tmp_path / "Other" / "weird.xyz").exists()
 
@@ -31,3 +31,28 @@ def test_preview_changes_nothing(tmp_path):
     (tmp_path / "a.pdf").write_text("x")
     app.compute({"folder": str(tmp_path), "other": False, "apply": False})
     assert (tmp_path / "a.pdf").exists()
+
+
+def test_counts_skip_partial_downloads_and_other_off(tmp_path):
+    for n in ("a.JPG", "b.png", "c.heic", "d.xlsx", "e.zip", "film.mkv.crdownload", "desktop.ini", "x.weird"):
+        (tmp_path / n).write_text(n)
+    r = app.compute({"folder": str(tmp_path), "other": False, "apply": False})
+    assert r.items == [("Files to organize", "5"), ("Images", "3"), ("Spreadsheets", "1"), ("Archives", "1")]
+    assert [row[0] for row in r.rows] == ["a.JPG", "b.png", "c.heic", "d.xlsx", "e.zip"]
+
+
+def test_bad_folder(tmp_path):
+    with pytest.raises(InputError, match="Choose a folder"):
+        app.compute({"folder": "", "other": True, "apply": False})
+    with pytest.raises(InputError, match="not found"):
+        app.compute({"folder": str(tmp_path / "missing"), "other": True, "apply": False})
+
+
+def test_category_folder_blocked_by_a_file(tmp_path):
+    (tmp_path / "Images").write_text("I am a file, not a folder")
+    (tmp_path / "p.jpg").write_text("p")
+    (tmp_path / "n.txt").write_text("n")
+    r = app.compute({"folder": str(tmp_path), "other": False, "apply": True})
+    assert r.items[0] == ("Files moved", "1")
+    assert (tmp_path / "p.jpg").exists() and (tmp_path / "Documents" / "n.txt").exists()
+    assert "could not be moved" in r.note

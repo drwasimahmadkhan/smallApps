@@ -37,11 +37,22 @@
     }).join('');
   }
   function toOctal(p) { return (p.special ? String(p.special) : '') + p.perms.join(''); }
-  function describe(n) { const a = []; if (n & 4) a.push('read'); if (n & 2) a.push('write'); if (n & 1) a.push('run/open'); return a.length ? a.join(', ') : 'nothing'; }
+  function describe(n, folder) {
+    const a = [];
+    if (n & 4) a.push(folder ? 'list files' : 'read');
+    if (n & 2) a.push(folder ? 'add, rename and delete files' : 'write');
+    if (n & 1) a.push(folder ? 'enter the folder' : 'run it');
+    return a.length ? a.join(', ') : 'nothing';
+  }
+  /** chmod's own symbolic form, e.g. u=rwx,g=rx,o=rx */
+  function ugo(p) {
+    return ['u', 'g', 'o'].map((who, i) => who + '=' + (p.perms[i] & 4 ? 'r' : '') + (p.perms[i] & 2 ? 'w' : '') + (p.perms[i] & 1 ? 'x' : '')).join(',');
+  }
   const spec = {
     inputs: [
       { id: 'value', label: 'Permissions (octal like 755, or symbolic like rwxr-xr-x)', value: '755' },
-      { id: 'file', label: 'File or folder name for the command', value: 'script.sh' }
+      { id: 'file', label: 'File or folder name for the command', value: 'script.sh' },
+      { id: 'kind', label: 'It is a', type: 'select', value: 'file', options: [{ value: 'file', label: 'File' }, { value: 'folder', label: 'Folder' }] }
     ],
     compute(v) {
       const s = String(v.value || '').trim();
@@ -51,15 +62,16 @@
       if (p.special & 4) notes.push('setuid: runs as the file owner');
       if (p.special & 2) notes.push('setgid: runs as the group / new files inherit the group');
       if (p.special & 1) notes.push('sticky: only owners can delete files in this folder');
-      if (p.perms[2] & 2) notes.push('Warning: everyone can change this file.');
+      if (p.perms[2] & 2) notes.push(v.kind === 'folder' ? 'Warning: everyone can add or delete files here.' : 'Warning: everyone can change this file.');
       const name = String(v.file || '').trim() || 'FILE';
       return {
         items: [{ label: 'Octal', value: toOctal(p), highlight: true }, { label: 'Symbolic', value: toSymbolic(p) },
-          { label: 'Command', value: `chmod ${toOctal(p)} ${/[\s'"$]/.test(name) ? "'" + name.replace(/'/g, "'\\''") + "'" : name}` }],
-        table: { columns: ['Who', 'Can'], rows: p.perms.map((n, i) => [WHO[i], describe(n)]) },
+          { label: 'Command', value: `chmod ${toOctal(p)} ${/[\s'"$]/.test(name) ? "'" + name.replace(/'/g, "'\\''") + "'" : name}` },
+          { label: 'Same, in letters', value: ugo(p) }],
+        table: { columns: ['Who', 'Can'], rows: p.perms.map((n, i) => [WHO[i], describe(n, v.kind === 'folder')]) },
         note: notes.join(' ')
       };
     }
   };
-  return { meta, spec, fromOctal, fromSymbolic, toSymbolic, toOctal };
+  return { meta, spec, fromOctal, fromSymbolic, toSymbolic, toOctal, ugo };
 });

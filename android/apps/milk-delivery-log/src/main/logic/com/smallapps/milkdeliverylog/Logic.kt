@@ -18,7 +18,9 @@ fun dayChanges(text: String?, ym: YearMonth, label: String): Map<Int, Double> {
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
         val p = line.split(Regex("""[\s:=,]+""")).filter { it.isNotEmpty() }
         if (p.size != 2) fail("$label line ${i + 1}: write the day and the amount, like \"5: 0\".")
-        out[Num.parseInt(p[0], "Day on line ${i + 1}", min = 1, max = ym.lengthOfMonth())] = Num.parse(p[1], "Amount on line ${i + 1}", min = 0.0)
+        val day = Num.parseInt(p[0], "Day on line ${i + 1}", min = 1, max = ym.lengthOfMonth())
+        if (day in out) fail("$label line ${i + 1}: day $day is listed twice.")
+        out[day] = Num.parse(p[1], "Amount on line ${i + 1}", min = 0.0, max = 1000.0)
     }
     return out
 }
@@ -35,13 +37,15 @@ fun buildSpec() = AppSpec(
     ),
 ) { v ->
     val ym = month(v["month"])
-    val usual = Num.parse(v["usual"], "Usual litres", min = 0.0)
-    val rate = Num.parse(v["rate"], "Price per litre", min = 0.0)
+    val usual = Num.parse(v["usual"], "Usual litres", min = 0.0, max = 1000.0)
+    val rate = Num.parse(v["rate"], "Price per litre", min = 0.0, max = 1e6)
     val ch = dayChanges(v["changes"], ym, "Changes")
     val litres = (1..ym.lengthOfMonth()).sumOf { ch[it] ?: usual }
-    val bill = litres * rate; val paid = Num.parse(v["paid"], "Already paid", min = 0.0)
+    val bill = litres * rate; val paid = Num.parse(v["paid"], "Already paid", min = 0.0, max = 1e12)
     Output(
-        items = listOf("Total milk" to "${Num.fmtSmart(litres, 2)} L", "Bill" to Num.fmt(bill), "Still to pay" to Num.fmt(bill - paid),
+        items = listOf("Total milk" to "${Num.fmtSmart(litres, 2)} L", "Bill" to Num.fmt(bill), (if (bill >= paid) "Still to pay" else "Paid in advance") to Num.fmt(Math.abs(bill - paid)),
+            "Delivery days" to "${(1..ym.lengthOfMonth()).count { (ch[it] ?: usual) > 0.0 }} of ${ym.lengthOfMonth()}",
+            "Average per delivery day" to (litres / maxOf(1, (1..ym.lengthOfMonth()).count { (ch[it] ?: usual) > 0.0 })).let { "${Num.fmtSmart(it, 2)} L" },
             "Days with no milk" to "${(1..ym.lengthOfMonth()).count { (ch[it] ?: usual) == 0.0 }}"),
         columns = listOf("Date", "Litres", "Amount"),
         rows = ch.map { (d, l) -> listOf(ym.atDay(d).toString(), Num.fmtSmart(l, 2), Num.fmt(l * rate)) },

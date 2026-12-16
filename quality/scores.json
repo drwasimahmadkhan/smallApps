@@ -1,0 +1,6566 @@
+{
+ "pass_mark": 70,
+ "average": 94.0,
+ "apps": [
+  {
+   "key": "web/loan-emi-calculator",
+   "name": "Loan EMI Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 16,
+    "errors": 5,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 706
+   },
+   "note": "Checked 500,000 at 12% for 12 months: EMI 44,424.39, and 1,000,000 at 12% for 60 months: EMI 22,244.45, interest 334,666.86, first month split 12,244.45/10,000 by the annuity formula. Added a cap on absurd amounts and bad-input tests.",
+   "problems": []
+  },
+  {
+   "key": "web/compound-interest-calculator",
+   "name": "Compound Interest Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 13,
+    "errors": 4,
+    "validate": 7,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 650
+   },
+   "note": "Checked 1,000 at 12% monthly for 1 year = 1,126.83, 10,000 at 8% quarterly for 5 years = 14,859.47, 100/month at 1%/month for 12 months = 1,268.25 (ordinary annuity), and defaults 2,319,153.94. Added effective annual rate and deposit-timing note.",
+   "problems": []
+  },
+  {
+   "key": "web/sip-investment-planner",
+   "name": "SIP Investment Planner",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 11,
+    "errors": 4,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 664
+   },
+   "note": "Checked 10,000/month at 12% for 10 years = 2,323,390.76 with the annuity-due SIP formula (matches common SIP calculators), and a 10% step-up case worked out year by year (28,524.13).",
+   "problems": []
+  },
+  {
+   "key": "web/inflation-impact-calculator",
+   "name": "Inflation Impact Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 4,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 651
+   },
+   "note": "Checked 100,000 at 10% for 10 years: cost 259,374.25, buying power 38,554.33, loss 61.4%, doubling time ln2/ln1.1 = 7.3 years. Added doubling time; deflation now shown as buying power gained instead of a negative loss.",
+   "problems": []
+  },
+  {
+   "key": "web/zakat-calculator",
+   "name": "Zakat Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 16,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 12,
+    "outputs": 6,
+    "readme": 677
+   },
+   "note": "Checked defaults by hand: 200,000 cash + 2 tola (23.3276 g) gold at 30,000/g = 899,828, silver nisab 612.36 g x 350 = 214,326, zakat 2.5% = 22,495.70. Nisab weights 87.48 g / 612.36 g and tola 11.6638 g are the usual figures.",
+   "problems": []
+  },
+  {
+   "key": "web/budget-planner-50-30-20",
+   "name": "Budget Planner 50/30/20",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 12,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 6,
+    "outputs": 13,
+    "readme": 623
+   },
+   "note": "Checked 150,000 splits to 75,000/45,000/30,000 and a 60/30/10 split of 2,000. Actual-spending comparison checked by hand.",
+   "problems": []
+  },
+  {
+   "key": "web/expense-splitter",
+   "name": "Expense Splitter",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 17,
+    "errors": 6,
+    "validate": 6,
+    "inputs": 6,
+    "outputs": 6,
+    "readme": 665
+   },
+   "note": "Checked defaults: 12,000 among 3 = 4,000 each, Bilal pays Ali 4,000 and Sara pays Ali 1,000; 100 split 3 ways gives 33.33 + 33.33 and balances sum to exactly 0. Added per-expense 'shared by' and per-person paid/share/balance lines.",
+   "problems": []
+  },
+  {
+   "key": "web/credit-card-payoff-calculator",
+   "name": "Credit Card Payoff Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 16,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 703
+   },
+   "note": "Checked 150,000 at 36% APR paying 10,000: 21 months, interest 52,279.33, last payment 2,279.33 (simulated by hand), and payment to clear in 12 months 15,069.31 by the annuity formula.",
+   "problems": []
+  },
+  {
+   "key": "web/savings-goal-tracker",
+   "name": "Savings Goal Tracker",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 16,
+    "errors": 4,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 628
+   },
+   "note": "Checked 450,000 gap over 24 months = 18,750/month, and at 6% a year 50,000 grows to 56,357.99 so 17,444.27/month is needed (sinking-fund formula).",
+   "problems": []
+  },
+  {
+   "key": "web/car-loan-calculator",
+   "name": "Car Loan Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 16,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 8,
+    "outputs": 6,
+    "readme": 709
+   },
+   "note": "Checked 6,500,000 with 30% down: loan 4,550,000, 16% for 60 months EMI 110,647.16, interest 2,088,829.59 by the annuity formula; insurance and fee totals by hand.",
+   "problems": []
+  },
+  {
+   "key": "web/net-worth-calculator",
+   "name": "Net Worth Calculator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 6,
+    "outputs": 8,
+    "readme": 649
+   },
+   "note": "Checked defaults by hand: assets 16,150,000 - debts 4,585,000 = 11,565,000, debt-to-assets 28.4%. Blank rows ignored, bad and negative rows named in the error.",
+   "problems": []
+  },
+  {
+   "key": "web/emergency-fund-calculator",
+   "name": "Emergency Fund Calculator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 4,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 729
+   },
+   "note": "Checked defaults: 6 x 120,000 = 720,000 target, 200,000 covers 1.7 months, 520,000 / 12 = 43,333.33 a month; 9-month case 1,080,000.",
+   "problems": []
+  },
+  {
+   "key": "web/break-even-calculator",
+   "name": "Break-even Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 16,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 5,
+    "readme": 665
+   },
+   "note": "Checked defaults: 350,000 / (1,200 - 700) = 700 units, sales 840,000, margin 41.7%, 900 units for 100,000 profit, 50,000 profit at 800 units; 1,000 / 7 rounds up to 143.",
+   "problems": []
+  },
+  {
+   "key": "web/profit-margin-calculator",
+   "name": "Profit Margin Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 15,
+    "errors": 4,
+    "validate": 8,
+    "inputs": 5,
+    "outputs": 5,
+    "readme": 691
+   },
+   "note": "Checked 800 -> 1,000: margin 20%, markup 25%; 25% margin on 800 = 1,066.67 (markup 33.33%); 25% markup + 18% tax = 1,180.",
+   "problems": []
+  },
+  {
+   "key": "web/discount-calculator",
+   "name": "Discount Calculator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 4,
+    "readme": 650
+   },
+   "note": "Checked 5,000 less 20% then 10% = 3,600 (28% combined, not 30%); with 200 coupon and 17% tax = 3,978. Added flat coupon and sales tax inputs.",
+   "problems": []
+  },
+  {
+   "key": "web/sales-tax-gst-calculator",
+   "name": "Sales Tax / GST Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 12,
+    "errors": 2,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 4,
+    "readme": 606
+   },
+   "note": "Checked 17% on 2,500 = 425 tax, 2,925 gross, and removing 17% from 2,925 gives 2,500 (divide by 1.17, not multiply by 0.83). Tests strengthened from 1 to 5.",
+   "problems": []
+  },
+  {
+   "key": "web/tip-calculator",
+   "name": "Tip Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 6,
+    "outputs": 5,
+    "readme": 627
+   },
+   "note": "Checked defaults: 4,850 + 10% = 5,335 / 3 = 1,778.33 rounded up to 1,780; with 16% tax and tip after tax: tax 776, tip 562.60, total 6,188.60.",
+   "problems": []
+  },
+  {
+   "key": "web/roi-calculator",
+   "name": "ROI Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 4,
+    "validate": 7,
+    "inputs": 6,
+    "outputs": 5,
+    "readme": 708
+   },
+   "note": "Checked defaults: 2,600,000 + 180,000 - (2,000,000 + 90,000) = 690,000 profit, ROI 33.01%; 100 -> 121 over 730 days annualizes to 10.01%.",
+   "problems": []
+  },
+  {
+   "key": "web/cagr-calculator",
+   "name": "CAGR Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 11,
+    "errors": 4,
+    "validate": 10,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 670
+   },
+   "note": "Checked 500,000 -> 1,250,000 in 6 years = 2.5^(1/6)-1 = 16.50%, doubling 4.5 years; 100 -> 200 in 5 years = 14.87%; added a year-by-year value table.",
+   "problems": []
+  },
+  {
+   "key": "web/fuel-cost-calculator",
+   "name": "Fuel Cost Calculator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 14,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 6,
+    "outputs": 5,
+    "readme": 632
+   },
+   "note": "Checked defaults: 380 km x 2 / 12 km/l = 63.3 l x 265 = 16,783.33, 22.08 per km; 8 l/100 km over 200 km = 16 l.",
+   "problems": []
+  },
+  {
+   "key": "web/json-formatter-and-validator",
+   "name": "JSON Formatter & Validator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 662
+   },
+   "note": "Checked 2/4-space/tab/minified output against JSON.stringify by hand, key sorting, and that a trailing comma is reported at line 3, column 1. Added a summary (top-level kind, value count, depth) and a warning for integers over 15 digits that JSON.parse silently rounds.",
+   "problems": []
+  },
+  {
+   "key": "web/json-to-csv-converter",
+   "name": "JSON to CSV Converter",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 3,
+    "outputs": 5,
+    "readme": 717
+   },
+   "note": "Checked the default sample by hand: columns name,city,address.zip,tags,phone in first-seen order, quoting of commas and doubled quotes per RFC 4180. Added semicolon and tab separators (Excel in many locales).",
+   "problems": []
+  },
+  {
+   "key": "web/csv-to-json-converter",
+   "name": "CSV to JSON Converter",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 5,
+    "readme": 696
+   },
+   "note": "Checked quoted commas, escaped quotes and line breaks inside fields, delimiter detection, type detection (007 and 20-digit ids stay text). Now warns when rows have more cells than the header instead of dropping them silently.",
+   "problems": []
+  },
+  {
+   "key": "web/base64-encoder-decoder",
+   "name": "Base64 Encoder/Decoder",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 14,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 3,
+    "outputs": 9,
+    "readme": 634
+   },
+   "note": "Checked all RFC 4648 test vectors (f=Zg==, foobar=Zm9vYmFy), Unicode against Buffer, URL-safe '??>>' = Pz8-Pg. Binary payloads now show as hex instead of an error.",
+   "problems": []
+  },
+  {
+   "key": "web/url-encoder-decoder",
+   "name": "URL Encoder/Decoder",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 6,
+    "readme": 604
+   },
+   "note": "Checked 'a b&c' -> a%20b%26c, '\u00e9' -> %C3%A9, encodeURI keeps :/?=, + as space. Added double-encoding warning and length lines.",
+   "problems": []
+  },
+  {
+   "key": "web/jwt-decoder",
+   "name": "JWT Decoder",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 18,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 625
+   },
+   "note": "Checked the jwt.io sample (HS256, John Doe, iat 1516239022) and exp 1700000000 = 2023-11-14T22:13:20Z giving 'Not expired, 2 h left' at 20:13 and 'Expired' a day later. Added check time, clock-skew leeway and time left/ago.",
+   "problems": []
+  },
+  {
+   "key": "web/uuid-generator",
+   "name": "UUID Generator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 13,
+    "errors": 4,
+    "validate": 2,
+    "inputs": 4,
+    "outputs": 6,
+    "readme": 633
+   },
+   "note": "Checked v4 version/variant bits on 500 ids and uniqueness; v7 timestamp 1700000000000 ms encodes as 018bcfe5-6800 (hex by hand) and ids sort in creation order. Added v7.",
+   "problems": []
+  },
+  {
+   "key": "web/hash-generator",
+   "name": "Hash Generator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 7,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 12,
+    "errors": 1,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 2,
+    "readme": 693
+   },
+   "note": "Checked FIPS 180 'abc' vectors for SHA-1/SHA-256 and RFC 1321 MD5 vectors ('', abc, message digest, 80 digits). Added MD5 (still common for download checksums) and an expected-hash checker.",
+   "problems": []
+  },
+  {
+   "key": "web/unix-timestamp-converter",
+   "name": "Unix Timestamp Converter",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 18,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 698
+   },
+   "note": "Checked 1700000000 = 2023-11-14T22:13:20Z, 2024-02-29 = 1709164800 (19782 days x 86400), offsets +05:00. Microsecond and nanosecond stamps now recognised.",
+   "problems": []
+  },
+  {
+   "key": "web/color-converter",
+   "name": "Color Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 670
+   },
+   "note": "Checked hsl(120,100%,50%) = #00ff00, rgba(0,0,0,.5) = #00000080, CMYK of #3554d1 = 75/60/0/18 by hand, 50% tint/shade of red = #ff8080/#800000. Added CMYK and a tints/shades table.",
+   "problems": []
+  },
+  {
+   "key": "web/html-entity-encoder",
+   "name": "HTML Entity Encoder",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 11,
+    "errors": 1,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 6,
+    "readme": 658
+   },
+   "note": "Checked escaping of < > & \" ' and decoding of named, decimal and hex entities including emoji; invalid code points left alone. Added entity counts and a size guard.",
+   "problems": []
+  },
+  {
+   "key": "web/lorem-ipsum-generator",
+   "name": "Lorem Ipsum Generator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 691
+   },
+   "note": "Checked exact word counts, the classic 'Lorem ipsum dolor sit amet' start, sentence counts and that the same seed repeats the text. Added a sentence count line.",
+   "problems": []
+  },
+  {
+   "key": "web/query-string-parser",
+   "name": "Query String Parser",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 11,
+    "errors": 1,
+    "validate": 3,
+    "inputs": 3,
+    "outputs": 10,
+    "readme": 689
+   },
+   "note": "Checked the default shop URL by hand: q='winter jacket' (+ as space), size repeated twice, utm_source flagged and removed in the clean link; broken % sequences left as typed. Added sort and on/off options for the clean link.",
+   "problems": []
+  },
+  {
+   "key": "web/number-base-converter",
+   "name": "Number Base Converter",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 19,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 696
+   },
+   "note": "Checked 0xff=255, 0b1010=10, 777 octal=511, ZZ base36=1295, 30-digit decimal round-trips exactly, -1 = FF and -128 = 80 at 8 bits, -2 = FFFE at 16 bits. Added two's complement view.",
+   "problems": []
+  },
+  {
+   "key": "web/chmod-calculator",
+   "name": "Chmod Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 650
+   },
+   "note": "Checked 755 <-> rwxr-xr-x, 4755 = rwsr-xr-x, 1777 = rwxrwxrwt, 2640 = rw-r-S---, drwxrwsr-x = 2775, 754 = u=rwx,g=rx,o=r. Added folder wording and the u=/g=/o= form.",
+   "problems": []
+  },
+  {
+   "key": "web/word-counter",
+   "name": "Word Counter",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 18,
+    "errors": 2,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 9,
+    "readme": 654
+   },
+   "note": "Checked the default text by hand: 19 words, 3 sentences, 2 paragraphs; 19 words at 230 wpm = 5 s, at 140 wpm = 8 s; 460 words = 2 min. Urdu words and the Urdu full stop counted. Added adjustable reading/speaking speeds and average word length.",
+   "problems": []
+  },
+  {
+   "key": "web/case-converter",
+   "name": "Case Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 16,
+    "errors": 1,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 6,
+    "readme": 629
+   },
+   "note": "Checked 'the lord of the rings' -> 'The Lord of the Rings', last word capitalised ('What Is It For'), code cases (camel/snake/kebab/constant/pascal), toggle. Acronyms like NASA/PDF are now kept.",
+   "problems": []
+  },
+  {
+   "key": "web/remove-duplicate-lines",
+   "name": "Remove Duplicate Lines",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 10,
+    "errors": 1,
+    "validate": 2,
+    "inputs": 4,
+    "outputs": 6,
+    "readme": 658
+   },
+   "note": "Checked the default list by hand: apple, Banana, cherry kept; 2 duplicates and 1 empty line removed; case/space options. Added a table of which lines repeated and how often.",
+   "problems": []
+  },
+  {
+   "key": "web/sort-lines",
+   "name": "Sort Lines",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 9,
+    "errors": 1,
+    "validate": 2,
+    "inputs": 5,
+    "outputs": 6,
+    "readme": 657
+   },
+   "note": "Checked natural order item1 < item2 < item10, case-insensitive A-Z, numeric with 1,200 and -5, length and descending, stable ties.",
+   "problems": []
+  },
+  {
+   "key": "web/find-and-replace",
+   "name": "Find and Replace",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 5,
+    "outputs": 6,
+    "readme": 667
+   },
+   "note": "Checked the default (3 replacements on 2 lines), regex groups, whole-word with Urdu, case options. A $n for a group that does not exist used to insert the whole input text; now kept literally like String.replace; $$ gives $.",
+   "problems": []
+  },
+  {
+   "key": "web/text-cleaner",
+   "name": "Text Cleaner",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 8,
+    "errors": 1,
+    "validate": 2,
+    "inputs": 8,
+    "outputs": 6,
+    "readme": 674
+   },
+   "note": "Checked invisible characters (U+200B..U+200D, U+FEFF, soft hyphen, bidi marks), odd spaces (U+00A0, U+2000-U+200A, U+3000), curly quotes and dashes, CRLF handling, blank-line squeeze.",
+   "problems": []
+  },
+  {
+   "key": "web/readability-score",
+   "name": "Readability Score",
+   "platform": "web",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 16,
+    "errors": 2,
+    "validate": 3,
+    "inputs": 2,
+    "outputs": 13,
+    "readme": 676
+   },
+   "note": "Checked Flesch by hand on 'The cat sat on the mat today. It was a very happy cat.': 13 words, 2 sentences, 16 syllables, ease 96.11, grade 1.47. Added Gunning Fog, ARI and a target-audience verdict. Syllables are a heuristic.",
+   "problems": []
+  },
+  {
+   "key": "web/keyword-density-checker",
+   "name": "Keyword Density Checker",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 9,
+    "errors": 1,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 6,
+    "readme": 680
+   },
+   "note": "Checked the default article by hand: 24 words, 'solar panels' 3 times = 6/24 = 25%, 'panels' 3 = 12.5%; Urdu tokens and apostrophes kept.",
+   "problems": []
+  },
+  {
+   "key": "web/bulk-text-prefix-suffix",
+   "name": "Bulk Text Prefix/Suffix",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 8,
+    "errors": 2,
+    "validate": 2,
+    "inputs": 8,
+    "outputs": 6,
+    "readme": 695
+   },
+   "note": "Checked the default codes become 'PK-1001', 'PK-1002', 'PK-1003' with the blank line skipped, O'Brien escaped as O''Brien for SQL, \"hi\" escaped for code, prefix/suffix per line.",
+   "problems": []
+  },
+  {
+   "key": "web/line-numberer",
+   "name": "Line Numberer",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 9,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 6,
+    "outputs": 6,
+    "readme": 626
+   },
+   "note": "Checked the default list numbers 1-3 with the blank line kept unnumbered, padding to two digits at 10+ lines, start 10 step 10.",
+   "problems": []
+  },
+  {
+   "key": "web/date-difference-calculator",
+   "name": "Date Difference Calculator",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 14,
+    "errors": 2,
+    "validate": 3,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 668
+   },
+   "note": "Checked 2024-01-01 to 2025-01-01 = 366 days; 2026-01-01 to 2026-12-25 = 358 days = 11 months 24 days, 256 weekdays (51 weeks x 5 + one Thursday); Jan 31 -> Mar 1 = 1 month 1 day; end-date-inclusive and swap.",
+   "problems": []
+  },
+  {
+   "key": "web/add-days-to-date",
+   "name": "Add Days to Date",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 14,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 4,
+    "readme": 619
+   },
+   "note": "Checked 2026-12-15 + 90 days = Monday 2027-03-15 (16+31+28+15), + 10 business days = 2026-12-29, Jan 31 + 1 month = Feb 28, Feb 29 + 1 year = Feb 28, Friday-only weekend.",
+   "problems": []
+  },
+  {
+   "key": "web/age-calculator",
+   "name": "Age Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 2,
+    "outputs": 7,
+    "readme": 654
+   },
+   "note": "Checked 1990-06-15 on 2026-12-15: 36 years 6 months 0 days, 13,332 days (36x365 + 9 leap days + 183), born on a Friday, next birthday Tuesday 2027-06-15 in 182 days; 29 Feb birthday falls on 28 Feb in common years.",
+   "problems": []
+  },
+  {
+   "key": "web/gpa-calculator",
+   "name": "GPA Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 14,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 6,
+    "outputs": 8,
+    "readme": 688
+   },
+   "note": "Checked defaults by hand: (4x3 + 3.33x4 + 3.67x2) / 9 = 32.66/9 = 3.63; new CGPA from 3.20 over 60 credits = 224.66/69 = 3.26. Added cumulative GPA and a per-course table.",
+   "problems": []
+  },
+  {
+   "key": "web/marks-percentage-calculator",
+   "name": "Marks Percentage Calculator",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 7,
+    "outputs": 8,
+    "readme": 671
+   },
+   "note": "Checked 935/1100 = 85% grade A, 55 more marks for 90%; subject-wise 78/100 + 45/50 + 60/75 = 183/225 = 81.33%.",
+   "problems": []
+  },
+  {
+   "key": "web/quadratic-equation-solver",
+   "name": "Quadratic Equation Solver",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 16,
+    "errors": 2,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 11,
+    "readme": 682
+   },
+   "note": "Checked x\u00b2-3x+2 -> 1 and 2, vertex (1.5, -0.25), D = 1; x\u00b2+2x+1 double root -1; x\u00b2+2x+5 -> -1 \u00b1 2i; x\u00b2 - 1e8 x + 1 small root 1e-8 (stable form); linear and degenerate cases.",
+   "problems": []
+  },
+  {
+   "key": "web/prime-number-checker",
+   "name": "Prime Number Checker",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 17,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 3,
+    "outputs": 9,
+    "readme": 723
+   },
+   "note": "Checked isPrime against a sieve for 0..10,000, Carmichael 561 and strong pseudoprime 3215031751 rejected, 25 primes below 100, 600851475143 = 71 \u00d7 839 \u00d7 1471 \u00d7 6857 and 2^53-1 = 6361 \u00d7 69431 \u00d7 20394401 (multiplied back). Added full factorisation and nearest primes.",
+   "problems": []
+  },
+  {
+   "key": "web/lcm-and-hcf-calculator",
+   "name": "LCM and HCF Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 1,
+    "outputs": 8,
+    "readme": 647
+   },
+   "note": "Checked 12, 18, 30: HCF 6, LCM 180; 123456789012345678 = 2 \u00d7 3^3 \u00d7 21491747 \u00d7 106377431 (multiplied back). Added HCF/LCM factorisations, co-prime check and LCM \u00f7 each number.",
+   "problems": []
+  },
+  {
+   "key": "web/percentage-calculator",
+   "name": "Percentage Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 7,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 16,
+    "errors": 5,
+    "validate": 8,
+    "inputs": 3,
+    "outputs": 1,
+    "readme": 626
+   },
+   "note": "Checked 15% of 2,400 = 360, 30 of 200 = 15%, 80 -> 100 = +25%, 100 -> 80 = -20%, 117 incl. 17% = 100 before. Added the remaining/added amount and the formula used.",
+   "problems": []
+  },
+  {
+   "key": "web/bmi-calculator",
+   "name": "BMI Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 5,
+    "readme": 638
+   },
+   "note": "Checked 72 kg / 1.72 m\u00b2 = 24.3 (WHO healthy, Asian overweight at 23), healthy range 54.7-68.0 kg, imperial 5 ft 9 in / 154.32 lb equals 70 kg / 175.26 cm. Added kg to gain/lose and BMI Prime.",
+   "problems": []
+  },
+  {
+   "key": "web/ideal-weight-calculator",
+   "name": "Ideal Weight Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 12,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 6,
+    "outputs": 7,
+    "readme": 689
+   },
+   "note": "Checked 170 cm: BMI 18.5-22.9 range = 53.5-66.2 kg (118-146 lb); Devine male 50 + 2.3 x 6.93 in = 65.9 kg, Robinson female 60.8 kg; 5 ft 7 in = 170.18 cm.",
+   "problems": []
+  },
+  {
+   "key": "web/water-intake-calculator",
+   "name": "Water Intake Calculator",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 7,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 12,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 5,
+    "readme": 671
+   },
+   "note": "Checked 70 kg: 33 ml/kg = 2.31 l + 0.35 l per 30 min exercise = 2.66 l, 11 glasses of 250 ml (10.64 up), one every 87 min over 16 h; hot weather +0.5 l. The 33 ml/kg rule is a common guideline, not a medical standard.",
+   "problems": []
+  },
+  {
+   "key": "web/pregnancy-due-date-calculator",
+   "name": "Pregnancy Due Date Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 4,
+    "validate": 8,
+    "inputs": 5,
+    "outputs": 9,
+    "readme": 708
+   },
+   "note": "Checked Naegele's rule: LMP 2026-01-01 + 280 days = Thursday 2026-10-08; 10w0d on 2026-03-12 with 210 days to go; 32-day cycle shifts LMP by 4 days; IVF day-5 transfer = LMP + 19, day-3 = + 17; weeks 37-42 window 2026-09-17 to 2026-10-22.",
+   "problems": []
+  },
+  {
+   "key": "web/heart-rate-zone-calculator",
+   "name": "Heart Rate Zone Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 11,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 728
+   },
+   "note": "Checked Tanaka 208 - 0.7 x 35 = 183.5 -> 184, zones 50-100% of max (zone 2 110-129), Karvonen 60 + (180-60) x 70-80% = 144-156.",
+   "problems": []
+  },
+  {
+   "key": "web/pace-calculator",
+   "name": "Pace Calculator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 16,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 625
+   },
+   "note": "Checked 10 km in 55:00 = 5:30/km, 8:51/mile, 10.91 km/h, Riegel half 2:01:21 and marathon 4:13:01 by hand; 26.2 mi at 9:00/mi = 3:55:48.",
+   "problems": []
+  },
+  {
+   "key": "web/one-rep-max-calculator",
+   "name": "One Rep Max Calculator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 659
+   },
+   "note": "80 kg x 5: Epley 93.3, Brzycki 90.0, average 91.7 rounded to 92.5 kg; 80% row 72.5 kg checked by hand.",
+   "problems": []
+  },
+  {
+   "key": "web/markup-calculator",
+   "name": "Markup Calculator",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 4,
+    "readme": 625
+   },
+   "note": "Checked 25% markup and 20% margin on 800 both give 1,000; 40% margin on 600 = 1,000 with 66.67% markup.",
+   "problems": []
+  },
+  {
+   "key": "web/length-converter",
+   "name": "Length Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 16,
+    "errors": 5,
+    "validate": 3,
+    "inputs": 13,
+    "outputs": 6,
+    "readme": 622
+   },
+   "note": "Checked 1 m = 3.2808399 ft, 1 mi = 1.609344 km, 5 ft = 152.4 cm, 1.75 m = 5 ft 8.9 in by hand against exact definitions (1 in = 2.54 cm).",
+   "problems": []
+  },
+  {
+   "key": "web/weight-converter",
+   "name": "Weight Converter",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 4,
+    "validate": 3,
+    "inputs": 15,
+    "outputs": 7,
+    "readme": 607
+   },
+   "note": "Checked 1 kg = 2.2046226 lb = 2 lb 3.3 oz = 85 tola 8 masha 6.6 ratti; 1 tola = 96 ratti; 1 maund = 40 seer; 10 g = 10 masha 2.3 ratti.",
+   "problems": []
+  },
+  {
+   "key": "web/temperature-converter",
+   "name": "Temperature Converter",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 626
+   },
+   "note": "Checked 100 \u00b0C = 212 \u00b0F = 373.15 K, -40 \u00b0F = -40 \u00b0C, 300 K = 26.85 \u00b0C = 80.33 \u00b0F; a change of 10 \u00b0C = 18 \u00b0F.",
+   "problems": []
+  },
+  {
+   "key": "web/area-converter",
+   "name": "Area Converter",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 15,
+    "errors": 5,
+    "validate": 4,
+    "inputs": 12,
+    "outputs": 6,
+    "readme": 617
+   },
+   "note": "Checked 1 kanal (225) = 4,500 sq ft = 500 sq yd = 418.06368 m\u00b2; 1 acre = 193.6 marla = 9 kanal 13.6 marla; 1 ha = 2.4710538 acres.",
+   "problems": []
+  },
+  {
+   "key": "web/volume-converter",
+   "name": "Volume Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 13,
+    "errors": 4,
+    "validate": 3,
+    "inputs": 13,
+    "outputs": 6,
+    "readme": 600
+   },
+   "note": "Checked 1 L = 0.26417205 US gal, 1 UK gal = 4.54609 L = 1.2009499 US gal, 1 tbsp = 3 tsp, 1 cup = 250 ml.",
+   "problems": []
+  },
+  {
+   "key": "web/speed-converter",
+   "name": "Speed Converter",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 8,
+    "outputs": 7,
+    "readme": 577
+   },
+   "note": "Checked 100 km/h = 62.137119 mph, 36 km/h = 10 m/s, 1 knot = 1.852 km/h; 50 km/h covers 100 km in 2 h.",
+   "problems": []
+  },
+  {
+   "key": "web/time-converter",
+   "name": "Time Converter",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 13,
+    "errors": 4,
+    "validate": 3,
+    "inputs": 11,
+    "outputs": 6,
+    "readme": 617
+   },
+   "note": "Checked 36 h = 2,160 min = 1.5 d, 1 yr = 365.2425 d, 100,000 s = 1 d 3 h 46 min 40 s.",
+   "problems": []
+  },
+  {
+   "key": "web/data-size-converter",
+   "name": "Data Size Converter",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 5,
+    "validate": 4,
+    "inputs": 8,
+    "outputs": 6,
+    "readme": 633
+   },
+   "note": "Checked 1 TB = 931.32257 GiB, 1 KiB = 1,024 B, 1 Gb = 125 MB; 1 TB at 100 Mbps = 80,000 s = 22 h 13 min 20 s.",
+   "problems": []
+  },
+  {
+   "key": "web/pressure-converter",
+   "name": "Pressure Converter",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 4,
+    "validate": 3,
+    "inputs": 13,
+    "outputs": 6,
+    "readme": 598
+   },
+   "note": "Checked 32 psi = 2.2063223 bar, 1 atm = 101.325 kPa, 1 bar = 14.503774 psi; mmHg uses the conventional 133.322387 Pa so 1 atm shows 759.99989 mmHg.",
+   "problems": []
+  },
+  {
+   "key": "web/energy-converter",
+   "name": "Energy Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 11,
+    "errors": 4,
+    "validate": 3,
+    "inputs": 11,
+    "outputs": 6,
+    "readme": 609
+   },
+   "note": "Checked 1 kWh = 860.42065 kcal = 3,412.1416 BTU, 1 kcal = 4.184 kJ; 1 eV in kWh now shows 4.45049 \u00d7 10\u207b\u00b2\u2076 instead of 0.",
+   "problems": []
+  },
+  {
+   "key": "web/power-converter",
+   "name": "Power Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 11,
+    "errors": 4,
+    "validate": 3,
+    "inputs": 10,
+    "outputs": 6,
+    "readme": 596
+   },
+   "note": "Checked 1.5 AC ton = 18,000 BTU/h = 5.2752793 kW, 1 hp = 745.69987 W, 100 kW = 134.10221 hp.",
+   "problems": []
+  },
+  {
+   "key": "web/angle-converter",
+   "name": "Angle Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 9,
+    "outputs": 7,
+    "readme": 609
+   },
+   "note": "Checked 90\u00b0 = \u03c0/2 = 1.5707963 rad = 100 grad = 0.25 turn; -30.5125\u00b0 = -30\u00b0 30\u2032 45\u2033, same direction as 329.4875\u00b0.",
+   "problems": []
+  },
+  {
+   "key": "web/land-area-calculator-marla-kanal",
+   "name": "Land Area Calculator (Marla/Kanal)",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 17,
+    "errors": 6,
+    "validate": 6,
+    "inputs": 17,
+    "outputs": 9,
+    "readme": 728
+   },
+   "note": "Checked 10 marla (225) = 0.5 kanal = 2,250 sq ft; 30 x 75 ft = 10 marla; 35 x 70 ft = 2,450 sq ft = 10 marla 8 sarsai; 10 x 15 gaz = 6 marla; 8 kanal at 272.25 = 1 acre = 43,560 sq ft.",
+   "problems": []
+  },
+  {
+   "key": "web/paint-calculator",
+   "name": "Paint Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 18,
+    "errors": 5,
+    "validate": 12,
+    "inputs": 9,
+    "outputs": 4,
+    "readme": 664
+   },
+   "note": "Checked 37.1 m\u00b2 walls x 2 coats / 10 x 1.1 = 8.2 L -> 2 x 4 L + 1 x 1 L; with ceiling 51.1 m\u00b2 -> 11.2 L. Tin search verified on 11 L with 4/10 L tins (12 L beats 14 L).",
+   "problems": []
+  },
+  {
+   "key": "web/tile-calculator",
+   "name": "Tile Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 16,
+    "errors": 6,
+    "validate": 8,
+    "inputs": 9,
+    "outputs": 6,
+    "readme": 640
+   },
+   "note": "Checked 4 x 3 m with 60 cm tiles: 12 / 0.36 x 1.1 = 36.7 -> 37 tiles, 10 boxes of 4, 25,000 total, 2,083.33 per m\u00b2; 10 x 10 ft with 12 in tiles at 5% = 105.",
+   "problems": []
+  },
+  {
+   "key": "web/contrast-checker",
+   "name": "Contrast Checker",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 18,
+    "errors": 4,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 653
+   },
+   "note": "Checked WCAG ratios by hand: #777 on white 4.478 (shown 4.47, fail), #7a7a7a 4.29, red on white 3.998; suggested #767676 is the known lightest grey passing AA on white (4.54).",
+   "problems": []
+  },
+  {
+   "key": "web/password-generator",
+   "name": "Password Generator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 8,
+    "outputs": 6,
+    "readme": 702
+   },
+   "note": "Checked pool sizes 86 and 81 (without look-alikes) and 16 chars = 101 bits; guess time 2^39 / 1e10 = 55 s. Uses crypto randomness; randomness itself can only be spot-checked.",
+   "problems": []
+  },
+  {
+   "key": "windows/bulk-file-renamer",
+   "name": "Bulk File Renamer",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 10,
+    "asserts": 23,
+    "errors": 6,
+    "validate": 13,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 948
+   },
+   "note": "Checked by hand: a.jpg,b.JPG with holiday-{n:3} -> holiday-001.jpg, holiday-002.JPG; swap 1.txt<->2.txt and undo restore contents; {date}_{n:2}_{name}.{ext} upper, start 7 -> DATE_07_SCAN.PDF. Conflicts, reserved names, >255 chars flagged.",
+   "problems": []
+  },
+  {
+   "key": "windows/duplicate-file-finder",
+   "name": "Duplicate File Finder",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 17,
+    "errors": 4,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 868
+   },
+   "note": "Checked: 3 identical 3000-byte files -> 2 extra copies, 6000 B = 5.9 KB freeable; 200 KB files differing only in the last byte are not grouped (full SHA-256 after the 64 KB quick hash). Same folder twice or hard links not double counted.",
+   "problems": []
+  },
+  {
+   "key": "windows/folder-size-analyzer",
+   "name": "Folder Size Analyzer",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 748
+   },
+   "note": "Checked: folders of 300, 5000 and 20 bytes -> total 5320, shares 5.6% / 94.0% / 0.4%, 5000 B shown as 4.9 KB (binary units like Explorer). Links not followed, unreadable items counted and reported.",
+   "problems": []
+  },
+  {
+   "key": "windows/empty-folder-cleaner",
+   "name": "Empty Folder Cleaner",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 703
+   },
+   "note": "Checked: a/b/c, d and full/e empty (full has a file) -> 5 empty, 3 top-level; Thumbs.db-only folder counts as empty when ticked; chosen folder itself never removed.",
+   "problems": []
+  },
+  {
+   "key": "windows/file-organizer-by-type",
+   "name": "File Organizer by Type",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 15,
+    "errors": 2,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 784
+   },
+   "note": "Checked: a.JPG, b.png, c.heic -> Images 3, d.xlsx -> Spreadsheets, e.zip -> Archives; name clash kept as 'photo (2).jpg', original untouched.",
+   "problems": []
+  },
+  {
+   "key": "windows/file-organizer-by-date",
+   "name": "File Organizer by Date",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 18,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 835
+   },
+   "note": "Checked: modified 2020-02-29, 2020-03-01, 2021-03-31 -> 2020-02, 2020-03, 2021-03 (Year-Month); EXIF DateTime 2019:07:04 10:00 beats an mtime of 2021-02-03. Two a.txt files -> a.txt and a (2).txt; a second recursive run moves nothing.",
+   "problems": []
+  },
+  {
+   "key": "windows/large-file-finder",
+   "name": "Large File Finder",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 6,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 762
+   },
+   "note": "Checked: sizes 5, 500, 50, 5000 with top 2 -> 5000, 500 (scanned 4 files, 5555 bytes); 2 MiB file shown as 2.0 MB; mtime 40 days before now -> '40 days ago'; 90 days -> 3 months.",
+   "problems": []
+  },
+  {
+   "key": "windows/batch-image-resizer",
+   "name": "Batch Image Resizer",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 26,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 11,
+    "outputs": 3,
+    "readme": 904
+   },
+   "note": "Checked: 4000x3000 fit 1920x1080 -> 1440x1080 (scale 0.36); 3000x2000 fit 800x800 -> 800x533; height 500 -> 750x500; 150% of 300x200 -> 450x300 only when enlarging is allowed; fill 200x100 on a 100x80 image without enlarging -> 100x50 (same 2:1 shape).",
+   "problems": []
+  },
+  {
+   "key": "windows/batch-image-converter",
+   "name": "Batch Image Converter",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 11,
+    "errors": 3,
+    "validate": 2,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 858
+   },
+   "note": "Checked: every format round-trips 2 images; EXIF orientation 6 image saved upright 40x60 with orientation 1 and camera name kept; 16-bit PNG values 0/16448/32896/65535 -> 0/64/128/255 in BMP (v*255/65535).",
+   "problems": []
+  },
+  {
+   "key": "windows/image-compressor",
+   "name": "Image Compressor",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 17,
+    "errors": 4,
+    "validate": 4,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 926
+   },
+   "note": "Checked: 800x600 noisy JPG at q60 with 2560->400 limit -> 400x300 and over 50% smaller; 300x200 -> WebP with 150 limit -> 150x100, 'Saved' equals 1 - after/before; a 64 px image under the 2560 limit that would grow keeps its original bytes (Saved 0%).",
+   "problems": []
+  },
+  {
+   "key": "windows/photo-renamer-by-exif-date",
+   "name": "Photo Renamer by EXIF Date",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 866
+   },
+   "note": "Checked: taken 2023:12:31 23:59:58 with pattern 20240506_070809 and prefix 'Murree trip' -> 'Murree trip 20231231_235958.jpg'; two photos in the same second -> name and 'name (2)'; already-named files skipped.",
+   "problems": []
+  },
+  {
+   "key": "windows/exif-cleaner",
+   "name": "EXIF Cleaner",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 18,
+    "errors": 3,
+    "validate": 2,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 764
+   },
+   "note": "Checked on JPG, PNG, WebP and TIFF with GPS + orientation 6: 'remove everything' leaves no GPS/camera tags and the picture upright (JPG keeps orientation 6 tag, pixels byte-identical); 'location only' keeps camera name and date taken 2024:05:06 07:08:09 but no GPS block. Originals untouched.",
+   "problems": []
+  },
+  {
+   "key": "windows/thumbnail-generator",
+   "name": "Thumbnail Generator",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 11,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 877
+   },
+   "note": "Checked: 1000x500 at 100 -> 100x50; 200x800 -> 25x100; 3000x1001 at 300 -> 300x100 (100.1 rounds down); square crop of a 40x60 image -> 40x40 (not enlarged).",
+   "problems": []
+  },
+  {
+   "key": "windows/contact-sheet-maker",
+   "name": "Contact Sheet Maker",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 14,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 893
+   },
+   "note": "Checked layout by hand: cell 100 -> gap 6, caption 20; 7 photos in 3 columns -> 324x384 px (+32 with a title); 7 photos at 4 per sheet -> sheets of 4 and 3; 5 photos at 3 per sheet -> 2-page PDF.",
+   "problems": []
+  },
+  {
+   "key": "windows/icon-converter-ico",
+   "name": "Icon Converter (ICO)",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 12,
+    "errors": 2,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 771
+   },
+   "note": "Checked: 300x150 padded -> ICO holding exactly 16, 32, 256; 90x30 bar cropped keeps the red middle third at the centre; sizes '256, 16 16 ,32' -> [16, 32, 256]; 4, 512, 16.5 refused.",
+   "problems": []
+  },
+  {
+   "key": "windows/image-to-pdf",
+   "name": "Image to PDF",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 792
+   },
+   "note": "Checked: A4 at 150 dpi = 210/25.4*150 x 297/25.4*150 = 1240x1754 px -> 595x842 pt; landscape picture turns the page to 842x595; Letter at 300 dpi = 2550x3300 px -> 612x792 pt; a 100x50 picture is not enlarged (5000 red pixels).",
+   "problems": []
+  },
+  {
+   "key": "windows/video-to-images",
+   "name": "Video to Images",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 23,
+    "errors": 7,
+    "validate": 9,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 953
+   },
+   "note": "Checked on generated videos: slides A, B, black, C (cross-fade), A -> A, B, C (blank and repeat dropped), A, B, C, A when repeats kept; new 'every 1.5 s' mode on a 6 s, 20 fps video saves frames at 0, 1.5, 3, 4.5 s = A, A, B, C.",
+   "problems": []
+  },
+  {
+   "key": "windows/photo-rotator-by-exif",
+   "name": "Photo Rotator by EXIF",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 11,
+    "errors": 3,
+    "validate": 2,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 790
+   },
+   "note": "Checked all 8 EXIF orientations on a 3x2 picture with a red top-left pixel: e.g. tag 6 -> 2x3 with red at (1,0) (turned 90 deg right), tag 8 -> red at (0,2), tag 3 -> (2,1); result tag reset to 1, camera name kept; upright photos are not re-saved.",
+   "problems": []
+  },
+  {
+   "key": "windows/image-grayscale-converter",
+   "name": "Image Grayscale Converter",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 13,
+    "errors": 2,
+    "validate": 2,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 977
+   },
+   "note": "Checked luma by hand (BT.601): (200,30,30) -> 80.83 -> 81, (0,255,0) -> 149.7 -> 150; threshold 150 makes 150 white, 151 makes it black; contrast stretch maps 100/150 -> 0/255; 16-bit 0/32896/65535 -> 0/128/255.",
+   "problems": []
+  },
+  {
+   "key": "windows/image-border-adder",
+   "name": "Image Border Adder",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 14,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 858
+   },
+   "note": "Checked: 200x100 + 10 px -> 220x120; 5% of the 100 px side -> 210x110; 3% of 333 = 9.99 -> 10 px; pad to square: 200x100 + 10 px -> 220x220 with 60 px top and bottom; transparent PNG keeps its transparent middle.",
+   "problems": []
+  },
+  {
+   "key": "windows/image-splitter-grid",
+   "name": "Image Splitter (grid)",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 712
+   },
+   "note": "Checked: 100 px in 3 columns -> edges 0, 33, 67, 100 = widths 33, 34, 33 covering every pixel; 90x60 in 2x3 -> six 30x30 tiles; Instagram order: bottom-right tile is 'post 01'.",
+   "problems": []
+  },
+  {
+   "key": "windows/color-palette-extractor",
+   "name": "Color Palette Extractor",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 5,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 710
+   },
+   "note": "Checked: 100x100 red with a 25-row blue band -> #ff0000 75.0%, #0000ff 25.0%; blue logo on white -> white 96.0%, and with 'ignore white/black' #1e90ff 100%; text colour by WCAG luminance: #777777 (0.184) -> black, #757575 (0.178) -> white.",
+   "problems": []
+  },
+  {
+   "key": "windows/image-metadata-viewer",
+   "name": "Image Metadata Viewer",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 707
+   },
+   "note": "Checked GPS by hand: 31 30' 0\" N, 74 20' 0\" E -> 31.500000, 74.333333; 33 52' 4.8\" S, 70 30' W -> -33.868000, -70.500000; altitude 2240.4 -> 2240 m.",
+   "problems": []
+  },
+  {
+   "key": "windows/pdf-merger",
+   "name": "PDF Merger",
+   "platform": "windows",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 10,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 11,
+    "errors": 4,
+    "validate": 2,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 806
+   },
+   "note": "Checked: [A1,A2] + [B1] -> A1,A2,B1 with page map 1-2 and 3; by file name Part2 (3 pages) before part10 -> Y1,Y2,Y3,X with bookmarks Part2 at page 1 and part10 at page 4; password-locked and non-PDF inputs refused with a message; output never overwrites (merged (2).pdf).",
+   "problems": []
+  },
+  {
+   "key": "windows/pdf-splitter",
+   "name": "PDF Splitter",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 16,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 743
+   },
+   "note": "Checked: 5 pages every 2 -> [1-2],[3-4],[5]; ranges '1-2; 5-' on 6 pages -> pages 1-2 and 5-6; bookmarks on pages 2 and 5 of a 6-page PDF -> Start (p1), Chapter 1 (p2-4), Chapter 2 (p5-6), nested bookmark ignored.",
+   "problems": []
+  },
+  {
+   "key": "windows/pdf-page-rotator",
+   "name": "PDF Page Rotator",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 14,
+    "errors": 5,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 754
+   },
+   "note": "Checked: pages 2-3 anti-clockwise on 3 pages -> rotations 0, 270, 270; 'even' + 180 on 5 pages where page 4 was already 90 -> 0, 180, 0, 270, 0; 'Back to normal' sets all to 0; [0,1,2,4,6,7] described as '1-3, 5, 7-8'.",
+   "problems": []
+  },
+  {
+   "key": "windows/pdf-page-extractor",
+   "name": "PDF Page Extractor",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 10,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 726
+   },
+   "note": "Checked: '3, 1-2' on A-D -> C, A, B; '2-' on A-C -> B, C; remove '2, 4-' on A-E -> A, C; 0 and 3-1 refused as outside 1 to 3; removing all pages refused.",
+   "problems": []
+  },
+  {
+   "key": "windows/pdf-password-protect",
+   "name": "PDF Password Protect",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 14,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 828
+   },
+   "note": "Checked: AES-256 file refuses a wrong password and opens with the right one ('Secret page' text intact); with print and copy off and no owner password, opening with the open password now gives USER (not OWNER) rights and PRINT/EXTRACT bits are clear. Strength: 's3cret-Pass1' Strong, 'abcdefg1' Fair, 'abc' Weak.",
+   "problems": []
+  },
+  {
+   "key": "windows/pdf-unlocker-own-files",
+   "name": "PDF Unlocker (own files)",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 10,
+    "errors": 4,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 753
+   },
+   "note": "Checked: AES-256 file with open password pw123 -> unencrypted copy with 'Hello', 'World'; owner-only file opens with no password; a file allowing print/forms/edit but not copy reports 'copying text' removed; owner password reported as such.",
+   "problems": []
+  },
+  {
+   "key": "windows/pdf-text-extractor",
+   "name": "PDF Text Extractor",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 14,
+    "errors": 4,
+    "validate": 2,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 772
+   },
+   "note": "Checked: 'Alpha one'/'Alpha two' + 'Beta' -> 2 files, 3 pages, 5 words, page markers '--- Page 2 ---'; existing a.txt kept and output goes to 'a (2).txt'; an AES-256 file opens only with its password; scanned (empty) pages counted for the OCR note.",
+   "problems": []
+  },
+  {
+   "key": "windows/pdf-watermark",
+   "name": "PDF Watermark",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 15,
+    "errors": 6,
+    "validate": 4,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 736
+   },
+   "note": "Checked by hand: 'DRAFT' = (722+722+667+611+611)/1000 em = 199.98 pt at 60 pt; diagonal angle atan2(792,612) and the text's middle lands exactly on the page centre (306, 396); 40 x 'W' shrinks to 90% of the page width (550.8 pt), centred; rotated page 2 stamped only.",
+   "problems": []
+  },
+  {
+   "key": "windows/pdf-page-numberer",
+   "name": "PDF Page Numberer",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 14,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 845
+   },
+   "note": "Checked: 3 pages with cover skipped -> cover blank, 'Page 1 of 2', 'Page 2 of 2'; start 7 with prefix DOC-1 -> 'DOC-1 - 7 -'; roman by hand 4 iv, 9 ix, 40 xl, 1994 mcmxciv; book mode puts odd page numbers right and even left.",
+   "problems": []
+  },
+  {
+   "key": "windows/pdf-metadata-editor",
+   "name": "PDF Metadata Editor",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 749
+   },
+   "note": "Checked: title/author set then subject added keeps the others; 'set exactly' clears author; on a Word-style PDF with an XMP block the new title is written to both Info (/Title) and XMP dc:title, and 'A; B' becomes two dc:creator entries.",
+   "problems": []
+  },
+  {
+   "key": "android/calorie-tracker",
+   "name": "Calorie Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 17,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 12,
+    "readme": 609
+   },
+   "note": "Checked defaults by hand: 546+510+670+235 = 1,961 kcal, dinner 670/1961 = 34%. Added % of goal, empty-day and bad-input tests (zero qty, negative kcal, zero goal).",
+   "problems": []
+  },
+  {
+   "key": "android/workout-log",
+   "name": "Workout Log",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 16,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 2,
+    "outputs": 7,
+    "readme": 591
+   },
+   "note": "Checked volume 4*6*80+3*8*60+3*10*50 = 4,860 kg and Epley 1RM 80*(1+6/30) = 96. Change column said 'Same' when reps or sets dropped; now shows fewer reps/sets.",
+   "problems": []
+  },
+  {
+   "key": "android/blood-pressure-diary",
+   "name": "Blood Pressure Diary",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 16,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 2,
+    "outputs": 7,
+    "readme": 633
+   },
+   "note": "Checked defaults: (136+132+128+126+124)/5 = 129.2, bottom 82.2 -> 129/82 stage 1 per ACC/AHA 2017; boundary cases 119/80, 180/120, 185/100 checked. Pulse is now range-checked.",
+   "problems": []
+  },
+  {
+   "key": "android/blood-sugar-diary",
+   "name": "Blood Sugar Diary",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 615
+   },
+   "note": "Checked average 719/6 = 119.8 mg/dL, 4/6 in range. mmol users had to type limits in mg/dL; limits under 35 are now read as mmol/L (3.9/10 -> 70.2/180). Added ADAG estimated A1c ((119.8+46.7)/28.7 = 5.8%).",
+   "problems": []
+  },
+  {
+   "key": "android/period-and-cycle-tracker",
+   "name": "Period & Cycle Tracker",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 11,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 643
+   },
+   "note": "Checked gaps 28/29/27/29 -> 28-day average, next start 24 Nov + 28 = 22 Dec, ovulation 8 Dec, fertile 3-9 Dec. Added a note when the period is late (24 Dec -> 2 days past expected).",
+   "problems": []
+  },
+  {
+   "key": "android/pregnancy-week-tracker",
+   "name": "Pregnancy Week Tracker",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 3,
+    "outputs": 5,
+    "readme": 635
+   },
+   "note": "Checked Naegele: 1 Jan 2026 + 280 days = 8 Oct 2026, 70 days = 10w0d, 210 days to go. Trimester cut-offs were 13/27 weeks, contradicting its own 28-week milestone; now ACOG 14/28.",
+   "problems": []
+  },
+  {
+   "key": "android/sleep-timer-and-log",
+   "name": "Sleep Timer & Log",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 13,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 623
+   },
+   "note": "Checked nights 430+375+455+350+520 = 2,130/5 = 426 min = 7h6m and bed-by 06:45 - 7.5h - 15m = 23:00. Fixed 'x h 60 min' rounding and same bed/wake time now refused.",
+   "problems": []
+  },
+  {
+   "key": "android/running-pace-calculator",
+   "name": "Running Pace Calculator",
+   "platform": "android",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 15,
+    "errors": 4,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 12,
+    "readme": 639
+   },
+   "note": "Checked 10 km in 55:00 = 5:30/km, 8:51/mile, 10.91 km/h; Riegel 5K 3300*0.5^1.06 = 26:23, half 21.0975 km at 5:00 = 1:45:29. Huge time values crashed with an overflow; now a friendly error.",
+   "problems": []
+  },
+  {
+   "key": "android/heart-rate-zones",
+   "name": "Heart Rate Zones",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 11,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 5,
+    "readme": 595
+   },
+   "note": "Checked Tanaka 208-0.7*40 = 180, Karvonen rest 60/max 200 zone 2 = 144-158. Added the % effort column to the table.",
+   "problems": []
+  },
+  {
+   "key": "android/pill-count-tracker",
+   "name": "Pill Count Tracker",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 6,
+    "outputs": 5,
+    "readme": 619
+   },
+   "note": "Checked 45 tablets at 2/day = 22 days (1-22 Dec), refill 18 Dec; 10 days later 25 left. Added tablets-needed-for-30-days line, a 'less than a day' state and a cap so huge counts can't overflow dates.",
+   "problems": []
+  },
+  {
+   "key": "android/weight-loss-goal",
+   "name": "Weight Loss Goal",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 612
+   },
+   "note": "Checked 10 kg at 0.5 kg/week = 20 weeks = 21 May from 1 Jan, 550 kcal/day (7,700 kcal/kg); 10.3 kg -> 145 days -> 26 May. No bugs found; tests strengthened.",
+   "problems": []
+  },
+  {
+   "key": "android/squat-challenge",
+   "name": "Squat Challenge",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 6,
+    "outputs": 7,
+    "readme": 601
+   },
+   "note": "Checked 30 days, rest every 4th: 23 training days, 23*20 + 5*253 = 1,725 squats, last 130. Rest every 1 day (no training at all) is now refused.",
+   "problems": []
+  },
+  {
+   "key": "android/hydration-for-ramadan",
+   "name": "Hydration for Ramadan",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 10,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 6,
+    "outputs": 6,
+    "readme": 640
+   },
+   "note": "Checked 2.5 l / 250 ml = 10 glasses spread over 420 awake minutes: first 17:51, last 04:54. Someone who sleeps through sehri was scheduled glasses while asleep; fixed.",
+   "problems": []
+  },
+  {
+   "key": "android/body-measurements-log",
+   "name": "Body Measurements Log",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 634
+   },
+   "note": "Checked waist 88->83 = -5 cm, ratio 83/101.5 = 0.82 vs WHO 0.85. The 'waist guide for' choice only affected the ratio; added WHO waist-size risk (80/88 cm women, 94/102 cm men), chest change and size caps.",
+   "problems": []
+  },
+  {
+   "key": "android/calories-burned-estimator",
+   "name": "Calories Burned Estimator",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 3,
+    "outputs": 23,
+    "readme": 646
+   },
+   "note": "MET values match the Compendium of Physical Activities; checked 4.3 MET x 70 kg x 0.5 h = 150.5 kcal and 9.8 x 80 x 0.75 = 588. Added net (above resting) calories.",
+   "problems": []
+  },
+  {
+   "key": "android/expense-tracker",
+   "name": "Expense Tracker",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 15,
+    "errors": 4,
+    "validate": 8,
+    "inputs": 3,
+    "outputs": 9,
+    "readme": 604
+   },
+   "note": "Checked total 9,950 over 5 days = 1,990/day, bills 45%. Added optional From/To date filter and 30-day projection; amounts capped so huge input can't break totals.",
+   "problems": []
+  },
+  {
+   "key": "android/budget-planner",
+   "name": "Budget Planner",
+   "platform": "android",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 5,
+    "outputs": 10,
+    "readme": 598
+   },
+   "note": "Checked limits 110,000, spent 84,200 (76.5%), 25,800 left over 16 remaining days = 1,612.5/day, Bills over by 1,200. No bugs found; tests strengthened.",
+   "problems": []
+  },
+  {
+   "key": "android/udhaar-credit-book",
+   "name": "Udhaar (Credit) Book",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 2,
+    "outputs": 10,
+    "readme": 611
+   },
+   "note": "Checked balances: Aslam 5,000-2,000 = owes 3,000, Sana -15,000+5,000 = you owe 10,000, Bilal settled. Added a per-person history with running balance; amounts capped.",
+   "problems": []
+  },
+  {
+   "key": "android/committee-bc-tracker",
+   "name": "Committee (BC) Tracker",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 628
+   },
+   "note": "Checked 6 x 10,000 = 60,000 pot; Dec 2026 is month 3 = 'You', 30,000 paid so far. Added 'Your pot' status (received / this month / in N months).",
+   "problems": []
+  },
+  {
+   "key": "android/zakat-calculator-mobile",
+   "name": "Zakat Calculator (mobile)",
+   "platform": "android",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 10,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 2,
+    "inputs": 9,
+    "outputs": 13,
+    "readme": 635
+   },
+   "note": "Checked 200,000 + 2 tola x 350,000 = 900,000, silver nisab 612.36 g = 52.5 tola x 4,000 = 210,004, zakat 2.5% = 22,500. A zero rate gave nisab 0 and said 'not above nisab' however rich; now asks for the rate. Added an asset breakdown table.",
+   "problems": []
+  },
+  {
+   "key": "android/loan-emi-calculator-mobile",
+   "name": "Loan EMI Calculator (mobile)",
+   "platform": "android",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 10,
+    "complete": 9,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 16,
+    "errors": 4,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 647
+   },
+   "note": "Checked 1,000,000 at 12% for 60 months: EMI 22,244.45, interest 334,666.86 by the standard formula; 500,000 at 18%/36 = 18,076.20. Loan amount now capped.",
+   "problems": []
+  },
+  {
+   "key": "android/savings-goals",
+   "name": "Savings Goals",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 2,
+    "outputs": 6,
+    "readme": 586
+   },
+   "note": "Checked saved 210,000, needed 690,000; bike 120,000 over 365/30.4375 = 11.99 months = 10,007/month. Added months-left column and amount caps.",
+   "problems": []
+  },
+  {
+   "key": "android/bill-reminders",
+   "name": "Bill Reminders",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 2,
+    "outputs": 8,
+    "readme": 585
+   },
+   "note": "Checked unpaid 8,500+2,400+900+1,500 = 13,300, mobile 2 days late, gas next on 18 Dec. Added overdue amount and amount due in the next 7 days.",
+   "problems": []
+  },
+  {
+   "key": "android/subscription-tracker",
+   "name": "Subscription Tracker",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 3,
+    "outputs": 11,
+    "readme": 630
+   },
+   "note": "Checked monthly 1,100+479+6,500/12+15,000/3 = 7,120.67; YouTube from 2 Jul monthly next renews 2 Jan 2027 (17 days); 31 Jan monthly -> 31 Mar. No bugs; price cap and tests added.",
+   "problems": []
+  },
+  {
+   "key": "android/split-bills",
+   "name": "Split Bills",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 2,
+    "outputs": 6,
+    "readme": 576
+   },
+   "note": "Checked nets Ali +1,600, Sara -500, Usman -1,100 by hand -> Usman pays Ali 1,100, Sara pays Ali 500; thirds of 100 sum to 66.67. Added biggest payer line and amount cap.",
+   "problems": []
+  },
+  {
+   "key": "android/shopping-price-compare",
+   "name": "Shopping Price Compare",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 2,
+    "outputs": 9,
+    "readme": 630
+   },
+   "note": "Checked 180/400 g = 450/kg, 420/1 kg = 420/kg, 520/1,200 g = 433.33/kg, best saves 6.7%. Packs in different units couldn't be compared; sizes now accept their own unit (1.5kg vs 500g -> 300 vs 320 per kg).",
+   "problems": []
+  },
+  {
+   "key": "android/currency-converter-mobile",
+   "name": "Currency Converter (mobile)",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 11,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 4,
+    "readme": 646
+   },
+   "note": "Checked 100 USD x 280 = 28,000 PKR and 28,000 PKR -> 100 USD -> 375 SAR (cross via base). A rate line for the base currency silently overrode 1.0; now refused. Amount and rate caps added.",
+   "problems": []
+  },
+  {
+   "key": "android/tip-calculator-mobile",
+   "name": "Tip Calculator (mobile)",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 5,
+    "readme": 612
+   },
+   "note": "Checked 4,850 + 10% = 5,335, /3 = 1,778.33 -> 1,780 each. Rounding up hid the real amount collected; added collected total and actual tip (490 = 10.1%).",
+   "problems": []
+  },
+  {
+   "key": "android/discount-calculator-mobile",
+   "name": "Discount Calculator (mobile)",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 5,
+    "readme": 650
+   },
+   "note": "Checked 5,000 with 20% then 10% = 3,600 (28% combined). Added optional sales tax after discount (17% -> 4,212) and a price cap.",
+   "problems": []
+  },
+  {
+   "key": "android/gold-rate-calculator",
+   "name": "Gold Rate Calculator",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 9,
+    "inputs": 8,
+    "outputs": 6,
+    "readme": 615
+   },
+   "note": "Checked 1 tola 22K at 350,000/tola 24K = 350,000 x 22/24 = 320,833.33; 1 tola = 11.6638 g = 12 masha = 96 ratti. Added sell-back value after the shop's deduction and the 24K rate per 10 g; weights capped.",
+   "problems": []
+  },
+  {
+   "key": "android/fuel-expense-log",
+   "name": "Fuel Expense Log",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 1,
+    "outputs": 8,
+    "readme": 592
+   },
+   "note": "Checked 810 km / 61 L = 13.3 km/L, last leg 390/29 = 13.4, cost per km (8,480+7,772)/810 = 20.06 (full-tank method). Added L/100 km and input caps.",
+   "problems": []
+  },
+  {
+   "key": "android/salary-calculator",
+   "name": "Salary Calculator",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 596
+   },
+   "note": "Checked gross 130,000, deductions 4,500 + 8% of 80,000 + 400 = 11,300, net 118,700 (91.3%). No bugs; amount caps and tests added. Tax is typed from the payslip by design.",
+   "problems": []
+  },
+  {
+   "key": "android/petrol-cost-splitter",
+   "name": "Petrol Cost Splitter",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 7,
+    "outputs": 5,
+    "readme": 613
+   },
+   "note": "Checked 60 km / 12 km/L = 5 L x 265 = 1,325 / 4 = 331.25. Added round-trip option and fuel cost per km; caps added.",
+   "problems": []
+  },
+  {
+   "key": "android/net-worth-tracker",
+   "name": "Net Worth Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 609
+   },
+   "note": "Checked assets 3,560,000 - liabilities 795,000 = 2,765,000, debt ratio 22.3%, change +265,000 = 10.6% of 2,500,000. A falling net worth showed the sign twice ('\u2212100 (-100%)'); fixed. Value caps and bad-input tests added.",
+   "problems": []
+  },
+  {
+   "key": "android/daily-sales-book",
+   "name": "Daily Sales Book",
+   "platform": "android",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 598
+   },
+   "note": "Checked sales 18,140, gross profit 1,630 on 17,260 costed sales = 9.4%, after 1,500 expenses 130. Added opening cash, expected drawer cash (5,000 + 18,140 - 1,500 = 21,640) and a closing drawer check.",
+   "problems": []
+  },
+  {
+   "key": "android/cash-counter",
+   "name": "Cash Counter",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 2,
+    "inputs": 2,
+    "outputs": 6,
+    "readme": 580
+   },
+   "note": "Checked 2x5,000 + 7x1,000 + 13x100 = 18,300 in 22 notes, PKR denominations incl. Rs 75. Expected total silently ignored garbage like 'abc'; now a friendly error.",
+   "problems": []
+  },
+  {
+   "key": "android/profit-calculator",
+   "name": "Profit Calculator",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 5,
+    "readme": 600
+   },
+   "note": "Checked cost 800 / price 1,000: margin 20%, markup 25%; price for 30% margin = 800/0.7 = 1,142.86. Target margin text was silently ignored if invalid; now validated. Added total sales.",
+   "problems": []
+  },
+  {
+   "key": "android/wallet-balance-tracker",
+   "name": "Wallet Balance Tracker",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 13,
+    "errors": 4,
+    "validate": 9,
+    "inputs": 2,
+    "outputs": 7,
+    "readme": 635
+   },
+   "note": "Checked defaults by hand: Cash 25,500, Bank 210,000, JazzCash 1,300, Easypaisa 200 = 237,000; transfers excluded from in/out. A transfer to the same account is now refused; amounts capped.",
+   "problems": []
+  },
+  {
+   "key": "android/debt-payoff-planner",
+   "name": "Debt Payoff Planner",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 8,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 611
+   },
+   "note": "Checked against the amortisation formula: 1,000 at 12% paying 100 leaves 58.40 after 10 months, done in month 11 with 58.98 interest. Snowball/avalanche order verified. Added total-to-pay line and caps.",
+   "problems": []
+  },
+  {
+   "key": "android/rent-tracker",
+   "name": "Rent Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 11,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 574
+   },
+   "note": "Checked 6 x 45,000 = 270,000 due, 220,000 paid, 50,000 due; 10% rise from the anniversary gives 49,500. Payments dated before the start month were counted in 'Total paid' but not the balance; fixed. Added total due and a 50-year limit.",
+   "problems": []
+  },
+  {
+   "key": "android/kids-pocket-money",
+   "name": "Kids Pocket Money",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 6,
+    "outputs": 7,
+    "readme": 607
+   },
+   "note": "Checked 30% of 500 = 150/week, 4,800 needed = 32 weeks, 7,800 a year. Daily allowance used a 360-day year (now 365: 50/day = 18,250). Tiny saving rates overflowed the period count; now capped with a message.",
+   "problems": []
+  },
+  {
+   "key": "android/recurring-deposit-calculator",
+   "name": "Recurring Deposit Calculator",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 649
+   },
+   "note": "Checked 10,000/month at 10% for 24 months against the bank closed form P((1+i)^n-1)/(1-(1+i)^(-1/3)): 266,439.55. Had no bad-input test and no schedule; added a year-by-year value table and caps.",
+   "problems": []
+  },
+  {
+   "key": "android/credit-card-due-tracker",
+   "name": "Credit Card Due Tracker",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 2,
+    "outputs": 9,
+    "readme": 633
+   },
+   "note": "Checked 107,000 of 300,000 = 36%, Mastercard due 5 Jan, minimum 5% = 3,100; 31st in February -> 28 Feb. Added available credit and total minimum payments.",
+   "problems": []
+  },
+  {
+   "key": "android/wedding-expense-tracker",
+   "name": "Wedding Expense Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 629
+   },
+   "note": "Checked costs 2,510,000 vs budget 2,500,000, paid 1,000,000. Added optional wedding date with days left and weekly amount needed (1,510,000 over 13 weeks = 116,154); an empty 'paid' column no longer errors.",
+   "problems": []
+  },
+  {
+   "key": "android/donation-tracker",
+   "name": "Donation Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 603
+   },
+   "note": "Checked 2026 total 105,000 = 87.5% of 120,000, zakat 40%. An invalid goal was silently ignored; now an error. Added amount still to give.",
+   "problems": []
+  },
+  {
+   "key": "android/event-countdown",
+   "name": "Event Countdown",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 11,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 2,
+    "outputs": 5,
+    "readme": 592
+   },
+   "note": "Checked 16 Dec 2026 -> 1 Mar 2027 = 75 days (10 w 5 d); 29 Feb birthday falls on 28 Feb in 2027. A misspelt 'every year' silently made a one-off event; now refused. Added the 'turns N years' column for yearly events.",
+   "problems": []
+  },
+  {
+   "key": "android/time-tracker",
+   "name": "Time Tracker",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 2,
+    "outputs": 7,
+    "readme": 579
+   },
+   "note": "Checked 315+65+80 = 460 min = 7h40, billable 395 min (86%), earned 5.25x3,000 + 1.33x2,500 = 19,083. Added average per billable hour and rate cap.",
+   "problems": []
+  },
+  {
+   "key": "android/shift-calendar",
+   "name": "Shift Calendar",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 593
+   },
+   "note": "Checked 6-day rotation from 1 Dec: 16 Dec = position 3 = Night, 1 Jan = position 1 = Day, next off 17 Dec; dates before the start wrap correctly. Had no bad-input test; added.",
+   "problems": []
+  },
+  {
+   "key": "android/reading-tracker",
+   "name": "Reading Tracker",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 6,
+    "outputs": 7,
+    "readme": 602
+   },
+   "note": "Checked 150 pages in 16 days = 9.4/day, 170 left -> 19 days -> 4 Jan 2027, 12 pages/day to finish by 31 Dec. 'date: pages' lines accepted any text as the date; now validated.",
+   "problems": []
+  },
+  {
+   "key": "android/decision-maker",
+   "name": "Decision Maker",
+   "platform": "android",
+   "score": 89,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 11,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 2,
+    "outputs": 5,
+    "readme": 594
+   },
+   "note": "Checked weights: defaults 1+1+2+1 = 5 so karahi 40%; 4,000 seeded draws with 1:3 weights land near 75%. 'x0' was silently turned into x1; now refused. Added 'all in random order' (turn order) and the chance of the pick.",
+   "problems": []
+  },
+  {
+   "key": "android/pros-and-cons",
+   "name": "Pros and Cons",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 578
+   },
+   "note": "Checked defaults: pros 4+3+1 = 8 vs cons 5 -> leaning yes, 62% of the weight; strong/even verdicts tested. Added pros share line.",
+   "problems": []
+  },
+  {
+   "key": "android/car-maintenance-log",
+   "name": "Car Maintenance Log",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 12,
+    "inputs": 5,
+    "outputs": 6,
+    "readme": 614
+   },
+   "note": "Checked oil 48,200+5,000-52,900 = 300 km = 6 days at 1,500 km/month -> 22 Dec; air filter 2,900 km over; brakes 2,100 km -> 28 Jan; date-only limits work. A 'last km' above the odometer gave nonsense; now refused.",
+   "problems": []
+  },
+  {
+   "key": "android/birthday-reminder",
+   "name": "Birthday Reminder",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 11,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 3,
+    "outputs": 6,
+    "readme": 611
+   },
+   "note": "Checked Hina turns 32 today, Abbu in 12 days, 29 Feb birthday on 28 Feb 2027 = 74 days, turns 7. A future birth year gave a negative age; now refused.",
+   "problems": []
+  },
+  {
+   "key": "android/gift-planner",
+   "name": "Gift Planner",
+   "platform": "android",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 2,
+    "outputs": 9,
+    "readme": 579
+   },
+   "note": "Checked bought 4,500+2,200 = 6,700, plan 24,800 vs 25,000 budget leaves 200, 18,100 still to buy. No bugs; added people count, caps and tests.",
+   "problems": []
+  },
+  {
+   "key": "android/hours-worked-log",
+   "name": "Hours Worked Log",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 10,
+    "errors": 3,
+    "validate": 9,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 601
+   },
+   "note": "Checked 495+595+455+610+240 = 2,395 min = 39h55, daily overtime 260 min = 4h20; 10 h at 500 with 1.5x overtime = 5,500. An invalid pay rate was silently ignored; now an error.",
+   "problems": []
+  },
+  {
+   "key": "android/unit-converter",
+   "name": "Unit Converter",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 2,
+    "outputs": 13,
+    "readme": 594
+   },
+   "note": "Checked mile = 1.609344 km, maund = 40 seer, seer = 80 tola, kanal = 20 marla (225 sq ft), KiB = 1,024 B. Temperature was missing entirely; added C/F/K with absolute-zero check (100 C = 212 F, -40 F = -40 C). Tiny results rounded to 0; now shown with 4 significant digits.",
+   "problems": []
+  },
+  {
+   "key": "android/percentage-calculator-mobile",
+   "name": "Percentage Calculator (mobile)",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 658
+   },
+   "note": "Checked 15% of 2,400 = 360, 30 of 200 = 15%, 80 -> 100 = +25%, 250 -> 200 = -20%. Only one bare number was shown; added a plain-words sentence and the formula, plus input bounds so huge values can't overflow.",
+   "problems": []
+  },
+  {
+   "key": "android/age-calculator-mobile",
+   "name": "Age Calculator (mobile)",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 2,
+    "validate": 4,
+    "inputs": 2,
+    "outputs": 6,
+    "readme": 628
+   },
+   "note": "Checked 15 Jun 1990 -> 16 Dec 2026 = 36y 6m 1d, 13,333 days (independent date difference), 438 months, born on a Friday; 29 Feb birthdays fall on 28 Feb. Added total months and weekday of birth.",
+   "problems": []
+  },
+  {
+   "key": "android/date-calculator",
+   "name": "Date Calculator",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 2,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 6,
+    "readme": 588
+   },
+   "note": "Checked 1 Jan -> 1 Apr 2026 = 90 days, 64 weekdays, 26 weekend days; 2024 has 366 days; +100 days = 11 Apr 2026. Fractional 'days to add' was silently truncated; now must be whole. Added weekend days.",
+   "problems": []
+  },
+  {
+   "key": "android/random-number-and-dice",
+   "name": "Random Number & Dice",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 12,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 5,
+    "outputs": 4,
+    "readme": 623
+   },
+   "note": "Checked ranges: 500 seeded dice rolls stay in 1-6 and hit every face, 1,000 coin flips near 50%, unique draws of 10 from 1-10 give each once; reversed range refused. Added a sorted list for number draws.",
+   "problems": []
+  },
+  {
+   "key": "android/area-measure-marla",
+   "name": "Area Measure (Marla)",
+   "platform": "android",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 11,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 5,
+    "outputs": 17,
+    "readme": 610
+   },
+   "note": "Checked 30x60 ft = 1,800 sq ft = 8 marla (225) = 0.4 kanal = 200 sq yd; revenue acre 8 kanal x 20 x 272.25 = 43,560 sq ft; 1 kanal of 250-sq-ft marla = 464.5152 m2. Size caps added.",
+   "problems": []
+  },
+  {
+   "key": "android/tip-and-split-calculator",
+   "name": "Tip & Split Calculator",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 13,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 631
+   },
+   "note": "Checked 4,850 + 10% = 5,335 / 4 = 1,333.75 -> 1,340 each, 25 extra; 2,000 + 16% + 10% = 2,520 / 3 = 840. Added collected-total row and bill cap.",
+   "problems": []
+  },
+  {
+   "key": "android/multiplication-tables",
+   "name": "Multiplication Tables",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 11,
+    "errors": 2,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 5,
+    "readme": 621
+   },
+   "note": "Checked 7x10 = 70, 12x12 = 144, -3x2 = -6; quiz questions unique and multiples of the table. Added a mixed quiz across tables 2..N, the usual next step for children.",
+   "problems": []
+  },
+  {
+   "key": "android/gpa-calculator-mobile",
+   "name": "GPA Calculator (mobile)",
+   "platform": "android",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 12,
+    "errors": 4,
+    "validate": 7,
+    "inputs": 3,
+    "outputs": 19,
+    "readme": 613
+   },
+   "note": "Checked (3x4.0 + 4x3.33 + 2x3.67)/9 = 32.66/9 = 3.63 on the common 4-point scale. Only showed two numbers; added a per-course table, grade points and an optional new CGPA from previous CGPA and credits ((3.2x60+32.66)/69 = 3.26).",
+   "problems": []
+  },
+  {
+   "key": "android/cgpa-calculator-mobile",
+   "name": "CGPA Calculator (mobile)",
+   "platform": "android",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 14,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 3,
+    "outputs": 4,
+    "readme": 620
+   },
+   "note": "Checked 3.2x18 + 3.5x17 + 3.8x18 = 185.5/53 = 3.50; target 3.6 with 18 hours needs (3.6x71-185.5)/18 = 3.89. Invalid target was silently ignored; 'Already reached' was misleading; added the best CGPA reachable next semester.",
+   "problems": []
+  },
+  {
+   "key": "android/unit-circle-quiz",
+   "name": "Unit Circle Quiz",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 3,
+    "outputs": 6,
+    "readme": 594
+   },
+   "note": "Checked by hand: sin 30 = 1/2, cos 30 = 0.866 accepted as \u221a3/2, tan 60 = \u221a3, tan 90 undefined. Answers accept fractions, roots and decimals; bad and empty answers and 1/0 are refused (tested).",
+   "problems": []
+  },
+  {
+   "key": "android/exam-countdown",
+   "name": "Exam Countdown",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 3,
+    "outputs": 6,
+    "readme": 588
+   },
+   "note": "Checked by hand with today 2027-02-20: Physics on 2 Mar is 10 days away, 30 h needs 3.0 h a day; all 95 h before Maths on 9 Mar (17 days) need 5.6 h a day; at 6 h a day it fits (30<=60, 55<=78, 95<=102), at 2 h it fails at Physics and at 5.5 h at Maths.",
+   "problems": []
+  },
+  {
+   "key": "android/attendance-calculator-mobile",
+   "name": "Attendance Calculator (mobile)",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 15,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 5,
+    "readme": 661
+   },
+   "note": "Checked by hand: 42 of 60 is 70%; 12 classes in a row give 54/72 = 75%. 45/50 at 75% can miss 10 (45/60 = 75%). New term-end check: with 40 classes left, 75 of 100 are needed so attend at least 33, best possible 82%; with 10 left, 53 of 70 are needed, 11 more, so it is not possible.",
+   "problems": []
+  },
+  {
+   "key": "android/chemistry-molar-mass",
+   "name": "Chemistry Molar Mass",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 17,
+    "errors": 5,
+    "validate": 11,
+    "inputs": 2,
+    "outputs": 100,
+    "readme": 617
+   },
+   "note": "Checked against IUPAC standard weights: H2O 18.015, NaCl 58.44, Ca(OH)2 74.092, CuSO4\u00b75H2O 249.68 g/mol; 9.0075 g of water is 0.5 mol and H is 11.19% by mass. Prussian blue Fe4[Fe(CN)6]3 counts Fe7 C18 N18.",
+   "problems": []
+  },
+  {
+   "key": "android/physics-solver",
+   "name": "Physics Solver",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 19,
+    "errors": 6,
+    "validate": 6,
+    "inputs": 2,
+    "outputs": 6,
+    "readme": 594
+   },
+   "note": "Checked by hand: F = 12 x 2.5 = 30 N; R = 230/23 = 10 ohm; KE 18 J with m 4 kg gives v = 3 m/s; PE 98.1 J with 2 kg gives h = 5 m; weight of 70 kg = 686.7 N; 2 A for 30 s = 60 C; T 0.02 s = 50 Hz.",
+   "problems": []
+  },
+  {
+   "key": "android/statistics-calculator-mobile",
+   "name": "Statistics Calculator (mobile)",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 8,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 4,
+    "validate": 3,
+    "inputs": 1,
+    "outputs": 13,
+    "readme": 655
+   },
+   "note": "Checked with Python's statistics module: for 12 15 15 18 20 22 25 the mean is 18.1429, sample SD 4.5251, population SD 4.1894, quartiles (inclusive) 15 and 21, IQR 6. For 2 4 4 4 5 5 7 9 the population SD is 2.",
+   "problems": []
+  },
+  {
+   "key": "android/fraction-calculator-mobile",
+   "name": "Fraction Calculator (mobile)",
+   "platform": "android",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 3,
+    "outputs": 5,
+    "readme": 645
+   },
+   "note": "Checked by hand: 1 1/2 + 3/4 = 6/4 + 3/4 = 9/4 = 2 1/4 = 2.25 = 225%; 1/6 + 1/4 = 2/12 + 3/12 = 5/12; 2/3 \u00f7 3/4 = 2/3 \u00d7 4/3 = 8/9; -7/3 = -2 1/3. Exact BigInteger arithmetic.",
+   "problems": []
+  },
+  {
+   "key": "android/equation-solver-mobile",
+   "name": "Equation Solver (mobile)",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 21,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 626
+   },
+   "note": "Checked by hand: x\u00b2 \u2212 5x + 6 has D = 1, roots 2 and 3, vertex (2.5, \u22120.25), sum 5, product 6; 2x\u00b2 \u2212 5x \u2212 3 gives \u22120.5 and 3; x\u00b2 + 2x + 5 gives \u22121 \u00b1 2i; 4x \u2212 10 = 0 gives 2.5. The stable formula keeps the small root of x\u00b2 \u2212 1e8x + 1 at 1e-8.",
+   "problems": []
+  },
+  {
+   "key": "android/grocery-budget",
+   "name": "Grocery Budget",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 17,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 593
+   },
+   "note": "Checked by hand for December 2026, day 16: spent 37,300 of 60,000 (62%), 22,700 left over 16 days = 1,418.75 a day, pace 37,300/16 x 31 = 72,268.75, even spend by day 16 = 30,967.7; with a 30,000 budget it is over by 7,300.",
+   "problems": []
+  },
+  {
+   "key": "android/milk-delivery-log",
+   "name": "Milk Delivery Log",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 5,
+    "validate": 8,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 611
+   },
+   "note": "Checked by hand for November 2026: 27 days x 2 L + 0 + 3 + 3 = 60 L, x 220 = 13,200; 29 delivery days averaging 2.07 L; paid 14,000 means 800 paid in advance. February 2027 with no changes: 28 x 2 = 56 L.",
+   "problems": []
+  },
+  {
+   "key": "android/maid-attendance",
+   "name": "Maid Attendance",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 16,
+    "errors": 4,
+    "validate": 7,
+    "inputs": 7,
+    "outputs": 8,
+    "readme": 606
+   },
+   "note": "Checked by hand for November 2026: 30 days minus 5 Sundays = 25 working days, 25,000/25 = 1,000 a day; 3 absences minus 2 paid leaves = 1 unpaid day, pay 24,000; with 2 extra days and a 5,000 advance it is 21,000; a 30,000 advance leaves \u22126,000 to carry over.",
+   "problems": []
+  },
+  {
+   "key": "android/newspaper-bill-log",
+   "name": "Newspaper Bill Log",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 6,
+    "outputs": 8,
+    "readme": 616
+   },
+   "note": "Checked by hand for November 2026: missed 3rd and 17th (Tuesdays) -> 23 weekdays x 40 = 920 plus 5 Sundays x 50 = 250, papers 1,170 + 100 fee = 1,270; full month would be 1,250 so 80 saved; missing Sunday the 1st saves 50.",
+   "problems": []
+  },
+  {
+   "key": "android/utility-meter-readings",
+   "name": "Utility Meter Readings",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 16,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 3,
+    "outputs": 10,
+    "readme": 636
+   },
+   "note": "Checked by hand: 30 days/368 units = 12.3 a day, 31 days/263 = 8.5, 19 days/143 = 7.53; 30-day estimate 225.8 units, cost at 50 = 11,289.47; overall 774 units over 80 days = 9.7 a day; expected next reading 11,230.",
+   "problems": []
+  },
+  {
+   "key": "android/school-fee-tracker",
+   "name": "School Fee Tracker",
+   "platform": "android",
+   "score": 88,
+   "passed": true,
+   "auto": {
+    "tests": 10,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 3,
+    "asserts": 13,
+    "errors": 4,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 602
+   },
+   "note": "Checked by hand: at month 6 Ali owes 12,500 and Hassan 2 x 7,500, total 27,500; year 29,800 x 12 + 3 x 8,000 = 381,600; fees paid 151,300 and left 206,300. At month 3 all three have paid ahead.",
+   "problems": []
+  },
+  {
+   "key": "android/gas-cylinder-tracker",
+   "name": "Gas Cylinder Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 620
+   },
+   "note": "Checked by hand: gaps 35, 33, 36 days average 34.67, so the next refill is 35 days after 2 Dec 2026 = Wed 6 Jan 2027, 21 days after 16 Dec; 11.8 kg / 34.67 = 0.34 kg a day; 3,200 x 30 / 34.67 = 2,769.23 a month and 33,692 a year.",
+   "problems": []
+  },
+  {
+   "key": "android/time-zone-helper",
+   "name": "Time Zone Helper",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 3,
+    "outputs": 22,
+    "readme": 593
+   },
+   "note": "Checked by hand: on 15 Jan 2026 2 PM Karachi (UTC+5) is 9 AM London (UTC+0); in July London is UTC+1, so the gap is \u22124:00 and both work days overlap 1 PM to 5 PM Karachi time; Delhi is +0:30, so the overlap is 9:00 AM to 4:30 PM; Los Angeles (UTC\u22128) has none.",
+   "problems": []
+  },
+  {
+   "key": "android/fuel-stops-planner",
+   "name": "Fuel Stops Planner",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 16,
+    "errors": 3,
+    "validate": 10,
+    "inputs": 6,
+    "outputs": 9,
+    "readme": 604
+   },
+   "note": "Checked by hand: 40 L tank with 15% reserve at 13 km/L gives 442 km per fill; 1,200 km from full needs 2 stops (latest at km 442 and 884), 92.3 L costing 24,462 at 265, of which at least 58.3 L must be bought on the way.",
+   "problems": []
+  },
+  {
+   "key": "android/road-trip-splitter",
+   "name": "Road Trip Splitter",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 4,
+    "validate": 8,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 605
+   },
+   "note": "Checked by hand: the old code charged every rider fuel for their own km, so 3 riders paid for 950 km of fuel when the car drove 380 km (total 20,865 instead of 9,246). Now each stretch is split among those in the car: 0-190 km costs 4,323.08 split 3 ways, 190-380 km 4,323.08 split 2 ways, so Ali pays 3,803 and Usman 1,641.",
+   "problems": []
+  },
+  {
+   "key": "android/luggage-weight-check",
+   "name": "Luggage Weight Check",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 4,
+    "validate": 9,
+    "inputs": 6,
+    "outputs": 9,
+    "readme": 609
+   },
+   "note": "Checked by hand: checked 24.2 + 12.6 = 36.8 of 40 kg (3.2 left), cabin 7.5 of 7, big suitcase 1.2 over the 23 kg piece limit and the small one has 10.4 kg room, so moving 1.2 kg fixes it; 45 kg checked on a 40 kg allowance at 2,000 per kg costs 10,000.",
+   "problems": []
+  },
+  {
+   "key": "android/flight-countdown",
+   "name": "Flight Countdown",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 16,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 6,
+    "outputs": 6,
+    "readme": 589
+   },
+   "note": "Checked by hand: from 16 Dec 13:00 to 20 Dec 21:40 is 4 d 8 h 40 min; 3 h early and 45 min drive means leave 17:55, reach 18:40; online check-in opens Sat 19 Dec 21:40; a 02:15 flight with 4 h early means leaving 21:30 the night before.",
+   "problems": []
+  },
+  {
+   "key": "android/fasting-days-tracker",
+   "name": "Fasting Days Tracker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 16,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 628
+   },
+   "note": "Checked by hand: 3 + 7 + 5 = 15 missed, 4 made up leaves 11; fasting Mondays and Thursdays from Mon 14 Dec 2026 the 11th fast is Mon 18 Jan 2027; every day it is Thu 24 Dec; with 2 left on weekends it ends Sun 20 Dec.",
+   "problems": []
+  },
+  {
+   "key": "android/habit-breaker",
+   "name": "Habit Breaker",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 6,
+    "outputs": 6,
+    "readme": 595
+   },
+   "note": "Checked by hand: 1 Oct to 16 Dec 2026 is 76 days, saving 34,200 at 450 a day and 50.7 hours at 40 min; day 90 is Wed 30 Dec, 14 days away. With 6 days against a best of 21, day 22 beats it, 16 days on.",
+   "problems": []
+  },
+  {
+   "key": "android/shop-khata",
+   "name": "Shop Khata",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 20,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 566
+   },
+   "note": "Checked by hand on 16 Dec 2026: Rashid 3,200 + 1,800 \u2212 3,000 = 2,000, last paid 1 Nov (45 days, flagged); Naseem Bibi 6,500 over the 5,000 limit and unpaid for 92 days since 15 Sep; Haji Sahib clear; Kamran 950 (6 days, OK). Total 9,450, credit given 14,850, payments 5,400.",
+   "problems": []
+  },
+  {
+   "key": "android/staff-attendance",
+   "name": "Staff Attendance",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 18,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 598
+   },
+   "note": "Checked by hand: Imran 12 of 13 working days = 92%, Shazia 12.5/13, Akbar 8/13 = 62% (flagged below 85%), Tariq 13/13; overall 45.5/52 = 87.5%. At 1,000 a day with paid leave the wages are 47,500; with unpaid leave 45,500.",
+   "problems": []
+  },
+  {
+   "key": "android/salary-book",
+   "name": "Salary Book",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 17,
+    "errors": 4,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 563
+   },
+   "note": "Checked by hand: Imran 32,000/30 = 1,066.67 a day, 2 days absent = 2,133, 6 h overtime = 800, minus 5,000 advance = 25,667; total pay 102,951 from salaries of 122,000 with 6,699 deducted and 2,650 overtime; 24,000 with 10 h at 1.5x = +1,500.",
+   "problems": []
+  },
+  {
+   "key": "android/supplier-payments",
+   "name": "Supplier Payments",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 19,
+    "errors": 4,
+    "validate": 8,
+    "inputs": 3,
+    "outputs": 9,
+    "readme": 596
+   },
+   "note": "Checked by hand on 16 Dec 2026: open amounts 35,000 + 36,000 + 40,000 + 10,000 = 121,000; overdue City Packaging and Ahmed's 10 Dec bill = 45,000; due within 7 days Khan Dairy 36,000; Ahmed Traders owes 75,000 in all; 178,500 paid of 299,500 billed.",
+   "problems": []
+  },
+  {
+   "key": "android/profit-margin-mobile",
+   "name": "Profit Margin (mobile)",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 616
+   },
+   "note": "Checked by hand: cost 800, price 1,000 gives 200 profit, 20% margin, 25% markup, and up to 20% (200) discount before a loss; 25% margin on 800 needs 800/0.75 = 1,066.67 (a 33.33% markup); 50 items give 50,000 sales, 40,000 cost and 10,000 profit.",
+   "problems": []
+  },
+  {
+   "key": "android/daily-cash-book",
+   "name": "Daily Cash Book",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 4,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 10,
+    "readme": 583
+   },
+   "note": "Checked by hand: 15,000 + 24,050 in \u2212 6,100 out = 32,950 in the book, net +17,950, counted 32,900 so 50 short; the biggest payment is supplier Ahmed 3,500; with 100 opening and 500 paid out first the balance dips below zero at line 1 and the app says so.",
+   "problems": []
+  }
+ ]
+}

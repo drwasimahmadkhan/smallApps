@@ -4,7 +4,25 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-from smallapps_win.images import open_image
+from smallapps_win.images import flatten, open_image
+from smallapps_win.spec import fail
+
+MAX_SHEET_PIXELS = 100_000_000  # about 10,000 x 10,000; bigger sheets exhaust memory and most viewers
+
+
+def layout(n: int, cols: int, cell: int, captions: bool, title: bool) -> tuple[int, int]:
+    """Pixel size (width, height) of a sheet holding n previews."""
+    gap, cap_h = max(6, cell // 20), (max(12, cell // 12) + 8 if captions else 0)
+    rows = math.ceil(n / cols)
+    title_h = (cell // 5 + 2 * gap) if title else 0
+    return cols * cell + (cols + 1) * gap, title_h + rows * (cell + cap_h) + (rows + 1) * gap
+
+
+def check_size(per_sheet: int, cols: int, cell: int, captions: bool, title: bool) -> None:
+    w, h = layout(per_sheet, cols, cell, captions, title)
+    if w * h > MAX_SHEET_PIXELS:
+        fail(f"A full sheet would be {w}×{h} pixels, which is too large. Use fewer photos per sheet, "
+             "fewer columns or a smaller preview size.")
 
 
 def font(size: int):
@@ -50,14 +68,12 @@ def sheets(paths: list[Path], cols: int, cell: int, per_sheet: int, captions: bo
             except ValueError:
                 skipped.append(p.name)
                 continue
-            img = ImageOps.contain(img.convert("RGB"), (cell, cell), Image.Resampling.LANCZOS)
+            img = ImageOps.contain(flatten(img), (cell, cell), Image.Resampling.LANCZOS)
             thumbs.append((p, img))
         if not thumbs:
             continue
-        rows = math.ceil(len(thumbs) / cols)
         title_h = (cell // 5 + 2 * gap) if title else 0
-        W = cols * cell + (cols + 1) * gap
-        H = title_h + rows * (cell + cap_h) + (rows + 1) * gap
+        W, H = layout(len(thumbs), cols, cell, captions, bool(title))
         sheet = Image.new("RGB", (W, H), "white")
         d = ImageDraw.Draw(sheet)
         if title:

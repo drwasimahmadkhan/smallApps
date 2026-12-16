@@ -7,19 +7,31 @@ from smallapps_win.spec import Input, Result, fail
 
 
 def compute(v: dict) -> Result:
-    if not v["folder"].strip():
+    folder = (v["folder"] or "").strip().strip('"')
+    if not folder:
         fail("Choose a folder.")
-    src = Path(v["folder"].strip())
-    dest = Path(v["dest"].strip()) if v["dest"].strip() else src
+    src = Path(folder)
+    d = (v["dest"] or "").strip().strip('"')
+    dest = Path(d) if d else src
+    if dest.exists() and not dest.is_dir():
+        fail(f"The destination is a file, not a folder: {dest}")
     moves = core.plan(src, v["layout"], v["exif"], v["recursive"])
-    counts = Counter(sub for _, sub in moves)
-    rows = [[str(p.relative_to(src)), sub] for p, sub in moves]
+    counts = Counter(m[1] for m in moves)
+    from_exif = sum(1 for m in moves if m[3] == "date taken")
+    rows = [[str(p.relative_to(src)), dt.strftime("%Y-%m-%d"), source, sub] for p, sub, dt, source in moves]
+    cols = ["File", "Date", "Date from", "Folder"]
+    dates = sorted(m[2] for m in moves)
+    span = f"{dates[0]:%Y-%m-%d} to {dates[-1]:%Y-%m-%d}" if dates else "—"
     if v["apply"] and moves:
-        n = core.apply(dest, moves, v["copy"])
-        return Result(items=[("Files " + ("copied" if v["copy"] else "moved"), str(n)), ("Folders", str(len(counts)))],
-                      columns=["File", "Folder"], rows=rows)
-    return Result(items=[("Files found", str(len(moves))), ("Folders to create", str(len(counts)))],
-                  columns=["File", "Folder"], rows=rows, note="Preview only. Tick 'Organize now' to apply.")
+        n, bad = core.apply(dest, moves, v["copy"])
+        note = f"{bad} file(s) could not be {'copied' if v['copy'] else 'moved'} (in use or no permission)." if bad else ""
+        return Result(items=[("Files " + ("copied" if v["copy"] else "moved"), str(n)), ("Folders", str(len(counts))),
+                             ("Dates from photo 'date taken'", str(from_exif)), ("Date range", span)],
+                      columns=cols, rows=rows, note=note)
+    note = "Preview only. Tick 'Organize now' to apply." if moves else "No files found in this folder."
+    return Result(items=[("Files found", str(len(moves))), ("Folders to create", str(len(counts))),
+                         ("Dates from photo 'date taken'", str(from_exif)), ("Date range", span)],
+                  columns=cols, rows=rows, note=note)
 
 
 def confirm(v: dict):

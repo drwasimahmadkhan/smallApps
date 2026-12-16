@@ -33,7 +33,14 @@
       { id: 'unique', label: 'Remove duplicates', type: 'checkbox', value: false },
       { id: 'dropEmpty', label: 'Remove empty lines', type: 'checkbox', value: true }
     ],
-    compute(v) { const out = sortLines(v.text, v.mode, v); return { items: [{ label: 'Lines', value: String(out.length) }], text: out.join('\n'), filename: 'sorted.txt' }; }
+    compute(v) {
+      const text = String(v.text === undefined ? '' : v.text);
+      if (text.length > 5000000) L.fail('The text is too long (over 5,000,000 characters).');
+      const before = L.lines(text).length;
+      const out = sortLines(text, v.mode, v);
+      return { items: [{ label: 'Lines', value: String(out.length) }, { label: 'Lines removed', value: String(before - out.length) }, { label: 'Order', value: v.mode === 'shuffle' || v.mode === 'reverse' ? v.mode : (v.descending ? 'descending' : 'ascending') }],
+        text: out.join('\n'), filename: 'sorted.txt' };
+    }
   };
   return { meta, spec, sortLines };
 });

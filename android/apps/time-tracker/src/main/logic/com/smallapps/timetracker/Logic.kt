@@ -44,14 +44,15 @@ fun buildSpec() = AppSpec(
     val blocks = parseBlocks(v["list"])
     val rates = v["rates"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val k = line.lastIndexOf(','); if (k <= 0) fail("Rate line ${i + 1}: write project, rate.")
-        line.substring(0, k).trim().lowercase() to Num.parse(line.substring(k + 1), "Rate on line ${i + 1}", min = 0.0)
+        line.substring(0, k).trim().lowercase() to Num.parse(line.substring(k + 1), "Rate on line ${i + 1}", min = 0.0, max = 1e8)
     }.toMap()
     val total = blocks.sumOf { it.minutes }
     val by = blocks.groupBy { it.project.lowercase() }.map { (key, b) -> Triple(b[0].project, b.sumOf { it.minutes }, rates[key]) }.sortedByDescending { it.second }
     val earned = by.sumOf { (_, m, r) -> (r ?: 0.0) * m / 60 }
     val billable = by.filter { it.third != null }.sumOf { it.second }
     Output(
-        items = listOf("Total time" to dur(total), "Billable time" to "${dur(billable)} (${Num.pct(billable * 100.0 / total, 0)})", "Earned" to Num.fmt(earned, 0)),
+        items = listOf("Total time" to dur(total), "Billable time" to "${dur(billable)} (${Num.pct(billable * 100.0 / total, 0)})", "Earned" to Num.fmt(earned, 0),
+            "Average per billable hour" to if (billable > 0) Num.fmt(earned / billable * 60, 0) else "—"),
         columns = listOf("Project", "Time", "Share", "Amount"),
         rows = by.map { (p, m, r) -> listOf(p, dur(m), Num.pct(m * 100.0 / total, 0), r?.let { Num.fmt(it * m / 60, 0) } ?: "—") },
     )

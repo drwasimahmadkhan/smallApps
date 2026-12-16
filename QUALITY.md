@@ -1,0 +1,231 @@
+# Quality scorecard
+
+Quality scorecard for every built app.
+
+Automated checks (measured from the code, 60 points):
+  tests     15  at least 4 test cases            (minimum to pass: 3)
+  asserts   10  at least 8 assertions            (minimum: 5)
+  errors    10  a test proves bad input is refused (minimum: 1 such test)
+  validate  10  the logic rejects bad input with a friendly message
+  depth     10  at least 3 inputs and 3 result lines or a table
+  docs       5  README with what the app does
+
+Review (scored by a reviewer against the app's purpose, 40 points), from quality/reviews/*.json:
+  useful    10  solves a real everyday need, not filler
+  complete  10  the core job is fully done, not a stub
+  correct   10  results checked against a known answer or reference
+  edges     10  sensible on empty, zero, huge, odd and wrong inputs
+
+An app passes when it meets every automated minimum, has a review, and scores at least 70.
+
+**205 of 205 built apps pass. Average score 94.0/100.**
+
+Regenerate with `python quality/score.py`. CI runs `python quality/score.py --check`.
+
+| App | Platform | Score | Result |
+|---|---|---|---|
+| Age Calculator (mobile) | android | 92 | pass |
+| Area Measure (Marla) | android | 95 | pass |
+| Attendance Calculator (mobile) | android | 94 | pass |
+| Bill Reminders | android | 92 | pass |
+| Birthday Reminder | android | 93 | pass |
+| Blood Pressure Diary | android | 92 | pass |
+| Blood Sugar Diary | android | 94 | pass |
+| Body Measurements Log | android | 92 | pass |
+| Budget Planner | android | 95 | pass |
+| CGPA Calculator (mobile) | android | 95 | pass |
+| Calorie Tracker | android | 93 | pass |
+| Calories Burned Estimator | android | 93 | pass |
+| Car Maintenance Log | android | 93 | pass |
+| Cash Counter | android | 92 | pass |
+| Chemistry Molar Mass | android | 91 | pass |
+| Committee (BC) Tracker | android | 94 | pass |
+| Credit Card Due Tracker | android | 91 | pass |
+| Currency Converter (mobile) | android | 93 | pass |
+| Daily Cash Book | android | 93 | pass |
+| Daily Sales Book | android | 95 | pass |
+| Date Calculator | android | 94 | pass |
+| Debt Payoff Planner | android | 94 | pass |
+| Decision Maker | android | 89 | pass |
+| Discount Calculator (mobile) | android | 94 | pass |
+| Donation Tracker | android | 93 | pass |
+| Equation Solver (mobile) | android | 92 | pass |
+| Event Countdown | android | 91 | pass |
+| Exam Countdown | android | 93 | pass |
+| Expense Tracker | android | 94 | pass |
+| Fasting Days Tracker | android | 93 | pass |
+| Flight Countdown | android | 93 | pass |
+| Fraction Calculator (mobile) | android | 95 | pass |
+| Fuel Expense Log | android | 91 | pass |
+| Fuel Stops Planner | android | 93 | pass |
+| GPA Calculator (mobile) | android | 95 | pass |
+| Gas Cylinder Tracker | android | 93 | pass |
+| Gift Planner | android | 90 | pass |
+| Gold Rate Calculator | android | 94 | pass |
+| Grocery Budget | android | 93 | pass |
+| Habit Breaker | android | 92 | pass |
+| Heart Rate Zones | android | 93 | pass |
+| Hours Worked Log | android | 93 | pass |
+| Hydration for Ramadan | android | 93 | pass |
+| Kids Pocket Money | android | 92 | pass |
+| Loan EMI Calculator (mobile) | android | 97 | pass |
+| Luggage Weight Check | android | 93 | pass |
+| Maid Attendance | android | 93 | pass |
+| Milk Delivery Log | android | 93 | pass |
+| Multiplication Tables | android | 93 | pass |
+| Net Worth Tracker | android | 93 | pass |
+| Newspaper Bill Log | android | 93 | pass |
+| Percentage Calculator (mobile) | android | 94 | pass |
+| Period & Cycle Tracker | android | 94 | pass |
+| Petrol Cost Splitter | android | 94 | pass |
+| Physics Solver | android | 91 | pass |
+| Pill Count Tracker | android | 94 | pass |
+| Pregnancy Week Tracker | android | 94 | pass |
+| Profit Calculator | android | 94 | pass |
+| Profit Margin (mobile) | android | 94 | pass |
+| Pros and Cons | android | 91 | pass |
+| Random Number & Dice | android | 92 | pass |
+| Reading Tracker | android | 92 | pass |
+| Recurring Deposit Calculator | android | 94 | pass |
+| Rent Tracker | android | 93 | pass |
+| Road Trip Splitter | android | 93 | pass |
+| Running Pace Calculator | android | 95 | pass |
+| Salary Book | android | 93 | pass |
+| Salary Calculator | android | 93 | pass |
+| Savings Goals | android | 92 | pass |
+| School Fee Tracker | android | 88 | pass |
+| Shift Calendar | android | 93 | pass |
+| Shop Khata | android | 94 | pass |
+| Shopping Price Compare | android | 93 | pass |
+| Sleep Timer & Log | android | 93 | pass |
+| Split Bills | android | 93 | pass |
+| Squat Challenge | android | 91 | pass |
+| Staff Attendance | android | 93 | pass |
+| Statistics Calculator (mobile) | android | 92 | pass |
+| Subscription Tracker | android | 94 | pass |
+| Supplier Payments | android | 93 | pass |
+| Time Tracker | android | 91 | pass |
+| Time Zone Helper | android | 94 | pass |
+| Tip & Split Calculator | android | 93 | pass |
+| Tip Calculator (mobile) | android | 92 | pass |
+| Udhaar (Credit) Book | android | 92 | pass |
+| Unit Circle Quiz | android | 92 | pass |
+| Unit Converter | android | 94 | pass |
+| Utility Meter Readings | android | 93 | pass |
+| Wallet Balance Tracker | android | 91 | pass |
+| Wedding Expense Tracker | android | 93 | pass |
+| Weight Loss Goal | android | 93 | pass |
+| Workout Log | android | 91 | pass |
+| Zakat Calculator (mobile) | android | 95 | pass |
+| Add Days to Date | web | 97 | pass |
+| Age Calculator | web | 95 | pass |
+| Angle Converter | web | 95 | pass |
+| Area Converter | web | 97 | pass |
+| BMI Calculator | web | 96 | pass |
+| Base64 Encoder/Decoder | web | 97 | pass |
+| Break-even Calculator | web | 94 | pass |
+| Budget Planner 50/30/20 | web | 93 | pass |
+| Bulk Text Prefix/Suffix | web | 94 | pass |
+| CAGR Calculator | web | 95 | pass |
+| CSV to JSON Converter | web | 96 | pass |
+| Car Loan Calculator | web | 95 | pass |
+| Case Converter | web | 95 | pass |
+| Chmod Calculator | web | 96 | pass |
+| Color Converter | web | 95 | pass |
+| Compound Interest Calculator | web | 95 | pass |
+| Contrast Checker | web | 97 | pass |
+| Credit Card Payoff Calculator | web | 95 | pass |
+| Data Size Converter | web | 96 | pass |
+| Date Difference Calculator | web | 97 | pass |
+| Discount Calculator | web | 93 | pass |
+| Emergency Fund Calculator | web | 93 | pass |
+| Energy Converter | web | 95 | pass |
+| Expense Splitter | web | 96 | pass |
+| Find and Replace | web | 96 | pass |
+| Fuel Cost Calculator | web | 93 | pass |
+| GPA Calculator | web | 96 | pass |
+| HTML Entity Encoder | web | 93 | pass |
+| Hash Generator | web | 93 | pass |
+| Heart Rate Zone Calculator | web | 95 | pass |
+| Ideal Weight Calculator | web | 95 | pass |
+| Inflation Impact Calculator | web | 94 | pass |
+| JSON Formatter & Validator | web | 96 | pass |
+| JSON to CSV Converter | web | 96 | pass |
+| JWT Decoder | web | 96 | pass |
+| Keyword Density Checker | web | 92 | pass |
+| LCM and HCF Calculator | web | 94 | pass |
+| Land Area Calculator (Marla/Kanal) | web | 97 | pass |
+| Length Converter | web | 95 | pass |
+| Line Numberer | web | 94 | pass |
+| Loan EMI Calculator | web | 95 | pass |
+| Lorem Ipsum Generator | web | 94 | pass |
+| Marks Percentage Calculator | web | 97 | pass |
+| Markup Calculator | web | 92 | pass |
+| Net Worth Calculator | web | 93 | pass |
+| Number Base Converter | web | 96 | pass |
+| One Rep Max Calculator | web | 93 | pass |
+| Pace Calculator | web | 93 | pass |
+| Paint Calculator | web | 96 | pass |
+| Password Generator | web | 96 | pass |
+| Percentage Calculator | web | 94 | pass |
+| Power Converter | web | 95 | pass |
+| Pregnancy Due Date Calculator | web | 96 | pass |
+| Pressure Converter | web | 93 | pass |
+| Prime Number Checker | web | 95 | pass |
+| Profit Margin Calculator | web | 94 | pass |
+| Quadratic Equation Solver | web | 95 | pass |
+| Query String Parser | web | 94 | pass |
+| ROI Calculator | web | 94 | pass |
+| Readability Score | web | 90 | pass |
+| Remove Duplicate Lines | web | 96 | pass |
+| SIP Investment Planner | web | 95 | pass |
+| Sales Tax / GST Calculator | web | 94 | pass |
+| Savings Goal Tracker | web | 95 | pass |
+| Sort Lines | web | 95 | pass |
+| Speed Converter | web | 96 | pass |
+| Temperature Converter | web | 96 | pass |
+| Text Cleaner | web | 94 | pass |
+| Tile Calculator | web | 95 | pass |
+| Time Converter | web | 94 | pass |
+| Tip Calculator | web | 94 | pass |
+| URL Encoder/Decoder | web | 94 | pass |
+| UUID Generator | web | 95 | pass |
+| Unix Timestamp Converter | web | 96 | pass |
+| Volume Converter | web | 95 | pass |
+| Water Intake Calculator | web | 91 | pass |
+| Weight Converter | web | 97 | pass |
+| Word Counter | web | 96 | pass |
+| Zakat Calculator | web | 94 | pass |
+| Batch Image Converter | windows | 96 | pass |
+| Batch Image Resizer | windows | 96 | pass |
+| Bulk File Renamer | windows | 96 | pass |
+| Color Palette Extractor | windows | 93 | pass |
+| Contact Sheet Maker | windows | 94 | pass |
+| Duplicate File Finder | windows | 95 | pass |
+| EXIF Cleaner | windows | 96 | pass |
+| Empty Folder Cleaner | windows | 95 | pass |
+| File Organizer by Date | windows | 96 | pass |
+| File Organizer by Type | windows | 96 | pass |
+| Folder Size Analyzer | windows | 94 | pass |
+| Icon Converter (ICO) | windows | 95 | pass |
+| Image Border Adder | windows | 94 | pass |
+| Image Compressor | windows | 95 | pass |
+| Image Grayscale Converter | windows | 94 | pass |
+| Image Metadata Viewer | windows | 95 | pass |
+| Image Splitter (grid) | windows | 94 | pass |
+| Image to PDF | windows | 96 | pass |
+| Large File Finder | windows | 96 | pass |
+| PDF Merger | windows | 97 | pass |
+| PDF Metadata Editor | windows | 94 | pass |
+| PDF Page Extractor | windows | 96 | pass |
+| PDF Page Numberer | windows | 95 | pass |
+| PDF Page Rotator | windows | 95 | pass |
+| PDF Password Protect | windows | 96 | pass |
+| PDF Splitter | windows | 96 | pass |
+| PDF Text Extractor | windows | 96 | pass |
+| PDF Unlocker (own files) | windows | 94 | pass |
+| PDF Watermark | windows | 95 | pass |
+| Photo Renamer by EXIF Date | windows | 95 | pass |
+| Photo Rotator by EXIF | windows | 95 | pass |
+| Thumbnail Generator | windows | 95 | pass |
+| Video to Images | windows | 96 | pass |

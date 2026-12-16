@@ -9,7 +9,7 @@ Rotate selected PDF pages.
 ## Options
 
 - **PDF file**
-- **Pages (e.g. 1-3, 5 or all)**
+- **Pages (e.g. 1-3, 5, all, odd or even)** — 'even' fixes scans where every second page is upside down
 - **Rotate**
 - **Save as (empty = '<name> rotated.pdf')**
 

@@ -38,7 +38,7 @@ fun buildSpec() = AppSpec(
     }
     if (days.isEmpty()) fail("Add at least one day.")
     val total = days.sumOf { it.second }; val over = days.sumOf { (it.second - normal).coerceAtLeast(0) }
-    val rate = Num.optional(v["rate"]); val mult = Num.parse(v["ot"], "Overtime rate", min = 1.0, max = 5.0)
+    val rate = v["rate"]?.takeIf { it.isNotBlank() }?.let { Num.parse(it, "Pay per hour", min = 0.0, max = 1e7) }; val mult = Num.parse(v["ot"], "Overtime rate", min = 1.0, max = 5.0)
     Output(
         items = listOf("Total worked" to hm(total), "Overtime" to hm(over), "Average per day" to hm(total / days.size)) +
             (if (rate != null) listOf("Pay" to Num.fmt(((total - over) / 60.0) * rate + (over / 60.0) * rate * mult)) else emptyList()),

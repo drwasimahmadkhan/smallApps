@@ -13,7 +13,7 @@ data class Line(val name: String, val amount: Double)
 fun parseLines(text: String?, basic: Double, what: String): List<Line> =
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val m = Regex("""^(.*?)\s*([\d,.]+)\s*(%?)$""").matchEntire(line) ?: fail("$what line ${i + 1}: write a name then an amount, like \"Medical 3000\" or \"Fund 8%\".")
-        val n = Num.parse(m.groupValues[2], "$what line ${i + 1}", min = 0.0)
+        val n = Num.parse(m.groupValues[2], "$what line ${i + 1}", min = 0.0, max = 1e10)
         Line(m.groupValues[1].ifBlank { "$what ${i + 1}" }, if (m.groupValues[3] == "%") basic * n / 100 else n)
     }
 
@@ -28,7 +28,7 @@ fun buildSpec() = AppSpec(
             help = "Copy the amounts from your payslip. A % is taken of the basic salary."),
     ),
 ) { v ->
-    val basic = Num.parse(v["basic"], "Basic salary", min = 0.0)
+    val basic = Num.parse(v["basic"], "Basic salary", min = 0.0, max = 1e10)
     val allow = parseLines(v["allow"], basic, "Allowances")
     val ded = parseLines(v["ded"], basic, "Deductions")
     val gross = basic + allow.sumOf { it.amount }

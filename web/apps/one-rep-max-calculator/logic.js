@@ -17,9 +17,11 @@
     ],
     compute(v) {
       const w = L.num(v.w, 'Weight', { min: 1, max: 1000 }), r = L.num(v.r, 'Reps', { integer: true, min: 1, max: 12 }), step = L.num(v.step, 'Round to', { min: 0.1, max: 25 });
+      if (v.unit !== 'kg' && v.unit !== 'lb') L.fail('Choose kg or lb.');
       const e = epley(w, r), b = brzycki(w, r), avg = (e + b) / 2, u = v.unit;
+      const other = u === 'kg' ? L.fmt(avg / 0.45359237, 1) + ' lb' : L.fmt(avg * 0.45359237, 1) + ' kg';
       const rows = [95, 90, 85, 80, 75, 70, 60, 50].map(p => [p + '%', L.fmtSmart(roundTo(avg * p / 100, step)) + ' ' + u, String(Math.max(1, Math.round(37 - 36 * p / 100)))]);
-      return { items: [{ label: 'Estimated 1 rep max', value: L.fmtSmart(roundTo(avg, step)) + ' ' + u, highlight: true }, { label: 'Epley', value: L.fmt(e, 1) + ' ' + u }, { label: 'Brzycki', value: L.fmt(b, 1) + ' ' + u }],
+      return { items: [{ label: 'Estimated 1 rep max', value: L.fmtSmart(roundTo(avg, step)) + ' ' + u, highlight: true }, { label: 'Epley', value: L.fmt(e, 1) + ' ' + u }, { label: 'Brzycki', value: L.fmt(b, 1) + ' ' + u }, { label: 'In ' + (u === 'kg' ? 'pounds' : 'kilograms'), value: other }],
         table: { caption: 'Training weights', columns: ['Of 1RM', 'Weight', 'About how many reps'], rows },
         note: 'Most accurate from sets of 10 reps or fewer. Test a true maximum only with a spotter.' };
     }

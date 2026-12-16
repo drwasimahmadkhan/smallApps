@@ -11,7 +11,7 @@ Edit title and author.
 - **PDF file**
 - **What to do**
 - **Title**
-- **Author**
+- **Author** — Separate several authors with ;
 - **Subject**
 - **Keywords**
 - **Save as (empty = '<name> edited.pdf')**

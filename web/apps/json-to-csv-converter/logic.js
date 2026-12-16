@@ -16,6 +16,7 @@
   }
   function convert(text, opts) {
     const o = opts || {};
+    if (!String(text || '').trim()) L.fail('Paste some JSON to convert.');
     let data;
     try { data = JSON.parse(text); } catch (e) { L.fail('This is not valid JSON: ' + e.message); }
     if (!Array.isArray(data)) {
@@ -30,17 +31,23 @@
     const cell = v => v === undefined || v === null ? '' : v;
     return { columns: cols, rows: rows.map(r => cols.map(c => cell(r[c]))) };
   }
+  /** CSV text with any separator; quotes a cell holding the separator, a quote or a line break. */
+  function toDelimited(columns, rows, sep) {
+    const esc = x => { const s = x === null || x === undefined ? '' : String(x); return (s.includes(sep) || /["\n\r]/.test(s)) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    return [columns, ...rows].map(r => r.map(esc).join(sep)).join('\n');
+  }
   const spec = {
     inputs: [
       { id: 'json', label: 'JSON (an array of objects)', type: 'textarea', value: '[\n  {"name": "Ali", "city": "Lahore", "address": {"zip": "54000"}, "tags": ["a", "b"]},\n  {"name": "Sara", "city": "Karachi", "phone": "0300-0000000"}\n]' },
-      { id: 'arrays', label: 'Lists inside rows', type: 'select', value: 'join', options: [{ value: 'join', label: 'Join with ;' }, { value: 'json', label: 'Keep as JSON text' }] }
+      { id: 'arrays', label: 'Lists inside rows', type: 'select', value: 'join', options: [{ value: 'join', label: 'Join with ;' }, { value: 'json', label: 'Keep as JSON text' }] },
+      { id: 'delimiter', label: 'Separator', type: 'select', value: ',', options: [{ value: ',', label: 'Comma' }, { value: ';', label: 'Semicolon (Excel in many countries)' }, { value: 'tab', label: 'Tab' }] }
     ],
     compute(v) {
       const t = convert(v.json, v);
       return { items: [{ label: 'Rows', value: String(t.rows.length) }, { label: 'Columns', value: String(t.columns.length) }],
-        text: '﻿' + L.toCSV(t.columns, t.rows), filename: 'data.csv',
+        text: '﻿' + toDelimited(t.columns, t.rows, v.delimiter === 'tab' ? '\t' : v.delimiter === ';' ? ';' : ','), filename: v.delimiter === 'tab' ? 'data.tsv' : 'data.csv',
         table: { caption: 'Preview (first 20 rows)', columns: t.columns, rows: t.rows.slice(0, 20) } };
     }
   };
-  return { meta, spec, convert, flatten };
+  return { meta, spec, convert, flatten, toDelimited };
 });

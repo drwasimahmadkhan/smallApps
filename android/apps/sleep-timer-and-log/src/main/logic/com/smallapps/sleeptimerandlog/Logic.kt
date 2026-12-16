@@ -16,7 +16,7 @@ fun clock(s: String, label: String): Int {
     return h * 60 + mi
 }
 
-fun hm(min: Double) = "${(min / 60).toInt()} h ${Math.round(min % 60)} min"
+fun hm(min: Double): String { val r = Math.round(min); return "${r / 60} h ${r % 60} min" }
 
 fun buildSpec() = AppSpec(
     title = "Sleep Timer & Log",
@@ -31,6 +31,7 @@ fun buildSpec() = AppSpec(
         val p = line.split(Regex("""\s+"""))
         if (p.size !in 2..3) fail("Line ${i + 1}: write an optional day, then bedtime and wake time.")
         val t = p.takeLast(2)
+        if (t[0] == t[1]) fail("Line ${i + 1}: bedtime and wake time are the same.")
         Night(if (p.size == 3) p[0] else "Night ${i + 1}", clock(t[0], "Bedtime on line ${i + 1}"), clock(t[1], "Wake time on line ${i + 1}"))
     }
     if (nights.isEmpty()) fail("Add at least one night.")

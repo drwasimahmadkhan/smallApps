@@ -22,16 +22,22 @@ fun buildSpec() = AppSpec(
     val kids = v["kids"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size != 3) fail("Line ${i + 1}: write name, monthly fee, months paid.")
-        Child(p[0].ifEmpty { "Child ${i + 1}" }, Num.parse(p[1], "Fee on line ${i + 1}", min = 0.0), Num.parseInt(p[2], "Months paid on line ${i + 1}", min = 0, max = 24))
+        Child(p[0].ifEmpty { "Child ${i + 1}" }, Num.parse(p[1], "Fee on line ${i + 1}", min = 0.0, max = 1e9), Num.parseInt(p[2], "Months paid on line ${i + 1}", min = 0, max = 24))
     }
     if (kids.isEmpty()) fail("Add at least one child.")
     val sofar = Num.parseInt(v["months"], "Months so far", min = 0, max = 24)
     val year = Num.parseInt(v["year"], "Months in the year", min = 1, max = 24)
-    val annual = Num.parse(v["annual"], "Yearly charges", min = 0.0)
+    if (sofar > year) fail("Months so far cannot be more than the months in the school year.")
+    val annual = Num.parse(v["annual"], "Yearly charges", min = 0.0, max = 1e9)
+    val paidSoFar = kids.sumOf { minOf(it.paidMonths, year) * it.fee }
+    val leftYear = kids.sumOf { (year - it.paidMonths).coerceAtLeast(0) * it.fee }
+    val ahead = kids.filter { it.paidMonths > sofar }
     val due = kids.sumOf { (sofar - it.paidMonths).coerceAtLeast(0) * it.fee }
     Output(
         items = listOf("Due now" to Num.fmt(due, 0), "Per month for all" to Num.fmt(kids.sumOf { it.fee }, 0),
-            "Whole year for all" to Num.fmt(kids.sumOf { it.fee * year + annual }, 0)),
+            "Whole year for all" to Num.fmt(kids.sumOf { it.fee * year + annual }, 0),
+            "Monthly fees paid so far" to Num.fmt(paidSoFar, 0), "Monthly fees left this year" to Num.fmt(leftYear, 0),
+            "Paid ahead" to if (ahead.isEmpty()) "No one" else ahead.joinToString { "${it.name} (${it.paidMonths - sofar} month${if (it.paidMonths - sofar == 1) "" else "s"})" }),
         columns = listOf("Child", "Paid up to", "Months due", "Amount due"),
         rows = kids.map { listOf(it.name, "Month ${it.paidMonths}", "${(sofar - it.paidMonths).coerceAtLeast(0)}", Num.fmt((sofar - it.paidMonths).coerceAtLeast(0) * it.fee, 0)) },
         note = "Many schools add a fine after the 10th. Keep the paid fee vouchers until the year ends.",

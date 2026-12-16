@@ -18,15 +18,21 @@
     const params = query ? query.split('&').filter(Boolean).map(p => { const i = p.indexOf('='); return i < 0 ? [decode(p), ''] : [decode(p.slice(0, i)), decode(p.slice(i + 1))]; }) : [];
     return { url, params };
   }
-  function clean(url, params) {
+  function clean(url, params, sort) {
     const keep = params.filter(([k]) => !TRACKERS.test(k));
+    if (sort) keep.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
     const q = keep.map(([k, v]) => encodeURIComponent(k) + (v === '' ? '' : '=' + encodeURIComponent(v))).join('&');
     return url.origin + url.pathname + (q ? '?' + q : '') + url.hash;
   }
   const spec = {
-    inputs: [{ id: 'url', label: 'URL or query string', type: 'textarea', value: 'https://shop.example.com/search?q=winter+jacket&size=M&size=L&utm_source=newsletter#results' }],
+    inputs: [
+      { id: 'url', label: 'URL or query string', type: 'textarea', value: 'https://shop.example.com/search?q=winter+jacket&size=M&size=L&utm_source=newsletter#results' },
+      { id: 'strip', label: 'Make a clean link without tracking parameters', type: 'checkbox', value: true },
+      { id: 'sort', label: 'Sort parameters A-Z in the clean link', type: 'checkbox', value: false }
+    ],
     compute(v) {
       const { url, params } = parse(v.url);
+      if (params.length > 10000) L.fail('That has too many parameters to show (over 10,000).');
       const items = [];
       if (url) {
         items.push({ label: 'Protocol', value: url.protocol.replace(':', '') }, { label: 'Host', value: url.hostname });
@@ -39,7 +45,8 @@
       params.forEach(([k]) => { counts[k] = (counts[k] || 0) + 1; });
       const trackers = params.filter(([k]) => TRACKERS.test(k)).map(([k]) => k);
       const out = { items, table: { columns: ['Name', 'Value', 'Note'], rows: params.map(([k, val]) => [k, val, TRACKERS.test(k) ? 'tracking' : counts[k] > 1 ? 'repeated' : '']) } };
-      if (url && trackers.length) { out.text = clean(url, params); out.note = 'Link without tracking parameters shown below.'; }
+      if (trackers.length) items.push({ label: 'Tracking parameters', value: [...new Set(trackers)].join(', ') });
+      if (url && v.strip !== false && (trackers.length || v.sort)) { out.text = clean(url, params, v.sort); out.note = trackers.length ? 'Link without tracking parameters shown below.' : 'Link with sorted parameters shown below.'; }
       return out;
     }
   };

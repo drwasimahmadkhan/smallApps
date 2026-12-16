@@ -38,6 +38,9 @@ val FORMULAS = listOf(
     Formula("Potential energy: PE = m g h (g = 9.81)", 9.81, listOf(Sym("PE", "potential energy", "J"), Sym("m", "mass", "kg"), Sym("h", "height", "m")), listOf(1.0, 1.0)),
     Formula("Momentum: p = m × v", 1.0, listOf(Sym("p", "momentum", "kg·m/s"), Sym("m", "mass", "kg"), Sym("v", "velocity", "m/s")), listOf(1.0, 1.0)),
     Formula("Waves: v = f × λ", 1.0, listOf(Sym("v", "wave speed", "m/s"), Sym("f", "frequency", "Hz"), Sym("lambda", "wavelength", "m")), listOf(1.0, 1.0)),
+    Formula("Weight: W = m × g (g = 9.81)", 9.81, listOf(Sym("W", "weight", "N"), Sym("m", "mass", "kg")), listOf(1.0)),
+    Formula("Charge: Q = I × t", 1.0, listOf(Sym("Q", "charge", "C"), Sym("I", "current", "A"), Sym("t", "time", "s")), listOf(1.0, 1.0)),
+    Formula("Frequency: f = 1 ÷ T", 1.0, listOf(Sym("f", "frequency", "Hz"), Sym("T", "period", "s")), listOf(-1.0)),
 )
 
 /** "m = 2, a = 9.8" -> map, matching names to the formula's symbols (case-insensitive when unambiguous). */
@@ -48,7 +51,8 @@ fun parseKnown(text: String?, f: Formula): Map<String, Double> {
         if (p.size != 2 || p[0].isEmpty()) fail("Write values like \"m = 2, a = 9.8\".")
         val s = f.syms.firstOrNull { it.name == p[0] } ?: f.syms.filter { it.name.equals(p[0], true) }.singleOrNull()
             ?: fail("\"${p[0]}\" is not in this formula. Use: ${f.syms.joinToString { it.name }}.")
-        out[s.name] = Num.parse(p[1], s.meaning, positive = true)
+        if (s.name in out) fail("${s.name} is given twice.")
+        out[s.name] = Num.parse(p[1], s.meaning, positive = true, max = 1e100)
     }
     return out
 }
@@ -65,8 +69,14 @@ fun buildSpec() = AppSpec(
     val known = parseKnown(v["known"], f)
     val (u, x) = f.solve(known)
     if (x.isNaN() || x.isInfinite() || abs(x) > 1e300) fail("These values don't give a real answer.")
+    val all = known + (u.name to x)
+    val check = f.c * f.syms.drop(1).mapIndexed { i, s -> all[s.name]!!.pow(f.exps[i]) }.fold(1.0) { a, b -> a * b }
     Output(
-        items = listOf("${u.name} (${u.meaning})" to "${Num.fmtSmart(x, 6)} ${u.unit}"),
+        items = listOf(
+            "${u.name} (${u.meaning})" to "${Num.fmtSmart(x, 6)} ${u.unit}",
+            "Formula used" to f.title,
+            "Check: ${f.syms[0].name} from all values" to "${Num.fmtSmart(check, 6)} ${f.syms[0].unit}",
+        ),
         columns = listOf("Symbol", "Meaning", "Value", "Unit"),
         rows = f.syms.map { s -> listOf(s.name, s.meaning, Num.fmtSmart(known[s.name] ?: x, 6), s.unit) },
     )

@@ -9,8 +9,9 @@ Test primes and list primes in a range.
 ## Features
 
 - Exact test for numbers up to 2⁵³ (deterministic Miller–Rabin)
-- Smallest factor when not prime
+- Full prime factorisation when not prime
 - List all primes in a range (up to 1 million wide)
+- Nearest primes below and above
 
 ## Run
 

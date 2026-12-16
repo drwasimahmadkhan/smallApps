@@ -2,24 +2,41 @@
 import core
 from smallapps_win.files import unique_path
 from smallapps_win.images import FILETYPES, collect, output_dir, save_image, size_text
-from smallapps_win.spec import Input, Result, number
+from smallapps_win.spec import Input, Result, fail, number
 
 
 def compute(v: dict) -> Result:
-    paths = collect(v["files"], v["folder"], bool(v["recursive"]))
     cols = int(number(v["cols"], "Columns", integer=True, minimum=1, maximum=20))
     cell = int(number(v["cell"], "Preview size", integer=True, minimum=60, maximum=1000))
     per = int(number(v["per_sheet"], "Photos per sheet", integer=True, minimum=1, maximum=500))
+    if v["format"] not in ("JPG", "PNG", "PDF (one page per sheet)"):
+        fail("Choose JPG, PNG or PDF.")
+    title = (v["title"] or "").strip()
+    core.check_size(per, cols, cell, bool(v["captions"]), bool(title))
+    paths = collect(v["files"], v["folder"], bool(v["recursive"]))
     out = output_dir(v["out"], paths[0], "contact sheets")
+    pdf = v["format"].startswith("PDF")
     ext = ".jpg" if v["format"] == "JPG" else ".png"
-    rows, skipped_all = [], []
-    for k, (sheet, used, skipped) in enumerate(core.sheets(paths, cols, cell, per, bool(v["captions"]),
-                                                           v["title"].strip()), 1):
+    rows, skipped_all, pages, placed = [], [], [], 0
+    for k, (sheet, used, skipped) in enumerate(core.sheets(paths, cols, cell, per, bool(v["captions"]), title), 1):
+        skipped_all += skipped
+        placed += len(used)
+        if pdf:
+            pages.append(sheet)
+            rows.append([f"page {k}", len(used), f"{sheet.width}×{sheet.height}", ""])
+            continue
         dest = save_image(sheet, unique_path(out / f"contact sheet {k:02d}{ext}"), 90)
         rows.append([dest.name, len(used), f"{sheet.width}×{sheet.height}", size_text(dest.stat().st_size)])
-        skipped_all += skipped
+    if pdf and pages:
+        dest = unique_path(out / "contact sheets.pdf")
+        tmp = dest.with_name(dest.name + ".part")
+        pages[0].save(tmp, "PDF", save_all=True, append_images=pages[1:], resolution=150)
+        tmp.replace(dest)
+        for r in rows:
+            r[0] = f"{dest.name}, {r[0]}"
+        rows[-1][3] = size_text(dest.stat().st_size)
     note = f"Skipped unreadable files: {', '.join(skipped_all)}" if skipped_all else ""
-    return Result(items=[("Sheets", str(len(rows))), ("Folder", str(out))],
+    return Result(items=[("Sheets", str(len(rows))), ("Photos placed", f"{placed} of {len(paths)}"), ("Folder", str(out))],
                   columns=["Sheet", "Photos", "Size", "File size"], rows=rows, note=note)
 
 
@@ -37,7 +54,7 @@ SPEC = {
         Input("per_sheet", "Photos per sheet", value="30"),
         Input("captions", "Show file names", "check", value=True),
         Input("title", "Title at the top (optional)"),
-        Input("format", "Save as", "select", value="JPG", options=["JPG", "PNG"]),
+        Input("format", "Save as", "select", value="JPG", options=["JPG", "PNG", "PDF (one page per sheet)"]),
         Input("out", "Save into folder (empty = a new folder next to the images)", "folder"),
     ],
     "compute": compute,

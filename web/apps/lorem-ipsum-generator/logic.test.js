@@ -6,3 +6,10 @@ test('paragraph count and determinism', () => { const a = generate('paragraphs',
 test('sentences end with a period', () => { const s = generate('sentences', 4, 2, false)[0]; assert.equal((s.match(/\./g) || []).length, 4); });
 test('html and limits', () => { assert.ok(spec.compute({ kind: 'paragraphs', count: '2', classic: true, html: true, seed: '1' }).text.startsWith('<p>Lorem')); assert.throws(() => spec.compute({ kind: 'paragraphs', count: '500', seed: '1' })); });
 test('one word classic', () => { assert.equal(generate('words', 1, 1, true)[0], 'Lorem'); });
+test('compute counts words and sentences, rejects bad kinds', () => {
+  const r = spec.compute({ kind: 'sentences', count: '5', classic: false, html: false, seed: '3' });
+  assert.equal(r.items[1].value, '5');
+  assert.equal(spec.compute({ kind: 'words', count: '12', classic: true, html: false, seed: '1' }).items[0].value, '12');
+  assert.throws(() => spec.compute({ kind: 'lines', count: '2', seed: '1' }), /paragraphs, sentences or words/);
+  assert.throws(() => spec.compute({ kind: 'words', count: '0', seed: '1' }), /at least 1/);
+});

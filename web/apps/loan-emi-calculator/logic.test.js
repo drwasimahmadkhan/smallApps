@@ -28,3 +28,18 @@ test('months unit is respected', () => {
   assert.equal(r.items[0].value, '1,000.00');
   assert.equal(r.table.rows.length, 12);
 });
+
+test('hand-checked: 500,000 at 12% for 12 months = 44,424.39; defaults give 22,244.45 and 334,666.86 interest', () => {
+  assert.equal(Math.round(app.emi(500000, 12, 12) * 100) / 100, 44424.39);
+  const r = app.spec.compute({ amount: '1,000,000', rate: '12', tenure: '5', unit: 'years' });
+  assert.equal(r.items[0].value, '22,244.45');
+  assert.equal(r.items[1].value, '334,666.86');
+  // first month: interest 1% of 1,000,000 = 10,000, principal 12,244.45
+  assert.deepEqual(r.table.rows[0].slice(0, 4), [1, '22,244.45', '12,244.45', '10,000.00']);
+});
+
+test('rejects zero, negative and absurd amounts', () => {
+  assert.throws(() => app.spec.compute({ amount: '0', rate: '10', tenure: '1', unit: 'years' }), /greater than 0/);
+  assert.throws(() => app.spec.compute({ amount: '1000', rate: '-1', tenure: '1', unit: 'years' }), /at least 0/);
+  assert.throws(() => app.spec.compute({ amount: '1e20', rate: '10', tenure: '1', unit: 'years' }), /at most/);
+});

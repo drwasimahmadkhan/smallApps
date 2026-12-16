@@ -13,11 +13,17 @@ def compute(v: dict) -> Result:
     if len(paths) < 2:
         fail("Choose at least two PDFs to merge.")
     if v["order"] == "By file name":
-        paths = sorted(paths, key=lambda p: p.name.lower())
+        paths = sorted(paths, key=core.natural_key)
     out = output_file(v["out"], paths[0].with_name("merged.pdf"), ".pdf")
-    pages = core.merge(paths, out, bookmarks=bool(v["bookmarks"]))
-    return Result(items=[("Pages in merged PDF", str(pages)), ("Saved as", str(out))],
-                  columns=["#", "File"], rows=[[i + 1, p.name] for i, p in enumerate(paths)])
+    counts = core.merge(paths, out, bookmarks=bool(v["bookmarks"]))
+    rows, start = [], 1
+    for i, (p, n) in enumerate(zip(paths, counts), 1):
+        rows.append([i, p.name, n, f"{start}-{start + n - 1}" if n > 1 else str(start)])
+        start += n
+    from smallapps_win.images import size_text
+    return Result(items=[("Pages in merged PDF", str(sum(counts))), ("Files merged", str(len(paths))),
+                         ("Saved as", str(out)), ("File size", size_text(out.stat().st_size))],
+                  columns=["#", "File", "Pages", "Pages in merged PDF"], rows=rows)
 
 
 SPEC = {
@@ -28,7 +34,8 @@ SPEC = {
     "inputs": [
         Input("files", "PDF files (in order, separated by ;)", "files", filetypes=PDF,
               help="Edit the list to change the order. Each file is added in full."),
-        Input("order", "Order", "select", value="As listed", options=["As listed", "By file name"]),
+        Input("order", "Order", "select", value="As listed", options=["As listed", "By file name"],
+              help="By file name puts part2 before part10"),
         Input("bookmarks", "Add a bookmark for each file", "check", value=True),
         Input("out", "Save as (empty = merged.pdf next to the first file)", "savefile", filetypes=PDF),
     ],

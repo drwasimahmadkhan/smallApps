@@ -1,8 +1,32 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const L = require('../../shared/lib.js');
-const app = require('./logic.js');
-const close = (a, b) => assert.ok(Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)), a + ' vs ' + b);
-const get = (x, f, t) => L.convertUnits(app.UNITS, x, f).find(r => r.id === t).value;
-test('known values', () => { close(get(1, 'mi', 'km'), 1.609344); close(get(12, 'in', 'ft'), 1); close(get(1, 'yd', 'ft'), 3); });
-test('negative rejected', () => { assert.throws(() => app.spec.compute({ value: '-1', from: 'm' }), /at least 0/); });
+const { spec, feetInches, show } = require('./logic.js');
+const run = (value, from, to) => spec.compute({ value, from, to });
+
+test('defaults: 1 m = 3.2808399 ft (1 / 0.3048) = 3 ft 3.4 in', () => {
+  const r = run('1', 'm', 'ft');
+  assert.deepEqual(r.items[0], { label: 'Feet', value: '3.2808399' });
+  assert.equal(r.items[1].value, '3 ft 3.4 in');
+  assert.deepEqual(r.table.rows.find(x => x[0] === 'Inches'), ['Inches', '39.370079']);
+});
+test('exact definitions: 1 mile = 1.609344 km, 1 gaz = 3 ft, 5 ft = 152.4 cm', () => {
+  assert.equal(run('1', 'mi', 'km').items[0].value, '1.609344');
+  assert.equal(run('1', 'yd', 'ft').items[0].value, '3');
+  assert.equal(run('5', 'ft', 'cm').items[0].value, '152.4');
+  assert.equal(run('1', 'nmi', 'm').items[0].value, '1,852');
+});
+test('height in feet and inches: 1.75 m is 5 ft 8.9 in (68.9 in)', () => {
+  assert.equal(feetInches(1.75), '5 ft 8.9 in');
+  assert.equal(feetInches(1.8288), '6 ft 0 in');
+});
+test('tiny and huge values keep their digits', () => {
+  assert.equal(run('1', 'um', 'mi').items[0].value, '6.21371 × 10⁻¹⁰'); // 1e-6 / 1609.344
+  assert.equal(show(0), '0');
+});
+test('rejects negative, text, overflow and unknown units', () => {
+  assert.throws(() => run('-1', 'm', 'ft'), /at least 0/);
+  assert.throws(() => run('ten', 'm', 'ft'), /valid number/);
+  assert.throws(() => run('1e307', 'km', 'um'), /too large/);
+  assert.throws(() => run('1', 'm', 'furlong'), /convert to/);
+  assert.throws(() => run('1', 'cubit', 'm'), /convert from/);
+});

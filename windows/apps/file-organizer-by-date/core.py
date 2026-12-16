@@ -28,7 +28,15 @@ def taken_date(path: Path) -> datetime | None:
 
 
 def file_date(path: Path, use_exif: bool = True) -> datetime:
-    return (taken_date(path) if use_exif else None) or datetime.fromtimestamp(path.stat().st_mtime)
+    return dated(path, use_exif)[0]
+
+
+def dated(path: Path, use_exif: bool = True) -> tuple[datetime, str]:
+    """(date, where it came from): the photo's date taken, else the file's modified date."""
+    taken = taken_date(path) if use_exif else None
+    if taken:
+        return taken, "date taken"
+    return datetime.fromtimestamp(path.stat().st_mtime), "modified"
 
 
 def folder_for(dt: datetime, layout: str) -> str:
@@ -39,30 +47,44 @@ def folder_for(dt: datetime, layout: str) -> str:
     return f"{dt.year}/{MONTHS[dt.month - 1]}"
 
 
-def plan(src: Path, layout: str, use_exif: bool, recursive: bool) -> list[tuple[Path, str]]:
+SKIP_NAMES = {"desktop.ini", "thumbs.db", ".ds_store"}
+SKIP_EXT = {".crdownload", ".part", ".partial", ".tmp"}
+
+
+def plan(src: Path, layout: str, use_exif: bool, recursive: bool) -> list[tuple[Path, str, datetime, str]]:
+    """(file, target subfolder, date, date source) for every file to organize."""
     if not src.is_dir():
-        fail("Choose a folder that exists.")
+        fail(f"Folder not found: {src}")
     files = src.rglob("*") if recursive else src.iterdir()
     out = []
     for p in sorted(files, key=lambda x: str(x).lower()):
-        if p.is_file() and p.name.lower() not in {"desktop.ini", "thumbs.db"}:
-            out.append((p, folder_for(file_date(p, use_exif), layout)))
+        try:
+            if not p.is_file() or p.is_symlink() or p.name.lower() in SKIP_NAMES or p.suffix.lower() in SKIP_EXT:
+                continue
+            dt, source = dated(p, use_exif)
+        except (OSError, ValueError, OverflowError):
+            continue  # unreadable file or an impossible timestamp: leave it where it is
+        out.append((p, folder_for(dt, layout), dt, source))
     return out
 
 
-def apply(dest: Path, moves: list[tuple[Path, str]], copy: bool) -> int:
-    n = 0
-    for p, sub in moves:
+def apply(dest: Path, moves: list, copy: bool) -> tuple[int, int]:
+    """Move or copy each file into dest/subfolder, never overwriting. Returns (done, failed)."""
+    n = failed = 0
+    for p, sub, *_ in moves:
         d = dest / sub
-        d.mkdir(parents=True, exist_ok=True)
-        target, i = d / p.name, 1
-        while target.exists():
-            if target.resolve() == p.resolve():
-                break
-            target = d / f"{p.stem} ({i}){p.suffix}"
-            i += 1
-        if target.resolve() == p.resolve():
-            continue
-        (shutil.copy2 if copy else shutil.move)(str(p), str(target))
-        n += 1
-    return n
+        try:
+            d.mkdir(parents=True, exist_ok=True)
+            target, i = d / p.name, 2
+            while target.exists():
+                if target.resolve() == p.resolve():
+                    break
+                target = d / f"{p.stem} ({i}){p.suffix}"
+                i += 1
+            if target.exists() and target.resolve() == p.resolve():
+                continue  # already in the right folder
+            (shutil.copy2 if copy else shutil.move)(str(p), str(target))
+            n += 1
+        except OSError:
+            failed += 1
+    return n, failed

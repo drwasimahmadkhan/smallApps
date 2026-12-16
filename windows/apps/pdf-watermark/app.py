@@ -10,7 +10,7 @@ def compute(v: dict) -> Result:
     opacity = number(v["opacity"], "Opacity", minimum=5, maximum=100) / 100
     out = output_file(v["out"], src.with_name(f"{src.stem} watermarked.pdf"), ".pdf")
     n = core.watermark(src, out, v["text"], v["position"], size, opacity, v["pages"])
-    return Result(items=[("Pages stamped", str(n)), ("Saved as", str(out))],
+    return Result(items=[("Pages stamped", str(n)), ("Saved as", str(out)), ("Text", v["text"].strip())],
                   note="The watermark is added on top of each page. The original file is unchanged.")
 
 

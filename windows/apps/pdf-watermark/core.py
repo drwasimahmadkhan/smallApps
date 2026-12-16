@@ -6,6 +6,7 @@ from pathlib import Path
 
 from smallapps_win.files import page_ranges
 from smallapps_win.pdf import check_stamp_text, open_pdf, save, stamp, text_width
+from smallapps_win.spec import fail
 
 POSITIONS = ["Diagonal across the page", "Centre", "Top", "Bottom"]
 
@@ -36,7 +37,11 @@ def watermark(src: Path, out: Path, text: str, position: str, size: float, opaci
               pages: str = "all") -> int:
     from pypdf import PdfWriter
 
+    if position not in POSITIONS:
+        fail("Choose where to put the watermark.")
     text = check_stamp_text(text, "Watermark text")
+    if len(text) > 200:
+        fail("The watermark text is too long (200 characters at most).")
     r = open_pdf(src)
     chosen = set(page_ranges(pages or "all", len(r.pages)))
     w = PdfWriter(clone_from=r)

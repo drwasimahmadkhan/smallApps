@@ -22,15 +22,16 @@ fun buildSpec() = AppSpec(
     val all = v["log"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size != 3) fail("Line ${i + 1}: write date, cause, amount.")
-        Triple(Dates.parse(p[0], "the date on line ${i + 1}"), p[1].ifEmpty { "Other" }, Num.parse(p[2], "Amount on line ${i + 1}", positive = true))
+        Triple(Dates.parse(p[0], "the date on line ${i + 1}"), p[1].ifEmpty { "Other" }, Num.parse(p[2], "Amount on line ${i + 1}", positive = true, max = 1e11))
     }
     val log = all.filter { it.first.year == year }
     val total = log.sumOf { it.third }
-    val goal = Num.optional(v["goal"])
+    val goal = v["goal"]?.takeIf { it.isNotBlank() }?.let { Num.parse(it, "Yearly goal", min = 0.0, max = 1e11) }
     val byCause = log.groupBy { it.second.lowercase() }.map { (_, l) -> l.first().second to l.sumOf { it.third } }.sortedByDescending { it.second }
     Output(
         items = listOf("Given in $year" to Num.fmt(total, 0), "Donations" to "${log.size}") +
-            (if (goal != null && goal > 0) listOf("Goal" to "${Num.pct(total / goal * 100, 0)} of ${Num.fmt(goal, 0)}") else emptyList()),
+            (if (goal != null && goal > 0) listOf("Goal" to "${Num.pct(total / goal * 100, 0)} of ${Num.fmt(goal, 0)}",
+                "Still to give" to if (total >= goal) "Goal reached" else Num.fmt(goal - total, 0)) else emptyList()),
         columns = listOf("Cause", "Amount", "Share"),
         rows = byCause.map { listOf(it.first, Num.fmt(it.second, 0), if (total > 0) Num.pct(it.second / total * 100, 0) else "—") },
         note = "Keep receipts from registered charities if you want to claim them in your tax return.",

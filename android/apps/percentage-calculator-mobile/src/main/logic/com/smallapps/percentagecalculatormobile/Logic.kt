@@ -29,7 +29,17 @@ fun buildSpec() = AppSpec(
     ),
 ) { v ->
     val mode = v["mode"] ?: MODES[0]
-    val r = percent(mode, Num.parse(v["a"], "X"), Num.parse(v["b"], "Y"))
+    val a = Num.parse(v["a"], "X", min = -1e12, max = 1e12); val b = Num.parse(v["b"], "Y", min = -1e12, max = 1e12)
+    val r = percent(mode, a, b)
     val isPct = mode == "X is what % of Y" || mode == "% change from X to Y"
-    Output(items = listOf("Result" to (Num.fmtSmart(r, 4) + if (isPct) "%" else "")))
+    val res = Num.fmtSmart(r, 4) + if (isPct) "%" else ""
+    val x = Num.fmtSmart(a, 4); val y = Num.fmtSmart(b, 4)
+    val (words, formula) = when (mode) {
+        "X% of Y" -> "$x% of $y is $res" to "$x ÷ 100 × $y"
+        "X is what % of Y" -> "$x is $res of $y" to "$x ÷ $y × 100"
+        "% change from X to Y" -> "From $x to $y is a${if (r < 0) " fall" else "n increase"} of ${Num.fmtSmart(Math.abs(r), 4)}%" to "($y − $x) ÷ |$x| × 100"
+        "Add Y% to X" -> "$x plus $y% is $res" to "$x × (1 + $y ÷ 100)"
+        else -> "$x minus $y% is $res" to "$x × (1 − $y ÷ 100)"
+    }
+    Output(items = listOf("Result" to res, "In words" to words, "Formula" to formula))
 }

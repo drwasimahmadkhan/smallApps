@@ -35,3 +35,57 @@ def test_clear_and_show(tmp_path):
     assert core.read_meta(cleared) == {"title": "New", "author": "", "subject": "", "keywords": ""}
     shown = app.compute(base(cleared, mode="Only show current details"))
     assert dict(shown.items)["Author"] == "(empty)"
+
+
+def with_xmp(tmp_path):
+    from pypdf import PdfWriter
+    from pypdf.xmp import XmpInformation
+
+    src = make_pdf(tmp_path / "word.pdf", ["x"])
+    w = PdfWriter(clone_from=str(src))
+    x = XmpInformation.create()
+    x.dc_title = {"x-default": "Old XMP title"}
+    x.dc_creator = ["Old Author"]
+    w.xmp_metadata = x
+    w.add_metadata({"/Title": "Old XMP title", "/Author": "Old Author"})
+    out = tmp_path / "xmp.pdf"
+    with open(out, "wb") as f:
+        w.write(f)
+    return out
+
+
+def test_xmp_updated_too(tmp_path):
+    from pypdf import PdfReader
+
+    src = with_xmp(tmp_path)
+    r = app.compute(base(src, title="Annual Report", author="Sara Khan; Bilal"))
+    rd = PdfReader(r.items[0][1])
+    assert rd.metadata["/Title"] == "Annual Report"
+    assert rd.xmp_metadata.dc_title == {"x-default": "Annual Report"}  # what Acrobat shows
+    assert rd.xmp_metadata.dc_creator == ["Sara Khan", "Bilal"]
+    assert r.items[1] == ("Fields changed", "2")
+
+
+def test_xmp_only_values_are_shown(tmp_path):
+    from pypdf import PdfWriter
+    from pypdf.xmp import XmpInformation
+
+    src = make_pdf(tmp_path / "a.pdf", ["x"])
+    w = PdfWriter(clone_from=str(src))
+    x = XmpInformation.create()
+    x.dc_title = {"x-default": "Only in XMP"}
+    w.xmp_metadata = x
+    with open(tmp_path / "b.pdf", "wb") as f:
+        w.write(f)
+    shown = app.compute(base(tmp_path / "b.pdf", mode="Only show current details"))
+    assert dict(shown.items)["Title"] == "Only in XMP"
+
+
+def test_bad_inputs(tmp_path):
+    src = make_pdf(tmp_path / "a.pdf", ["x"])
+    with pytest.raises(InputError, match="at least one new value"):
+        app.compute(base(src))
+    with pytest.raises(InputError, match="too long"):
+        app.compute(base(src, title="x" * 2001))
+    with pytest.raises(InputError, match="what to do"):
+        app.compute(base(src, mode="Delete"))

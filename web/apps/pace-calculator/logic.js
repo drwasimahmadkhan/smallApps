@@ -25,6 +25,8 @@
       { id: 'pace', label: 'Pace per km or mile (mm:ss)', type: 'text', value: '5:30' }
     ],
     compute(v) {
+      if (!['pace', 'time', 'dist'].includes(v.find)) L.fail('Choose what to find.');
+      if (v.unit !== 'km' && v.unit !== 'mi') L.fail('Choose kilometres or miles.');
       const k = v.unit === 'mi' ? KM_PER_MI : 1;
       let km, sec;
       if (v.find === 'dist') { sec = parseTime(v.time, 'time'); km = sec / (parseTime(v.pace, 'pace') / k); }
@@ -33,6 +35,7 @@
         sec = v.find === 'time' ? km * parseTime(v.pace, 'pace') / k : parseTime(v.time, 'time');
       }
       const perKm = sec / km;
+      if (km > 100000 || sec > 1e8) L.fail('That is far beyond any race; check the numbers.');
       const pred = [['5K', 5], ['10K', 10], ['Half marathon', 21.0975], ['Marathon', 42.195]].map(([n, d]) => [n, hms(sec * Math.pow(d / km, 1.06))]);
       return { items: [{ label: 'Pace per km', value: hms(perKm) }, { label: 'Pace per mile', value: hms(perKm * KM_PER_MI) },
         { label: 'Time', value: hms(sec) }, { label: 'Distance', value: L.fmt(km, 2) + ' km (' + L.fmt(km / KM_PER_MI, 2) + ' mi)' }, { label: 'Speed', value: L.fmt(km / sec * 3600, 2) + ' km/h' }],

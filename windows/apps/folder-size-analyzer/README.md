@@ -9,6 +9,8 @@ See which folders take the most disk space.
 ## Options
 
 - **Folder or drive** — Example: C:\Users\you
+- **Sort by**
+- **Rows to show** — The rest are added up in one line
 
 ## Run from source
 

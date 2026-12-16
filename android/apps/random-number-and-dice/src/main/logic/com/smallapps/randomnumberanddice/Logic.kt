@@ -43,5 +43,6 @@ fun buildSpec(rnd: Random = Random.Default) = AppSpec(
     val items = mutableListOf("Result" to r.joinToString("  "))
     if (mode == "Dice (1-6)" && count > 1) items += "Total" to "${r.sumOf { it.toInt() }}"
     if (mode == "Coin" && count > 1) items += "Heads" to "${r.count { it == "Heads" }} of $count"
+    if (mode == "Number in a range" && count > 1) items += "Sorted" to r.map { it.toLong() }.sorted().joinToString("  ")
     Output(items = items, note = "Press the button again to roll again.")
 }

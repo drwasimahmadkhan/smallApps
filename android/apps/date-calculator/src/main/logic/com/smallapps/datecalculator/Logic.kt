@@ -42,7 +42,8 @@ fun buildSpec() = AppSpec(
         "Weekdays (Mon–Fri)" to Num.fmtSmart(s.weekdays.toDouble()),
         "Weeks" to "${s.days / 7} weeks ${s.days % 7} days",
     )
-    val add = Num.parse(v["add"]?.ifBlank { "0" }, "Days to add", min = -100000.0, max = 100000.0)
-    if (add != 0.0) items += "Start date + ${Num.fmtSmart(add)} days" to Dates.long(a.plusDays(add.toLong()))
+    items += "Weekend days" to Num.fmtSmart((s.days - s.weekdays).toDouble())
+    val add = Num.parseInt(v["add"]?.ifBlank { "0" }, "Days to add", min = -100000, max = 100000)
+    if (add != 0) items += "Start date ${if (add > 0) "+" else "−"} ${Math.abs(add)} days" to Dates.long(a.plusDays(add.toLong()))
     Output(items = items)
 }

@@ -8,6 +8,7 @@
   function age(birthISO, onISO) {
     const b = L.parseDate(birthISO, 'Date of birth'), on = L.parseDate(onISO, 'Age on date');
     if (on < b) L.fail('The date of birth must be before the "age on" date.');
+    if (on.getUTCFullYear() - b.getUTCFullYear() > 150) L.fail('That is more than 150 years; check the date of birth.');
     const ymd = L.ymdDiff(b, on);
     let next = L.addMonths(b, 12 * (ymd.years + 1));
     if (ymd.months === 0 && ymd.days === 0) next = on;
@@ -24,7 +25,9 @@
       return { items: [
         { label: 'Age', value: `${y.years} years, ${y.months} months, ${y.days} days` },
         { label: 'Next birthday', value: r.untilNext === 0 ? 'Today! Happy birthday' : `${L.longDate(r.nextBirthday)} (in ${r.untilNext} days)` },
-        { label: 'Total months', value: L.fmt(r.months, 0) }, { label: 'Total weeks', value: L.fmt(r.weeks, 0) }, { label: 'Total days', value: L.fmt(r.days, 0) }] };
+        { label: 'Total months', value: L.fmt(r.months, 0) }, { label: 'Total weeks', value: L.fmt(r.weeks, 0) + (r.days % 7 ? ` and ${r.days % 7} day${r.days % 7 === 1 ? '' : 's'}` : '') }, { label: 'Total days', value: L.fmt(r.days, 0) },
+        { label: 'Born on a', value: L.WEEKDAYS[L.parseDate(v.dob).getUTCDay()] },
+        { label: 'Turning', value: String(r.untilNext === 0 ? y.years : y.years + 1) + (r.untilNext === 0 ? ' today' : ' on the next birthday') }] };
     }
   };
   return { meta, spec, age };

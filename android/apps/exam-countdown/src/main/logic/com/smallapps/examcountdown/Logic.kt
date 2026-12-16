@@ -18,7 +18,7 @@ fun parseExams(text: String?): List<Exam> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size !in 2..3) fail("Line ${i + 1}: write subject, YYYY-MM-DD, hours needed.")
-        Exam(p[0].ifEmpty { "Exam ${i + 1}" }, Dates.parse(p[1], "the date on line ${i + 1}"), p.getOrNull(2)?.let { Num.parse(it, "Hours on line ${i + 1}", min = 0.0) } ?: 0.0)
+        Exam(p[0].ifEmpty { "Exam ${i + 1}" }, Dates.parse(p[1], "the date on line ${i + 1}"), p.getOrNull(2)?.let { Num.parse(it, "Hours on line ${i + 1}", min = 0.0, max = 10_000.0) } ?: 0.0)
     }
     if (out.isEmpty()) fail("Add at least one exam.")
     return out.sortedBy { it.date }

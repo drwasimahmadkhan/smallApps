@@ -8,9 +8,9 @@ Convert between Unix time and readable dates.
 
 ## Features
 
-- Seconds or milliseconds detected automatically
+- Seconds, milliseconds, microseconds or nanoseconds detected automatically
 - UTC and your local time
-- Date to timestamp too
+- Date to timestamp too, with time zone offsets
 
 ## Run
 

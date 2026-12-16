@@ -9,7 +9,8 @@ Extract main colours from an image.
 ## Options
 
 - **Image**
-- **Number of colours**
+- **Number of colours** — 2 to 24
+- **Ignore plain white and black (backgrounds)**
 
 ## Run from source
 

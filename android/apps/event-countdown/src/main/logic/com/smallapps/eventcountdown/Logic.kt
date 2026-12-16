@@ -18,7 +18,9 @@ fun parseEvents(text: String?): List<Event> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size !in 2..3) fail("Line ${i + 1}: write name, YYYY-MM-DD (and optionally: every year).")
-        Event(p[0].ifEmpty { "Event ${i + 1}" }, Dates.parse(p[1], "the date on line ${i + 1}"), p.getOrNull(2)?.lowercase() == "every year")
+        val repeat = p.getOrNull(2)?.lowercase()
+        if (repeat != null && repeat !in setOf("every year", "yearly")) fail("Line ${i + 1}: the last part can only be \"every year\".")
+        Event(p[0].ifEmpty { "Event ${i + 1}" }, Dates.parse(p[1], "the date on line ${i + 1}"), repeat != null)
     }
     if (out.isEmpty()) fail("Add at least one event.")
     return out
@@ -43,12 +45,13 @@ fun buildSpec() = AppSpec(
     val list = parseEvents(v["events"]).map { it to nextDate(it, today) }.sortedBy { it.second }
     val rows = list.map { (e, d) ->
         val days = ChronoUnit.DAYS.between(today, d)
-        listOf(e.name, d.toString(), when { days == 0L -> "Today"; days < 0 -> "${-days} days ago"; else -> "$days days" }, if (days > 0) "${days / 7} w ${days % 7} d" else "")
+        listOf(e.name, d.toString(), when { days == 0L -> "Today"; days < 0 -> "${-days} days ago"; else -> "$days days" }, if (days > 0) "${days / 7} w ${days % 7} d" else "",
+            if (e.yearly && d.year > e.date.year) "${d.year - e.date.year} years" else "")
     }
     val next = list.firstOrNull { !it.second.isBefore(today) }
     Output(
         items = listOf("Next" to (next?.let { "${it.first.name}, ${Dates.long(it.second)}" } ?: "Nothing ahead"),
             "Days left" to (next?.let { "${ChronoUnit.DAYS.between(today, it.second)}" } ?: "—")),
-        columns = listOf("Event", "Date", "Left", "Weeks"), rows = rows,
+        columns = listOf("Event", "Date", "Left", "Weeks", "Turns"), rows = rows,
     )
 }

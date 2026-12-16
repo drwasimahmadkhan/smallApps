@@ -27,8 +27,12 @@
       } else m = L.num(v.height, 'Height (cm)', { min: 50, max: 272 }) / 100;
       const b = bmi(kg, m), lim = v.asian ? 23 : 25;
       const lo = 18.5 * m * m, hi = lim * m * m, f = v.units === 'imperial' ? 1 / 0.45359237 : 1, u = v.units === 'imperial' ? ' lb' : ' kg';
+      if (v.units !== 'metric' && v.units !== 'imperial') L.fail('Choose the units.');
+      const toGo = kg < lo ? `gain ${L.fmt((lo - kg) * f, 1)}${u}` : kg > hi ? `lose ${L.fmt((kg - hi) * f, 1)}${u}` : 'you are in the healthy range';
       return { items: [{ label: 'BMI', value: L.fmt(b, 1) }, { label: 'Category', value: category(b, v.asian) },
-        { label: 'Healthy weight for your height', value: L.fmt(lo * f, 1) + ' – ' + L.fmt(hi * f, 1) + u }],
+        { label: 'Healthy weight for your height', value: L.fmt(lo * f, 1) + ' – ' + L.fmt(hi * f, 1) + u },
+        { label: 'To reach the healthy range', value: toGo },
+        { label: 'BMI Prime (BMI ÷ ' + lim + ')', value: L.fmt(b / lim, 2) }],
         note: 'BMI is a screening number, not a diagnosis. It does not account for muscle, age or pregnancy.' };
     }
   };

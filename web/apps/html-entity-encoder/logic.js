@@ -33,8 +33,14 @@
       { id: 'all', label: 'Also escape every non-English character', type: 'checkbox', value: false }
     ],
     compute(v) {
-      const out = v.mode === 'decode' ? decode(v.text) : encode(v.text, v.all);
-      return { items: [{ label: 'Characters', value: `${String(v.text).length} → ${out.length}` }], text: out, filename: v.mode === 'decode' ? 'decoded.txt' : 'escaped.html' };
+      if (v.mode !== 'encode' && v.mode !== 'decode') L.fail('Choose escape or unescape.');
+      const text = String(v.text === undefined ? '' : v.text);
+      if (text.length > 5000000) L.fail('The text is too long (over 5,000,000 characters).');
+      const out = v.mode === 'decode' ? decode(text) : encode(text, v.all);
+      const entities = ((v.mode === 'decode' ? text : out).match(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi) || []).length;
+      const left = v.mode === 'decode' ? (out.match(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi) || []).length : 0;
+      return { items: [{ label: 'Characters', value: `${text.length} → ${out.length}` }, { label: v.mode === 'decode' ? 'Entities decoded' : 'Entities written', value: String(entities - left) },
+        { label: 'Unknown entities left as is', value: String(left) }], text: out, filename: v.mode === 'decode' ? 'decoded.txt' : 'escaped.html' };
     }
   };
   return { meta, spec, encode, decode };

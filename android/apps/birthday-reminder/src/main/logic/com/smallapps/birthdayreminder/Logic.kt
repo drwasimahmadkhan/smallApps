@@ -44,7 +44,9 @@ fun buildSpec() = AppSpec(
     ),
 ) { v ->
     val today = Dates.parse(v["today"], "today"); val ahead = Num.parseInt(v["ahead"], "Days before", min = 0, max = 60)
-    val list = parsePeople(v["list"]).map { it to next(it, today) }.sortedBy { it.second }
+    val people = parsePeople(v["list"])
+    people.firstOrNull { it.year != null && it.year > today.year }?.let { fail("${it.name}'s birth year is after today.") }
+    val list = people.map { it to next(it, today) }.sortedBy { it.second }
     val rows = list.map { (p, d) ->
         val days = ChronoUnit.DAYS.between(today, d)
         listOf(p.name, Dates.long(d), when (days) { 0L -> "Today"; 1L -> "Tomorrow"; else -> "In $days days" }, p.year?.let { "${d.year - it}" } ?: "—")

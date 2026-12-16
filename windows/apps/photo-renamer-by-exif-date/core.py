@@ -6,6 +6,8 @@ import os
 import re
 from pathlib import Path
 
+from smallapps_win.spec import fail
+
 PATTERNS = {"2024-05-06 07.08.09": "%Y-%m-%d %H.%M.%S", "20240506_070809": "%Y%m%d_%H%M%S",
             "2024-05-06": "%Y-%m-%d"}
 NO_DATE = ["Leave them as they are", "Use the file's modified time"]
@@ -30,21 +32,35 @@ def taken(path: Path) -> dt.datetime | None:
 
 def plan(paths: list[Path], pattern: str, no_date: str, prefix: str = "") -> list[tuple[Path, Path | None, str]]:
     """(old, new or None, source of the date). New names are unique within each folder."""
+    if pattern not in PATTERNS:
+        fail("Choose a name pattern.")
+    if re.search(r'[<>:"/\\|?*\x00-\x1f]', prefix):
+        fail('The prefix cannot contain any of these characters: < > : " / \\ | ? *')
+    if len(prefix) > 100:
+        fail("The prefix is too long (100 characters at most).")
     fmt = PATTERNS[pattern]
     used: dict[Path, set[str]] = {}
     out = []
     for p in paths:
         when, source = taken(p), "date taken"
         if when is None and no_date == NO_DATE[1]:
-            when, source = dt.datetime.fromtimestamp(p.stat().st_mtime), "modified time"
+            try:
+                when, source = dt.datetime.fromtimestamp(p.stat().st_mtime), "modified time"
+            except (OSError, ValueError, OverflowError):
+                when = None
         if when is None:
             out.append((p, None, "no date taken"))
             continue
         base = prefix + when.strftime(fmt)
         taken_names = used.setdefault(p.parent, {q.name.lower() for q in p.parent.iterdir()})
         name, n = f"{base}{p.suffix.lower()}", 2
-        if p.suffix == p.suffix.lower() and re.fullmatch(re.escape(base) + r"( \(\d+\))?", p.stem):
-            out.append((p, None, "already named"))
+        if re.fullmatch(re.escape(base) + r"( \(\d+\))?", p.stem):
+            if p.suffix == p.suffix.lower():
+                out.append((p, None, "already named"))
+                continue
+            name = p.stem + p.suffix.lower()  # only the extension's case changes
+            taken_names.add(name.lower())
+            out.append((p, p.with_name(name), source))
             continue
         while name.lower() in taken_names:
             name = f"{base} ({n}){p.suffix.lower()}"
@@ -54,14 +70,31 @@ def plan(paths: list[Path], pattern: str, no_date: str, prefix: str = "") -> lis
     return out
 
 
-def apply(moves: list[tuple[Path, Path | None, str]], log: Path) -> int:
-    """Rename and write an undo log (old;new per line). Never replaces an existing file."""
-    done = 0
-    with open(log, "a", encoding="utf-8") as f:
-        for old, new, _ in moves:
-            if new is None or new.exists():
+def apply(moves: list[tuple[Path, Path | None, str]], log: Path) -> tuple[int, int]:
+    """Rename and write an undo log (old full path;new full path per line). Never replaces an existing file.
+
+    Returns (renamed, failed)."""
+    done = failed = 0
+    lines = []
+    for old, new, _ in moves:
+        if new is None:
+            continue
+        try:
+            if new.name.lower() == old.name.lower():  # case-only change (Windows names ignore case)
+                tmp = old.with_name(old.name + ".~case")
+                os.rename(old, tmp)
+                os.rename(tmp, new)
+            elif new.exists():
+                failed += 1
                 continue
-            os.rename(old, new)
-            f.write(f"{old.name};{new.name}\n")
-            done += 1
-    return done
+            else:
+                os.rename(old, new)
+        except OSError:
+            failed += 1
+            continue
+        lines.append(f"{old};{new}\n")
+        done += 1
+    if lines:
+        with open(log, "a", encoding="utf-8") as f:
+            f.writelines(lines)
+    return done, failed

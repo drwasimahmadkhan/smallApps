@@ -9,7 +9,10 @@
     const d = L.parseDate(v.date, 'Date');
     if (v.method === 'lmp') { const cycle = L.num(v.cycle, 'Cycle length', { integer: true, min: 20, max: 45 }); return L.addDays(d, cycle - 28); }
     if (v.method === 'conception') return L.addDays(d, -14);
-    return L.addDays(d, -(14 + Number(v.embryo || 5))); // IVF transfer: day-3 or day-5 embryo
+    if (v.method !== 'ivf') L.fail('Choose what to calculate from.');
+    const embryo = Number(v.embryo || 5);
+    if (embryo !== 3 && embryo !== 5) L.fail('Choose a day 3 or day 5 embryo.');
+    return L.addDays(d, -(14 + embryo)); // IVF transfer: due = transfer + 266 - embryo age
   }
   function plan(lmp, today) {
     const due = L.addDays(lmp, 280), days = L.daysBetween(lmp, today);
@@ -31,7 +34,9 @@
       const at = w => L.longDate(L.addDays(lmp, w * 7));
       return {
         items: [{ label: 'Estimated due date', value: L.longDate(p.due), highlight: true }, { label: 'Now', value: `${p.weeks} weeks ${p.rem} days (${tri} trimester)` },
-          { label: p.left >= 0 ? 'Days to go' : 'Days past due date', value: String(Math.abs(p.left)) }],
+          { label: p.left >= 0 ? 'Days to go' : 'Days past due date', value: String(Math.abs(p.left)) },
+          { label: 'Likely arrival window (weeks 37-42)', value: L.formatDate(L.addDays(lmp, 259)) + ' to ' + L.formatDate(L.addDays(lmp, 294)) },
+          { label: 'Estimated conception', value: L.longDate(L.addDays(lmp, 14)) }],
         table: { caption: 'Key dates', columns: ['When', 'Date'], rows: [['Dating scan window (weeks 11-14)', at(11) + ' to ' + at(14)], ['Anomaly scan (around week 20)', at(20)], ['Second trimester starts (week 13)', at(13)], ['Third trimester starts (week 27)', at(27)], ['Full term (week 37)', at(37)]] },
         bars: [{ label: 'Progress', value: Math.min(100, p.days * 100 / 280), max: 100 }],
         note: 'An estimate: only about 1 in 25 babies arrive on the due date. Your doctor or midwife may adjust it after the first scan.'

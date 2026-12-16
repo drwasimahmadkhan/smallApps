@@ -23,16 +23,17 @@ fun buildSpec() = AppSpec(
         Field("now", "Up to month (YYYY-MM)", FieldType.TEXT, Dates.today().substring(0, 7)),
     ),
 ) { v ->
-    val base = Num.parse(v["rent"], "Monthly rent", positive = true)
+    val base = Num.parse(v["rent"], "Monthly rent", positive = true, max = 1e10)
     val rise = Num.parse(v["rise"], "Yearly increase", min = 0.0, max = 100.0)
     val start = ym(v["start"], "the start month"); val now = ym(v["now"], "the last month")
     if (now.isBefore(start)) fail("The last month is before the rent starts.")
+    if (now.isAfter(start.plusYears(50))) fail("Keep the record to 50 years or less.")
     val paid = HashMap<YearMonth, Double>()
     v["paid"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
         val p = line.split(Regex("""[\s,]+"""))
         if (p.size != 2) fail("Payment line ${i + 1}: write the month and amount, like \"2026-10 45000\".")
         val m = ym(p[0], "the month on payment line ${i + 1}")
-        paid[m] = (paid[m] ?: 0.0) + Num.parse(p[1], "Amount on payment line ${i + 1}", min = 0.0)
+        paid[m] = (paid[m] ?: 0.0) + Num.parse(p[1], "Amount on payment line ${i + 1}", min = 0.0, max = 1e10)
     }
     val months = generateSequence(start) { it.plusMonths(1) }.takeWhile { !it.isAfter(now) }.toList()
     var balance = 0.0
@@ -44,7 +45,8 @@ fun buildSpec() = AppSpec(
     }
     Output(
         items = listOf("Balance" to if (balance > 0) "${Num.fmt(balance, 0)} still due" else if (balance < 0) "${Num.fmt(-balance, 0)} paid ahead" else "All clear",
-            "Rent now" to Num.fmt(rows.last()[1].replace(",", "").toDouble(), 0), "Total paid" to Num.fmt(paid.filterKeys { !it.isAfter(now) }.values.sum(), 0)),
+            "Rent now" to Num.fmt(rows.last()[1].replace(",", "").toDouble(), 0), "Total paid" to Num.fmt(paid.filterKeys { !it.isAfter(now) && !it.isBefore(start) }.values.sum(), 0),
+            "Total due so far" to Num.fmt(rows.sumOf { it[1].replace(",", "").toDouble() }, 0)),
         columns = listOf("Month", "Due", "Paid", "Balance"), rows = rows,
         note = "The yearly increase applies from each anniversary of the start month. Use the rate in your rent agreement.",
     )

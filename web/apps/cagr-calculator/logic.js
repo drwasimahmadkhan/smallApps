@@ -8,7 +8,9 @@
   function cagr(start, end, years) {
     if (start <= 0 || end <= 0) L.fail('Start and end values must be above zero.');
     if (years <= 0) L.fail('The period must be longer than zero.');
-    return Math.pow(end / start, 1 / years) - 1;
+    const r = Math.pow(end / start, 1 / years) - 1;
+    if (!Number.isFinite(r)) L.fail('That growth is too large to show; check the values and the period.');
+    return r;
   }
   const spec = {
     inputs: [
@@ -19,10 +21,11 @@
       { id: 'to', label: 'End date (optional)', type: 'date', value: '' }
     ],
     compute(v) {
-      const s = L.num(v.start, 'Start value', { positive: true }), e = L.num(v.end, 'End value', { positive: true });
+      const s = L.num(v.start, 'Start value', { positive: true, max: 1e15 }), e = L.num(v.end, 'End value', { positive: true, max: 1e15 });
       let years;
-      if (String(v.years || '').trim()) years = L.num(v.years, 'Years', { positive: true });
+      if (String(v.years || '').trim()) years = L.num(v.years, 'Years', { positive: true, max: 1000 });
       else {
+        if (!String(v.from || '').trim() || !String(v.to || '').trim()) L.fail('Enter the number of years, or both dates.');
         const a = L.parseDate(v.from, 'Start date'), b = L.parseDate(v.to, 'End date');
         if (b <= a) L.fail('The end date must be after the start date.');
         years = L.daysBetween(a, b) / 365.2425;
@@ -30,7 +33,9 @@
       const r = cagr(s, e, years);
       const items = [{ label: 'CAGR', value: L.pct(r * 100), highlight: true }, { label: 'Total growth', value: L.pct((e / s - 1) * 100) }, { label: 'Period', value: L.fmt(years, 2) + ' years' }];
       if (r > 0) items.push({ label: 'Doubles every', value: L.fmt(Math.log(2) / Math.log(1 + r), 1) + ' years' });
-      return { items };
+      const rows = [];
+      for (let y = 1; y <= Math.min(Math.floor(years), 50); y++) rows.push([y, L.fmt(s * Math.pow(1 + r, y))]);
+      return { items, table: rows.length ? { caption: 'Value at this growth rate', columns: ['Year', 'Value'], rows } : undefined };
     }
   };
   return { meta, spec, cagr };

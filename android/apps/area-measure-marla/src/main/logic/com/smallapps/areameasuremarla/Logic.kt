@@ -32,8 +32,8 @@ fun buildSpec() = AppSpec(
     ),
 ) { v ->
     val marla = MARLA[v["marla"]] ?: 225.0
-    val res = if (!v["value"].isNullOrBlank()) convert(Num.parse(v["value"], "Area", min = 0.0), v["from"] ?: "Marla", marla)
-    else convert(Num.parse(v["len"], "Length", positive = true) * Num.parse(v["wid"], "Width", positive = true), "Square feet", marla)
+    val res = if (!v["value"].isNullOrBlank()) convert(Num.parse(v["value"], "Area", min = 0.0, max = 1e9), v["from"] ?: "Marla", marla)
+    else convert(Num.parse(v["len"], "Length", positive = true, max = 1e5) * Num.parse(v["wid"], "Width", positive = true, max = 1e5), "Square feet", marla)
     Output(
         items = listOf("Marla" to Num.fmtSmart(res["Marla"]!!, 3), "Kanal" to Num.fmtSmart(res["Kanal"]!!, 3), "Square feet" to Num.fmtSmart(res["Square feet"]!!, 2)),
         columns = listOf("Unit", "Value"), rows = res.map { listOf(it.key, Num.fmtSmart(it.value, 4)) },

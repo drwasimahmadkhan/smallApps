@@ -37,8 +37,8 @@ fun buildSpec() = AppSpec(
     if (rest != null && rest >= max) fail("Resting pulse must be lower than the maximum.")
     Output(
         items = listOf("Maximum heart rate" to "$max bpm", "Method" to if (rest != null) "Karvonen (uses resting pulse)" else "Percent of maximum"),
-        columns = listOf("Zone", "From", "To"),
-        rows = zones(max, rest).map { listOf(it.first, "${it.second}", "${it.third}") },
+        columns = listOf("Zone", "Effort", "From", "To"),
+        rows = zones(max, rest).mapIndexed { i, z -> listOf(z.first, "${ZONES[i].second}-${ZONES[i].third}%", "${z.second}", "${z.third}") },
         note = "Formulas are averages and can be off by 10 or more beats. With a heart condition or pulse-changing medicine, ask your doctor first.",
     )
 }

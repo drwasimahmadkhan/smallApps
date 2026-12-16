@@ -13,7 +13,9 @@ fun parseRates(text: String?, base: String): Map<String, Double> {
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
         val p = line.split(Regex("""[\s=:]+""")).filter { it.isNotEmpty() }
         if (p.size != 2) fail("Rate line ${i + 1}: write a code and a rate, like \"PKR 280\".")
-        out[p[0].uppercase()] = Num.parse(p[1], "Rate for ${p[0].uppercase()}", positive = true)
+        val rate = Num.parse(p[1], "Rate for ${p[0].uppercase()}", positive = true, max = 1e9)
+        if (p[0].equals(base, true) && rate != 1.0) fail("Rate line ${i + 1}: $base is the base currency, so its rate is 1.")
+        out[p[0].uppercase()] = rate
     }
     if (out.size < 2) fail("Add at least one rate.")
     return out
@@ -38,7 +40,7 @@ fun buildSpec() = AppSpec(
     val base = v["base"].orEmpty().trim().uppercase().ifEmpty { fail("Enter the base currency code.") }
     val rates = parseRates(v["rates"], base)
     val from = v["from"].orEmpty().trim().uppercase().ifEmpty { base }
-    val res = convert(Num.parse(v["amount"], "Amount", min = 0.0), from, rates)
+    val res = convert(Num.parse(v["amount"], "Amount", min = 0.0, max = 1e12), from, rates)
     Output(
         items = res.entries.filter { it.key != from }.take(3).map { "In ${it.key}" to Num.fmtSmart(Num.round(it.value, 4), 4) },
         columns = listOf("Currency", "Amount"), rows = res.map { listOf(it.key, Num.fmt(it.value, 4)) },

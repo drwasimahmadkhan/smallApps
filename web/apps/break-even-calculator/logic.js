@@ -20,13 +20,15 @@
       { id: 'expected', label: 'Units you expect to sell (optional)', type: 'number', value: '800' }
     ],
     compute(v) {
-      const f = L.num(v.fixed, 'Fixed costs', { min: 0 }), p = L.num(v.price, 'Price', { positive: true }), c = L.num(v.variable, 'Cost per unit', { min: 0 });
+      const f = L.num(v.fixed, 'Fixed costs', { min: 0, max: 1e15 }), p = L.num(v.price, 'Price', { positive: true, max: 1e15 }), c = L.num(v.variable, 'Cost per unit', { min: 0, max: 1e15 });
       const b = breakEven(f, p, c, 0);
-      const items = [{ label: 'Break-even units', value: L.fmt(Math.ceil(b.units - 1e-9), 0), highlight: true }, { label: 'Break-even sales', value: L.fmt(Math.ceil(b.units - 1e-9) * p) },
+      const whole = u => Math.max(0, Math.ceil(u - 1e-9));
+      const items = [{ label: 'Break-even units', value: L.fmt(whole(b.units), 0), highlight: true }, { label: 'Break-even sales', value: L.fmt(whole(b.units) * p) },
         { label: 'Margin per unit', value: `${L.fmt(b.cm)} (${L.pct(b.ratio * 100, 1)})` }];
-      const t = L.optionalNum(v.target, 0);
-      if (t > 0) items.push({ label: `Units for ${L.fmt(t)} profit`, value: L.fmt(Math.ceil(breakEven(f, p, c, t).units - 1e-9), 0) });
-      const ex = L.optionalNum(v.expected, 0);
+      const opt = (x, label) => (x === undefined || x === null || String(x).trim() === '') ? 0 : L.num(x, label, { min: 0, max: 1e15 });
+      const t = opt(v.target, 'Target profit');
+      if (t > 0) items.push({ label: `Units for ${L.fmt(t)} profit`, value: L.fmt(whole(breakEven(f, p, c, t).units), 0) });
+      const ex = opt(v.expected, 'Expected units');
       if (ex > 0) { const pr = ex * b.cm - f; items.push({ label: `${pr >= 0 ? 'Profit' : 'Loss'} at ${L.fmt(ex, 0)} units`, value: L.fmt(Math.abs(pr)) }); }
       return { items };
     }

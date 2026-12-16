@@ -28,18 +28,24 @@ fun buildSpec() = AppSpec(
         Field("attended", "Classes attended", default = "42"),
         Field("held", "Classes held so far", default = "60"),
         Field("target", "Required attendance (%)", default = "75"),
+        Field("left", "Classes still to be held this term (optional)", default = ""),
     ),
 ) { v ->
-    val a = attendance(
-        Num.parseInt(v["attended"], "Classes attended", min = 0, max = 100000),
-        Num.parseInt(v["held"], "Classes held", min = 0, max = 100000),
-        Num.parse(v["target"], "Required attendance", min = 1.0, max = 100.0),
-    )
+    val attended = Num.parseInt(v["attended"], "Classes attended", min = 0, max = 100000)
+    val held = Num.parseInt(v["held"], "Classes held", min = 0, max = 100000)
+    val target = Num.parse(v["target"], "Required attendance", min = 1.0, max = 100.0)
+    val a = attendance(attended, held, target)
+    val left = v["left"]?.takeIf { it.isNotBlank() }?.let { Num.parseInt(it, "Classes still to be held", min = 0, max = 100000) }
     Output(
         items = listOf(
             "Current attendance" to Num.pct(a.pct),
             "Attend in a row to reach target" to if (a.needToAttend == Int.MAX_VALUE) "Not possible" else a.needToAttend.toString(),
             "Classes you can still miss" to a.canMiss.toString(),
-        ),
+        ) + (left?.let { l ->
+            val total = held + l
+            val mustAttend = maxOf(0, Math.ceil(target / 100 * total - attended - 1e-9).toInt())
+            listOf("Best possible by term end" to if (total == 0) "—" else Num.pct((attended + l) * 100.0 / total),
+                "Of the $l classes left, attend at least" to if (mustAttend > l) "Not possible ($mustAttend needed)" else "$mustAttend")
+        } ?: emptyList()),
     )
 }

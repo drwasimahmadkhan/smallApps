@@ -9,7 +9,8 @@ Save chosen pages as a new PDF.
 ## Options
 
 - **PDF file**
-- **Pages to keep, in order (e.g. 3, 1-2, 9-)**
+- **Pages (e.g. 3, 1-2, 9-)** — '9-' means page 9 to the end
+- **What to do**
 - **Save as (empty = '<name> pages.pdf')**
 
 ## Run from source

@@ -24,7 +24,18 @@
       const m = MODES[v.mode] || L.fail('Choose a calculation.');
       const a = L.num(v.a, m.a), b = L.num(v.b, m.b);
       const r = calc(v.mode, a, b);
-      return { items: [{ label: m.d(a, b), value: m.pct ? L.fmtSmart(r, 4) + '%' : L.fmtSmart(r, 4) }] };
+      if (!Number.isFinite(r)) L.fail('The numbers are too large to work with.');
+      const items = [{ label: m.d(a, b), value: m.pct ? L.fmtSmart(r, 4) + '%' : L.fmtSmart(r, 4) }];
+      const extra = {
+        of: [['Remaining', L.fmtSmart(b - r, 4)], ['Formula', `${L.fmtSmart(a)} ÷ 100 × ${L.fmtSmart(b)}`]],
+        what: [['Formula', `${L.fmtSmart(a)} ÷ ${L.fmtSmart(b)} × 100`]],
+        change: [[b >= a ? 'Increase' : 'Decrease', L.fmtSmart(Math.abs(b - a), 4)], ['Formula', `(${L.fmtSmart(b)} − ${L.fmtSmart(a)}) ÷ |${L.fmtSmart(a)}| × 100`]],
+        add: [['Amount added', L.fmtSmart(r - a, 4)], ['Formula', `${L.fmtSmart(a)} × (1 + ${L.fmtSmart(b)} ÷ 100)`]],
+        sub: [['Amount taken off', L.fmtSmart(a - r, 4)], ['Formula', `${L.fmtSmart(a)} × (1 − ${L.fmtSmart(b)} ÷ 100)`]],
+        reverse: [['Amount that was added', L.fmtSmart(a - r, 4)], ['Formula', `${L.fmtSmart(a)} ÷ (1 + ${L.fmtSmart(b)} ÷ 100)`]]
+      }[v.mode];
+      extra.forEach(([label, value]) => items.push({ label, value }));
+      return { items };
     }
   };
   return { meta, spec, calc };
