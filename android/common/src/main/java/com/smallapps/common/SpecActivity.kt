@@ -76,7 +76,7 @@ abstract class SpecActivity : Activity() {
     override fun onPause() {
         super.onPause()
         val e = getSharedPreferences("values", Context.MODE_PRIVATE).edit()
-        values.forEach { (k, v) -> e.putString(k, v) }
+        spec.toSave(values).forEach { (k, v) -> if (v == null) e.remove(k) else e.putString(k, v) }
         e.apply()
     }
 
