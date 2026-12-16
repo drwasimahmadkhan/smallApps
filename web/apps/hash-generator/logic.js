@@ -4,7 +4,7 @@
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
   const meta = { slug: 'hash-generator', name: 'Hash Generator', tagline: 'SHA-1, SHA-256 and SHA-512 hashes of text',
-    features: ['MD5, SHA-1, SHA-256, SHA-384, SHA-512 at once', 'UTF-8 text, hex or Base64 output', 'Paste an expected hash to check which one matches', 'Runs locally with the browser crypto API'] };
+    features: ['MD5, SHA-1, SHA-256, SHA-384, SHA-512 at once', 'UTF-8 text, hex or Base64 output', 'Paste an expected hash (hex or Base64, spaces ignored) to check which one matches', 'Runs locally with the browser crypto API'] };
   const ALGOS = ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'];
   function subtle() {
     const c = (typeof globalThis !== 'undefined' && globalThis.crypto) || null;
@@ -64,15 +64,35 @@
     async compute(v) {
       if (!['hex', 'HEX', 'base64'].includes(v.format)) L.fail('Choose an output format.');
       const rows = await hashAll(v.text === undefined ? '' : v.text, v.format);
+      const BITS = { 'MD5': 128, 'SHA-1': 160, 'SHA-256': 256, 'SHA-384': 384, 'SHA-512': 512 };
       const items = rows.map(r => ({ label: r.algo, value: r.value }));
-      const exp = String(v.expected || '').trim();
+      const exp = String(v.expected || '').replace(/\s+/g, '');
+      let status = () => '';
       if (exp) {
-        const hit = rows.find(r => r.hex === exp.toLowerCase() || r.value === exp);
-        items.unshift({ label: 'Expected hash', value: hit ? 'Matches ' + hit.algo : 'Does not match any of these hashes', highlight: true });
+        if (exp.length > 200) L.fail('The expected hash is too long: the longest here (SHA-512) is 128 hex characters.');
+        const asHex = /^[0-9a-f]+$/i.test(exp) ? exp.toLowerCase() : null;
+        const asB64 = /^[A-Za-z0-9+/]+=*$/.test(exp) ? exp : null;
+        const hit = rows.find(r => r.hex === asHex || toB64Hex(r.hex) === asB64);
+        let msg;
+        if (hit) msg = 'Matches ' + hit.algo;
+        else {
+          msg = 'Does not match any of these hashes';
+          const len = asHex ? asHex.length * 4 : 0;
+          const same = Object.keys(BITS).find(a => BITS[a] === len);
+          if (same) msg += ' (its length fits ' + same + ', so the text or file differs)';
+          else if (asHex) msg += ' (' + asHex.length + ' hex characters is not a length any of these produce: check for a missing or extra character)';
+          else if (!asB64) msg += ' (it is not hex or Base64)';
+        }
+        status = r => (hit && hit.algo === r.algo ? 'match' : '');
+        items.unshift({ label: 'Expected hash', value: msg, highlight: true });
       }
+      const weak = a => a === 'MD5' || a === 'SHA-1';
       return { items, highlightFirst: false,
-        note: 'MD5 and SHA-1 are shown for checking old files only; do not use them for security.' };
+        table: { caption: 'All hashes', columns: ['Algorithm', 'Bits', 'Hash', 'Use'],
+          rows: rows.map(r => [r.algo, String(BITS[r.algo]), r.value, (status(r) ? 'Matches expected. ' : '') + (weak(r.algo) ? 'File checks only (broken for security)' : 'OK for integrity checks')]) },
+        note: 'MD5 and SHA-1 are shown for checking old files only; do not use them for security. Plain hashes are not for storing passwords: use a slow password hash such as bcrypt or Argon2. Text is hashed as UTF-8 exactly as typed, so a trailing space or newline changes every hash.' };
     }
   };
+  function toB64Hex(hex) { let s = ''; for (let i = 0; i < hex.length; i += 2) s += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16)); return btoa(s); }
   return { meta, spec, hashAll, md5, toHex };
 });

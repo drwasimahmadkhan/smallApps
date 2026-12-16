@@ -65,3 +65,17 @@ def test_bad_inputs(tmp_path):
     assert r.items[0] == ("Images converted", "1 of 1")
     with pytest.raises(InputError, match="style"):
         app.compute({**base, "style": "Negative"})
+
+
+def test_phone_photo_keeps_date_and_turns_upright(tmp_path):
+    from PIL import Image
+
+    # stored 120×80 with "rotate 90°" in EXIF and a date taken: shown 80×120 on screen
+    make_test_image(tmp_path / "phone.jpg", (120, 80), exif_orientation=6, taken="2025:01:02 03:04:05")
+    app.compute({"files": str(tmp_path / "phone.jpg"), "folder": "", "recursive": False, "style": core.STYLES[0],
+                 "threshold": "128", "out": str(tmp_path / "o")})
+    out = Image.open(tmp_path / "o" / "phone.jpg")
+    ex = out.getexif()
+    assert out.size == (80, 120) and ex.get(0x0112) is None  # upright, no second rotation in viewers
+    assert ex.get_ifd(0x8769).get(0x9003) == "2025:01:02 03:04:05"  # date taken kept for photo albums
+    assert ex.get(0x0110) == "TestCam"

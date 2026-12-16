@@ -2,10 +2,21 @@
 from __future__ import annotations
 
 import os
+import stat
 from pathlib import Path
 
 from smallapps_win.spec import fail
 
+
+
+def is_link(path) -> bool:
+    """A symlink or a Windows junction. These are never followed, so a scan cannot leave the chosen
+    folder or loop (os.walk and scandir only skip symlinks; they walk into junctions)."""
+    try:
+        st = os.lstat(path)
+    except OSError:
+        return True
+    return stat.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT
 
 def tree_size(path: Path) -> tuple[int, int, int]:
     """(bytes, file count, unreadable items) of everything under path; links are not followed."""
@@ -20,7 +31,8 @@ def tree_size(path: Path) -> tuple[int, int, int]:
                         if e.is_symlink():
                             continue
                         if e.is_dir(follow_symlinks=False):
-                            stack.append(Path(e.path))
+                            if not is_link(e.path):   # a junction's files belong to another folder
+                                stack.append(Path(e.path))
                         else:
                             total += e.stat(follow_symlinks=False).st_size
                             count += 1
@@ -43,7 +55,7 @@ def analyze(folder: Path) -> tuple[list[tuple[str, int, int, bool]], int]:
         fail(f"Cannot read {folder} ({e.strerror or e}).")
     for e in entries:
         try:
-            if e.is_symlink():
+            if e.is_symlink() or (e.is_dir(follow_symlinks=False) and is_link(e.path)):
                 continue
             if e.is_dir(follow_symlinks=False):
                 size, n, bad = tree_size(Path(e.path))

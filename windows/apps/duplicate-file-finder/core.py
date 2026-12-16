@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import os
+import stat
 import shutil
 from collections import defaultdict
 from pathlib import Path
@@ -12,6 +13,16 @@ from smallapps_win.spec import fail
 
 CHUNK = 1 << 20
 
+
+
+def is_link(path) -> bool:
+    """A symlink or a Windows junction. These are never followed, so a scan cannot leave the chosen
+    folder or loop (os.walk and scandir only skip symlinks; they walk into junctions)."""
+    try:
+        st = os.lstat(path)
+    except OSError:
+        return True
+    return stat.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT
 
 def _hash(path: Path, limit: int | None = None) -> str:
     h = hashlib.sha256()
@@ -32,8 +43,8 @@ def walk_files(folder: Path, min_size: int = 1, skip: Path | None = None):
     """(path, size, stat) of regular files under folder, skipping links and the `skip` folder."""
     skip_key = os.path.normcase(str(skip.resolve())) if skip else None
     for dirpath, dirs, files in os.walk(folder):
-        if skip_key:
-            dirs[:] = [d for d in dirs if os.path.normcase(str((Path(dirpath) / d).resolve())) != skip_key]
+        dirs[:] = [d for d in dirs if not is_link(Path(dirpath) / d)
+                   and not (skip_key and os.path.normcase(str((Path(dirpath) / d).resolve())) == skip_key)]
         for name in files:
             p = Path(dirpath) / name
             try:
