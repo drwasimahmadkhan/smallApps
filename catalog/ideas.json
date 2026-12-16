@@ -1,7 +1,7 @@
 {
  "summary": {
   "total": 1000,
-  "built": 187,
+  "built": 205,
   "by_platform": {
    "web": {
     "label": "Web",
@@ -16,7 +16,7 @@
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 75
+    "built": 93
    }
   }
  },
@@ -7558,7 +7558,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Log meals and see daily calories",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/calorie-tracker"
   },
   {
@@ -7568,7 +7568,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Sets, reps and weights by exercise",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/workout-log"
   },
   {
@@ -7878,7 +7878,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Quick daily expenses with categories",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/expense-tracker"
   },
   {
@@ -7888,7 +7888,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Monthly budget with category limits",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/budget-planner"
   },
   {
@@ -7898,7 +7898,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Track money given and taken",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/udhaar-credit-book"
   },
   {
@@ -8068,7 +8068,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Assets and liabilities over time",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/net-worth-tracker"
   },
   {
@@ -8078,7 +8078,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Shopkeeper daily sales log",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/daily-sales-book"
   },
   {
@@ -8118,7 +8118,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Balances across cash and accounts",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/wallet-balance-tracker"
   },
   {
@@ -8398,7 +8398,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Track time by project",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/time-tracker"
   },
   {
@@ -8408,7 +8408,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Work shifts and rotations",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/shift-calendar"
   },
   {
@@ -8518,7 +8518,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Services and reminders",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/car-maintenance-log"
   },
   {
@@ -8528,7 +8528,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Birthdays with notifications",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/birthday-reminder"
   },
   {
@@ -8538,7 +8538,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Gift ideas and budget",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/gift-planner"
   },
   {
@@ -9828,7 +9828,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Customer credit ledger",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/shop-khata"
   },
   {
@@ -9918,7 +9918,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Staff present and absent",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/staff-attendance"
   },
   {
@@ -9928,7 +9928,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Staff payments",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/salary-book"
   },
   {
@@ -9938,7 +9938,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Dues to suppliers",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/supplier-payments"
   },
   {
@@ -9968,7 +9968,7 @@
    "platform": "android",
    "category": "Business",
    "tagline": "Cash in and out",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/daily-cash-book"
   },
   {
