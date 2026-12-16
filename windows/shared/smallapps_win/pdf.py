@@ -68,14 +68,23 @@ def open_pdf(path: Path, password: str | None = None):
 
 
 def save(writer, out: Path) -> Path:
+    """Write through a temporary .part file. Any failure removes the partial file; file-system failures (no
+    permission, disk full, path too long, folder gone) become a plain message."""
+    from .files import is_write_error, remove_partial, write_error_message
+
     tmp = out.with_name(out.name + ".part")
     try:
         with open(tmp, "wb") as f:
             writer.write(f)
         tmp.replace(out)
     except PermissionError:
-        tmp.unlink(missing_ok=True)
+        remove_partial(tmp)
         fail(f"Cannot write {out}. Close it if it is open in another program, or choose another folder.")
+    except BaseException as e:
+        remove_partial(tmp)
+        if is_write_error(e):
+            fail(write_error_message(out, e))
+        raise
     return out
 
 

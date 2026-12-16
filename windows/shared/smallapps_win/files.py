@@ -1,8 +1,13 @@
-"""File helpers shared by Windows apps: parse path lists, never overwrite, page ranges."""
+"""File helpers shared by Windows apps: parse path lists, never overwrite, page ranges, safe folder walks."""
 from __future__ import annotations
 
+import errno
+import os
 import re
+import stat
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Iterable, Iterator
 
 from .spec import fail
 
@@ -43,11 +48,20 @@ def unique_path(path: Path) -> Path:
         n += 1
 
 
-def output_file(value: str, default: Path, suffix: str) -> Path:
-    """Chosen save path (suffix added if missing) or a default next to the input; never overwrites."""
+# Other spellings of the same file type: "photo.jpeg" is a JPG already, so it must not become "photo.jpeg.jpg".
+SAME_TYPE = {".jpg": (".jpeg", ".jpe"), ".jpeg": (".jpg", ".jpe"), ".tif": (".tiff",), ".tiff": (".tif",),
+             ".htm": (".html",), ".html": (".htm",)}
+
+
+def output_file(value: str, default: Path, suffix: str, allowed: Iterable[str] = ()) -> Path:
+    """Chosen save path or a default next to the input; never overwrites.
+
+    `suffix` is added when the name has no extension the caller allows. Allowed are `suffix`, its other
+    spellings (.jpeg for .jpg, .tiff for .tif, .htm for .html) and any extra `allowed` extensions."""
     v = (value or "").strip().strip('"')
     p = Path(v) if v else default
-    if p.suffix.lower() != suffix:
+    ok = {suffix.lower(), *SAME_TYPE.get(suffix.lower(), ()), *(a.lower() for a in allowed)}
+    if p.suffix.lower() not in ok:
         p = p.with_name(p.name + suffix)
     if not p.parent.is_dir():
         fail(f"Folder not found: {p.parent}")
@@ -73,3 +87,156 @@ def page_ranges(spec: str, total: int) -> list[int]:
             fail(f'Pages "{part}" are outside 1 to {total}.')
         out.extend(range(a - 1, b))
     return out
+
+
+# ---------- walking folders without leaving them ----------
+
+# Windows reparse tags of folders/files that point somewhere else: junctions (and mounted drives) and symlinks.
+IO_REPARSE_TAG_MOUNT_POINT = 0xA0000003
+IO_REPARSE_TAG_SYMLINK = 0xA000000C
+LINK_REPARSE_TAGS = (IO_REPARSE_TAG_MOUNT_POINT, IO_REPARSE_TAG_SYMLINK)
+_FILE_ATTRIBUTE_REPARSE_POINT = 0x400
+
+
+@dataclass
+class WalkStats:
+    """What a walk left out: links/junctions not followed, folders the caller asked to skip, unreadable places."""
+    links: int = 0
+    skipped: int = 0
+    unreadable: int = 0
+
+
+def is_link_stat(st: os.stat_result) -> bool:
+    """True for an lstat() result of a symlink or a Windows junction / mount point.
+
+    Only those two reparse tags count: other reparse points (OneDrive placeholders, deduplicated files) are
+    ordinary files and folders."""
+    return stat.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) in LINK_REPARSE_TAGS
+
+
+def is_link(path: str | os.PathLike) -> bool:
+    """True when path is a symlink or a Windows junction (or cannot be looked at, so is not followed)."""
+    try:
+        return is_link_stat(os.lstat(path))
+    except OSError:
+        return True
+
+
+def _entry_is_link(entry: os.DirEntry) -> bool:
+    if entry.is_symlink():
+        return True
+    is_junction = getattr(entry, "is_junction", None)  # Python 3.12+ only
+    if is_junction is not None and is_junction():
+        return True
+    st = entry.stat(follow_symlinks=False)
+    if is_link_stat(st):
+        return True
+    if getattr(st, "st_file_attributes", 0) & _FILE_ATTRIBUTE_REPARSE_POINT and not getattr(st, "st_reparse_tag", 0):
+        return is_link(entry.path)  # cached data without the tag: ask again
+    return False
+
+
+def _name_test(names: Iterable) -> list:
+    tests = []
+    for n in names:
+        if isinstance(n, re.Pattern):
+            tests.append(n.fullmatch)
+        elif str(n).strip():
+            # "Resized" also covers "Resized (2)", "Resized (3)"... as unique_path names later runs
+            tests.append(re.compile(re.escape(str(n).strip()) + r"(?: \(\d+\))?", re.IGNORECASE).fullmatch)
+    return tests
+
+
+def _key(path) -> str:
+    return os.path.normcase(os.path.abspath(str(path).strip().strip('"')))
+
+
+def walk_files(folder: str | os.PathLike, recursive: bool = True, skip: Iterable = (), skip_names: Iterable = (),
+               stats: WalkStats | None = None) -> Iterator[Path]:
+    """Files in a folder (and its subfolders when recursive), never following links or junctions.
+
+    os.walk, os.scandir and Path.rglob walk into Windows junctions, so a scan can leave the chosen folder or go
+    round in a loop. This walk skips every symlink and junction below `folder` (files and folders) and counts it
+    in stats.links. Subfolders whose path is in `skip`, or whose name matches `skip_names` (a plain name also
+    matches "name (2)"..., or give a compiled regex), are left out and counted in stats.skipped; use this for
+    the app's own output folders from earlier runs. Folders and entries that cannot be read are counted in
+    stats.unreadable. Files come folder by folder in name order; sort them if the order matters."""
+    stats = stats if stats is not None else WalkStats()
+    skip_keys = {_key(p) for p in skip if p and str(p).strip().strip('"')}
+    name_tests = _name_test(skip_names)
+    seen: set[tuple[int, int]] = set()
+    stack = [os.fspath(folder)]
+    while stack:
+        d = stack.pop()
+        try:
+            st = os.stat(d)
+            ident = (st.st_dev, st.st_ino)
+            if st.st_ino:
+                if ident in seen:  # the same folder reached twice (a bind mount): do not loop
+                    stats.skipped += 1
+                    continue
+                seen.add(ident)
+        except OSError:
+            pass  # scandir below reports it
+        try:
+            with os.scandir(d) as it:
+                entries = sorted(it, key=lambda e: (e.name.lower(), e.name))
+        except OSError:
+            stats.unreadable += 1
+            continue
+        subdirs = []
+        for e in entries:
+            try:
+                if _entry_is_link(e):
+                    if recursive or not e.is_dir():  # a linked folder only matters when walking into folders
+                        stats.links += 1
+                    continue
+                if e.is_dir(follow_symlinks=False):
+                    if not recursive:
+                        continue
+                    if any(t(e.name) for t in name_tests) or (skip_keys and _key(e.path) in skip_keys):
+                        stats.skipped += 1
+                    else:
+                        subdirs.append(e.path)
+                elif e.is_file(follow_symlinks=False):
+                    yield Path(e.path)
+            except OSError:
+                stats.unreadable += 1
+        stack.extend(reversed(subdirs))
+
+
+# ---------- friendly messages when a file cannot be written ----------
+
+_WIN_DISK_FULL = (39, 112)            # ERROR_HANDLE_DISK_FULL, ERROR_DISK_FULL
+_WIN_TOO_LONG = (206,)                # ERROR_FILENAME_EXCED_RANGE
+_WIN_NOT_FOUND = (2, 3, 161)          # file / path not found, bad path name (also what over-long paths give)
+
+
+def is_write_error(e: BaseException) -> bool:
+    """An OSError from the file system (has an errno or a Windows error code), not an encoder's own complaint."""
+    return isinstance(e, OSError) and (e.errno is not None or getattr(e, "winerror", None) is not None)
+
+
+def write_error_message(path: Path, e: OSError) -> str:
+    """Plain words for why `path` could not be written (disk full, path too long, no permission...)."""
+    win = getattr(e, "winerror", None)
+    if e.errno == errno.ENOSPC or win in _WIN_DISK_FULL or getattr(errno, "EDQUOT", None) == e.errno:
+        return f"Cannot write {path}: the disk is full. Free some space or choose another drive."
+    if e.errno == errno.ENAMETOOLONG or win in _WIN_TOO_LONG:
+        return f"Cannot write {path}: the path is too long. Choose a shorter name or a folder nearer the top of the drive."
+    if isinstance(e, PermissionError) or e.errno in (errno.EACCES, errno.EPERM):
+        return f"Cannot write {path}. Close it if it is open in another program, or choose another folder."
+    if e.errno == errno.EROFS:
+        return f"Cannot write {path}: the drive is read-only. Choose another folder."
+    if e.errno == errno.ENOENT or win in _WIN_NOT_FOUND:
+        return (f"Cannot write {path}: the folder was not found (it may have been removed, or the path may be "
+                "too long). Choose another folder.")
+    return f"Cannot write {path} ({e.strerror or e}). Choose another folder."
+
+
+def remove_partial(tmp: Path) -> None:
+    """Delete a half-written temporary file, ignoring a failure (it may still be locked on Windows)."""
+    try:
+        Path(tmp).unlink(missing_ok=True)
+    except OSError:
+        pass

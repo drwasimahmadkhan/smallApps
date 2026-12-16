@@ -50,6 +50,36 @@ class Result:
     note: str = ""
 
 
+MAX_TABLE_ROWS = 5000  # the window shows at most this many table rows; Copy and Export CSV take them all
+
+
+def table_rows_note(total: int, shown: int = MAX_TABLE_ROWS) -> str:
+    """'' when every row fits in the window, else a line saying how many rows were left out of the view."""
+    if total <= shown:
+        return ""
+    left = total - shown
+    return (f"Showing the first {shown:,} of {total:,} rows; {left:,} more {'row is' if left == 1 else 'rows are'} "
+            "not shown here. Copy and Export CSV include every row.")
+
+
+def with_rows_note(note: str, total: int, shown: int = MAX_TABLE_ROWS) -> str:
+    """The result's own note followed by table_rows_note (if any)."""
+    extra = table_rows_note(total, shown)
+    return " ".join(x for x in ((note or "").strip(), extra) if x)
+
+
+def clipboard_text(res: Result) -> str:
+    """What the window's Copy button copies: the summary lines, then the text, then the WHOLE table (tab
+    separated, including rows the window does not show)."""
+    parts = [f"{a}: {b}" for a, b in res.items]
+    if res.text:
+        parts.append(res.text)
+    if res.columns:
+        parts.append("\t".join(res.columns))
+        parts += ["\t".join(map(str, row)) for row in res.rows]
+    return "\n".join(parts)
+
+
 def defaults(spec: dict) -> dict:
     return {i.id: i.value for i in spec["inputs"]}
 

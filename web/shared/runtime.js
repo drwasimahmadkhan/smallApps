@@ -43,7 +43,10 @@
     try {
       const saved = JSON.parse(localStorage.getItem(storeKey) || 'null');
       if (saved && typeof saved === 'object') {
-        for (const k of Object.keys(base)) if (k in saved && typeof saved[k] === typeof base[k]) base[k] = saved[k];
+        // Inputs whose default is a function (such as "today") are evaluated fresh
+        // on every load, so a saved copy of yesterday's default never comes back.
+        const fresh = new Set((spec.inputs || []).filter(i => typeof i.value === 'function').map(i => i.id));
+        for (const k of Object.keys(base)) if (!fresh.has(k) && L.hasOwn(saved, k) && typeof saved[k] === typeof base[k]) base[k] = saved[k];
       }
     } catch (e) { /* ignore broken storage */ }
     return base;
@@ -162,9 +165,23 @@
   form.appendChild(grid);
   const actions = el('div', { class: 'sa-actions' });
   if (spec.button) actions.appendChild(el('button', { type: 'submit', class: 'sa-btn sa-btn-primary', text: spec.button }));
-  actions.appendChild(el('button', { type: 'button', class: 'sa-btn sa-btn-ghost', text: 'Reset', onclick: () => {
+  function reset() {
     values = defaults(); save(); grid.textContent = ''; (spec.inputs || []).forEach(i => grid.appendChild(renderInput(i))); run(true);
-  } }));
+  }
+  // Reset asks first (inline, so it works without native dialogs) whenever it
+  // would throw away anything: typed values or saved rows.
+  const resetBtn = el('button', { type: 'button', class: 'sa-btn sa-btn-ghost sa-reset', text: 'Reset', onclick: () => {
+    if (JSON.stringify(values) === JSON.stringify(defaults())) { reset(); return; }
+    resetBtn.hidden = true; confirmBox.hidden = false; confirmBox.querySelector('.sa-reset-cancel').focus();
+  } });
+  function closeConfirm() { confirmBox.hidden = true; resetBtn.hidden = false; }
+  const confirmBox = el('span', { class: 'sa-confirm', role: 'group', 'aria-label': 'Confirm reset', hidden: true }, [
+    el('span', { class: 'sa-confirm-text', text: 'Clear all inputs and saved rows? ' }),
+    el('button', { type: 'button', class: 'sa-btn sa-btn-danger sa-reset-yes', text: 'Yes, reset', onclick: () => { closeConfirm(); reset(); resetBtn.focus(); } }),
+    el('button', { type: 'button', class: 'sa-btn sa-btn-ghost sa-reset-cancel', text: 'Cancel', onclick: () => { closeConfirm(); resetBtn.focus(); } })
+  ]);
+  actions.appendChild(resetBtn);
+  actions.appendChild(confirmBox);
   form.appendChild(actions);
 
   // ---------- results ----------
@@ -189,10 +206,18 @@
       results.appendChild(dl);
     }
     if (r.bars && r.bars.length) {
-      const max = Math.max.apply(null, r.bars.map(b => Math.abs(b.value)).concat([1e-9]));
+      // A bar's own max (or r.barsMax) is the full width when given; otherwise
+      // bars are drawn relative to the largest one.
+      const givenMax = b => {
+        const m = b.max !== undefined ? b.max : r.barsMax;
+        return typeof m === 'number' && Number.isFinite(m) && m > 0 ? m : null;
+      };
+      const largest = Math.max.apply(null, r.bars.filter(b => givenMax(b) === null).map(b => Math.abs(b.value)).filter(Number.isFinite).concat([1e-9]));
+      const scale = b => givenMax(b) || largest;
+      const width = b => Number.isFinite(b.value) ? Math.min(100, Math.max(1, Math.round(Math.abs(b.value) / scale(b) * 100))) : 0;
       results.appendChild(el('div', { class: 'sa-bars' }, r.bars.map(b => el('div', { class: 'sa-bar-row' }, [
         el('span', { class: 'sa-bar-label', text: b.label }),
-        el('span', { class: 'sa-bar-track' }, [el('span', { class: 'sa-bar-fill', style: 'width:' + Math.max(1, Math.round(Math.abs(b.value) / max * 100)) + '%' })]),
+        el('span', { class: 'sa-bar-track' }, [el('span', { class: 'sa-bar-fill', style: 'width:' + width(b) + '%' })]),
         el('span', { class: 'sa-bar-value', text: b.display !== undefined ? b.display : L.fmtSmart(b.value, 2) })
       ]))));
     }
@@ -265,6 +290,6 @@
   let timer = null;
   function changed() { save(); clearTimeout(timer); timer = setTimeout(() => run(false), 120); }
 
-  window.SmallRuntime = { run: () => run(true), getValues: () => values, lastResult: () => lastResult };
+  window.SmallRuntime = { run: () => run(true), getValues: () => values, lastResult: () => lastResult, reset };
   run(true);
 })();

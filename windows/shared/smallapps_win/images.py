@@ -5,10 +5,11 @@ output folder and never overwrites an existing file. One bad image never stops t
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Iterable
 
-from .files import split_paths, unique_path
+from .files import WalkStats, is_write_error, remove_partial, split_paths, unique_path, walk_files, write_error_message
 from .spec import fail
 
 IMAGE_EXT = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".tif", ".tiff")
@@ -18,24 +19,30 @@ PIL_FORMAT = {".jpg": "JPEG", ".jpeg": "JPEG", ".png": "PNG", ".webp": "WEBP", "
 FILETYPES = [("Images", " ".join("*" + e for e in IMAGE_EXT)), ("All files", "*.*")]
 
 
-def collect(files: str = "", folder: str = "", recursive: bool = False) -> list[Path]:
-    """Images from a ';' list of files and/or a folder, in a stable order without repeats."""
+def collect(files: str = "", folder: str = "", recursive: bool = False, skip: Iterable = (),
+            skip_names: Iterable = (), stats: WalkStats | None = None) -> list[Path]:
+    """Images from a ';' list of files and/or a folder, in a stable order without repeats.
+
+    The folder is read with files.walk_files, so links and Windows junctions are never followed (a scan cannot
+    leave the folder or loop). With recursive=True, subfolders in `skip` (paths) or named by `skip_names`
+    (e.g. the app's output folder name, which also matches "name (2)"...) are left out, so results of earlier
+    runs are not picked up again. Pass a WalkStats as `stats` to learn what was left out or unreadable."""
     out: list[Path] = []
-    if (files or "").strip():
+    picked = (files or "").strip()
+    if picked:
         out += split_paths(files, "images", suffixes=IMAGE_EXT)
     f = (folder or "").strip().strip('"')
     if f:
         d = Path(f)
         if not d.is_dir():
             fail(f"Folder not found: {d}")
-        it = d.rglob("*") if recursive else d.iterdir()
-        out += sorted((p for p in it if p.is_file() and p.suffix.lower() in IMAGE_EXT),
-                      key=lambda p: str(p).lower())
-    if not files.strip() and not f:
+        found = walk_files(d, recursive, skip=skip, skip_names=skip_names, stats=stats)
+        out += sorted((p for p in found if p.suffix.lower() in IMAGE_EXT), key=lambda p: str(p).lower())
+    if not picked and not f:
         fail("Choose some images or a folder of images.")
     seen, uniq = set(), []
     for p in out:
-        k = str(p.resolve()).lower()
+        k = os.path.normcase(str(p.resolve()))
         if k not in seen:
             seen.add(k)
             uniq.append(p)
@@ -67,10 +74,75 @@ def open_image(path: Path, upright: bool = True):
     return img
 
 
+# ---------- 16-bit and 32-bit pictures ----------
+
+SIXTEEN_BIT = ("I;16", "I;16L", "I;16B", "I;16N")
+DEEP_MODES = SIXTEEN_BIT + ("I", "F")
+# Colour space an ICC profile describes (header bytes 16-20) for each pixel mode.
+_ICC_SPACE = {"RGB": b"RGB ", "RGBA": b"RGB ", "RGBX": b"RGB ", "P": b"RGB ", "PA": b"RGB ",
+              "L": b"GRAY", "LA": b"GRAY", "1": b"GRAY", "CMYK": b"CMYK", "LAB": b"Lab ",
+              **{m: b"GRAY" for m in DEEP_MODES}}
+
+
+def _deep_range(img) -> tuple[float, float]:
+    """(black, white) values of a 16/32-bit grayscale picture.
+
+    16-bit modes always span 0..65535. Mode "I" (32-bit integers) and "F" (floats) say nothing about their
+    range, so it is read from the pixels: 0..1 for floats that fit, else 0..255 (8-bit data, left as it is),
+    0..65535 (16-bit data, the usual case) or 0..max; data with negative values is stretched from min to max."""
+    if img.mode in SIXTEEN_BIT:
+        return 0.0, 65535.0
+    lo, hi = img.getextrema()
+    if lo < 0:
+        return float(lo), float(hi if hi > lo else lo + 1)
+    if img.mode == "F" and hi <= 1.0:
+        return 0.0, 1.0
+    for top in (255, 65535):
+        if hi <= top:
+            return 0.0, float(top)
+    return 0.0, float(hi)
+
+
+def _rescale(img, top: int):
+    """Pixels mapped from _deep_range to 0..top, rounded, in mode "I" (or "F" for float pictures)."""
+    lo, hi = _deep_range(img)
+    src = img.convert("I") if img.mode in SIXTEEN_BIT else img  # I;16B must go through "I": a direct convert clips
+    if (lo, hi) == (0.0, float(top)) and src.mode == "I":
+        return src
+    scale = top / (hi - lo)
+    offset = (0.5 * (hi - lo) - lo * top) / (hi - lo)  # 0.5 - lo * scale without rounding error
+    return src.point(lambda v: v * scale + offset)
+
+
+def to_8bit(img):
+    """16/32-bit grayscale (I;16, I;16B, I;16L, I, F) scaled to 8-bit "L". A plain convert("L") or
+    convert("RGB") clips everything above 255 to white (or loses floats to black). Other modes are returned as
+    they are."""
+    if img.mode not in DEEP_MODES:
+        return img
+    out = _rescale(img, 255).convert("L")  # values are already 0..255 (+0.5 rounds); convert truncates and clips
+    out.info = dict(img.info)
+    return out
+
+
+def to_16bit(img):
+    """16/32-bit grayscale as plain 16-bit "I;16" (which PNG and TIFF keep), scaled like to_8bit but to
+    0..65535. Other modes are returned as they are."""
+    if img.mode not in DEEP_MODES or img.mode == "I;16":
+        return img
+    r = _rescale(img, 65535)
+    out = (r.convert("I") if r.mode == "F" else r).convert("I;16")
+    out.info = dict(img.info)
+    return out
+
+
 def flatten(img, background=(255, 255, 255)):
-    """RGB copy with transparency painted on a background (for JPG/BMP output)."""
+    """RGB copy with transparency painted on a background (for JPG/BMP output). 16/32-bit pictures are scaled
+    to 8-bit first instead of being clipped to white or black."""
     from PIL import Image
 
+    if img.mode in DEEP_MODES:
+        img = to_8bit(img)
     if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
         rgba = img.convert("RGBA")
         bg = Image.new("RGB", rgba.size, background)
@@ -79,9 +151,29 @@ def flatten(img, background=(255, 255, 255)):
     return img.convert("RGB") if img.mode != "RGB" else img
 
 
-def save_image(img, path: Path, quality: int = 90, exif: bytes | None = None) -> Path:
+def _icc_for(fmt: str, mode: str, icc: bytes | None) -> bytes | None:
+    """The profile, if it describes the pixels as saved (a CMYK profile on RGB pixels would be wrong)."""
+    if not icc or len(icc) < 20:
+        return None
+    space = b"RGB " if fmt == "WEBP" else _ICC_SPACE.get(mode)  # WebP stores every picture as RGB(A)
+    return icc if icc[16:20] == space else None
+
+
+def save_image(img, path: Path, quality: int = 90, exif: bytes | None = None, keep_depth: bool | None = None,
+               icc_profile: bytes | None = None) -> Path:
+    """Save through a temporary .part file, so a failed save leaves nothing behind.
+
+    16/32-bit grayscale is scaled to 8-bit for formats without 16-bit (JPG, WebP, BMP, GIF). For PNG and TIFF:
+    keep_depth=None (default) keeps 16-bit pictures (I;16, I;16B...) 16-bit as before and makes "I"/"F" 8-bit;
+    True keeps every deep picture as 16-bit; False always makes 8-bit.
+    The ICC colour profile (icc_profile, or the image's own) is kept when the format can hold it and it suits
+    the saved pixels; pass icc_profile=b"" to drop it."""
     fmt = PIL_FORMAT[path.suffix.lower()]
+    icc = img.info.get("icc_profile") if icc_profile is None else icc_profile
     kw: dict = {}
+    if img.mode in DEEP_MODES:
+        deep_ok = fmt in ("PNG", "TIFF") and keep_depth is not False and (keep_depth or img.mode in SIXTEEN_BIT)
+        img = to_16bit(img) if deep_ok else to_8bit(img)
     if fmt in ("JPEG", "BMP"):
         img = img.convert("L") if img.mode in ("L", "1", "LA") and "A" not in img.getbands() else flatten(img)
     elif fmt in ("PNG", "WEBP", "TIFF") and img.mode not in ("RGB", "RGBA", "L", "LA", "P", "1", "I;16"):
@@ -94,15 +186,19 @@ def save_image(img, path: Path, quality: int = 90, exif: bytes | None = None) ->
         kw.update(optimize=True)
     if exif and fmt in ("JPEG", "WEBP", "PNG", "TIFF"):
         kw["exif"] = exif
+    if fmt in ("JPEG", "WEBP", "PNG", "TIFF"):
+        kw["icc_profile"] = _icc_for(fmt, img.mode, icc)  # None: PNG/TIFF would otherwise copy a wrong one
     tmp = path.with_name(path.name + ".part")
     try:
         img.save(tmp, fmt, **kw)
         tmp.replace(path)
     except PermissionError:
-        tmp.unlink(missing_ok=True)
+        remove_partial(tmp)
         fail(f"Cannot write {path}. Choose another folder.")
-    except Exception:
-        tmp.unlink(missing_ok=True)
+    except BaseException as e:
+        remove_partial(tmp)
+        if is_write_error(e):  # disk full, path too long, folder gone...: plain words, not "Unexpected error"
+            fail(write_error_message(path, e))
         raise
     return path
 
@@ -133,20 +229,23 @@ def size_text(n: float) -> str:
 
 
 def make_test_image(path: Path, size=(120, 80), color=(200, 30, 30), mode="RGB", exif_orientation=None,
-                    gps=False, taken: str = "2024:05:06 07:08:09") -> Path:
-    """Tests only: write a small image, optionally with an EXIF orientation tag and GPS data."""
+                    gps=False, taken: str | None = None) -> Path:
+    """Tests only: write a small image, optionally with an EXIF orientation tag, GPS data and a date taken.
+
+    EXIF is written when any of exif_orientation, gps or taken is given; with orientation or GPS but no
+    `taken`, the date taken is 2024:05:06 07:08:09 (as before)."""
     from PIL import Image
 
     img = Image.new(mode, size, color if mode != "RGBA" else color + (128,))
     kw = {}
-    if exif_orientation or gps:
+    if exif_orientation or gps or taken is not None:
         ex = Image.Exif()
         if exif_orientation:
             ex[0x0112] = exif_orientation
         if gps:
             ex[0x8825] = {1: "N", 2: (31.0, 30.0, 0.0), 3: "E", 4: (74.0, 20.0, 0.0)}
         ex[0x0110] = "TestCam"
-        ex.get_ifd(0x8769)[0x9003] = taken
+        ex.get_ifd(0x8769)[0x9003] = taken if taken is not None else "2024:05:06 07:08:09"
         kw["exif"] = ex.tobytes()
     img.save(path, **kw)
     return path
