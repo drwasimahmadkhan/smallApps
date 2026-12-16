@@ -1,0 +1,56 @@
+package com.smallapps.pregnancyweektracker
+
+import com.smallapps.common.AppSpec
+import com.smallapps.common.Field
+import com.smallapps.common.FieldType
+import com.smallapps.common.Num
+import com.smallapps.common.Output
+import com.smallapps.common.fail
+
+import com.smallapps.common.Dates
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
+
+/** Size comparisons are rough lengths from crown to heel at that week. */
+val MILESTONES = mapOf(
+    4 to "Pregnancy test usually turns positive", 6 to "Heartbeat may show on an ultrasound", 8 to "About the size of a raspberry (1.6 cm)",
+    12 to "End of first trimester; dating scan window (11-14 weeks)", 16 to "About the size of an avocado (11.6 cm)",
+    20 to "Anomaly scan around now; about the size of a banana (25 cm)", 24 to "About the size of an ear of corn (30 cm)",
+    28 to "Third trimester begins", 32 to "About the size of a squash (42 cm)", 37 to "Early term from 37 weeks",
+    40 to "Due date", 42 to "Most doctors plan delivery by 42 weeks",
+)
+
+data class Status(val due: LocalDate, val days: Long, val weeks: Long, val rest: Long, val trimester: Int)
+
+fun status(lmp: LocalDate, today: LocalDate): Status {
+    val days = ChronoUnit.DAYS.between(lmp, today)
+    val w = days / 7
+    return Status(lmp.plusDays(280), days, w, days % 7, if (w < 13) 1 else if (w < 27) 2 else 3)
+}
+
+fun buildSpec() = AppSpec(
+    title = "Pregnancy Week Tracker",
+    tagline = "Due date and weekly info",
+    fields = listOf(
+        Field("lmp", "First day of last period", FieldType.DATE, LocalDate.now().minusWeeks(10).toString()),
+        Field("cycle", "Usual cycle length (days)", default = "28"),
+        Field("today", "Today", FieldType.DATE, Dates.today()),
+    ),
+) { v ->
+    val cycle = Num.parseInt(v["cycle"], "Cycle length", min = 20, max = 45)
+    val lmp = Dates.parse(v["lmp"], "Last period").plusDays((cycle - 28).toLong())
+    val today = Dates.parse(v["today"], "Today")
+    val s = status(lmp, today)
+    if (s.days < 0) fail("The last period date is in the future.")
+    if (s.weeks > 44) fail("That date is more than 44 weeks ago. Please check it.")
+    val left = ChronoUnit.DAYS.between(today, s.due)
+    Output(
+        items = listOf(
+            "Due date" to Dates.long(s.due), "Now" to "${s.weeks} weeks ${s.rest} days (trimester ${s.trimester})",
+            (if (left >= 0) "Days to go" else "Days past due date") to Math.abs(left).toString(),
+        ),
+        columns = listOf("Week", "Date", "What happens"),
+        rows = MILESTONES.filterKeys { it >= s.weeks }.map { (w, t) -> listOf("$w", lmp.plusWeeks(w.toLong()).toString(), t) },
+        note = "An estimate: only about 1 in 25 babies arrive on the due date. Your doctor or midwife may adjust it after the first scan.",
+    )
+}
