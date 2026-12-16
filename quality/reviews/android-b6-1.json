@@ -1,0 +1,159 @@
+{
+ "android/pet-care": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on 16 Dec 2026: 70 g in 2 meals = 35 g at 08:00 and 20:00; a 1.2 kg bag lasts 1200/70 = 17 days so from 1 Dec it runs out 18 Dec; 30 days cost 2,100 g = 1.75 bags x Rs 2,400 = Rs 4,200. Deworming 10 Sep + 3 months = 10 Dec (6 days late), rabies 20 Jan + 1 year = 35 days away. Honest limit: no alarms or notifications in the framework, so 'reminders' are a due/overdue list as of today, and the note says so.",
+  "fixed": [
+   "Care items dated after today were accepted; now refused"
+  ],
+  "drop": false
+ },
+ "android/bmi-and-body-tracker": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: 5'7 = 170.18 cm, h2 = 2.8961; 79.4 kg = BMI 27.4 (Asian obese from 25, international overweight); healthy 53.6-66.3 kg (Asian) or 53.6-72.1 (international); -4.6 kg over 105 days = -0.31 kg/week; goal 72 kg reached 169 days after 15 Dec = 2 Jun 2027. Category uses the BMI rounded as shown, so 22.96 shows 23.0 Overweight (Asian). Limits: kg only; BMI not for children or pregnancy (noted).",
+  "fixed": [
+   "Height typed in metres (1.7) got a confusing feet-and-inches message; now gives the cm value",
+   "A near-flat trend projected a goal date up to 100 years away; now says 'more than 3 years away'"
+  ],
+  "drop": false
+ },
+ "android/plant-care": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: aloe 25 Nov + 14 = 9 Dec (7 days late) and rose 12 Dec + 3 = 15 Dec (1 day late) are both watered today; money plant and tulsi on 17 Dec; 7-day plan 16-22 Dec has 10 waterings (rose 16/19/22, tulsi 17/19/21, money plant 17/21, aloe 16, snake plant 22). Hot weather shortens intervals by a third (4 -> 3, 14 -> 9). The weather factor is a stated rule of thumb; no alarms (noted).",
+  "fixed": [],
+  "drop": false
+ },
+ "android/baby-care-log": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked the default day: bottles 90+100+110 = 300 ml, breastfeeds 20+15+20+15 = 70 min, 7 feeds; sleep 150+75+45+120 = 6 h 30 min, longest 2 h 30; 4 wet (3 + one 'both') and 2 dirty in 5 changes; last feed 20:30, at 21:30 next due 23:30; across midnight 23:00 -> 00:40 = 1 h 40 min. Formula guide 150 ml/kg/day for 4.5 kg = 675 ml. Limits: one day per log; it is a log, not a timer.",
+  "fixed": [
+   "'breast L 10 R 15' kept only the last number and side; now adds to 25 min on both sides",
+   "Breastfeeds over 3 hours are refused as typos"
+  ],
+  "drop": false
+ },
+ "android/fasting-tracker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: start 15 Dec 20:00, now 16 Dec 10:30 = 14 h 30 min = 870/960 = 91% of 16:8, 1 h 30 min left until 12:00, eating window 12:00-20:00. History 16h30+15h+18h30+16h+16h = 4,920 min / 5 = 16 h 24 min, 4 of 5 met, streak 3. Honest limit: Android framework here cannot run a live countdown or ring, so the 'timer' works from the start time and the time now you enter; the note says so. Safety note on who should not fast; custom plans capped at 36 h.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/mood-diary": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: 10-16 Dec moods 3+4+5+4+2+3+4 = 25/7 = 3.6 (good); 8-9 Dec average 2.5 so +1.1; #family days 4, 5, 4 = 4.3; streak 8-16 Dec = 9 days. Two entries on one day are averaged (great + bad = 3.5). A gentle 'talk to someone' line appears when the average is 2 or lower over 3+ days; no helpline numbers are invented.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/symptom-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 3-16 Dec: headache on 6 days, 30/6 = 5.0, worst 8 on Mon 7 Dec; first half 7.0 vs second half 3.0 = getting better; back pain 3 then 5 = worse; symptom-free 3 of 14 days; severe (7+) on 2 days. Ties in frequency go to the higher average. States clearly it is a log for the doctor, not a diagnosis, with urgent-care red flags.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/vaccination-card": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked for Ali born 1 May 2026 on 16 Dec 2026: IPV-1 at 14 weeks = 7 Aug, 131 days overdue; MR-1, TCV and IPV-2 at 9 months = 1 Feb 2027 (47 days); MR-2 at 15 months = 1 Aug 2027 (228 days); 14 of 19 EPI doses recorded. Ammi's yearly flu from 20 Oct 2025 is 57 days late; Abbu's Td every 10 years is due 1 Mar 2027. Names like Penta-I, polio 3, Measles-II are matched. Limit: the EPI list is Pakistan's routine schedule as I know it (birth; 6, 10, 14 weeks; 9 and 15 months); the note tells parents the EPI card and doctor come first. No alarms.",
+  "fixed": [
+   "Birth dates after today were accepted; now refused"
+  ],
+  "drop": false
+ },
+ "android/kids-reward-stars": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: Ali earns 3 (6 Dec) + 6 - 1 + 5 + 5 = 18, 15 this week, claimed ice cream 10, balance 8 so 2 more for the next ice cream; Sara 21, can claim ice cream or the cartoon hour, park trip needs 9 more; namaz done 10 times this week; 2 stars lost for fighting.",
+  "fixed": [
+   "Per-child figures were an untyped list with casts; moved to a typed data class"
+  ],
+  "drop": false
+ },
+ "android/plank-timer": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: best 1:05 on 14 Dec; next target 65 + 10% rounded to 5 s = 1:10, easier holds 80% = 0:55; 65/120 = 54%; +35 s over 21 days = 12 s a week; 55 s to go at 35/21 s a day = 33 days -> Sat 16 Jan 2027; total held 827 s = 13 min 47 s. Honest limit: the framework cannot run a live stopwatch or beep, so holds are timed with the phone's stopwatch and logged; the field help says so.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/allergy-card": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked: allergies sorted anaphylaxis > severe > mild (peanuts, penicillin, dust); severe ones marked '!' in capitals on the card; 0300 1234567 tidied to 0300-1234567 and +92 321 7654321 kept; penicillin note names amoxicillin, ampicillin, co-amoxiclav (Augmentin). Limit: no PDF or image in the framework, so the card is plain text to copy (note says how to keep it); drug-family notes cover only four well-known groups and tell the person to ask.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/home-maintenance": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked on 16 Dec 2026: AC 10 Apr + 6 months = 10 Oct (67 days late), geyser 15 Nov (31), solar 15 Dec (1); due within 30 days UPS 20 Dec, tank and filter 1 Jan; money needed now 12,800 for 6 jobs; yearly 7,000 + 8,000 + 2,500 + 7,200 + 12,000 + 4,400 + 1,500 = Rs 42,600 = 3,550 a month. 31 Jan + 1 month = 28 Feb. No alarms (noted).",
+  "fixed": [],
+  "drop": false
+ },
+ "android/decision-maker": {
+  "useful": 6,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: weights 1+1+2+1 = 5 so karahi 40%; 4,000 seeded draws at 1:3 land near 75%. Found that the weight pattern matched any x followed by a number, so 'Matrix 4' became option 'Matri' with weight 4 and 'Xbox 360' was refused; and a name typed twice made 'All, in random order' crash (empty list) and showed the wrong chance. Now 'Biryani' twice = one option with weight 2 (2 of 3 = 67%).",
+  "fixed": [
+   "Weight needs a space before x: 'Matrix 4', 'Box 5' and 'Xbox 360' are names again",
+   "Repeated options are merged, fixing the shuffle-all crash and wrong chance",
+   "Cap of 500 options"
+  ],
+  "drop": false
+ },
+ "android/school-fee-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: at month 6 Ali owes 12,500 and Hassan 2 x 7,500 = 27,500 due; year 29,800 x 12 + 3 x 8,000 = 381,600; paid 151,300, left 206,300. With nothing paid, 6 x 29,800 = 178,800 due and 357,600 left. Found that 14 months paid in a 12-month year was accepted and silently capped; now refused. Limit: 'Due now' covers monthly fees only; yearly charges are in the whole-year total.",
+  "fixed": [
+   "Months paid above the school-year length are refused",
+   "'Paid up to Month 0' now reads 'Nothing yet'",
+   "Error for '12,500' explains to write fees without commas"
+  ],
+  "drop": false
+ },
+ "android/gift-planner": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit: bought 4,500 + 2,200 = 6,700; plan 24,800 against 25,000 leaves 200; 18,100 still to buy for 4 gifts; a 20,000 budget is 4,800 over. Formulas correct. Only issue: '4,500' in a price split the line and gave a vague error; the message now says to write prices without commas.",
+  "fixed": [
+   "Clearer error when a price is written with a thousands comma"
+  ],
+  "drop": false
+ }
+}

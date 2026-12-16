@@ -17,10 +17,19 @@ class LogicTest {
         assertEquals(listOf("Hassan", "Month 4", "2", "15,000"), o.rows[2])
     }
     @Test fun ahead() { val o = run(mapOf("months" to "3")); assertEquals("0", o.items[0].second); assertEquals("Ali (2 months), Fatima (3 months), Hassan (1 month)", o.items[5].second) }
+    @Test fun nothingPaid() {
+        // Nobody has paid: 6 months x 29,800 = 178,800 due now, and the whole year 12 x 29,800 = 357,600 is left.
+        val o = run(mapOf("kids" to "Ali, 12500, 0\nFatima, 9800, 0\nHassan, 7500, 0"))
+        assertEquals("178,800", o.items[0].second); assertEquals("357,600", o.items[4].second)
+        assertEquals(listOf("Ali", "Nothing yet", "6", "75,000"), o.rows[0])
+    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { run(mapOf("kids" to "Ali, 100")) }
         assertThrows(InputError::class.java) { run(mapOf("kids" to "")) }
         assertThrows(InputError::class.java) { run(mapOf("months" to "13")) }
         assertThrows(InputError::class.java) { run(mapOf("kids" to "Ali, -5, 2")) }
+        // 14 months paid in a 12-month year used to be accepted and silently capped.
+        assertEquals("Ali has 14 months paid, more than the 12 months in the school year.", assertThrows(InputError::class.java) { run(mapOf("kids" to "Ali, 100, 14")) }.message)
+        assertThrows(InputError::class.java) { run(mapOf("kids" to "Ali, 12,500, 5")) }
     }
 }

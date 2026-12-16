@@ -13,7 +13,7 @@ data class Gift(val person: String, val idea: String, val price: Double, val bou
 fun parseGifts(text: String?): List<Gift> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
-        if (p.size !in 3..4 || p[0].isEmpty()) fail("Line ${i + 1}: write person, idea, price, bought, like \"Ammi, shawl, 4500, yes\".")
+        if (p.size !in 3..4 || p[0].isEmpty()) fail("Line ${i + 1}: write person, idea, price, bought, like \"Ammi, shawl, 4500, yes\" (no commas inside the price).")
         val b = p.getOrNull(3)?.lowercase() ?: "no"
         if (b !in setOf("yes", "no", "y", "n", "")) fail("Line ${i + 1}: write yes or no for bought.")
         Gift(p[0], p[1].ifEmpty { "Gift" }, Num.parse(p[2], "Price on line ${i + 1}", min = 0.0, max = 1e10), b.startsWith("y"))

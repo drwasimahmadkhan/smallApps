@@ -1,0 +1,159 @@
+{
+ "android/tenant-manager": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand for 16 Dec 2026, rent due on the 5th: Asif moved in 1 Jun, so Jun + 5 Jul..5 Dec = 7 months x 35,000 = 245,000 - 210,000 paid = 35,000 due; Nadia 4 months all paid; Bilal's agreement ended 30 Nov so 12 months (Dec 2025 to Nov 2026) x 50,000 = 600,000, paid. Received this month 28,000 + 300,000 = 328,000. Limits: one fixed rent per tenant (no yearly increase), and no rent is counted after the agreement end date, which is flagged as expired so the landlord renews it.",
+  "fixed": [
+   "a move-in date many decades back would have hit the 1,200-month loop cap and given a silently wrong total; now refused past 50 years"
+  ],
+  "drop": false
+ },
+ "android/laundry-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults by hand: suits 5 given / 4 back, shirts 9 / 4, bedsheets 2 / 1, dupattas 3 / 3 -> 7 pieces out; bill on pieces back 4x150 + 4x60 + 1x100 + 3x50 = 1,090, paid 500 -> 590. First-in-first-out puts the oldest piece out (bedsheet, 1 Dec) at 15 days; 2 pieces out more than 7 days. Limit: the bill counts pieces that came back, not pieces given.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/water-tanker-log": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults: December 5,500 + 5,500 = 11,000 for 6,000 gallons; all 33,800 / 20,000 gal = 1,690 per 1,000; gaps 12+13+12+11+11+11 = 70/6 = 11.7 days; 3,000 gal / 250 a day = 12 days after 12 Dec = 24 Dec; price per 1,000 went 1,500 -> 1,833 = +22.2%. With one delivery and no daily use it says what to add instead of guessing.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/travel-expenses": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults: Murree 9,000 + 24,000 + 11,500 = 44,500 of 50,000 (5,500 left, 11,125 each for 4); Umrah 380,000 + 6,400 SAR x 75 = 860,000, 60,000 over budget, 430,000 each for 2; Hotel 339,000 / 904,500 = 37%. Foreign amounts need a rate; an unknown currency code is refused, not counted as rupees. Limit: one rate per currency, not per day.",
+  "fixed": [
+   "the per-person figure for a trip with no budget line silently assumed one traveller; the note now says so"
+  ],
+  "drop": false
+ },
+ "android/sadaqah-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults: target 5% of 120,000 = 6,000; December 3,000 + 1,500 = 4,500 -> 1,500 still to give, 3.75% of income; Oct 6,500 met, Nov 3,000 and Dec 4,500 short; 14,000 over 3 months = 4,667 a month. Target can be an amount or a percent of income. Differs from Donation Tracker by tracking a monthly habit against a target.",
+  "fixed": [
+   "a target of 0 showed 'Target met' every month; 0 now means no target"
+  ],
+  "drop": false
+ },
+ "android/namaz-tracker": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults (7 days, 35 prayers): one missed and one qaza Fajr -> prayed 34/35 = 97.1%, on time 33 = 94.3%, jamaat 5+1+1+7+5 = 19, full days 5, streak 14-16 Dec = 3, Fajr 5/7 = 71%. Unlogged days are left out, not counted as missed, and the period line says how many days it covers. It is a log, not a reminder: it cannot alert at prayer times.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/order-book": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults for 16 Dec: to deliver Kamran (1 day late), Mrs Rizvi (today), Sana (2 days), Ayesha (6 days); balances 4,500 + 0 + 13,000 + 2,600 + 0 + 2,000 = 22,100; value without the cancelled order 36,900, advances 13,000 (36,900 - 13,000 - 1,800 collected = 22,100). Unknown words after the date and an advance above the amount are refused.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/price-list": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked +5% rounded to the nearest 5: 1,850 -> 1,942.5 -> 1,945, 165 -> 173.25 -> 175, 220 -> 231 -> 230; whole list 3,835 -> 4,030 = +5.1%. Builds a WhatsApp-ready text list with headings and phone. 'Eggs, 420, 12' (number where the unit goes) is refused rather than read as 42,012.",
+  "fixed": [
+   "a price smaller than half the rounding step (Rs 10 rounded to 100) jumped up to a whole step; now kept to the paisa"
+  ],
+  "drop": false
+ },
+ "android/delivery-tracker": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults for 16 Dec: COD owed by courier 2,800 + 2,600 = 5,400; on the way 5,100 + 3,900 + 1,800 = 10,800; LEO-2002 booked 9 Dec is 7 days > 5 so late; 3 delivered of 4 finished = 75%; return loss 250 + 150 = 400; charges 7 x 250 + 150 = 1,900. Built for online sellers using TCS, Leopards and similar with cash on delivery. Limit: one flat courier charge, not per city or weight.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/tailor-measurements": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked conversions: 40 in = 101.6 cm, 42 in = 106.68 -> 106.7, 15.5 in = 39.37 -> 39.4, 102 cm = 40.16 in. Search by part of a name; a slip for one customer is ready to copy to the karigar. Values far outside usual ranges (like chest 4) are flagged as likely typos. Limit: only one set of measurements per customer, no history.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/invoice-maker-mobile": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults: 27,000 + 6,400 + 18,500 + 7,500 = 59,400; 5% off 2,970 -> 56,430; 16% tax 9,028.80 -> 65,458.80; less 20,000 advance = 45,458.80, due 31 Dec. Honest limit: the framework cannot make PDF files, so it makes a complete text invoice to copy into WhatsApp, SMS or email; the note says so.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/receipt-maker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked amount in words in Pakistani style: 125,000 = One Lakh Twenty Five Thousand; 23,456,789 = Two Crore Thirty Four Lakh Fifty Six Thousand Seven Hundred Eighty Nine; 700.50 = Seven Hundred and Fifty Paisa. Balance: 200,000 - 50,000 - 125,000 = 25,000. Shares as text (no PDF).",
+  "fixed": [],
+  "drop": false
+ },
+ "android/wallet-balance-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Defaults re-checked: Cash 25,500, Bank 210,000, JazzCash 1,300, Easypaisa 200 = 237,000. New check: 'Bank > Cash, 20,000' and 'Cash, -1,500' with thousands commas: Bank 85,000 - 20,000 = 65,000, Cash 1,000 + 20,000 - 1,500 = 19,500 (23%).",
+  "fixed": [
+   "'Bank > Cash, 20,000' was split at the last comma and failed with a wrong 'not in your accounts' message; thousands commas now work",
+   "'Cash, 12,00' typo could be read as an account named 'Cash, 12'; now refused",
+   "an account listed twice silently overwrote the first balance; now refused",
+   "only negative balances were flagged; added a warning level so low balances (e.g. below 2,000) are listed"
+  ],
+  "drop": false
+ },
+ "android/event-countdown": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit. Re-checked 16 Dec 2026 -> 1 Mar 2027 = 75 days (10 w 5 d) and 29 Feb birthday -> 28 Feb 2027. Found that a yearly event whose first date is still ahead (2028-05-01, every year) showed 2027-05-01, before it ever happens; now it starts on its own date. Added counts for the next 30 days and for events already passed.",
+  "fixed": [
+   "yearly event starting in the future showed an occurrence before its first date",
+   "added counts for events coming up within a chosen number of days and events already passed"
+  ],
+  "drop": false
+ },
+ "android/time-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Defaults re-checked: 315 + 65 + 80 = 460 min = 7 h 40, billable 395 min (86%), 5.25 x 3,000 + 1.33 x 2,500 = 19,083. Found a silent wrong answer: a rate written '3,000' was read as project 'Client website, 3' with rate 0, so the work showed as unbillable. Now 2 h at '3,000' = 6,000, and rate lines that match no project are listed in the note.",
+  "fixed": [
+   "rate with a thousands comma silently became 0 and unmatched",
+   "rate lines with a misspelt project were silently ignored; now named in the note",
+   "duplicate rate lines silently overwrote; now refused",
+   "'24:00' end time refused and 00:00-24:00 would be 0 minutes; now a full day is 24 h",
+   "added optional rounding of each block up to 5, 15, 30 or 60 minutes for billing (default 1 = no rounding); 40 min -> 45 at 15-minute steps checked"
+  ],
+  "drop": false
+ }
+}

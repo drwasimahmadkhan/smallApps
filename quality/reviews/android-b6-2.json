@@ -1,0 +1,164 @@
+{
+ "android/to-do-and-tasks": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand for 16 Dec 2026 with a 2-day reminder window: electricity (15 Dec) overdue 1 day, plumber due today, shoes (17 Dec) and bus tickets (18 Dec) in the window, token tax (31 Dec) 15 days away, fridge undated; 6 open, 2 high priority, 1 of 7 done. Same-day tasks sort high, normal, low. Honest limit: the framework cannot fire alarms or notifications, so 'reminders' are the overdue / due today / coming-up lists you see when you open the app; the note says so.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/checklists": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked the default 'Before leaving home' list: 8 items in 3 sections, ticks 1-2 and 4 give 3 of 8 = 37.5%, shown as 38%; Doors is the only complete section; next item 3. Switch off geyser. Reuse works by clearing the ticked numbers while the items stay saved. Ticks out of range, reversed ranges and words are refused with the item named.",
+  "fixed": [
+   "Tick ranges typed with spaces, like '4 - 6', were split apart and refused; spaces around the dash are now allowed"
+  ],
+  "drop": false
+ },
+ "android/habit-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked for 16 Dec 2026: Fajr marked 1-15 Dec with one miss on 4 Dec -> streak 11, best 11, 14/15 = 93%, today still to mark; Walk YY-YN then 6 Y -> streak 6, 9/10 = 90% (rest day not counted); No sugar last marked 12 Dec -> 3 unmarked days end the streak, best 6, 10/12 = 83% flagged below 85%. Marks past today, future start dates and letters other than Y, N, - are refused. Limit: you add one letter a day by hand; there is no tap-to-tick button.",
+  "fixed": [
+   "Review caught a wrong hand-worked best-streak expectation (YY-YNY is 3, not 4); the test now checks both 3 and 4 cases"
+  ],
+  "drop": false
+ },
+ "android/daily-planner": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked the default day: blocks total 30+60+300+60+180+60+60+30 = 780 min = 13 h; 05:30-23:00 is 1,050 min so 4 h 30 min free in four gaps (07:00-08:00, 17:00-17:30, 18:30-20:00, 21:00-22:30). At 15:10 the office block has 1 h 50 min left and Kids' homework at 17:30 is next. Overlapping blocks are flagged, not double counted (09:00-10:30 and 10:00-11:00 cover 2 h). Plans stay within one day; 24:00 is allowed only as an end time. The 'time now' box is filled when the app opens and does not tick by itself.",
+  "fixed": [
+   "Clock times were formatted with the phone's locale, which can print non-Latin digits; now always HH:MM with 0-9"
+  ],
+  "drop": false
+ },
+ "android/shopping-list": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked the default list: to buy 1,250 + 3x560 + 6x220 + 2x120 + 3x90 + 450 = Rs 5,210; bought 2x150 + 360 = Rs 660; whole list Rs 5,870, Rs 130 under a 6,000 budget (Rs 870 over a 5,000 one). Grouped by category with items to buy before bought ones; quantity, category and price are optional and missing prices are listed instead of counted as zero silently.",
+  "fixed": [
+   "Prices typed as 'Rs. 330' were refused; an Rs or Rs. prefix is now accepted"
+  ],
+  "drop": false
+ },
+ "android/goal-tracker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked for 16 Dec 2026: Umrah goal 1 Jul 2026 - 30 Jun 2027 is 364 days, 168 used = 46%, 2 of 5 milestones = 40%, within the 15-point margin -> On track, 196 days left. IELTS goal 1 Oct - 28 Feb is 150 days, 76 used = 51%, 1 of 3 = 33% -> Behind; on 5 Jan its 31 Dec milestone is reported overdue. Achieved and past-target goals are labelled. Limit: every milestone counts equally.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/study-timer": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 10-16 Dec: Maths 90+45+90 = 225 min, Chemistry 75+35 = 110, Physics 50+40 = 90, English 30; total 7 h 35 min, 65 min a day, 7-day streak; Maths 225 of 360 target min = 62.5% -> 63%; over 2 days the 6 h weekly target scales to 103 min. 23:30-01:00 counts as 90 min across midnight; future dates, zero minutes and more than 24 h on one day are refused. Honest limit: there is no running stopwatch in this framework; it is a subject-wise study log, and the note says so.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/contact-follow-up": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked for 16 Dec 2026: Usman last called 1 Oct, every 60 days -> 30 Nov, 16 days overdue and 76 days since the call; Bilal 12 Dec + 3 = 15 Dec and Ahmed's 15 Dec date both 1 day overdue; Phupho 20 Nov + 30 = 20 Dec in 4 days. Call-back dates before the last call and last-call dates after today are refused. Limit: no notification; you open the app to see who to call.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/packing-checklist": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked a 5-day cold trip for 2 with no washing: shirts 10, trousers 3x2 = 6, underwear 6x2 = 12, socks 10 ... base 48 pieces, cold-weather 15, own items 3 = 66 pieces on 19 lines; ticks 1-3 and 12 = 4 of 19 (21%). With washing, a 10-day trip packs clothes for 4 days. Quantities are a sensible starting point, not a rule.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/chore-rotation": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked weekly rotation from Mon 7 Dec for Ali, Sara, Hamza and 4 chores: 16 Dec is turn 1 (14-20 Dec), chore i goes to person (i+1) mod 3 -> dishes Sara, sweep Hamza, rubbish Ali, plants Sara; turn 2 Hamza, Ali, Sara, Hamza; change on Monday 21 Dec. Daily rotation, more people than chores and duplicate names checked.",
+  "fixed": [
+   "The note claimed some people do more over a cycle when chores do not divide evenly; in fact everyone does every chore once per cycle, so the note now says the work evens out and only one turn can be uneven",
+   "'1 weeks' for a single person"
+  ],
+  "drop": false
+ },
+ "android/class-timetable": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked Wednesday 16 Dec 2026 at 09:10: Chemistry (09:00-09:45, Lab 1) now, Computer at 09:45 next, 4 classes 08:00-10:30. Week: 5 assemblies x 15 + 14 periods x 45 = 705 min = 11 h 45 min in 19 periods; Maths 4 x 45 = 3 h. Day ranges like Mon-Fri, full day names and clashes (10:00-11:00 vs 10:30-11:15) checked.",
+  "fixed": [
+   "An unknown saved 'Show' value would have looked up day -1 and crashed; it now falls back to Today"
+  ],
+  "drop": false
+ },
+ "android/homework-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked for 16 Dec 2026: work left Urdu 2 (overdue), Physics 1.5 (tomorrow), Maths 2 x 50% = 1, English 3, Computer 6 x 75% = 4.5 = 12 h. Earliest-deadline pace: 2/1, 3.5/1, 4.5/2, 7.5/5, 12/20 -> 3.5 h a day until 17 Dec, so 2 h a day is 1.5 h short. Assumes work is finished the day before it is due; overdue and due-today work counts as today's.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/workout-log": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit: checked volume 4x6x80 + 3x8x60 + 3x10x50 = 4,860 kg, last time 4,725 -> +135 kg, Epley 1RM 80 x (1 + 6/30) = 96. 62.5 kg vs 60 kg for 3x5 gives +37.5 kg. Limit: one weight per exercise line; ramping sets need one line each. In lb: 3x10x45 + 3x12x25 = 2,250 lb, 1RM 45 x (1 + 10/30) = 60.",
+  "fixed": [
+   "A volume change that rounded to zero showed '-0 kg'; it now says 'Same volume', and the change is shown to 0.1 kg with the same minus sign as the table",
+   "Errors in the 'Last time' box said only 'Line 1', as if it were today's workout; messages now name the box",
+   "Added a kg / lb choice, since many gyms label weights in pounds",
+   "Est. 1RM was shown up to 12 reps although Epley is only reliable to about 10; now 10, and the note says so"
+  ],
+  "drop": false
+ },
+ "android/fuel-expense-log": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit: 810 km on 32 + 29 = 61 L = 13.3 km/L (7.5 L/100 km), last leg 390/29 = 13.4, spent 7,860 + 8,480 + 7,772 = Rs 24,112, cost per km (8,480 + 7,772)/810 = Rs 20.06 (full-tank method). With one price missing, spent counts the priced fills only (Rs 15,632) and says so.",
+  "fixed": [
+   "Dates going backwards while the odometer goes up (a typo in either) were accepted silently; now refused with a clear message",
+   "When some fills had no price, 'Total spent' quietly counted only the priced ones; the label now says so",
+   "Money now shows Rs",
+   "Added today's petrol price and km a month: cost per km at today's price 268 x 61 / 810 = Rs 20.18 and a monthly estimate (1,200 km = 90 L = Rs 24,219), useful as prices change every fortnight"
+  ],
+  "drop": false
+ },
+ "android/credit-card-due-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit: 107,000 of 300,000 = 35.7% -> 36%; Visa due 28 Dec, Mastercard 5 Jan 2027, minimums 2,250 + 3,100 = 5,350; due day 31 in February -> 28 Feb. Over-limit card: 110% used, 0 available, minimum 5,500.",
+  "fixed": [
+   "'Next due' pointed at the earliest card even when it owed nothing; it now shows the next card with a balance, or 'Nothing to pay'",
+   "A card due today showed 0 days; it now says Today",
+   "The 30% warning level was fixed in code; it is now an input (validated 1-100)"
+  ],
+  "drop": false
+ }
+}

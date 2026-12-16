@@ -81,7 +81,7 @@ def measure(idea):
 def main():
     ideas = [i for i in json.loads(read(R / "catalog/ideas.json"))["ideas"] if i["status"] == "built"]
     reviews = {}
-    for f in sorted((R / "quality/reviews").glob("*.json")):
+    for f in sorted((R / "quality/reviews").glob("*.json"), key=lambda f: ("-" in f.stem, f.name)):  # base files first, later batches and re-audits override
         reviews.update(json.loads(read(f)))
     out, bad = [], []
     for i in ideas:
