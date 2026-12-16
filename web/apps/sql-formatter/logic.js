@@ -9,7 +9,7 @@
   const KEYWORDS = new Set(('select from where and or not in is null as on join inner left right full outer cross natural group by order having limit offset fetch first next rows only union all intersect except minus distinct ' +
     'insert into values update set delete create table alter drop truncate index view primary key foreign references default unique check constraint add column rename to ' +
     'case when then else end between like ilike exists asc desc nulls last with recursive returning true false over partition window qualify using conflict do nothing ' +
-    'count sum avg min max coalesce nullif cast extract interval date time timestamp if replace begin commit rollback transaction grant revoke any some lateral top').split(' '));
+    'count sum avg min max coalesce nullif cast extract interval date time timestamp if replace begin commit rollback transaction grant revoke any some lateral top escape').split(' '));
   // Phrases that start a clause. Longest first so "LEFT OUTER JOIN" wins over "LEFT".
   const PHRASES = [
     ['block', 'SELECT DISTINCT'], ['block', 'SELECT'], ['block', 'FROM'], ['block', 'WHERE'], ['block', 'GROUP BY'], ['block', 'ORDER BY'], ['block', 'HAVING'], ['block', 'WINDOW'], ['block', 'QUALIFY'],
@@ -21,7 +21,7 @@
   ].map(([kind, p]) => ({ kind, words: p.split(' ') }));
 
   /** Split SQL into tokens, keeping strings, quoted names and comments whole. */
-  function tokenize(sql) {
+  function tokenize(sql, backslash) {
     const s = String(sql), out = [];
     let i = 0, space = false;
     const lineAt = at => s.slice(0, at).split('\n').length;
@@ -31,7 +31,14 @@
         const k = s.indexOf(q, j);
         if (k < 0) L.fail(`Line ${lineAt(st)}: this ${what} is never closed with ${q}.` + (q === "'" ? " A quote inside text is written twice: 'it''s'." : ''));
         if (q !== ']' && s[k + 1] === q) { j = k + 2; continue; }     // doubled quote = escaped
-        if (q === "'" && s[k - 1] === '\\' && s[k - 2] !== '\\' && /[eE]$/.test(s.slice(Math.max(0, st - 1), st))) { j = k + 1; continue; }
+        if (q === "'" && (backslash || /[eE]$/.test(s.slice(Math.max(0, st - 1), st)))) {
+          let n = 0; for (let b = k - 1; b > st && s[b] === '\\'; b--) n++;
+          if (n % 2 === 1) { j = k + 1; continue; }   // \' is an escaped quote (E'...' strings, MySQL)
+        }
+        if (q === '"' && backslash) {
+          let n = 0; for (let b = k - 1; b > st && s[b] === '\\'; b--) n++;
+          if (n % 2 === 1) { j = k + 1; continue; }
+        }
         return k + 1;
       }
     };
@@ -52,6 +59,7 @@
       else if (c === '`') { end = closeQuote('`', i, 'quoted name'); type = 'ident'; }
       else if (c === '[' ) { end = closeQuote(']', i, 'bracketed name'); type = 'ident'; }
       else if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(s[i + 1] || ''))) { const m = /^(0x[0-9a-f]+|(\d+\.?\d*|\.\d+)(e[-+]?\d+)?)/i.exec(s.slice(i)); end = i + m[0].length; type = 'number'; }
+      else if (/^[eEnNxXbB]'/.test(s.slice(i, i + 2))) { end = closeQuote("'", i + 1, 'text in quotes'); type = 'string'; }   // E'..', N'..', X'..', B'..' prefixes stay attached
       else if (/[\p{L}_@$#]/u.test(c) || (c === ':' && /[\p{L}_]/u.test(s[i + 1] || ''))) { let j = i + 1; while (j < s.length && /[\p{L}\p{N}_$#@]/u.test(s[j])) j++; end = j; type = 'word'; }
       else if (c === '?') { end = i + 1; type = 'word'; }
       else if (['<=', '>=', '<>', '!=', '||', '::', '->', ':=', '==', '<<', '>>', '!~', '~*'].includes(c2)) { end = i + (s.slice(i, i + 3) === '->>' ? 3 : 2); type = 'op'; }
@@ -70,8 +78,16 @@
     return out;
   }
 
+  /** Standard SQL quoting first; if that leaves a quote open, try MySQL-style backslash escapes. */
+  function tokenizeAny(sql) {
+    try { return { toks: tokenize(sql, false), backslash: false }; } catch (e) {
+      if (!/never closed with ['"]/.test(e.message)) throw e;
+      try { return { toks: tokenize(sql, true), backslash: true }; } catch (e2) { throw e; }
+    }
+  }
+
   function format(sql, o) {
-    const toks = tokenize(sql);
+    const { toks, backslash } = tokenizeAny(sql);
     const unit = o.indent === 'tab' ? '\t' : ' '.repeat(o.indent === '4' ? 4 : 2);
     const kcase = w => o.case === 'upper' ? w.toUpperCase() : o.case === 'lower' ? w.toLowerCase() : w;
     const lines = [];
@@ -165,7 +181,7 @@
     newline(0);
     if (sawContent) statements++;
     while (lines.length && lines[lines.length - 1] === '') lines.pop();
-    return { text: lines.join('\n') + '\n', statements, tokens: toks.length };
+    return { text: lines.join('\n') + '\n', statements, tokens: toks.length, backslash };
   }
 
   const spec = {
@@ -184,7 +200,7 @@
       return {
         items: [{ label: 'Statements', value: String(r.statements) }, { label: 'Lines', value: String(r.text.trimEnd().split('\n').length) }, { label: 'Tokens', value: String(r.tokens) }],
         text: r.text, filename: 'query.sql',
-        note: 'Only spaces, line breaks and keyword case change; every name, value and comment stays as written. Brackets and quotes are checked, but the query is not run or fully validated.'
+        note: (r.backslash ? 'Strings were read with MySQL-style backslash escapes (\\\' inside quotes). ' : '') + 'Only spaces, line breaks and keyword case change; every name, value and comment stays as written. Brackets and quotes are checked, but the query is not run or fully validated.'
       };
     }
   };

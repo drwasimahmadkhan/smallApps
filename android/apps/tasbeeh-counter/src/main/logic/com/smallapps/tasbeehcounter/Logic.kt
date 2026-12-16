@@ -80,13 +80,14 @@ fun buildSpec() = AppSpec(
     val log = parseLog(v["log"], today)
     val total = seq.sumOf { it.count }
     val (at, done) = position(seq, count)
-    fun on(d: LocalDate, name: String) = log.filter { it.date == d && it.name.equals(name, true) }.sumOf { it.count }
+    // Sums are Long: 5,000 log lines of up to 1,000,000 each would overflow an Int.
+    fun on(d: LocalDate, name: String): Long = log.filter { it.date == d && it.name.equals(name, true) }.sumOf { it.count.toLong() }
     fun met(d: LocalDate, t: Target) = on(d, t.name) >= t.count
     fun streak(ok: (LocalDate) -> Boolean): Int { var d = if (ok(today)) today else today.minusDays(1); var n = 0; while (ok(d)) { n++; d = d.minusDays(1) }; return n }
     val allMet = { d: LocalDate -> targets.all { met(d, it) } }
     val metToday = targets.count { met(today, it) }
     val allStreak = streak(allMet)
-    val week = log.filter { ChronoUnit.DAYS.between(it.date, today) in 0..6 }.sumOf { it.count }
+    val week = log.filter { ChronoUnit.DAYS.between(it.date, today) in 0..6 }.sumOf { it.count.toLong() }
     Output(
         items = listOf(
             "Now on" to if (at == seq.size) "Sitting complete" + (if (done > 0) " (+$done extra)" else "") else "${seq[at].name}, $done of ${seq[at].count} (${seq[at].count - done} to go)",

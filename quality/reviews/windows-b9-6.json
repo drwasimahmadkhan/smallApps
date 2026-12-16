@@ -1,0 +1,162 @@
+{
+ "windows/photo-collage-builder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 1000 px across, 3 cells, 10 px gaps -> 960 px of photo, cells (10,330),(340,660),(670,990); 100 px with 5 px gaps -> 26, 27, 27 px cells (5,31),(36,63),(68,95), last still ends 5 px from the edge; a 2:1 photo in a 500x500 cell with Fit -> 500x250 centred, black above and below. 'Auto' grid = ceil(sqrt(n)) columns; more photos than cells make collage 2, 3...; 16-bit PNGs and EXIF rotation handled. Limits: grid only (no free layout, no captions, no per-photo crop control), at most 36 cells per collage and 100 MP output.",
+  "fixed": [
+   "a second run picked up the collage.jpg made by the first run as one of the photos (the app's own outputs are now skipped)"
+  ],
+  "drop": false
+ },
+ "windows/certificate-generator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: A4 landscape = 297x210 mm = 841.89x595.28 pt, rendered at 200 dpi = 2339x1654 px; border 3.5% of height = 58 px in; '1. Ali  Khan' -> 'Ali Khan'; Excel date 45641 -> 15-12-2024; {Class} in the body filled per row. A 16:9 background is fitted without stretching: 2339/1.778 = 1316 px tall, 169 px white bands. Limits: pages are pictures with an invisible text layer (crisp at print size, but not editable); 2000 names per run; Urdu text is drawn with the fonts Windows has, and Pillow without libraqm does not join Urdu letters, so Urdu names should be checked on the first page.",
+  "fixed": [
+   "a long body text was silently cut off (now refused with 'Shorten it' before any file is written)",
+   "the name position could push the title off the page (limited to 45-60% and the layout is placed relative to the name)",
+   "a background design of another shape was stretched (now fitted with white bands)"
+  ],
+  "drop": false
+ },
+ "windows/id-card-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: CR80 card 85.6x54 mm at 300 dpi = 1011x638 px; landscape sheet 2 across x 5 down: 2x85.6+5 = 176.2 mm -> 16.9 mm side margins, 5x54+4x2 = 278 mm -> 9.5 mm top; card 10 at (107.5, 233.5) mm; portrait 3x3 with 20 and 16.1 mm margins. Photos matched by a Photo column (with or without extension, any case) or by ID; missing photos get a grey placeholder and are listed. Limits: front side only, no barcode/QR, one fixed layout (colour band, photo left, text right), A4 JPEG pages to print and cut.",
+  "fixed": [
+   "a long school name in portrait cards was cut to a few letters (now shrinks down to 40% first)",
+   "five or more fields ran into the footer (line sizes now scale to fit)",
+   "test referred to a sheet column that did not exist"
+  ],
+  "drop": false
+ },
+ "windows/label-printer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: L7160 is 3x7 labels of 63.5x38.1 mm with 2.54 mm gaps: 3x63.5+2x2.54 = 195.58 mm -> 7.21 mm side margin, 7x38.1 = 266.7 mm -> 15.15 mm top; label 5 at (73.25, 53.25) mm. Starting at label 19 with 25 addresses -> 3 on page 1, 21 on page 2, 1 on page 3. Avery 5160 on Letter uses 3/16 in and 1/2 in margins. Long lines wrap first, then shrink to 5 pt, and only then get '…'. Limits: presets are the common Avery/A4 sheets plus a custom size; printer scaling must be set to 100% (the app says so); no barcodes.",
+  "fixed": [
+   "one long first line made every line of that label tiny (now wraps before shrinking)"
+  ],
+  "drop": false
+ },
+ "windows/report-card-generator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: Ali 80+45+30 = 155/300 = 51.67% grade C but Fail (Urdu 30 < 33% of 100); Sara 252/300 = 84.00% A1 and Hina 252 share 1st, next is 3rd; Bilal absent in one subject: 70+0+60 = 130/300 = 43.33% D, Fail; class average 65.75%. Percent rounds half up (Decimal). Subject totals can differ ('100, Urdu 75'); grade scale editable. Limits: one exam per run (no term-wise totals), up to 15 subjects, cards are A4 picture pages; a blank mark is refused rather than guessed.",
+  "fixed": [
+   "a roll-number or serial-number column was taken as a subject's marks when subjects were left blank (student-detail columns are never auto-picked now)",
+   "tests reused one CSV file name between cases and put a number in the name column"
+  ],
+  "drop": false
+ },
+ "windows/e-book-converter-txt-to-epub": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: sample text with 'CHAPTER I', 'Chapter 2' and '# Epilogue' -> 4 chapters (opening lines kept); 'But the chapter of life is long.' is a sentence, not a heading; CHAPTER I's wrapped lines join into paragraphs of 12 and 4 words ('&' not counted) = 16 words. EPUB has mimetype first and stored, OPF, nav.xhtml and toc.ncx; every page parses as XML and pandoc opens the book. Urdu/Arabic books get dir=rtl. Limits: plain text only (no bold/italic or images inside), chapters found by headings or split every 200k characters; old encodings guessed (cp1256 for Urdu/Arabic, else cp1252).",
+  "fixed": [
+   "one short chapter without blank lines was joined differently from the rest (paragraph style now decided once per book)",
+   "a single heading in the file was ignored",
+   "'Section 3 of the act' lines were taken as chapter headings",
+   "word count included lone symbols",
+   "binary files were read as text (NUL check)"
+  ],
+  "drop": false
+ },
+ "windows/document-template-filler": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: a template with 'Dear {{Na'+'me}},' split over runs as Word does, '{{class}}' in any case, and {{Name}} in the header, filled from a 2-row sheet -> 2 files with 5 replacements each; the name goes into the first run (keeps its formatting), '&' is escaped, and the XML outside the text pieces is byte-identical to the template. Opened the output in LibreOffice to confirm. Four placeholder styles ({{ }}, << >>, « », [ ]). Limits: .docx only (no .doc or PDF output), one file per row, placeholders inside fields, charts or text effects are not filled; images cannot be inserted.",
+  "fixed": [
+   "control characters pasted into a value (e.g. a vertical tab from Excel) made a .docx Word calls corrupt (now dropped)",
+   "the test's document builder did not XML-escape its text"
+  ],
+  "drop": false
+ },
+ "windows/find-and-replace-in-documents": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 'ABC Traders' -> 'XYZ & Sons' whole words, any case: a.docx has it in the body, as 'abc traders', and in the header = 3; b.docx's 'ABCD Traders' is not a whole word = 0, so only a.docx is saved; 'Cli'+'ent' across runs is found. Pairs 'A => B' and 'B => C' run in one pass (A becomes B, old B becomes C, no chain). Whole-word 'Rs.' still matches 'Rs.500'. Preview / copies in a new folder / in place with .bak backups; Word lock files and junctions skipped. Limits: .docx only; text inside text boxes in headers and tracked changes is replaced as plain text; formatting of a match is that of its first run.",
+  "fixed": [
+   "whole-word mode never matched find text ending in punctuation such as 'Rs.'",
+   "control characters in the replacement could make a .docx Word calls corrupt (now dropped)"
+  ],
+  "drop": false
+ },
+ "windows/bulk-document-renamer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: scan0001.docx with title property 'Annual Budget 2025: Draft' -> 'Annual Budget 2025 - Draft.docx' (':' not allowed); Doc1.docx whose Heading 1 is 'Leave Application' -> 'Leave Application.docx' (heading beats first line); file.pdf titled 'Microsoft Word - rent agreement' -> 'rent agreement.pdf'; untitled.pdf -> first line 'Electricity Bill March'. a.txt and b.txt swap names safely; a file with no title keeps its name and nothing may take it; log + Undo restore. Limits: .docx, .pdf, .txt, .md only; scanned PDFs without text keep their names; titles are only as good as what is in the file.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/contract-clause-finder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: lease.docx with 'termin'+'ate' split over runs in clause 12.3, 'laws of' in 13 and 'rent' (but not 'fee' inside 'coffee') -> Termination, Governing law, Payment rows with clause numbers; scan.pdf page 1 'Clause 5' -> Termination; overview marks lease.docx missing Arbitration and counts 3 documents missing a clause type. 'terminat*' finds terminate/termination/Terminated but not 'determination'. Limits: key-word search, not legal reading: it shows where clauses likely are, cannot judge what they say, and misses clauses worded without any key word; scanned PDFs without text are reported as unreadable.",
+  "fixed": [
+   "key words needed every word form listed (added a trailing * wildcard, used in the default list)",
+   "test expectation for numbered PDF clause headings corrected"
+  ],
+  "drop": false
+ },
+ "windows/file-lister-to-csv": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited. Checked by hand: a.txt 1536 bytes -> Size (KB) 1.5 and its modified time as 'YYYY-MM-DD HH:MM:SS'; Photos/b.JPG -> extension 'jpg', folder 'Photos', 2.0 KB; total 1536 + 2048 + 10 + 100 = 3694 bytes = 3.6 KB; '=SUM(A1).csv' is written as text ('=SUM(A1).csv with an apostrophe) so Excel never runs it; UTF-8 BOM so the Urdu name shows in Excel; a second run saves 'file list (2).csv' and keeps the first. Junctions: scandir/os.walk walk into them, and DirEntry.is_junction only exists from Python 3.12, so a folder loop on older Python could run forever; now the reparse tag is checked too. Limits: Created is blank where the system keeps no creation date; names starting with = + - @ show a leading apostrophe; an earlier 'file list.csv' in the folder is listed like any other file.",
+  "fixed": [
+   "junctions were only skipped on Python 3.12+ (DirEntry.is_junction); now also detected by the reparse tag 0xA0000003",
+   "added a test that a folder link pointing back up is not walked, and that a junction-tagged folder is recognised"
+  ],
+  "drop": false
+ },
+ "windows/recent-files-finder": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited. Checked by hand with a fixed 'now': report.docx 1 hour old and work/budget.xlsx 3 days old are in the last 7 days; edge.txt at 7 days + 1 second and old.pdf at 10 days are not; camera.jpg dated 2 days in the future is listed first with a warning; 0.5 days = 12 hours keeps only report.docx (and the future file); 9 bytes total = 1 + 5 + 3. 'Newest change' now shows report.docx's time, not the wrong future date. Junction loops could hang on Python before 3.12; fixed with the reparse-tag check. Limits: uses the modified date (a file copied in keeps its old date); hidden and system folders are skipped unless the box is unticked, and the note says how many.",
+  "fixed": [
+   "junctions were only skipped on Python 3.12+; now also detected by the reparse tag",
+   "any folder called 'windows' or 'programdata' anywhere was skipped, e.g. a project's windows folder; now only C:\\Windows-style folders straight under a drive",
+   "skipped hidden/system folders were not mentioned; the note now gives the count",
+   "'Newest change' showed a file's wrong future date instead of the newest real change"
+  ],
+  "drop": false
+ },
+ "windows/bulk-file-renamer": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited. Checked by hand: 'ali's cv.DOCX' and '{date} notes.txt' with template '{n:2} - {name}', start 9, title case -> '09 - Ali's Cv.DOCX' and '10 - {Date} Notes.txt' (the braces in the old name stay text); a.jpg, b.JPG with holiday-{n:3} -> holiday-001.jpg, holiday-002.JPG; 1.txt and 2.txt swap and undo restores their contents; two files to one name, an existing name, CON, '?' and 300-character names are all flagged before anything moves. Junctions: it lists only files directly in the chosen folder, so it never walks into one. Limits: one folder at a time (no subfolders); undo covers only the last run; regex replace uses Python syntax.",
+  "fixed": [
+   "a file whose own name contained {date}, {ext} or {n} had those words replaced too (tokens now filled in one pass)",
+   "title case turned \"ali's\" into \"Ali'S\"",
+   "an edited undo log could move files from outside the folder in (log names must now be plain names)",
+   "a failure to save the undo log after renaming crashed instead of saying the files were renamed"
+  ],
+  "drop": false
+ }
+}

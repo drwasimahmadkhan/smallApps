@@ -44,3 +44,18 @@ test('refuses bad input with friendly messages', () => {
   assert.throws(() => parseDirection('sideways'), /angle like 90/);
   assert.throws(() => parseColor('rgb(300, 0, 0)', 'c'), /out of range/);
 });
+test('re-audit: every CSS colour name works, and object keys are not colours', () => {
+  assert.equal(cssColor(parseColor('rebeccapurple', 'c')), '#663399');
+  assert.equal(cssColor(parseColor('DarkGreen', 'c')), '#006400');
+  assert.equal(cssColor(parseColor('lightgoldenrodyellow', 'c')), '#fafad2');
+  assert.throws(() => parseColor('constructor', 'c'), /not a colour/);
+  assert.throws(() => parseColor('toString', 'c'), /not a colour/);
+  assert.throws(() => parseDirection('constructor'), /angle like 90/);
+});
+test('re-audit: repeating gradients repeat the colour probe; px positions get a clear message', () => {
+  // red 0% -> blue 20% repeating: 50% is 10% into the third repeat, halfway red->blue = #800080 (not blue)
+  const r = spec.compute({ direction: '90deg', stops: 'red 0%\nblue 20%', kind: 'repeating', probe: '50', fallback: true });
+  assert.equal(r.items[0].value, '#800080');
+  assert.equal(spec.compute({ direction: '90deg', stops: 'red 0%\nblue 20%', kind: 'repeating', probe: '45', fallback: false }).items[0].value, '#bf0040');
+  assert.throws(() => parseStops('red 10px\nblue'), /give the position in %/);
+});

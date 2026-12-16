@@ -53,6 +53,16 @@ class LogicTest {
         assertTrue(makeQuiz("Addition", 2, 10, 1).all { it.a in 100..999 && it.b in 100..999 })
     }
 
+    @Test fun timeWithoutAnswersAndOneAnswer() {
+        // A time typed before any answer must not claim it needs a time.
+        assertEquals("Type your answers to see your speed", run(mapOf("time" to "0:30")).items[2].second)
+        // One answer in 7 s: 7 s each, 1 s over a 6 s target; the clock part is 0:07 for 1 answer.
+        val first = run().text!!.lines()[0].substringAfter(". ").removeSuffix(" = ?")
+        val o = run(mapOf("answers" to "${solve(first)}", "time" to "7"))
+        assertEquals("7 s (0:07 for 1 answer)", o.items[2].second); assertEquals("1 s slower than your target", o.items[3].second)
+        assertEquals("1 of 1 right (100%)", o.items[0].second)
+    }
+
     @Test fun bad() {
         assertThrows(InputError::class.java) { run(mapOf("answers" to "1,2,3,4,5,6,7,8,9,10,11")) }
         assertThrows(InputError::class.java) { run(mapOf("answers" to "12, abc")) }

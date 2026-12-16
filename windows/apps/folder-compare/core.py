@@ -20,6 +20,16 @@ def _key(rel: str) -> str:
     return rel.replace("\\", "/").casefold()
 
 
+def is_link(path: str, st: os.stat_result | None = None) -> bool:
+    """A symlink or a Windows junction, from the reparse tag (DirEntry.is_junction() only exists from Python 3.12)."""
+    try:
+        if st is None or (getattr(st, "st_file_attributes", 0) & 0x400 and not getattr(st, "st_reparse_tag", 0)):
+            st = os.lstat(path)
+    except OSError:
+        return True
+    return stat_mod.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT
+
+
 def scan(root: Path, recursive: bool = True) -> tuple[dict[str, tuple[str, int, float]], dict[str, str], int]:
     """({key: (relative path, size, mtime)} of regular files, {key: relative path} of sub-folders, unreadable count).
 
@@ -42,7 +52,7 @@ def scan(root: Path, recursive: bool = True) -> tuple[dict[str, tuple[str, int, 
                 errors += 1
                 continue
             rel = os.path.relpath(e.path, root).replace("\\", "/")
-            if e.is_symlink() or getattr(e, "is_junction", lambda: False)():
+            if is_link(e.path, st):
                 continue
             if stat_mod.S_ISDIR(st.st_mode):
                 dirs.setdefault(_key(rel), rel)

@@ -87,3 +87,28 @@ def test_bad_inputs_are_refused(tmp_path):
         app.compute(base(tmp_path / "missing"))
     with pytest.raises(InputError, match="not a file type"):
         app.compute(base(tmp_path, types="t?t"))
+
+
+def test_junctions_and_links_not_searched(tmp_path):
+    import stat
+    from types import SimpleNamespace
+    assert core.is_link("j", SimpleNamespace(st_mode=stat.S_IFDIR, st_reparse_tag=0xA0000003))   # a junction
+    assert not core.is_link("d", SimpleNamespace(st_mode=stat.S_IFDIR, st_reparse_tag=0))
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "secret.txt").write_text("invoice outside", encoding="utf-8")
+    root = tmp_path / "root"
+    root.mkdir()
+    (root / "a.txt").write_text("invoice inside", encoding="utf-8")
+    try:
+        (root / "link").symlink_to(outside, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("this system does not allow symbolic links")
+    r = app.compute(base(root))
+    assert [row[0] for row in r.rows] == ["a.txt"]
+
+
+def test_utf8_file_with_one_damaged_byte_keeps_urdu():
+    data = "قیمت invoice".encode("utf-8") + b"\xff" + " ok".encode()
+    assert core.decode(data).startswith("قیمت invoice")
+    assert core.decode("Café".encode("cp1252")) == "Café"        # old ANSI text still read as Windows-1252

@@ -44,6 +44,16 @@ class LogicTest {
         assertEquals(listOf(1, 3), parseIntervals("1 3"))
     }
 
+    @Test fun studiedAheadAndFewerBoxes() {
+        // #3 is in the top box (5) and not due until 21 Dec; marking it right today keeps it in box 5 and the next review is 16 + 16 days = 1 Jan 2027.
+        val o = run(mapOf("right" to "3", "show" to "true"))
+        assertEquals(listOf("3", "H2O is", "Water", "5", "2027-01-01", "Right, now box 5"), o.rows[2])
+        assertEquals("1 of 1 right (100%)", o.items[1].second)
+        // With only 3 boxes, card 3 (saved in box 5) is refused with a clear message rather than crashing.
+        val e = assertThrows(InputError::class.java) { run(mapOf("intervals" to "1, 3, 7")) }
+        assertEquals("The box of card 3 must be at most 3.", e.message)
+    }
+
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseDeck("", 5, today) }
         assertThrows(InputError::class.java) { parseDeck("Just a question", 5, today) }

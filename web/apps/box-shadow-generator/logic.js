@@ -27,8 +27,8 @@
     if (parts.length !== 3 && parts.length !== 4) bad();
     const numPart = (x, max, pctScale) => {
       const isPct = x.endsWith('%');
-      const n = Number(isPct ? x.slice(0, -1) : x.replace(/deg$/, ''));
-      if (!/^[-+]?(\d+\.?\d*|\.\d+)(%|deg)?$/.test(x) || !Number.isFinite(n)) bad();
+      const n = Number(isPct ? x.slice(0, -1) : x);
+      if (!/^[-+]?(\d+\.?\d*|\.\d+)%?$/.test(x) || !Number.isFinite(n)) bad();
       const val = isPct ? n / 100 * pctScale : n;
       if (val < 0 || val > max) L.fail(`${label}: "${x}" is out of range.`);
       return val;
@@ -66,7 +66,8 @@
     (rows || []).forEach((r, i) => {
       const vals = ['x', 'y', 'blur', 'spread', 'color', 'opacity'].map(k => String(r[k] === undefined ? '' : r[k]).trim());
       if (vals.every(s => s === '')) return;
-      const n = (k, label, o) => { const s = String(r[k] === undefined ? '' : r[k]).trim(); return s === '' ? 0 : plainNum(s, `Layer ${i + 1} ${label}`, Object.assign({ min: -lim, max: lim }, o)); };
+      // "4px" is accepted when px is the chosen unit; any other unit is refused rather than silently converted.
+      const n = (k, label, o) => { const s = String(r[k] === undefined ? '' : r[k]).trim().replace(new RegExp('(\\d)' + unit + '$'), '$1'); return s === '' ? 0 : plainNum(s, `Layer ${i + 1} ${label}`, Object.assign({ min: -lim, max: lim }, o)); };
       const layer = { x: n('x', 'X offset'), y: n('y', 'Y offset'), blur: n('blur', 'blur', { min: 0 }), spread: n('spread', 'spread'), inset: r.inset === 'yes' };
       const c = parseColor(String(r.color || '').trim() || '#000000', `Layer ${i + 1} colour`);
       const opRaw = String(r.opacity === undefined ? '' : r.opacity).trim();

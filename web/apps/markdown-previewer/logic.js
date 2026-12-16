@@ -267,29 +267,63 @@
   function toPlainText(html) {
     const decode = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n))
       .replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&copy;/g, '©').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
-    let out = '', headStart = -1, inPre = false;
-    const lists = [];
+    let headStart = -1, inPre = false;
+    const lists = [], links = [], quotes = [];
+    // The text is built as a list of pieces so long documents stay fast: looking at or trimming the
+    // end of one growing string would copy the whole text again for every list item.
+    const parts = [];
+    const add = t => { if (t) parts.push(t); };
+    const mark = () => parts.length;
+    const since = i => parts.slice(i).join('');
+    const nlCount = () => {
+      let n = 0;
+      for (let k = parts.length - 1; k >= 0; k--) { const t = parts[k]; let j = t.length - 1; while (j >= 0 && t[j] === '\n') { n++; j--; } if (j >= 0) break; }
+      return n;
+    };
+    const endWith = nl => {
+      while (parts.length) { const t = parts[parts.length - 1].replace(/\n+$/, ''); if (t) { parts[parts.length - 1] = t; break; } parts.pop(); }
+      add(nl);
+    };
     for (const part of html.split(/(<[^>]+>)/)) {
       if (!part) continue;
-      if (part[0] !== '<') { if (!inPre && !part.trim()) continue; if (!inPre && lists.length && out.endsWith('\n')) out += '   '.repeat(lists.length); out += decode(inPre ? part : part.replace(/\n+$/, '').replace(/\n/g, lists.length ? '\n' + '   '.repeat(lists.length) : '\n')); continue; }
+      if (part[0] !== '<') { if (!inPre && !part.trim()) continue; if (!inPre && lists.length && nlCount() > 0) add('   '.repeat(lists.length)); add(decode(inPre ? part : part.replace(/\n+$/, '').replace(/\n/g, lists.length ? '\n' + '   '.repeat(lists.length) : '\n'))); continue; }
       const tag = /^<\/?([a-z0-9]+)/i.exec(part)[1].toLowerCase(), close = part[1] === '/';
       if (tag === 'ul' || tag === 'ol') {
-        if (close) { lists.pop(); if (!lists.length) out = out.replace(/\n*$/, '\n\n'); }
+        if (close) { lists.pop(); if (!lists.length) endWith('\n\n'); }
         else { const st = /start="(\d+)"/.exec(part); lists.push({ ordered: tag === 'ol', n: st ? +st[1] : 1 }); }
       } else if (tag === 'li' && !close) {
         const l = lists[lists.length - 1];
-        out = out.replace(/\n*$/, m => m.length >= 2 ? m : '\n') + '   '.repeat(lists.length - 1) + (l && l.ordered ? (l.n++) + '. ' : '• ');
-      } else if (tag === 'input') out += /checked/.test(part) ? '[x]' : '[ ]';
+        if (nlCount() < 2) endWith('\n');
+        add('   '.repeat(lists.length - 1) + (l && l.ordered ? (l.n++) + '. ' : '• '));
+      } else if (tag === 'input') add(/checked/.test(part) ? '[x]' : '[ ]');
+      else if (tag === 'a') {
+        if (!close) { const hr = /href="([^"]*)"/.exec(part); links.push({ href: hr ? decode(hr[1]) : '', start: mark() }); }
+        else {
+          const l = links.pop();
+          const shown = l ? since(l.start).trim() : '';
+          if (l && l.href && l.href !== '#' && shown !== l.href && 'mailto:' + shown !== l.href && 'http://' + shown !== l.href) add(' (' + l.href + ')');
+        }
+      } else if (tag === 'img') {
+        const alt = /alt="([^"]*)"/.exec(part);
+        add('[image' + (alt && alt[1] ? ': ' + decode(alt[1]) : '') + ']');
+      } else if (tag === 'blockquote') {
+        if (!close) quotes.push(mark());
+        else {
+          const body = parts.splice(quotes.pop()).join('').replace(/\n+$/, '');
+          add(body.split('\n').map(l => (l.trim() ? l.replace(/^( *)/, '$1> ') : '>')).join('\n') + '\n\n');
+        }
+      }
       else if (/^h[1-6]$/.test(tag)) {
-        if (!close) headStart = out.length;
-        else { const t = out.slice(headStart); out += tag === 'h1' || tag === 'h2' ? '\n' + (tag === 'h1' ? '=' : '-').repeat(Math.max(3, [...t].length)) : ''; out += '\n\n'; }
-      } else if (tag === 'br') out += '\n' + '   '.repeat(lists.length);
-      else if (tag === 'hr') out += '———\n\n';
-      else if (tag === 'pre') { inPre = !close; if (close) out = out.replace(/\n*$/, '\n\n'); }
-      else if ((tag === 'p' || tag === 'blockquote' || tag === 'table') && close) out = out.replace(/\n*$/, lists.length ? '\n' : '\n\n');
-      else if ((tag === 'td' || tag === 'th') && close) out += ' | ';
-      else if (tag === 'tr' && close) out = out.replace(/ \| $/, '') + '\n';
+        if (!close) headStart = mark();
+        else { const t = since(headStart); add(tag === 'h1' || tag === 'h2' ? '\n' + (tag === 'h1' ? '=' : '-').repeat(Math.max(3, [...t].length)) : ''); add('\n\n'); }
+      } else if (tag === 'br') add('\n' + '   '.repeat(lists.length));
+      else if (tag === 'hr') add('———\n\n');
+      else if (tag === 'pre') { inPre = !close; if (close) endWith('\n\n'); }
+      else if ((tag === 'p' || tag === 'table') && close) endWith(lists.length ? '\n' : '\n\n');
+      else if ((tag === 'td' || tag === 'th') && close) add(' | ');
+      else if (tag === 'tr' && close) { if (parts[parts.length - 1] === ' | ') parts.pop(); add('\n'); }
     }
+    const out = parts.join('');
     return out.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
   }
 
@@ -306,7 +340,9 @@
       if (md.length > 2000000) L.fail('The text is too long (over 2,000,000 characters).');
       if (!['html', 'page', 'text'].includes(v.output)) L.fail('Choose what to show.');
       const r = toHtml(md, { ids: !!v.ids });
-      const words = (md.replace(/```[\s\S]*?```/g, ' ').match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu) || []).length;
+      // Count the words a reader sees: not URLs, link titles, Markdown syntax or code blocks.
+      const seen = r.html.replace(/<pre>[\s\S]*?<\/pre>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&(?:[a-z]+|#\d+|#x[0-9a-f]+);/gi, ' ');
+      const words = (seen.match(/[\p{L}\p{N}]+(?:[.,'’][\p{L}\p{N}]+)*/gu) || []).length;
       const title = r.headings.length ? r.headings[0].inner.replace(/<[^>]+>/g, '') : 'Document';
       let text = r.html, filename = 'snippet.html';
       if (v.output === 'page') { text = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + title + '</title>\n<style>body{font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.6}pre{background:#f4f4f4;padding:1rem;overflow:auto}table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:.3rem .6rem}blockquote{border-left:4px solid #ccc;margin:0;padding-left:1rem;color:#555}</style>\n</head>\n<body>\n' + r.html + '</body>\n</html>\n'; filename = 'page.html'; }

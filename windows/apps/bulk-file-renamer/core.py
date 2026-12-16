@@ -13,6 +13,7 @@ INVALID = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 RESERVED = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}
 
 
+TOKEN = re.compile(r"\{(n)(?::(\d{1,3}))?\}|\{(name|date|ext)\}")
 LOG = "rename-log.csv"
 MAX_NAME = 255
 
@@ -43,21 +44,27 @@ def new_name(path: Path, index: int, template: str, find: str, replace: str, cas
             stem = stem.replace(find, replace)
     mdate = datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d")
 
-    def counter(m: re.Match) -> str:
-        width = int(m.group(1)) if m.group(1) else 0
-        return str(index).zfill(width)
+    def token(m: re.Match) -> str:
+        if m.group(1) == "n":
+            return str(index).zfill(int(m.group(2)) if m.group(2) else 0)
+        return {"name": stem, "date": mdate, "ext": ext.lstrip(".")}[m.group(3)]
 
-    out = re.sub(r"\{n(?::(\d+))?\}", counter, template or "{name}")
-    out = out.replace("{name}", stem).replace("{date}", mdate).replace("{ext}", ext.lstrip("."))
+    # one pass over the template, so a name that itself contains "{date}" or "{n}" is copied as it is
+    out = TOKEN.sub(token, template or "{name}")
     if case == "lower":
         out = out.lower()
     elif case == "upper":
         out = out.upper()
     elif case == "title":
-        out = out.title()
+        out = title_case(out)
     if "{ext}" not in (template or ""):
         out += ext.lower() if case == "lower" else ext
     return out.strip()
+
+
+def title_case(text: str) -> str:
+    """Capital letter at the start of each word. str.title() would make "ali's cv" into "Ali'S Cv"."""
+    return re.sub(r"(?<![\w'’])\w", lambda m: m.group().upper(), text.lower())
 
 
 def check_name(name: str) -> str | None:
@@ -127,11 +134,14 @@ def apply(rows: list[tuple[Path, str, str]], log_path: Path | None = None) -> in
                 pass
         fail(f"Renaming stopped ({e.strerror or e}); all files were put back under their old names.")
     if log_path and temps:
-        with open(log_path, "w", newline="", encoding="utf-8") as f:
-            w = csv.writer(f)
-            w.writerow(["old", "new"])
-            for _, final, old in temps:
-                w.writerow([old.name, final.name])
+        try:
+            with open(log_path, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(["old", "new"])
+                for _, final, old in temps:
+                    w.writerow([old.name, final.name])
+        except OSError as e:
+            fail(f"The {len(temps)} files were renamed, but the undo log could not be saved ({e.strerror or e}).")
     return len(temps)
 
 
@@ -143,6 +153,8 @@ def undo(folder: Path, log_path: Path) -> int:
         fail(f"{log_path.name} is not a rename log from this app.")
     rows = []
     for old, new in pairs:
+        if check_name(new) or check_name(old):  # an edited log must not move files in or out of the folder
+            fail(f"{log_path.name} has a name that is not a plain file name, so nothing was undone.")
         if (folder / new).is_file():
             rows.append((folder / new, old, check_name(old) or ""))
     return apply(rows)

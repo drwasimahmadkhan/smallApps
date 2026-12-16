@@ -7,9 +7,9 @@ test('text to Morse (ITU table): SOS, HELP and punctuation', () => {
   assert.equal(app.encode('SOS').out, '... --- ...');
   assert.equal(app.encode('Help me').out, '.... . .-.. .--. / -- .');
   assert.equal(app.encode('73!').out, '--... ...-- -.-.--');
-  const e = app.encode('café');
-  assert.equal(e.out, '-.-. .- ..-.');
-  assert.deepEqual(e.skipped, ['É']);
+  const e = app.encode('café ñ');
+  assert.equal(e.out, '-.-. .- ..-. ..-..'); // ITU accented E is ..-..
+  assert.deepEqual(e.skipped, ['Ñ']);
 });
 
 test('Morse to text with / , | or double spaces between words and • – symbols', () => {
@@ -48,4 +48,15 @@ test('refuses bad input with a friendly message', () => {
   assert.throws(() => app.spec.compute({ ...form, wpm: 'fast' }), /valid number for Speed/);
   assert.throws(() => app.spec.compute({ ...form, wpm: '100' }), /at most 60/);
   assert.throws(() => app.spec.compute({ ...form, freq: '50' }), /at least 200/);
+});
+
+test('times near a whole minute round correctly', () => {
+  assert.equal(app.seconds(1.62), '1.6 s');
+  assert.equal(app.seconds(59.96), '1 min 0 s');
+  assert.equal(app.seconds(119.76), '2 min 0 s'); // was shown as "1 min 60 s"
+  assert.equal(app.seconds(125.4), '2 min 5 s');
+  // PARIS PARIS ... 25 words at 5 WPM: 25 x 50 - 7 units = 1,243 units x 240 ms = 298.3 s
+  const r = app.spec.compute({ ...form, text: Array(25).fill('PARIS').join(' '), wpm: '5' });
+  assert.equal(r.items[2].value, '4 min 58 s');
+  assert.equal(app.decode('..-..').out, 'É');
 });

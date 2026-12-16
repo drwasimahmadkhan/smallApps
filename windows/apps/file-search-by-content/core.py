@@ -56,7 +56,24 @@ def decode(data: bytes) -> str | None:
     try:
         return data.decode("utf-8")
     except UnicodeDecodeError:
-        return data.decode("cp1252", errors="replace")
+        pass
+    # Not clean UTF-8. Old ANSI (Windows-1252) text almost never forms valid multi-byte UTF-8 letters, so if
+    # some are there this is a UTF-8 file with a few damaged bytes: keep its Urdu/accented text readable.
+    loose = data.decode("utf-8", errors="replace")
+    if any(ord(ch) > 0x7F and ch != "\ufffd" for ch in loose):
+        return loose
+    return data.decode("cp1252", errors="replace")
+
+
+def is_link(path: str, st: os.stat_result | None = None) -> bool:
+    """A symlink or a Windows junction. DirEntry.is_symlink() is False for a junction, so checking only that
+    walked into junctions: files outside the folder were searched, and a junction loop repeated forever."""
+    try:
+        if st is None or (getattr(st, "st_file_attributes", 0) & 0x400 and not getattr(st, "st_reparse_tag", 0)):
+            st = os.lstat(path)
+    except OSError:
+        return True
+    return stat_mod.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT
 
 
 def walk(folder: Path, recursive: bool):
@@ -76,7 +93,7 @@ def walk(folder: Path, recursive: bool):
                 yield None
                 continue
             if stat_mod.S_ISDIR(st.st_mode):
-                if recursive and not e.is_symlink() and e.name.lower() not in SKIP_DIRS:
+                if recursive and not is_link(e.path, st) and e.name.lower() not in SKIP_DIRS:
                     subdirs.append(Path(e.path))
             elif stat_mod.S_ISREG(st.st_mode):
                 yield Path(e.path), st.st_size

@@ -40,3 +40,13 @@ test('refuses bad input with a friendly message', () => {
   assert.throws(() => app.spec.compute({ ...defaults, people: [{ role: 'Dev', count: '1', pay: '10', per: 'week' }] }), /hour, month or year/);
   assert.throws(() => app.spec.compute({ ...defaults, hours: '0' }), /at least 1/);
 });
+
+test('live running cost: 11,000 an hour, started 10:00, now 10:12:30 = 12.5 minutes = 2,291.67', () => {
+  const r = app.spec.compute({ ...defaults, started: '10:00', nowSeconds: 10 * 3600 + 12 * 60 + 30 });
+  assert.equal(r.items[0].label, 'Cost so far (12:30 elapsed)');
+  assert.equal(r.items[0].value, '2,291.67'); // 183.333 x 12.5
+  assert.equal(r.items[1].value, '8,250.00'); // the planned meeting cost follows
+  assert.equal(app.elapsedSeconds(23 * 60 + 50, 10 * 60), 20 * 60); // started 23:50, now 00:10
+  assert.throws(() => app.spec.compute({ ...defaults, started: '11:00', nowSeconds: 10 * 3600 }), /later than the time now/);
+  assert.throws(() => app.spec.compute({ ...defaults, started: '9.30', nowSeconds: 10 * 3600 }), /like 14:30/);
+});

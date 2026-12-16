@@ -47,3 +47,16 @@ test('refuses empty input and unknown output', () => {
   assert.throws(() => spec.compute({ md: '  \n ', output: 'html', ids: true }), /Write or paste some Markdown/);
   assert.throws(() => spec.compute({ md: '# a', output: 'pdf', ids: true }), /Choose what to show/);
 });
+test('re-audit: reading view keeps link targets, image alt text and quote markers', () => {
+  assert.equal(toPlainText(h('See [the map](https://example.com/map) and ![logo](l.png)')), 'See the map (https://example.com/map) and [image: logo]\n');
+  assert.equal(toPlainText(h('Bare https://example.com/x stays once')), 'Bare https://example.com/x stays once\n');
+  assert.equal(toPlainText(h('> quoted\n> line\n\nafter')), '> quoted\n> line\n\nafter\n');
+});
+test('re-audit: word count is what a reader sees (no URLs, titles or markup)', () => {
+  // "See the weather or call 1122" = 6 words; the URL and its title are not counted; 45,000 is one word
+  assert.equal(spec.compute({ md: 'See [the weather](https://example.com/weather "Forecast") or `call 1122`', output: 'html', ids: false }).items[0].value, '6');
+  assert.equal(spec.compute({ md: 'Budget Rs 45,000.\n\n```\nnot counted here\n```', output: 'html', ids: false }).items[0].value, '3');
+  // the default trip plan, counted by hand: 3 + 8 + 2 + 12 + 7 + 7 + 9 = 48 words
+  const d = Object.fromEntries(spec.inputs.map(i => [i.id, i.value]));
+  assert.equal(spec.compute(d).items[0].value, '48');
+});

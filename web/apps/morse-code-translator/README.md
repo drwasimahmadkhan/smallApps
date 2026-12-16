@@ -8,7 +8,7 @@ Text to Morse and back with audio.
 
 ## Features
 
-- Letters, digits and punctuation in international (ITU) Morse
+- Letters, digits, É and punctuation in international (ITU) Morse, plus the common extras ! & ; _ $
 - Reads Morse written with dots and dashes, • and –, / or | between words
 - Plays the code as sound at your chosen speed and pitch
 - Transmission time by the standard PARIS timing

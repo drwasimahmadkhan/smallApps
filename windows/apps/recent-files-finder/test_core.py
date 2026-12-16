@@ -1,4 +1,5 @@
 import os
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -92,3 +93,37 @@ def test_bad_inputs_are_refused(tmp_path):
         app.compute(base(tmp_path, limit="0"), now=NOW)
     with pytest.raises(InputError, match="not a file type"):
         app.compute(base(tmp_path, types="d/o/c"), now=NOW)
+
+
+class FakeEntry:
+    name = "link"
+
+    def is_symlink(self):
+        return False
+
+
+def test_links_and_junctions_are_not_followed(tmp_path):
+    import stat as st_mod
+    import types
+    setup(tmp_path)
+    try:
+        os.symlink(tmp_path, tmp_path / "work" / "loop", target_is_directory=True)  # points back up
+    except (OSError, NotImplementedError):
+        pytest.skip("this system cannot make symlinks")
+    r = app.compute(base(tmp_path), now=NOW)
+    assert [row[3] for row in r.rows] == ["camera.jpg", "report.docx", "budget.xlsx"]  # each once
+    # a Windows junction looks like a plain folder except for its reparse tag
+    junction = types.SimpleNamespace(st_mode=st_mod.S_IFDIR, st_reparse_tag=0xA0000003)
+    plain = types.SimpleNamespace(st_mode=st_mod.S_IFDIR, st_reparse_tag=0)
+    assert core.is_link(FakeEntry(), junction) and not core.is_link(FakeEntry(), plain)
+
+
+def test_system_folder_names_and_wrong_future_dates(tmp_path):
+    setup(tmp_path)
+    put(tmp_path, "projects/windows/app.py", 2 * H)  # a project folder called "windows" is still searched
+    put(tmp_path, "temp/scratch.txt", 2 * H)         # a Temp folder is skipped, and the note says so
+    r = app.compute(base(tmp_path), now=NOW)
+    assert [row[3] for row in r.rows] == ["camera.jpg", "report.docx", "app.py", "budget.xlsx"]
+    assert "2 hidden or system folder(s) were not searched" in r.note  # .git and temp
+    # camera.jpg's date is 2 days in the future, so the newest real change is report.docx, 1 hour ago
+    assert dict(r.items)["Newest change"] == datetime.fromtimestamp(NOW - H).strftime("%Y-%m-%d %H:%M")
