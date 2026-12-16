@@ -1,0 +1,31 @@
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../../shared/lib.js'));
+  else root.SmallApp = factory(root.SmallLib);
+})(typeof self !== 'undefined' ? self : this, function (L) {
+  'use strict';
+  const meta = { slug: 'emergency-fund-calculator', name: 'Emergency Fund Calculator', tagline: 'Months of expenses covered and target fund size',
+    features: ['Target fund from essential monthly costs', 'How many months your savings cover now', 'Monthly saving needed to reach the target by a date', 'Suggests 3, 6 or 9+ months by job security'] };
+  const MONTHS = { stable: 3, normal: 6, variable: 9 };
+  function plan(essential, saved, months, monthsToGoal) {
+    const target = essential * months, gap = Math.max(0, target - saved);
+    return { target, gap, covered: essential ? saved / essential : Infinity, perMonth: monthsToGoal ? gap / monthsToGoal : null };
+  }
+  const spec = {
+    inputs: [
+      { id: 'essential', label: 'Essential monthly costs (rent, food, bills, loan payments)', type: 'number', value: '120,000' },
+      { id: 'saved', label: 'Emergency savings you have now', type: 'number', value: '200,000' },
+      { id: 'job', label: 'Income type', type: 'select', value: 'normal', options: [{ value: 'stable', label: 'Very stable job, two incomes (3 months)' }, { value: 'normal', label: 'Normal salaried job (6 months)' }, { value: 'variable', label: 'Freelance, business or one income with dependents (9 months)' }] },
+      { id: 'months', label: 'Reach the target in (months)', type: 'number', value: '12' }
+    ],
+    compute(v) {
+      const e = L.num(v.essential, 'Monthly costs', { positive: true });
+      const r = plan(e, L.optionalNum(v.saved, 0), MONTHS[v.job] || 6, L.num(v.months, 'Months', { integer: true, min: 1, max: 600 }));
+      const items = [{ label: 'Target fund', value: L.fmt(r.target), highlight: true }, { label: 'Your savings cover', value: L.fmt(r.covered, 1) + ' months' }];
+      if (r.gap > 0) items.push({ label: 'Still needed', value: L.fmt(r.gap) }, { label: 'Save per month', value: L.fmt(r.perMonth) });
+      else items.push({ label: 'Status', value: 'Target reached' });
+      return { items, bars: [{ label: 'Progress', value: Math.min(100, (r.target - r.gap) * 100 / r.target), max: 100 }],
+        note: 'Keep it in an account you can reach within a day, separate from everyday spending.' };
+    }
+  };
+  return { meta, spec, plan };
+});

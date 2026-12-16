@@ -251,9 +251,9 @@ Ideal Weight Calculator | Healthy weight range for your height
 Water Intake Calculator | Daily water target from weight and activity
 Pregnancy Due Date Calculator | Due date and week-by-week progress
 Ovulation Calculator | Fertile window from cycle length
-Heart Rate Zone Calculator | Training zones from age and resting heart rate
+Heart Rate Zone Calculator | Training zones from your age and resting pulse
 Pace Calculator | Running pace, time and distance
-One Rep Max Calculator | Estimated 1RM from reps and weight
+One Rep Max Calculator | Estimate your 1RM and training weights
 Macro Calculator | Protein, carbs and fat targets
 Sleep Debt Calculator | Hours of sleep owed over a week
 Blood Pressure Log | Record readings and see the category
@@ -345,10 +345,10 @@ Shoe Size Converter | US, UK, EU and PK shoe sizes
 Clothing Size Converter | International clothing sizes
 Angle Converter | Degrees, radians and gradians
 Frequency Converter | Hz, kHz, MHz and GHz
-Land Area Calculator (Marla/Kanal) | Plot size from dimensions in local units
+Land Area Calculator (Marla/Kanal) | Plot size and area in marla, kanal and acres
 Construction Material Estimator | Bricks, cement and sand for a wall
-Paint Calculator | Paint needed for walls
-Tile Calculator | Tiles needed for a floor
+Paint Calculator | How much paint a room needs
+Tile Calculator | Tiles and boxes for a floor or wall
 Concrete Calculator | Concrete volume and bags
 Air Conditioner Size Calculator | AC tonnage by room size
 Solar Panel Calculator | Panels and battery for daily load

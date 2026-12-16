@@ -1,0 +1,65 @@
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../../shared/lib.js'));
+  else root.SmallApp = factory(root.SmallLib);
+})(typeof self !== 'undefined' ? self : this, function (L) {
+  'use strict';
+  const meta = { slug: 'number-base-converter', name: 'Number Base Converter', tagline: 'Binary, octal, decimal and hexadecimal conversion',
+    features: ['Any base from 2 to 36', 'Exact for very large whole numbers', 'Accepts 0x, 0b and 0o prefixes', 'Negative numbers'] };
+  const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyz';
+  function parse(text, base) {
+    let s = String(text || '').trim().toLowerCase().replace(/[\s_]/g, '');
+    if (!s) L.fail('Enter a number.');
+    let neg = false;
+    if (s[0] === '-') { neg = true; s = s.slice(1); }
+    const pre = { '0x': 16, '0b': 2, '0o': 8 }[s.slice(0, 2)];
+    if (pre && (base === pre || base === 0)) { base = pre; s = s.slice(2); }
+    if (base === 0) base = 10;
+    if (!s) L.fail('Enter digits after the prefix.');
+    let n = 0n;
+    const B = BigInt(base);
+    for (const ch of s) {
+      const d = DIGITS.indexOf(ch);
+      if (d < 0 || d >= base) L.fail(`"${ch}" is not a digit in base ${base}.`);
+      n = n * B + BigInt(d);
+    }
+    return neg ? -n : n;
+  }
+  function format(n, base) {
+    if (n === 0n) return '0';
+    const neg = n < 0n;
+    let x = neg ? -n : n, out = '';
+    const B = BigInt(base);
+    while (x > 0n) { out = DIGITS[Number(x % B)] + out; x /= B; }
+    return (neg ? '-' : '') + out;
+  }
+  function group(s, size) {
+    const neg = s[0] === '-', body = neg ? s.slice(1) : s;
+    const parts = [];
+    for (let i = body.length; i > 0; i -= size) parts.unshift(body.slice(Math.max(0, i - size), i));
+    return (neg ? '-' : '') + parts.join(' ');
+  }
+  const BASES = [2, 8, 10, 16];
+  const spec = {
+    inputs: [
+      { id: 'value', label: 'Number', value: '255' },
+      { id: 'from', label: 'It is written in', type: 'select', value: '0', options: [{ value: '0', label: 'Auto (decimal, or 0x / 0b / 0o prefix)' }, { value: '2', label: 'Binary (2)' }, { value: '8', label: 'Octal (8)' }, { value: '10', label: 'Decimal (10)' }, { value: '16', label: 'Hexadecimal (16)' }, { value: '36', label: 'Base 36' }] },
+      { id: 'custom', label: 'Also show base (2-36, optional)', type: 'number', value: '' }
+    ],
+    compute(v) {
+      const n = parse(v.value, Number(v.from) || 0);
+      const items = [
+        { label: 'Decimal', value: group(format(n, 10), 3).replace(/ /g, ','), highlight: true },
+        { label: 'Hexadecimal', value: format(n, 16).toUpperCase() },
+        { label: 'Binary', value: group(format(n, 2), 4) },
+        { label: 'Octal', value: format(n, 8) }
+      ];
+      if (String(v.custom || '').trim()) {
+        const b = L.num(v.custom, 'Base', { integer: true, min: 2, max: 36 });
+        items.push({ label: `Base ${b}`, value: format(n, b) });
+      }
+      const bits = n < 0n ? null : format(n, 2).length;
+      return { items, note: bits === null ? 'Negative numbers are shown with a minus sign, not as two\'s complement.' : `Needs ${bits} bit${bits === 1 ? '' : 's'} (${Math.ceil(bits / 8) || 1} byte${Math.ceil(bits / 8) > 1 ? 's' : ''}).` };
+    }
+  };
+  return { meta, spec, parse, format };
+});

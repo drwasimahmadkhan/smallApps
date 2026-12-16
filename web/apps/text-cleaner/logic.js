@@ -1,0 +1,41 @@
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../../shared/lib.js'));
+  else root.SmallApp = factory(root.SmallLib);
+})(typeof self !== 'undefined' ? self : this, function (L) {
+  'use strict';
+  const meta = { slug: 'text-cleaner', name: 'Text Cleaner', tagline: 'Strip extra spaces, line breaks and invisible characters',
+    features: ['Removes zero-width and other invisible characters', 'Joins lines broken by PDF copy-paste', 'Straightens curly quotes', 'Shows exactly what was changed'] };
+  const INVISIBLE = /[​-‍⁠﻿­‪-‮⁦-⁩]/g;
+  function clean(text, o) {
+    let s = String(text).replace(/\r\n?/g, '\n');
+    const stats = {};
+    const count = (re, name, fn) => { let n = 0; s = s.replace(re, (...a) => { n++; return fn(...a); }); if (n) stats[name] = (stats[name] || 0) + n; };
+    if (o.invisible) count(INVISIBLE, 'Invisible characters removed', () => '');
+    if (o.nbsp) count(/[  -   　]/g, 'Odd spaces made normal', () => ' ');
+    if (o.quotes) { count(/[‘’‛′]/g, 'Quotes straightened', () => "'"); count(/[“”‟″]/g, 'Quotes straightened', () => '"'); }
+    if (o.dashes) count(/[‒–—―]/g, 'Dashes made plain', () => '-');
+    if (o.joinLines) count(/([^\n])\n(?=[^\n])/g, 'Broken lines joined', (m, a) => a + ' ');
+    if (o.spaces) { count(/[ \t]{2,}/g, 'Repeated spaces removed', () => ' '); s = s.split('\n').map(l => l.trim()).join('\n'); }
+    if (o.blankLines) count(/\n{3,}/g, 'Extra blank lines removed', () => '\n\n');
+    return { text: s.trim() + (s.trim() ? '\n' : ''), stats };
+  }
+  const spec = {
+    inputs: [
+      { id: 'text', label: 'Text', type: 'textarea', value: '  This  line was\ncopied from a PDF​ and has “curly” quotes.\n\n\n\nNew  paragraph.  ' },
+      { id: 'spaces', label: 'Remove extra spaces', type: 'checkbox', value: true },
+      { id: 'invisible', label: 'Remove invisible characters', type: 'checkbox', value: true },
+      { id: 'nbsp', label: 'Turn odd spaces into normal spaces', type: 'checkbox', value: true },
+      { id: 'joinLines', label: 'Join lines inside paragraphs (PDF text)', type: 'checkbox', value: false },
+      { id: 'blankLines', label: 'At most one blank line between paragraphs', type: 'checkbox', value: true },
+      { id: 'quotes', label: 'Straighten curly quotes', type: 'checkbox', value: false },
+      { id: 'dashes', label: 'Turn long dashes into -', type: 'checkbox', value: false }
+    ],
+    compute(v) {
+      const r = clean(v.text, v);
+      const items = Object.entries(r.stats).map(([k, n]) => ({ label: k, value: String(n) }));
+      if (!items.length) items.push({ label: 'Changes', value: 'None needed' });
+      return { items, text: r.text, filename: 'clean.txt' };
+    }
+  };
+  return { meta, spec, clean };
+});

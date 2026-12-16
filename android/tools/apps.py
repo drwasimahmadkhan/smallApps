@@ -54,6 +54,10 @@ cd android/jvm-check && gradle check
 """
 
 
+# Android lint needs a build file in every module; the real setup lives in android/build.gradle.kts.
+BUILD_STUB = "// Configured by android/build.gradle.kts (subprojects block). Nothing to add here.\n"
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     cat = ideas()
@@ -65,7 +69,10 @@ def main() -> None:
             continue
         pkg = package(d.name)
         logic = list((d / "src/main/logic/com/smallapps" / pkg).glob("*.kt"))
+        build = d / "build.gradle.kts"
         if cmd == "readme":
+            if not build.exists():
+                build.write_text(BUILD_STUB, encoding="utf-8")
             p = d / "README.md"
             cur = p.read_text(encoding="utf-8") if p.exists() else ""
             if not cur or MARK in cur or cur.strip() == "placeholder":
@@ -83,6 +90,8 @@ def main() -> None:
             errors.append(f"{d.name}: title must be {idea['name']!r}")
         if not tagline or tagline.group(1) != idea["tagline"]:
             errors.append(f"{d.name}: tagline must be {idea['tagline']!r}")
+        if not build.exists():
+            errors.append(f"{d.name}: needs build.gradle.kts (run apps.py readme)")
         if not list((d / "src/test/java/com/smallapps" / pkg).glob("*Test.kt")):
             errors.append(f"{d.name}: needs a unit test")
         if not (d / "src/main/java/com/smallapps" / pkg / "MainActivity.kt").exists():

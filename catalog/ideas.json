@@ -1,12 +1,12 @@
 {
  "summary": {
   "total": 1000,
-  "built": 98,
+  "built": 131,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 46
+    "built": 79
    },
    "windows": {
     "label": "Windows",
@@ -178,7 +178,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Car financing installment with down payment and trade-in",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/car-loan-calculator"
   },
   {
@@ -188,7 +188,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Assets minus liabilities with a simple breakdown chart",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/net-worth-calculator"
   },
   {
@@ -198,7 +198,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Months of expenses covered and target fund size",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/emergency-fund-calculator"
   },
   {
@@ -208,7 +208,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Units and revenue needed to cover fixed costs",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/break-even-calculator"
   },
   {
@@ -218,7 +218,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Margin, markup and price from cost and target margin",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/profit-margin-calculator"
   },
   {
@@ -268,7 +268,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Return on investment and annualized return between two dates",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/roi-calculator"
   },
   {
@@ -278,7 +278,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Compound annual growth rate between two values",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/cagr-calculator"
   },
   {
@@ -538,7 +538,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Flatten JSON arrays into a downloadable CSV",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/json-to-csv-converter"
   },
   {
@@ -548,7 +548,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Turn CSV with headers into JSON objects",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/csv-to-json-converter"
   },
   {
@@ -678,7 +678,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Escape and unescape HTML entities",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/html-entity-encoder"
   },
   {
@@ -698,7 +698,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Placeholder paragraphs, sentences or words",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/lorem-ipsum-generator"
   },
   {
@@ -708,7 +708,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Break a URL into parts and query parameters",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/query-string-parser"
   },
   {
@@ -728,7 +728,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Binary, octal, decimal and hexadecimal conversion",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/number-base-converter"
   },
   {
@@ -738,7 +738,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Convert Unix permissions between symbolic and octal",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/chmod-calculator"
   },
   {
@@ -1168,7 +1168,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Bulk find and replace with regex support",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/find-and-replace"
   },
   {
@@ -1178,7 +1178,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Strip extra spaces, line breaks and invisible characters",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/text-cleaner"
   },
   {
@@ -1188,7 +1188,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Flesch reading ease and grade level of your text",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/readability-score"
   },
   {
@@ -1198,7 +1198,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Most used words and phrases in an article",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/keyword-density-checker"
   },
   {
@@ -1288,7 +1288,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Add text to the start or end of every line",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/bulk-text-prefix-suffix"
   },
   {
@@ -1298,7 +1298,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Add line numbers to any text",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/line-numberer"
   },
   {
@@ -2408,7 +2408,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Healthy weight range for your height",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/ideal-weight-calculator"
   },
   {
@@ -2418,7 +2418,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Daily water target from weight and activity",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/water-intake-calculator"
   },
   {
@@ -2428,7 +2428,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Due date and week-by-week progress",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/pregnancy-due-date-calculator"
   },
   {
@@ -2447,8 +2447,8 @@
    "name": "Heart Rate Zone Calculator",
    "platform": "web",
    "category": "Health & Fitness",
-   "tagline": "Training zones from age and resting heart rate",
-   "status": "planned",
+   "tagline": "Training zones from your age and resting pulse",
+   "status": "built",
    "path": "web/apps/heart-rate-zone-calculator"
   },
   {
@@ -2467,8 +2467,8 @@
    "name": "One Rep Max Calculator",
    "platform": "web",
    "category": "Health & Fitness",
-   "tagline": "Estimated 1RM from reps and weight",
-   "status": "planned",
+   "tagline": "Estimate your 1RM and training weights",
+   "status": "built",
    "path": "web/apps/one-rep-max-calculator"
   },
   {
@@ -3238,7 +3238,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Seconds to years and in between",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/time-converter"
   },
   {
@@ -3258,7 +3258,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Pascal, bar, psi and atm",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/pressure-converter"
   },
   {
@@ -3268,7 +3268,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Joules, calories, kWh and BTU",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/energy-converter"
   },
   {
@@ -3278,7 +3278,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Watts, horsepower and more",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/power-converter"
   },
   {
@@ -3328,7 +3328,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Degrees, radians and gradians",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/angle-converter"
   },
   {
@@ -3347,8 +3347,8 @@
    "name": "Land Area Calculator (Marla/Kanal)",
    "platform": "web",
    "category": "Converters & Calculators",
-   "tagline": "Plot size from dimensions in local units",
-   "status": "planned",
+   "tagline": "Plot size and area in marla, kanal and acres",
+   "status": "built",
    "path": "web/apps/land-area-calculator-marla-kanal"
   },
   {
@@ -3367,8 +3367,8 @@
    "name": "Paint Calculator",
    "platform": "web",
    "category": "Converters & Calculators",
-   "tagline": "Paint needed for walls",
-   "status": "planned",
+   "tagline": "How much paint a room needs",
+   "status": "built",
    "path": "web/apps/paint-calculator"
   },
   {
@@ -3377,8 +3377,8 @@
    "name": "Tile Calculator",
    "platform": "web",
    "category": "Converters & Calculators",
-   "tagline": "Tiles needed for a floor",
-   "status": "planned",
+   "tagline": "Tiles and boxes for a floor or wall",
+   "status": "built",
    "path": "web/apps/tile-calculator"
   },
   {
