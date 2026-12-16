@@ -6,11 +6,38 @@ from pathlib import Path
 from .spec import fail
 
 
-def open_pdf(path: Path, password: str | None = None):
-    """PdfReader with friendly errors for broken or locked files."""
+# Limits keep a damaged or deliberately crafted PDF from tying up the computer.
+MAX_PDF_BYTES = 500 * 1024 * 1024
+MAX_PDF_PAGES = 5000
+
+
+def is_encrypted(path: Path) -> bool:
+    """True when the file has a password, with the same friendly errors as open_pdf."""
     from pypdf import PdfReader
     from pypdf.errors import PdfReadError
 
+    _check_size(path)
+    try:
+        return PdfReader(str(path)).is_encrypted
+    except (PdfReadError, OSError, ValueError) as e:
+        fail(f"{path.name} could not be read as a PDF ({e}).")
+
+
+def _check_size(path: Path) -> None:
+    try:
+        size = Path(path).stat().st_size
+    except OSError as e:
+        fail(f"{Path(path).name} could not be opened ({e.strerror or e}).")
+    if size > MAX_PDF_BYTES:
+        fail(f"{Path(path).name} is larger than {MAX_PDF_BYTES // (1024 * 1024)} MB, which is more than this app handles.")
+
+
+def open_pdf(path: Path, password: str | None = None):
+    """PdfReader with friendly errors for broken, locked or oversized files."""
+    from pypdf import PdfReader
+    from pypdf.errors import PdfReadError
+
+    _check_size(path)
     try:
         r = PdfReader(str(path))
     except (PdfReadError, OSError, ValueError) as e:
@@ -32,9 +59,11 @@ def open_pdf(path: Path, password: str | None = None):
             if not ok:
                 fail(f"The password for {path.name} is not correct.")
     try:
-        _ = len(r.pages)
+        count = len(r.pages)
     except Exception as e:  # noqa: BLE001
         fail(f"{path.name} is damaged and its pages cannot be read ({e}).")
+    if count > MAX_PDF_PAGES:
+        fail(f"{path.name} has {count:,} pages. This app handles up to {MAX_PDF_PAGES:,} pages per file.")
     return r
 
 

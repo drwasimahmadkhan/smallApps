@@ -15,9 +15,12 @@ Each idea is listed on the showcase website with its status. An idea is marked *
 
 ## Using the apps
 
-- **Web apps** open in any browser, work offline and keep your data on your device. Browse them on the showcase site (GitHub Pages) or open `web/apps/<app>/index.html` directly.
-- **Windows apps** are single `.exe` files attached to each [release](../../releases/latest). To run from source: `cd windows && pip install -r requirements.txt && run.bat <app>`.
-- **Android apps** are `.apk` files attached to each [release](../../releases/latest).
+- **Web apps** open in any browser, work offline and keep your data on your device. Open `web/apps/<app>/index.html` directly. The showcase website (GitHub Pages) is ready to deploy but is **not live yet**: GitHub Pages needs the repository to be public, or a paid GitHub plan for a private one.
+- **Windows apps** build into single `.exe` files. There is no GitHub release yet. Until there is:
+  - **Download from CI:** open the **Actions** tab, pick the newest green **CI** run on `main`, and download the `windows-exe` artifact at the bottom of the run page (you need to be signed in to GitHub). It is a zip holding the `.exe` of every app changed in that push. Artifacts are kept for 90 days.
+  - **Build it yourself on Windows:** `cd windows && build.bat <app>` puts the `.exe` in `windows\dist`.
+  - **Run from source:** `cd windows && pip install -r requirements.txt && run.bat <app>`.
+- **Android apps** build into `.apk` files. Download the `android-apk` artifact from the newest green **CI** run in the same way, or build them with `cd android && ./gradlew assembleRelease` (needs the Android SDK). These APKs are signed with a debug key, so they are for testing and sideloading, not for the Play Store.
 
 ## Repository layout
 
@@ -52,7 +55,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add an app.
 
 ## Releases
 
-Push a tag such as `v1.0.0`. The release workflow tests and builds every Windows `.exe` and Android `.apk` and attaches them to a GitHub release.
+No release has been published yet. When one is wanted, push a tag such as `v1.0.0`: the release workflow tests and builds every Windows `.exe` and Android `.apk` and attaches them to a GitHub release.
 
 ## License
 

@@ -16,6 +16,6 @@ def merge(paths: list[Path], out: Path, bookmarks: bool = True) -> int:
         for page in r.pages:
             w.add_page(page)
         if bookmarks:
-            w.add_outline_item(p.stem, start)
+            w.add_outline_item(title=p.stem, page_number=start)
     save(w, out)
     return len(w.pages)

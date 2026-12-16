@@ -81,3 +81,34 @@ def test_images_collect_and_save(tmp_path):
     out = save_image(Image.open(tmp_path / "a.png"), tmp_path / "flat.jpg")
     assert Image.open(out).mode == "RGB" and not (tmp_path / "flat.jpg.part").exists()
     assert size_text(512) == "512 bytes" and size_text(2048) == "2.0 KB"
+
+
+def test_pdf_limits(tmp_path, monkeypatch):
+    from smallapps_win import pdf
+    from smallapps_win.testing import make_pdf
+
+    doc = make_pdf(tmp_path / "doc.pdf", ["a", "b", "c"])
+    assert len(pdf.open_pdf(doc).pages) == 3
+    assert pdf.is_encrypted(doc) is False
+    monkeypatch.setattr(pdf, "MAX_PDF_PAGES", 2)
+    with pytest.raises(InputError, match="3 pages"):
+        pdf.open_pdf(doc)
+    monkeypatch.setattr(pdf, "MAX_PDF_BYTES", 10)
+    with pytest.raises(InputError, match="larger than"):
+        pdf.open_pdf(doc)
+    bad = tmp_path / "bad.pdf"
+    bad.write_bytes(b"not a pdf")
+    monkeypatch.setattr(pdf, "MAX_PDF_BYTES", 10**9)
+    with pytest.raises(InputError, match="could not be read"):
+        pdf.is_encrypted(bad)
+
+
+def test_image_bomb_is_refused(tmp_path, monkeypatch):
+    from PIL import Image
+
+    from smallapps_win.images import make_test_image, open_image
+
+    p = make_test_image(tmp_path / "big.png", size=(100, 100))
+    monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 1000)
+    with pytest.raises(ValueError, match="too large"):
+        open_image(p)
