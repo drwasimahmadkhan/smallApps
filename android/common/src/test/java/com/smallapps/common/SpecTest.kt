@@ -31,4 +31,10 @@ class SpecTest {
             AppSpec("t", "t", listOf(Field("a", "A"), Field("a", "B"))) { Output() }
         }
     }
+
+    @Test fun savesOnlyChangedValues() {
+        val s = AppSpec("T", "t", listOf(Field("a", "A", default = "1"), Field("today", "Today", FieldType.DATE, "2026-12-16"))) { Output() }
+        assertEquals(mapOf("a" to "5", "today" to null), s.toSave(mapOf("a" to "5", "today" to "2026-12-16")))
+        assertEquals(mapOf("a" to null, "today" to "2026-01-01"), s.toSave(mapOf("a" to "1", "today" to "2026-01-01")))
+    }
 }

@@ -41,6 +41,14 @@ class AppSpec(
     }
 
     fun defaults(): Map<String, String> = fields.associate { it.id to it.default }
+
+    /**
+     * What to keep on the phone: a value the user changed is saved, and a value left at its default
+     * is not (null means "remove"). A default such as today's date then stays fresh on later days
+     * instead of being pinned to the day the app was last opened.
+     */
+    fun toSave(values: Map<String, String>): Map<String, String?> =
+        fields.associate { f -> f.id to values[f.id]?.takeIf { it != f.default } }
 }
 
 object Num {

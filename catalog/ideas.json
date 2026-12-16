@@ -1,7 +1,7 @@
 {
  "summary": {
   "total": 1000,
-  "built": 169,
+  "built": 187,
   "by_platform": {
    "web": {
     "label": "Web",
@@ -16,7 +16,7 @@
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 57
+    "built": 75
    }
   }
  },
@@ -7598,7 +7598,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Readings with category and trend",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/blood-pressure-diary"
   },
   {
@@ -7608,7 +7608,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Glucose readings and averages",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/blood-sugar-diary"
   },
   {
@@ -7618,7 +7618,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Private cycle predictions",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/period-and-cycle-tracker"
   },
   {
@@ -7648,7 +7648,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Bedtime log and sleep duration",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/sleep-timer-and-log"
   },
   {
@@ -7858,7 +7858,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Chest, waist, hips over time",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/body-measurements-log"
   },
   {
@@ -7938,7 +7938,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Multiple goals with progress",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/savings-goals"
   },
   {
@@ -7948,7 +7948,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Utility bill due dates",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/bill-reminders"
   },
   {
@@ -7958,7 +7958,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Recurring payments and renewal alerts",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/subscription-tracker"
   },
   {
@@ -8138,7 +8138,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Rent received or paid",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/rent-tracker"
   },
   {
@@ -8148,7 +8148,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Allowance and savings for kids",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/kids-pocket-money"
   },
   {
@@ -8178,7 +8178,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Cards, limits and due dates",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/credit-card-due-tracker"
   },
   {
@@ -8198,7 +8198,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Track wedding spending",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/wedding-expense-tracker"
   },
   {
@@ -8208,7 +8208,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Charity given through the year",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/donation-tracker"
   },
   {
@@ -8428,7 +8428,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Pages read and books finished",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/reading-tracker"
   },
   {
@@ -8568,7 +8568,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Daily hours and overtime",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/hours-worked-log"
   },
   {
@@ -9258,7 +9258,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Monthly grocery spending",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/grocery-budget"
   },
   {
@@ -9378,7 +9378,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Fees per child",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/school-fee-tracker"
   },
   {
@@ -9788,7 +9788,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Days without a bad habit",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/habit-breaker"
   },
   {
