@@ -18,10 +18,10 @@ fun parseServices(text: String?): List<Service> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size != 5 || p[0].isEmpty()) fail("Line ${i + 1}: write service, last km, every km, last date, every months, like \"Engine oil, 48200, 5000, 2026-09-10, 6\".")
-        val ek = if (p[2] == "-" || p[2].isEmpty()) null else Num.parse(p[2], "Every km on line ${i + 1}", positive = true)
+        val ek = if (p[2] == "-" || p[2].isEmpty()) null else Num.parse(p[2], "Every km on line ${i + 1}", positive = true, max = 1e6)
         val em = if (p[4] == "-" || p[4].isEmpty()) null else Num.parseInt(p[4], "Every months on line ${i + 1}", min = 1, max = 240)
         if (ek == null && em == null) fail("Line ${i + 1}: give a km interval, a months interval or both.")
-        Service(p[0], Num.parse(p[1], "Last km on line ${i + 1}", min = 0.0), ek, Dates.parse(p[3], "the date on line ${i + 1}"), em)
+        Service(p[0], Num.parse(p[1], "Last km on line ${i + 1}", min = 0.0, max = 5e6), ek, Dates.parse(p[3], "the date on line ${i + 1}"), em)
     }
     if (out.isEmpty()) fail("Add at least one service.")
     return out
@@ -39,9 +39,10 @@ fun buildSpec() = AppSpec(
         Field("soon", "Remind when within (km)", default = "500"),
     ),
 ) { v ->
-    val km = Num.parse(v["km"], "Odometer", min = 0.0); val per = Num.parse(v["perMonth"], "Km a month", positive = true)
+    val km = Num.parse(v["km"], "Odometer", min = 0.0, max = 5e6); val per = Num.parse(v["perMonth"], "Km a month", positive = true, max = 50_000.0)
     val today = Dates.parse(v["today"], "today"); val soonKm = Num.parse(v["soon"], "Remind distance", min = 0.0)
     val rows = parseServices(v["list"]).map { s ->
+        if (s.lastKm > km) fail("${s.name}: last done at ${Num.fmt(s.lastKm, 0)} km, more than the odometer now.")
         val kmLeft = s.everyKm?.let { s.lastKm + it - km }
         val byDate = s.everyMonths?.let { s.lastDate.plusMonths(it.toLong()) }
         val byKmDate = kmLeft?.let { today.plusDays(Math.round(it / per * 30.4375)) }

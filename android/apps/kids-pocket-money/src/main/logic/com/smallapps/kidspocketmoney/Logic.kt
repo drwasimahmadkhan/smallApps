@@ -19,19 +19,20 @@ fun buildSpec() = AppSpec(
         Field("have", "Already saved", default = "1200"),
     ),
 ) { v ->
-    val amt = Num.parse(v["amount"], "Pocket money", positive = true)
+    val amt = Num.parse(v["amount"], "Pocket money", positive = true, max = 1e7)
     val save = Num.parse(v["save"], "Part saved", min = 0.0, max = 100.0)
     val perSave = amt * save / 100
-    val goal = Num.parse(v["goal"], "Goal", min = 0.0); val have = Num.parse(v["have"], "Already saved", min = 0.0)
+    val goal = Num.parse(v["goal"], "Goal", min = 0.0, max = 1e9); val have = Num.parse(v["have"], "Already saved", min = 0.0, max = 1e9)
     val unit = when (v["every"]) { "Every day" -> "day"; "Every month" -> "month"; else -> "week" }
     val need = (goal - have).coerceAtLeast(0.0)
-    val periods = if (need == 0.0) 0 else if (perSave == 0.0) -1 else Math.ceil(need / perSave - 1e-9).toInt()
-    val perMonth = when (unit) { "day" -> 30.0; "week" -> 52.0 / 12; else -> 1.0 }
+    // -1: nothing is saved; -2: it would take more than 10,000 periods.
+    val periods = if (need == 0.0) 0 else if (perSave == 0.0) -1 else (need / perSave).let { if (it > 10_000) -2 else Math.ceil(it - 1e-9).toInt() }
+    val perYear = when (unit) { "day" -> 365.0; "week" -> 52.0; else -> 12.0 }
     val what = v["goalName"].orEmpty().trim().ifEmpty { "the goal" }
     Output(
         items = listOf("Saved each $unit" to Num.fmt(perSave), "Spending money each $unit" to Num.fmt(amt - perSave),
-            "Time to $what" to when (periods) { 0 -> "Already there"; -1 -> "Save a little to get there"; else -> "$periods ${unit}s" },
-            "Saved in a year" to Num.fmt(perSave * perMonth * 12)),
+            "Time to $what" to when (periods) { 0 -> "Already there"; -1 -> "Save a little to get there"; -2 -> "Over 10,000 ${unit}s; save more each $unit"; else -> "$periods ${unit}s" },
+            "Saved in a year" to Num.fmt(perSave * perYear)),
         columns = listOf("After", "Saved"),
         rows = (1..6).map { k -> val p = k * maxOf(1, (maxOf(periods, 6) + 5) / 6); listOf("$p ${unit}s", Num.fmt(if (goal > have) minOf(goal, have + perSave * p) else have + perSave * p)) },
         note = "A good habit: let your child count the savings with you once a ${unit}.",

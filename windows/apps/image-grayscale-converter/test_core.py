@@ -26,3 +26,42 @@ def test_styles(tmp_path):
     assert Image.open(tmp_path / "Sepi" / "t.png").mode == "RGBA"
     r, gr, b = Image.open(tmp_path / "Sepi" / "c.jpg").getpixel((5, 5))
     assert r > gr > b
+
+
+def test_luma_and_threshold_by_hand():
+    from PIL import Image
+
+    img = Image.new("RGB", (3, 1))
+    img.putpixel((0, 0), (200, 30, 30))   # 0.299*200 + 0.587*30 + 0.114*30 = 80.83 -> 81
+    img.putpixel((1, 0), (0, 255, 0))     # 0.587*255 = 149.7 -> 150
+    img.putpixel((2, 0), (255, 255, 255))  # 255
+    g = core.convert_image(img, core.STYLES[0])
+    assert list(g.tobytes()) == [81, 150, 255]
+    bw = core.convert_image(img, core.STYLES[1], threshold=150)
+    assert list(bw.tobytes()) == [0, 255, 255]  # 150 >= 150 -> white
+    bw = core.convert_image(img, core.STYLES[1], threshold=151)
+    assert list(bw.tobytes()) == [0, 0, 255]
+
+
+def test_autocontrast_and_16_bit():
+    import numpy as np
+    from PIL import Image
+
+    faded = Image.new("L", (2, 1))
+    faded.putpixel((0, 0), 100)
+    faded.putpixel((1, 0), 150)
+    assert list(core.convert_image(faded, core.STYLES[0], autocontrast=True).tobytes()) == [0, 255]
+    deep = Image.fromarray(np.array([[0, 32896, 65535]], dtype=np.uint16))
+    assert list(core.convert_image(deep, core.STYLES[0]).tobytes()) == [0, 128, 255]
+
+
+def test_bad_inputs(tmp_path):
+    make_test_image(tmp_path / "a.jpg")
+    base = {"files": "", "folder": str(tmp_path), "recursive": False, "style": core.STYLES[1], "threshold": "0",
+            "out": str(tmp_path / "o")}
+    with pytest.raises(InputError, match="Threshold"):
+        app.compute(base)
+    r = app.compute({**base, "style": core.STYLES[0], "threshold": ""})  # threshold unused for grayscale
+    assert r.items[0] == ("Images converted", "1 of 1")
+    with pytest.raises(InputError, match="style"):
+        app.compute({**base, "style": "Negative"})

@@ -6,15 +6,27 @@
   const meta = { slug: 'paint-calculator', name: 'Paint Calculator', tagline: 'How much paint a room needs',
     features: ['Walls from room length, width and height', 'Takes off doors and windows', 'Ceiling optional, any number of coats', 'Litres and number of tins to buy'] };
   function wallArea(l, w, h, doors, windows) { return Math.max(0, 2 * (l + w) * h - doors * 1.9 - windows * 1.5); }
+  /**
+   * Tins to buy: the smallest total volume that covers `litres`, then the fewest tins.
+   * Works in centilitres with a bounded table, so large jobs stay fast; very large jobs take
+   * the biggest tins for the bulk and optimise only the last 200 litres.
+   */
   function tins(litres, sizes) {
-    // cheapest-in-volume mix: fewest litres left over, using the given tin sizes
-    const s = sizes.slice().sort((a, b) => b - a); let best = null;
-    const max = Math.ceil(litres / s[s.length - 1]) + 1;
-    (function go(i, left, pick) {
-      if (i === s.length) { if (left <= 1e-9) { const total = pick.reduce((t, n, k) => t + n * s[k], 0), count = pick.reduce((a, b) => a + b, 0); if (!best || total < best.total - 1e-9 || (Math.abs(total - best.total) < 1e-9 && count < best.count)) best = { total, count, pick: pick.slice() }; } return; }
-      for (let n = 0; n <= max; n++) { pick.push(n); go(i + 1, left - n * s[i], pick); pick.pop(); if (left - n * s[i] <= 1e-9) break; }
-    })(0, litres, []);
-    return best.pick.map((n, k) => [s[k], n]).filter(x => x[1] > 0);
+    const cl = [...new Set(sizes.map(x => Math.round(x * 100)))].filter(x => x > 0).sort((a, b) => b - a);
+    if (!cl.length) L.fail('Enter at least one tin size.');
+    let need = Math.max(0, Math.ceil(litres * 100 - 1e-6)), bulk = 0;
+    if (need > 20000) { bulk = Math.floor((need - 20000) / cl[0]); need -= bulk * cl[0]; }
+    const top = need + cl[0], count = new Array(top + 1).fill(Infinity), from = new Array(top + 1).fill(-1);
+    count[0] = 0;
+    for (let a = 1; a <= top; a++) {
+      for (let k = 0; k < cl.length; k++) {
+        if (cl[k] <= a && count[a - cl[k]] + 1 < count[a]) { count[a] = count[a - cl[k]] + 1; from[a] = k; }
+      }
+    }
+    let a = need; while (a <= top && count[a] === Infinity) a++;
+    const pick = cl.map(() => 0); pick[0] += bulk;
+    for (let x = a; x > 0; x -= cl[from[x]]) pick[from[x]]++;
+    return pick.map((n, k) => [cl[k] / 100, n]).filter(x => x[1] > 0);
   }
   const spec = {
     inputs: [
@@ -32,12 +44,17 @@
       const l = L.num(v.l, 'Length', { min: 0.3, max: 100 }), w = L.num(v.w, 'Width', { min: 0.3, max: 100 }), h = L.num(v.h, 'Height', { min: 1, max: 20 });
       const doors = L.num(v.doors || '0', 'Doors', { integer: true, min: 0, max: 50 }), windows = L.num(v.windows || '0', 'Windows', { integer: true, min: 0, max: 50 });
       const coats = L.num(v.coats, 'Coats', { integer: true, min: 1, max: 5 }), cover = L.num(v.cover, 'Coverage', { min: 1, max: 30 });
-      const sizes = String(v.sizes).split(/[,;\s]+/).filter(Boolean).map(x => L.num(x, 'Tin size', { min: 0.1, max: 50 }));
+      const sizes = String(v.sizes === undefined ? '' : v.sizes).split(/[,;\s]+/).filter(Boolean).map(x => L.num(x, 'Tin size', { min: 0.1, max: 50 }));
       if (!sizes.length) L.fail('Enter at least one tin size.');
-      const walls = wallArea(l, w, h, doors, windows), ceil = v.ceiling ? l * w : 0, area = walls + ceil;
+      if (sizes.length > 8) L.fail('Enter at most 8 tin sizes.');
+      const ceilingOn = v.ceiling === true || v.ceiling === 'true' || v.ceiling === 'on';
+      const walls = wallArea(l, w, h, doors, windows), ceil = ceilingOn ? l * w : 0, area = walls + ceil;
       if (area <= 0) L.fail('Doors and windows take up all the wall area. Please check the numbers.');
-      const litres = area * coats / cover * 1.1, buy = tins(litres, [...new Set(sizes)]);
-      return { items: [{ label: 'Paint needed', value: L.fmt(litres, 1) + ' litres', highlight: true }, { label: 'Buy', value: buy.map(([s, n]) => `${n} × ${L.fmtSmart(s)} L`).join(' + ') }, { label: 'Area to paint', value: L.fmt(area, 1) + ' m²' }],
+      const litres = area * coats / cover * 1.1, buy = tins(litres, sizes);
+      const bought = buy.reduce((t, [s, n]) => t + s * n, 0);
+      return { items: [{ label: 'Paint needed', value: L.fmt(litres, 1) + ' litres', highlight: true }, { label: 'Buy', value: buy.map(([s, n]) => `${L.fmtSmart(n)} × ${L.fmtSmart(s)} L`).join(' + ') },
+        { label: 'Area to paint', value: L.fmt(area, 1) + ' m²' + (ceil ? ` (walls ${L.fmt(walls, 1)} + ceiling ${L.fmt(ceil, 1)})` : '') },
+        { label: 'You will have left over', value: L.fmt(Math.max(0, bought - litres), 1) + ' litres' }],
         note: 'Includes 10% extra for touch-ups. A standard door is about 1.9 m² and a window about 1.5 m². Rough or new plaster can need a primer first.' };
     }
   };

@@ -25,7 +25,7 @@ fun buildSpec() = AppSpec(
     val counts = DENOMS.associateWith { d -> Num.parseInt(v["d$d"]?.ifBlank { "0" }, "Rs $d count", min = 0, max = 1_000_000) }
     val c = countCash(counts)
     val items = mutableListOf("Total" to "Rs " + Num.fmtSmart(c.total.toDouble()), "Notes and coins" to c.notes.toString())
-    Num.optional(v["expected"])?.let { e ->
+    v["expected"]?.takeIf { it.isNotBlank() }?.let { Num.parse(it, "Expected total", min = 0.0, max = 1e13) }?.let { e ->
         val diff = c.total - e
         items += "Compared with expected" to when {
             Math.abs(diff) < 0.005 -> "Matches"

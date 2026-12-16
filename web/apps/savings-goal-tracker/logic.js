@@ -28,10 +28,11 @@
       { id: 'rate', label: 'Annual return on savings (%)', type: 'number', value: '0' }
     ],
     compute(v) {
-      const goal = L.num(v.goal, 'Goal', { positive: true });
+      const goal = L.num(v.goal, 'Goal', { positive: true, max: 1e13 });
       const saved = L.num(v.saved || '0', 'Already saved', { min: 0 });
       const rate = L.num(v.rate || '0', 'Return', { min: 0, max: 50 });
-      const months = monthsUntil(L.todayISO(), v.date);
+      const months = monthsUntil(v.today || L.todayISO(), v.date); // v.today only set by tests
+      if (months > 1200) L.fail('Target date must be within 100 years.');
       const pay = needed(goal, saved, months, rate);
       const r = rate / 1200;
       let bal = saved; const rows = [];
@@ -40,7 +41,9 @@
         items: [
           { label: 'Save every month', value: L.fmt(pay) },
           { label: 'Months left', value: String(months) },
-          { label: 'Progress so far', value: L.pct(Math.min(100, saved / goal * 100), 1) }
+          { label: 'Progress so far', value: L.pct(Math.min(100, saved / goal * 100), 1) },
+          { label: 'Total you will deposit', value: L.fmt(pay * months) },
+          { label: 'Return earned', value: L.fmt(Math.max(0, goal - saved - pay * months)) }
         ],
         table: { caption: 'Plan', columns: ['Month', 'Deposit', 'Balance'], rows },
         note: pay === 0 ? 'You already have enough to reach this goal.' : ''

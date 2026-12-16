@@ -6,8 +6,10 @@ from pathlib import Path
 from smallapps_win.files import unique_path
 from smallapps_win.images import open_image, save_image
 
-NAMES = {1: "upright", 2: "mirrored", 3: "upside down", 4: "upside down, mirrored", 5: "sideways, mirrored",
-         6: "turned right", 7: "sideways, mirrored", 8: "turned left"}
+# What turning the picture upright does for each EXIF orientation value (as Pillow's exif_transpose).
+NAMES = {1: "upright", 2: "flipped left-right", 3: "turned 180°", 4: "flipped top-bottom",
+         5: "mirrored and turned 90° left", 6: "turned 90° right", 7: "mirrored and turned 90° right",
+         8: "turned 90° left"}
 
 
 def orientation(path: Path) -> int:
@@ -15,9 +17,14 @@ def orientation(path: Path) -> int:
 
     try:
         with Image.open(path) as im:
-            return int(im.getexif().get(0x0112, 1) or 1)
+            value = im.getexif().get(0x0112, 1)
     except Exception:  # noqa: BLE001
         raise ValueError("not a readable image") from None
+    try:
+        value = int(value)
+    except (TypeError, ValueError):
+        return 1
+    return value if value in NAMES else 1  # 0 or out-of-range values mean nothing to fix
 
 
 def fix(path: Path, out_dir: Path, quality: int) -> Path:

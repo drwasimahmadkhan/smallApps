@@ -1,21 +1,25 @@
 """EXIF Cleaner — remove location and camera metadata in bulk."""
 import core
 from smallapps_win.images import FILETYPES, collect, output_dir
-from smallapps_win.spec import Input, Result
+from smallapps_win.spec import Input, Result, fail
 
 
 def compute(v: dict) -> Result:
+    if v["mode"] not in core.MODES:
+        fail("Choose what to remove.")
     paths = collect(v["files"], v["folder"], bool(v["recursive"]))
     out = output_dir(v["out"], paths[0], "cleaned")
-    rows, ok = [], 0
+    rows, ok, located = [], 0, 0
     for p in paths:
         try:
             dest, removed = core.clean_file(p, out, v["mode"])
             ok += 1
+            located += "location" in removed
             rows.append([p.name, dest.name, ", ".join(removed) or "nothing found"])
         except ValueError as e:
             rows.append([p.name, f"Skipped: {e}", ""])
-    return Result(items=[("Photos cleaned", f"{ok} of {len(paths)}"), ("Folder", str(out))],
+    return Result(items=[("Photos cleaned", f"{ok} of {len(paths)}"), ("Had a location", str(located)),
+                         ("Folder", str(out))],
                   columns=["Photo", "Saved as", "Removed"], rows=rows,
                   note="JPG photos keep their exact picture quality. Your original files are unchanged.")
 

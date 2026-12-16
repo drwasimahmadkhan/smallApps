@@ -1,7 +1,27 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const L = require('../../shared/lib.js');
-const app = require('./logic.js');
-const close = (a, b) => assert.ok(Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)), a + ' vs ' + b);
-const get = (x, f, t) => L.convertUnits(app.UNITS, x, f).find(r => r.id === t).value;
-test('gallons', () => { close(get(1, 'galus', 'l'), 3.785411784); close(get(1, 'tbsp', 'tsp'), 3); });
+const { spec } = require('./logic.js');
+const run = (value, from, to) => spec.compute({ value, from, to });
+
+test('defaults: 1 litre = 0.26417205 US gallons and weighs about 1 kg as water', () => {
+  const r = run('1', 'l', 'galus');
+  assert.deepEqual(r.items[0], { label: 'US gallons', value: '0.26417205' });
+  assert.equal(r.items[1].value, '1 kg');
+});
+test('exact definitions: 1 US gal = 3.785411784 L, 1 UK gal = 4.54609 L', () => {
+  assert.equal(run('1', 'galus', 'l').items[0].value, '3.7854118');
+  assert.equal(run('1', 'galuk', 'l').items[0].value, '4.54609');
+  assert.equal(run('1', 'galuk', 'galus').items[0].value, '1.2009499'); // 4.54609 / 3.785411784
+  assert.equal(run('1', 'ft3', 'l').items[0].value, '28.316847');
+});
+test('kitchen measures: 1 tbsp = 3 tsp, 1 cup = 250 ml, 2 cups = 0.5 L', () => {
+  assert.equal(run('1', 'tbsp', 'tsp').items[0].value, '3');
+  assert.equal(run('1', 'cup', 'ml').items[0].value, '250');
+  assert.equal(run('2', 'cup', 'l').items[0].value, '0.5');
+});
+test('rejects negative, text, overflow and unknown units', () => {
+  assert.throws(() => run('-1', 'l', 'ml'), /at least 0/);
+  assert.throws(() => run('lots', 'l', 'ml'), /valid number/);
+  assert.throws(() => run('1e307', 'm3', 'tsp'), /too large/);
+  assert.throws(() => run('1', 'l', 'barrel'), /convert to/);
+});

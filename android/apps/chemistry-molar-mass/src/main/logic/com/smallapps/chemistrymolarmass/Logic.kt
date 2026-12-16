@@ -16,6 +16,10 @@ val ELEMENTS = mapOf(
     "Nb" to 92.906, "Mo" to 95.95, "Ag" to 107.87, "Cd" to 112.41, "In" to 114.82, "Sn" to 118.71, "Sb" to 121.76, "Te" to 127.60, "I" to 126.90, "Xe" to 131.29,
     "Cs" to 132.91, "Ba" to 137.33, "La" to 138.91, "Ce" to 140.12, "W" to 183.84, "Pt" to 195.08, "Au" to 196.97, "Hg" to 200.59, "Pb" to 207.2, "Bi" to 208.98,
     "Ra" to 226.0, "U" to 238.03,
+    "Tc" to 98.0, "Ru" to 101.07, "Rh" to 102.91, "Pd" to 106.42, "Pr" to 140.91, "Nd" to 144.24, "Pm" to 145.0, "Sm" to 150.36, "Eu" to 151.96, "Gd" to 157.25,
+    "Tb" to 158.93, "Dy" to 162.50, "Ho" to 164.93, "Er" to 167.26, "Tm" to 168.93, "Yb" to 173.05, "Lu" to 174.97, "Hf" to 178.49, "Ta" to 180.95, "Re" to 186.21,
+    "Os" to 190.23, "Ir" to 192.22, "Tl" to 204.38, "Po" to 209.0, "At" to 210.0, "Rn" to 222.0, "Fr" to 223.0, "Ac" to 227.0, "Th" to 232.04, "Pa" to 231.04,
+    "Np" to 237.0, "Pu" to 244.0,
 )
 
 /** Parses formulas like H2O, Ca(OH)2, CuSO4·5H2O or CuSO4.5H2O into element counts. */
@@ -23,10 +27,14 @@ fun parseFormula(formula: String): Map<String, Int> {
     val total = mutableMapOf<String, Int>()
     for (part in formula.replace(" ", "").split('·', '.', '*').filter { it.isNotEmpty() }) {
         val lead = Regex("""^(\d+)""").find(part)
-        val mult = lead?.value?.toInt() ?: 1
+        val mult = lead?.value?.let { it.toIntOrNull()?.takeIf { n -> n in 1..1000 } ?: fail("The number $it in front of \"$part\" must be from 1 to 1,000.") } ?: 1
         val body = part.substring(lead?.value?.length ?: 0)
         if (body.isEmpty()) fail("\"$part\" has a number but no elements.")
-        parseGroup(body).forEach { (el, n) -> total[el] = (total[el] ?: 0) + n * mult }
+        parseGroup(body).forEach { (el, n) ->
+            val sum = (total[el] ?: 0) + n.toLong() * mult
+            if (sum > 1_000_000) fail("The formula has more than 1,000,000 atoms of $el.")
+            total[el] = sum.toInt()
+        }
     }
     if (total.isEmpty()) fail("Enter a formula such as H2O.")
     return total
@@ -35,7 +43,17 @@ fun parseFormula(formula: String): Map<String, Int> {
 private fun parseGroup(s: String): Map<String, Int> {
     val stack = ArrayDeque<MutableMap<String, Int>>().apply { addLast(mutableMapOf()) }
     var i = 0
-    fun number(): Int { val st = i; while (i < s.length && s[i].isDigit()) i++; return if (i > st) s.substring(st, i).toInt() else 1 }
+    fun number(): Int {
+        val st = i; while (i < s.length && s[i].isDigit()) i++
+        if (i == st) return 1
+        val n = s.substring(st, i).toIntOrNull()?.takeIf { it in 1..1000 } ?: fail("The count ${s.substring(st, i)} in the formula must be from 1 to 1,000.")
+        return n
+    }
+    fun add(map: MutableMap<String, Int>, el: String, k: Long) {
+        val sum = (map[el] ?: 0) + k
+        if (sum > 1_000_000) fail("The formula has more than 1,000,000 atoms of $el.")
+        map[el] = sum.toInt()
+    }
     while (i < s.length) {
         val c = s[i]
         when {
@@ -43,12 +61,12 @@ private fun parseGroup(s: String): Map<String, Int> {
             c == ')' || c == ']' -> {
                 if (stack.size < 2) fail("A closing bracket has no opening bracket.")
                 i++; val n = number(); val top = stack.removeLast()
-                top.forEach { (el, k) -> stack.last()[el] = (stack.last()[el] ?: 0) + k * n }
+                top.forEach { (el, k) -> add(stack.last(), el, k.toLong() * n) }
             }
             c.isUpperCase() -> {
                 var j = i + 1; while (j < s.length && s[j].isLowerCase()) j++
                 val el = s.substring(i, j); if (el !in ELEMENTS) fail("\"$el\" is not an element this app knows. Check capital letters, e.g. Co vs CO.")
-                i = j; val n = number(); stack.last()[el] = (stack.last()[el] ?: 0) + n
+                i = j; val n = number(); add(stack.last(), el, n.toLong())
             }
             else -> fail("Unexpected \"$c\" in the formula.")
         }
@@ -69,8 +87,8 @@ fun buildSpec() = AppSpec(
 ) { v ->
     val counts = parseFormula(v["f"].orEmpty())
     val m = molarMass(counts)
-    val items = mutableListOf("Molar mass" to "${Num.fmt(m, 3)} g/mol")
-    v["g"]?.takeIf { it.isNotBlank() }?.let { items += "Moles" to Num.fmtSmart(Num.parse(it, "Mass", positive = true) / m, 6) }
+    val items = mutableListOf("Molar mass" to "${Num.fmt(m, 3)} g/mol", "Atoms per formula unit" to "${counts.values.sum()}")
+    v["g"]?.takeIf { it.isNotBlank() }?.let { items += "Moles" to Num.fmtSmart(Num.parse(it, "Mass", positive = true, max = 1e9) / m, 6) }
     Output(items = items, columns = listOf("Element", "Atoms", "Mass %"),
         rows = counts.entries.sortedBy { it.key }.map { listOf(it.key, "${it.value}", Num.pct(ELEMENTS[it.key]!! * it.value / m * 100, 2)) })
 }

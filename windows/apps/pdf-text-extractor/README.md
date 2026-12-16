@@ -10,6 +10,8 @@ Pull text from PDFs.
 
 - **PDF files**
 - **Mark where each page starts**
+- **Keep the page layout (columns and tables)**
+- **Password (only for protected PDFs)**
 - **Save .txt files into (empty = next to each PDF)**
 
 ## Run from source

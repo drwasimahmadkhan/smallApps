@@ -17,8 +17,8 @@ fun parseBills(text: String?): List<Bill> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size != 4 || p[0].isEmpty()) fail("Line ${i + 1}: write supplier, bill, paid, due date, like \"Ahmed Traders, 85000, 50000, 2026-12-10\".")
-        val amt = Num.parse(p[1], "Bill on line ${i + 1}", positive = true)
-        val paid = Num.parse(p[2], "Paid on line ${i + 1}", min = 0.0)
+        val amt = Num.parse(p[1], "Bill on line ${i + 1}", positive = true, max = 1e12)
+        val paid = Num.parse(p[2], "Paid on line ${i + 1}", min = 0.0, max = 1e12)
         if (paid > amt + 0.005) fail("Line ${i + 1}: paid is more than the bill.")
         Bill(p[0], amt, paid, Dates.parse(p[3], "the due date on line ${i + 1}"))
     }
@@ -45,7 +45,9 @@ fun buildSpec() = AppSpec(
     val bySupplier = open.groupBy { it.supplier.lowercase() }.map { (_, b) -> b[0].supplier to b.sumOf { left(it) } }.sortedByDescending { it.second }
     Output(
         items = listOf("Total still to pay" to Num.fmt(open.sumOf { left(it) }, 0), "Overdue" to "${Num.fmt(overdue.sumOf { left(it) }, 0)} on ${overdue.size} bill${if (overdue.size == 1) "" else "s"}",
-            "Due in the next $soon days" to Num.fmt(dueSoon.sumOf { left(it) }, 0), "Owe most to" to (bySupplier.firstOrNull()?.let { "${it.first} (${Num.fmt(it.second, 0)})" } ?: "Nobody")),
+            "Due in the next $soon days" to Num.fmt(dueSoon.sumOf { left(it) }, 0), "Owe most to" to (bySupplier.firstOrNull()?.let { "${it.first} (${Num.fmt(it.second, 0)})" } ?: "Nobody"),
+            "Paid so far on these bills" to "${Num.fmt(bills.sumOf { it.paid }, 0)} of ${Num.fmt(bills.sumOf { it.amount }, 0)}",
+            "Bills fully paid" to "${bills.size - open.size} of ${bills.size}"),
         columns = listOf("Supplier", "Left to pay", "Due", "Status"),
         rows = open.map { b ->
             val d = ChronoUnit.DAYS.between(today, b.due)

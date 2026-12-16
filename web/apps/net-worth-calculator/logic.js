@@ -15,7 +15,7 @@
     ],
     compute(v) {
       const a = (v.assets || []).filter(r => String(r.amount || '').trim()), d = (v.debts || []).filter(r => String(r.amount || '').trim());
-      [...a, ...d].forEach(r => L.num(r.amount, r.name || 'Amount', { min: 0 }));
+      [...a, ...d].forEach(r => L.num(r.amount, r.name || 'Amount', { min: 0, max: 1e15 }));
       const ta = total(a), td = total(d);
       if (!ta && !td) L.fail('Add at least one asset or debt.');
       const nw = ta - td;

@@ -10,6 +10,7 @@ Final price after one or more stacked discounts.
 
 - Stack several discounts (e.g. 20% + 10%)
 - Shows the true combined discount
+- Optional flat coupon amount and sales tax
 
 ## Run
 

@@ -10,10 +10,11 @@ Combine images into one PDF.
 
 - **Images (in page order)**
 - **Or a folder of images**
-- **Page order**
+- **Page order** — By file name puts page2 before page10
 - **Page size**
 - **Orientation**
 - **Margin (mm)**
+- **Quality**
 - **Save as (empty = next to the first image)**
 
 ## Run from source

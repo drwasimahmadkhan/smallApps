@@ -98,16 +98,23 @@ def main():
                         measured=m, note=(rv or {}).get("note", ""), problems=why))
         if not ok:
             bad.append(f"{key}: {score}/100, " + "; ".join(why))
-    if "--check" in sys.argv:
-        if bad:
-            print(f"{len(bad)} app(s) below the quality bar:\n" + "\n".join(bad)); sys.exit(1)
-        print(f"quality: all {len(out)} built apps pass (average {sum(o['score'] for o in out) / len(out):.1f}/100)"); return
     avg = sum(o["score"] for o in out) / max(1, len(out))
-    (R / "quality/scores.json").write_text(json.dumps(dict(pass_mark=PASS, average=round(avg, 1), apps=out), indent=1) + "\n", encoding="utf-8")
+    scores_txt = json.dumps(dict(pass_mark=PASS, average=round(avg, 1), apps=out), indent=1) + "\n"
     rows = "\n".join(f'| {o["name"]} | {o["platform"]} | {o["score"]} | {"pass" if o["passed"] else "FAIL: " + "; ".join(o["problems"])} |' for o in sorted(out, key=lambda o: (o["platform"], o["name"])))
-    (R / "QUALITY.md").write_text(
-        "# Quality scorecard\n\n" + __doc__.split("Usage:")[0].strip() + f"\n\n**{sum(o['passed'] for o in out)} of {len(out)} built apps pass. Average score {avg:.1f}/100.**\n\n"
-        "Regenerate with `python quality/score.py`. CI runs `python quality/score.py --check`.\n\n| App | Platform | Score | Result |\n|---|---|---|---|\n" + rows + "\n", encoding="utf-8")
+    quality_txt = ("# Quality scorecard\n\n" + __doc__.split("Usage:")[0].strip() + f"\n\n**{sum(o['passed'] for o in out)} of {len(out)} built apps pass. Average score {avg:.1f}/100.**\n\n"
+        "Regenerate with `python quality/score.py`. CI runs `python quality/score.py --check`.\n\n| App | Platform | Score | Result |\n|---|---|---|---|\n" + rows + "\n")
+    if "--check" in sys.argv:
+        stale = [n for n, t in (("quality/scores.json", scores_txt), ("QUALITY.md", quality_txt))
+                 if not (R / n).exists() or read(R / n) != t]
+        if bad:
+            print(f"{len(bad)} app(s) below the quality bar:\n" + "\n".join(bad))
+        if stale:
+            print("out of date, run python quality/score.py: " + ", ".join(stale))
+        if bad or stale:
+            sys.exit(1)
+        print(f"quality: all {len(out)} built apps pass (average {avg:.1f}/100)"); return
+    (R / "quality/scores.json").write_text(scores_txt, encoding="utf-8")
+    (R / "QUALITY.md").write_text(quality_txt, encoding="utf-8")
     print(f"{sum(o['passed'] for o in out)}/{len(out)} pass, average {avg:.1f}")
     print("\n".join(bad[:400]))
 

@@ -21,7 +21,8 @@
       { id: 'people', label: 'Share between people', type: 'number', value: '1' }
     ],
     compute(v) {
-      const r = cost(L.num(v.km, 'Distance', { positive: true }), L.num(v.mileage, 'Fuel average', { positive: true }), v.unit,
+      if (v.unit !== 'kml' && v.unit !== 'l100') L.fail('Choose how the fuel average is given.');
+      const r = cost(L.num(v.km, 'Distance', { positive: true, max: 1e7 }), L.num(v.mileage, 'Fuel average', { positive: true, max: 1000 }), v.unit,
         L.num(v.price, 'Fuel price', { positive: true }), v.round, L.num(v.people || '1', 'People', { integer: true, min: 1, max: 100 }));
       return { items: [{ label: 'Fuel cost', value: L.fmt(r.total) }, { label: 'Fuel needed', value: L.fmt(r.litres, 1) + ' litres' },
         { label: 'Total distance', value: L.fmt(r.dist, 0) + ' km' }, { label: 'Per person', value: L.fmt(r.each) }, { label: 'Cost per km', value: L.fmt(r.perKm) }] };

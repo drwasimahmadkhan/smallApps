@@ -14,11 +14,12 @@ def test_merge_in_order_and_never_overwrite(tmp_path):
     a = make_pdf(tmp_path / "b_first.pdf", ["A1", "A2"])
     b = make_pdf(tmp_path / "a_second.pdf", ["B1"])
     r = app.compute({"files": f"{a};{b}", "order": "As listed", "bookmarks": True, "out": ""})
-    out = Path(r.items[1][1])
+    out = Path(r.items[2][1])
     assert pdf_texts(out) == ["A1", "A2", "B1"]
+    assert r.rows == [[1, "b_first.pdf", 2, "1-2"], [2, "a_second.pdf", 1, "3"]]
     r2 = app.compute({"files": f"{a};{b}", "order": "By file name", "bookmarks": False, "out": ""})
-    assert Path(r2.items[1][1]).name == "merged (2).pdf"
-    assert pdf_texts(Path(r2.items[1][1])) == ["B1", "A1", "A2"]
+    assert Path(r2.items[2][1]).name == "merged (2).pdf"
+    assert pdf_texts(Path(r2.items[2][1])) == ["B1", "A1", "A2"]
 
 
 def test_errors(tmp_path):
@@ -29,3 +30,33 @@ def test_errors(tmp_path):
     bad.write_text("not a pdf")
     with pytest.raises(InputError):
         app.compute({"files": f"{a};{bad}", "order": "As listed", "bookmarks": True, "out": ""})
+
+
+def test_natural_order_and_bookmarks(tmp_path):
+    from pypdf import PdfReader
+
+    p10 = make_pdf(tmp_path / "part10.pdf", ["X"])
+    p2 = make_pdf(tmp_path / "Part2.pdf", ["Y1", "Y2", "Y3"])
+    r = app.compute({"files": f"{p10};{p2}", "order": "By file name", "bookmarks": True,
+                     "out": str(tmp_path / "book")})
+    out = tmp_path / "book.pdf"
+    assert r.items[:2] == [("Pages in merged PDF", "4"), ("Files merged", "2")]
+    assert pdf_texts(out) == ["Y1", "Y2", "Y3", "X"]
+    rd = PdfReader(str(out))
+    marks = [(o.title, rd.get_destination_page_number(o)) for o in rd.outline if not isinstance(o, list)]
+    assert marks == [("Part2", 0), ("part10", 3)]
+
+
+def test_locked_file_refused(tmp_path):
+    from pypdf import PdfWriter
+
+    a = make_pdf(tmp_path / "a.pdf", ["A"])
+    w = PdfWriter(clone_from=str(a))
+    w.encrypt("secret")
+    with open(tmp_path / "locked.pdf", "wb") as f:
+        w.write(f)
+    with pytest.raises(InputError, match="password protected"):
+        app.compute({"files": f"{a};{tmp_path / 'locked.pdf'}", "order": "As listed", "bookmarks": True, "out": ""})
+    (tmp_path / "x.txt").write_text("x")
+    with pytest.raises(InputError, match="not a PDF"):
+        app.compute({"files": f"{a};{tmp_path / 'x.txt'}", "order": "As listed", "bookmarks": True, "out": ""})

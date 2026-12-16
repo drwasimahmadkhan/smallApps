@@ -1,0 +1,1094 @@
+{
+  "android/calorie-tracker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked defaults by hand: 546+510+670+235 = 1,961 kcal, dinner 670/1961 = 34%. Added % of goal, empty-day and bad-input tests (zero qty, negative kcal, zero goal).",
+    "fixed": [
+      "added % of goal line"
+    ],
+    "drop": false
+  },
+  "android/workout-log": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked volume 4*6*80+3*8*60+3*10*50 = 4,860 kg and Epley 1RM 80*(1+6/30) = 96. Change column said 'Same' when reps or sets dropped; now shows fewer reps/sets.",
+    "fixed": [
+      "change column ignored fewer reps and set changes"
+    ],
+    "drop": false
+  },
+  "android/blood-pressure-diary": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked defaults: (136+132+128+126+124)/5 = 129.2, bottom 82.2 -> 129/82 stage 1 per ACC/AHA 2017; boundary cases 119/80, 180/120, 185/100 checked. Pulse is now range-checked.",
+    "fixed": [
+      "implausible pulse values accepted"
+    ],
+    "drop": false
+  },
+  "android/blood-sugar-diary": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 8,
+    "edges": 8,
+    "note": "Checked average 719/6 = 119.8 mg/dL, 4/6 in range. mmol users had to type limits in mg/dL; limits under 35 are now read as mmol/L (3.9/10 -> 70.2/180). Added ADAG estimated A1c ((119.8+46.7)/28.7 = 5.8%).",
+    "fixed": [
+      "limits only worked in mg/dL for mmol meters",
+      "added estimated A1c"
+    ],
+    "drop": false
+  },
+  "android/period-and-cycle-tracker": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked gaps 28/29/27/29 -> 28-day average, next start 24 Nov + 28 = 22 Dec, ovulation 8 Dec, fertile 3-9 Dec. Added a note when the period is late (24 Dec -> 2 days past expected).",
+    "fixed": [
+      "no hint when a period is late"
+    ],
+    "drop": false
+  },
+  "android/pregnancy-week-tracker": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked Naegele: 1 Jan 2026 + 280 days = 8 Oct 2026, 70 days = 10w0d, 210 days to go. Trimester cut-offs were 13/27 weeks, contradicting its own 28-week milestone; now ACOG 14/28.",
+    "fixed": [
+      "trimester boundaries off by one week"
+    ],
+    "drop": false
+  },
+  "android/sleep-timer-and-log": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked nights 430+375+455+350+520 = 2,130/5 = 426 min = 7h6m and bed-by 06:45 - 7.5h - 15m = 23:00. Fixed 'x h 60 min' rounding and same bed/wake time now refused.",
+    "fixed": [
+      "hm() could print 60 min",
+      "identical bed and wake time accepted as 0 h"
+    ],
+    "drop": false
+  },
+  "android/running-pace-calculator": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 10 km in 55:00 = 5:30/km, 8:51/mile, 10.91 km/h; Riegel 5K 3300*0.5^1.06 = 26:23, half 21.0975 km at 5:00 = 1:45:29. Huge time values crashed with an overflow; now a friendly error.",
+    "fixed": [
+      "integer overflow crash on huge time input"
+    ],
+    "drop": false
+  },
+  "android/heart-rate-zones": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked Tanaka 208-0.7*40 = 180, Karvonen rest 60/max 200 zone 2 = 144-158. Added the % effort column to the table.",
+    "fixed": [
+      "table did not show zone percentages"
+    ],
+    "drop": false
+  },
+  "android/pill-count-tracker": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 45 tablets at 2/day = 22 days (1-22 Dec), refill 18 Dec; 10 days later 25 left. Added tablets-needed-for-30-days line, a 'less than a day' state and a cap so huge counts can't overflow dates.",
+    "fixed": [
+      "huge tablet count crashed date maths",
+      "'Already out' shown while tablets remained"
+    ],
+    "drop": false
+  },
+  "android/weight-loss-goal": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 10 kg at 0.5 kg/week = 20 weeks = 21 May from 1 Jan, 550 kcal/day (7,700 kcal/kg); 10.3 kg -> 145 days -> 26 May. No bugs found; tests strengthened.",
+    "fixed": [],
+    "drop": false
+  },
+  "android/squat-challenge": {
+    "useful": 6,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 30 days, rest every 4th: 23 training days, 23*20 + 5*253 = 1,725 squats, last 130. Rest every 1 day (no training at all) is now refused.",
+    "fixed": [
+      "rest-every-1-day produced an empty plan"
+    ],
+    "drop": false
+  },
+  "android/hydration-for-ramadan": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 2.5 l / 250 ml = 10 glasses spread over 420 awake minutes: first 17:51, last 04:54. Someone who sleeps through sehri was scheduled glasses while asleep; fixed.",
+    "fixed": [
+      "glasses scheduled during sleep when waking after sehri"
+    ],
+    "drop": false
+  },
+  "android/body-measurements-log": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked waist 88->83 = -5 cm, ratio 83/101.5 = 0.82 vs WHO 0.85. The 'waist guide for' choice only affected the ratio; added WHO waist-size risk (80/88 cm women, 94/102 cm men), chest change and size caps.",
+    "fixed": [
+      "waist guide ignored waist size",
+      "chest change not shown"
+    ],
+    "drop": false
+  },
+  "android/calories-burned-estimator": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "MET values match the Compendium of Physical Activities; checked 4.3 MET x 70 kg x 0.5 h = 150.5 kcal and 9.8 x 80 x 0.75 = 588. Added net (above resting) calories.",
+    "fixed": [
+      "added calories above resting"
+    ],
+    "drop": false
+  },
+  "android/expense-tracker": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked total 9,950 over 5 days = 1,990/day, bills 45%. Added optional From/To date filter and 30-day projection; amounts capped so huge input can't break totals.",
+    "fixed": [
+      "no way to look at one period",
+      "no cap on absurd amounts"
+    ],
+    "drop": false
+  },
+  "android/budget-planner": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked limits 110,000, spent 84,200 (76.5%), 25,800 left over 16 remaining days = 1,612.5/day, Bills over by 1,200. No bugs found; tests strengthened.",
+    "fixed": [],
+    "drop": false
+  },
+  "android/udhaar-credit-book": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked balances: Aslam 5,000-2,000 = owes 3,000, Sana -15,000+5,000 = you owe 10,000, Bilal settled. Added a per-person history with running balance; amounts capped.",
+    "fixed": [
+      "no per-person history (only one input)",
+      "no cap on absurd amounts"
+    ],
+    "drop": false
+  },
+  "android/committee-bc-tracker": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 6 x 10,000 = 60,000 pot; Dec 2026 is month 3 = 'You', 30,000 paid so far. Added 'Your pot' status (received / this month / in N months).",
+    "fixed": [
+      "no clear status of your own payout"
+    ],
+    "drop": false
+  },
+  "android/zakat-calculator-mobile": {
+    "useful": 10,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 200,000 + 2 tola x 350,000 = 900,000, silver nisab 612.36 g = 52.5 tola x 4,000 = 210,004, zakat 2.5% = 22,500. A zero rate gave nisab 0 and said 'not above nisab' however rich; now asks for the rate. Added an asset breakdown table.",
+    "fixed": [
+      "zero metal rate silently gave no zakat",
+      "no breakdown of assets"
+    ],
+    "drop": false
+  },
+  "android/loan-emi-calculator-mobile": {
+    "useful": 10,
+    "complete": 9,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked 1,000,000 at 12% for 60 months: EMI 22,244.45, interest 334,666.86 by the standard formula; 500,000 at 18%/36 = 18,076.20. Loan amount now capped.",
+    "fixed": [
+      "no cap on loan amount"
+    ],
+    "drop": false
+  },
+  "android/savings-goals": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked saved 210,000, needed 690,000; bike 120,000 over 365/30.4375 = 11.99 months = 10,007/month. Added months-left column and amount caps.",
+    "fixed": [
+      "no months-left column"
+    ],
+    "drop": false
+  },
+  "android/bill-reminders": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked unpaid 8,500+2,400+900+1,500 = 13,300, mobile 2 days late, gas next on 18 Dec. Added overdue amount and amount due in the next 7 days.",
+    "fixed": [
+      "no overdue or due-soon amounts"
+    ],
+    "drop": false
+  },
+  "android/subscription-tracker": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked monthly 1,100+479+6,500/12+15,000/3 = 7,120.67; YouTube from 2 Jul monthly next renews 2 Jan 2027 (17 days); 31 Jan monthly -> 31 Mar. No bugs; price cap and tests added.",
+    "fixed": [
+      "Price capped at a sane maximum",
+      "Tests strengthened with hand-checked totals and bad input"
+    ],
+    "drop": false
+  },
+  "android/split-bills": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked nets Ali +1,600, Sara -500, Usman -1,100 by hand -> Usman pays Ali 1,100, Sara pays Ali 500; thirds of 100 sum to 66.67. Added biggest payer line and amount cap.",
+    "fixed": [
+      "Added 'Biggest payer'",
+      "Amount cap"
+    ],
+    "drop": false
+  },
+  "android/shopping-price-compare": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 180/400 g = 450/kg, 420/1 kg = 420/kg, 520/1,200 g = 433.33/kg, best saves 6.7%. Packs in different units couldn't be compared; sizes now accept their own unit (1.5kg vs 500g -> 300 vs 320 per kg).",
+    "fixed": [
+      "could not compare items sized in different units"
+    ],
+    "drop": false
+  },
+  "android/currency-converter-mobile": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 100 USD x 280 = 28,000 PKR and 28,000 PKR -> 100 USD -> 375 SAR (cross via base). A rate line for the base currency silently overrode 1.0; now refused. Amount and rate caps added.",
+    "fixed": [
+      "base currency rate could be overwritten"
+    ],
+    "drop": false
+  },
+  "android/tip-calculator-mobile": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 4,850 + 10% = 5,335, /3 = 1,778.33 -> 1,780 each. Rounding up hid the real amount collected; added collected total and actual tip (490 = 10.1%).",
+    "fixed": [
+      "rounded shares hid the true total and tip"
+    ],
+    "drop": false
+  },
+  "android/discount-calculator-mobile": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked 5,000 with 20% then 10% = 3,600 (28% combined). Added optional sales tax after discount (17% -> 4,212) and a price cap.",
+    "fixed": [
+      "added sales tax after discount"
+    ],
+    "drop": false
+  },
+  "android/gold-rate-calculator": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 1 tola 22K at 350,000/tola 24K = 350,000 x 22/24 = 320,833.33; 1 tola = 11.6638 g = 12 masha = 96 ratti. Added sell-back value after the shop's deduction and the 24K rate per 10 g; weights capped.",
+    "fixed": [
+      "no sell-back value",
+      "no per-10 g rate"
+    ],
+    "drop": false
+  },
+  "android/fuel-expense-log": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 810 km / 61 L = 13.3 km/L, last leg 390/29 = 13.4, cost per km (8,480+7,772)/810 = 20.06 (full-tank method). Added L/100 km and input caps.",
+    "fixed": [
+      "added L/100 km"
+    ],
+    "drop": false
+  },
+  "android/salary-calculator": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked gross 130,000, deductions 4,500 + 8% of 80,000 + 400 = 11,300, net 118,700 (91.3%). No bugs; amount caps and tests added. Tax is typed from the payslip by design.",
+    "fixed": [
+      "Caps on salary and allowance inputs",
+      "Tests strengthened with hand-checked values"
+    ],
+    "drop": false
+  },
+  "android/petrol-cost-splitter": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked 60 km / 12 km/L = 5 L x 265 = 1,325 / 4 = 331.25. Added round-trip option and fuel cost per km; caps added.",
+    "fixed": [
+      "added round trip"
+    ],
+    "drop": false
+  },
+  "android/net-worth-tracker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked assets 3,560,000 - liabilities 795,000 = 2,765,000, debt ratio 22.3%, change +265,000 = 10.6% of 2,500,000. A falling net worth showed the sign twice ('−100 (-100%)'); fixed. Value caps and bad-input tests added.",
+    "fixed": [
+      "double minus sign on a fall in net worth"
+    ],
+    "drop": false
+  },
+  "android/daily-sales-book": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked sales 18,140, gross profit 1,630 on 17,260 costed sales = 9.4%, after 1,500 expenses 130. Added opening cash, expected drawer cash (5,000 + 18,140 - 1,500 = 21,640) and a closing drawer check.",
+    "fixed": [
+      "no cash drawer reconciliation"
+    ],
+    "drop": false
+  },
+  "android/cash-counter": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked 2x5,000 + 7x1,000 + 13x100 = 18,300 in 22 notes, PKR denominations incl. Rs 75. Expected total silently ignored garbage like 'abc'; now a friendly error.",
+    "fixed": [
+      "invalid expected total silently ignored"
+    ],
+    "drop": false
+  },
+  "android/profit-calculator": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked cost 800 / price 1,000: margin 20%, markup 25%; price for 30% margin = 800/0.7 = 1,142.86. Target margin text was silently ignored if invalid; now validated. Added total sales.",
+    "fixed": [
+      "invalid target margin silently ignored"
+    ],
+    "drop": false
+  },
+  "android/wallet-balance-tracker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked defaults by hand: Cash 25,500, Bank 210,000, JazzCash 1,300, Easypaisa 200 = 237,000; transfers excluded from in/out. A transfer to the same account is now refused; amounts capped.",
+    "fixed": [
+      "self-transfer accepted"
+    ],
+    "drop": false
+  },
+  "android/debt-payoff-planner": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked against the amortisation formula: 1,000 at 12% paying 100 leaves 58.40 after 10 months, done in month 11 with 58.98 interest. Snowball/avalanche order verified. Added total-to-pay line and caps.",
+    "fixed": [
+      "added total amount paid"
+    ],
+    "drop": false
+  },
+  "android/rent-tracker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 6 x 45,000 = 270,000 due, 220,000 paid, 50,000 due; 10% rise from the anniversary gives 49,500. Payments dated before the start month were counted in 'Total paid' but not the balance; fixed. Added total due and a 50-year limit.",
+    "fixed": [
+      "payments before start month counted in total paid"
+    ],
+    "drop": false
+  },
+  "android/kids-pocket-money": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 30% of 500 = 150/week, 4,800 needed = 32 weeks, 7,800 a year. Daily allowance used a 360-day year (now 365: 50/day = 18,250). Tiny saving rates overflowed the period count; now capped with a message.",
+    "fixed": [
+      "daily yearly total used 360 days",
+      "integer overflow with tiny saving rates"
+    ],
+    "drop": false
+  },
+  "android/recurring-deposit-calculator": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked 10,000/month at 10% for 24 months against the bank closed form P((1+i)^n-1)/(1-(1+i)^(-1/3)): 266,439.55. Had no bad-input test and no schedule; added a year-by-year value table and caps.",
+    "fixed": [
+      "no bad-input test",
+      "no year-by-year table"
+    ],
+    "drop": false
+  },
+  "android/credit-card-due-tracker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 107,000 of 300,000 = 36%, Mastercard due 5 Jan, minimum 5% = 3,100; 31st in February -> 28 Feb. Added available credit and total minimum payments.",
+    "fixed": [
+      "no available-credit or total-minimum line"
+    ],
+    "drop": false
+  },
+  "android/wedding-expense-tracker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked costs 2,510,000 vs budget 2,500,000, paid 1,000,000. Added optional wedding date with days left and weekly amount needed (1,510,000 over 13 weeks = 116,154); an empty 'paid' column no longer errors.",
+    "fixed": [
+      "blank paid value caused an error",
+      "no countdown or weekly amount"
+    ],
+    "drop": false
+  },
+  "android/donation-tracker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 2026 total 105,000 = 87.5% of 120,000, zakat 40%. An invalid goal was silently ignored; now an error. Added amount still to give.",
+    "fixed": [
+      "invalid goal silently ignored"
+    ],
+    "drop": false
+  },
+  "android/event-countdown": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 16 Dec 2026 -> 1 Mar 2027 = 75 days (10 w 5 d); 29 Feb birthday falls on 28 Feb in 2027. A misspelt 'every year' silently made a one-off event; now refused. Added the 'turns N years' column for yearly events.",
+    "fixed": [
+      "unknown repeat word silently ignored",
+      "no anniversary count"
+    ],
+    "drop": false
+  },
+  "android/time-tracker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 315+65+80 = 460 min = 7h40, billable 395 min (86%), earned 5.25x3,000 + 1.33x2,500 = 19,083. Added average per billable hour and rate cap.",
+    "fixed": [
+      "added average hourly rate"
+    ],
+    "drop": false
+  },
+  "android/shift-calendar": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 6-day rotation from 1 Dec: 16 Dec = position 3 = Night, 1 Jan = position 1 = Day, next off 17 Dec; dates before the start wrap correctly. Had no bad-input test; added.",
+    "fixed": [
+      "no bad-input test"
+    ],
+    "drop": false
+  },
+  "android/reading-tracker": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 150 pages in 16 days = 9.4/day, 170 left -> 19 days -> 4 Jan 2027, 12 pages/day to finish by 31 Dec. 'date: pages' lines accepted any text as the date; now validated.",
+    "fixed": [
+      "log dates not validated"
+    ],
+    "drop": false
+  },
+  "android/decision-maker": {
+    "useful": 6,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked weights: defaults 1+1+2+1 = 5 so karahi 40%; 4,000 seeded draws with 1:3 weights land near 75%. 'x0' was silently turned into x1; now refused. Added 'all in random order' (turn order) and the chance of the pick.",
+    "fixed": [
+      "x0 weight silently changed to 1",
+      "no shuffle-all mode"
+    ],
+    "drop": false
+  },
+  "android/pros-and-cons": {
+    "useful": 6,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked defaults: pros 4+3+1 = 8 vs cons 5 -> leaning yes, 62% of the weight; strong/even verdicts tested. Added pros share line.",
+    "fixed": [
+      "Added 'Pros share of all weight'"
+    ],
+    "drop": false
+  },
+  "android/car-maintenance-log": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked oil 48,200+5,000-52,900 = 300 km = 6 days at 1,500 km/month -> 22 Dec; air filter 2,900 km over; brakes 2,100 km -> 28 Jan; date-only limits work. A 'last km' above the odometer gave nonsense; now refused.",
+    "fixed": [
+      "last service km above odometer accepted"
+    ],
+    "drop": false
+  },
+  "android/birthday-reminder": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked Hina turns 32 today, Abbu in 12 days, 29 Feb birthday on 28 Feb 2027 = 74 days, turns 7. A future birth year gave a negative age; now refused.",
+    "fixed": [
+      "future birth year gave negative age"
+    ],
+    "drop": false
+  },
+  "android/gift-planner": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked bought 4,500+2,200 = 6,700, plan 24,800 vs 25,000 budget leaves 200, 18,100 still to buy. No bugs; added people count, caps and tests.",
+    "fixed": [
+      "Added 'People' count",
+      "Caps on amounts"
+    ],
+    "drop": false
+  },
+  "android/hours-worked-log": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 495+595+455+610+240 = 2,395 min = 39h55, daily overtime 260 min = 4h20; 10 h at 500 with 1.5x overtime = 5,500. An invalid pay rate was silently ignored; now an error.",
+    "fixed": [
+      "invalid pay rate silently ignored"
+    ],
+    "drop": false
+  },
+  "android/unit-converter": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked mile = 1.609344 km, maund = 40 seer, seer = 80 tola, kanal = 20 marla (225 sq ft), KiB = 1,024 B. Temperature was missing entirely; added C/F/K with absolute-zero check (100 C = 212 F, -40 F = -40 C). Tiny results rounded to 0; now shown with 4 significant digits.",
+    "fixed": [
+      "no temperature conversion",
+      "tiny results shown as 0"
+    ],
+    "drop": false
+  },
+  "android/percentage-calculator-mobile": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked 15% of 2,400 = 360, 30 of 200 = 15%, 80 -> 100 = +25%, 250 -> 200 = -20%. Only one bare number was shown; added a plain-words sentence and the formula, plus input bounds so huge values can't overflow.",
+    "fixed": [
+      "result had no explanation",
+      "huge inputs could overflow to Infinity"
+    ],
+    "drop": false
+  },
+  "android/age-calculator-mobile": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked 15 Jun 1990 -> 16 Dec 2026 = 36y 6m 1d, 13,333 days (independent date difference), 438 months, born on a Friday; 29 Feb birthdays fall on 28 Feb. Added total months and weekday of birth.",
+    "fixed": [
+      "added total months and birth weekday"
+    ],
+    "drop": false
+  },
+  "android/date-calculator": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked 1 Jan -> 1 Apr 2026 = 90 days, 64 weekdays, 26 weekend days; 2024 has 366 days; +100 days = 11 Apr 2026. Fractional 'days to add' was silently truncated; now must be whole. Added weekend days.",
+    "fixed": [
+      "fractional days silently truncated"
+    ],
+    "drop": false
+  },
+  "android/random-number-and-dice": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked ranges: 500 seeded dice rolls stay in 1-6 and hit every face, 1,000 coin flips near 50%, unique draws of 10 from 1-10 give each once; reversed range refused. Added a sorted list for number draws.",
+    "fixed": [
+      "Added a 'Sorted' line for number draws"
+    ],
+    "drop": false
+  },
+  "android/area-measure-marla": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked 30x60 ft = 1,800 sq ft = 8 marla (225) = 0.4 kanal = 200 sq yd; revenue acre 8 kanal x 20 x 272.25 = 43,560 sq ft; 1 kanal of 250-sq-ft marla = 464.5152 m2. Size caps added.",
+    "fixed": [
+      "Caps on inputs"
+    ],
+    "drop": false
+  },
+  "android/tip-and-split-calculator": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked 4,850 + 10% = 5,335 / 4 = 1,333.75 -> 1,340 each, 25 extra; 2,000 + 16% + 10% = 2,520 / 3 = 840. Added collected-total row and bill cap.",
+    "fixed": [
+      "Added 'Collected' row and a rounding note",
+      "Bill cap"
+    ],
+    "drop": false
+  },
+  "android/multiplication-tables": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked 7x10 = 70, 12x12 = 144, -3x2 = -6; quiz questions unique and multiples of the table. Added a mixed quiz across tables 2..N, the usual next step for children.",
+    "fixed": [
+      "no mixed-table quiz"
+    ],
+    "drop": false
+  },
+  "android/gpa-calculator-mobile": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked (3x4.0 + 4x3.33 + 2x3.67)/9 = 32.66/9 = 3.63 on the common 4-point scale. Only showed two numbers; added a per-course table, grade points and an optional new CGPA from previous CGPA and credits ((3.2x60+32.66)/69 = 3.26).",
+    "fixed": [
+      "no course breakdown",
+      "no running CGPA"
+    ],
+    "drop": false
+  },
+  "android/cgpa-calculator-mobile": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked 3.2x18 + 3.5x17 + 3.8x18 = 185.5/53 = 3.50; target 3.6 with 18 hours needs (3.6x71-185.5)/18 = 3.89. Invalid target was silently ignored; 'Already reached' was misleading; added the best CGPA reachable next semester.",
+    "fixed": [
+      "invalid target silently ignored",
+      "misleading 'already reached' wording"
+    ],
+    "drop": false
+  },
+  "android/unit-circle-quiz": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: sin 30 = 1/2, cos 30 = 0.866 accepted as √3/2, tan 60 = √3, tan 90 undefined. Answers accept fractions, roots and decimals; bad and empty answers and 1/0 are refused (tested).",
+    "fixed": [
+      "Added tests for decimal answers, tan 60 and refusal of 1/0 and empty answers"
+    ],
+    "drop": false
+  },
+  "android/exam-countdown": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand with today 2027-02-20: Physics on 2 Mar is 10 days away, 30 h needs 3.0 h a day; all 95 h before Maths on 9 Mar (17 days) need 5.6 h a day; at 6 h a day it fits (30<=60, 55<=78, 95<=102), at 2 h it fails at Physics and at 5.5 h at Maths.",
+    "fixed": [
+      "Hours per exam capped at 10,000",
+      "Tests rewritten with hand-checked days, hours per day, the plan check and past/today exams"
+    ],
+    "drop": false
+  },
+  "android/attendance-calculator-mobile": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: 42 of 60 is 70%; 12 classes in a row give 54/72 = 75%. 45/50 at 75% can miss 10 (45/60 = 75%). New term-end check: with 40 classes left, 75 of 100 are needed so attend at least 33, best possible 82%; with 10 left, 53 of 70 are needed, 11 more, so it is not possible.",
+    "fixed": [
+      "Added optional 'classes still to be held' field with best possible attendance and minimum classes to attend",
+      "More tests including 100% target and bad inputs"
+    ],
+    "drop": false
+  },
+  "android/chemistry-molar-mass": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked against IUPAC standard weights: H2O 18.015, NaCl 58.44, Ca(OH)2 74.092, CuSO4·5H2O 249.68 g/mol; 9.0075 g of water is 0.5 mol and H is 11.19% by mass. Prussian blue Fe4[Fe(CN)6]3 counts Fe7 C18 N18.",
+    "fixed": [
+      "Added the missing elements up to Pu (Pd, Ru, Rh, lanthanides, Hf to Rn, Th, U neighbours)",
+      "Huge counts or multipliers no longer crash with a number overflow; they are refused",
+      "Mass capped at 1e9 g",
+      "Added 'Atoms per formula unit'"
+    ],
+    "drop": false
+  },
+  "android/physics-solver": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: F = 12 x 2.5 = 30 N; R = 230/23 = 10 ohm; KE 18 J with m 4 kg gives v = 3 m/s; PE 98.1 J with 2 kg gives h = 5 m; weight of 70 kg = 686.7 N; 2 A for 30 s = 60 C; T 0.02 s = 50 Hz.",
+    "fixed": [
+      "Added three formulas: weight, charge and frequency/period",
+      "A value given twice is refused; values capped at 1e100",
+      "Added 'Formula used' and a check line that recomputes the result from all values"
+    ],
+    "drop": false
+  },
+  "android/statistics-calculator-mobile": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked with Python's statistics module: for 12 15 15 18 20 22 25 the mean is 18.1429, sample SD 4.5251, population SD 4.1894, quartiles (inclusive) 15 and 21, IQR 6. For 2 4 4 4 5 5 7 9 the population SD is 2.",
+    "fixed": [
+      "Added quartiles Q1/Q3 and IQR (QUARTILE.INC method, stated in a note)",
+      "Added a value/count/share table",
+      "Sample SD for a single number now says 'Needs 2 or more numbers' instead of a dash",
+      "Numbers parsed with Num.parse, capped at ±1e15 and 100,000 values (NaN and Infinity refused)"
+    ],
+    "drop": false
+  },
+  "android/fraction-calculator-mobile": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 9,
+    "note": "Checked by hand: 1 1/2 + 3/4 = 6/4 + 3/4 = 9/4 = 2 1/4 = 2.25 = 225%; 1/6 + 1/4 = 2/12 + 3/12 = 5/12; 2/3 ÷ 3/4 = 2/3 × 4/3 = 8/9; -7/3 = -2 1/3. Exact BigInteger arithmetic.",
+    "fixed": [
+      "Added Percent and Working (common denominator) lines",
+      "Decimal now uses BigDecimal so huge numerators and denominators no longer show a dash",
+      "Empty input and inputs over 40 characters are refused"
+    ],
+    "drop": false
+  },
+  "android/equation-solver-mobile": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: x² − 5x + 6 has D = 1, roots 2 and 3, vertex (2.5, −0.25), sum 5, product 6; 2x² − 5x − 3 gives −0.5 and 3; x² + 2x + 5 gives −1 ± 2i; 4x − 10 = 0 gives 2.5. The stable formula keeps the small root of x² − 1e8x + 1 at 1e-8.",
+    "fixed": [
+      "Coefficients capped at ±1e12 so b² cannot overflow",
+      "Added parabola direction and sum/product of roots",
+      "Linear mode shows the equation and a check line"
+    ],
+    "drop": false
+  },
+  "android/grocery-budget": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand for December 2026, day 16: spent 37,300 of 60,000 (62%), 22,700 left over 16 days = 1,418.75 a day, pace 37,300/16 x 31 = 72,268.75, even spend by day 16 = 30,967.7; with a 30,000 budget it is over by 7,300.",
+    "fixed": [
+      "Added % of budget used, 'Over budget by', even-spend-by-today and biggest spend",
+      "Budget and amounts capped at 1e12",
+      "Tests cover last day, empty list and bad day, month and budget"
+    ],
+    "drop": false
+  },
+  "android/milk-delivery-log": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand for November 2026: 27 days x 2 L + 0 + 3 + 3 = 60 L, x 220 = 13,200; 29 delivery days averaging 2.07 L; paid 14,000 means 800 paid in advance. February 2027 with no changes: 28 x 2 = 56 L.",
+    "fixed": [
+      "Overpayment now reads 'Paid in advance' instead of a negative amount",
+      "A day listed twice is refused instead of silently overwritten",
+      "Added delivery days and average per delivery day",
+      "Caps on litres, rate and paid"
+    ],
+    "drop": false
+  },
+  "android/maid-attendance": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand for November 2026: 30 days minus 5 Sundays = 25 working days, 25,000/25 = 1,000 a day; 3 absences minus 2 paid leaves = 1 unpaid day, pay 24,000; with 2 extra days and a 5,000 advance it is 21,000; a 30,000 advance leaves −6,000 to carry over.",
+    "fixed": [
+      "Added extra days worked on the day off (paid per day, cannot exceed the off days)",
+      "Added 'Paid leaves used'",
+      "Caps on pay and advance"
+    ],
+    "drop": false
+  },
+  "android/newspaper-bill-log": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand for November 2026: missed 3rd and 17th (Tuesdays) -> 23 weekdays x 40 = 920 plus 5 Sundays x 50 = 250, papers 1,170 + 100 fee = 1,270; full month would be 1,250 so 80 saved; missing Sunday the 1st saves 50.",
+    "fixed": [
+      "Added 'Already paid' with Still to pay / Paid in advance",
+      "Added 'Saved by missed days'",
+      "Caps on prices and fee"
+    ],
+    "drop": false
+  },
+  "android/utility-meter-readings": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: 30 days/368 units = 12.3 a day, 31 days/263 = 8.5, 19 days/143 = 7.53; 30-day estimate 225.8 units, cost at 50 = 11,289.47; overall 774 units over 80 days = 9.7 a day; expected next reading 11,230.",
+    "fixed": [
+      "Price now uses Num.parse, so text like 'abc' is refused instead of silently ignored",
+      "Added total used over the whole span and the expected reading 30 days on",
+      "Reading capped at 1e12"
+    ],
+    "drop": false
+  },
+  "android/school-fee-tracker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: at month 6 Ali owes 12,500 and Hassan 2 x 7,500, total 27,500; year 29,800 x 12 + 3 x 8,000 = 381,600; fees paid 151,300 and left 206,300. At month 3 all three have paid ahead.",
+    "fixed": [
+      "Added fees paid so far, fees left this year and who has paid ahead",
+      "Months so far cannot exceed the school year",
+      "Caps on fees"
+    ],
+    "drop": false
+  },
+  "android/gas-cylinder-tracker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: gaps 35, 33, 36 days average 34.67, so the next refill is 35 days after 2 Dec 2026 = Wed 6 Jan 2027, 21 days after 16 Dec; 11.8 kg / 34.67 = 0.34 kg a day; 3,200 x 30 / 34.67 = 2,769.23 a month and 33,692 a year.",
+    "fixed": [
+      "Price now uses Num.parse, so bad text is refused instead of ignored",
+      "Added shortest/longest gap, refills a year and cost per year",
+      "Cap on kg per refill"
+    ],
+    "drop": false
+  },
+  "android/time-zone-helper": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: on 15 Jan 2026 2 PM Karachi (UTC+5) is 9 AM London (UTC+0); in July London is UTC+1, so the gap is −4:00 and both work days overlap 1 PM to 5 PM Karachi time; Delhi is +0:30, so the overlap is 9:00 AM to 4:30 PM; Los Angeles (UTC−8) has none.",
+    "fixed": [
+      "Added a 'City to plan a call with' field showing its time and the shared 9-to-5 window in half-hour steps (DST aware)"
+    ],
+    "drop": false
+  },
+  "android/fuel-stops-planner": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: 40 L tank with 15% reserve at 13 km/L gives 442 km per fill; 1,200 km from full needs 2 stops (latest at km 442 and 884), 92.3 L costing 24,462 at 265, of which at least 58.3 L must be bought on the way.",
+    "fixed": [
+      "Added first fill-up point, fuel to buy on the way and a table of the latest km for each stop",
+      "Start and reserve parsed with bounds; price capped",
+      "Tests now include an assertThrows bad-input test"
+    ],
+    "drop": false
+  },
+  "android/road-trip-splitter": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: the old code charged every rider fuel for their own km, so 3 riders paid for 950 km of fuel when the car drove 380 km (total 20,865 instead of 9,246). Now each stretch is split among those in the car: 0-190 km costs 4,323.08 split 3 ways, 190-380 km 4,323.08 split 2 ways, so Ali pays 3,803 and Usman 1,641.",
+    "fixed": [
+      "Bug: fuel was counted once per rider instead of once per car km; costs are now shared stretch by stretch among the riders in the car",
+      "Added car distance, equal-split comparison and a Km column",
+      "Caps on km, price, tolls and riders"
+    ],
+    "drop": false
+  },
+  "android/luggage-weight-check": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: checked 24.2 + 12.6 = 36.8 of 40 kg (3.2 left), cabin 7.5 of 7, big suitcase 1.2 over the 23 kg piece limit and the small one has 10.4 kg room, so moving 1.2 kg fixes it; 45 kg checked on a 40 kg allowance at 2,000 per kg costs 10,000.",
+    "fixed": [
+      "Added suggestions for moving weight between bags",
+      "Added optional excess fee per kg and total weight of all bags",
+      "Caps on allowances and number of bags"
+    ],
+    "drop": false
+  },
+  "android/flight-countdown": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: from 16 Dec 13:00 to 20 Dec 21:40 is 4 d 8 h 40 min; 3 h early and 45 min drive means leave 17:55, reach 18:40; online check-in opens Sat 19 Dec 21:40; a 02:15 flight with 4 h early means leaving 21:30 the night before.",
+    "fixed": [
+      "Added typical online check-in opening and counter closing times",
+      "Tests for midnight crossing, domestic option and bad times"
+    ],
+    "drop": false
+  },
+  "android/fasting-days-tracker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: 3 + 7 + 5 = 15 missed, 4 made up leaves 11; fasting Mondays and Thursdays from Mon 14 Dec 2026 the 11th fast is Mon 18 Jan 2027; every day it is Thu 24 Dec; with 2 left on weekends it ends Sun 20 Dec.",
+    "fixed": [
+      "Year must be a real year (1900-2200); an empty list is refused",
+      "Added fasts per week and made-up share",
+      "Note when more fasts are made up than missed"
+    ],
+    "drop": false
+  },
+  "android/habit-breaker": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: 1 Oct to 16 Dec 2026 is 76 days, saving 34,200 at 450 a day and 50.7 hours at 40 min; day 90 is Wed 30 Dec, 14 days away. With 6 days against a best of 21, day 22 beats it, 16 days on.",
+    "fixed": [
+      "'Days to beat it' was one short (reaching the best only ties it); a tie now says so",
+      "Next milestone shows days to go; added yearly saving",
+      "Cap on money per day"
+    ],
+    "drop": false
+  },
+  "android/shop-khata": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand on 16 Dec 2026: Rashid 3,200 + 1,800 − 3,000 = 2,000, last paid 1 Nov (45 days, flagged); Naseem Bibi 6,500 over the 5,000 limit and unpaid for 92 days since 15 Sep; Haji Sahib clear; Kamran 950 (6 days, OK). Total 9,450, credit given 14,850, payments 5,400.",
+    "fixed": [
+      "A customer who paid more than owed now shows 'Paid in advance' and is not counted for a reminder",
+      "Added credit given, payments received and advance held",
+      "Caps on amounts and limit; tests grew from 2 to 4 with bad-date and empty-name cases"
+    ],
+    "drop": false
+  },
+  "android/staff-attendance": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: Imran 12 of 13 working days = 92%, Shazia 12.5/13, Akbar 8/13 = 62% (flagged below 85%), Tariq 13/13; overall 45.5/52 = 87.5%. At 1,000 a day with paid leave the wages are 47,500; with unpaid leave 45,500.",
+    "fixed": [
+      "Added optional daily wage and paid-leave switch with a Pay column and total wages",
+      "Tests grew from 2 to 5, including all-off-days, lower-case marks and bad lines"
+    ],
+    "drop": false
+  },
+  "android/salary-book": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: Imran 32,000/30 = 1,066.67 a day, 2 days absent = 2,133, 6 h overtime = 800, minus 5,000 advance = 25,667; total pay 102,951 from salaries of 122,000 with 6,699 deducted and 2,650 overtime; 24,000 with 10 h at 1.5x = +1,500.",
+    "fixed": [
+      "Added salaries before changes, total absence deductions and total overtime",
+      "Caps on salary and advance",
+      "Tests grew from 3 to 4 with overtime-rate and bad-line cases"
+    ],
+    "drop": false
+  },
+  "android/supplier-payments": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand on 16 Dec 2026: open amounts 35,000 + 36,000 + 40,000 + 10,000 = 121,000; overdue City Packaging and Ahmed's 10 Dec bill = 45,000; due within 7 days Khan Dairy 36,000; Ahmed Traders owes 75,000 in all; 178,500 paid of 299,500 billed.",
+    "fixed": [
+      "Added paid so far and bills fully paid",
+      "Caps on amounts",
+      "Tests grew from 2 to 4 with due-today, all-paid and bad-line cases"
+    ],
+    "drop": false
+  },
+  "android/profit-margin-mobile": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 8,
+    "note": "Checked by hand: cost 800, price 1,000 gives 200 profit, 20% margin, 25% markup, and up to 20% (200) discount before a loss; 25% margin on 800 needs 800/0.75 = 1,066.67 (a 33.33% markup); 50 items give 50,000 sales, 40,000 cost and 10,000 profit.",
+    "fixed": [
+      "A −100% markup (price 0) is refused instead of showing a broken margin",
+      "Added largest discount before a loss, and total sales and cost when items sold are given",
+      "Caps on cost, price and quantity"
+    ],
+    "drop": false
+  },
+  "android/daily-cash-book": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Checked by hand: 15,000 + 24,050 in − 6,100 out = 32,950 in the book, net +17,950, counted 32,900 so 50 short; the biggest payment is supplier Ahmed 3,500; with 100 opening and 500 paid out first the balance dips below zero at line 1 and the app says so.",
+    "fixed": [
+      "Added net for the day and biggest payment out",
+      "Note when the running balance goes below zero (a missing or out-of-order entry)",
+      "Caps on amounts"
+    ],
+    "drop": false
+  }
+}

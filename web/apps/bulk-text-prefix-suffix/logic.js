@@ -26,9 +26,14 @@
       { id: 'skipBlank', label: 'Skip blank lines', type: 'checkbox', value: true }
     ],
     compute(v) {
-      if (!String(v.text).trim()) L.fail('Paste some lines.');
-      const out = apply(v.text, { prefix: v.prefix || '', suffix: v.suffix || '', quote: v.quote, join: v.join, joinWith: v.joinWith === undefined ? ', ' : v.joinWith, trim: v.trim, skipBlank: v.skipBlank });
-      return { items: [{ label: 'Characters', value: String(out.length) }], text: out, filename: 'lines.txt' };
+      if (!String(v.text || '').trim()) L.fail('Paste some lines.');
+      if (!['none', 'single', 'double'].includes(v.quote || 'none')) L.fail('Choose how to wrap each line.');
+      // let people type \n or \t in the separator box
+      const joinWith = (v.joinWith === undefined ? ', ' : String(v.joinWith)).replace(/\\n/g, '\n').replace(/\\t/g, '\t');
+      const o = { prefix: v.prefix || '', suffix: v.suffix || '', quote: v.quote || 'none', join: v.join, joinWith, trim: v.trim, skipBlank: v.skipBlank };
+      const out = apply(v.text, o);
+      const count = apply(v.text, { ...o, prefix: '', suffix: '', quote: 'none', join: false }).split('\n').length;
+      return { items: [{ label: 'Lines used', value: String(count) }, { label: 'Characters', value: String(out.length) }, { label: 'Output', value: v.join ? 'one line' : count + ' lines' }], text: out, filename: 'lines.txt' };
     }
   };
   return { meta, spec, apply };

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import fnmatch
 import re
 from datetime import datetime
 from pathlib import Path
@@ -12,10 +13,21 @@ INVALID = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 RESERVED = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}
 
 
+LOG = "rename-log.csv"
+MAX_NAME = 255
+
+
 def list_files(folder: Path, pattern: str = "*") -> list[Path]:
+    """Files directly in the folder whose name matches any of the ';'-separated patterns (case-insensitive)."""
     if not folder.is_dir():
         fail("Choose a folder that exists.")
-    return sorted((p for p in folder.glob(pattern or "*") if p.is_file()), key=lambda p: p.name.lower())
+    pats = [x.strip().lower() for x in re.split(r"[;,]", pattern or "*") if x.strip()] or ["*"]
+    if any("/" in x or "\\" in x for x in pats):
+        fail("The file pattern matches names only, for example *.jpg (no folders).")
+    return sorted((p for p in folder.iterdir()
+                   if p.is_file() and p.name != LOG and not p.name.startswith(".~renaming~")
+                   and any(fnmatch.fnmatchcase(p.name.lower(), x) for x in pats)),
+                  key=lambda p: p.name.lower())
 
 
 def new_name(path: Path, index: int, template: str, find: str, replace: str, case: str, use_regex: bool) -> str:
@@ -49,8 +61,10 @@ def new_name(path: Path, index: int, template: str, find: str, replace: str, cas
 
 
 def check_name(name: str) -> str | None:
-    if not name or name in (".", ".."):
+    if not name or name in (".", "..") or not name.strip(". "):
         return "empty name"
+    if len(name) > MAX_NAME:
+        return f"longer than {MAX_NAME} characters"
     if INVALID.search(name):
         return "contains a character Windows does not allow"
     if name.rstrip(". ") != name:
@@ -86,13 +100,32 @@ def apply(rows: list[tuple[Path, str, str]], log_path: Path | None = None) -> in
     todo = [(p, nn) for p, nn, problem in rows if not problem and p.name != nn]
     if any(problem for _, _, problem in rows):
         fail("Fix the problems shown in the preview first.")
-    temps = []
-    for i, (p, nn) in enumerate(todo):
-        tmp = p.with_name(f".~renaming~{i}~{p.name}")
-        p.rename(tmp)
-        temps.append((tmp, p.with_name(nn), p))
-    for tmp, final, _ in temps:
-        tmp.rename(final)
+    moving = {str(p).lower() for p, _ in todo}
+    for p, nn in todo:
+        if not p.exists():
+            fail(f"{p.name} is no longer in the folder. Preview again.")
+        target = p.with_name(nn)
+        if target.exists() and str(target).lower() not in moving and nn.lower() != p.name.lower():
+            fail(f"{nn} already exists. Preview again.")
+    temps, done = [], []
+    try:
+        for i, (p, nn) in enumerate(todo):
+            tmp = p.with_name(f".~renaming~{i}~{p.name}")
+            p.rename(tmp)
+            temps.append((tmp, p.with_name(nn), p))
+        for tmp, final, old in temps:
+            tmp.rename(final)
+            done.append((tmp, final, old))
+    except OSError as e:
+        # Put every file back under its old name so nothing is left half-renamed.
+        for tmp, final, old in temps:
+            src = final if any(t is tmp for t, _, _ in done) else tmp
+            try:
+                if src.exists():
+                    src.rename(old)
+            except OSError:
+                pass
+        fail(f"Renaming stopped ({e.strerror or e}); all files were put back under their old names.")
     if log_path and temps:
         with open(log_path, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
@@ -103,7 +136,13 @@ def apply(rows: list[tuple[Path, str, str]], log_path: Path | None = None) -> in
 
 
 def undo(folder: Path, log_path: Path) -> int:
-    with open(log_path, newline="", encoding="utf-8") as f:
-        pairs = [(r["old"], r["new"]) for r in csv.DictReader(f)]
-    rows = [(folder / new, old, "") for old, new in pairs if (folder / new).exists()]
+    try:
+        with open(log_path, newline="", encoding="utf-8") as f:
+            pairs = [(r["old"], r["new"]) for r in csv.DictReader(f)]
+    except (KeyError, csv.Error, UnicodeDecodeError, OSError):
+        fail(f"{log_path.name} is not a rename log from this app.")
+    rows = []
+    for old, new in pairs:
+        if (folder / new).is_file():
+            rows.append((folder / new, old, check_name(old) or ""))
     return apply(rows)

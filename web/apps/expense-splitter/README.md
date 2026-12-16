@@ -9,6 +9,7 @@ Share group trip costs fairly and see who owes whom.
 ## Features
 
 - Anyone can pay for anything
+- Split an expense among only some of the group
 - Fewest possible payments to settle up
 - Works in any currency
 

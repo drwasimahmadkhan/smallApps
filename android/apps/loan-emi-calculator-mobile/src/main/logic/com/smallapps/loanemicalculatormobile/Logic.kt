@@ -37,7 +37,7 @@ fun buildSpec() = AppSpec(
         Field("unit", "Tenure in", FieldType.SELECT, "Years", listOf("Years", "Months")),
     ),
 ) { v ->
-    val p = Num.parse(v["amount"], "Loan amount", positive = true)
+    val p = Num.parse(v["amount"], "Loan amount", positive = true, max = 1e12)
     val rate = Num.parse(v["rate"], "Interest rate", min = 0.0, max = 100.0)
     val t = Num.parse(v["tenure"], "Tenure", positive = true)
     val months = Math.round(if (v["unit"] == "Months") t else t * 12).toInt()

@@ -1,15 +1,19 @@
 """Image Compressor — reduce photo size with quality control."""
 import core
 from smallapps_win.images import FILETYPES, collect, output_dir, size_text
-from smallapps_win.spec import Input, Result, number
+from smallapps_win.spec import Input, Result, fail, number
 
 FORMATS = {"Same as original": None, "JPG": ".jpg", "WebP": ".webp"}
 
 
 def compute(v: dict) -> Result:
+    if v["format"] not in FORMATS:
+        fail("Choose a format to save as.")
     paths = collect(v["files"], v["folder"], bool(v["recursive"]))
     q = int(number(v["quality"], "Quality", integer=True, minimum=10, maximum=100))
     side = int(number(v["max_side"] or "0", "Longest side", integer=True, minimum=0, maximum=20000))
+    if 0 < side < 16:
+        fail("Longest side must be 0 (keep size) or at least 16 px.")
     out = output_dir(v["out"], paths[0], "compressed")
     rows, before, after, ok = [], 0, 0, 0
     for p in paths:
@@ -21,8 +25,13 @@ def compute(v: dict) -> Result:
         ok += 1
         before += old
         after += new
-        rows.append([p.name, dest.name, f"{size_text(old)} → {size_text(new)}",
-                     "kept original (already small)" if kept else f"-{(1 - new / old) * 100:.0f}%"])
+        if kept:
+            change = "kept original (already small)"
+        elif new >= old:
+            change = f"+{(new / old - 1) * 100:.0f}% (not smaller)" if old else "—"
+        else:
+            change = f"-{(1 - new / old) * 100:.0f}%"
+        rows.append([p.name, dest.name, f"{size_text(old)} → {size_text(new)}", change])
     saved = (1 - after / before) * 100 if before else 0
     return Result(items=[("Images", f"{ok} of {len(paths)}"), ("Before", size_text(before)),
                          ("After", size_text(after)), ("Saved", f"{saved:.0f}%"), ("Folder", str(out))],

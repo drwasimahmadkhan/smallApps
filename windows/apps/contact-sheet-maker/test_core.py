@@ -31,3 +31,43 @@ def test_fit_text():
     f = core.font(12)
     t = core.fit_text(d, "a very long file name indeed.jpg", f, 60)
     assert "…" in t and t.endswith(".jpg") and d.textlength(t, font=f) <= 60
+
+
+def base(tmp_path, **kw):
+    return {"files": "", "folder": str(tmp_path), "recursive": False, "cols": "3", "cell": "100", "per_sheet": "4",
+            "captions": True, "title": "", "format": "JPG", "out": str(tmp_path / "o"), **kw}
+
+
+def test_layout_by_hand():
+    # cell 100: gap 6, caption 20 high; 7 photos in 3 columns = 3 rows
+    assert core.layout(7, 3, 100, True, False) == (3 * 100 + 4 * 6, 3 * 120 + 4 * 6)  # (324, 384)
+    # with a title: + 100 // 5 + 2 * 6 = 32
+    assert core.layout(7, 3, 100, True, True) == (324, 416)
+    assert core.layout(1, 1, 60, False, False) == (72, 72)
+
+
+def test_pdf_pages_and_transparent_png_on_white(tmp_path):
+    from pypdf import PdfReader
+    from PIL import Image
+
+    for i in range(5):
+        make_test_image(tmp_path / f"p{i}.png", (80, 80), mode="RGBA", color=(255, 0, 0))
+    r = app.compute(base(tmp_path, format="PDF (one page per sheet)", per_sheet="3"))
+    assert r.items[:2] == [("Sheets", "2"), ("Photos placed", "5 of 5")]
+    assert len(PdfReader(str(tmp_path / "o" / "contact sheets.pdf")).pages) == 2
+    app.compute(base(tmp_path, format="PNG", captions=False, out=str(tmp_path / "png")))
+    sheet = Image.open(tmp_path / "png" / "contact sheet 01.png").convert("RGB")
+    r, g, b = sheet.getpixel((6 + 50, 6 + 50))  # half-transparent red over white -> pink, not dark
+    assert r > 250 and 120 < g < 135 and 120 < b < 135
+
+
+def test_bad_inputs(tmp_path):
+    make_test_image(tmp_path / "a.jpg")
+    with pytest.raises(InputError, match="too large"):
+        app.compute(base(tmp_path, cols="20", cell="1000", per_sheet="500"))
+    with pytest.raises(InputError, match="Columns must be at least 1"):
+        app.compute(base(tmp_path, cols="0"))
+    with pytest.raises(InputError, match="Preview size"):
+        app.compute(base(tmp_path, cell="10"))
+    with pytest.raises(InputError, match="Choose some images"):
+        app.compute(base(tmp_path, folder=""))

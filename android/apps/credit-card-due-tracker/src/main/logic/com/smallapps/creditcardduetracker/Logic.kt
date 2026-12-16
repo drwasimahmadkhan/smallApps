@@ -18,7 +18,7 @@ fun parseCards(text: String?): List<Card> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size !in 4..5) fail("Line ${i + 1}: write card, limit, used, due day (and minimum payment %).")
-        Card(p[0].ifEmpty { "Card ${i + 1}" }, Num.parse(p[1], "Limit on line ${i + 1}", positive = true), Num.parse(p[2], "Used on line ${i + 1}", min = 0.0),
+        Card(p[0].ifEmpty { "Card ${i + 1}" }, Num.parse(p[1], "Limit on line ${i + 1}", positive = true, max = 1e10), Num.parse(p[2], "Used on line ${i + 1}", min = 0.0, max = 1e10),
             Num.parseInt(p[3], "Due day on line ${i + 1}", min = 1, max = 31), p.getOrNull(4)?.let { Num.parse(it, "Minimum % on line ${i + 1}", min = 0.0, max = 100.0) } ?: 5.0)
     }
     if (out.isEmpty()) fail("Add at least one card.")
@@ -47,7 +47,8 @@ fun buildSpec() = AppSpec(
     Output(
         items = listOf("Total used" to "${Num.fmt(used, 0)} of ${Num.fmt(limit, 0)}", "Use of limit" to Num.pct(used / limit * 100, 0),
             "Next due" to cards.first().let { "${it.first.name}, ${Dates.long(it.second)}" },
-            "Pay in full" to Num.fmt(used, 0)),
+            "Pay in full" to Num.fmt(used, 0), "Credit still available" to Num.fmt(cards.sumOf { maxOf(0.0, it.first.limit - it.first.used) }, 0),
+            "Minimum payments" to Num.fmt(cards.sumOf { it.first.used * it.first.minPct / 100 }, 0)),
         columns = listOf("Card", "Due", "Days", "Used", "Use %", "Minimum"),
         rows = cards.map { (c, d) -> listOf(c.name, d.toString(), "${ChronoUnit.DAYS.between(today, d)}", Num.fmt(c.used, 0), Num.pct(c.used / c.limit * 100, 0), Num.fmt(c.used * c.minPct / 100, 0)) },
         note = (if (high.isNotEmpty()) "${high.joinToString { it.first.name }} above 30% of the limit. " else "") +

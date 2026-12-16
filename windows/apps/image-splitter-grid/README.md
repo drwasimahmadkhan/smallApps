@@ -11,6 +11,7 @@ Split an image into tiles.
 - **Images**
 - **Rows**
 - **Columns**
+- **Tile names**
 - **Save into folder (empty = a new folder next to the images)**
 
 ## Run from source

@@ -20,7 +20,7 @@ fun buildSpec() = AppSpec(
         Field("round", "Round each share up to", FieldType.SELECT, "10", listOf("No rounding", "1", "10", "50", "100")),
     ),
 ) { v ->
-    val bill = Num.parse(v["bill"], "Bill", positive = true)
+    val bill = Num.parse(v["bill"], "Bill", positive = true, max = 1e10)
     val tax = bill * Num.parse(v["tax"], "Tax %", min = 0.0, max = 100.0) / 100
     val tip = bill * Num.parse(v["tip"], "Tip %", min = 0.0, max = 100.0) / 100
     val n = Num.parseInt(v["people"], "Number of people", min = 1, max = 1000)
@@ -31,6 +31,8 @@ fun buildSpec() = AppSpec(
     Output(
         items = listOf("Total with tip" to Num.fmt(total), "Each person pays" to Num.fmt(paid), "Tip" to Num.fmt(tip)) +
             (if (step != null && paid * n - total > 0.005) listOf("Extra from rounding" to Num.fmt(paid * n - total)) else emptyList()),
-        columns = listOf("Part", "Amount"), rows = listOf(listOf("Bill", Num.fmt(bill)), listOf("Tax / service", Num.fmt(tax)), listOf("Tip", Num.fmt(tip)), listOf("Exact share", Num.fmt(share))),
+        columns = listOf("Part", "Amount"), rows = listOf(listOf("Bill", Num.fmt(bill)), listOf("Tax / service", Num.fmt(tax)), listOf("Tip", Num.fmt(tip)), listOf("Exact share", Num.fmt(share)),
+            listOf("Collected", Num.fmt(paid * n))),
+        note = "Tax and tip are both worked out on the bill before tax.",
     )
 }

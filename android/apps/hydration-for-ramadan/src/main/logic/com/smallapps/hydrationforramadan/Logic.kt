@@ -24,7 +24,11 @@ fun plan(iftar: Int, sehri: Int, sleep: Int, wake: Int, glasses: Int): List<Int>
     fun after(t: Int) = ((t - iftar) % 1440 + 1440) % 1440
     val end = after(sehri).let { if (it == 0) fail("Iftar and sehri can't be the same time.") else it }
     val s = after(sleep); val w = after(wake)
-    val windows = if (s < w && w <= end) listOf(0 to s, w to end) else listOf(0 to end)
+    val windows = when {
+        s < w && w <= end -> listOf(0 to s, w to end)   // sleep, then wake for sehri
+        s in 1 until end && w > end -> listOf(0 to s)   // sleeps through sehri
+        else -> listOf(0 to end)                        // no sleep in the night
+    }
     val awake = windows.sumOf { it.second - it.first }
     if (awake <= 0) fail("There is no time awake between iftar and sehri. Check the times.")
     return (0 until glasses).map { k ->

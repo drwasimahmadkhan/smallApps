@@ -19,7 +19,7 @@ fun parseBills(text: String?): List<Bill> {
         val p = line.split(",").map { it.trim() }.toMutableList()
         val paid = p.last().equals("paid", true).also { if (it) p.removeAt(p.size - 1) }
         if (p.size !in 2..3) fail("Line ${i + 1}: write bill, YYYY-MM-DD, amount (and \"paid\" when paid).")
-        Bill(p[0].ifEmpty { "Bill ${i + 1}" }, Dates.parse(p[1], "the due date on line ${i + 1}"), p.getOrNull(2)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it, "Amount on line ${i + 1}", min = 0.0) }, paid)
+        Bill(p[0].ifEmpty { "Bill ${i + 1}" }, Dates.parse(p[1], "the due date on line ${i + 1}"), p.getOrNull(2)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it, "Amount on line ${i + 1}", min = 0.0, max = 1e10) }, paid)
     }
     if (out.isEmpty()) fail("Add at least one bill.")
     return out.sortedBy { it.due }
@@ -39,6 +39,8 @@ fun buildSpec() = AppSpec(
     Output(
         items = listOf("Unpaid" to "${open.size} bills, ${Num.fmt(open.sumOf { it.amount ?: 0.0 })}",
             "Overdue" to if (late.isEmpty()) "None" else late.joinToString { it.name },
+            "Overdue amount" to Num.fmt(late.sumOf { it.amount ?: 0.0 }),
+            "Due in the next 7 days" to Num.fmt(open.filter { ChronoUnit.DAYS.between(today, it.due) in 0..7 }.sumOf { it.amount ?: 0.0 }),
             "Next due" to (open.firstOrNull { !it.due.isBefore(today) }?.let { "${it.name}, ${Dates.long(it.due)}" } ?: "Nothing ahead")),
         columns = listOf("Bill", "Due", "Status", "Amount"),
         rows = bills.map { b ->

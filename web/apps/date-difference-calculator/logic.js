@@ -26,8 +26,9 @@
       const r = diff(v.a, v.b, v.inc), y = r.ymd;
       const parts = [y.years && y.years + ' year' + (y.years > 1 ? 's' : ''), y.months && y.months + ' month' + (y.months > 1 ? 's' : ''), (y.days || (!y.years && !y.months)) && y.days + ' day' + (y.days === 1 ? '' : 's')].filter(Boolean);
       return { items: [{ label: 'Difference', value: parts.join(', ') }, { label: 'Total days', value: L.fmt(r.days, 0) },
-        { label: 'Weeks', value: Math.floor(r.days / 7) + ' weeks ' + (r.days % 7) + ' days' }, { label: 'Weekdays (Mon–Fri)', value: L.fmt(r.weekdays, 0) },
-        { label: 'Weekend days', value: L.fmt(r.weekend, 0) }, { label: 'Total hours', value: L.fmt(r.days * 24, 0) }],
+        { label: 'Weeks', value: Math.floor(r.days / 7) + ' week' + (Math.floor(r.days / 7) === 1 ? '' : 's') + ' ' + (r.days % 7) + ' day' + (r.days % 7 === 1 ? '' : 's') }, { label: 'Weekdays (Mon–Fri)', value: L.fmt(r.weekdays, 0) },
+        { label: 'Weekend days', value: L.fmt(r.weekend, 0) }, { label: 'Total hours', value: L.fmt(r.days * 24, 0) },
+        { label: 'Total months', value: L.fmt(y.years * 12 + y.months, 0) + (y.days ? ' and ' + y.days + ' day' + (y.days === 1 ? '' : 's') : '') }],
         note: r.swapped ? 'The end date was before the start date, so they were swapped.' : '' };
     }
   };

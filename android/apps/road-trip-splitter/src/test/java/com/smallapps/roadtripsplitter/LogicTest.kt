@@ -3,11 +3,26 @@ package com.smallapps.roadtripsplitter
 import com.smallapps.common.InputError
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LogicTest {
-    @Test fun byDistance() { val s = shares(listOf(Rider("A", 100.0), Rider("B", 50.0)), 2.0, 150.0, 20.0); assertEquals(310.0, s[0].second, 1e-9); assertEquals(160.0, s[1].second, 1e-9) }
-    @Test fun total() { val s = buildSpec(); val o = s.compute(s.defaults()); val sum = o.rows.sumOf { it[1].replace(",", "").toDouble() }; assertEquals(o.items[0].second.replace(",", "").toDouble(), sum, 2.0) }
-    @Test fun one() { assertThrows(InputError::class.java) { parseRiders("Ali, 100") } }
+    @Test fun byStretch() {
+        // Route 100 km at 2/km fuel + 1.5/km tolls. 0-50 km: 175 split by 2 = 87.5 each; 50-100 km: 175 to A. Fixed 20 -> 10 each.
+        val s = shares(listOf(Rider("A", 100.0), Rider("B", 50.0)), 2.0, 150.0, 20.0)
+        assertEquals(272.5, s[0].second, 1e-9); assertEquals(97.5, s[1].second, 1e-9); assertEquals(370.0, s.sumOf { it.second }, 1e-9)
+    }
+    @Test fun screen() {
+        // 265/13 = 20.3846 per km, route 380 km: fuel 7,746.15 + tolls 900 = 8,646.15 + 600 fixed = 9,246.
+        // 0-190 km: 4,323.08 / 3 = 1,441.03; 190-380 km: 4,323.08 / 2 = 2,161.54. Ali 3,802.56, Usman 1,641.03.
+        val sp = buildSpec(); val o = sp.compute(sp.defaults())
+        assertEquals("9,246", o.items[0].second); assertEquals("20.38", o.items[1].second); assertEquals("380 km", o.items[2].second); assertEquals("3,082", o.items[3].second)
+        assertEquals(listOf("Ali", "380", "3,803"), o.rows[0]); assertEquals(listOf("Usman", "190", "1,641"), o.rows[2])
+    }
+    @Test fun allSame() { val s = shares(listOf(Rider("A", 10.0), Rider("B", 10.0), Rider("C", 10.0)), 3.0, 0.0, 0.0); s.forEach { assertEquals(10.0, it.second, 1e-9) } }
+    @Test fun bad() {
+        assertThrows(InputError::class.java) { parseRiders("Ali, 100") }
+        assertThrows(InputError::class.java) { parseRiders("Ali, 100\nSara") }
+        assertThrows(InputError::class.java) { parseRiders("Ali, 100\nSara, -5") }
+        val sp = buildSpec(); assertThrows(InputError::class.java) { sp.compute(sp.defaults() + ("avg" to "0")) }
+    }
 }

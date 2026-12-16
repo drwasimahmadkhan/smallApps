@@ -13,7 +13,7 @@ fun parseAccounts(text: String?): LinkedHashMap<String, Double> {
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size != 2 || p[0].isEmpty()) fail("Account line ${i + 1}: write account, balance, like \"Cash, 12000\".")
-        m[p[0]] = Num.parse(p[1], "Balance on account line ${i + 1}")
+        m[p[0]] = Num.parse(p[1], "Balance on account line ${i + 1}", min = -1e12, max = 1e12)
     }
     if (m.isEmpty()) fail("Add at least one account.")
     return m
@@ -36,11 +36,12 @@ fun buildSpec() = AppSpec(
         val left = line.substring(0, k); val amt = line.substring(k + 1).trim()
         if (left.contains('>')) {
             val (a, b) = left.split('>', limit = 2).let { find(it[0], i + 1) to find(it[1], i + 1) }
-            val n = Num.parse(amt, "Amount on line ${i + 1}", positive = true)
+            val n = Num.parse(amt, "Amount on line ${i + 1}", positive = true, max = 1e12)
+            if (a == b) fail("Line ${i + 1}: a transfer needs two different accounts.")
             acc[a] = acc[a]!! - n; acc[b] = acc[b]!! + n
         } else {
             if (!amt.startsWith("+") && !amt.startsWith("-")) fail("Line ${i + 1}: put + for money in or - for money out, like \"Cash, -500\".")
-            val n = Num.parse(amt.drop(1), "Amount on line ${i + 1}", positive = true)
+            val n = Num.parse(amt.drop(1), "Amount on line ${i + 1}", positive = true, max = 1e12)
             val a = find(left, i + 1)
             if (amt.startsWith("+")) { acc[a] = acc[a]!! + n; inflow += n } else { acc[a] = acc[a]!! - n; outflow += n }
         }

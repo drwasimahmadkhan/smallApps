@@ -15,15 +15,28 @@ val CATEGORIES: Map<String, List<Unit>> = linkedMapOf(
     "Area" to listOf(Unit("Square feet", 0.09290304), Unit("Square metres", 1.0), Unit("Square yards", 0.83612736), Unit("Marla (225 sq ft)", 20.903184), Unit("Kanal (20 marla)", 418.06368), Unit("Acres", 4046.8564224), Unit("Hectares", 10000.0)),
     "Volume" to listOf(Unit("Litres", 1.0), Unit("Millilitres", 0.001), Unit("US gallons", 3.785411784), Unit("UK gallons", 4.54609), Unit("Cups (250 ml)", 0.25), Unit("Cubic metres", 1000.0)),
     "Speed" to listOf(Unit("km/h", 1 / 3.6), Unit("mph", 0.44704), Unit("m/s", 1.0), Unit("Knots", 1852.0 / 3600)),
+    "Temperature" to listOf(Unit("Celsius", 1.0), Unit("Fahrenheit", 1.0), Unit("Kelvin", 1.0)),
     "Data" to listOf(Unit("Bytes", 1.0), Unit("KB", 1e3), Unit("MB", 1e6), Unit("GB", 1e9), Unit("TB", 1e12), Unit("KiB", 1024.0), Unit("MiB", 1048576.0), Unit("GiB", 1073741824.0)),
 )
+
+/** Temperatures have an offset, so they go through Celsius instead of a factor. */
+fun temperature(value: Double, from: String): List<Pair<String, Double>> {
+    val c = when (from) { "Fahrenheit" -> (value - 32) * 5 / 9; "Kelvin" -> value - 273.15; else -> value }
+    if (c < -273.15 - 1e-9) fail("That is below absolute zero (-273.15 °C).")
+    return listOf("Celsius" to c, "Fahrenheit" to c * 9 / 5 + 32, "Kelvin" to c + 273.15)
+}
 
 fun convert(category: String, value: Double, from: String): List<Pair<String, Double>> {
     val units = CATEGORIES[category] ?: fail("Choose a category.")
     val f = units.firstOrNull { it.name == from } ?: fail("\"$from\" is not a ${category.lowercase()} unit. Pick one from the list.")
+    if (category == "Temperature") return temperature(value, from)
+    if (value < 0) fail("Enter a value of 0 or more.")
     val base = value * f.factor
     return units.map { it.name to base / it.factor }
 }
+
+/** Very small or very large results keep 4 significant digits instead of rounding to 0. */
+fun show(x: Double): String = if (x != 0.0 && (Math.abs(x) < 1e-4 || Math.abs(x) >= 1e15)) String.format(java.util.Locale.US, "%.4g", x) else Num.fmtSmart(x, 6)
 
 /** Every unit as "Category · Unit", so one list picks both and can never mismatch. */
 val CHOICES = CATEGORIES.flatMap { (c, us) -> us.map { "$c · ${it.name}" } }
@@ -39,6 +52,6 @@ fun buildSpec() = AppSpec(
     val pick = v["from"] ?: CHOICES[0]
     val cat = pick.substringBefore(" · ")
     val unit = pick.substringAfter(" · ")
-    val rows = convert(cat, Num.parse(v["value"], "Value", min = 0.0), unit)
-    Output(items = rows.filter { it.first != unit }.map { it.first to Num.fmtSmart(it.second, 6) }, note = "Marla is taken as 225 sq ft.")
+    val rows = convert(cat, Num.parse(v["value"], "Value", min = -1e15, max = 1e15), unit)
+    Output(items = rows.filter { it.first != unit }.map { it.first to show(it.second) }, note = "Marla is taken as 225 sq ft.")
 }

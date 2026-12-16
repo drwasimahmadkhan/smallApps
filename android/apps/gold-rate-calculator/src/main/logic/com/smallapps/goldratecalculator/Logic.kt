@@ -29,21 +29,26 @@ fun buildSpec() = AppSpec(
         Field("grams", "extra grams", default = "0"),
         Field("karat", "Karat", FieldType.SELECT, "22", listOf("24", "22", "21", "18", "14")),
         Field("making", "Making charges (%)", default = "0"),
+        Field("cut", "Deduction when selling back (%)", default = "0", help = "Shops often cut a few percent for impurity or wastage."),
     ),
 ) { v ->
     val g = toGrams(
-        Num.parse(v["tola"]?.ifBlank { "0" }, "Tola", min = 0.0), Num.parse(v["masha"]?.ifBlank { "0" }, "Masha", min = 0.0),
-        Num.parse(v["ratti"]?.ifBlank { "0" }, "Ratti", min = 0.0), Num.parse(v["grams"]?.ifBlank { "0" }, "Grams", min = 0.0),
+        Num.parse(v["tola"]?.ifBlank { "0" }, "Tola", min = 0.0, max = 1e6), Num.parse(v["masha"]?.ifBlank { "0" }, "Masha", min = 0.0, max = 1e6),
+        Num.parse(v["ratti"]?.ifBlank { "0" }, "Ratti", min = 0.0, max = 1e6), Num.parse(v["grams"]?.ifBlank { "0" }, "Grams", min = 0.0, max = 1e6),
     )
     if (g <= 0) fail("Enter the weight of the gold.")
     val karat = v["karat"]?.toIntOrNull() ?: 24
-    val (value, making) = goldValue(g, karat, Num.parse(v["rate"], "Gold rate", positive = true), Num.parse(v["making"]?.ifBlank { "0" }, "Making charges", min = 0.0, max = 100.0))
+    val (value, making) = goldValue(g, karat, Num.parse(v["rate"], "Gold rate", positive = true, max = 1e9), Num.parse(v["making"]?.ifBlank { "0" }, "Making charges", min = 0.0, max = 100.0))
+    val cut = Num.parse(v["cut"]?.ifBlank { "0" }, "Selling deduction", min = 0.0, max = 100.0)
+    val rate = Num.parse(v["rate"], "Gold rate", positive = true, max = 1e9)
     Output(
         items = listOf(
             "Gold value" to Num.fmt(value),
+            "If you sell it" to Num.fmt(value * (1 - cut / 100)),
             "With making charges" to Num.fmt(value + making),
             "Weight" to Num.fmt(g, 3) + " g (" + Num.fmt(g / TOLA_G, 3) + " tola)",
             "Pure gold" to Num.fmt(g * karat / 24, 3) + " g",
+            "24K rate per 10 g" to Num.fmt(rate / TOLA_G * 10),
         ),
         note = "1 tola = 11.664 g = 12 masha = 96 ratti. Shops may deduct for impurity or wastage when buying back.",
     )

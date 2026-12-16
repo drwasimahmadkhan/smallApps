@@ -23,10 +23,12 @@ fun buildSpec() = AppSpec(
     val rows = v["missed"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(Regex("""[\s,:]+""")).filter { it.isNotEmpty() }
         if (p.size != 2) fail("Line ${i + 1}: write the year and the count, like \"2025, 7\".")
-        p[0] to Num.parseInt(p[1], "Count on line ${i + 1}", min = 0, max = 30)
+        "${Num.parseInt(p[0], "Year on line ${i + 1}", min = 1900, max = 2200)}" to Num.parseInt(p[1], "Count on line ${i + 1}", min = 0, max = 30)
     }
+    if (rows.isEmpty()) fail("Add at least one year with missed fasts.")
     val total = rows.sumOf { it.second }
-    val left = (total - Num.parseInt(v["done"], "Made up", min = 0, max = 10000)).coerceAtLeast(0)
+    val done = Num.parseInt(v["done"], "Made up", min = 0, max = 10000)
+    val left = (total - done).coerceAtLeast(0)
     val pick: (DayOfWeek) -> Boolean = when (v["days"]) {
         "Every day" -> { _ -> true }
         "Mondays only" -> { d -> d == DayOfWeek.MONDAY }
@@ -36,11 +38,13 @@ fun buildSpec() = AppSpec(
     }
     var d = Dates.parse(v["from"], "Start date"); var n = 0
     val plan = mutableListOf<String>()
+    val perWeek = (1..7).count { pick(DayOfWeek.of(it)) }
     while (n < left) { if (pick(d.dayOfWeek)) { n++; if (plan.size < 60) plan += d.toString() }; if (n < left) d = d.plusDays(1) }
     Output(
-        items = listOf("Still to make up" to "$left of $total", "Finish by" to if (left == 0) "All made up" else Dates.long(d)),
+        items = listOf("Still to make up" to "$left of $total", "Finish by" to if (left == 0) "All made up" else Dates.long(d),
+            "Fasts per week on this plan" to "$perWeek", "Made up so far" to "${minOf(done, total)} (${Num.pct(if (total == 0) 100.0 else minOf(done, total) * 100.0 / total, 0)})"),
         columns = listOf("Year", "Missed"), rows = rows.map { listOf(it.first, "${it.second}") },
         text = if (left > 0) "Fasting dates:\n" + plan.joinToString("\n") + if (left > plan.size) "\n…" else "" else null,
-        note = "This only counts days. For questions about rulings, such as fidya, please ask a scholar you trust.",
+        note = (if (done > total) "You entered ${done - total} more made-up fasts than missed ones. " else "") + "This only counts days. For questions about rulings, such as fidya, please ask a scholar you trust.",
     )
 }

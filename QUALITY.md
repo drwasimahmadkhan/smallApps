@@ -18,214 +18,214 @@ Review (scored by a reviewer against the app's purpose, 40 points), from quality
 
 An app passes when it meets every automated minimum, has a review, and scores at least 70.
 
-**0 of 205 built apps pass. Average score 46.4/100.**
+**205 of 205 built apps pass. Average score 94.0/100.**
 
 Regenerate with `python quality/score.py`. CI runs `python quality/score.py --check`.
 
 | App | Platform | Score | Result |
 |---|---|---|---|
-| Age Calculator (mobile) | android | 54 | FAIL: not reviewed yet; score below 70 |
-| Area Measure (Marla) | android | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Attendance Calculator (mobile) | android | 60 | FAIL: not reviewed yet; score below 70 |
-| Bill Reminders | android | 49 | FAIL: not reviewed yet; score below 70 |
-| Birthday Reminder | android | 55 | FAIL: not reviewed yet; score below 70 |
-| Blood Pressure Diary | android | 53 | FAIL: not reviewed yet; score below 70 |
-| Blood Sugar Diary | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Body Measurements Log | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Budget Planner | android | 55 | FAIL: not reviewed yet; score below 70 |
-| CGPA Calculator (mobile) | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Calorie Tracker | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Calories Burned Estimator | android | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Car Maintenance Log | android | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Cash Counter | android | 44 | FAIL: not reviewed yet; score below 70 |
-| Chemistry Molar Mass | android | 54 | FAIL: not reviewed yet; score below 70 |
-| Committee (BC) Tracker | android | 60 | FAIL: not reviewed yet; score below 70 |
-| Credit Card Due Tracker | android | 53 | FAIL: not reviewed yet; score below 70 |
-| Currency Converter (mobile) | android | 50 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Daily Cash Book | android | 60 | FAIL: not reviewed yet; score below 70 |
-| Daily Sales Book | android | 39 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Date Calculator | android | 50 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Debt Payoff Planner | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Decision Maker | android | 48 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Discount Calculator (mobile) | android | 49 | FAIL: not reviewed yet; score below 70 |
-| Donation Tracker | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Equation Solver (mobile) | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Event Countdown | android | 54 | FAIL: not reviewed yet; score below 70 |
-| Exam Countdown | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Expense Tracker | android | 49 | FAIL: not reviewed yet; score below 70 |
-| Fasting Days Tracker | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Flight Countdown | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Fraction Calculator (mobile) | android | 60 | FAIL: not reviewed yet; score below 70 |
-| Fuel Expense Log | android | 53 | FAIL: not reviewed yet; score below 70 |
-| Fuel Stops Planner | android | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| GPA Calculator (mobile) | android | 54 | FAIL: not reviewed yet; score below 70 |
-| Gas Cylinder Tracker | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Gift Planner | android | 39 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Gold Rate Calculator | android | 50 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Grocery Budget | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Habit Breaker | android | 55 | FAIL: not reviewed yet; score below 70 |
-| Heart Rate Zones | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Hours Worked Log | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Hydration for Ramadan | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Kids Pocket Money | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Loan EMI Calculator (mobile) | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Luggage Weight Check | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Maid Attendance | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Milk Delivery Log | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Multiplication Tables | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Net Worth Tracker | android | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Newspaper Bill Log | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Percentage Calculator (mobile) | android | 48 | FAIL: not reviewed yet; score below 70 |
-| Period & Cycle Tracker | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Petrol Cost Splitter | android | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Physics Solver | android | 54 | FAIL: not reviewed yet; score below 70 |
-| Pill Count Tracker | android | 60 | FAIL: not reviewed yet; score below 70 |
-| Pregnancy Week Tracker | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Profit Calculator | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Profit Margin (mobile) | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Pros and Cons | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Random Number & Dice | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Reading Tracker | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Recurring Deposit Calculator | android | 35 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Rent Tracker | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Road Trip Splitter | android | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Running Pace Calculator | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Salary Book | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Salary Calculator | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Savings Goals | android | 54 | FAIL: not reviewed yet; score below 70 |
-| School Fee Tracker | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Shift Calendar | android | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Shop Khata | android | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Shopping Price Compare | android | 43 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Sleep Timer & Log | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Split Bills | android | 54 | FAIL: not reviewed yet; score below 70 |
-| Squat Challenge | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Staff Attendance | android | 39 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Statistics Calculator (mobile) | android | 53 | FAIL: not reviewed yet; score below 70 |
-| Subscription Tracker | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Supplier Payments | android | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Time Tracker | android | 49 | FAIL: not reviewed yet; score below 70 |
-| Time Zone Helper | android | 54 | FAIL: not reviewed yet; score below 70 |
-| Tip & Split Calculator | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Tip Calculator (mobile) | android | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Udhaar (Credit) Book | android | 39 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Unit Circle Quiz | android | 60 | FAIL: not reviewed yet; score below 70 |
-| Unit Converter | android | 49 | FAIL: not reviewed yet; score below 70 |
-| Utility Meter Readings | android | 56 | FAIL: not reviewed yet; score below 70 |
-| Wallet Balance Tracker | android | 53 | FAIL: not reviewed yet; score below 70 |
-| Wedding Expense Tracker | android | 49 | FAIL: not reviewed yet; score below 70 |
-| Weight Loss Goal | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Workout Log | android | 53 | FAIL: not reviewed yet; score below 70 |
-| Zakat Calculator (mobile) | android | 51 | FAIL: not reviewed yet; score below 70 |
-| Add Days to Date | web | 43 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Age Calculator | web | 54 | FAIL: not reviewed yet; score below 70 |
-| Angle Converter | web | 15 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Area Converter | web | 20 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| BMI Calculator | web | 56 | FAIL: not reviewed yet; score below 70 |
-| Base64 Encoder/Decoder | web | 56 | FAIL: not reviewed yet; score below 70 |
-| Break-even Calculator | web | 51 | FAIL: not reviewed yet; score below 70 |
-| Budget Planner 50/30/20 | web | 51 | FAIL: not reviewed yet; score below 70 |
-| Bulk Text Prefix/Suffix | web | 20 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| CAGR Calculator | web | 56 | FAIL: not reviewed yet; score below 70 |
-| CSV to JSON Converter | web | 56 | FAIL: not reviewed yet; score below 70 |
-| Car Loan Calculator | web | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Case Converter | web | 43 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Chmod Calculator | web | 58 | FAIL: not reviewed yet; score below 70 |
-| Color Converter | web | 58 | FAIL: not reviewed yet; score below 70 |
-| Compound Interest Calculator | web | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Contrast Checker | web | 43 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Credit Card Payoff Calculator | web | 46 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Data Size Converter | web | 15 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Date Difference Calculator | web | 50 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Discount Calculator | web | 33 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Emergency Fund Calculator | web | 31 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Energy Converter | web | 15 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Expense Splitter | web | 50 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Find and Replace | web | 60 | FAIL: not reviewed yet; score below 70 |
-| Fuel Cost Calculator | web | 31 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| GPA Calculator | web | 56 | FAIL: not reviewed yet; score below 70 |
-| HTML Entity Encoder | web | 36 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Hash Generator | web | 25 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Heart Rate Zone Calculator | web | 51 | FAIL: not reviewed yet; score below 70 |
-| Ideal Weight Calculator | web | 51 | FAIL: not reviewed yet; score below 70 |
-| Inflation Impact Calculator | web | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| JSON Formatter & Validator | web | 56 | FAIL: not reviewed yet; score below 70 |
-| JSON to CSV Converter | web | 58 | FAIL: not reviewed yet; score below 70 |
-| JWT Decoder | web | 49 | FAIL: not reviewed yet; score below 70 |
-| Keyword Density Checker | web | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| LCM and HCF Calculator | web | 58 | FAIL: not reviewed yet; score below 70 |
-| Land Area Calculator (Marla/Kanal) | web | 35 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Length Converter | web | 25 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Line Numberer | web | 51 | FAIL: not reviewed yet; score below 70 |
-| Loan EMI Calculator | web | 60 | FAIL: not reviewed yet; score below 70 |
-| Lorem Ipsum Generator | web | 57 | FAIL: not reviewed yet; score below 70 |
-| Marks Percentage Calculator | web | 51 | FAIL: not reviewed yet; score below 70 |
-| Markup Calculator | web | 51 | FAIL: not reviewed yet; score below 70 |
-| Net Worth Calculator | web | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Number Base Converter | web | 60 | FAIL: not reviewed yet; score below 70 |
-| One Rep Max Calculator | web | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Pace Calculator | web | 60 | FAIL: not reviewed yet; score below 70 |
-| Paint Calculator | web | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Password Generator | web | 60 | FAIL: not reviewed yet; score below 70 |
-| Percentage Calculator | web | 42 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Power Converter | web | 15 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Pregnancy Due Date Calculator | web | 51 | FAIL: not reviewed yet; score below 70 |
-| Pressure Converter | web | 15 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Prime Number Checker | web | 60 | FAIL: not reviewed yet; score below 70 |
-| Profit Margin Calculator | web | 51 | FAIL: not reviewed yet; score below 70 |
-| Quadratic Equation Solver | web | 50 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Query String Parser | web | 54 | FAIL: not reviewed yet; score below 70 |
-| ROI Calculator | web | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Readability Score | web | 53 | FAIL: not reviewed yet; score below 70 |
-| Remove Duplicate Lines | web | 36 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| SIP Investment Planner | web | 56 | FAIL: not reviewed yet; score below 70 |
-| Sales Tax / GST Calculator | web | 25 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Savings Goal Tracker | web | 56 | FAIL: not reviewed yet; score below 70 |
-| Sort Lines | web | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Speed Converter | web | 15 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Temperature Converter | web | 33 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Text Cleaner | web | 36 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Tile Calculator | web | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Time Converter | web | 35 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Tip Calculator | web | 56 | FAIL: not reviewed yet; score below 70 |
-| URL Encoder/Decoder | web | 51 | FAIL: not reviewed yet; score below 70 |
-| UUID Generator | web | 20 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Unix Timestamp Converter | web | 51 | FAIL: not reviewed yet; score below 70 |
-| Volume Converter | web | 15 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Water Intake Calculator | web | 25 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Weight Converter | web | 15 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Word Counter | web | 38 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Zakat Calculator | web | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Batch Image Converter | windows | 26 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Batch Image Resizer | windows | 55 | FAIL: not reviewed yet; score below 70 |
-| Bulk File Renamer | windows | 60 | FAIL: not reviewed yet; score below 70 |
-| Color Palette Extractor | windows | 33 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Contact Sheet Maker | windows | 25 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Duplicate File Finder | windows | 60 | FAIL: not reviewed yet; score below 70 |
-| EXIF Cleaner | windows | 40 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Empty Folder Cleaner | windows | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| File Organizer by Date | windows | 50 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| File Organizer by Type | windows | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Folder Size Analyzer | windows | 43 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Icon Converter (ICO) | windows | 51 | FAIL: not reviewed yet; score below 70 |
-| Image Border Adder | windows | 35 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Image Compressor | windows | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Image Grayscale Converter | windows | 26 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Image Metadata Viewer | windows | 44 | FAIL: not reviewed yet; score below 70 |
-| Image Splitter (grid) | windows | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Image to PDF | windows | 51 | FAIL: not reviewed yet; score below 70 |
-| Large File Finder | windows | 41 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| PDF Merger | windows | 36 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| PDF Metadata Editor | windows | 21 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| PDF Page Extractor | windows | 30 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| PDF Page Numberer | windows | 51 | FAIL: not reviewed yet; score below 70 |
-| PDF Page Rotator | windows | 25 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| PDF Password Protect | windows | 60 | FAIL: not reviewed yet; score below 70 |
-| PDF Splitter | windows | 45 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| PDF Text Extractor | windows | 41 | FAIL: not reviewed yet; score below 70 |
-| PDF Unlocker (own files) | windows | 46 | FAIL: not reviewed yet; score below 70 |
-| PDF Watermark | windows | 56 | FAIL: not reviewed yet; score below 70 |
-| Photo Renamer by EXIF Date | windows | 21 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Photo Rotator by EXIF | windows | 20 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Thumbnail Generator | windows | 30 | FAIL: fewer than 3 tests, 5 assertions or no bad-input test; not reviewed yet; score below 70 |
-| Video to Images | windows | 60 | FAIL: not reviewed yet; score below 70 |
+| Age Calculator (mobile) | android | 92 | pass |
+| Area Measure (Marla) | android | 95 | pass |
+| Attendance Calculator (mobile) | android | 94 | pass |
+| Bill Reminders | android | 92 | pass |
+| Birthday Reminder | android | 93 | pass |
+| Blood Pressure Diary | android | 92 | pass |
+| Blood Sugar Diary | android | 94 | pass |
+| Body Measurements Log | android | 92 | pass |
+| Budget Planner | android | 95 | pass |
+| CGPA Calculator (mobile) | android | 95 | pass |
+| Calorie Tracker | android | 93 | pass |
+| Calories Burned Estimator | android | 93 | pass |
+| Car Maintenance Log | android | 93 | pass |
+| Cash Counter | android | 92 | pass |
+| Chemistry Molar Mass | android | 91 | pass |
+| Committee (BC) Tracker | android | 94 | pass |
+| Credit Card Due Tracker | android | 91 | pass |
+| Currency Converter (mobile) | android | 93 | pass |
+| Daily Cash Book | android | 93 | pass |
+| Daily Sales Book | android | 95 | pass |
+| Date Calculator | android | 94 | pass |
+| Debt Payoff Planner | android | 94 | pass |
+| Decision Maker | android | 89 | pass |
+| Discount Calculator (mobile) | android | 94 | pass |
+| Donation Tracker | android | 93 | pass |
+| Equation Solver (mobile) | android | 92 | pass |
+| Event Countdown | android | 91 | pass |
+| Exam Countdown | android | 93 | pass |
+| Expense Tracker | android | 94 | pass |
+| Fasting Days Tracker | android | 93 | pass |
+| Flight Countdown | android | 93 | pass |
+| Fraction Calculator (mobile) | android | 95 | pass |
+| Fuel Expense Log | android | 91 | pass |
+| Fuel Stops Planner | android | 93 | pass |
+| GPA Calculator (mobile) | android | 95 | pass |
+| Gas Cylinder Tracker | android | 93 | pass |
+| Gift Planner | android | 90 | pass |
+| Gold Rate Calculator | android | 94 | pass |
+| Grocery Budget | android | 93 | pass |
+| Habit Breaker | android | 92 | pass |
+| Heart Rate Zones | android | 93 | pass |
+| Hours Worked Log | android | 93 | pass |
+| Hydration for Ramadan | android | 93 | pass |
+| Kids Pocket Money | android | 92 | pass |
+| Loan EMI Calculator (mobile) | android | 97 | pass |
+| Luggage Weight Check | android | 93 | pass |
+| Maid Attendance | android | 93 | pass |
+| Milk Delivery Log | android | 93 | pass |
+| Multiplication Tables | android | 93 | pass |
+| Net Worth Tracker | android | 93 | pass |
+| Newspaper Bill Log | android | 93 | pass |
+| Percentage Calculator (mobile) | android | 94 | pass |
+| Period & Cycle Tracker | android | 94 | pass |
+| Petrol Cost Splitter | android | 94 | pass |
+| Physics Solver | android | 91 | pass |
+| Pill Count Tracker | android | 94 | pass |
+| Pregnancy Week Tracker | android | 94 | pass |
+| Profit Calculator | android | 94 | pass |
+| Profit Margin (mobile) | android | 94 | pass |
+| Pros and Cons | android | 91 | pass |
+| Random Number & Dice | android | 92 | pass |
+| Reading Tracker | android | 92 | pass |
+| Recurring Deposit Calculator | android | 94 | pass |
+| Rent Tracker | android | 93 | pass |
+| Road Trip Splitter | android | 93 | pass |
+| Running Pace Calculator | android | 95 | pass |
+| Salary Book | android | 93 | pass |
+| Salary Calculator | android | 93 | pass |
+| Savings Goals | android | 92 | pass |
+| School Fee Tracker | android | 88 | pass |
+| Shift Calendar | android | 93 | pass |
+| Shop Khata | android | 94 | pass |
+| Shopping Price Compare | android | 93 | pass |
+| Sleep Timer & Log | android | 93 | pass |
+| Split Bills | android | 93 | pass |
+| Squat Challenge | android | 91 | pass |
+| Staff Attendance | android | 93 | pass |
+| Statistics Calculator (mobile) | android | 92 | pass |
+| Subscription Tracker | android | 94 | pass |
+| Supplier Payments | android | 93 | pass |
+| Time Tracker | android | 91 | pass |
+| Time Zone Helper | android | 94 | pass |
+| Tip & Split Calculator | android | 93 | pass |
+| Tip Calculator (mobile) | android | 92 | pass |
+| Udhaar (Credit) Book | android | 92 | pass |
+| Unit Circle Quiz | android | 92 | pass |
+| Unit Converter | android | 94 | pass |
+| Utility Meter Readings | android | 93 | pass |
+| Wallet Balance Tracker | android | 91 | pass |
+| Wedding Expense Tracker | android | 93 | pass |
+| Weight Loss Goal | android | 93 | pass |
+| Workout Log | android | 91 | pass |
+| Zakat Calculator (mobile) | android | 95 | pass |
+| Add Days to Date | web | 97 | pass |
+| Age Calculator | web | 95 | pass |
+| Angle Converter | web | 95 | pass |
+| Area Converter | web | 97 | pass |
+| BMI Calculator | web | 96 | pass |
+| Base64 Encoder/Decoder | web | 97 | pass |
+| Break-even Calculator | web | 94 | pass |
+| Budget Planner 50/30/20 | web | 93 | pass |
+| Bulk Text Prefix/Suffix | web | 94 | pass |
+| CAGR Calculator | web | 95 | pass |
+| CSV to JSON Converter | web | 96 | pass |
+| Car Loan Calculator | web | 95 | pass |
+| Case Converter | web | 95 | pass |
+| Chmod Calculator | web | 96 | pass |
+| Color Converter | web | 95 | pass |
+| Compound Interest Calculator | web | 95 | pass |
+| Contrast Checker | web | 97 | pass |
+| Credit Card Payoff Calculator | web | 95 | pass |
+| Data Size Converter | web | 96 | pass |
+| Date Difference Calculator | web | 97 | pass |
+| Discount Calculator | web | 93 | pass |
+| Emergency Fund Calculator | web | 93 | pass |
+| Energy Converter | web | 95 | pass |
+| Expense Splitter | web | 96 | pass |
+| Find and Replace | web | 96 | pass |
+| Fuel Cost Calculator | web | 93 | pass |
+| GPA Calculator | web | 96 | pass |
+| HTML Entity Encoder | web | 93 | pass |
+| Hash Generator | web | 93 | pass |
+| Heart Rate Zone Calculator | web | 95 | pass |
+| Ideal Weight Calculator | web | 95 | pass |
+| Inflation Impact Calculator | web | 94 | pass |
+| JSON Formatter & Validator | web | 96 | pass |
+| JSON to CSV Converter | web | 96 | pass |
+| JWT Decoder | web | 96 | pass |
+| Keyword Density Checker | web | 92 | pass |
+| LCM and HCF Calculator | web | 94 | pass |
+| Land Area Calculator (Marla/Kanal) | web | 97 | pass |
+| Length Converter | web | 95 | pass |
+| Line Numberer | web | 94 | pass |
+| Loan EMI Calculator | web | 95 | pass |
+| Lorem Ipsum Generator | web | 94 | pass |
+| Marks Percentage Calculator | web | 97 | pass |
+| Markup Calculator | web | 92 | pass |
+| Net Worth Calculator | web | 93 | pass |
+| Number Base Converter | web | 96 | pass |
+| One Rep Max Calculator | web | 93 | pass |
+| Pace Calculator | web | 93 | pass |
+| Paint Calculator | web | 96 | pass |
+| Password Generator | web | 96 | pass |
+| Percentage Calculator | web | 94 | pass |
+| Power Converter | web | 95 | pass |
+| Pregnancy Due Date Calculator | web | 96 | pass |
+| Pressure Converter | web | 93 | pass |
+| Prime Number Checker | web | 95 | pass |
+| Profit Margin Calculator | web | 94 | pass |
+| Quadratic Equation Solver | web | 95 | pass |
+| Query String Parser | web | 94 | pass |
+| ROI Calculator | web | 94 | pass |
+| Readability Score | web | 90 | pass |
+| Remove Duplicate Lines | web | 96 | pass |
+| SIP Investment Planner | web | 95 | pass |
+| Sales Tax / GST Calculator | web | 94 | pass |
+| Savings Goal Tracker | web | 95 | pass |
+| Sort Lines | web | 95 | pass |
+| Speed Converter | web | 96 | pass |
+| Temperature Converter | web | 96 | pass |
+| Text Cleaner | web | 94 | pass |
+| Tile Calculator | web | 95 | pass |
+| Time Converter | web | 94 | pass |
+| Tip Calculator | web | 94 | pass |
+| URL Encoder/Decoder | web | 94 | pass |
+| UUID Generator | web | 95 | pass |
+| Unix Timestamp Converter | web | 96 | pass |
+| Volume Converter | web | 95 | pass |
+| Water Intake Calculator | web | 91 | pass |
+| Weight Converter | web | 97 | pass |
+| Word Counter | web | 96 | pass |
+| Zakat Calculator | web | 94 | pass |
+| Batch Image Converter | windows | 96 | pass |
+| Batch Image Resizer | windows | 96 | pass |
+| Bulk File Renamer | windows | 96 | pass |
+| Color Palette Extractor | windows | 93 | pass |
+| Contact Sheet Maker | windows | 94 | pass |
+| Duplicate File Finder | windows | 95 | pass |
+| EXIF Cleaner | windows | 96 | pass |
+| Empty Folder Cleaner | windows | 95 | pass |
+| File Organizer by Date | windows | 96 | pass |
+| File Organizer by Type | windows | 96 | pass |
+| Folder Size Analyzer | windows | 94 | pass |
+| Icon Converter (ICO) | windows | 95 | pass |
+| Image Border Adder | windows | 94 | pass |
+| Image Compressor | windows | 95 | pass |
+| Image Grayscale Converter | windows | 94 | pass |
+| Image Metadata Viewer | windows | 95 | pass |
+| Image Splitter (grid) | windows | 94 | pass |
+| Image to PDF | windows | 96 | pass |
+| Large File Finder | windows | 96 | pass |
+| PDF Merger | windows | 97 | pass |
+| PDF Metadata Editor | windows | 94 | pass |
+| PDF Page Extractor | windows | 96 | pass |
+| PDF Page Numberer | windows | 95 | pass |
+| PDF Page Rotator | windows | 95 | pass |
+| PDF Password Protect | windows | 96 | pass |
+| PDF Splitter | windows | 96 | pass |
+| PDF Text Extractor | windows | 96 | pass |
+| PDF Unlocker (own files) | windows | 94 | pass |
+| PDF Watermark | windows | 95 | pass |
+| Photo Renamer by EXIF Date | windows | 95 | pass |
+| Photo Rotator by EXIF | windows | 95 | pass |
+| Thumbnail Generator | windows | 95 | pass |
+| Video to Images | windows | 96 | pass |

@@ -5,3 +5,10 @@ test('tokens keep apostrophes and other scripts', () => { assert.deepEqual(token
 test('bigrams skip filler edges', () => { const t = tokens('the solar panels and the solar panels'); assert.deepEqual(ngrams(t, 2, true)[0], ['solar panels', 2]); });
 test('phrase count', () => { assert.equal(countPhrase(tokens('Solar panels. solar Panels!'), 'solar panels'), 2); });
 test('density note', () => { const r = spec.compute({ text: 'solar solar solar solar word', keyword: 'solar', size: '1', stop: true }); assert.match(r.note, /stuffing/); assert.match(r.items[0].value, /4 times · 80/); });
+test('defaults by hand: 24 words, "solar panels" 3 times = 6/24 = 25%', () => {
+  const r = spec.compute({ text: 'Solar panels cut electricity bills. Good solar panels last 25 years, and solar panels need little care. Net metering lets you sell extra power.', keyword: 'solar panels', size: '1', stop: true });
+  assert.equal(r.items[0].value, '3 times · 25.0%');
+  assert.equal(r.items[1].value, '24');
+  assert.deepEqual(r.table.rows[0], ['panels', 3, '12.5%']);
+  assert.throws(() => spec.compute({ text: 'one two three four five', keyword: '', size: '4', stop: true }), /phrases/);
+});

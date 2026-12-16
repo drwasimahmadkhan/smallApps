@@ -22,6 +22,7 @@ def test_stamp_every_page(tmp_path, pos):
     src = make_pdf(tmp_path / "a.pdf", ["Body one", "Body two"])
     out = Path(app.compute(base(src, position=pos)).items[1][1])
     texts = pdf_texts(out)
+    assert len(texts) == 2
     assert all("Body" in t and "DRAFT COPY" in t for t in texts)
 
 
@@ -53,3 +54,34 @@ def test_bad_input(tmp_path):
         app.compute(base(src, text="خفیہ"))
     with pytest.raises(InputError):
         app.compute(base(src, opacity="0"))
+
+
+def test_diagonal_centre_by_hand():
+    import math
+
+    # "DRAFT" in Helvetica: D 722 + R 722 + A 667 + F 611 + T 611 = 3333/1000 em -> 199.98 pt at 60 pt
+    assert abs(core.text_width("DRAFT", 60) - 199.98) < 1e-9
+    it = core.items("DRAFT", "Diagonal across the page", 60, 0.3)(612, 792)[0]
+    a = math.radians(it["angle"])
+    assert abs(it["angle"] - math.degrees(math.atan2(792, 612))) < 1e-9  # 52.3 degrees, corner to corner
+    # middle of the text = start + half the width along the line + 0.35 em up from the baseline
+    cx = it["x"] + math.cos(a) * 199.98 / 2 - math.sin(a) * 60 * 0.35
+    cy = it["y"] + math.sin(a) * 199.98 / 2 + math.cos(a) * 60 * 0.35
+    assert abs(cx - 306) < 1e-6 and abs(cy - 396) < 1e-6
+
+
+def test_long_text_shrinks_to_fit_width():
+    it = core.items("W" * 40, "Top", 60, 0.3)(612, 792)[0]
+    # W is 944/1000 em: 40 W at 60 pt = 2265.6 pt, so it shrinks to 90% of 612 = 550.8 pt wide
+    assert abs(core.text_width("W" * 40, it["size"]) - 550.8) < 1e-6
+    assert abs(it["x"] - (612 - 550.8) / 2) < 1e-6
+
+
+def test_more_bad_input(tmp_path):
+    src = make_pdf(tmp_path / "a.pdf", ["x"])
+    with pytest.raises(InputError, match="where"):
+        app.compute(base(src, position="Left"))
+    with pytest.raises(InputError, match="at least 6"):
+        app.compute(base(src, size="2"))
+    with pytest.raises(InputError, match="outside 1 to 1"):
+        app.compute(base(src, pages="2"))

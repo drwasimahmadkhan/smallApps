@@ -16,14 +16,15 @@
       { id: 'tax', label: 'Sales tax to add (%)', type: 'number', value: '0' }
     ],
     compute(v) {
-      const cost = L.num(v.cost, 'Cost', { min: 0 });
+      const cost = L.num(v.cost, 'Cost', { min: 0, max: 1e15 });
+      if (!['price', 'margin', 'markup'].includes(v.mode)) L.fail('Choose what you know.');
       let price;
       if (v.mode === 'price') price = L.num(v.price, 'Selling price', { positive: true });
       else if (v.mode === 'margin') price = priceForMargin(cost, L.num(v.pct, 'Margin', { min: -1000, max: 99.99 }) / 100);
       else price = cost * (1 + L.num(v.pct, 'Markup', { min: -100 }) / 100);
       if (price <= 0) L.fail('The selling price works out to zero or less.');
       const r = fromPrice(cost, price);
-      const tax = L.optionalNum(v.tax, 0);
+      const tax = String(v.tax === undefined ? '' : v.tax).trim() === '' ? 0 : L.num(v.tax, 'Sales tax', { min: 0, max: 100 });
       const items = [{ label: 'Selling price', value: L.fmt(price), highlight: v.mode !== 'price' }, { label: r.profit >= 0 ? 'Profit' : 'Loss', value: L.fmt(Math.abs(r.profit)) },
         { label: 'Margin (of price)', value: L.pct(r.margin * 100), highlight: v.mode === 'price' }, { label: 'Markup (on cost)', value: isFinite(r.markup) ? L.pct(r.markup * 100) : 'n/a' }];
       if (tax > 0) items.push({ label: `Price with ${L.fmtSmart(tax)}% tax`, value: L.fmt(price * (1 + tax / 100)) });

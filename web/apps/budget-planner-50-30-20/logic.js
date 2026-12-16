@@ -20,17 +20,22 @@
       { id: 'actualWants', label: 'Actual wants spending (optional)', type: 'number', value: '' }
     ],
     compute(v) {
-      const inc = L.num(v.income, 'Income', { positive: true });
+      const inc = L.num(v.income, 'Income', { positive: true, max: 1e13 });
       const s = split(inc, L.num(v.needs, 'Needs %', { min: 0 }), L.num(v.wants, 'Wants %', { min: 0 }), L.num(v.savings, 'Savings %', { min: 0 }));
       const items = [
         { label: 'Needs (rent, bills, groceries, transport)', value: L.fmt(s.needs, 0) },
         { label: 'Wants (eating out, shopping, fun)', value: L.fmt(s.wants, 0) },
         { label: 'Savings and debt repayment', value: L.fmt(s.savings, 0) }
       ];
-      const an = L.optionalNum(v.actualNeeds, null), aw = L.optionalNum(v.actualWants, null);
+      const opt = (x, label) => (x === undefined || x === null || String(x).trim() === '') ? null : L.num(x, label, { min: 0 });
+      const an = opt(v.actualNeeds, 'Actual needs spending'), aw = opt(v.actualWants, 'Actual wants spending');
       if (an !== null) items.push({ label: 'Needs vs plan', value: (an > s.needs ? 'Over by ' : 'Under by ') + L.fmt(Math.abs(an - s.needs), 0) });
       if (aw !== null) items.push({ label: 'Wants vs plan', value: (aw > s.wants ? 'Over by ' : 'Under by ') + L.fmt(Math.abs(aw - s.wants), 0) });
-      if (an !== null && aw !== null) items.push({ label: 'Left to save', value: L.fmt(inc - an - aw, 0) });
+      if (an !== null && aw !== null) {
+        const left = inc - an - aw;
+        items.push(left >= 0 ? { label: 'Left to save', value: L.fmt(left, 0) + ' (' + L.pct(left / inc * 100, 1) + ' of income)' }
+          : { label: 'Overspent by', value: L.fmt(-left, 0) });
+      }
       return { items, highlightFirst: false, bars: [{ label: 'Needs', value: s.needs }, { label: 'Wants', value: s.wants }, { label: 'Savings', value: s.savings }] };
     }
   };

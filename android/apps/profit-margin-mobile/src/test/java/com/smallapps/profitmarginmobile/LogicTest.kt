@@ -7,8 +7,26 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LogicTest {
-    @Test fun margin() = assertEquals(1000.0, priceForMargin(750.0, 25.0), 1e-9)
-    @Test fun markup() = assertEquals(1000.0, priceForMarkup(800.0, 25.0), 1e-9)
-    @Test fun fromPrice() { val s = buildSpec(); val o = s.compute(s.defaults()); assertEquals("20.00%", o.items[2].second); assertEquals("25.00%", o.items[3].second) }
-    @Test fun badMargin() { assertThrows(InputError::class.java) { priceForMargin(10.0, 100.0) } }
+    private val s = buildSpec()
+    @Test fun margin() { assertEquals(1000.0, priceForMargin(750.0, 25.0), 1e-9); assertEquals(1600.0, priceForMargin(800.0, 50.0), 1e-9) }
+    @Test fun markup() { assertEquals(1000.0, priceForMarkup(800.0, 25.0), 1e-9); assertEquals(400.0, priceForMarkup(800.0, -50.0), 1e-9) }
+    @Test fun fromPrice() {
+        // cost 800, price 1000: profit 200, margin 200/1000 = 20%, markup 200/800 = 25%
+        val o = s.compute(s.defaults())
+        assertEquals("1,000.00", o.items[0].second); assertEquals("200.00", o.items[1].second); assertEquals("20.00%", o.items[2].second); assertEquals("25.00%", o.items[3].second)
+        assertEquals("20.00% (200.00 off)", o.items[4].second)
+        val q = s.compute(s.defaults() + ("qty" to "50")); assertEquals("50,000.00", q.items[5].second); assertEquals("40,000.00", q.items[6].second); assertEquals("10,000.00", q.items[7].second)
+    }
+    @Test fun modes() {
+        // 25% margin on 800 -> 1,066.67 (markup 33.33%); 25% markup -> 1,000
+        val m = s.compute(s.defaults() + ("mode" to "Cost and margin I want")); assertEquals("1,066.67", m.items[0].second); assertEquals("33.33%", m.items[3].second)
+        assertEquals("1,000.00", s.compute(s.defaults() + ("mode" to "Cost and markup I want")).items[0].second)
+        val loss = s.compute(s.defaults() + ("price" to "700")); assertEquals("You are selling below cost.", loss.note); assertTrue(loss.items[4].second.startsWith("None"))
+    }
+    @Test fun badMargin() {
+        assertThrows(InputError::class.java) { priceForMargin(10.0, 100.0) }
+        assertThrows(InputError::class.java) { s.compute(s.defaults() + ("mode" to "Cost and markup I want") + ("pct" to "-100")) }
+        assertThrows(InputError::class.java) { s.compute(s.defaults() + ("cost" to "0")) }
+        assertThrows(InputError::class.java) { s.compute(s.defaults() + ("qty" to "-1")) }
+    }
 }

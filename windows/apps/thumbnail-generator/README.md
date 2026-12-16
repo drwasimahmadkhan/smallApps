@@ -11,7 +11,7 @@ Make thumbnails for a folder.
 - **Images (pick files, or a folder below)**
 - **Or a folder of images**
 - **Include subfolders**
-- **Longest side (px)**
+- **Longest side (px)** — Small pictures are never enlarged
 - **Crop to a square**
 - **Save as**
 - **Add to file names**

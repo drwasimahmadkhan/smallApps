@@ -8,8 +8,9 @@ SHA-1, SHA-256 and SHA-512 hashes of text.
 
 ## Features
 
-- SHA-1, SHA-256, SHA-384, SHA-512 at once
+- MD5, SHA-1, SHA-256, SHA-384, SHA-512 at once
 - UTF-8 text, hex or Base64 output
+- Paste an expected hash to check which one matches
 - Runs locally with the browser crypto API
 
 ## Run

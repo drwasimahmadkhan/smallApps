@@ -23,6 +23,40 @@
     return x;
   }
 
+  /** Describe the parsed value: top-level kind, how many values, nesting depth. */
+  function summary(data) {
+    let values = 0;
+    const depth = x => {
+      values++;
+      if (x && typeof x === 'object') {
+        const kids = Array.isArray(x) ? x : Object.values(x);
+        return 1 + kids.reduce((m, k) => Math.max(m, depth(k)), 0);
+      }
+      return 0;
+    };
+    const d = depth(data);
+    const top = Array.isArray(data) ? `array of ${data.length} item${data.length === 1 ? '' : 's'}`
+      : data && typeof data === 'object' ? `object with ${Object.keys(data).length} key${Object.keys(data).length === 1 ? '' : 's'}` : (data === null ? 'null' : typeof data);
+    return { top, values, depth: d };
+  }
+
+  /** First number literal (outside strings) too long to survive JSON.parse exactly. */
+  function bigNumbers(text) {
+    const s = String(text);
+    let inStr = false;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (inStr) { if (c === '\\') i++; else if (c === '"') inStr = false; continue; }
+      if (c === '"') { inStr = true; continue; }
+      const m = /^-?\d+(\.\d+)?([eE][+-]?\d+)?/.exec(s.slice(i, i + 400));
+      if (m && /[\d]/.test(c)) {
+        if (m[0].replace(/^-|\.|[eE].*$/g, '').replace(/^0+/, '').length > 15) return m[0];
+        i += m[0].length - 1;
+      }
+    }
+    return '';
+  }
+
   function format(text, indent, sort) {
     if (!String(text).trim()) L.fail('Paste some JSON to format.');
     let data;
@@ -39,9 +73,16 @@
       { id: 'sort', label: 'Sort keys A–Z', type: 'checkbox', value: false }
     ],
     compute(v) {
+      if (!['2', '4', 'tab', 'min'].includes(String(v.indent))) L.fail('Choose an output style.');
       const out = format(v.json, v.indent, v.sort);
-      return { text: out, filename: 'formatted.json', mime: 'application/json', note: `Valid JSON · ${out.length.toLocaleString('en-US')} characters` };
+      const s = summary(JSON.parse(out));
+      const big = bigNumbers(v.json);
+      return {
+        items: [{ label: 'Status', value: 'Valid JSON' }, { label: 'Top level', value: s.top }, { label: 'Values inside', value: String(s.values) }, { label: 'Deepest nesting', value: String(s.depth) }],
+        text: out, filename: 'formatted.json', mime: 'application/json',
+        note: `${out.length.toLocaleString('en-US')} characters` + (big ? ` · Warning: ${big} has more than 15 digits and cannot be stored exactly as a JSON number; quote it as a string to keep every digit.` : '')
+      };
     }
   };
-  return { meta, spec, format, sortKeys };
+  return { meta, spec, format, sortKeys, summary, bigNumbers };
 });

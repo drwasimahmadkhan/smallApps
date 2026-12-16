@@ -21,7 +21,7 @@ data class Frac(val n: BigInteger, val d: BigInteger) {
         val (q, r) = n.abs().divideAndRemainder(d)
         return (if (n.signum() < 0) "-" else "") + "$q $r/$d"
     }
-    fun toDouble() = n.toDouble() / d.toDouble()
+    fun toDouble() = java.math.BigDecimal(n).divide(java.math.BigDecimal(d), java.math.MathContext.DECIMAL64).toDouble()
 
     companion object {
         fun of(n: BigInteger, d: BigInteger): Frac {
@@ -34,6 +34,8 @@ data class Frac(val n: BigInteger, val d: BigInteger) {
         /** "3/4", "-1 1/2", "2", "0.75" */
         fun parse(text: String?, label: String): Frac {
             val t = text?.trim() ?: ""
+            if (t.isEmpty()) fail("Enter $label.")
+            if (t.length > 40) fail("Keep $label to 40 characters or fewer.")
             Regex("""^(-?)(\d+)\s+(\d+)/(\d+)$""").matchEntire(t)?.let { m ->
                 val whole = BigInteger(m.groupValues[2]); val nn = BigInteger(m.groupValues[3]); val dd = BigInteger(m.groupValues[4])
                 val f = of(whole * dd + nn, dd)
@@ -65,5 +67,16 @@ fun buildSpec() = AppSpec(
     ),
 ) { v ->
     val r = calc(Frac.parse(v["a"], "the first fraction"), v["op"] ?: "+", Frac.parse(v["b"], "the second fraction"))
-    Output(items = listOf("Result" to r.toString(), "Mixed number" to r.mixed(), "Decimal" to Num.fmtSmart(r.toDouble(), 8)))
+    val a = Frac.parse(v["a"], "the first fraction"); val b = Frac.parse(v["b"], "the second fraction")
+    val op = v["op"] ?: "+"
+    val lcd = a.d / a.d.gcd(b.d) * b.d
+    val working = when (op) {
+        "+", "−" -> "${a.n * (lcd / a.d)}/$lcd $op ${b.n * (lcd / b.d)}/$lcd"
+        "×" -> "(${a.n} × ${b.n}) / (${a.d} × ${b.d})"
+        else -> "${a} × ${if (b.n.signum() == 0) "?" else Frac.of(b.d, b.n).toString()}"
+    }
+    Output(items = listOf(
+        "Result" to r.toString(), "Mixed number" to r.mixed(), "Decimal" to Num.fmtSmart(r.toDouble(), 8),
+        "Percent" to Num.fmtSmart(r.toDouble() * 100, 6) + "%", "Working" to working,
+    ))
 }

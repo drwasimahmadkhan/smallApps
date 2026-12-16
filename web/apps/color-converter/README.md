@@ -9,7 +9,8 @@ HEX, RGB and HSL conversion with preview.
 ## Features
 
 - Accepts #hex, rgb(), hsl() or a colour picker
-- Outputs HEX, RGB, HSL and CSS variables
+- Outputs HEX, RGB, HSL, CMYK and CSS variables
+- Tints and shades table
 - Short hex and alpha supported
 
 ## Run

@@ -52,3 +52,28 @@ def test_permissions(tmp_path):
     rd.decrypt("s3cret-Pass1")
     flags = rd.user_access_permissions
     assert not flags & P.PRINT and not flags & P.EXTRACT and flags & P.EXTRACT_TEXT_AND_GRAPHICS
+
+
+def test_limits_hold_without_owner_password(tmp_path):
+    """With no owner password, opening with the open password must not grant owner rights."""
+    from pypdf import PdfReader
+    from pypdf import PasswordType
+    from pypdf.constants import UserAccessPermissions as P
+
+    src = make_pdf(tmp_path / "a.pdf", ["x"])
+    r = app.compute(v(src, print=False, copy=False, owner=""))
+    rd = PdfReader(r.items[0][1])
+    assert rd.decrypt("s3cret-Pass1") == PasswordType.USER_PASSWORD  # not OWNER_PASSWORD
+    assert not rd.user_access_permissions & P.PRINT
+    assert dict(r.items)["Not allowed"] == "printing, copying text"
+
+
+def test_owner_password_must_differ_and_locked_input(tmp_path):
+    src = make_pdf(tmp_path / "a.pdf", ["x"])
+    with pytest.raises(InputError, match="must be different"):
+        app.compute(v(src, owner="s3cret-Pass1"))
+    with pytest.raises(InputError, match="too long"):
+        app.compute(v(src, password="é" * 70, confirm="é" * 70))  # 140 bytes
+    r = app.compute(v(src))
+    with pytest.raises(InputError, match="password protected"):
+        app.compute(v(r.items[0][1]))

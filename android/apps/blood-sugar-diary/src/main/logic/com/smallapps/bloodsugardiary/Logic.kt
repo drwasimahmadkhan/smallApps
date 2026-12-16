@@ -19,8 +19,8 @@ fun buildSpec() = AppSpec(
         Field("unit", "Your meter shows", FieldType.SELECT, "mg/dL", listOf("mg/dL", "mmol/L")),
         Field("log", "Readings: date, value, fasting / after meal / random", FieldType.MULTILINE,
             "2026-12-10, 104, fasting\n2026-12-10, 162, after meal\n2026-12-11, 98, fasting\n2026-12-11, 188, after meal\n2026-12-12, 66, random\n2026-12-13, 101, fasting"),
-        Field("low", "Low below (mg/dL)", default = "70"),
-        Field("high", "High above (mg/dL)", default = "180"),
+        Field("low", "Low below (mg/dL, or mmol/L if under 35)", default = "70"),
+        Field("high", "High above (mg/dL, or mmol/L if under 35)", default = "180"),
     ),
 ) { v ->
     val mmol = v["unit"] == "mmol/L"
@@ -34,7 +34,9 @@ fun buildSpec() = AppSpec(
         Sugar(Dates.parse(p[0], "the date on line ${i + 1}"), if (mmol) x * 18.0 else x, tag)
     }
     if (log.isEmpty()) fail("Add at least one reading.")
-    val low = Num.parse(v["low"], "Low limit", positive = true); val high = Num.parse(v["high"], "High limit", positive = true)
+    // A limit under 35 can only be mmol/L (35 mg/dL would be a dangerous low), so it is converted.
+    fun limit(id: String, label: String) = Num.parse(v[id], label, positive = true, max = 700.0).let { if (it < 35) it * 18.0 else it }
+    val low = limit("low", "Low limit"); val high = limit("high", "High limit")
     if (low >= high) fail("The low limit must be below the high limit.")
     fun show(mg: Double) = if (mmol) Num.fmt(mg / 18.0, 1) else Num.fmt(mg, 0)
     val unit = v["unit"] ?: "mg/dL"
@@ -42,9 +44,10 @@ fun buildSpec() = AppSpec(
     val lows = log.count { it.mg < low }; val highs = log.count { it.mg > high }
     Output(
         items = listOf("Average" to "${show(log.map { it.mg }.average())} $unit", "In range" to Num.pct((log.size - lows - highs) * 100.0 / log.size, 0),
-            "Lows" to "$lows", "Highs" to "$highs"),
+            "Lows" to "$lows", "Highs" to "$highs",
+            "Estimated A1c" to Num.pct((log.map { it.mg }.average() + 46.7) / 28.7, 1)),
         columns = listOf("When", "Readings", "Average", "Lowest", "Highest"),
         rows = groups.map { (t, l) -> listOf(t, "${l.size}", show(l.map { it.mg }.average()), show(l.minOf { it.mg }), show(l.maxOf { it.mg })) },
-        note = "Targets differ from person to person; set the limits your doctor gave you. If a low reading comes with shaking, sweating or confusion, take sugar right away and get help.",
+        note = "Estimated A1c uses the ADAG formula and means little until you have about 3 months of readings. Targets differ from person to person; set the limits your doctor gave you. If a low reading comes with shaking, sweating or confusion, take sugar right away and get help.",
     )
 }

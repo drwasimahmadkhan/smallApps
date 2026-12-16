@@ -36,7 +36,8 @@ fun buildSpec() = AppSpec(
     val total = meals.sumOf { (_, f) -> f.sumOf { it.qty * it.kcal } }
     Output(
         items = listOf("Eaten today" to "${Num.fmt(total, 0)} kcal", "Goal" to "${Num.fmt(goal, 0)} kcal",
-            if (total <= goal) "Left" to "${Num.fmt(goal - total, 0)} kcal" else "Over" to "${Num.fmt(total - goal, 0)} kcal"),
+            if (total <= goal) "Left" to "${Num.fmt(goal - total, 0)} kcal" else "Over" to "${Num.fmt(total - goal, 0)} kcal",
+            "Of goal" to Num.pct(total / goal * 100, 0)),
         columns = listOf("Meal", "kcal", "Share"),
         rows = meals.map { (n, f) -> val k = f.sumOf { it.qty * it.kcal }; listOf(n, Num.fmt(k, 0), if (total > 0) Num.pct(k / total * 100, 0) else "—") },
         note = "Calories are what you type, from labels or a food table. Home portions vary, so treat the total as a guide.",

@@ -4,7 +4,7 @@
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
   const meta = { slug: 'color-converter', name: 'Color Converter', tagline: 'HEX, RGB and HSL conversion with preview',
-    features: ['Accepts #hex, rgb(), hsl() or a colour picker', 'Outputs HEX, RGB, HSL and CSS variables', 'Short hex and alpha supported'] };
+    features: ['Accepts #hex, rgb(), hsl() or a colour picker', 'Outputs HEX, RGB, HSL, CMYK and CSS variables', 'Tints and shades table', 'Short hex and alpha supported'] };
   function parse(input) {
     const s = String(input || '').trim().toLowerCase();
     let m;
@@ -35,6 +35,18 @@
     return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
   }
   const hex2 = n => n.toString(16).padStart(2, '0');
+  /** Naive (uncalibrated) CMYK in % as used by most web tools. */
+  function rgbToCmyk({ r, g, b }) {
+    const k = 1 - Math.max(r, g, b) / 255;
+    if (k >= 1) return { c: 0, m: 0, y: 0, k: 100 };
+    const f = x => Math.round((1 - x / 255 - k) / (1 - k) * 100);
+    return { c: f(r), m: f(g), y: f(b), k: Math.round(k * 100) };
+  }
+  /** Mix with white (tint) or black (shade) by p percent. */
+  function mix(c, toward, p) {
+    const f = x => Math.round(x + (toward - x) * p / 100);
+    return { r: f(c.r), g: f(c.g), b: f(c.b), a: 1 };
+  }
   function formats(c) {
     const hsl = rgbToHsl(c), a = Math.round(c.a * 100) / 100;
     return {
@@ -44,12 +56,21 @@
     };
   }
   const spec = {
-    inputs: [{ id: 'picker', label: 'Pick a colour', type: 'color', value: '#3554d1' }, { id: 'text', label: 'Or type a colour (overrides the picker)', type: 'text', value: '' }],
+    inputs: [
+      { id: 'picker', label: 'Pick a colour', type: 'color', value: '#3554d1' },
+      { id: 'text', label: 'Or type a colour (overrides the picker)', type: 'text', value: '' },
+      { id: 'steps', label: 'Tints and shades', type: 'select', value: '20', options: [{ value: '0', label: 'Do not show' }, { value: '10', label: 'Every 10%' }, { value: '20', label: 'Every 20%' }, { value: '25', label: 'Every 25%' }] }
+    ],
     compute(v) {
-      const c = parse(String(v.text).trim() || v.picker), f = formats(c);
-      return { items: [{ label: 'HEX', value: f.hex }, { label: 'RGB', value: f.rgb }, { label: 'HSL', value: f.hsl }], highlightFirst: false,
+      const c = parse(String(v.text || '').trim() || v.picker), f = formats(c), k = rgbToCmyk(c);
+      const step = Number(v.steps === undefined ? 0 : v.steps);
+      if (![0, 10, 20, 25].includes(step)) L.fail('Choose how many tints and shades to show.');
+      const rows = [];
+      for (let p = step; step && p < 100; p += step) rows.push([p + '%', formats(mix(c, 255, p)).hex, formats(mix(c, 0, p)).hex]);
+      return { items: [{ label: 'HEX', value: f.hex }, { label: 'RGB', value: f.rgb }, { label: 'HSL', value: f.hsl }, { label: 'CMYK', value: `cmyk(${k.c}%, ${k.m}%, ${k.y}%, ${k.k}%)` }], highlightFirst: false,
+        table: rows.length ? { caption: 'Tints (mixed with white) and shades (mixed with black)', columns: ['Amount', 'Tint', 'Shade'], rows } : undefined,
         swatch: f.hex.slice(0, 7), text: `--color: ${f.hex};\n--color-rgb: ${c.r}, ${c.g}, ${c.b};` };
     }
   };
-  return { meta, spec, parse, formats, rgbToHsl, hslToRgb };
+  return { meta, spec, parse, formats, rgbToHsl, hslToRgb, rgbToCmyk, mix };
 });

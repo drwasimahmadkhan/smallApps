@@ -6,16 +6,28 @@ from smallapps_win.spec import Input, Result, fail
 
 
 def compute(v: dict) -> Result:
-    if not v["folder"].strip():
+    folder = (v["folder"] or "").strip().strip('"')
+    if not folder:
         fail("Choose a folder.")
-    root = Path(v["folder"].strip())
+    root = Path(folder)
+    if v["remove"] and root.is_dir() and root.resolve() == Path(root.resolve().anchor):
+        fail("Choose a folder inside the drive, not the whole drive. Programs keep some empty folders on purpose.")
     found = core.find_empty(root, v["junk"])
-    rows = [[str(p.relative_to(root))] for p in found]
+    rows = [[str(p.relative_to(root)), _depth(p, root)] for p in found]
+    top = sum(1 for p in found if p.parent == root or p.parent not in found)
     if v["remove"] and found:
-        n = core.remove(found)
-        return Result(items=[("Folders removed", str(n))], columns=["Removed folder"], rows=rows)
-    return Result(items=[("Empty folders found", str(len(found)))], columns=["Empty folder"], rows=rows,
-                  note="Preview only. Tick 'Remove them' to delete these empty folders.")
+        n, bad = core.remove(found)
+        note = f"{bad} folder(s) could not be removed (in use, no permission, or no longer empty)." if bad else ""
+        return Result(items=[("Folders removed", str(n)), ("Could not remove", str(bad)),
+                             ("Top-level empty folders", str(top))],
+                      columns=["Removed folder", "Depth"], rows=rows, note=note)
+    note = "Preview only. Tick 'Remove them' to delete these empty folders." if found else "No empty folders found."
+    return Result(items=[("Empty folders found", str(len(found))), ("Top-level empty folders", str(top))],
+                  columns=["Empty folder", "Depth"], rows=rows, note=note)
+
+
+def _depth(p: Path, root: Path) -> int:
+    return len(p.relative_to(root).parts)
 
 
 def confirm(v: dict):

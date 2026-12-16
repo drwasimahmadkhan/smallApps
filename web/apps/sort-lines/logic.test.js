@@ -8,3 +8,10 @@ test('numeric with commas and negatives', () => { assert.deepEqual(sortLines('1,
 test('length and descending', () => { assert.deepEqual(sortLines('ccc\na\nbb', 'len', { descending: true }), ['ccc', 'bb', 'a']); });
 test('shuffle keeps all lines', () => { assert.deepEqual(sortLines('a\nb\nc', 'shuffle', { rand: L.rng(1) }).sort(), ['a', 'b', 'c']); });
 test('unique and empty', () => { assert.deepEqual(sortLines('b\n\nb\na', 'az', { unique: true, dropEmpty: true }), ['a', 'b']); });
+test('compute reports removed lines and rejects bad modes', () => {
+  const { spec } = require('./logic.js');
+  const r = spec.compute({ text: 'item10\nitem2\nBanana\napple\nitem1\n', mode: 'az', descending: false, unique: false, dropEmpty: true });
+  assert.equal(r.text, 'apple\nBanana\nitem1\nitem2\nitem10');
+  assert.equal(r.items[1].value, '1');
+  assert.throws(() => sortLines('a', 'zz'), /sort order/);
+});

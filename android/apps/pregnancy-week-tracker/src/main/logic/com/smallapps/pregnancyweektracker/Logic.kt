@@ -14,18 +14,19 @@ import java.time.temporal.ChronoUnit
 /** Size comparisons are rough lengths from crown to heel at that week. */
 val MILESTONES = mapOf(
     4 to "Pregnancy test usually turns positive", 6 to "Heartbeat may show on an ultrasound", 8 to "About the size of a raspberry (1.6 cm)",
-    12 to "End of first trimester; dating scan window (11-14 weeks)", 16 to "About the size of an avocado (11.6 cm)",
+    12 to "Dating scan window (11-14 weeks)", 14 to "Second trimester begins", 16 to "About the size of an avocado (11.6 cm)",
     20 to "Anomaly scan around now; about the size of a banana (25 cm)", 24 to "About the size of an ear of corn (30 cm)",
     28 to "Third trimester begins", 32 to "About the size of a squash (42 cm)", 37 to "Early term from 37 weeks",
     40 to "Due date", 42 to "Most doctors plan delivery by 42 weeks",
 )
 
+/** Trimesters as ACOG counts them: 1st to 13 weeks 6 days, 2nd to 27 weeks 6 days, then 3rd. */
 data class Status(val due: LocalDate, val days: Long, val weeks: Long, val rest: Long, val trimester: Int)
 
 fun status(lmp: LocalDate, today: LocalDate): Status {
     val days = ChronoUnit.DAYS.between(lmp, today)
     val w = days / 7
-    return Status(lmp.plusDays(280), days, w, days % 7, if (w < 13) 1 else if (w < 27) 2 else 3)
+    return Status(lmp.plusDays(280), days, w, days % 7, if (w < 14) 1 else if (w < 28) 2 else 3)
 }
 
 fun buildSpec() = AppSpec(

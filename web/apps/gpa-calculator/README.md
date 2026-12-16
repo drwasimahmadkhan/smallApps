@@ -11,6 +11,7 @@ Semester GPA from grades and credit hours.
 - Letter grades or grade points
 - Common 4.0 scale (HEC Pakistan style) built in
 - Credit-weighted average
+- New cumulative GPA (CGPA) from your previous CGPA and credits
 
 ## Run
 

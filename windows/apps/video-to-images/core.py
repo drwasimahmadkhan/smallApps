@@ -416,3 +416,66 @@ def extract_images(video_path: str,
         return result
     finally:
         src.close()
+
+
+# --------------------------------------------------------------------------- #
+# Simple mode: one frame every N seconds
+# --------------------------------------------------------------------------- #
+
+MAX_FRAMES = 10000
+
+
+def extract_every(video_path: str, out_dir: str, every_s: float, image_format: str = "png",
+                  jpg_quality: int = 95, progress: Optional[ProgressFn] = None,
+                  cancel_event: Optional[threading.Event] = None) -> Result:
+    """Save the first frame at or after 0 s, every_s, 2*every_s, ... to the end of the video."""
+    if not every_s or every_s <= 0:
+        raise ValueError("the interval must be greater than 0")
+    progress = progress or (lambda f, m: None)
+    src = _VideoSource(video_path)
+    result = Result()
+    try:
+        cap = src.capture()
+        fps = cap.get(cv2.CAP_PROP_FPS) or 0.0
+        if not fps or fps != fps or fps > 1000:
+            fps = 25.0
+        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        if total and total / fps / every_s > MAX_FRAMES:
+            raise ValueError(f"that would save about {int(total / fps / every_s):,} images; "
+                             f"choose a longer interval (at most {MAX_FRAMES:,} images)")
+        os.makedirs(out_dir, exist_ok=True)
+        ext = "jpg" if image_format.lower() in ("jpg", "jpeg") else "png"
+        n, idx, next_t = 0, -1, 0.0
+        while True:
+            if not cap.grab():
+                break
+            idx += 1
+            t_s = idx / fps
+            if t_s + 1e-6 < next_t:
+                continue
+            ok, frame = cap.retrieve()
+            if not ok or frame is None:
+                continue
+            n += 1
+            if n > MAX_FRAMES:
+                break
+            while next_t <= t_s + 1e-6:
+                next_t += every_s
+            m, sec = divmod(int(t_s), 60)
+            path = os.path.join(out_dir, f"image_{n:04d}_at_{m:02d}m{sec:02d}s.{ext}")
+            _imwrite_unicode(path, frame, ext, jpg_quality)
+            result.saved_files.append(path)
+            result.candidates.append(Candidate(frame_index=idx, start_s=t_s, end_s=t_s, thumb=np.zeros(1, np.float32),
+                                               sharpness=0.0))
+            if cancel_event is not None and cancel_event.is_set():
+                raise Cancelled()
+            progress(min(0.99, idx / total) if total else 0.5, f"Saved {n} images")
+        cap.release()
+        result.video_seconds = (idx + 1) / fps if idx >= 0 else 0.0
+        progress(1.0, f"Done: {len(result.saved_files)} images saved.")
+        return result
+    except Cancelled:
+        result.cancelled = True
+        return result
+    finally:
+        src.close()

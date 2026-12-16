@@ -12,7 +12,7 @@ Rename photos to their taken date.
 - **Or a folder of images**
 - **Include subfolders**
 - **Name pattern**
-- **Prefix (optional, e.g. 'Murree trip ')**
+- **Prefix (optional, e.g. 'Murree trip')** — A space is added after it
 - **Photos without a date taken**
 - **Rename now**
 

@@ -4,7 +4,7 @@
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
   const meta = { slug: 'number-base-converter', name: 'Number Base Converter', tagline: 'Binary, octal, decimal and hexadecimal conversion',
-    features: ['Any base from 2 to 36', 'Exact for very large whole numbers', 'Accepts 0x, 0b and 0o prefixes', 'Negative numbers'] };
+    features: ['Any base from 2 to 36', 'Exact for very large whole numbers', 'Accepts 0x, 0b and 0o prefixes', 'Negative numbers, with two\'s complement at 8 to 64 bits'] };
   const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyz';
   function parse(text, base) {
     let s = String(text || '').trim().toLowerCase().replace(/[\s_]/g, '');
@@ -39,11 +39,18 @@
     return (neg ? '-' : '') + parts.join(' ');
   }
   const BASES = [2, 8, 10, 16];
+  /** Bit pattern of n as a w-bit two's complement integer (signed range checked). */
+  function twos(n, w) {
+    const W = BigInt(w), lo = -(1n << (W - 1n)), hi = (1n << W) - 1n;
+    if (n < lo || n > hi) L.fail(`${format(n, 10)} does not fit in ${w} bits (range ${format(lo, 10)} to ${format(hi, 10)}).`);
+    return n < 0n ? (1n << W) + n : n;
+  }
   const spec = {
     inputs: [
       { id: 'value', label: 'Number', value: '255' },
       { id: 'from', label: 'It is written in', type: 'select', value: '0', options: [{ value: '0', label: 'Auto (decimal, or 0x / 0b / 0o prefix)' }, { value: '2', label: 'Binary (2)' }, { value: '8', label: 'Octal (8)' }, { value: '10', label: 'Decimal (10)' }, { value: '16', label: 'Hexadecimal (16)' }, { value: '36', label: 'Base 36' }] },
-      { id: 'custom', label: 'Also show base (2-36, optional)', type: 'number', value: '' }
+      { id: 'custom', label: 'Also show base (2-36, optional)', type: 'number', value: '' },
+      { id: 'width', label: "Two's complement width", type: 'select', value: '', options: [{ value: '', label: 'Off' }, { value: '8', label: '8 bits' }, { value: '16', label: '16 bits' }, { value: '32', label: '32 bits' }, { value: '64', label: '64 bits' }] }
     ],
     compute(v) {
       const n = parse(v.value, Number(v.from) || 0);
@@ -57,9 +64,15 @@
         const b = L.num(v.custom, 'Base', { integer: true, min: 2, max: 36 });
         items.push({ label: `Base ${b}`, value: format(n, b) });
       }
+      if (String(v.width || '').trim()) {
+        const w = L.num(v.width, 'Width', { integer: true, min: 8, max: 64 });
+        const tc = twos(n, w);
+        items.push({ label: `${w}-bit two's complement (hex)`, value: format(tc, 16).toUpperCase().padStart(w / 4, '0') },
+          { label: `${w}-bit two's complement (binary)`, value: group(format(tc, 2).padStart(w, '0'), 4) });
+      }
       const bits = n < 0n ? null : format(n, 2).length;
       return { items, note: bits === null ? 'Negative numbers are shown with a minus sign, not as two\'s complement.' : `Needs ${bits} bit${bits === 1 ? '' : 's'} (${Math.ceil(bits / 8) || 1} byte${Math.ceil(bits / 8) > 1 ? 's' : ''}).` };
     }
   };
-  return { meta, spec, parse, format };
+  return { meta, spec, parse, format, twos };
 });

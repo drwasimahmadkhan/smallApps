@@ -27,8 +27,12 @@ fun buildSpec() = AppSpec(
     fields = listOf(
         Field("price", "Original price", default = "5000"),
         Field("discounts", "Discounts % (e.g. 20 + 10)", FieldType.TEXT, "20 + 10", help = "Each discount applies after the previous one."),
+        Field("tax", "Sales tax % added after discount", default = "0"),
     ),
 ) { v ->
-    val d = discount(Num.parse(v["price"], "Price", min = 0.0), parseDiscounts(v["discounts"] ?: ""))
-    Output(items = listOf("Final price" to Num.fmt(d.finalPrice), "You save" to Num.fmt(d.saved), "Combined discount" to Num.pct(d.effectivePct)))
+    val d = discount(Num.parse(v["price"], "Price", min = 0.0, max = 1e12), parseDiscounts(v["discounts"] ?: ""))
+    val tax = Num.parse(v["tax"]?.ifBlank { "0" }, "Sales tax", min = 0.0, max = 100.0)
+    Output(items = listOf("Final price" to Num.fmt(d.finalPrice), "You save" to Num.fmt(d.saved), "Combined discount" to Num.pct(d.effectivePct)) +
+        (if (tax > 0) listOf("Sales tax" to Num.fmt(d.finalPrice * tax / 100), "You pay with tax" to Num.fmt(d.finalPrice * (1 + tax / 100))) else emptyList()),
+        note = "Stacked discounts multiply: 20% then 10% is 28% off, not 30%.")
 }

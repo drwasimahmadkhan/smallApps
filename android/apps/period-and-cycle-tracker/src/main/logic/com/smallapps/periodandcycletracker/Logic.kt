@@ -36,7 +36,8 @@ fun buildSpec() = AppSpec(
             "Cycle day today" to if (day in 1..avg + 15) "$day" else "—",
             "Likely fertile days" to "${ovulation.minusDays(5)} to ${ovulation.plusDays(1)}"),
         columns = listOf("Started", "Cycle length"), rows = ds.zipWithNext().map { (a, b) -> listOf(a.toString(), "${ChronoUnit.DAYS.between(a, b)} days") },
-        note = (if (spread > 7) "Your cycle length varies by $spread days, so these dates are rougher than usual. " else "") +
+        note = (if (day - 1 > avg && day <= avg + 15) "Today is ${day - 1 - avg} days past the expected start; add the start date once your period comes. " else "") +
+            (if (spread > 7) "Your cycle length varies by $spread days, so these dates are rougher than usual. " else "") +
             "Predictions are estimates and are not birth control. Everything stays on this phone.",
     )
 }

@@ -18,7 +18,7 @@ fun parseKhata(text: String?): List<KhataEntry> =
         val p = line.split(",").map { it.trim() }
         if (p.size != 3 || p[1].isEmpty() || (!p[2].startsWith("+") && !p[2].startsWith("-")))
             fail("Line ${i + 1}: write date, customer, +credit or -payment, like \"2026-11-05, Rashid, +3200\".")
-        val n = Num.parse(p[2].drop(1), "Amount on line ${i + 1}", positive = true)
+        val n = Num.parse(p[2].drop(1), "Amount on line ${i + 1}", positive = true, max = 1e12)
         KhataEntry(Dates.parse(p[0], "the date on line ${i + 1}"), p[1], if (p[2].startsWith("-")) -n else n)
     }
 
@@ -34,7 +34,7 @@ fun buildSpec() = AppSpec(
     ),
 ) { v ->
     val list = parseKhata(v["list"]); if (list.isEmpty()) fail("Add at least one entry.")
-    val limit = Num.parse(v["limit"], "Credit limit", positive = true)
+    val limit = Num.parse(v["limit"], "Credit limit", positive = true, max = 1e12)
     val days = Num.parseInt(v["days"], "Days", min = 1, max = 3650)
     val today = Dates.parse(v["today"], "today")
     val rows = list.groupBy { it.customer.lowercase() }.map { (_, e) ->
@@ -43,12 +43,15 @@ fun buildSpec() = AppSpec(
         val since = lastPay ?: e.minOf { it.date }
         val quiet = ChronoUnit.DAYS.between(since, today)
         val flags = listOfNotNull(if (bal > limit) "over limit" else null, if (bal > 0.005 && quiet >= days) "no payment in $quiet days" else null)
-        listOf(e[0].customer, Num.fmt(bal, 0), lastPay?.toString() ?: "Never", if (bal <= 0.005) "Clear" else if (flags.isEmpty()) "OK" else flags.joinToString(", ").replaceFirstChar { it.uppercase() })
+        listOf(e[0].customer, Num.fmt(bal, 0), lastPay?.toString() ?: "Never", if (bal < -0.005) "Paid in advance" else if (bal <= 0.005) "Clear" else if (flags.isEmpty()) "OK" else flags.joinToString(", ").replaceFirstChar { it.uppercase() })
     }.sortedByDescending { it[1].replace(",", "").toDouble() }
     val due = rows.sumOf { maxOf(0.0, it[1].replace(",", "").toDouble()) }
     Output(
         items = listOf("Total to collect" to Num.fmt(due, 0), "Customers owing" to "${rows.count { it[1].replace(",", "").toDouble() > 0.005 }}",
-            "Need a reminder" to "${rows.count { it[3] != "OK" && it[3] != "Clear" }}"),
+            "Need a reminder" to "${rows.count { it[3] != "OK" && it[3] != "Clear" && it[3] != "Paid in advance" }}",
+            "Credit given in total" to Num.fmt(list.filter { it.amount > 0 }.sumOf { it.amount }, 0),
+            "Payments received" to Num.fmt(-list.filter { it.amount < 0 }.sumOf { it.amount }, 0),
+            "Advance held for customers" to Num.fmt(rows.sumOf { maxOf(0.0, -it[1].replace(",", "").toDouble()) }, 0)),
         columns = listOf("Customer", "Balance", "Last payment", "Status"), rows = rows,
     )
 }

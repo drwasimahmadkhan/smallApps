@@ -28,20 +28,43 @@ fun at(home: String, whenText: String?): ZonedDateTime {
     return t.atZone(zone)
 }
 
+private val HM = DateTimeFormatter.ofPattern("h:mm a", Locale.US)
+
+/** Half-hour blocks of the home day when both places are between 9:00 and 17:00, joined into ranges in home time. */
+fun overlap(home: ZonedDateTime, other: ZoneId): List<String> {
+    val start = home.toLocalDate().atStartOfDay(home.zone)
+    fun ok(z: ZonedDateTime) = z.hour in 9..16
+    val ranges = mutableListOf<Pair<ZonedDateTime, ZonedDateTime>>()
+    var s = start
+    while (s.toLocalDate() == home.toLocalDate()) {
+        val e = s.plusMinutes(30)
+        if (ok(s) && ok(s.withZoneSameInstant(other))) {
+            if (ranges.isNotEmpty() && ranges.last().second == s) ranges[ranges.size - 1] = ranges.last().first to e else ranges += s to e
+        }
+        s = e
+    }
+    return ranges.map { (a, b) -> "${a.format(HM)} to ${b.format(HM)}" }
+}
+
 fun buildSpec() = AppSpec(
     title = "Time Zone Helper",
     tagline = "Times at home and away",
     fields = listOf(
         Field("home", "Your city", FieldType.SELECT, "Karachi / Lahore", CITIES.keys.toList()),
         Field("when", "Time there (YYYY-MM-DD HH:MM, empty for now)", FieldType.TEXT, ""),
+        Field("other", "City to plan a call with", FieldType.SELECT, "London", CITIES.keys.toList()),
     ),
 ) { v ->
     val t = at(v["home"] ?: "", v["when"])
+    val otherName = v["other"]?.takeIf { it in CITIES } ?: fail("Pick the city to plan a call with.")
+    val slots = overlap(t, ZoneId.of(CITIES.getValue(otherName)))
+    val other = t.withZoneSameInstant(ZoneId.of(CITIES.getValue(otherName)))
     val rows = CITIES.map { (name, id) ->
         val o = t.withZoneSameInstant(ZoneId.of(id)); val h = o.hour
         val diff = (o.offset.totalSeconds - t.offset.totalSeconds) / 60
         listOf(name, o.format(FMT), (if (diff >= 0) "+" else "-") + "${Math.abs(diff) / 60}:" + String.format(Locale.US, "%02d", Math.abs(diff) % 60), if (h in 9..17) "work hours" else if (h in 7..21) "awake" else "night")
     }
-    Output(items = listOf("Your time" to t.format(FMT)), columns = listOf("City", "Time", "Difference", "Good to call?"), rows = rows,
+    Output(items = listOf("Your time" to t.format(FMT), "Time in $otherName" to other.format(FMT),
+            "Both in 9 AM to 5 PM hours (your time)" to if (slots.isEmpty()) "No overlap that day" else slots.joinToString(" and ")), columns = listOf("City", "Time", "Difference", "Good to call?"), rows = rows,
         note = "Daylight saving is applied automatically for each city on that date.")
 }

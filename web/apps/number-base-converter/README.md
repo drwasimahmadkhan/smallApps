@@ -11,7 +11,7 @@ Binary, octal, decimal and hexadecimal conversion.
 - Any base from 2 to 36
 - Exact for very large whole numbers
 - Accepts 0x, 0b and 0o prefixes
-- Negative numbers
+- Negative numbers, with two's complement at 8 to 64 bits
 
 ## Run
 

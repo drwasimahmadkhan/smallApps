@@ -26,16 +26,17 @@ fun buildSpec() = AppSpec(
         Field("target", "Target margin % (optional)", default = "30"),
     ),
 ) { v ->
-    val cost = Num.parse(v["cost"], "Cost", min = 0.0)
-    val price = Num.parse(v["price"], "Selling price", positive = true)
-    val qty = Num.parse(v["qty"]?.ifBlank { "1" }, "Quantity", positive = true)
+    val cost = Num.parse(v["cost"], "Cost", min = 0.0, max = 1e10)
+    val price = Num.parse(v["price"], "Selling price", positive = true, max = 1e10)
+    val qty = Num.parse(v["qty"]?.ifBlank { "1" }, "Quantity", positive = true, max = 1e7)
     val p = profit(cost, price)
     val items = mutableListOf(
         (if (p.profit >= 0) "Total profit" else "Total loss") to Num.fmt(kotlin.math.abs(p.profit * qty)),
         "Profit per item" to Num.fmt(p.profit),
         "Margin (on price)" to Num.pct(p.margin),
         "Markup (on cost)" to if (cost > 0) Num.pct(p.markup) else "—",
+        "Total sales" to Num.fmt(price * qty),
     )
-    Num.optional(v["target"])?.takeIf { it > 0 }?.let { items += "Price for ${Num.fmtSmart(it)}% margin" to Num.fmt(priceForMargin(cost, it)) }
+    v["target"]?.takeIf { it.isNotBlank() }?.let { Num.parse(it, "Target margin", min = 0.0, max = 99.0) }?.takeIf { it > 0 }?.let { items += "Price for ${Num.fmtSmart(it)}% margin" to Num.fmt(priceForMargin(cost, it)) }
     Output(items = items)
 }

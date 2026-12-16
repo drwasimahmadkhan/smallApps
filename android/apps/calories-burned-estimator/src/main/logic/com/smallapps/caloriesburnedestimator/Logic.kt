@@ -32,9 +32,10 @@ fun buildSpec() = AppSpec(
     val min = Num.parse(v["min"], "Minutes", min = 1.0, max = 1440.0)
     val k = kcal(met, kg, min)
     Output(
-        items = listOf("Calories burned" to "${Num.fmt(k, 0)} kcal", "Per hour" to "${Num.fmt(kcal(met, kg, 60.0), 0)} kcal", "Intensity (MET)" to Num.fmtSmart(met)),
+        items = listOf("Calories burned" to "${Num.fmt(k, 0)} kcal", "Per hour" to "${Num.fmt(kcal(met, kg, 60.0), 0)} kcal", "Intensity (MET)" to Num.fmtSmart(met),
+            "Above resting" to "${Num.fmt(kcal(met - 1, kg, min), 0)} kcal"),
         columns = listOf("Same time, other activities", "kcal"),
         rows = ACTIVITIES.entries.sortedByDescending { it.value }.map { listOf(it.key, Num.fmt(kcal(it.value, kg, min), 0)) },
-        note = "An estimate: real burn depends on fitness, effort and body make-up.",
+        note = "Calories burned include what your body uses at rest (1 MET); 'above resting' is the extra from the activity. An estimate: real burn depends on fitness, effort and body make-up.",
     )
 }

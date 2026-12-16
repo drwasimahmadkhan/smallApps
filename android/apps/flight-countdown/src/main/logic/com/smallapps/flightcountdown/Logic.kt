@@ -47,7 +47,9 @@ fun buildSpec() = AppSpec(
     Output(
         items = listOf("Departure in" to if (dep.isAfter(now)) span(Duration.between(now, dep)) else "Departed",
             "Leave home by" to leave.format(fmt), "Time until you leave" to if (leave.isAfter(now)) span(Duration.between(now, leave)) else "Leave now",
-            "Reach airport by" to reach.format(fmt)),
+            "Reach airport by" to reach.format(fmt),
+            "Online check-in usually opens" to dep.minusHours(24).format(fmt),
+            "Counter check-in usually closes" to dep.minusHours(1).format(fmt)),
         note = "Times are local. Check your airline's check-in closing time on the ticket; it can be earlier for some routes.",
     )
 }

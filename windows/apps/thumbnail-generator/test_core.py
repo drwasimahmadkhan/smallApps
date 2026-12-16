@@ -31,3 +31,38 @@ def test_size_limits(tmp_path):
     with pytest.raises(InputError):
         app.compute({"files": "", "folder": str(tmp_path), "recursive": False, "size": "5", "square": False,
                      "format": "JPG", "suffix": "", "out": ""})
+
+
+def base(tmp_path, **kw):
+    return {"files": "", "folder": str(tmp_path), "recursive": True, "size": "100", "square": False,
+            "format": "JPG", "suffix": "_thumb", "out": "", **kw}
+
+
+def test_rerun_skips_old_thumbnails_and_small_images_not_enlarged(tmp_path):
+    from PIL import Image
+
+    make_test_image(tmp_path / "small.png", (40, 60))
+    r = app.compute(base(tmp_path, square=True))
+    assert Image.open(tmp_path / "thumbnails" / "small_thumb.jpg").size == (40, 40)  # cropped, not blown up
+    r = app.compute(base(tmp_path))
+    assert r.items[0] == ("Thumbnails", "1 of 1")  # thumbnails/small_thumb.jpg was not picked up
+    assert Image.open(tmp_path / "thumbnails (2)" / "small_thumb.jpg").size == (40, 60)
+
+
+def test_odd_shape_rounding(tmp_path):
+    from PIL import Image
+
+    make_test_image(tmp_path / "pano.jpg", (3000, 1001))
+    app.compute(base(tmp_path, size="300", suffix=""))
+    # 1001 * 300 / 3000 = 100.1 -> 100
+    assert Image.open(tmp_path / "thumbnails" / "pano.jpg").size == (300, 100)
+
+
+def test_bad_tag_and_format(tmp_path):
+    make_test_image(tmp_path / "a.jpg")
+    with pytest.raises(InputError, match="cannot contain"):
+        app.compute(base(tmp_path, suffix="/../x"))
+    with pytest.raises(InputError, match="Longest side"):
+        app.compute(base(tmp_path, size="abc"))
+    with pytest.raises(InputError, match="format"):
+        app.compute(base(tmp_path, format="GIF"))

@@ -26,3 +26,43 @@ def test_nothing_to_do(tmp_path):
     make_test_image(tmp_path / "ok.png")
     r = app.compute({"files": "", "folder": str(tmp_path), "recursive": False, "quality": "95", "out": ""})
     assert "already upright" in r.note and not (tmp_path / "upright").exists()
+    assert r.items[1] == ("Already upright", "1")
+
+
+def test_every_orientation_by_hand(tmp_path):
+    """A 3x2 picture with a red top-left pixel; check where that pixel lands for each tag."""
+    from PIL import Image
+
+    expect = {  # tag: (new size, position of the red pixel)
+        2: ((3, 2), (2, 0)), 3: ((3, 2), (2, 1)), 4: ((3, 2), (0, 1)), 5: ((2, 3), (0, 0)),
+        6: ((2, 3), (1, 0)), 7: ((2, 3), (1, 2)), 8: ((2, 3), (0, 2)),
+    }
+    (tmp_path / "out").mkdir()
+    for tag, (size, red) in expect.items():
+        img = Image.new("RGB", (3, 2), "white")
+        img.putpixel((0, 0), (255, 0, 0))
+        ex = Image.Exif()
+        ex[0x0112] = tag
+        src = tmp_path / f"o{tag}.png"
+        img.save(src, exif=ex.tobytes())
+        assert core.orientation(src) == tag
+        out = Image.open(core.fix(src, tmp_path / "out", 95)).convert("RGB")
+        assert out.size == size and out.getpixel(red) == (255, 0, 0), tag
+
+
+def test_odd_tags_and_bad_inputs(tmp_path):
+    from PIL import Image
+
+    ex = Image.Exif()
+    ex[0x0112] = 9  # not a valid orientation
+    Image.new("RGB", (4, 4)).save(tmp_path / "odd.png", exif=ex.tobytes())
+    assert core.orientation(tmp_path / "odd.png") == 1
+    (tmp_path / "bad.jpg").write_bytes(b"x")
+    with pytest.raises(ValueError):
+        core.orientation(tmp_path / "bad.jpg")
+    base = {"files": "", "folder": str(tmp_path), "recursive": False, "quality": "95", "out": ""}
+    with pytest.raises(InputError, match="at least 50"):
+        app.compute({**base, "quality": "10"})
+    (tmp_path / "f.txt").write_text("x")
+    with pytest.raises(InputError, match="is a file"):
+        app.compute({**base, "out": str(tmp_path / "f.txt")})

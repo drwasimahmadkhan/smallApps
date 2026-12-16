@@ -20,7 +20,7 @@ fun parseSubs(text: String?): List<Sub> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size != 4) fail("Line ${i + 1}: write name, price, monthly or yearly, a renewal date.")
-        Sub(p[0].ifEmpty { "Subscription ${i + 1}" }, Num.parse(p[1], "Price on line ${i + 1}", min = 0.0),
+        Sub(p[0].ifEmpty { "Subscription ${i + 1}" }, Num.parse(p[1], "Price on line ${i + 1}", min = 0.0, max = 1e10),
             CYCLES[p[2].lowercase()] ?: fail("Line ${i + 1}: the cycle must be one of ${CYCLES.keys.joinToString()}."), Dates.parse(p[3], "the date on line ${i + 1}"))
     }
     if (out.isEmpty()) fail("Add at least one subscription.")

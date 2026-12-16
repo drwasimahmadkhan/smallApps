@@ -61,3 +61,49 @@ def test_app_preview_then_rename_then_undo(tmp_path):
     assert sorted(p.name for p in tmp_path.glob("*.txt")) == ["doc-1.txt", "doc-2.txt"]
     app.compute({**base, "mode": "Undo last rename"})
     assert sorted(p.name for p in tmp_path.glob("*.txt")) == ["x.txt", "y.txt"]
+
+
+def test_pattern_list_skips_log_and_subfolders(tmp_path):
+    make(tmp_path, "a.JPG", "b.png", "c.txt", "rename-log.csv")
+    (tmp_path / "sub").mkdir()
+    (tmp_path / "sub" / "d.jpg").write_text("d")
+    names = [p.name for p in core.list_files(tmp_path, "*.jpg; *.png")]
+    assert names == ["a.JPG", "b.png"]  # case-insensitive, two patterns, no sub-folder files
+    assert "rename-log.csv" not in [p.name for p in core.list_files(tmp_path, "*")]
+
+
+def test_existing_file_and_reserved_names_flagged(tmp_path):
+    make(tmp_path, "a.txt", "keep.txt")
+    rows = core.plan(tmp_path, "a.txt", "keep", 1, "", "", "keep", False)
+    assert rows[0][2] == "a file with this name already exists"
+    rows = core.plan(tmp_path, "a.txt", "con", 1, "", "", "keep", False)
+    assert "reserved" in rows[0][2]
+    rows = core.plan(tmp_path, "a.txt", "x" * 300, 1, "", "", "keep", False)
+    assert "longer than" in rows[0][2]
+
+
+def test_counter_start_and_date_token(tmp_path):
+    import os
+    make(tmp_path, "scan.pdf")
+    ts = 1700000000  # 2023-11-14 22:13:20 UTC; use the local date the app sees
+    os.utime(tmp_path / "scan.pdf", (ts, ts))
+    from datetime import datetime
+    day = datetime.fromtimestamp(ts).strftime("%Y-%m-%d")
+    rows = core.plan(tmp_path, "*", "{date}_{n:2}_{name}.{ext}", 7, "", "", "upper", False)
+    assert rows[0][1] == f"{day}_07_SCAN.PDF"
+
+
+def test_bad_inputs_are_refused(tmp_path):
+    base = {"folder": str(tmp_path), "pattern": "*", "template": "{name}", "start": "1", "find": "",
+            "replace": "", "regex": False, "case": "keep", "mode": "Preview"}
+    with pytest.raises(InputError, match="Choose a folder"):
+        app.compute({**base, "folder": "  "})
+    with pytest.raises(InputError, match="not found"):
+        app.compute({**base, "folder": str(tmp_path / "nope")})
+    make(tmp_path, "a.txt")
+    with pytest.raises(InputError, match="at least 0"):
+        app.compute({**base, "start": "-1"})
+    with pytest.raises(InputError, match="regular expression"):
+        app.compute({**base, "find": "(", "regex": True})
+    with pytest.raises(InputError, match="No rename log"):
+        app.compute({**base, "mode": "Undo last rename"})

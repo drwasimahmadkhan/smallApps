@@ -1,5 +1,6 @@
 package com.smallapps.zakatcalculatormobile
 
+import com.smallapps.common.fail
 import com.smallapps.common.AppSpec
 import com.smallapps.common.Field
 import com.smallapps.common.FieldType
@@ -40,7 +41,9 @@ fun buildSpec() = AppSpec(
         Field("standard", "Nisab standard", FieldType.SELECT, "Silver", listOf("Silver", "Gold")),
     ),
 ) { v ->
-    fun n(id: String, label: String) = Num.parse(v[id]?.ifBlank { "0" }, label, min = 0.0)
+    fun n(id: String, label: String) = Num.parse(v[id]?.ifBlank { "0" }, label, min = 0.0, max = 1e13)
+    val gold = v["standard"] == "Gold"
+    if (n(if (gold) "goldRate" else "silverRate", "Rate") <= 0) fail("Enter the ${if (gold) "gold" else "silver"} rate per tola; nisab is worked out from it.")
     val z = zakat(
         n("cash", "Cash"), n("business", "Business stock"), n("receivables", "Receivables"),
         n("gold", "Gold"), n("goldRate", "Gold rate"), n("silver", "Silver"), n("silverRate", "Silver rate"),
@@ -53,6 +56,10 @@ fun buildSpec() = AppSpec(
             "Nisab threshold" to Num.fmt(z.nisab),
             "Above nisab?" to if (z.eligible) "Yes" else "No",
         ),
-        note = "Zakat is due on wealth at or above nisab held for one lunar year. Ask a scholar for special cases.",
+        columns = listOf("Item", "Value"),
+        rows = listOf("Cash and bank" to n("cash", "Cash"), "Business stock" to n("business", "Business stock"), "Money owed to you" to n("receivables", "Receivables"),
+            "Gold" to n("gold", "Gold") * n("goldRate", "Gold rate"), "Silver" to n("silver", "Silver") * n("silverRate", "Silver rate"), "Less debts" to -n("debts", "Debts"))
+            .map { (k, x) -> listOf(k, Num.fmt(x)) },
+        note = "Nisab is 52.5 tola (612.36 g) of silver or 7.5 tola (87.48 g) of gold. Zakat is due on wealth at or above nisab held for one lunar year. Ask a scholar for special cases.",
     )
 }

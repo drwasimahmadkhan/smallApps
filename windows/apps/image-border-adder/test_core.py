@@ -27,3 +27,36 @@ def test_colors():
     assert core.parse_color("#FF8800") == (255, 136, 0) and core.parse_color("grey") == (128, 128, 128)
     with pytest.raises(InputError):
         core.parse_color("purple-ish")
+
+
+def test_square_padding_by_hand():
+    from PIL import Image
+
+    # 200x100 with a 10 px border -> 220x120, then pad the height by 100 -> 220x220 (50 top, 50 bottom extra)
+    assert core.padding(200, 100, 10, core.SHAPES[1]) == (10, 60, 10, 60)
+    assert core.padding(101, 100, 0, core.SHAPES[1]) == (0, 0, 0, 1)  # odd extra goes to the bottom
+    out = core.add_border_image(Image.new("RGB", (200, 100), "red"), 10, "pixels", (0, 0, 255), core.SHAPES[1])
+    assert out.size == (220, 220) and out.getpixel((110, 59)) == (0, 0, 255) and out.getpixel((110, 60)) == (255, 0, 0)
+
+
+def test_percent_rounding_and_transparency():
+    from PIL import Image
+
+    img = Image.new("RGBA", (333, 1000), (0, 0, 0, 0))
+    out = core.add_border_image(img, 3, "% of shorter side", (255, 255, 255))
+    assert out.size == (333 + 20, 1000 + 20)  # 3% of 333 = 9.99 -> 10 px each side
+    assert out.getpixel((0, 0)) == (255, 255, 255, 255) and out.getpixel((50, 50))[3] == 0
+    assert core.border_px(img, 0.6, "pixels") == 1
+
+
+def test_bad_inputs(tmp_path):
+    make_test_image(tmp_path / "a.jpg")
+    base = {"files": "", "folder": str(tmp_path), "recursive": False, "size": "10", "unit": "pixels",
+            "color": "white", "out": str(tmp_path / "o")}
+    with pytest.raises(InputError, match="whole number"):
+        app.compute({**base, "size": "2.5"})
+    with pytest.raises(InputError, match="at most 50"):
+        app.compute({**base, "unit": "% of shorter side", "size": "80"})
+    with pytest.raises(InputError, match="Colour"):
+        app.compute({**base, "color": ""})
+    assert core.parse_color("Cream") == (255, 253, 208)

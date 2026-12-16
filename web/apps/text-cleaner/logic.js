@@ -12,7 +12,7 @@
     const count = (re, name, fn) => { let n = 0; s = s.replace(re, (...a) => { n++; return fn(...a); }); if (n) stats[name] = (stats[name] || 0) + n; };
     if (o.invisible) count(INVISIBLE, 'Invisible characters removed', () => '');
     if (o.nbsp) count(/[  -   　]/g, 'Odd spaces made normal', () => ' ');
-    if (o.quotes) { count(/[‘’‛′]/g, 'Quotes straightened', () => "'"); count(/[“”‟″]/g, 'Quotes straightened', () => '"'); }
+    if (o.quotes) { count(/[‘’‚‛′]/g, 'Quotes straightened', () => "'"); count(/[“”„‟″]/g, 'Quotes straightened', () => '"'); }
     if (o.dashes) count(/[‒–—―]/g, 'Dashes made plain', () => '-');
     if (o.joinLines) count(/([^\n])\n(?=[^\n])/g, 'Broken lines joined', (m, a) => a + ' ');
     if (o.spaces) { count(/[ \t]{2,}/g, 'Repeated spaces removed', () => ' '); s = s.split('\n').map(l => l.trim()).join('\n'); }
@@ -31,9 +31,13 @@
       { id: 'dashes', label: 'Turn long dashes into -', type: 'checkbox', value: false }
     ],
     compute(v) {
-      const r = clean(v.text, v);
+      const text = String(v.text === undefined ? '' : v.text);
+      if (!text.trim()) L.fail('Paste some text to clean.');
+      if (text.length > 5000000) L.fail('The text is too long (over 5,000,000 characters).');
+      const r = clean(text, v);
       const items = Object.entries(r.stats).map(([k, n]) => ({ label: k, value: String(n) }));
       if (!items.length) items.push({ label: 'Changes', value: 'None needed' });
+      items.push({ label: 'Characters', value: `${[...text].length} → ${[...r.text].length}` });
       return { items, text: r.text, filename: 'clean.txt' };
     }
   };

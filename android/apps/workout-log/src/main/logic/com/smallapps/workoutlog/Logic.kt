@@ -44,7 +44,8 @@ fun buildSpec() = AppSpec(
         rows = today.map { s ->
             val prev = last.firstOrNull { it.exercise.equals(s.exercise, true) }
             listOf(s.exercise, "${s.sets}×${s.reps}", Num.fmtSmart(s.kg, 2), if (s.kg > 0 && s.reps <= 12) Num.fmt(oneRepMax(s.kg, s.reps), 1) else "—",
-                when { prev == null -> "New"; s.kg > prev.kg -> "+${Num.fmtSmart(s.kg - prev.kg, 2)} kg"; s.kg < prev.kg -> "−${Num.fmtSmart(prev.kg - s.kg, 2)} kg"; s.reps > prev.reps -> "+${s.reps - prev.reps} reps"; else -> "Same" })
+                when { prev == null -> "New"; s.kg > prev.kg -> "+${Num.fmtSmart(s.kg - prev.kg, 2)} kg"; s.kg < prev.kg -> "−${Num.fmtSmart(prev.kg - s.kg, 2)} kg"; s.reps > prev.reps -> "+${s.reps - prev.reps} reps"; s.reps < prev.reps -> "−${prev.reps - s.reps} reps"
+                    s.sets > prev.sets -> "+${s.sets - prev.sets} sets"; s.sets < prev.sets -> "−${prev.sets - s.sets} sets"; else -> "Same" })
         },
         note = "Add weight in small steps once every set reaches the target reps with good form.",
     )

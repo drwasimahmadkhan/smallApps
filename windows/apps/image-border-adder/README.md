@@ -13,7 +13,8 @@ Add borders to many photos.
 - **Include subfolders**
 - **Border size**
 - **Unit**
-- **Colour (name or hex)**
+- **Shape**
+- **Colour (name or hex)** — Example: white, black, cream, #1e90ff
 - **Save into folder (empty = a new folder next to the images)**
 
 ## Run from source

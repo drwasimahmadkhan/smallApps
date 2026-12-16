@@ -25,7 +25,7 @@ fun buildSpec() = AppSpec(
     if (members.size < 2) fail("Add at least two members.")
     fun ym(s: String?, l: String) = try { YearMonth.parse(s?.trim() ?: "") } catch (e: Exception) { fail("Enter $l as YYYY-MM.") }
     val start = ym(v["start"], "the first month"); val now = ym(v["now"], "this month")
-    val amount = Num.parse(v["amount"], "Monthly amount", positive = true)
+    val amount = Num.parse(v["amount"], "Monthly amount", positive = true, max = 1e10)
     val pot = amount * members.size
     val idx = (now.year - start.year) * 12 + now.monthValue - start.monthValue
     val me = v["me"].orEmpty().trim()
@@ -35,7 +35,8 @@ fun buildSpec() = AppSpec(
         items = listOf("Pot each month" to Num.fmt(pot),
             "This month goes to" to when { idx < 0 -> "Not started"; idx >= members.size -> "Committee finished"; else -> members[idx] },
             "Your turn" to if (myTurn < 0) "Name not in list" else start.plusMonths(myTurn.toLong()).toString(),
-            "You have paid" to "${Num.fmt(paidMonths * amount)} of ${Num.fmt(pot)}"),
+            "You have paid" to "${Num.fmt(paidMonths * amount)} of ${Num.fmt(pot)}",
+            "Your pot" to when { myTurn < 0 -> "—"; idx > myTurn -> "Received"; idx == myTurn -> "Receiving this month"; else -> "In ${myTurn - idx} months" }),
         columns = listOf("Month", "Receives", "Pot"),
         rows = members.mapIndexed { i, m -> listOf(start.plusMonths(i.toLong()).toString() + if (i == idx) " ←" else "", m, Num.fmt(pot)) },
         note = "Everyone pays the same total and receives the same pot once; only the timing differs.",

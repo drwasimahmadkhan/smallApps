@@ -12,7 +12,8 @@ Convert photos to black and white.
 - **Or a folder of images**
 - **Include subfolders**
 - **Style**
-- **Black and white threshold (1-254, for scans)**
+- **Black and white threshold (1-254, for scans)** — Pixels at least this bright become white; used by the black and white style only
+- **Stretch contrast (good for faded scans)**
 - **Save into folder (empty = a new folder next to the images)**
 
 ## Run from source

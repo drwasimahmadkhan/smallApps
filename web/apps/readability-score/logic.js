@@ -25,25 +25,35 @@
     const ease = 206.835 - 1.015 * wps - 84.6 * spw;
     const grade = 0.39 * wps + 11.8 * spw - 15.59;
     const complex = ws.filter(w => syllables(w) >= 3).length;
-    return { sents, words: ws.length, syl, wps, ease, grade, complex };
+    const letters = ws.reduce((a, w) => a + w.replace(/[^A-Za-z0-9]/g, '').length, 0);
+    const fog = 0.4 * (wps + 100 * complex / ws.length);
+    const ari = 4.71 * letters / ws.length + 0.5 * wps - 21.43;
+    return { sents, words: ws.length, syl, wps, ease, grade, complex, fog, ari };
   }
   function label(ease) {
     if (ease >= 90) return 'Very easy (age 11)'; if (ease >= 80) return 'Easy'; if (ease >= 70) return 'Fairly easy'; if (ease >= 60) return 'Plain English (age 13-15)';
     if (ease >= 50) return 'Fairly difficult'; if (ease >= 30) return 'Difficult (university)'; return 'Very difficult (specialist)';
   }
   const spec = {
-    inputs: [{ id: 'text', label: 'English text', type: 'textarea', value: 'The cat sat on the mat. It was happy. Comprehensive organisational restructuring necessitates considerable deliberation regarding stakeholder communication.' }],
+    inputs: [
+      { id: 'text', label: 'English text', type: 'textarea', value: 'The cat sat on the mat. It was happy. Comprehensive organisational restructuring necessitates considerable deliberation regarding stakeholder communication.' },
+      { id: 'audience', label: 'Written for', type: 'select', value: '60', options: [{ value: '60', label: 'The general public (ease 60+)' }, { value: '80', label: 'Children or learners (ease 80+)' }, { value: '50', label: 'Professionals (ease 50+)' }, { value: '30', label: 'Specialists (ease 30+)' }] }
+    ],
     compute(v) {
+      const target = L.num(v.audience || '60', 'Audience', { min: 0, max: 100 });
+      if (String(v.text || '').length > 2000000) L.fail('The text is too long (over 2,000,000 characters).');
       const r = analyse(v.text);
       const long = r.sents.map(s => [s, words(s).length]).filter(x => x[1] > 20).sort((a, b) => b[1] - a[1]).slice(0, 5);
       return {
         items: [{ label: 'Reading ease', value: `${L.fmt(Math.max(0, Math.min(100, r.ease)), 0)} · ${label(r.ease)}`, highlight: true },
           { label: 'School grade level', value: L.fmt(Math.max(0, r.grade), 1) },
           { label: 'Words per sentence', value: L.fmt(r.wps, 1) }, { label: 'Words', value: String(r.words) },
-          { label: 'Sentences', value: String(r.sents.length) }, { label: 'Long words (3+ syllables)', value: L.pct(r.complex * 100 / r.words, 0) }],
+          { label: 'Sentences', value: String(r.sents.length) }, { label: 'Long words (3+ syllables)', value: L.pct(r.complex * 100 / r.words, 0) },
+          { label: 'Gunning Fog index', value: L.fmt(r.fog, 1) }, { label: 'Automated Readability Index', value: L.fmt(Math.max(0, r.ari), 1) },
+          { label: 'For your readers', value: r.ease >= target ? 'Easy enough' : `Too hard: aim for ${target}+` }],
         bars: [{ label: 'Ease', value: Math.max(0, Math.min(100, r.ease)), max: 100 }],
         table: long.length ? { caption: 'Sentences over 20 words', columns: ['Sentence', 'Words'], rows: long } : undefined,
-        note: 'Aim for 60+ for the general public. Shorter sentences and everyday words raise the score.'
+        note: 'Grades are US school years. Shorter sentences and everyday words raise the ease score. Syllables are estimated, so scores can differ slightly from other tools.'
       };
     }
   };

@@ -1,23 +1,37 @@
 """Batch Image Converter — convert images between JPG, PNG and WebP."""
 import core
 from smallapps_win.images import FILETYPES, FORMATS, collect, output_dir, run_batch
-from smallapps_win.spec import Input, Result, number
+from smallapps_win.spec import Input, Result, fail, number
 
 
 def compute(v: dict) -> Result:
+    if v["format"] not in FORMATS:
+        fail(f"Choose a format to convert to: {', '.join(FORMATS)}.")
     paths = collect(v["files"], v["folder"], bool(v["recursive"]))
-    q = int(number(v["quality"], "Quality", integer=True, minimum=10, maximum=100))
+    q = int(number(v["quality"], "JPG/WebP quality", integer=True, minimum=10, maximum=100))
     suffix = FORMATS[v["format"]]
     out = output_dir(v["out"], paths[0], f"converted {v['format']}")
 
     def work(p):
-        img, exif = core.convert(p, bool(v["keep"]))
+        img, exif = core.convert(p, bool(v["keep"]), suffix)
         return img, suffix, q, exif
 
     rows, ok = run_batch(paths, out, work)
-    note = "Transparent areas become white in JPG and BMP." if v["format"] in ("JPG", "BMP") else ""
-    return Result(items=[("Images converted", f"{ok} of {len(paths)}"), ("Folder", str(out))],
-                  columns=["Image", "Saved as", "Size", "File size"], rows=rows, note=note)
+    before = sum(p.stat().st_size for p in paths if p.exists())
+    after = sum((out / r[1]).stat().st_size for r in rows if not r[1].startswith("Skipped") and (out / r[1]).exists())
+    notes = []
+    if v["format"] in ("JPG", "BMP"):
+        notes.append("Transparent areas become white in JPG and BMP.")
+    if any(p.suffix.lower() == ".gif" for p in paths):
+        notes.append("Animated GIFs keep their first frame only.")
+    return Result(items=[("Images converted", f"{ok} of {len(paths)}"), ("Folder", str(out)),
+                         ("Total size before → after", f"{_size(before)} → {_size(after)}")],
+                  columns=["Image", "Saved as", "Size", "File size"], rows=rows, note=" ".join(notes))
+
+
+def _size(n):
+    from smallapps_win.images import size_text
+    return size_text(n)
 
 
 SPEC = {

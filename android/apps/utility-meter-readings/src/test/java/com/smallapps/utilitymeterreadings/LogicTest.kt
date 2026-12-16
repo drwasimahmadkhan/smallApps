@@ -8,10 +8,19 @@ import org.junit.Test
 
 class LogicTest {
     @Test fun defaults() {
+        // Periods: 30 days 368 units (12.3/day), 31 days 263 (8.5/day), 19 days 143 (7.53/day).
+        // 30 days at 7.526 = 225.8; overall 774 units over 80 days = 9.7/day; expected 11,004 + 225.8 = 11,230.
         val o = buildSpec().compute(buildSpec().defaults())
-        assertEquals("143 units", o.items[0].second); assertEquals("7.5", o.items[1].second); assertEquals("226 units", o.items[3].second); assertEquals(3, o.rows.size)
+        assertEquals("143 units", o.items[0].second); assertEquals("7.5", o.items[1].second); assertEquals("9.7", o.items[2].second); assertEquals("226 units", o.items[3].second)
+        assertEquals("774 units over 80 days", o.items[4].second); assertEquals("11,230", o.items[5].second)
+        assertEquals(3, o.rows.size); assertEquals(listOf("2026-09-01", "2026-10-01", "30", "368", "12.3"), o.rows[0])
     }
-    @Test fun cost() { val o = buildSpec().compute(buildSpec().defaults() + ("price" to "50")); assertEquals("11,289.47", o.items[4].second) }
-    @Test fun decreasing() { assertThrows(InputError::class.java) { parseReadings("2026-01-01 100\n2026-02-01 90") } }
-    @Test fun one() { assertThrows(InputError::class.java) { parseReadings("2026-01-01 100") } }
+    @Test fun cost() { val o = buildSpec().compute(buildSpec().defaults() + ("price" to "50")); assertEquals("11,289.47", o.items[6].second) }
+    @Test fun unsorted() { val r = parseReadings("2026-02-01 150\n2026-01-01 100"); assertEquals(100.0, r[0].value, 0.0); assertEquals(2, r.size) }
+    @Test fun decreasing() { assertThrows(InputError::class.java) { parseReadings("2026-01-01 100\n2026-02-01 90") }; assertThrows(InputError::class.java) { parseReadings("2026-01-01 100\n2026-01-01 120") } }
+    @Test fun bad() {
+        assertThrows(InputError::class.java) { parseReadings("2026-01-01 100") }
+        assertThrows(InputError::class.java) { parseReadings("2026-01-01 100\n2026-13-01 120") }
+        assertThrows(InputError::class.java) { buildSpec().compute(buildSpec().defaults() + ("price" to "abc")) }
+    }
 }

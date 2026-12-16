@@ -38,12 +38,14 @@
       { id: 'seed', label: 'Seed (change for different text)', type: 'number', value: '1' }
     ],
     compute(v) {
+      if (!['paragraphs', 'sentences', 'words'].includes(v.kind)) L.fail('Choose paragraphs, sentences or words.');
       const max = v.kind === 'words' ? 10000 : v.kind === 'sentences' ? 500 : 100;
       const n = L.num(v.count, 'How many', { integer: true, min: 1, max });
-      const parts = generate(v.kind, n, L.num(v.seed || '1', 'Seed', { integer: true, min: 0 }), v.classic);
+      const parts = generate(v.kind, n, L.num(v.seed || '1', 'Seed', { integer: true, min: 0, max: 4294967295 }), v.classic);
       const text = v.html ? parts.map(p => '<p>' + p + '</p>').join('\n') : parts.join('\n\n');
       const words = parts.join(' ').split(/\s+/).length;
-      return { items: [{ label: 'Words', value: String(words) }, { label: 'Characters', value: String(text.length) }], text, filename: 'lorem.txt' };
+      const sentences = (parts.join(' ').match(/\./g) || []).length;
+      return { items: [{ label: 'Words', value: String(words) }, { label: 'Sentences', value: String(sentences) }, { label: 'Characters', value: String(text.length) }], text, filename: v.html ? 'lorem.html' : 'lorem.txt' };
     }
   };
   return { meta, spec, generate };

@@ -15,10 +15,22 @@
     }
     return urlSafe ? out.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : out;
   }
+  /** Decode Base64 to text; binary data comes back as hex instead of failing. */
+  function decodeAny(b64) {
+    const bytes = decodeBytes(b64);
+    try { return { text: new TextDecoder('utf-8', { fatal: true }).decode(bytes), binary: false, bytes: bytes.length }; }
+    catch (e) { return { text: Array.from(bytes, x => x.toString(16).padStart(2, '0')).join(' '), binary: true, bytes: bytes.length }; }
+  }
   function decode(b64) {
+    const r = decodeAny(b64);
+    if (r.binary) L.fail('Decoded bytes are not readable text (it may be a binary file).');
+    return r.text;
+  }
+  function decodeBytes(b64) {
     let s = String(b64).replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
     if (/[^A-Za-z0-9+/=]/.test(s)) L.fail('This is not valid Base64: it contains characters outside A–Z, a–z, 0–9, +, / and =.');
     s = s.replace(/=+$/, '');
+    if (s.includes('=')) L.fail('This is not valid Base64: = padding can only appear at the end.');
     if (s.length % 4 === 1) L.fail('This is not valid Base64: the length is wrong.');
     const bytes = [];
     for (let i = 0; i < s.length; i += 4) {
@@ -28,8 +40,7 @@
       if (i + 2 < s.length) bytes.push((n >> 8) & 255);
       if (i + 3 < s.length) bytes.push(n & 255);
     }
-    try { return new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes)); }
-    catch (e) { L.fail('Decoded bytes are not readable text (it may be a binary file).'); }
+    return new Uint8Array(bytes);
   }
   const spec = {
     inputs: [
@@ -37,7 +48,16 @@
       { id: 'urlsafe', label: 'URL-safe (- and _ , no padding)', type: 'checkbox', value: false },
       { id: 'input', label: 'Input', type: 'textarea', value: 'Assalam o Alaikum 👋' }
     ],
-    compute(v) { return { text: v.mode === 'decode' ? decode(v.input) : encode(v.input, v.urlsafe) }; }
+    compute(v) {
+      if (v.mode === 'decode') {
+        if (!String(v.input || '').trim()) L.fail('Paste some Base64 to decode.');
+        const r = decodeAny(v.input);
+        return { items: [{ label: 'Decoded size', value: r.bytes + ' bytes' }, { label: 'Content', value: r.binary ? 'Binary (shown as hex bytes)' : 'Text (UTF-8)' }, { label: 'Characters', value: String([...r.text].length) }],
+          text: r.text, note: r.binary ? 'These bytes are not readable text, so they are shown in hex.' : '' };
+      }
+      const out = encode(v.input || '', v.urlsafe);
+      return { items: [{ label: 'Input size', value: utf8(v.input || '').length + ' bytes' }, { label: 'Base64 length', value: out.length + ' characters' }, { label: 'Variant', value: v.urlsafe ? 'URL-safe' : 'Standard' }], text: out };
+    }
   };
-  return { meta, spec, encode, decode };
+  return { meta, spec, encode, decode, decodeAny };
 });

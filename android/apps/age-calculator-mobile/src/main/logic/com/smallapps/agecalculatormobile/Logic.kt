@@ -37,6 +37,8 @@ fun buildSpec() = AppSpec(
             "Next birthday" to if (a.untilNext == 0L) "Today! Happy birthday" else "${Dates.long(a.next)} (in ${a.untilNext} days)",
             "Total days" to Num.fmtSmart(a.days.toDouble()),
             "Total weeks" to Num.fmtSmart((a.days / 7).toDouble()),
+            "Total months" to Num.fmtSmart((a.period.toTotalMonths()).toDouble()),
+            "Born on a" to Dates.parse(v["dob"], "Date of birth").dayOfWeek.name.lowercase().replaceFirstChar { it.uppercase() },
         ),
     )
 }

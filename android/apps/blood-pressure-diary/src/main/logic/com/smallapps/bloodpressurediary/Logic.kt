@@ -28,7 +28,9 @@ fun parseBp(text: String?): List<Bp> {
         val m = re.matchEntire(line) ?: fail("Line ${i + 1}: write the date and reading, like \"2026-12-01 128/82 72\".")
         val s = m.groupValues[2].toInt(); val d = m.groupValues[3].toInt()
         if (s !in 60..260 || d !in 30..160 || d >= s) fail("Line ${i + 1}: $s/$d doesn't look like a blood pressure reading.")
-        Bp(Dates.parse(m.groupValues[1], "the date on line ${i + 1}"), s, d, m.groupValues[4].takeIf { it.isNotEmpty() }?.toInt())
+        val pulse = m.groupValues[4].takeIf { it.isNotEmpty() }?.toInt()
+        if (pulse != null && pulse !in 30..220) fail("Line ${i + 1}: a pulse of $pulse doesn't look right.")
+        Bp(Dates.parse(m.groupValues[1], "the date on line ${i + 1}"), s, d, pulse)
     }.sortedBy { it.date }
     if (out.isEmpty()) fail("Add at least one reading.")
     return out

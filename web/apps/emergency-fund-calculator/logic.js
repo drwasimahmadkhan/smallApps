@@ -18,9 +18,11 @@
       { id: 'months', label: 'Reach the target in (months)', type: 'number', value: '12' }
     ],
     compute(v) {
-      const e = L.num(v.essential, 'Monthly costs', { positive: true });
-      const r = plan(e, L.optionalNum(v.saved, 0), MONTHS[v.job] || 6, L.num(v.months, 'Months', { integer: true, min: 1, max: 600 }));
-      const items = [{ label: 'Target fund', value: L.fmt(r.target), highlight: true }, { label: 'Your savings cover', value: L.fmt(r.covered, 1) + ' months' }];
+      const e = L.num(v.essential, 'Monthly costs', { positive: true, max: 1e13 });
+      const saved = String(v.saved === undefined ? '' : v.saved).trim() === '' ? 0 : L.num(v.saved, 'Emergency savings', { min: 0, max: 1e15 });
+      if (!MONTHS[v.job]) L.fail('Choose your income type.');
+      const r = plan(e, saved, MONTHS[v.job], L.num(v.months, 'Months', { integer: true, min: 1, max: 600 }));
+      const items = [{ label: 'Target fund', value: L.fmt(r.target) + ' (' + MONTHS[v.job] + ' months)', highlight: true }, { label: 'Your savings cover', value: L.fmt(r.covered, 1) + ' months' }];
       if (r.gap > 0) items.push({ label: 'Still needed', value: L.fmt(r.gap) }, { label: 'Save per month', value: L.fmt(r.perMonth) });
       else items.push({ label: 'Status', value: 'Target reached' });
       return { items, bars: [{ label: 'Progress', value: Math.min(100, (r.target - r.gap) * 100 / r.target), max: 100 }],

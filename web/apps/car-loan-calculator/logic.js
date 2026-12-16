@@ -23,16 +23,19 @@
       { id: 'fee', label: 'One-time processing fee (optional)', type: 'number', value: '' }
     ],
     compute(v) {
-      const price = L.num(v.price, 'Car price', { positive: true });
+      const opt = (x, label) => (x === undefined || x === null || String(x).trim() === '') ? 0 : L.num(x, label, { min: 0, max: 1e13 });
+      const price = L.num(v.price, 'Car price', { positive: true, max: 1e13 });
       const dIn = L.num(v.down, 'Down payment', { min: 0 });
       const down = v.downType === 'pct' ? (dIn > 100 ? L.fail('Down payment percent must be 100 or less.') : price * dIn / 100) : dIn;
-      const months = Number(v.years) * 12;
-      const r = loan(price, down, L.optionalNum(v.trade, 0), L.num(v.rate, 'Interest rate', { min: 0, max: 60 }), months);
-      const ins = L.optionalNum(v.yearly, 0), fee = L.optionalNum(v.fee, 0);
+      const years = Number(v.years);
+      if (!Number.isInteger(years) || years < 1 || years > 7) L.fail('Choose a loan length of 1 to 7 years.');
+      const months = years * 12;
+      const r = loan(price, down, opt(v.trade, 'Trade-in value'), L.num(v.rate, 'Interest rate', { min: 0, max: 60 }), months);
+      const ins = opt(v.yearly, 'Insurance per year'), fee = opt(v.fee, 'Processing fee');
       const items = [{ label: 'Monthly installment', value: L.fmt(r.emi), highlight: true }];
       if (ins) items.push({ label: 'Monthly with insurance', value: L.fmt(r.emi + ins / 12) });
       items.push({ label: 'Loan amount', value: L.fmt(r.principal) }, { label: 'Down payment', value: L.fmt(down) }, { label: 'Total interest', value: L.fmt(r.interest) },
-        { label: 'Total you pay for the car', value: L.fmt(price + r.interest + fee + ins * Number(v.years)) });
+        { label: 'Total you pay for the car', value: L.fmt(price + r.interest + fee + ins * years) });
       return { items, note: 'Uses the reducing-balance method. If a dealer quotes a flat rate, the true yearly rate is much higher than the flat figure.' };
     }
   };

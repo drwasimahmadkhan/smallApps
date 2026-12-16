@@ -1,12 +1,17 @@
 """Photo Rotator by EXIF — fix sideways photos in bulk."""
 import core
 from smallapps_win.images import FILETYPES, collect, output_dir
-from smallapps_win.spec import Input, Result, number
+from pathlib import Path
+
+from smallapps_win.spec import Input, Result, fail, number
 
 
 def compute(v: dict) -> Result:
+    q = int(number(v["quality"], "JPG quality", integer=True, minimum=50, maximum=100))
+    chosen = (v["out"] or "").strip().strip('"')
+    if chosen and Path(chosen).exists() and not Path(chosen).is_dir():
+        fail(f"The save folder is a file, not a folder: {chosen}")
     paths = collect(v["files"], v["folder"], bool(v["recursive"]))
-    q = int(number(v["quality"], "Quality", integer=True, minimum=50, maximum=100))
     rows, fixed, out = [], 0, None
     for p in paths:
         try:
@@ -20,11 +25,12 @@ def compute(v: dict) -> Result:
             rows.append([p.name, core.NAMES.get(o, str(o)), dest.name])
         except ValueError as e:
             rows.append([p.name, f"Skipped: {e}", ""])
-    items = [("Photos fixed", f"{fixed} of {len(paths)}")]
-    if out:
-        items.append(("Folder", str(out)))
-    return Result(items=items, columns=["Photo", "Was", "Saved as"], rows=rows,
-                  note="" if fixed else "Every photo is already upright. Nothing was saved.")
+    upright = sum(1 for r in rows if r[1] == "already upright")
+    items = [("Photos fixed", f"{fixed} of {len(paths)}"), ("Already upright", str(upright)),
+             ("Folder", str(out) if out else "—")]
+    note = "Every photo is already upright. Nothing was saved." if not fixed else (
+        "Fixed copies are saved in a new folder; your originals are unchanged.")
+    return Result(items=items, columns=["Photo", "Fix applied", "Saved as"], rows=rows, note=note)
 
 
 SPEC = {

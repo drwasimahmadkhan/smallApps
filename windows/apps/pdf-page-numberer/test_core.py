@@ -38,3 +38,31 @@ def test_labels_and_errors(tmp_path):
         app.compute(base(src, skip_first=True))
     with pytest.raises(InputError):
         app.compute(base(src, start="-1"))
+
+
+def test_roman_by_hand():
+    assert [core.roman(n) for n in (1, 4, 9, 14, 40, 90, 400, 1994)] == ["i", "iv", "ix", "xiv", "xl", "xc", "cd", "mcmxciv"]
+    with pytest.raises(InputError, match="1 to 3999"):
+        core.roman(0)
+
+
+def test_roman_front_matter_and_outside_corners(tmp_path):
+    src = make_pdf(tmp_path / "a.pdf", ["A", "B", "C", "D"])
+    out = Path(app.compute(base(src, format="i, ii, iii (roman)", pages="1-3",
+                                position="Bottom outside (books: right on odd, left on even)")).items[1][1])
+    t = pdf_texts(out)
+    assert t[0].endswith("i") and t[1].endswith("ii") and t[2].endswith("iii") and t[3] == "D"
+    # x of the number on page 1 (odd) is at the right margin, page 2 (even) at the left margin (28 pt)
+    assert core.side("Bottom outside (books: right on odd, left on even)", 1) == "right"
+    assert core.side("Bottom outside (books: right on odd, left on even)", 2) == "left"
+    assert core.side("Top centre", 2) == "centre"
+
+
+def test_more_bad_input(tmp_path):
+    src = make_pdf(tmp_path / "a.pdf", ["A", "B"])
+    with pytest.raises(InputError, match="where"):
+        app.compute(base(src, position="Middle"))
+    with pytest.raises(InputError, match="1 to 3999"):
+        app.compute(base(src, format="i, ii, iii (roman)", start="0"))
+    with pytest.raises(InputError, match="at most 48"):
+        app.compute(base(src, size="100"))
