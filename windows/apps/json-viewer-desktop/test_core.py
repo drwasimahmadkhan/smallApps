@@ -67,7 +67,7 @@ def test_rows_capped(tmp_path):
 
 
 def test_bad_input_refused_with_friendly_message(tmp_path):
-    with pytest.raises(InputError, match="line 2, column 8"):
+    with pytest.raises(InputError, match=r"line 2, column [89]\b"):  # Python 3.13+ points at the comma (8), older versions at the brace (9)
         run(tmp_path, '{"a": 1,\n "b": 2,}')  # the stray comma is the 8th character of line 2
     with pytest.raises(InputError, match="has 2 item"):
         run(tmp_path, start="items[5]")
