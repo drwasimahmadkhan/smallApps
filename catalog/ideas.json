@@ -1,7 +1,7 @@
 {
  "summary": {
   "total": 1000,
-  "built": 150,
+  "built": 169,
   "by_platform": {
    "web": {
     "label": "Web",
@@ -16,7 +16,7 @@
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 38
+    "built": 57
    }
   }
  },
@@ -7778,7 +7778,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Tablets left and refill date",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/pill-count-tracker"
   },
   {
@@ -7808,7 +7808,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "30-day challenge tracker",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/squat-challenge"
   },
   {
@@ -7828,7 +7828,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Water plan between iftar and sehri",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/hydration-for-ramadan"
   },
   {
@@ -7908,7 +7908,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Rotating savings committee records",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/committee-bc-tracker"
   },
   {
@@ -7988,7 +7988,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Offline currency conversion",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/currency-converter-mobile"
   },
   {
@@ -8028,7 +8028,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Fill-ups and mileage",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/fuel-expense-log"
   },
   {
@@ -8038,7 +8038,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Net pay from gross",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/salary-calculator"
   },
   {
@@ -8818,7 +8818,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Split a bill quickly",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/tip-and-split-calculator"
   },
   {
@@ -9018,7 +9018,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Trig values practice",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/unit-circle-quiz"
   },
   {
@@ -9028,7 +9028,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Days to exams with plan",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/exam-countdown"
   },
   {
@@ -9178,7 +9178,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Basic physics formulas solved",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/physics-solver"
   },
   {
@@ -9328,7 +9328,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Daily milk quantity and bill",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/milk-delivery-log"
   },
   {
@@ -9338,7 +9338,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Domestic help attendance and pay",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/maid-attendance"
   },
   {
@@ -9348,7 +9348,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Daily paper and monthly bill",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/newspaper-bill-log"
   },
   {
@@ -9358,7 +9358,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Electricity and gas readings",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/utility-meter-readings"
   },
   {
@@ -9408,7 +9408,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Refill dates and usage",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/gas-cylinder-tracker"
   },
   {
@@ -9638,7 +9638,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Limits per airline",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/luggage-weight-check"
   },
   {
@@ -9648,7 +9648,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Time to departure",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/flight-countdown"
   },
   {
@@ -9728,7 +9728,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Missed fasts to make up",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/fasting-days-tracker"
   },
   {
