@@ -68,8 +68,9 @@ def test_long_text_shrinks_and_outlines(tmp_path):
     assert r.rows[0][5] in ("smaller text", "shortened to fit") and r.rows[1][5] == ""
     page = next(iter(PdfReader(str(tmp_path / "labels.pdf")).pages[0].images)).image
     # L7651: 5 x 38.1 + 4 x 2.5 = 200.5 mm, left margin 4.75 mm = 56 px at 300 dpi; top 10.7 mm = 126 px.
-    # The outline of label 1 runs down its left edge, so (56, 126 + 125) is grey, inside is white
-    assert page.getpixel((56, 251))[0] < 230 and page.getpixel((100, 251)) == (255, 255, 255)
+    # The outline of label 1 runs down its left edge, so (56, 126 + 125) is grey; the page margin to its left is white.
+    # (A point inside the label can hold text, and where the text falls depends on the installed font.)
+    assert page.getpixel((56, 251))[0] < 230 and page.getpixel((48, 251)) == (255, 255, 255)
 
 
 def test_custom_sheet(tmp_path):
