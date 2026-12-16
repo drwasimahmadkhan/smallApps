@@ -57,6 +57,9 @@ def open_image(path: Path, upright: bool = True):
     try:
         img = Image.open(path)
         img.load()
+    except Image.DecompressionBombError as e:
+        # Pillow refuses images over about 179 megapixels, which is how crafted "bomb" files are caught.
+        raise ValueError("image is too large to open safely") from e
     except (UnidentifiedImageError, OSError, ValueError) as e:
         raise ValueError(f"not a readable image ({e.__class__.__name__})") from e
     if upright:

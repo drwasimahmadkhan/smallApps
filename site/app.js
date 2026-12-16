@@ -53,8 +53,9 @@
       if (i.platform === 'web') {
         var open = el('a', 'btn primary', 'Open app'); open.href = i.path + '/'; a.appendChild(open);
       } else {
-        var dl = el('a', 'btn primary', i.platform === 'windows' ? 'Download .exe' : 'Download APK');
-        dl.href = REPO + '/releases/latest'; dl.rel = 'noopener'; a.appendChild(dl);
+        // No release is published yet, so point to the newest passing CI run, whose artifacts hold the files.
+        var dl = el('a', 'btn primary', i.platform === 'windows' ? 'Get the .exe' : 'Get the APK');
+        dl.href = REPO + '/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess'; dl.rel = 'noopener'; a.appendChild(dl);
       }
       var src = el('a', 'btn', 'Code'); src.href = REPO + '/tree/main/' + i.path; src.rel = 'noopener'; a.appendChild(src);
       c.appendChild(a);

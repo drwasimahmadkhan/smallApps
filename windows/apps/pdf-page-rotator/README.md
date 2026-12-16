@@ -4,7 +4,7 @@ Rotate selected PDF pages.
 
 - **Platform:** Windows 10/11 (also runs on macOS/Linux with Python)
 - **Category:** Documents & PDF
-- **Extra libraries:** pypdf==6.17.0
+- **Extra libraries:** pypdf==7.4.0
 
 ## Options
 
