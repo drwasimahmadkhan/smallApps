@@ -58,6 +58,8 @@
   // comes back. Once the user edits one, it is listed under editedKey and their
   // value is saved and restored like any other (a chosen month, a list of rows).
   const fresh = new Map((spec.inputs || []).filter(i => typeof i.value === 'function').map(i => [i.id, i]));
+  // Inputs marked noSave (passwords, secret text) are never written to, or read from, this browser's storage.
+  const noSaveIds = new Set((spec.inputs || []).filter(i => i.noSave).map(i => i.id));
   const editedKey = storeKey + ':edited';
   let edited = new Set();
 
@@ -70,7 +72,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(storeKey) || 'null');
       if (saved && typeof saved === 'object') {
-        for (const k of Object.keys(base)) if ((!fresh.has(k) || edited.has(k)) && L.hasOwn(saved, k) && typeof saved[k] === typeof base[k]) base[k] = saved[k];
+        for (const k of Object.keys(base)) if (!noSaveIds.has(k) && (!fresh.has(k) || edited.has(k)) && L.hasOwn(saved, k) && typeof saved[k] === typeof base[k]) base[k] = saved[k];
       }
     } catch (e) { /* ignore broken storage */ }
     return base;
@@ -89,7 +91,9 @@
   const storable = (k, v) => (v && typeof v === 'object' && ArrayBuffer.isView(v) ? undefined : v);
   function save() {
     try {
-      localStorage.setItem(storeKey, JSON.stringify(values, storable));
+      const keep = {};
+      for (const k of Object.keys(values)) if (!noSaveIds.has(k)) keep[k] = values[k];
+      localStorage.setItem(storeKey, JSON.stringify(keep, storable));
       if (edited.size) localStorage.setItem(editedKey, JSON.stringify([...edited]));
       else localStorage.removeItem(editedKey);
     } catch (e) { /* private mode */ }

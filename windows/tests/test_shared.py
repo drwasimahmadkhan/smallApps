@@ -649,3 +649,18 @@ def test_move_no_replace_without_hard_links(tmp_path, monkeypatch):
     os.remove(out)
     files.move_no_replace(tmp, out)
     assert out.read_bytes() == b"newer" and not tmp.exists()
+
+
+def test_csv_safe_cell_guards_formulas_but_keeps_numbers():
+    from smallapps_win.files import csv_safe_cell
+    assert csv_safe_cell("=SUM(A1:A3)") == "'=SUM(A1:A3)"
+    assert csv_safe_cell("- 10%") == "'- 10%"
+    assert csv_safe_cell("-- comment") == "'-- comment"
+    assert csv_safe_cell("@cmd") == "'@cmd"
+    assert csv_safe_cell("+92 300 1234567") == "'+92 300 1234567"
+    assert csv_safe_cell("-1,250.50") == "-1,250.50"
+    assert csv_safe_cell("-12,50,000") == "-12,50,000"
+    assert csv_safe_cell("+5%") == "+5%"
+    assert csv_safe_cell("Rent") == "Rent"
+    assert csv_safe_cell(None) == ""
+    assert csv_safe_cell(-3) == "-3"

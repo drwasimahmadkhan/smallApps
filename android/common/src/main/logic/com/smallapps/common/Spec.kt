@@ -107,10 +107,14 @@ object Num {
     fun parse(value: String?, label: String, min: Double? = null, max: Double? = null, positive: Boolean = false): Double {
         val n = read(value, label) ?: fail("Enter a valid number for $label.")
         if (positive && n <= 0) fail("${sentence(label)} must be greater than 0.")
-        if (min != null && n < min) fail("${sentence(label)} must be at least ${fmtSmart(min)}.")
-        if (max != null && n > max) fail("${sentence(label)} must be at most ${fmtSmart(max)}.")
+        if (min != null && n < min) fail("${sentence(label)} must be at least ${limit(min)}.")
+        if (max != null && n > max) fail("${sentence(label)} must be at most ${limit(max)}.")
         return n
     }
+
+    /** A limit in a message: whole numbers under 10,000 stay ungrouped, so a year reads "2026", not "2,026". */
+    private fun limit(n: Double): String =
+        if (n == Math.floor(n) && abs(n) < 10_000) n.toLong().toString() else fmtSmart(n)
 
     fun parseInt(value: String?, label: String, min: Int? = null, max: Int? = null): Int {
         val d = parse(value, label, min?.toDouble(), max?.toDouble())

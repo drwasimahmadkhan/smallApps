@@ -24,7 +24,7 @@
     inputs: [
       { id: 'goal', label: 'Goal amount', type: 'number', value: '500,000' },
       { id: 'saved', label: 'Already saved', type: 'number', value: '50,000' },
-      { id: 'date', label: 'Target date', type: 'date', value: L.formatDate(L.addMonths(L.parseDate(L.todayISO()), 24)) },
+      { id: 'date', label: 'Target date', type: 'date', value: () => L.formatDate(L.addMonths(L.parseDate(L.todayISO()), 24)) },
       { id: 'rate', label: 'Annual return on savings (%)', type: 'number', value: '0' }
     ],
     compute(v) {

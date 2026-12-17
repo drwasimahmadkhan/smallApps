@@ -130,8 +130,8 @@
 
   const spec = {
     inputs: [
-      { id: 'pw', label: 'Password to check', type: 'text', value: 'Pakistan@123' },
-      { id: 'personal', label: 'Your name, family names, city, birth year (optional, comma separated)', type: 'text', value: 'Ayesha, Karachi, 1998', wide: true },
+      { id: 'pw', label: 'Password to check', type: 'text', value: 'Pakistan@123', noSave: true },
+      { id: 'personal', label: 'Your name, family names, city, birth year (optional, comma separated)', type: 'text', value: 'Ayesha, Karachi, 1998', wide: true, noSave: true },
       { id: 'speed', label: 'Attack to compare against', type: 'select', value: 'slow', options: Object.keys(SPEEDS).map(k => ({ value: k, label: SPEEDS[k][0] })) }
     ],
     compute(v) {
@@ -173,7 +173,7 @@
         ],
         table: { caption: 'What makes it guessable', columns: ['Problem'], rows: mistakes.length ? mistakes.map(m => [m]) : [['No common pattern found. Keep it unique to one site and use a password manager.']] },
         bars: Object.keys(SPEEDS).map(k => ({ label: SPEEDS[k][0], value: Math.min(100, Math.max(0, Math.log10(Math.max(1, guesses / 2 / SPEEDS[k][1])) / Math.log10(3155760000 * 100) * 100)), max: 100, display: duration(guesses / 2 / SPEEDS[k][1]) })),
-        note: 'An estimate: attackers use far bigger word lists than this page knows, so a password built from any real word or name is weaker than shown. Checked only in this browser; nothing is sent anywhere. Like every smallApps tool, this page remembers what you typed in this browser: press Reset after checking a real password, or check one shaped like it instead.'
+        note: 'An estimate: attackers use far bigger word lists than this page knows, so a password built from any real word or name is weaker than shown. Checked only in this browser; nothing is sent anywhere. The password and personal words you type are never saved in this browser.'
       };
     }
   };

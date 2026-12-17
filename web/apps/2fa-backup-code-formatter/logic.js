@@ -60,7 +60,7 @@
 
   const spec = {
     inputs: [
-      { id: 'codes', label: 'Backup codes (paste them as the site shows them)', type: 'textarea', rows: 8, wide: true,
+      { id: 'codes', label: 'Backup codes (paste them as the site shows them)', type: 'textarea', rows: 8, wide: true, noSave: true,
         value: '1. 4829 1735\n2. 9046 2281\n3. 3317 6420\n4. 7754 0198\n5. 2063 5579\n6. 6191 8832\n7. 5528 3046\n8. 8810 7263\n9. 1375 9904\n10. 0642 4417' },
       { id: 'service', label: 'Service', type: 'text', value: 'Google' },
       { id: 'account', label: 'Account (optional)', type: 'text', value: '' },
@@ -108,7 +108,7 @@
         text: head.concat(body, ['', 'Keep this sheet somewhere safe and private, away from your phone. Make new codes when only a few are left.']).join('\n'),
         table: { caption: 'Your codes', columns: ['#', 'Code', 'Used'], rows: codes.map((c, i) => [String(i + 1), grouped(c, g), used.has(i + 1) ? 'Yes' : 'No']) },
         note: (codes.length - used.size <= 2 ? 'Only a few codes are left: make a fresh set in your account\'s security settings. ' : '') +
-          'Everything stays in this browser, but the codes are saved in its storage for next time: press Reset when you have printed them on a shared computer.'
+          'Everything stays in this browser, and the codes themselves are never saved in its storage.'
       };
     }
   };

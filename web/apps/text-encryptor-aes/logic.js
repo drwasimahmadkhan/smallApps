@@ -10,7 +10,7 @@
   const PREFIX = 'SA-AES1:';
   const ITER = 600000, SALT = 16, IV = 12, TAG = 16;
   const MAX_TEXT = 1000000;
-  const STORED = 'Like every smallApps tool, this page keeps what you typed (text and password) in this browser for next time: press Reset when you are done, especially on a shared computer.';
+  const STORED = 'The text and password you type here are never saved in this browser; only your choice of encrypt or decrypt is remembered.';
 
   function subtle() {
     const c = typeof globalThis !== 'undefined' ? globalThis.crypto : null;
@@ -65,8 +65,8 @@
     button: 'Encrypt / decrypt',
     inputs: [
       { id: 'mode', label: 'What to do', type: 'select', value: 'encrypt', options: [{ value: 'encrypt', label: 'Encrypt my text' }, { value: 'decrypt', label: 'Decrypt text made here' }] },
-      { id: 'text', label: 'Text', type: 'textarea', rows: 6, wide: true, value: 'The locker code is 4471. Meet at Gate 2 at 5 pm.' },
-      { id: 'password', label: 'Password', type: 'text', value: 'mango-river-lamp-47', help: 'Share the password another way (in person or a call), never in the same message.' }
+      { id: 'text', label: 'Text', type: 'textarea', rows: 6, wide: true, noSave: true, value: 'The locker code is 4471. Meet at Gate 2 at 5 pm.' },
+      { id: 'password', label: 'Password', type: 'text', noSave: true, value: 'mango-river-lamp-47', help: 'Share the password another way (in person or a call), never in the same message.' }
     ],
     async compute(v) {
       const mode = v.mode;
