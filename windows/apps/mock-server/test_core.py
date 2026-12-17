@@ -51,6 +51,8 @@ def test_fixed_replies_and_path_values(port):
     c.request("POST", "/api/orders", body=iter([b'{"qty":', b' 1}']), encode_chunked=True)
     r = c.getresponse()
     assert r.status == 201 and json.loads(r.read())["orderId"] == "A-1001"
+    c.request("GET", "/api/products/7")  # the chunked body was read, so the connection can be reused
+    assert json.loads(c.getresponse().read())["id"] == "7"
     c.close()
 
 

@@ -167,38 +167,64 @@ class Handler(BaseHTTPRequestHandler):
         if self.command != "HEAD" and data:
             self.wfile.write(data)
 
+    def _answer(self, status: int, route: str, body, extra=()):
+        """Log first, then reply, so the log already holds a request once its caller has the answer."""
+        self._log(status, route)
+        self._send(status, body, extra)
+
+    def _read_chunked(self) -> bool:
+        """Read a chunked request body (up to MAX_REQUEST_BODY); False if it is too large or broken."""
+        total = 0
+        while True:
+            line = self.rfile.readline(1024)
+            try:
+                size = int(line.split(b";", 1)[0].strip() or b"x", 16)
+            except ValueError:
+                return False
+            if size == 0:
+                while self.rfile.readline(1024) not in (b"\r\n", b"\n", b""):
+                    pass  # trailer lines
+                return True
+            total += size
+            if total > MAX_REQUEST_BODY:
+                return False
+            self.rfile.read(size)
+            self.rfile.readline(1024)  # the CRLF after each chunk
+
     def _handle(self):
         n = self.headers.get("Content-Length") or "0"
         size = int(n) if n.isdigit() else 0
         if size > MAX_REQUEST_BODY:
             self.close_connection = True
-            return self._log(413, "-", self._send(413, {"error": "Request body larger than 1 MB"}))
-        if size:
-            self.rfile.read(size)
+            return self._answer(413, "-", {"error": "Request body larger than 1 MB"})
         if "chunked" in (self.headers.get("Transfer-Encoding") or "").lower():
-            self.close_connection = True  # the body is not read, so the connection cannot be reused
+            if not self._read_chunked():
+                self.close_connection = True
+                return self._answer(413, "-", {"error": "Request body larger than 1 MB or badly chunked"})
+        elif size:
+            self.rfile.read(size)
         if self.delay:
             time.sleep(self.delay / 1000)
         if self.command == "OPTIONS" and self.cors:
             route, _, allowed = match(self.routes, "OPTIONS", self.path)
             if route is None:
-                return self._log(204, "CORS preflight", self._send(204, None, [
+                return self._answer(204, "CORS preflight", None, [
                     ("Access-Control-Allow-Methods", ", ".join(METHODS)),
                     ("Access-Control-Allow-Headers", self.headers.get("Access-Control-Request-Headers") or "*"),
-                    ("Access-Control-Max-Age", "600")]))
+                    ("Access-Control-Max-Age", "600")])
         route, values, allowed = match(self.routes, self.command, self.path)
         if route:
-            return self._log(route.status, route.key, self._send(route.status, fill(route.body, values)))
+            return self._answer(route.status, route.key, fill(route.body, values))
         if allowed:
-            return self._log(405, "-", self._send(405, {"error": f"{self.command} is not mocked for this path",
-                                                         "allowed": allowed}, [("Allow", ", ".join(allowed))]))
+            return self._answer(405, "-", {"error": f"{self.command} is not mocked for this path",
+                                           "allowed": allowed}, [("Allow", ", ".join(allowed))])
         path = _norm(unquote(urlsplit(self.path).path))
-        self._log(404, "-", self._send(404, {"error": f"No mock for {self.command} {path}",
-                                             "routes": [r.key for r in self.routes]}))
+        self._answer(404, "-", {"error": f"No mock for {self.command} {path}",
+                                "routes": [r.key for r in self.routes]})
 
     do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = _handle
 
-    def _log(self, status, route, _=None):
+    def _log(self, status, route):
         self.log.append([time.strftime("%H:%M:%S"), self.command, unquote(self.path)[:300], str(status), route])
 
     def log_message(self, format, *args):  # windowed apps have no console
