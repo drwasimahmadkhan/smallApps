@@ -22,10 +22,19 @@ class LogicTest {
         assertEquals("600", o.items[0].second); assertEquals("+500", o.items[3].second); assertTrue(o.note.startsWith("The balance goes below zero at line 1"))
         assertEquals("−400", s.compute(mapOf("opening" to "1000", "list" to "out, 400", "counted" to "")).items[3].second)
     }
+    @Test fun groupedAmounts() {
+        // "8,400" is eight thousand four hundred, not 8 with a note "400"; 1,000 + 8,400 - 2,500 = 6,900.
+        assertEquals(listOf("in", "8,400", "counter sales", "evening"), fields("in, 8,400, counter sales, evening"))
+        val o = s.compute(mapOf("opening" to "1,000", "list" to "in, 8,400, sales, evening\nout,2,500,rent", "counted" to ""))
+        assertEquals("6,900", o.items[0].second); assertEquals("rent (2,500)", o.items[4].second)
+        assertEquals(listOf("sales, evening", "8,400", "", "9,400"), o.rows[0])
+    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { s.compute(s.defaults() + ("list" to "plus, 5")) }
         assertThrows(InputError::class.java) { s.compute(s.defaults() + ("list" to "in")) }
         assertThrows(InputError::class.java) { s.compute(s.defaults() + ("list" to "out, -5")) }
         assertThrows(InputError::class.java) { s.compute(s.defaults() + ("counted" to "lots")) }
+        val e = assertThrows(InputError::class.java) { s.compute(s.defaults() + ("list" to "in, 8,40, sales")) }
+        assertTrue(e.message!!.contains("Commas"))
     }
 }

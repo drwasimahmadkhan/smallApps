@@ -31,6 +31,7 @@
   function convertAll(units, x, from, to) {
     const rows = L.convertUnits(units, x, from);
     if (rows.some(r => !Number.isFinite(r.value))) L.fail('That number is too large to convert.');
+    if (x > 0 && rows.some(r => r.value === 0)) L.fail('That number is too small to convert.');
     const target = rows.find(r => r.id === to);
     if (!target) L.fail('Choose a unit to convert to.');
     return { rows, target };

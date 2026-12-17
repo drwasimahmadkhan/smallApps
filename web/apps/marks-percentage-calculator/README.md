@@ -9,7 +9,8 @@ Percentage and grade from obtained marks.
 ## Features
 
 - Single total or subject-wise marks
-- Grade by common Pakistani board scale
+- Grade by the classic Pakistani board (BISE) scale: A+ from 80%, pass at 33%, or a simple 10-point scale
+- Flags subjects below the pass mark, since boards need a pass in every subject
 - Marks needed for a target percentage
 
 ## Run

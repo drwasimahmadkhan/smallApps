@@ -18,3 +18,17 @@ test('rejects bad heights and inches', () => {
   assert.throws(() => spec.compute({ unit: 'cm', cm: '20', sex: 'male' }), /at least 60/);
   assert.throws(() => spec.compute({ unit: 'cm', cm: '170', sex: 'x' }), /male or female/);
 });
+test('feet and inches end to end: 5 ft 2 in = 157.48 cm, standard range 45.9-61.8 kg, Devine female 50.1 kg', () => {
+  const { spec } = require('./logic.js');
+  const r = spec.compute({ unit: 'ftin', cm: '', feet: '5', inches: '2', sex: 'female', asian: false });
+  assert.equal(r.items[3].value, '157.5 cm'); // 62 in x 2.54
+  assert.equal(r.items[0].value, '45.9 – 61.8 kg'); // 18.5 and 24.9 x 1.5748²
+  assert.deepEqual(r.table.rows[0], ['Devine', '50.1']); // 45.5 + 2.3 x 2
+  assert.deepEqual(r.table.rows[3], ['Hamwi', '49.9']); // 45.5 + 2.2 x 2
+});
+test('refuses unclear feet, too tall heights and unknown units', () => {
+  assert.throws(() => heightCm({ unit: 'ftin', feet: '5.5', inches: '3' }), /whole feet/);
+  assert.ok(Math.abs(heightCm({ unit: 'ftin', feet: '5.5', inches: '' }) - 167.64) < 1e-9); // 66 in x 2.54
+  assert.throws(() => heightCm({ unit: 'ftin', feet: '8', inches: '6' }), /at most 250 cm/);
+  assert.throws(() => heightCm({ unit: 'metres', cm: '1.7' }), /Choose a valid height unit/);
+});
