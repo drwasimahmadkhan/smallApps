@@ -8,15 +8,13 @@
   const SCALE = { c: 1, f: 5 / 9, k: 1 }; // size of one degree in kelvin
   /** Converts a temperature reading; refuses anything below absolute zero. */
   function convert(x, from) {
-    if (!toK[from]) L.fail('Choose a unit.');
-    const k = toK[from](x);
+    const k = L.choice(toK, from, 'unit')(x);
     if (k < -1e-9) L.fail('That is below absolute zero (−273.15 °C).');
     return { c: k - 273.15, f: (k - 273.15) * 9 / 5 + 32, k: Math.max(0, k) };
   }
   /** Converts a temperature change (difference): no offset, negative allowed. */
   function convertChange(x, from) {
-    if (!SCALE[from]) L.fail('Choose a unit.');
-    const k = x * SCALE[from];
+    const k = x * L.choice(SCALE, from, 'unit');
     return { c: k, f: k * 9 / 5, k };
   }
   const POINTS = [['Absolute zero', 0], ['Water freezes', 273.15], ['Room temperature', 293.15], ['Body temperature', 310.15], ['Water boils (sea level)', 373.15]];
@@ -36,8 +34,9 @@
       const items = [{ label: 'Celsius', value: f(r.c) + ' °C' }, { label: 'Fahrenheit', value: f(r.f) + ' °F' }, { label: 'Kelvin', value: f(r.k) + ' K' }];
       if (isChange) items.push({ label: 'Rule', value: 'A change of 1 °C (or 1 K) = 1.8 °F' });
       else {
-        const diff = r.c - 37;
-        items.push({ label: 'Compared with body temperature (37 °C)', value: f(Math.abs(diff)) === f(0) ? 'Same' : f(Math.abs(diff)) + ' °C ' + (diff > 0 ? 'warmer' : 'cooler') });
+        // Compared to at least 1 decimal place, so 36.6 °C is not called "Same" when showing whole degrees.
+        const dd = Math.max(d, 1), diff = L.round(r.c - 37, dd);
+        items.push({ label: 'Compared with body temperature (37 °C)', value: diff === 0 ? 'Same' : L.fmtSmart(Math.abs(diff), dd) + ' °C ' + (diff > 0 ? 'warmer' : 'cooler') });
       }
       return { items, highlightFirst: false,
         table: { caption: 'Reference points', columns: ['Point', '°C', '°F', 'K'], rows: POINTS.map(p => [p[0], f(p[1] - 273.15), f((p[1] - 273.15) * 9 / 5 + 32), f(p[1])]) },

@@ -37,6 +37,12 @@ fun buildSpec() = AppSpec(
         Num.parse(v["price"], "Petrol price", positive = true, max = 1e5), Num.parse(v["extras"]?.ifBlank { "0" }, "Tolls and parking", min = 0.0, max = 1e8),
         Num.parseInt(v["riders"], "Passengers", min = 0, max = 50), v["driver"] == "true",
     )
-    Output(items = listOf("Each person pays" to Num.fmt(s.each), "Total cost" to Num.fmt(s.total), "Petrol used" to Num.fmt(s.litres) + " litres",
-        "Distance counted" to Num.fmtSmart(km) + " km", "Fuel cost per km" to Num.fmt(s.fuelCost / km)))
+    val riders = Num.parseInt(v["riders"], "Passengers", min = 0, max = 50)
+    // Shares are rounded up to whole rupees so the driver is never short; the few rupees over are shown.
+    val rounded = Math.ceil(Num.round(s.each, 6))
+    Output(items = listOf("Each person pays" to Num.fmt(s.each), "Each, rounded up to whole rupees" to Num.fmt(rounded, 0),
+        "Driver collects from passengers" to Num.fmt(rounded * riders, 0),
+        "Total cost" to Num.fmt(s.total), "Petrol used" to Num.fmt(s.litres) + " litres",
+        "Distance counted" to Num.fmtSmart(km) + " km", "Fuel cost per km" to Num.fmt(s.fuelCost / km)),
+        note = "Fuel cost uses your car's average; city traffic and air-conditioning use more petrol than highway driving.")
 }

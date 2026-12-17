@@ -4,26 +4,40 @@
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
   const meta = { slug: 'sort-lines', name: 'Sort Lines', tagline: 'Sort text lines alphabetically, numerically or by length',
-    features: ['A to Z with natural number order (item2 before item10)', 'Numeric, by length, reverse, shuffle', 'Optional removal of duplicates and blanks'] };
+    features: ['A to Z with natural number order (item2 before item10), ignoring case', 'By the number in each line (1,250 and 1,25,000 read as grouped numbers; lines without a number go last)', 'By length, reverse, or a fair random shuffle', 'Descending order keeps equal lines in their original order', 'Optional removal of exact duplicates and blank lines'] };
   const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
-  function leadingNumber(s) { const m = /-?\d[\d,]*(\.\d+)?/.exec(s); return m ? parseFloat(m[0].replace(/,/g, '')) : Infinity; }
+  const GROUPED = /^-?(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?:\.\d+)?$/;
+  /**
+   * The first number in a line, or null. A minus counts only when it does not join two words
+   * ("Room A-12" is 12), and commas count only as thousands or lakh grouping ("1,2,3" is 1).
+   */
+  function leadingNumber(s) {
+    const m = /-?\d[\d,]*(?:\.\d+)?/.exec(s);
+    if (!m) return null;
+    let t = m[0];
+    if (t[0] === '-' && m.index > 0 && /\w/.test(s[m.index - 1])) t = t.slice(1);
+    if (t.includes(',') && !GROUPED.test(t)) t = t.split(',')[0];
+    return parseFloat(t.replace(/,/g, ''));
+  }
+  const MODES = { az: 'A to Z', num: 'number', len: 'length', reverse: 'reverse', shuffle: 'shuffle' };
   function sortLines(text, mode, opts) {
     const o = opts || {};
+    L.choice(MODES, mode, 'sort order');
     let arr = L.lines(text);
     if (o.dropEmpty) arr = arr.filter(l => l.trim());
     if (o.unique) arr = [...new Set(arr)];
-    const idx = arr.map((l, i) => [l, i]);
-    const by = {
-      az: (a, b) => collator.compare(a[0], b[0]) || a[1] - b[1],
-      num: (a, b) => (leadingNumber(a[0]) - leadingNumber(b[0])) || collator.compare(a[0], b[0]) || a[1] - b[1],
-      len: (a, b) => [...a[0]].length - [...b[0]].length || a[1] - b[1]
-    };
     if (mode === 'shuffle') return L.shuffle(arr, o.rand || L.rng());
     if (mode === 'reverse') return arr.slice().reverse();
-    const cmp = by[mode];
-    if (!cmp) L.fail('Choose a sort order.');
-    const sorted = idx.sort(cmp).map(x => x[0]);
-    return o.descending ? sorted.reverse() : sorted;
+    const dir = o.descending ? -1 : 1;
+    const by = {
+      az: (a, b) => dir * collator.compare(a[0], b[0]),
+      len: (a, b) => dir * ([...a[0]].length - [...b[0]].length),
+      // Lines with no number stay at the end in both directions.
+      num: (a, b) => (a[2] === null || b[2] === null ? (a[2] === null) - (b[2] === null) : dir * (a[2] - b[2])) || dir * collator.compare(a[0], b[0])
+    };
+    const idx = arr.map((l, i) => [l, i, mode === 'num' ? leadingNumber(l) : null]);
+    // Equal lines keep their original order whichever way you sort (a stable sort).
+    return idx.sort((a, b) => by[mode](a, b) || a[1] - b[1]).map(x => x[0]);
   }
   const spec = {
     inputs: [

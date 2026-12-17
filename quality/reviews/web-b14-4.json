@@ -1,0 +1,177 @@
+{
+ "web/secure-note-shredder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked the default note by hand: PK36SCBL0000001123456702 passes the IBAN mod-97 test (remainder 1), 4111 1111 1111 1111 passes Luhn (sum 30), 35202-1234567-1 is a CNIC, 0300-1234567 a mobile, plus an email, two listed names and the 8-digit ref = 8 items; Rs 25,000 has 5 digits so it stays under the 6-digit rule. 4111...1112 fails Luhn and is not called a card. Limits: pattern finding can miss unusual formats or names not listed, so the note says to read the result; it is redaction, not encryption (text-encryptor-aes covers that).",
+  "fixed": [
+   "Phone patterns could run across line breaks (\\s); now only spaces or dashes",
+   "Phone numbers are found before card numbers so a 0092... number is never called a card",
+   "Kept last-4 digits are protected by placeholders so the other-number rule cannot hide them again",
+   "Text and word list are marked noSave so they never sit in browser storage"
+  ],
+  "drop": false
+ },
+ "web/data-breach-hygiene-checklist": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Default (email account, password leaked and reused, no 2FA) worked by hand: 3 Now steps (change password, sign out other sessions, change reused passwords), 4 Today steps (recovery details, forwarding rules, connected apps, turn on 2FA), 1 this week (password manager) = 8; ticking 1-3, 5 leaves step 4 next. Pakistan facts used: PTA SIM check by SMS of the CNIC to 668, SBP eCIB credit report, NCCIA (formerly FIA Cyber Crime Wing). No helpline numbers are given on purpose, so a stale or fake number cannot mislead. General advice, not legal or bank advice.",
+  "fixed": [
+   "Refuses a plan when nothing leaked was ticked",
+   "Tick list refuses words, reversed ranges and numbers past the end"
+  ],
+  "drop": false
+ },
+ "web/terms-of-service-generator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Counted sections by hand: shop with posts = 15 (agreement, age, orders, delivery, returns, posts, fair use, content, privacy, no guarantees, liability, ending, changes, law, contact); info site with nothing extra = 11. Refund window, age, law and courts appear as typed; 1 day is singular. A starting point, not legal advice, and the app says so.",
+  "fixed": [
+   "A service's refund and no-refund text talked about returning items and paying return postage; now says the service is fixed or refunded",
+   "Age paragraph rewritten so under-18 rules only appear when the minimum age is below 18"
+  ],
+  "drop": false
+ },
+ "web/cookie-banner-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Contrast checked against the WCAG formula and published values: black on white 21:1, #767676 on white 4.54:1, #1f2937 on white 14.68:1, #999 on white 2.85:1 (worked out by hand from the luminance formula). 180 days is written as 180 * 86400 seconds max-age. All typed text is HTML-escaped and the link only accepts /paths or http(s) addresses, so javascript: links are refused. Honest limit: the banner holds back only scripts the owner marks with type=text/plain data-consent; it does not block other cookies by itself, and the note says so.",
+  "fixed": [
+   "Contrast was cut down (14.679 shown as 14.67); now rounded normally, cut down only when rounding would cross the 4.5 or 7 limit"
+  ],
+  "drop": false
+ },
+ "web/business-card-maker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "A4 grid worked by hand: (210 - 20) / 88.9 = 2 across, (297 - 20) / 50.8 = 5 down = 10 cards, centred at (210 - 177.8) / 2 = 16.1 mm and (297 - 254) / 2 = 21.5 mm; 85 x 55 and 91 x 55 also fit 2 x 5. One card with 3 mm bleed is 94.9 x 56.8 mm. Contact text 2.5 mm = 7.1 pt. Honest limits: the SVG uses the printing computer's Helvetica/Arial and text width is estimated from an average glyph width, so the note asks for one test print; no logo or QR code.",
+  "fixed": [
+   "Each contact line now names itself (phone, email, website, address) when it is too long, instead of 'a contact line'",
+   "Text that would need less than 6 pt is refused rather than printed unreadably small",
+   "All typed text is XML-escaped"
+  ],
+  "drop": false
+ },
+ "web/letterhead-maker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: text width 210 - 2 x 18 = 174 mm; the 24-letter name fits at the 8 mm cap (22.7 pt); a 60-letter name shrinks to 174 / 36 = 4.83 mm, on Letter 179.9 / 36 = 5.0 mm (14.2 pt). Footer: address 40 + phone 16 + email 21 + website 20 with 5-character separators = 112 characters x 1.56 mm = 174.7 mm, so it wraps before the website. Output is an editable HTML page with header and footer repeated on every printed page (table header/footer spacer method). Limit: no logo upload, and band colour needs background printing on.",
+  "fixed": [
+   "Light accent colours now get dark band text (WCAG luminance above 0.4)",
+   "Test expectation for the footer wrap was miscounted and corrected by recounting the address (40 characters, not 39)"
+  ],
+  "drop": false
+ },
+ "web/family-tree-builder": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Default 7-person family drawn by hand as a text tree (Tariq 1962 before Shazia 1966, Bilal before Sana), 4 generations; SVG layout by hand: 3 childless people take 3 columns, so width 20 + 20 + 3 x 180 - 20 = 560 and the eldest sits at column (0.5 + 2) / 2 = 1.25, x = 245. Catches duplicate names, missing parents, self-parent, loops and a child born in or before the parent's birth year. Limit: one parent per person (spouse shown beside), stated in the note.",
+  "fixed": [
+   "Children sort by birth year with unknown years last, not by row order",
+   "Parent names match whatever their capitals"
+  ],
+  "drop": false
+ },
+ "web/focus-sound-generator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Noise checked against theory with a seeded generator over 200,000 samples: white RMS 1/sqrt(3) = 0.577 and lag-1 correlation 0; brown (leaky sum, factor 1/1.02) lag-1 correlation 0.980 and RMS 3.5 x sqrt((0.02/1.02)^2 / 3 / (1 - (1/1.02)^2)) = 0.201; pink sits between. Loop crossfade proven seamless (out[0] is the sample after out[n-1]). Timer: 25 min, after 1 min shows 24:00 left and 4%. Level 30% squared = 0.09 = -20.9 dB. Honest limits: plays only while the page is open, as the note says; actual audio cannot be tested in Node.",
+  "fixed": [
+   "Each one-second refresh was cancelling the fade-in; the gain is now changed only when the volume changes",
+   "Play is marked noSave so a reload never tries to start sound without a tap",
+   "Timer label now shows time left even where the browser has no audio"
+  ],
+  "drop": false
+ },
+ "web/hajj-and-umrah-checklist": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Counted by hand for Hajj Tamattu (man): 8 documents + 12 packing items + 16 rites (6 Umrah, 8th Mina, 9th Arafah and Muzdalifah, 10th stoning, sacrifice, hair, Tawaf al-Ifadah, 11th and 12th stoning, farewell tawaf) = 36; Ifrad has 11 rites and no sacrifice; Umrah has 6 and a woman's ends with a fingertip-length cut. With 8 Dhul Hijjah on 2027-05-14 (a Friday by hand from 1 Jan 2027, a Friday), Arafah is Saturday 15 May and the 12th Tuesday 18 May. Source named in the app: the Saudi Ministry of Hajj and Umrah pilgrim guide (Nusuk) and Pakistan's Ministry of Religious Affairs Hajj guide; fiqh details differ, so it says to follow the group's scholar. No medical doses: vaccinations appear only as certificates to carry, with a pointer to the Saudi Ministry of Health's current rules. The 8 Dhul Hijjah date is an input because it depends on the moon sighting.",
+  "fixed": [
+   "Rewrote the 10th-day note: after cutting hair all restrictions but marital relations end; the last ends after Tawaf al-Ifadah",
+   "Talbiyah, raml, idtiba and Sa'i pace now differ for men and women"
+  ],
+  "drop": false
+ },
+ "web/travel-phrasebook": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked a sample against standard dictionaries: Arabic shukran (شكرا), Turkish Bu helal mi?, Malay Adakah ini halal?, Mandarin qing jiezhang (请结账) for the bill, Thai hong naam yoo tee nai for the toilet, French L'addition. Every one of the 28 phrases is tested to exist in all 6 languages. Emergency numbers: Saudi 911 (999/997), UAE 999/998, Turkiye 112, Malaysia 999, China 110/120/119, Thailand 191/1669/1155, France 112/15/17. Limits: the 'say it' guides are rough English spellings, and Gulf dialect differs from the standard Arabic shown; both are said in the app.",
+  "fixed": [
+   "Thai 'table for two' changed to สองคน (two people), the natural answer; 'How far is it?' changed to ไกลเท่าไหร่",
+   "Turkish ü written as 'ew' in the guide"
+  ],
+  "drop": false
+ },
+ "web/exif-remover": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Built a JPEG by hand from the JPEG/TIFF specs (big-endian EXIF with Make Canon, Model EOS, Orientation 6 and GPS 31 deg 31' 13.44\" N, 74 deg 21' 10.8\" E): the app reads 31.52040, 74.35300 (31 + 31/60 + 13.44/3600 = 31.5204), finds EXIF 180 + comment 9 + trailing 2 = 191 bytes, and the cleaned file equals SOI + JFIF + a hand-written 36-byte rotation-only EXIF + the picture data byte for byte. Also cleaned real ImageMagick files (baseline and progressive JPEG, PNG): they still decode and the picture is pixel-identical. Honest limit: the web runtime can only show and download text, so the cleaned copy is offered as a data: link for photos up to 1.5 MB (the browser address-bar limit); bigger photos get the read-out only. HEIC/WebP not supported.",
+  "fixed": [
+   "The rotation-only EXIF could be skipped if a kept segment came before the EXIF one; it is now inserted after the scan",
+   "Compressed data is walked marker by marker (stuffed FF00 and RST markers kept), so hidden pictures after the end-of-image marker are removed and reported",
+   "Damaged files are refused with a friendly message instead of crashing"
+  ],
+  "drop": false
+ },
+ "web/volume-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit, checked against the legal definitions: 1 L = 1 / 3.785411784 = 0.26417205 US gal; 1 UK gal = 4.54609 L = 1.2009499 US gal = 8 UK pints; 1 US gal = 128 US fl oz; 1 US pint = 2 US cups; 1 US cup = 236.5882365 ml; 1 UK pint = 568.26125 ml = 20 UK fl oz; 1 cubic inch = 2.54^3 = 16.387064 ml; 1 tbsp = 3 tsp; 1 L of water ~ 1 kg. Negative, text, blank, unknown units and overflow (1e307 m3 to tsp) are refused.",
+  "fixed": [
+   "The tagline promises cups but only the metric cup existed and US recipes need the US cup: added US cups, US and UK pints, UK fluid ounces and cubic inches",
+   "Note now explains metric vs US cups and US vs UK pints",
+   "Added tests for the new units, an unknown 'from' unit and a blank value"
+  ],
+  "drop": false
+ },
+ "web/weight-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit by hand: 1 kg = 1000 / 453.59237 = 2.2046226 lb = 35.27 oz = 2 lb 3.3 oz; 1000 g / (11.6638038 / 96) = 8230.6 ratti = 85 tola 8 masha 6.6 ratti; 1 tola = 96 ratti; old maund = 3200 tola = 37.324172 kg; market maund = 40 kg, so 1000 kg = 25 maunds; 1 stone = 14 lb = 6.3502932 kg; 15.97 oz rounds to 16.0 and carries to 1 lb 0 oz.",
+  "fixed": [
+   "Pakistan quotes wheat and crop prices per 40 kg maund, but the app only had the old 40-seer maund (37.32 kg), so a crop calculation was 7% off: added the 40 kg market maund and labelled both clearly",
+   "Added stone (14 lb)",
+   "Added tests for zero, the rounding carry into a pound and an unknown 'from' unit"
+  ],
+  "drop": false
+ },
+ "web/zakat-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit by hand with the new per-tola defaults: 2 tola x 350,000 = 700,000 + 200,000 cash = 900,000, zakat 2.5% = 22,500.00; silver nisab 612.36 g x (4,000 / 11.6638) = 210,003.60; gold nisab 87.48 g x 350,000 / 11.6638 = 2,625,045.01. The older per-gram example still checks: 23.3276 g x 30,000 + 200,000 = 899,828, zakat 22,495.70, nisab 612.36 x 350 = 214,326. Prices are inputs labelled as examples because they change daily.",
+  "fixed": [
+   "Prices could only be entered per gram while Pakistani sarafa rates are quoted per tola (an 11.66x error if a tola rate was typed): added per tola / per gram choice for both metals, defaulting to per tola",
+   "Gold or silver owned with a blank or zero price was silently valued at zero; now refused with a friendly message",
+   "Price labels say the defaults are examples; note explains when the gold nisab is used"
+  ],
+  "drop": false
+ }
+}
