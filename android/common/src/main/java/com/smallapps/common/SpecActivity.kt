@@ -35,6 +35,10 @@ import android.widget.Toast
 /**
  * Renders an [AppSpec] as a scrollable form with live results.
  * Plain framework views only (no AndroidX), so apps stay tiny and fast.
+ *
+ * An app that also needs a live screen part (a sensor reading, a timer, a tap counter, a drawing)
+ * overrides [liveView]; it is shown above the form, in a card, with the same look. Start and stop
+ * sensors and timers in onResume/onPause so nothing runs while the app is in the background.
  */
 abstract class SpecActivity : Activity() {
     abstract val spec: AppSpec
@@ -45,12 +49,12 @@ abstract class SpecActivity : Activity() {
     private val recompute = Runnable { render() }
     private var lastCopyText = ""
 
-    private val ink = Color.parseColor("#1D2433")
-    private val muted = Color.parseColor("#5D6679")
-    private val brand = Color.parseColor("#3554D1")
-    private val brandSoft = Color.parseColor("#EEF1FD")
-    private val bg = Color.parseColor("#F6F7FB")
-    private val err = Color.parseColor("#B42318")
+    protected val ink = Color.parseColor("#1D2433")
+    protected val muted = Color.parseColor("#5D6679")
+    protected val brand = Color.parseColor("#3554D1")
+    protected val brandSoft = Color.parseColor("#EEF1FD")
+    protected val bg = Color.parseColor("#F6F7FB")
+    protected val err = Color.parseColor("#B42318")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,6 +65,10 @@ abstract class SpecActivity : Activity() {
 
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(12), dp(16), dp(24)) }
         root.addView(text(spec.tagline, 15f, muted).apply { setPadding(0, 0, 0, dp(12)) })
+        liveView()?.let { live ->
+            root.addView(card().apply { addView(live) },
+                LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(14) })
+        }
         val form = card()
         spec.fields.forEach { form.addView(fieldView(it)) }
         form.addView(Button(this).apply {
@@ -81,8 +89,21 @@ abstract class SpecActivity : Activity() {
         e.apply()
     }
 
+    /** Called when the user presses Reset, before the screen is rebuilt; live parts clear their own data here. */
+    protected open fun onReset() {}
+
+    /** The live part of the screen, shown above the form, or null for a plain calculator screen. */
+    protected open fun liveView(): View? = null
+
+    /** Small key-value storage of this app, for live parts that keep a count or a log. */
+    protected fun store() = getSharedPreferences("live", Context.MODE_PRIVATE)
+
+    /** Recomputes the result card, for example after the live part changed something it shows. */
+    protected fun refreshResult() = render()
+
     private fun resetAll() {
         getSharedPreferences("values", Context.MODE_PRIVATE).edit().clear().apply()
+        onReset()
         recreate()
     }
 
@@ -190,20 +211,20 @@ abstract class SpecActivity : Activity() {
         cells.forEach { addView(text(it, 13f, if (header) muted else ink, bold = header).apply { setPadding(dp(6), dp(4), dp(10), dp(4)) }) }
     }
 
-    private fun card() = LinearLayout(this).apply {
+    protected fun card() = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(dp(16), dp(14), dp(16), dp(16))
         background = rounded(Color.WHITE)
     }
 
-    private fun rounded(color: Int) = GradientDrawable().apply { setColor(color); setCornerRadius(dp(12).toFloat()) }
+    protected fun rounded(color: Int) = GradientDrawable().apply { setColor(color); setCornerRadius(dp(12).toFloat()) }
 
-    private fun text(s: String, size: Float, color: Int, bold: Boolean = false) = TextView(this).apply {
+    protected fun text(s: String, size: Float, color: Int, bold: Boolean = false) = TextView(this).apply {
         text = s
         setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
         setTextColor(color)
         if (bold) setTypeface(typeface, Typeface.BOLD)
     }
 
-    private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
+    protected fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
 }
