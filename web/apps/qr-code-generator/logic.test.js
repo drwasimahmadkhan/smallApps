@@ -79,3 +79,11 @@ test('bad input is refused with a friendly message', () => {
   assert.throws(() => app.spec.compute({ kind: 'phone', content: '12ab', level: 'M', output: 'svg' }), /4 to 15 digits/);
   assert.throws(() => app.spec.compute({ kind: 'url', content: 'example.com', level: 'Z', output: 'svg' }), /Choose a valid error correction/);
 });
+
+test('the preview is an svg result for the runtime to show as an image, not a style rule added to the page', () => {
+  const r = app.spec.compute({ kind: 'url', content: 'https://example.com', level: 'M', output: 'blocks' });
+  assert.ok(r.svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'));
+  assert.equal(r.svgDownload, false); // the print file comes from the SVG output instead
+  // version 2 here: 25 modules + 8 border = 33, scale floor(264 / 33) = 8 → 264 px wide
+  assert.match(r.svg, /width="264"/);
+});

@@ -11,9 +11,10 @@ const LIB = fs.readFileSync(path.join(SHARED, 'lib.js'), 'utf8');
 const RUNTIME = fs.readFileSync(path.join(SHARED, 'runtime.js'), 'utf8');
 
 /** Boots the runtime for `spec`, with `saved` already in localStorage. */
-function boot(spec, saved, storage) {
+function boot(spec, saved, storage, setup) {
   const dom = new JSDOM('<!doctype html><div id="app"></div>', { url: 'http://localhost/web/apps/fake/index.html', runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window;
+  if (setup) setup(w);
   if (saved) w.localStorage.setItem('smallapps:web:fake', JSON.stringify(saved));
   for (const k of Object.keys(storage || {})) w.localStorage.setItem(k, storage[k]);
   w.eval(LIB);
@@ -323,4 +324,174 @@ test('a noSave input (a password) is never written to storage or read back from 
   assert.equal(w.SmallRuntime.getValues().pw, 'my real password');
   assert.deepEqual(stored(w), { n: '9' });
   assert.ok(!JSON.stringify(storageOf(w)).includes('my real password'));
+});
+
+// ---- Images: a fake 2D canvas stands in for the browser's (jsdom has none) ----
+/** Installs a canvas that records its calls; toBlob answers with `encodeAs` (default: the type asked for). */
+function fakeCanvas(w, opts) {
+  const o = opts || {};
+  const calls = [];
+  w.CanvasRenderingContext2D = function () {};
+  w.ImageData = class { constructor(data, width, height) { this.data = data; this.width = width; this.height = height; } };
+  w.HTMLCanvasElement.prototype.getContext = function () {
+    const c = this;
+    return {
+      save() {}, restore() {}, translate(x, y) { calls.push(['translate', x, y]); }, rotate(a) { calls.push(['rotate', a]); },
+      measureText: t => ({ width: t.length * 10 }),
+      fillText(t, x, y) { calls.push(['fillText', t, x, y]); }, strokeText(t, x, y) { calls.push(['strokeText', t, x, y]); },
+      putImageData(img, x, y) { calls.push(['putImageData', img.width, img.height, Array.from(img.data)]); },
+      drawImage() { calls.push(['drawImage']); },
+      getImageData: (x, y, ww, hh) => ({ data: new w.Uint8ClampedArray(ww * hh * 4).fill(7) }),
+      set font(v) { calls.push(['font', v]); }, set fillStyle(v) { calls.push(['fillStyle', v]); },
+      set textAlign(v) { this._a = v; }, get textAlign() { return this._a; }, set textBaseline(v) { this._b = v; }, get textBaseline() { return this._b; },
+      canvas: c
+    };
+  };
+  w.HTMLCanvasElement.prototype.toBlob = function (cb, type, quality) {
+    calls.push(['toBlob', type, quality]);
+    const t = o.encodeAs || type || 'image/png';
+    setTimeout(() => cb(new w.Blob([new Uint8Array(o.bytes || [137, 80, 78, 71, 1, 2, 3])], { type: t })), 0);
+  };
+  return calls;
+}
+const img1 = (w) => ({ width: 2, height: 1, data: new w.Uint8ClampedArray([255, 0, 0, 255, 0, 0, 255, 128]) });
+const btnText = w => [...w.document.querySelectorAll('.sa-image-download')].map(b => b.textContent);
+
+test('an image result shows a preview and a Download button with the encoded size', async () => {
+  let calls;
+  const w = boot({
+    inputs: [{ id: 'n', label: 'N', type: 'number', value: '1' }],
+    compute: () => ({ image: { width: 2, height: 1, data: new Uint8ClampedArray([255, 0, 0, 255, 0, 0, 255, 128]), format: 'image/jpeg', quality: 0.8, filename: 'My photo.png', labels: [{ text: 'Hello', x: 1, y: 0.5, size: 12, color: '#ffffff' }] }, items: [{ label: 'Size', value: '2 × 1' }] })
+  }, null, null, x => { calls = fakeCanvas(x); });
+  const d = w.document;
+  const canvas = d.querySelector('.sa-results canvas.sa-image-canvas');
+  assert.ok(canvas, 'preview canvas shown');
+  assert.equal(canvas.getAttribute('width'), '2');
+  assert.match(d.querySelector('.sa-figcaption').textContent, /2 × 1 px/);
+  assert.deepEqual(calls.find(c => c[0] === 'putImageData'), ['putImageData', 2, 1, [255, 0, 0, 255, 0, 0, 255, 128]]);
+  assert.ok(calls.some(c => c[0] === 'fillText' && c[1] === 'Hello'), 'label drawn');
+  assert.deepEqual(calls.find(c => c[0] === 'toBlob'), ['toBlob', 'image/jpeg', 0.8]);
+  await settle(w, () => !d.querySelector('.sa-image-download').disabled);
+  assert.deepEqual(btnText(w), ['Download JPEG (7 bytes)']);
+  const got = catchDownloads(w);
+  d.querySelector('.sa-image-download').click();
+  assert.equal(got[0].name, 'My-photo.jpg');
+  assert.equal(got[0].blob.type, 'image/jpeg');
+  assert.equal(d.querySelector('.sa-error'), null);
+  w.close();
+});
+
+test('when the browser cannot encode WebP the download falls back to PNG with a visible note', async () => {
+  const w = boot({ inputs: [{ id: 'n', label: 'N', type: 'number', value: '1' }], compute: () => ({ image: Object.assign(img1(globalThis), { format: 'image/webp', filename: 'out' }) }) },
+    null, null, x => { fakeCanvas(x, { encodeAs: 'image/png' }); });
+  await settle(w, () => !w.document.querySelector('.sa-image-download').disabled);
+  assert.deepEqual(btnText(w), ['Download PNG (7 bytes)']);
+  assert.match(w.document.querySelector('.sa-figure .sa-note').textContent, /cannot save WebP files, so this download is PNG/);
+  const got = catchDownloads(w);
+  w.document.querySelector('.sa-image-download').click();
+  assert.equal(got[0].name, 'out.png');
+  w.close();
+});
+
+test('without a canvas an image result is explained, never an error; a bad image result is not drawn', () => {
+  const w = boot({ inputs: [{ id: 'n', label: 'N', type: 'number', value: '1' }], compute: () => ({ image: img1(globalThis), items: [{ label: 'A', value: 1 }] }) });
+  assert.equal(w.document.querySelector('.sa-error'), null);
+  assert.equal(w.document.querySelector('.sa-image-download'), null);
+  assert.match(w.document.querySelector('.sa-figure').textContent, /cannot draw the preview/);
+  w.close();
+  const w2 = boot({ inputs: [{ id: 'n', label: 'N', type: 'number', value: '1' }], compute: () => ({ image: { width: 3, height: 1, data: new Uint8ClampedArray(4) } }) }, null, null, x => { fakeCanvas(x); x.console.error = () => {}; });
+  assert.match(w2.document.querySelector('.sa-figure').textContent, /could not be shown \(pixel data does not match the size\)/);
+  w2.close();
+});
+
+test('an svg result is shown through an <img> data URL, never inserted as HTML', async () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" onload="alert(1)"><script>alert(2)</script><rect width="10" height="10"/></svg>';
+  const w = boot({ inputs: [{ id: 'n', label: 'N', type: 'number', value: '1' }], compute: () => ({ svg, svgFilename: 'qr code.svg', items: [{ label: 'A', value: 1 }] }) });
+  const d = w.document;
+  assert.equal(d.querySelector('svg'), null, 'no live svg element');
+  assert.equal(d.querySelector('script'), null, 'no script element');
+  assert.ok(!d.body.innerHTML.includes('<script>alert'), 'markup not in the page');
+  const im = d.querySelector('img.sa-image-svg');
+  assert.ok(im.getAttribute('src').startsWith('data:image/svg+xml;charset=utf-8,'));
+  assert.equal(decodeURIComponent(im.getAttribute('src').split(',').slice(1).join(',')), svg);
+  assert.match(btnText(w)[0], /^Download SVG \(\d+ bytes\)$/);
+  const got = catchDownloads(w);
+  d.querySelector('.sa-image-download').click();
+  assert.equal(got[0].name, 'qr-code.svg');
+  assert.equal((await bytesOf(w, got[0].blob)).toString('utf8'), svg);
+  w.close();
+});
+
+test('several images each get a Download button, and ico packs the chosen PNGs', async () => {
+  const w = boot({ inputs: [{ id: 'n', label: 'N', type: 'number', value: '1' }],
+    compute: () => ({ images: [Object.assign(img1(globalThis), { filename: 'a' }), Object.assign(img1(globalThis), { filename: 'b', format: 'image/webp' })], ico: { filename: 'favicon.ico', from: [0] } }) },
+    null, null, x => { fakeCanvas(x, { bytes: [1, 2, 3] }); });
+  const d = w.document;
+  await settle(w, () => d.querySelector('.sa-ico-download') && !d.querySelector('.sa-ico-download').disabled);
+  assert.deepEqual(btnText(w), ['Download PNG (3 bytes)', 'Download WebP (3 bytes)']);
+  assert.equal(d.querySelector('.sa-ico-download').textContent, 'Download favicon.ico (25 bytes)'); // 6 + 16 + 3
+  const got = catchDownloads(w);
+  d.querySelector('.sa-ico-download').click();
+  const bytes = await bytesOf(w, got[0].blob);
+  assert.deepEqual([...bytes.subarray(0, 6)], [0, 0, 1, 0, 1, 0]);
+  assert.deepEqual([...bytes.subarray(22)], [1, 2, 3]);
+  w.close();
+});
+
+/** A fake <img> that "loads" any blob URL at the given natural size. */
+function fakeImage(w, width, height, broken) {
+  w.URL.createObjectURL = () => 'blob:fake'; w.URL.revokeObjectURL = () => {};
+  w.Image = class { set src(v) { this.naturalWidth = width; this.naturalHeight = height; setTimeout(() => (broken ? this.onerror() : this.onload()), 0); } };
+}
+
+test('an image input decodes the file, gives compute plain RGBA, and is never saved', async () => {
+  const seen = [];
+  const spec = { inputs: [{ id: 'img', label: 'Photo', type: 'image' }, { id: 'n', label: 'N', type: 'number', value: '3' }],
+    compute: v => { seen.push(v.img); return { items: [{ label: 'Image', value: v.img ? v.img.width + 'x' + v.img.height : 'none' }] }; } };
+  const w = boot(spec, null, null, x => { fakeCanvas(x); fakeImage(x, 3, 2); });
+  assert.equal(w.document.getElementById('f_img').getAttribute('type'), 'file');
+  pickFile(w, 'img', [1, 2, 3], 'cat.png');
+  await settle(w, () => w.SmallRuntime.lastResult().items[0].value !== 'none');
+  const got = seen[seen.length - 1];
+  assert.equal(got.width, 3); assert.equal(got.height, 2);
+  assert.equal(got.data.length, 24); assert.equal(got.data[0], 7);
+  assert.equal(got.name, 'cat.png'); assert.equal(got.size, 3);
+  typeInto(w, 'n', '4');
+  assert.deepEqual(stored(w), { n: '4' }, 'image not written to storage');
+  w.close();
+});
+
+test('an image input refuses a huge or unreadable picture with a friendly message', async () => {
+  const spec = { inputs: [{ id: 'img', label: 'Photo', type: 'image' }], compute: v => ({ items: [{ label: 'Image', value: v.img ? 'yes' : 'none' }] }) };
+  const w = boot(spec, null, null, x => { fakeCanvas(x); fakeImage(x, 10000, 5000); });
+  pickFile(w, 'img', [1], 'huge.jpg');
+  await settle(w, () => w.document.querySelector('.sa-error'));
+  assert.match(w.document.querySelector('.sa-error').textContent, /10,000 × 5,000 pixels \(50\.0 megapixels\)\. The limit is 40 megapixels/);
+  w.close();
+  const w2 = boot(spec, null, null, x => { fakeCanvas(x); fakeImage(x, 1, 1, true); });
+  pickFile(w2, 'img', [1], 'photo.heic');
+  await settle(w2, () => w2.document.querySelector('.sa-error'));
+  assert.match(w2.document.querySelector('.sa-error').textContent, /not an image this browser can open/);
+  assert.equal(w2.SmallRuntime.getValues().img, '');
+  w2.close();
+});
+
+test('an image made from a chosen file says how much smaller (or not) the download is', async () => {
+  let orig = 70;
+  const w = boot({ inputs: [{ id: 'n', label: 'N', type: 'number', value: '1' }], compute: () => ({ image: Object.assign(img1(globalThis), { format: 'image/jpeg', originalBytes: orig }) }) },
+    null, null, x => { fakeCanvas(x); });
+  await settle(w, () => w.document.querySelector('.sa-image-compare'));
+  assert.equal(w.document.querySelector('.sa-image-compare').textContent, '90% smaller than the original (70 bytes).'); // 7 of 70 bytes
+  orig = 5; w.SmallRuntime.run();
+  await settle(w, () => w.document.querySelector('.sa-image-compare'));
+  assert.match(w.document.querySelector('.sa-image-compare').textContent, /^Not smaller than the original \(5 bytes\): keep the original/);
+  w.close();
+});
+
+test('an svg preview can leave the download to the app (svgDownload: false)', () => {
+  const w = boot({ inputs: [{ id: 'n', label: 'N', type: 'number', value: '1' }], compute: () => ({ svg: '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>', svgDownload: false, text: 'x', filename: 'print.svg' }) });
+  assert.ok(w.document.querySelector('img.sa-image-svg'));
+  assert.equal(w.document.querySelector('.sa-image-download'), null);
+  assert.ok([...w.document.querySelectorAll('.sa-toolbar button')].some(b => b.textContent === 'Download'));
+  w.close();
 });

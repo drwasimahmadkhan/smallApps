@@ -33,4 +33,13 @@ class LogicTest {
         val s = parseStaff("Imran, 32,000, 2, 5,000, 6")[0]
         assertEquals(32000.0, s.salary, 0.0); assertEquals(2.0, s.absent, 0.0); assertEquals(5000.0, s.advance, 0.0); assertEquals(6.0, s.overtime, 0.0)
     }
+
+    @Test fun halfDaysAndTooManyAbsences() {
+        // 26-day month: 26,000 / 26 = 1,000 a day; 1.5 days absent = 1,500; 4 h overtime at 1,000 / 8 x 1.5 = 750; 26,000 - 1,500 + 750 = 25,250.
+        val o = s.compute(mapOf("staff" to "Bilal, 26,000, 1.5, 0, 4", "days" to "26", "hours" to "8", "ot" to "1.5"))
+        assertEquals(listOf("Bilal", "26,000", "−1,500", "+750", "0", "25,250"), o.rows[0])
+        // 28 days absent in a 26-day month used to be cut to 26 without a word.
+        val e = assertThrows(InputError::class.java) { s.compute(mapOf("staff" to "Ali, 20000\n\nBilal, 26000, 28", "days" to "26", "hours" to "8", "ot" to "1")) }
+        assertEquals("Line 3: Bilal has 28 days absent, more than the 26 days counted per month.", e.message)
+    }
 }

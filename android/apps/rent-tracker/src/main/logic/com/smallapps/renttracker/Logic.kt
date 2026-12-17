@@ -11,7 +11,12 @@ import com.smallapps.common.fail
 import com.smallapps.common.Dates
 import java.time.YearMonth
 
-fun ym(s: String?, label: String): YearMonth = try { YearMonth.parse(s?.trim() ?: "") } catch (e: Exception) { fail("Enter $label as YYYY-MM.") }
+fun ym(s: String?, label: String): YearMonth {
+    val m = try { YearMonth.parse(s?.trim() ?: "") } catch (e: Exception) { fail("Enter $label as YYYY-MM.") }
+    // Same year range as Dates.parse, so a typo like 0026-07 is not read as a month two thousand years ago.
+    if (m.year !in 1900..2200) fail("Enter $label as YYYY-MM with a year from 1900 to 2200.")
+    return m
+}
 
 fun buildSpec() = AppSpec(
     title = "Rent Tracker",
@@ -30,12 +35,13 @@ fun buildSpec() = AppSpec(
     if (now.isBefore(start)) fail("The last month is before the rent starts.")
     if (now.isAfter(start.plusYears(50))) fail("Keep the record to 50 years or less.")
     val paid = HashMap<YearMonth, Double>()
-    v["paid"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
-        val p = Rows.words(line, 2)
+    v["paid"].orEmpty().lines().withIndex().filter { it.value.isNotBlank() }.forEach { (i, line) ->
+        val p = Rows.words(line.trim(), 2)
         if (p.size != 2) fail("Payment line ${i + 1}: write the month and amount, like \"2026-10 45000\".")
         val m = ym(p[0], "the month on payment line ${i + 1}")
         paid[m] = (paid[m] ?: 0.0) + Num.parse(p[1], "Amount on payment line ${i + 1}", min = 0.0, max = 1e10)
     }
+    val outside = paid.filterKeys { it.isBefore(start) || it.isAfter(now) }
     val months = generateSequence(start) { it.plusMonths(1) }.takeWhile { !it.isAfter(now) }.toList()
     var balance = 0.0
     val rows = months.map { m ->
@@ -49,6 +55,7 @@ fun buildSpec() = AppSpec(
             "Rent now" to Num.fmt(rows.last()[1].replace(",", "").toDouble(), 0), "Total paid" to Num.fmt(paid.filterKeys { !it.isAfter(now) && !it.isBefore(start) }.values.sum(), 0),
             "Total due so far" to Num.fmt(rows.sumOf { it[1].replace(",", "").toDouble() }, 0)),
         columns = listOf("Month", "Due", "Paid", "Balance"), rows = rows,
-        note = "The yearly increase applies from each anniversary of the start month. Use the rate in your rent agreement.",
+        note = (if (outside.isEmpty()) "" else "Left out ${Num.fmt(outside.values.sum(), 0)} paid for months outside $start to $now (${outside.keys.sorted().joinToString(", ")}). ") +
+            "The yearly increase applies from each anniversary of the start month. Use the rate in your rent agreement.",
     )
 }

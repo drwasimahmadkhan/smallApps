@@ -383,10 +383,259 @@
     };
   }
 
+
+  // ---- Images (plain RGBA objects; the runtime decodes files and encodes downloads) ----
+  // An image is { width, height, data } with data a Uint8ClampedArray of width × height × 4
+  // bytes: red, green, blue, alpha (0-255) for each pixel, row by row from the top left.
+  const MAX_IMAGE_PIXELS = 40000000; // 40 megapixels: 160 MB of RGBA, about the most a phone browser can hold
+  const IMAGE_FORMATS = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
+
+  function checkSize(w, h, label) {
+    const what = label || 'The image';
+    if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1) fail(`${sentence(what)} must be at least 1 × 1 pixels, in whole pixels.`);
+    if (w * h > MAX_IMAGE_PIXELS) fail(`${sentence(what)} would be ${fmt(w, 0)} × ${fmt(h, 0)} pixels (${fmt(w * h / 1e6, 1)} megapixels). The limit is ${MAX_IMAGE_PIXELS / 1e6} megapixels.`);
+  }
+
+  /** A new image filled with one colour [r, g, b, a] (transparent black when not given). */
+  function imageNew(w, h, rgba) {
+    checkSize(w, h);
+    const data = new Uint8ClampedArray(w * h * 4);
+    const c = rgba || [0, 0, 0, 0];
+    if (c[0] || c[1] || c[2] || c[3]) for (let i = 0; i < data.length; i += 4) { data[i] = c[0]; data[i + 1] = c[1]; data[i + 2] = c[2]; data[i + 3] = c[3] === undefined ? 255 : c[3]; }
+    return { width: w, height: h, data };
+  }
+
+  /**
+   * The image from an image input, or null when none is chosen yet. Anything
+   * else that is not a whole, decoded RGBA image is refused with a friendly message.
+   */
+  function imageInput(v, label) {
+    if (v === undefined || v === null || v === '') return null;
+    const what = label || 'the image';
+    if (typeof v !== 'object' || !v.data || typeof v.data.length !== 'number') fail(`Could not read ${what}. Choose the file again.`);
+    checkSize(v.width, v.height, what);
+    if (v.data.length !== v.width * v.height * 4) fail(`Could not read ${what}: its pixel data is incomplete. Choose the file again.`);
+    return v;
+  }
+
+  /** [r, g, b, a] of the pixel at x, y (whole numbers inside the image). */
+  function imagePixel(img, x, y) {
+    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= img.width || y >= img.height) fail(`The point ${x}, ${y} is outside the ${img.width} × ${img.height} image.`);
+    const i = (y * img.width + x) * 4, d = img.data;
+    return [d[i], d[i + 1], d[i + 2], d[i + 3]];
+  }
+
+  /** Sets the pixel at x, y to [r, g, b, a] (alpha 255 when not given). */
+  function setPixel(img, x, y, rgba) {
+    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= img.width || y >= img.height) fail(`The point ${x}, ${y} is outside the ${img.width} × ${img.height} image.`);
+    const i = (y * img.width + x) * 4, d = img.data;
+    d[i] = rgba[0]; d[i + 1] = rgba[1]; d[i + 2] = rgba[2]; d[i + 3] = rgba[3] === undefined ? 255 : rgba[3];
+  }
+
+  /** A copy of the w × h rectangle whose top-left corner is x, y (all whole pixels, inside the image). */
+  function imageCrop(img, x, y, w, h) {
+    checkSize(w, h, 'The crop');
+    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x + w > img.width || y + h > img.height) {
+      fail(`The crop ${w} × ${h} at ${x}, ${y} goes outside the ${img.width} × ${img.height} image.`);
+    }
+    const out = new Uint8ClampedArray(w * h * 4);
+    for (let r = 0; r < h; r++) {
+      const from = ((y + r) * img.width + x) * 4;
+      out.set(img.data.subarray(from, from + w * 4), r * w * 4);
+    }
+    return { width: w, height: h, data: out };
+  }
+
+  /**
+   * Weights for resampling n source pixels to m along one axis. Shrinking takes
+   * the area average (each output pixel is the exact average of the source area
+   * it covers); enlarging or keeping the size interpolates linearly between pixel centres.
+   */
+  function resampleWeights(n, m) {
+    const start = new Int32Array(m + 1), idx = [], wt = [];
+    if (m < n) {
+      const scale = n / m;
+      for (let i = 0; i < m; i++) {
+        start[i] = idx.length;
+        const a = i * scale, b = (i + 1) * scale;
+        for (let k = Math.floor(a); k < Math.min(n, Math.ceil(b)); k++) {
+          const cover = Math.min(b, k + 1) - Math.max(a, k);
+          if (cover > 1e-12) { idx.push(k); wt.push(cover / scale); }
+        }
+      }
+    } else {
+      for (let i = 0; i < m; i++) {
+        start[i] = idx.length;
+        const pos = Math.min(n - 1, Math.max(0, (i + 0.5) * n / m - 0.5));
+        const k = Math.floor(pos), t = pos - k;
+        idx.push(k); wt.push(1 - t);
+        if (t > 1e-12 && k + 1 < n) { idx.push(k + 1); wt.push(t); }
+      }
+    }
+    start[m] = idx.length;
+    return { start, idx: Int32Array.from(idx), w: Float64Array.from(wt) };
+  }
+
+  /**
+   * Resized copy of img at w × h. Area average when shrinking, bilinear when
+   * enlarging, each axis on its own. Colours are weighted by alpha (premultiplied)
+   * so transparent pixels never darken or tint their neighbours.
+   */
+  function imageResize(img, w, h) {
+    checkSize(w, h, 'The new size');
+    const sw = img.width, sh = img.height, src = img.data;
+    const out = new Uint8ClampedArray(w * h * 4);
+    const W = resampleWeights(sw, w), H = resampleWeights(sh, h);
+    const across = w * sh <= sw * h; // do first the pass with the smaller in-between image
+    const midW = across ? w : sw, midH = across ? sh : h;
+    const mid = new Float32Array(midW * midH * 4);
+    // Pass 1 reads the source (premultiplying), pass 2 reads mid and un-premultiplies.
+    const first = across ? W : H;
+    for (let line = 0; line < (across ? sh : sw); line++) {
+      for (let i = 0; i < (across ? w : h); i++) {
+        let r = 0, g = 0, b = 0, a = 0;
+        for (let k = first.start[i]; k < first.start[i + 1]; k++) {
+          const p = (across ? line * sw + first.idx[k] : first.idx[k] * sw + line) * 4, f = first.w[k], al = src[p + 3] * f;
+          r += src[p] * al; g += src[p + 1] * al; b += src[p + 2] * al; a += al;
+        }
+        const q = (across ? line * midW + i : i * midW + line) * 4;
+        mid[q] = r / 255; mid[q + 1] = g / 255; mid[q + 2] = b / 255; mid[q + 3] = a;
+      }
+    }
+    const second = across ? H : W;
+    for (let line = 0; line < (across ? w : h); line++) {
+      for (let i = 0; i < (across ? h : w); i++) {
+        let r = 0, g = 0, b = 0, a = 0;
+        for (let k = second.start[i]; k < second.start[i + 1]; k++) {
+          const p = (across ? second.idx[k] * midW + line : line * midW + second.idx[k]) * 4, f = second.w[k];
+          r += mid[p] * f; g += mid[p + 1] * f; b += mid[p + 2] * f; a += mid[p + 3] * f;
+        }
+        const q = (across ? i * w + line : line * w + i) * 4;
+        if (a > 1e-6) { const u = 255 / a; out[q] = Math.round(r * u); out[q + 1] = Math.round(g * u); out[q + 2] = Math.round(b * u); out[q + 3] = Math.round(a); }
+      }
+    }
+    return { width: w, height: h, data: out };
+  }
+
+  /** Paints [r, g, b, a] over one pixel ("source over" blending, as a canvas does). */
+  function blendPixel(d, i, c) {
+    const sa = (c[3] === undefined ? 255 : c[3]) / 255;
+    if (sa <= 0) return;
+    const da = d[i + 3] / 255, oa = sa + da * (1 - sa);
+    for (let k = 0; k < 3; k++) d[i + k] = Math.round((c[k] * sa + d[i + k] * da * (1 - sa)) / oa);
+    d[i + 3] = Math.round(oa * 255);
+  }
+
+  /** Paints a rectangle of [r, g, b, a] over the image, clipped to its edges. */
+  function imageFillRect(img, x, y, w, h, rgba) {
+    const x0 = Math.max(0, Math.round(x)), y0 = Math.max(0, Math.round(y));
+    const x1 = Math.min(img.width, Math.round(x + w)), y1 = Math.min(img.height, Math.round(y + h));
+    for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) blendPixel(img.data, (yy * img.width + xx) * 4, rgba);
+    return img;
+  }
+
+  /** Draws `top` onto `img` with its top-left corner at whole pixels x, y, blending its transparency. */
+  function imageDraw(img, top, x, y) {
+    const x0 = Math.max(0, x), y0 = Math.max(0, y), x1 = Math.min(img.width, x + top.width), y1 = Math.min(img.height, y + top.height);
+    const t = top.data, c = [0, 0, 0, 0];
+    for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) {
+      const j = ((yy - y) * top.width + (xx - x)) * 4;
+      c[0] = t[j]; c[1] = t[j + 1]; c[2] = t[j + 2]; c[3] = t[j + 3];
+      blendPixel(img.data, (yy * img.width + xx) * 4, c);
+    }
+    return img;
+  }
+
+  /** Reads "#rgb" or "#rrggbb" into [r, g, b]; anything else is refused naming label. */
+  function parseHexColor(value, label) {
+    const s = String(value === undefined || value === null ? '' : value).trim();
+    const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(s);
+    if (!m) fail(`Enter ${label || 'the colour'} as a hex code like #1e90ff.`);
+    const h = m[1].length === 3 ? m[1].replace(/./g, c => c + c) : m[1];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+
+  /** "#rrggbb" in lower case for [r, g, b]. */
+  function toHex(rgb) { return '#' + rgb.slice(0, 3).map(c => Math.max(0, Math.min(255, Math.round(c))).toString(16).padStart(2, '0')).join(''); }
+
+  /**
+   * The largest w × h of the given aspect ratio (rw : rh) that fits inside
+   * maxW × maxH, in whole pixels and at least 1 × 1.
+   */
+  function fitRatio(maxW, maxH, rw, rh) {
+    if (maxW * rh <= maxH * rw) return { width: maxW, height: Math.max(1, Math.min(maxH, Math.round(maxW * rh / rw))) };
+    return { width: Math.max(1, Math.min(maxW, Math.round(maxH * rw / rh))), height: maxH };
+  }
+
+  /**
+   * The crop box of aspect ratio rw : rh inside an sw × sh image: the largest one,
+   * made smaller by zoom (1 = largest, 2 = half as wide), placed by focus fx, fy
+   * (0 = left/top edge, 0.5 = centre, 1 = right/bottom edge). Whole pixels.
+   */
+  function coverCrop(sw, sh, rw, rh, fx, fy, zoom) {
+    const box = fitRatio(sw, sh, rw, rh), z = zoom === undefined ? 1 : zoom;
+    const w = Math.max(1, Math.min(sw, Math.round(box.width / z))), h = Math.max(1, Math.min(sh, Math.round(box.height / z)));
+    const ax = fx === undefined ? 0.5 : Math.max(0, Math.min(1, fx)), ay = fy === undefined ? 0.5 : Math.max(0, Math.min(1, fy));
+    return { x: Math.round((sw - w) * ax), y: Math.round((sh - h) * ay), width: w, height: h };
+  }
+
+  /** A copy of img laid over an opaque [r, g, b] background (what a JPEG needs: it has no transparency). */
+  function imageFlatten(img, rgb) {
+    const d = img.data, out = new Uint8ClampedArray(d.length);
+    for (let i = 0; i < d.length; i += 4) {
+      const a = d[i + 3] / 255;
+      out[i] = Math.round(d[i] * a + rgb[0] * (1 - a)); out[i + 1] = Math.round(d[i + 1] * a + rgb[1] * (1 - a)); out[i + 2] = Math.round(d[i + 2] * a + rgb[2] * (1 - a)); out[i + 3] = 255;
+    }
+    return { width: img.width, height: img.height, data: out };
+  }
+
+  /** How many pixels are not fully opaque (alpha below 255). */
+  function imageSeeThrough(img) {
+    let n = 0;
+    for (let i = 3; i < img.data.length; i += 4) if (img.data[i] < 255) n++;
+    return n;
+  }
+
+  /** A friendly file size: 812 bytes, 14.2 KB, 3.40 MB. */
+  function fileSize(n) { return n < 1024 ? `${fmt(n, 0)} bytes` : n < 1048576 ? `${fmt(n / 1024, 1)} KB` : `${fmt(n / 1048576, 2)} MB`; }
+
+  /** A safe download name: letters, digits, dot, dash and underscore only, with the right extension. */
+  function imageFilename(base, format) {
+    const ext = IMAGE_FORMATS[format] || 'png';
+    const stem = String(base || 'image').replace(/\.[A-Za-z0-9]{1,5}$/, '').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '').slice(0, 80) || 'image';
+    return stem + '.' + ext;
+  }
+
+  /**
+   * An .ico file holding PNG images (allowed since Windows Vista, read by every
+   * current browser): a 6-byte header, a 16-byte entry per image, then the PNGs.
+   * list: [{ width, height, bytes: Uint8Array of a PNG }], each side 1 to 256.
+   */
+  function icoFromPngs(list) {
+    if (!list.length) fail('An icon file needs at least one image.');
+    const head = 6 + 16 * list.length;
+    const total = list.reduce((s, x) => s + x.bytes.length, head);
+    const out = new Uint8Array(total), dv = new DataView(out.buffer);
+    dv.setUint16(0, 0, true); dv.setUint16(2, 1, true); dv.setUint16(4, list.length, true);
+    let at = head;
+    list.forEach((x, i) => {
+      if (x.width < 1 || x.width > 256 || x.height < 1 || x.height > 256) fail('Icon images must be 1 to 256 pixels on each side.');
+      const e = 6 + 16 * i;
+      out[e] = x.width === 256 ? 0 : x.width; out[e + 1] = x.height === 256 ? 0 : x.height; // 0 means 256
+      out[e + 2] = 0; out[e + 3] = 0;                     // no palette, reserved
+      dv.setUint16(e + 4, 1, true); dv.setUint16(e + 6, 32, true); // colour planes, bits per pixel
+      dv.setUint32(e + 8, x.bytes.length, true); dv.setUint32(e + 12, at, true);
+      out.set(x.bytes, at); at += x.bytes.length;
+    });
+    return out;
+  }
+
   return {
     convertUnits, unitConverterSpec,
     InputError, fail, toNumber, readNumber, num, optionalNum, hasOwn, own, choice, sentence, round, fmt, fmtLakh, fmtSmart, money, pct, sum, pmt,
     parseDate, formatDate, longDate, daysBetween, addDays, addMonths, ymdDiff, isLeapYear, daysInMonth, utcDate, todayISO,
-    WEEKDAYS, MONTHS, csvEscape, csvSafeCell, toCSV, csvFile, CSV_BOM, parseCSV, lines, rng, randInt, shuffle, DAY_MS
+    WEEKDAYS, MONTHS, csvEscape, csvSafeCell, toCSV, csvFile, CSV_BOM, parseCSV, lines, rng, randInt, shuffle, DAY_MS,
+    MAX_IMAGE_PIXELS, IMAGE_FORMATS, imageNew, imageInput, imagePixel, setPixel, imageCrop, imageResize, resampleWeights, blendPixel, imageFillRect, imageDraw,
+    parseHexColor, toHex, fitRatio, coverCrop, imageFlatten, imageSeeThrough, fileSize, imageFilename, icoFromPngs
   };
 });

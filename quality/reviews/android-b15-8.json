@@ -1,0 +1,185 @@
+{
+ "android/profit-margin-mobile": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: cost 1,250, price 1,500 -> profit 250, margin 250/1,500 = 16.67%, markup 250/1,250 = 20%, largest discount 16.67% (250 off); 12 sold -> sales 18,000, profit 3,000. A 40% margin on 1,250 needs 1,250/0.6 = 2,083.33. Margin of 100% or more and markup of -100% are refused; cost 0 and negative quantity refused; grouped 1,250 read whole. Limit: 'Items sold' takes decimals (fine for kg), so it is a units count, not strictly items.",
+  "fixed": [
+   "No bug found; added a hand-worked test (1,250 -> 1,500, quantity 12, 40% margin) and a check of the friendly message for text in a number field"
+  ],
+  "drop": false
+ },
+ "android/reading-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand on 16 Dec 2026: 20+35+40+25+30 = 150 of 320 pages in the 16 days since 1 Dec = 9.375 -> 9.4 a day; 170 left / 9.375 = 18.1 -> 19 days -> Monday 4 Jan 2027; to finish by 31 Dec, 170 over the 15 days after today = 12 a day. Today's reading is taken as already logged, so 'finish by today' means all the pages today. Limit: pace counts idle days, which the note now says.",
+  "fixed": [
+   "A finish-by date of today showed 'Date passed'; it now says all N pages today",
+   "Dated lines after today or before the start date were counted silently; now refused with the line number",
+   "A line like '2026-12-01: 20: 5' or '2026-12-01 20' was read loosely (date ignored); lines are now 'pages', 'date: pages' or 'date pages' and anything else is refused",
+   "Logging more pages than the book was capped without a word; a note now says so",
+   "Progress could round 99.7% up to 100% with pages left; an unfinished book now shows at most 99%",
+   "Page total summed as Int (could overflow); now Long",
+   "'1 pages a day' wording",
+   "Line numbers in messages now count blank lines, so they match what the user sees"
+  ],
+  "drop": false
+ },
+ "android/recurring-deposit-calculator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 5,000 a month at 8% (2% a quarter) for 12 months = 5,000 x sum of 1.02^(k/3) for k = 1..12 = 5,000 x 12.5293 = 62,646.63; interest 2,646.63 = 4.2% of maturity. Default 10,000 at 10% for 24 months = 266,439.55, matching the standard closed form P((1+i)^n - 1)/(1 - (1+i)^(-1/3)). Limits: assumes quarterly compounding (the common bank convention, stated in the note) and no tax; RD schemes in Pakistan may compound differently, so the rate and terms are the user's to check.",
+  "fixed": [
+   "No bug found; added a hand-worked 12-month test and checks of the friendly messages for text and a part month"
+  ],
+  "drop": false
+ },
+ "android/rent-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand to Dec 2026: Jul-Dec = 6 x 45,000 = 270,000 due; paid 4 x 45,000 + 40,000 = 220,000; 50,000 still due; Oct row 45,000 due, 40,000 paid, running balance 5,000. A 10% rise from Jul 2027 makes it 49,500. Grouped amounts like 1,80,000 and '2026-08, 45,000' read whole (Rows.words).",
+  "fixed": [
+   "Payments for months before the start or after the last month were dropped silently; the note now names them and the amount left out",
+   "Line numbers in messages now count blank lines",
+   "Months like 0026-07 were accepted as a year 26 AD; years outside 1900-2200 are now refused, as Dates.parse does"
+  ],
+  "drop": false
+ },
+ "android/road-trip-splitter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: fuel 250 a litre at 10 km/l = 25 a km; riders A 100, B 100, C 50 km. 0-50 km 1,250 / 3 = 416.67 each, 50-100 km 1,250 / 2 = 625 for A and B, plus 100 each of the 300 fixed: A 1,141.67 -> 1,142, C 516.67 -> 517, total 2,800. Default trip 9,246 with Ali 3,803 and Usman 1,641. Limits: tolls are spread evenly per km (an approximation the note states); each share is rounded to the rupee, so shares can differ from the total by a rupee or two.",
+  "fixed": [
+   "Line numbers in messages now count blank lines; the line message shows an example",
+   "Added a hand-worked test of a rider getting off halfway"
+  ],
+  "drop": false
+ },
+ "android/running-pace-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: half marathon 21.0975 km in 1:52:30 = 6,750 s -> 319.9 s = 5:20 a km, x 1.609344 = 514.9 s = 8:35 a mile, 11.25 km/h; Riegel 10K = 6,750 x (10/21.0975)^1.06 = 3,059 s = 50:59. Default 10 km in 55:00 = 5:30/km, 8:51/mile. Limits: race predictions are Riegel's formula and only a rough guide, now said in a note.",
+  "fixed": [
+   "Time label said h:mm:ss but two parts are read as mm:ss; the label now says so",
+   "Distance mode could produce any distance (100 h at 0:01/km = 360,000 km); results over 1,000 km are refused",
+   "Messages started in lower case ('time is too long'); now sentence case",
+   "Added a note explaining the Riegel predictions and their limits"
+  ],
+  "drop": false
+ },
+ "android/salary-book": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: Imran 32,000/30 = 1,066.67 a day, 2 days = 2,133 cut, 6 h overtime at 1,066.67/8 = 800, less 5,000 advance = 25,667; Akbar 27,617; Tariq 21,667; total 102,951. 26-day month: 26,000 with 1.5 days absent and 4 h at 1.5x = 26,000 - 1,500 + 750 = 25,250. Grouped amounts like 32,000 and 5,000 read whole.",
+  "fixed": [
+   "Days absent above the days counted per month (28 in a 26-day month) were cut down to the month without a word; now refused naming the person and line",
+   "Line numbers in messages now count blank lines"
+  ],
+  "drop": false
+ },
+ "android/salary-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: basic 60,000; house rent 45% = 27,000; utilities 10% = 6,000; gross 93,000; provident fund 8.33% = 4,998 plus tax 2,500 = 7,498; net 85,502. Default 130,000 gross, 11,300 deductions, 118,700 net. A name with a number ('Tax 2025 2,500') keeps the last number as the amount. Limits: it adds up what the user enters; income tax is an input taken from the payslip, not computed from slabs (the note says so), which honestly fits 'net pay from gross'.",
+  "fixed": [
+   "'Arrears -500' was read as a name 'Arrears -' and a positive 500 (a silent wrong answer); negative amounts are now refused with a pointer to deductions",
+   "Line numbers in messages now count blank lines"
+  ],
+  "drop": false
+ },
+ "android/savings-goals": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on 1 Dec 2026: Bike 120,000 by 1 Dec 2027 = 365 days = 11.99 months -> 10,007 a month. Phone 99,600 of 100,000 by 1 Mar 2027 = 90 days = 2.96 months -> 400 / 2.96 = 135 a month and 99% done. Fees due today with 20,000 left -> 20,000 now. Lakh amounts like 25,00,000 read whole. Limit: months are 30.4375 days, so per-month figures are averages.",
+  "fixed": [
+   "A goal due today showed 'Date passed'; it now asks for the rest now",
+   "Done % could round 99.6% to 100% with money left; an unfinished goal now shows at most 99%",
+   "Goals whose date had passed were left out of the monthly total without a word; the note now names them",
+   "Line numbers in messages now count blank lines"
+  ],
+  "drop": false
+ },
+ "android/shift-calendar": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 4 on, 4 off from 1 Dec 2026 -> 7 Dec is Rest (index 6), 9 Dec Day again, 1 Jan 2027 is 31 days on = 31 mod 8 = 7 = Rest; six days from 7 Dec = 4 Day, 2 Rest. Default 2-2-2 rotation: 16 Dec Night, 1 Jan Day, next off Thu 17 Dec. Splitting the rotation on commas is right here (shift names, not amounts).",
+  "fixed": [
+   "'Next day off' said 'Today' when it meant the first day shown, which need not be today; it now gives the date",
+   "Rest days written R, Leave or Holiday were not found as days off; added to the recognised words",
+   "Note now says the rotation also runs backwards before its first day"
+  ],
+  "drop": false
+ },
+ "android/shop-khata": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand on 16 Dec 2026: Rashid 3,200 + 1,800 - 3,000 = 2,000, last paid 1 Nov = 45 days (flagged at 30); Naseem Bibi 6,500 over the 5,000 limit, never paid since 15 Sep = 92 days; total to collect 9,450. Bashir +1,25,000 - 50,000 + 8,400 = 83,400 with lakh grouping read whole.",
+  "fixed": [
+   "Entries dated after today gave a negative 'no payment in -N days'; now refused with the line number",
+   "Line numbers in messages now count blank lines"
+  ],
+  "drop": false
+ },
+ "android/shopping-price-compare": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: atta 10 kg for 1,150 = 115/kg vs 5 kg for 600 = 120/kg; big bag saves 1 - 115/120 = 4%, small costs +4%. Eggs: 30 for 990 = 33 each beats 12 for 420 = 35. Default packs 450, 420 and 433.33 a kg. Limit: g and ml are treated alike (the unit is labelled g / ml).",
+  "fixed": [
+   "A count and a weight were compared as the same unit (12 eggs against a 500 g pack, or '12 pcs' in grams); mixing is now refused with a message saying which setting to choose",
+   "A size like 0.0001 could make the unit price overflow to Infinity; sizes below 0.01 base units are refused",
+   "Line numbers in messages now count blank lines; the line message shows an example"
+  ],
+  "drop": false
+ },
+ "android/sleep-timer-and-log": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 23:30-07:15 = 7 h 45 min and 22:45-06:00 = 7 h 15 min average 7 h 30 min, 30 min short of 8 h; waking at 07:00 means bed by 22:45 (8 h + 15 min to fall asleep); bedtimes 45 min apart. Default week averages 426 min = 7 h 6 min. Limit: the app cannot run a timer or alarm, so the 'timer' part is the honest closest version, a bed-by time worked back from the wake time.",
+  "fixed": [
+   "The label asked for 'bedtime, wake time' but commas broke the line; commas now work as separators",
+   "A day label of more than one word ('Sat night') was refused; any words before the two times are now the label",
+   "A 12-hour slip ('11:30' for 11:30 pm -> 19 h 15 min) was accepted; nights over 16 h are refused with a hint to use 24-hour times",
+   "Goal minutes were truncated, and a shortfall under half a minute showed 'Short by 0 h 0 min'; now rounded",
+   "Line numbers in messages now count blank lines"
+  ],
+  "drop": false
+ },
+ "android/split-bills": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: Hira paid 2,400 for 4 (600 each), Omar paid 600 for Hira and Omar (300 each): Hira +1,500, Omar -300, Zain -600, Bina -600, three transfers to Hira totalling 1,500. Default nets Ali +1,600, Sara -500, Usman -1,100. Splitting the people list and the 'shared by' list on commas is right (names, not amounts); the amount itself keeps grouping like 1,500.",
+  "fixed": [
+   "'Ali paid Rs 3,000' or '600 rupees' was refused; Rs, Rs. and rupees are now accepted",
+   "Someone with a zero balance showed 'gets back 0.00' (or 'owes 0.00' from rounding); now 'settled'",
+   "Line numbers in messages skipped blank lines; they now match what the user sees"
+  ],
+  "drop": false
+ }
+}

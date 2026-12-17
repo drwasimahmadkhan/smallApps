@@ -1,6 +1,6 @@
 {
  "pass_mark": 70,
- "average": 93.7,
+ "average": 93.6,
  "apps": [
   {
    "key": "web/loan-emi-calculator",
@@ -9207,8 +9207,8 @@
     "edges": 8
    },
    "measured": {
-    "tests": 7,
-    "asserts": 41,
+    "tests": 8,
+    "asserts": 44,
     "errors": 6,
     "validate": 16,
     "inputs": 8,
@@ -9239,8 +9239,8 @@
     "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 24,
+    "tests": 7,
+    "asserts": 27,
     "errors": 6,
     "validate": 7,
     "inputs": 5,
@@ -11459,6 +11459,230 @@
    "problems": []
   },
   {
+   "key": "web/image-resizer",
+   "name": "Image Resizer",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 33,
+    "errors": 9,
+    "validate": 7,
+    "inputs": 9,
+    "outputs": 9,
+    "readme": 1032
+   },
+   "note": "Checked by hand: 4000 \u00d7 3000 fitted in 1920 \u00d7 1080 is 1440 \u00d7 1080 (scale min(0.48, 0.36) = 0.36); width 800 gives height 600; 25% of 1366 \u00d7 768 is 342 \u00d7 192 (341.5 rounds up); a 4 \u00d7 2 grey image with columns 0, 100, 200, 40 halves to 50 and 120 (area average). Transparent pixels saved as JPEG take the chosen background. Limits: JPEG/WebP encoding and EXIF orientation are the browser's; metadata (EXIF, GPS) is not kept, which is usually a privacy plus; WebP falls back to PNG with a note on browsers that cannot encode it.",
+   "problems": []
+  },
+  {
+   "key": "web/image-compressor",
+   "name": "Image Compressor",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 27,
+    "errors": 6,
+    "validate": 4,
+    "inputs": 7,
+    "outputs": 7,
+    "readme": 975
+   },
+   "note": "Checked by hand: longest side 1920 on 4000 \u00d7 3000 gives 1920 \u00d7 1440; posterize to 8 levels maps 200 to 182 (step 36.43) and 20 to 36; a 200 KB target on a 4000 \u00d7 3000 photo limits the side to 1045 (2 bits per pixel: \u221a(819,200 / 12,000,000) \u00d7 4000). The real file size and the saving against the original are shown by the runtime from the encoded file, never guessed. Honest limits: the target-size rule of thumb is labelled as such and may need a second try; PNG can only shrink through fewer pixels or colours, which the app says.",
+   "problems": []
+  },
+  {
+   "key": "web/image-format-converter",
+   "name": "Image Format Converter",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 5,
+    "validate": 2,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 953
+   },
+   "note": "Checked by hand: a PNG with an opaque red pixel, a clear pixel and black at alpha 51 becomes JPEG pixels red, white and 204 grey (255 \u00d7 0.8) on a white background, and reports 2 of 3 see-through pixels (67%). To PNG and WebP the pixels pass untouched with transparency kept. The source type falls back to the file extension (SCAN.JPG). Limits: animated GIF keeps only its first frame and an SVG is rasterised at its own size (both said in the note); colour profiles are converted to sRGB by the browser.",
+   "problems": []
+  },
+  {
+   "key": "web/image-cropper",
+   "name": "Image Cropper",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 6,
+    "validate": 11,
+    "inputs": 10,
+    "outputs": 8,
+    "readme": 945
+   },
+   "note": "Checked by hand: square from 4000 \u00d7 3000 is 3000 \u00d7 3000 at 500, 0; 16:9 is 4000 \u00d7 2250 at 0, 375; 4:5 is 2400 \u00d7 3000 at 800, 0; passport 35:45 from 3000 \u00d7 4000 is 3000 \u00d7 3857 at 0, 72; zoom 200 gives 1500 \u00d7 1500 at 1250, 750; custom 5:7 from 1000 \u00d7 1000 is 714 wide at 143. Limit, said in the note: the framework has no drag handles, so the box is moved with two position numbers and checked on the preview.",
+   "problems": []
+  },
+  {
+   "key": "web/favicon-generator",
+   "name": "Favicon Generator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 28,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 9,
+    "outputs": 7,
+    "readme": 1058
+   },
+   "note": "Checked by hand: sizes 16, 32, 48, 180 (Apple touch), 192 and 512 (web app manifest), with favicon.ico packing 16/32/48 as PNG entries (header bytes checked in lib tests); a 2:1 logo in a 32 px icon with 8% padding is 27 \u00d7 14 at 2, 9; a 64 \u00d7 32 red|blue logo cropped to a square gives a 16 px icon red on the left and blue on the right. The Apple icon is always opaque on the background colour because iOS fills transparency with black. Letter icons (any script) are drawn by the browser's canvas. Limits: no SVG favicon; each PNG downloads with its own button (no zip).",
+   "problems": []
+  },
+  {
+   "key": "web/placeholder-image-generator",
+   "name": "Placeholder Image Generator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 28,
+    "errors": 7,
+    "validate": 5,
+    "inputs": 6,
+    "outputs": 8,
+    "readme": 982
+   },
+   "note": "Checked by hand: 600 \u00d7 400 gives text '600 \u00d7 400' at 100 px (min(400 \u00d7 0.25, 540 / 5.4)), shape 3:2, 0.24 MP; 1920 \u00d7 1080 is 16:9 and 1200 \u00d7 628 shows 1.91:1; WCAG contrast black/white 21:1 and #767676 on white 4.54:1; the SVG escapes 'Ali & <Sons>' and sizes it 38 px. Sizes up to 8000 per side and 40 MP; text of 40 characters at most; a 5 px tall image gets no text. SVG output is shown through an <img>, never inserted as HTML.",
+   "problems": []
+  },
+  {
+   "key": "web/watermark-adder",
+   "name": "Watermark Adder",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 7,
+    "validate": 8,
+    "inputs": 9,
+    "outputs": 7,
+    "readme": 992
+   },
+   "note": "Checked by hand: on 4000 \u00d7 3000 at 4% the text is 160 px, 90 px (3% of 3000) from the bottom-right corner at 3910, 2910; tiled on 1000 \u00d7 600 at 5% with 'ABCD' the steps are 220 across and 200 down, rows at \u2212200 \u2026 800 with every other row shifted 110; a half-transparent PNG saved as JPEG becomes 222 grey on white. Text is drawn by the browser's canvas, so Urdu works. Limits: the tiling spacing uses an estimated text width (0.6 em per letter) and the 'wider than the photo' warning is an estimate too; at most 2,000 tiled copies.",
+   "problems": []
+  },
+  {
    "key": "web/exif-viewer",
    "name": "EXIF Viewer",
    "platform": "web",
@@ -11520,6 +11744,70 @@
     "readme": 1002
    },
    "note": "Built a JPEG by hand from the JPEG/TIFF specs (big-endian EXIF with Make Canon, Model EOS, Orientation 6 and GPS 31 deg 31' 13.44\" N, 74 deg 21' 10.8\" E): the app reads 31.52040, 74.35300 (31 + 31/60 + 13.44/3600 = 31.5204), finds EXIF 180 + comment 9 + trailing 2 = 191 bytes, and the cleaned file equals SOI + JFIF + a hand-written 36-byte rotation-only EXIF + the picture data byte for byte. Also cleaned real ImageMagick files (baseline and progressive JPEG, PNG): they still decode and the picture is pixel-identical. Honest limit: the web runtime can only show and download text, so the cleaned copy is offered as a data: link for photos up to 1.5 MB (the browser address-bar limit); bigger photos get the read-out only. HEIC/WebP not supported.",
+   "problems": []
+  },
+  {
+   "key": "web/color-picker-from-image",
+   "name": "Color Picker from Image",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 11,
+    "readme": 907
+   },
+   "note": "Checked by hand: #1e90ff is hsl(210, 100%, 56%); a black 3 \u00d7 3 with a white centre reads #ffffff at the centre, 28 grey as a 3 \u00d7 3 average (255 / 9) and 64 at the corner (only 4 pixels exist); 6 red, 3 blue, 1 green pixels give main colours 60 / 30 / 10%; three reds and one blue asked for 2 colours give (240, 3, 3) 75% and (0, 0, 250) 25% after median cut and k-means. A fully see-through point says so. Limit: the framework cannot take a click on the picture, so the point is typed as pixel numbers and shown with a crosshair on the preview.",
+   "problems": []
+  },
+  {
+   "key": "web/gradient-wallpaper-maker",
+   "name": "Gradient Wallpaper Maker",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 26,
+    "errors": 6,
+    "validate": 6,
+    "inputs": 10,
+    "outputs": 7,
+    "readme": 932
+   },
+   "note": "Checked by hand: at 90\u00b0 a 2 \u00d7 1 image sits at 0.25 and 0.75 of the gradient (CSS gradient-line length |w sin a| + |h cos a|); at 45\u00b0 the top-right pixel of a 2 \u00d7 2 is at 0.75; a 4 \u00d7 1 black-to-white is 32, 96, 159, 223; three stops at t = 0.75 mix to (150, 25, 0); Bayer dithering turns a flat 100.5 into exactly eight 100s and eight 101s. The fast loop matches the reference formulas pixel by pixel; 4K takes about 0.2 s. CSS line matches the image (sRGB mixing, circle farthest-corner).",
    "problems": []
   },
   {
@@ -11651,6 +11939,38 @@
    "problems": []
   },
   {
+   "key": "web/image-to-ascii",
+   "name": "Image to ASCII",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 25,
+    "errors": 5,
+    "validate": 4,
+    "inputs": 6,
+    "outputs": 13,
+    "readme": 860
+   },
+   "note": "Checked by hand on the ramp ' .:-=+*#%@': black gives @, white a space, grey 128 gives '=' ((1 \u2212 128/255) \u00d7 9 = 4.48 \u2192 4); rows for 400 \u00d7 300 at 80 columns are 30 (aspect 0.5); a 40 \u00d7 40 black|white image at 20 columns gives 10 lines of '@' \u00d7 10; full contrast boost stretches greys 100/150 to @ and space. Mostly a fun tool, hence the lower usefulness mark. Limit: needs a fixed-width font to line up (said in the note); the blocks set is Unicode, not strict ASCII.",
+   "problems": []
+  },
+  {
    "key": "web/social-media-image-sizes",
    "name": "Social Media Image Sizes",
    "platform": "web",
@@ -11680,6 +12000,102 @@
     "readme": 925
    },
    "note": "Hand-checked: a 4000 x 3000 photo for an Instagram 4:5 portrait post (1080 x 1350) keeps the full 3000 px height, so width 3000 x 0.8 = 2400 px, cropping 1600 px (800 each side) = 40.0% lost, then shrinks 1080/2400 = 45.0%; 1200 x 630 shows as about 1.9:1 because 40:21 is not a useful ratio. Fit mode adds bars instead of cropping. Limits: platform sizes change without notice, so the list is a dated guide (labelled, with advice to check each platform's help page); it does not resize the image itself.",
+   "problems": []
+  },
+  {
+   "key": "web/thumbnail-maker",
+   "name": "Thumbnail Maker",
+   "platform": "web",
+   "score": 89,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 7
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 6,
+    "validate": 5,
+    "inputs": 8,
+    "outputs": 7,
+    "readme": 975
+   },
+   "note": "Checked by hand: 1280 \u00d7 720 JPEG (YouTube's recommended size); the band layout's accent #d62828 at 230/255 over green (0, 200, 0) gives 193, 56, 36; the overlay darkens white by 35% to 166; the split panel starts at x 704; title sizes 120 / 96 / 76 px by length (Urdu counted by letters) and 0.75 of that in the side panel; the title box ends at x 1048, clear of the timestamp corner. Limits: text is wrapped by the browser's canvas, and the badge width is estimated (0.62 em per letter); a single very long word can run past its box (said in the note). Four fixed layouts, no free placement.",
+   "problems": []
+  },
+  {
+   "key": "web/profile-picture-cropper",
+   "name": "Profile Picture Cropper",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 9,
+    "outputs": 7,
+    "readme": 925
+   },
+   "note": "Checked by hand on a 10 px red square: centre pixel opaque, corner pixel (nearest sample 5.83 from the centre, radius 5) clear, pixel (0, 2) has 5 of 16 sample points inside the circle so alpha 80, pixel (0, 4) all 16 inside; with a 2 px ring pixel (1, 5) is all ring colour; on a 400 \u00d7 200 black|white photo focus 100 takes the 200 \u00d7 200 white half at 200, 0, and zoom 200 takes 100 \u00d7 100 at 150, 50 with an 'enlarged' note. PNG keeps the corners see-through; a coloured square saves as JPEG. Limit: positioned by numbers, not by dragging.",
+   "problems": []
+  },
+  {
+   "key": "web/color-blindness-simulator",
+   "name": "Color Blindness Simulator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 23,
+    "errors": 4,
+    "validate": 2,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 1024
+   },
+   "note": "Checked by hand: pure red through the Machado, Oliveira and Fernandes (2009) severity 1.0 matrices in linear RGB is (109, 95, 0) for protanopia and (163, 144, 0) for deuteranopia; every matrix row sums to 1 so mid grey stays 128; CIE Lab of sRGB red is 53.24, 80.09, 67.20 (published value); the common chart red #d62728 and green #2ca02c drop to \u0394E 7.3 for deuteranopia ('hard to tell apart'). Achromatopsia is plain Rec. 709 luminance (said in the code and note). Limits: full-severity only (milder anomalous trichromacy is in between, as the note says); the \u0394E thresholds 10 / 25 are a rule of thumb.",
    "problems": []
   },
   {
@@ -14211,6 +14627,38 @@
    "problems": []
   },
   {
+   "key": "windows/folder-watcher",
+   "name": "Folder Watcher",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 27,
+    "errors": 7,
+    "validate": 17,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1133
+   },
+   "note": "Checked by hand in tests: first check notes 2 files (baseline, logged as 'Started watching'); then a.txt grows 5 -> 10 bytes, b.txt deleted, c.txt added -> Added c.txt (3 bytes), Changed a.txt 'size 5 -> 10 bytes (+5)', Removed b.txt, log row '2026-12-17 09:05:00, Added, c.txt, 3'. A 30-second watch every 10 s makes exactly 3 more checks; report.docx moved into sub/ is logged once as 'Renamed or moved ... was report.docx'. Limits: the shared window runs one job at a time, so 'watching' is a polling loop of up to 12 hours inside one run (not a background service) and the window is busy meanwhile; changes are detected by size and last-change time, so a same-size save within the same timestamp tick is missed; a file renamed AND edited between checks shows as removed + added.",
+   "problems": []
+  },
+  {
    "key": "windows/batch-file-copier",
    "name": "Batch File Copier",
    "platform": "windows",
@@ -14243,6 +14691,38 @@
    "problems": []
   },
   {
+   "key": "windows/symlink-creator",
+   "name": "Symlink Creator",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 35,
+    "errors": 5,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 1041
+   },
+   "note": "Checked: 7-line batch gives ready, ready (own name 'Pics'), 'target not found', duplicate name refused, existing 'Taken' never replaced, relative path refused, 'CON' refused as a device name; a hard link makes st_nlink 2 and an edit through the link shows in the original; Command Prompt equivalents printed exactly as mklink /J \"link\" \"target\" and mklink /D for folders. Junctions are made with Python's own _winapi.CreateJunction (same as mklink /J), symbolic links with os.symlink, hard links with os.link; no shell is involved, so names with & or % are safe. Limits: symbolic links need administrator rights or Developer Mode (explained when Windows refuses, error 1314); the junction path is only exercised with a stand-in maker on Linux CI.",
+   "problems": []
+  },
+  {
    "key": "windows/disk-usage-report",
    "name": "Disk Usage Report",
    "platform": "windows",
@@ -14272,6 +14752,70 @@
     "readme": 813
    },
    "note": "Checked by hand: Movies 3000 + 1000, R&D 500 + 250, loose.zip 200 + readme 50, Empty folder -> total 5000 B (4.9 KB), Movies 80.0%, R&D 750 B 15.0%, loose files 5.0%, Empty 0 B; 6 files in 4 folders; kinds Videos 4000, Documents 750, Archives 200, Other 50; largest 3000, 1000, 500; the HTML escapes R&amp;D, draws the Movies bar at width 80.0%, has no outside links, shows the fixed date 16 Dec 2026 10:30; an existing report.html is kept and 'report (2).html' written; a symlink loop is not followed (1 link noted). Limits: sizes are file lengths, not size on disk; only the top level is broken down by folder (types and the largest files cover the whole tree); the report is a snapshot, not live.",
+   "problems": []
+  },
+  {
+   "key": "windows/photo-deduplicator-visual",
+   "name": "Photo Deduplicator (visual)",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 30,
+    "errors": 6,
+    "validate": 5,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1082
+   },
+   "note": "Different from Image Duplicate Finder (which keeps the largest copy by dHash): this groups burst shots and retakes by a DCT pHash plus an optional time window and keeps the SHARPEST photo (variance of the Laplacian). Hand-checked: Laplacian variance of a 4x4 with one bright pixel = 68 (inner values -16, 4, 4, 0); hashes 0b1011 vs 0b0001 differ by 2 bits. On test scenes: a Gaussian-blurred copy and a half-size copy group with the original at 0 bits while a different scene is 30 bits away; the original is kept, the blurred shot scores under 50%. Retakes 81 s apart split with a 10 s window and join with 100 s. Limits: sharpness is a heuristic (a sharp but badly framed shot can win); EXIF dates have no time zone; only list or move, never delete.",
+   "problems": []
+  },
+  {
+   "key": "windows/file-version-keeper",
+   "name": "File Version Keeper",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 8,
+    "validate": 14,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 984
+   },
+   "note": "Checked: saving Budget.xlsx at 2026-12-17 14:05:09 writes 'Budget 2026-12-17 14-05-09.xlsx' (Windows forbids ':'), saving again unchanged makes no copy (SHA-256 compare), a changed file at 16:05:09 becomes version 1 and is marked 'same as the file now'; two saves in the same second give '(2)' and sort newest first; keep-2 with delete ticked removes only the oldest of this app's own names and leaves 'my notes.txt' and 'plan final.docx'; restore #2 as a copy writes 'notes (restored 2026-12-17 14-05-09).txt', restore in place first saves the unsaved Wednesday text as a new version. Limits: one file at a time and versions are made when the user presses Save (no automatic watching); two different files with the same name sharing one custom versions folder would mix.",
    "problems": []
   },
   {
@@ -14435,6 +14979,38 @@
    "problems": []
   },
   {
+   "key": "windows/shortcut-creator",
+   "name": "Shortcut Creator",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 27,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 889
+   },
+   "note": "Checked: a 9-line batch gives accounts.xlsx.lnk, a named folder shortcut and daraz.pk.url ready, and refuses a missing file, a relative path, 'https://', an existing old.lnk, a duplicate name and a name with ':'; a .url file is exactly '[InternetShortcut]\\r\\nURL=https://example.com/a?b=1\\r\\n' and is never replaced; the PowerShell script doubles ' and typographic \u2019 quotes (\"Ali's 100% file.txt\") and splits 16 shortcuts into batches of 15; output lines OK/ERR are mapped back and a shortcut the script did not mention is reported as not made. .lnk files are made by Windows' own IShellLinkW (Unicode, so Urdu names stay right) through Add-Type; there is no pure-Python .lnk writer. Limits: the .lnk path itself only runs on Windows (tested here with a stand-in for PowerShell's output); no arguments or custom icons; PowerShell in Constrained Language mode would refuse Add-Type (reported per shortcut).",
+   "problems": []
+  },
+  {
    "key": "windows/file-type-statistics",
    "name": "File Type Statistics",
    "platform": "windows",
@@ -14467,6 +15043,70 @@
    "problems": []
   },
   {
+   "key": "windows/broken-shortcut-cleaner",
+   "name": "Broken Shortcut Cleaner",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 30,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 903
+   },
+   "note": "Checked with .lnk files built byte by byte from MS-SHLLINK: LocalBasePath 'C:\\Program Files\\App\\app.exe' and a Unicode-only Urdu path read back exactly; NetName '\\\\SHOP-PC\\Accounts' + suffix '2026\\ledger.xlsx' joins correctly; an environment block '%ProgramFiles%\\Tally\\tally.exe' expands case-insensitively; a relative '..\\Tools\\calc.exe' resolves next to the shortcut. Classification: drive present + file missing = broken; F: not plugged in = 'drive not connected' (kept unless ticked); network and item-list-only shortcuts are never called broken. Moving puts Gone.lnk in the chosen folder with a CSV of where it was. Limits: shortcuts that only have an item list (This PC, Control Panel) are not judged; the Recycle Bin option uses SHFileOperation and is Windows-only.",
+   "problems": []
+  },
+  {
+   "key": "windows/temp-files-cleaner",
+   "name": "Temp Files Cleaner",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 20,
+    "errors": 9,
+    "validate": 8,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 883
+   },
+   "note": "Checked: a Temp folder with old.log (3,000 B, 10 days), setup\\big.cab (5,000 B, 30 days) and fresh.tmp (12 hours) at a 2-day cut-off lists 8,000 B = 7.8 KB in 2 files, biggest first, leaves fresh.tmp alone; deleting also removes 'setup' (it held only the old file) but keeps an empty folder made 12 hours ago. A symlink inside Temp pointing at Documents is not followed (thesis.docx survives a 0-day clean). Age uses the later of last change and creation time, so files just unpacked from an old archive count as new. Limits: Windows\\Temp needs 'Run as administrator' (reported as not readable otherwise); files in use are kept, not forced; deletion is permanent, not to the Recycle Bin (said in the confirmation).",
+   "problems": []
+  },
+  {
    "key": "windows/path-copier",
    "name": "Path Copier",
    "platform": "windows",
@@ -14496,6 +15136,38 @@
     "readme": 856
    },
    "note": "Checked by hand: picked 'b report.pdf;a.txt' -> two full paths in picked order, character count equals the text length; Name A to Z + quotes + semicolons -> \"...a.txt\";\"...b report.pdf\"; folder with subfolders in folder-then-name order: names 'a.txt, b report.pdf, c.pdf', stems 'a, b report, c', relative 'a.txt', 'b report.pdf', 'sub/c.pdf' (with the system's separator), forward slashes, and a file link ending /Client%20Files/b%20report.pdf; space-separated list quotes only 'b report.pdf'; picked files without a folder are made relative to the folder they share; duplicates are removed. Limits: the clipboard is set with the Windows clipboard API (tests replace it, so only Windows users exercise it; elsewhere the list is shown to copy by hand); it cannot be added to Explorer's right-click menu.",
+   "problems": []
+  },
+  {
+   "key": "windows/recycle-bin-reporter",
+   "name": "Recycle Bin Reporter",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 7,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 831
+   },
+   "note": "Checked against the $I layout (version 1: 520-byte path; version 2: length + path) with FILETIMEs worked out by hand: 2026-12-01 00:00 UTC = 134,405,568,000,000,000 (1,767,225,600 s for 1 Jan 2026 + 334 days). At 2026-12-17 12:00 UTC a folder deleted 1 Jun (2,000,000 B) is 199 days old, a .docx deleted 1 Dec (1,500 B) 16 days, a .zip deleted 15 Dec (300 B, $R missing) 2 days; total 2,001,800 B = 1.9 MB; age buckets 1/1/0/1; biggest kinds folder, docx, zip; a garbage $I file is counted as unreadable. Read only by design (tagline is a report). Limits: only the signed-in user's bins are read on 'This computer' (found with whoami); times are shown in Windows' local time without a time-zone database.",
    "problems": []
   },
   {
@@ -14592,6 +15264,38 @@
     "readme": 1007
    },
    "note": "Checked by hand: the saved list holds 'ba7816bf...f20015ad,3,1700000000.000,a.txt' for a.txt = 'abc' (the FIPS 180-2 SHA-256 example); Thumbs.db is skipped and the list file in the folder is never counted as new; after editing b.txt (5 -> 11 bytes, new date), changing one byte of c.txt with size and date kept, deleting d.txt, moving e.txt to sub/e2.txt and adding f.txt: c.txt 'Changed, date not' (listed first, possible damage), b.txt 'size 5 -> 11 bytes', d.txt Missing, sub/e2.txt 'Moved or renamed, was e.txt', f.txt New, 1 unchanged; quick mode cannot see c.txt (as its label warns); renaming a.txt to A.TXT counts as unchanged (Windows names ignore case). Limits: SHA-256 only; the list stores relative paths, so it follows the folder if moved; 'Save' replaces an earlier list at the same place after a confirmation.",
+   "problems": []
+  },
+  {
+   "key": "windows/backup-scheduler",
+   "name": "Backup Scheduler",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 26,
+    "errors": 8,
+    "validate": 23,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1054
+   },
+   "note": "Checked: backing up Docs (a.txt 5 B, sub/b.txt 6 B) at 2026-12-17 21:05 makes 'Docs 2026-12-17 2105' with both files (11 B) and the log row '2026-12-17 21:05, <src>, Docs 2026-12-17 2105, 2, 11'; a zip holds exactly a.txt and sub/b.txt and a second zip in the same minute becomes '(2)'; keep 2 + delete deletes only the oldest of three own backups, never 'Docs old' or 'Photos ...'. Schedule command for Weekly Friday 9.30 is /SC WEEKLY /D FRI /ST 09:30; the .cmd line doubles % ('D:\\100%% Docs'); 'Create' runs schtasks /Create without /F so an existing task is never replaced; the --run command line backs up with exit code 0. Limits: full copies only (no incremental), empty folders are not copied, the task runs only while the user is signed in, and a scheduled run that fails (drive unplugged) only shows in Task Scheduler's last result.",
    "problems": []
   },
   {
@@ -15043,6 +15747,70 @@
    "problems": []
   },
   {
+   "key": "windows/audio-normalizer",
+   "name": "Audio Normalizer",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 21,
+    "errors": 3,
+    "validate": 8,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1087
+   },
+   "note": "Checked against ITU-R BS.1770-4: a 0 dBFS 1 kHz sine reads -3.01 LUFS in one channel and 0.0 in two; half amplitude reads -9.03 at 48 and 44.1 kHz; an independent sample-by-sample run of the standard 48 kHz K-weighting biquads agrees within 0.05 LU. Normalizing the -9.03 LUFS sine to -16 gives peak 0.5*10^(-6.97/20)*32767 = 7335; peak mode to -1 dBFS gives 0.8913 of full scale. Limits: WAV (8/16/24/32-bit PCM) only, MP3 cannot be decoded (said in the tagline note and the file picker); sample peaks, not true peaks; no limiter, so the gain is reduced when the target would clip.",
+   "problems": []
+  },
+  {
+   "key": "windows/mp3-tag-editor",
+   "name": "MP3 Tag Editor",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 30,
+    "errors": 5,
+    "validate": 12,
+    "inputs": 11,
+    "outputs": 3,
+    "readme": 1185
+   },
+   "note": "Checked by hand with hand-built tag bytes: an ID3v2.3 file gets TIT2 = 00 'Tere Bina' (Latin-1), its COMM and APIC frames byte for byte, the audio bytes untouched and its ID3v1 title/artist/year rewritten with the track kept; a v2.4 Urdu title is stored as UTF-8 (encoding 03) and a v2.3 Urdu album as UTF-16 with BOM FF FE; '02_Dil_Dil_Pakistan.mp3' with {name} gives 'Dil Dil Pakistan' and track 2/2. Limits: title/artist/album/year/track only (no cover art or lyrics editing), ID3v2.2 tags are reported and left alone, the file's modified date changes.",
+   "problems": []
+  },
+  {
    "key": "windows/subtitle-shifter",
    "name": "Subtitle Shifter",
    "platform": "windows",
@@ -15104,6 +15872,38 @@
     "readme": 842
    },
    "note": "Checked by hand: SRT '{\\an8}Tom & Jerry' at 00:00:01,000 --> 00:00:03,500 becomes VTT '00:00:01.000 --> 00:00:03.500 line:0' / 'Tom &amp; Jerry'; '<font color=red><i>Hi</i></font> 3 < 5' becomes '<i>Hi</i> 3 &lt; 5'. A VTT with a Kind header, a two-line NOTE, a STYLE block, a cue id, mm:ss.ttt times, align/position settings, <v Ali>, <c.yellow>, <i.loud> and a karaoke time tag becomes two numbered SRT subtitles 'Salaam & hello' and 'World <i>now</i> later'. A Windows-1256 Urdu SRT is read with the chosen code page and written as UTF-8 (SRT with a BOM, CRLF). Limits: speaker names in <v> tags and colours are dropped; YouTube auto-caption VTTs keep their rolling repeated lines; only SRT and VTT (no ASS/SSA).",
+   "problems": []
+  },
+  {
+   "key": "windows/slideshow-maker",
+   "name": "Slideshow Maker",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 23,
+    "errors": 6,
+    "validate": 16,
+    "inputs": 12,
+    "outputs": 3,
+    "readme": 1125
+   },
+   "note": "Checked by hand: 3 photos at 1 s with 0.4 s fades at 25 fps = 3x25 + 2x10 = 95 frames, read back from the MP4 with the right colour in each hold and a red-to-green mix (6/11 green) in the middle of the first fade; a 100x300 photo fitted into 320x180 is 60 px wide at x 130-189 with black bars; date-taken order puts a 2023 photo before a 2024 one; an Urdu-named output folder works. Limits: no sound (OpenCV cannot add music), MP4 uses the mp4v codec (MPEG-4 Part 2), which some sharing apps convert.",
    "problems": []
   },
   {
@@ -15264,6 +16064,38 @@
     "readme": 1077
    },
    "note": "Checked by hand: 1000 px across, 3 cells, 10 px gaps -> 960 px of photo, cells (10,330),(340,660),(670,990); 100 px with 5 px gaps -> 26, 27, 27 px cells (5,31),(36,63),(68,95), last still ends 5 px from the edge; a 2:1 photo in a 500x500 cell with Fit -> 500x250 centred, black above and below. 'Auto' grid = ceil(sqrt(n)) columns; more photos than cells make collage 2, 3...; 16-bit PNGs and EXIF rotation handled. Limits: grid only (no free layout, no captions, no per-photo crop control), at most 36 cells per collage and 100 MP output.",
+   "problems": []
+  },
+  {
+   "key": "windows/background-remover-simple",
+   "name": "Background Remover (simple)",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 19,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1252
+   },
+   "note": "Checked by hand: a 100x80 off-white picture with a 40x40 red square removes (8000-1600)/8000 = 80% with the white hole inside the square kept; without 'only touching the edges' the hole goes too (81.25%); a 16-bit picture keeps its dark object dark (10000/65535*255 = 39), not white; a half-black/half-white border is flagged as not plain. Limits: colour keying, not AI, so it needs a plain, even background (it says so and flags busy borders).",
    "problems": []
   },
   {
@@ -16099,6 +16931,38 @@
    "problems": []
   },
   {
+   "key": "windows/resume-formatter",
+   "name": "Resume Formatter",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 25,
+    "errors": 7,
+    "validate": 18,
+    "inputs": 14,
+    "outputs": 3,
+    "readme": 1355
+   },
+   "note": "Checked by hand: the sample (Ayesha Khan, 2 jobs, B.Com, 3 skills, Languages) renders on one A4 page (595x842 pt) and reads back from the PDF in the typed order; Helvetica width of 'Hi' at 10 pt = (722+222)/100 = 9.44 pt from the Adobe AFM; 12 jobs of 8 bullets break onto several Letter pages with 'page 1 of N' footers. Limits: one clean single-column template; built-in PDF fonts hold Western letters only, so Urdu text is refused with the line number (write the resume in English); no photo.",
+   "problems": []
+  },
+  {
    "key": "windows/report-card-generator",
    "name": "Report Card Generator",
    "platform": "windows",
@@ -16259,6 +17123,38 @@
    "problems": []
   },
   {
+   "key": "windows/scanned-page-cleaner",
+   "name": "Scanned Page Cleaner",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 25,
+    "errors": 4,
+    "validate": 8,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 1152
+   },
+   "note": "Checked by hand: a typed test page turned 3 degrees anticlockwise is found as -3.0 (and -1.5 as +1.5, 7 degrees capped by a 3 degree limit, a blank page as level); with a 45% camera shadow the cleaned black-and-white page has white paper at both edges, the 2x2 speck gone, and the first text line level again with a clean gap under it. Scanned PDFs: the picture on each page is cleaned and the pages come out as one PDF. Limits: pages upside down or sideways are not turned, no automatic crop of the scanner bed.",
+   "problems": []
+  },
+  {
    "key": "windows/document-template-filler",
    "name": "Document Template Filler",
    "platform": "windows",
@@ -16323,6 +17219,38 @@
    "problems": []
   },
   {
+   "key": "windows/table-extractor-from-pdf",
+   "name": "Table Extractor from PDF",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 18,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 987
+   },
+   "note": "Checked by hand: a two-page test PDF (sales table with '1,800.00' and '=SUM(C2:C3)', then a bank statement with empty Debit/Credit cells) gives exactly Item/Qty/Price rows, the formula cell saved as '=SUM... with an apostrophe, a blank row between tables and the empty cells kept in place; a fee schedule in plain layout text with one blank line inside gives 4 rows x 3 columns. Limits: text PDFs only (scans need OCR, which it says), a cell that wraps onto two lines becomes two rows, tables separated only by drawn lines with tiny gaps need 'Spaces between columns' lowered to 2.",
+   "problems": []
+  },
+  {
    "key": "windows/bulk-document-renamer",
    "name": "Bulk Document Renamer",
    "platform": "windows",
@@ -16352,6 +17280,230 @@
     "readme": 928
    },
    "note": "Checked by hand: scan0001.docx with title property 'Annual Budget 2025: Draft' -> 'Annual Budget 2025 - Draft.docx' (':' not allowed); Doc1.docx whose Heading 1 is 'Leave Application' -> 'Leave Application.docx' (heading beats first line); file.pdf titled 'Microsoft Word - rent agreement' -> 'rent agreement.pdf'; untitled.pdf -> first line 'Electricity Bill March'. a.txt and b.txt swap names safely; a file with no title keeps its name and nothing may take it; log + Undo restore. Limits: .docx, .pdf, .txt, .md only; scanned PDFs without text keep their names; titles are only as good as what is in the file.",
+   "problems": []
+  },
+  {
+   "key": "windows/system-info-viewer",
+   "name": "System Info Viewer",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 36,
+    "errors": 5,
+    "validate": 14,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 808
+   },
+   "note": "Checked by hand: 16,577,440 KB usable with 4,144,360 KB free = 12,433,080 KB used = exactly 75%; 2 x 8 GiB = 16.0 GB (17.2 GB in 1000-units); C: 25 of 500 GiB = 5% free is warned at 10%; boot 10 Dec 08:00 to 17 Dec 10:30 = 7 days 2 h 30 min; /Date(1700000000000)/ = 14 Nov 2023 22:13:20 UTC; 2419 MHz = 2.42 GHz. Read only, one PowerShell CIM query. Limits: RAM slot count is what the BIOS reports (sometimes wrong); GPU memory is not shown because Win32_VideoController caps it at 4 GB; the parsing is tested on Linux with sample output, the PowerShell call itself only runs on Windows.",
+   "problems": []
+  },
+  {
+   "key": "windows/startup-apps-manager",
+   "name": "Startup Apps Manager",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 25,
+    "errors": 2,
+    "validate": 13,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 780
+   },
+   "note": "Uses Task Manager's own StartupApproved values. Checked by hand: 1970-01-01 UTC is FILETIME 116444736000000000 = 0x019DB1DED53E8000, so disabling then writes 03 00 00 00 00 80 3E D5 DE B1 9D 01; first byte 02/06 = enabled, 03 = disabled; HKLM 32-bit items use StartupApproved\\Run32 and Startup-folder shortcuts use StartupFolder. Nothing is deleted, so every change is reversible here or in Task Manager. Leftover entries whose program file is gone are flagged. Limits: scheduled-task and service autostarts and Store apps' startup tasks are not covered (said in the app); shortcut targets are not resolved; all-users items need administrator rights.",
+   "problems": []
+  },
+  {
+   "key": "windows/installed-apps-lister",
+   "name": "Installed Apps Lister",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 29,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 939
+   },
+   "note": "Checked by hand: 7-Zip listed in both the 64-bit and 32-bit Uninstall lists shows once with the date 2023-09-15 taken from the second copy; EstimatedSize 5632 KB = 5.5 MB and 1,048,576 KB = 1.0 GB; KB5034441 security update and SystemComponent=1 entries hidden unless asked; sort by date gives Zoom (2025-01-20), Acrobat (2024-11-02), 7-Zip; Store publisher 'CN=Microsoft Corporation, O=Microsoft Corporation, ...' reads as Microsoft Corporation; a formula-like program name is written to CSV with a leading apostrophe; a second save to the same name makes 'programs (2).csv' and the first file is untouched. Limits: sizes and dates are whatever each installer wrote (often blank); Store apps show their package name (no friendly display name); registry reading is only exercised on Windows.",
+   "problems": []
+  },
+  {
+   "key": "windows/battery-health-report",
+   "name": "Battery Health Report",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 29,
+    "errors": 8,
+    "validate": 17,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 984
+   },
+   "note": "Checked by hand: 48,450 / 57,000 mWh = 85% health, 15% wear, Good at an 80% mark; 6 h when new x 0.85 = about 5.1 h now; history 56,000/57,000 = 98% (Jan 2024) to 85% (Dec 2026); a seller's HTML report with German grouping 50.000 / 32.000 mWh = 64% = Worn (Weak when the mark is 90%); 58,710/57,000 = 103% with a note that above 100% is normal for a new battery; relative-capacity batteries show 70% without mWh. Reads a fresh powercfg /batteryreport /xml (in a temporary folder) or a saved .xml/.html report, which helps check a second-hand laptop. Limits: the HTML capacity-history table is not read (only the XML history); powercfg itself only runs on Windows.",
+   "problems": []
+  },
+  {
+   "key": "windows/disk-health-check",
+   "name": "Disk Health Check",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 27,
+    "errors": 6,
+    "validate": 12,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 784
+   },
+   "note": "Checked by hand: a SATA disk whose Win32_DiskDrive status is 'Pred Fail', with OperationalStatus 5 (Predictive Failure) and 12 uncorrected read errors is 'Back up now' with each reason listed; an NVMe SSD at 41 C, 3% wear, 8,766 power-on hours (= 1.0 year) is Healthy; at 71 C and 85% wear with marks 70 C / 80% it is 'Keep an eye on it' and Healthy at 72 C / 90%; codes are read as numbers (HealthStatus 0 = Healthy, MediaType 4 = SSD, BusType 17 = NVMe) or names; a PC where Get-PhysicalDisk lists nothing still gets the SMART status. Honest limits, stated in the app: Windows exposes the overall SMART verdict and a few counters, not raw attributes like reallocated sectors; temperature, wear and errors need administrator rights; tested with sample output on Linux.",
+   "problems": []
+  },
+  {
+   "key": "windows/wifi-password-viewer",
+   "name": "Wi\u2011Fi Password Viewer",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 26,
+    "errors": 4,
+    "validate": 10,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 938
+   },
+   "note": "Checked by hand with English and German netsh output: the password line is found without reading its translated label (the one line key=clear adds), so 'Schl\u00fcsselinhalt : sehrGeheim2024!' is read on German Windows; WPA2 with password 03001234567 is flagged as phone-number-like; Open/None as no password; WPA2-Enterprise as username sign-in (no shared password); WEP and WPA/TKIP flagged; 'Lahore@2024' (11 chars) flagged as short; a hidden key (not administrator) says to run as administrator. Passwords are masked unless 'Show passwords' is ticked and go into a file only when the user picks one (new file, never replacing). Limits: Wi-Fi names with characters outside the console code page may not be readable through netsh; Group Policy profiles may not be listed.",
+   "problems": []
+  },
+  {
+   "key": "windows/wifi-analyzer",
+   "name": "Wi\u2011Fi Analyzer",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 25,
+    "errors": 6,
+    "validate": 11,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 868
+   },
+   "note": "Checked by hand: signal % to dBm uses Microsoft's linear scale (0% = -100, 100% = -50), so 88% = -56 dBm and 76% = -62 dBm; channel advice with other networks on ch1 60%, ch3 40%, ch11 30%: ch1 = 0.6 + 0.4 x 3/5 = 0.84, ch6 = 0.4 x 2/5 = 0.16, ch11 = 0.30 -> 6; with the user's own 88% network on ch6 counted it becomes 1.04 so 11 wins; 5 GHz picks 40 when 36 is taken; German netsh ('Kanal : 100', no Band line) gives 5 GHz from the channel. Handles hidden SSIDs and the Windows 11 location-permission message with steps. Limits: Windows rescans about once a minute and netsh cannot force a scan; 5 GHz advice counts the same 20 MHz channel only (wide channels overlap more); 6 GHz has no channel advice.",
    "problems": []
   },
   {
@@ -16387,6 +17539,38 @@
    "problems": []
   },
   {
+   "key": "windows/ip-address-info",
+   "name": "IP Address Info",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 39,
+    "errors": 9,
+    "validate": 20,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 924
+   },
+   "note": "Checked by hand: 192.168.1.105/24 -> mask 255.255.255.0, network 192.168.1.0/24, usable 192.168.1.1 - 192.168.1.254 (254); 172.16.5.4/20 -> 255.255.240.0, 172.16.0.1 - 172.16.15.254 (4094); /30, /31 (2, RFC 3021) and /32 (1); 169.254.x.x flagged as APIPA with what to do; 100.64/10 shown as carrier-grade NAT; main adapter picked by the lowest default-route metric. Public IP is looked up only when ticked and only at the address the user types (help suggests https://api.ipify.org); tested against a server on 127.0.0.1 started in the test (plain text, JSON, too-big page, non-IP reply, HTTP 500). Limits: cannot see the router's WAN address, so CGNAT is explained rather than detected.",
+   "problems": []
+  },
+  {
    "key": "windows/hosts-file-editor",
    "name": "Hosts File Editor",
    "platform": "windows",
@@ -16419,6 +17603,102 @@
    "problems": []
   },
   {
+   "key": "windows/dns-changer",
+   "name": "DNS Changer",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 7,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 4,
+    "validate": 19,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 876
+   },
+   "note": "Checked: Cloudflare with IPv6 on adapter 'wi-fi' (index 12) builds Set-DnsClientServerAddress -InterfaceIndex 12 -ServerAddresses @('1.1.1.1','1.0.0.1','2606:4700:4700::1111','2606:4700:4700::1001'); Clear-DnsClientCache, and Automatic builds -ResetServerAddresses. Only an integer and addresses parsed by ipaddress go into the script, which is passed with -EncodedCommand. Preset addresses are each provider's published resolvers (Cloudflare, Google, Quad9, OpenDNS, AdGuard). Shows whether DNS is fixed by you or automatic (registry NameServer). Limits: the confirmation lists adapters with PowerShell, so the window pauses 1-2 s; setting IPv4 and IPv6 in one call follows Microsoft's cmdlet but was not run on a real PC here; needs administrator rights (explained when refused).",
+   "problems": []
+  },
+  {
+   "key": "windows/process-monitor",
+   "name": "Process Monitor",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 30,
+    "errors": 10,
+    "validate": 21,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 995
+   },
+   "note": "Checked by hand: 4 logical CPUs sampled 2.0 s apart = 8 CPU-seconds; chrome 101.6 - 100.0 = 1.6 s = 20%, 0.8 s = 10%, Code 2.0 s = 25%, a process started during the sample 0.08 s = 1%, total 56%; 500 MiB of 16 GiB = 3.1% of RAM; grouping adds chrome to 30% and 800 MB. Ending a process: dry run is on by default; otherwise the app asks first, showing the process name and the exact taskkill command; Windows-critical processes (csrss, lsass, svchost...), PID 4 and the app itself are refused; Access denied explains administrator rights; a program that keeps running after a polite close is reported with the Force hint. tasklist CSV lookups tested with a German 'no tasks' message.",
+   "problems": []
+  },
+  {
+   "key": "windows/uptime-tracker",
+   "name": "Uptime Tracker",
+   "platform": "windows",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 7,
+    "edges": 7
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 24,
+    "errors": 2,
+    "validate": 9,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 704
+   },
+   "note": "Worked by hand in PKT (UTC+5) from a sample System log: 16 Dec on 09:00-13:00, asleep, woke 14:00 (Power-Troubleshooter WakeTime), shut down 23:30 = 13 h 30; 17 Dec on from 08:00 to now 12:00 = 4 h; 2-day total 17 h 30, average 8 h 45. A period across midnight is split between days. A run that ended in a crash is listed but not counted; a missing sleep event is closed at the wake event's SleepTime. Uptime/awake time come from GetTickCount64 and QueryUnbiasedInterruptTime. Limits: which events Windows logs around Fast Startup varies between PCs (the app explains that Shut down is a hibernate there); times use the PC's current UTC offset (no DST in Pakistan; elsewhere a DST change inside the window can shift times by an hour).",
+   "problems": []
+  },
+  {
    "key": "windows/shutdown-timer",
    "name": "Shutdown Timer",
    "platform": "windows",
@@ -16448,6 +17728,134 @@
     "readme": 1035
    },
    "note": "Checked by hand with 'now' fixed at Thu 17-Dec-2026 22:15: '90', '1:30', '90m', '1h 30m', '1 hour and 30 minutes' and '1.5h' all give 5,400 s and the command shutdown /s /t 5400 /c \"...\", described as 'Shut down this computer at 23:45 today (in 1 h 30 min)'; '11:30 pm' is 4,500 s away; '6 am' has passed so it is tomorrow 06:00, 27,900 s (7 h 45 min); '12 am' is midnight tonight; restart now with force gives shutdown /r /t 0 /f; cancel is shutdown /a (code 1116 = nothing scheduled is reported in words). Limits: Windows has no built-in sleep/hibernate timer, so those are timed by the app itself and the window must stay open (said in the result and the confirm question); hibernate needs hibernation turned on in Windows; a second shutdown while one is scheduled is refused with 'cancel it first' (code 1190); every start asks for confirmation; on other systems only the plan is shown.",
+   "problems": []
+  },
+  {
+   "key": "windows/keep-awake",
+   "name": "Keep Awake",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 7
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 1,
+    "validate": 9,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 817
+   },
+   "note": "Checked flags against Microsoft's constants: ES_CONTINUOUS|ES_SYSTEM_REQUIRED = 0x80000001, with the screen 0x80000003. 'Until 1:15 am' at 22:00 gives 01:15 tomorrow; 90 minutes at 10:00 ends 11:30; a time equal to now means tomorrow. Status shows time awake/left, power source and battery (GetSystemPowerStatus) and, as administrator, other programs keeping the PC awake from powercfg /requests ('None.' in any language is ignored). No power setting is changed, so nothing needs undoing. Limits: it works while the window is open (closing ends it, said on screen); the lid, power button and Start > Sleep still sleep the PC; not run on real Windows here.",
+   "problems": []
+  },
+  {
+   "key": "windows/driver-lister",
+   "name": "Driver Lister",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 28,
+    "errors": 6,
+    "validate": 12,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 775
+   },
+   "note": "Checked by hand against 17 Dec 2026: Realtek LAN 2023-08-15 = 1220 days = 3.3 years (OK); Intel HD 520 2016-10-28 (WMI date form) = 3702 days = 10.1 years (old); an unsigned Realtek Bluetooth driver 2019-03-01 = 7.8 years with Code 43 matched although the device ID case differs; a device with no driver shows Code 28; Code 45 (unplugged) and 22 (disabled) are shown but not counted as faults; Microsoft's 2006-06-21 placeholder date is never called old. Filters for problems, old, unsigned, search and hiding Microsoft drivers each checked. Limits: it reports, it does not update drivers; Win32_PnPSignedDriver can take tens of seconds.",
+   "problems": []
+  },
+  {
+   "key": "windows/event-log-viewer-errors",
+   "name": "Event Log Viewer (errors)",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 29,
+    "errors": 7,
+    "validate": 14,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 926
+   },
+   "note": "Checked by hand: in the 7 days before 17 Dec 06:00 UTC, 7 of 9 sample events count (a warning and a 1 Dec event left out): 1 critical, 6 errors; Kernel-Power 41 + EventLog 6008 = 2 unexpected shutdowns (explained with load-shedding/UPS advice); 05:30:05 UTC shows as 10:30 Pakistan time and '29 min ago'; DistributedCOM 10016 groups to 2 with Microsoft's 'safe to ignore'; 7-decimal timestamps read; events with no message text are labelled. The PowerShell query is built only from fixed log names and checked numbers, never from typed text (search is applied afterwards). Limits: the Security log is not read (needs administrator); explanations cover common event IDs only, other events show Windows' own message.",
+   "problems": []
+  },
+  {
+   "key": "windows/service-manager",
+   "name": "Service Manager",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 28,
+    "errors": 5,
+    "validate": 22,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 861
+   },
+   "note": "Checked by hand against Microsoft's sc.exe codes: 'STATE : 4 RUNNING' -> Running, 'START_TYPE : 2 AUTO_START (DELAYED)' -> Automatic (delayed start), start types map to sc config start= auto/delayed-auto/demand/disabled; Restart of Print Spooler typed by display name runs sc stop Spooler then sc start Spooler and reads the state back. Error codes 5, 1051, 1056, 1058, 1060, 1062 give plain advice (admin, dependants, disabled...). Core services (RpcSs, DcomLaunch, LSM...) are never stopped or disabled; Defender/Firewall/Update get a warning in the confirmation. Limits: the list uses PowerShell Get-CimInstance (1-3 s); pause/resume and dependency trees are not offered; not run on a real Windows PC in this environment (fake SCM in tests).",
    "problems": []
   },
   {
@@ -16640,6 +18048,38 @@
     "readme": 997
    },
    "note": "Checked by hand: \\b03\\d{2}-?\\d{7}\\b on 'Call 0300-1234567 or 03211234567.' finds 0300-1234567 at line 1 column 6 ('Call ' is 5 characters) and 03211234567 at column 22, plus line 3 column 7 = 3 matches on 2 lines; named group net=0300; \\g<net>-XXXXXXX gives 0321-XXXXXXX; i/m/s flags change 'Error ERROR error' from 1 to 3 matches, ^\\w+ on 'a\\nb' from 1 to 2, a.b on 'a\\nb' from 0 to 1; CRLF files do not hide $. Bad patterns report Python's reason and position; a replacement using \\3 with one group is refused before running. Honest limits: Python's regex flavour only; Python cannot stop a running regex, so a pattern with catastrophic backtracking on a big file can keep the window busy (files are capped at 20 MB); files are only read, the replacement is a preview.",
+   "problems": []
+  },
+  {
+   "key": "windows/port-killer",
+   "name": "Port Killer",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 29,
+    "errors": 2,
+    "validate": 9,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 826
+   },
+   "note": "Checked with a hand-written netstat -ano sample (English and German): for port 3000 only node.exe PID 8120, which LISTENS on 127.0.0.1:3000 and [::1]:3000, is picked; Teams using local port 3000 for an outgoing connection and Chrome talking TO a remote port 3000 are not. Listening is detected by remote port 0, so state words in any language do not matter. taskkill /PID n /F is shown in the confirmation, then the port is re-checked. System (PID 4), svchost, lsass and other core processes, and the app itself, are never stopped. Limits: a process run by a service may restart itself (the result says so); stopping another user's or an elevated process needs administrator rights.",
    "problems": []
   },
   {
@@ -16992,6 +18432,38 @@
     "readme": 1086
    },
    "note": "Checked: a 5-line Python snippet with tabs and a blank line comes back byte for byte; its language is guessed as Python and said to be a guess; a snippet starting '-- comment' / '=SUM(A1:A3)' is stored with a leading ' (Excel-safe) and shown exactly as typed; search 'csv' finds 1, language 'sql' finds 2, '#report sum' finds the SQL report; lines 5 + 3 + 2 = 10; replacing keeps the old tags when the Tags box is empty and shows 'version 2'; a .ps1 file with a BOM and CRLF is added as PowerShell with clean line ends; an .exe is refused as not text. Limits: 32,000 characters per snippet (an Excel cell holds 32,767, so the library stays safe to open in Excel); spaces at line ends are trimmed; no syntax colouring (the window shows plain text); the language guess is a few simple patterns.",
+   "problems": []
+  },
+  {
+   "key": "windows/markdown-editor",
+   "name": "Markdown Editor",
+   "platform": "windows",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 36,
+    "errors": 6,
+    "validate": 18,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1108
+   },
+   "note": "Checked against hand-written HTML: '# Hello *world*' -> <h1 id=\"hello-world\">Hello <em>world</em></h1>, nested lists, task items, an aligned pipe table, fenced code with &lt; escaped, setext headings and backslash escapes; <script> shows as text, javascript: and data: links are removed and listed; heading jumps and unclosed fences are reported with their line numbers. Honest limit (the framework is a form with a Run button): this is not a live editor; Preview writes a page that reloads itself every few seconds, so an open browser tab follows each Preview, and Save writes the box to the .md file (replacing only when ticked, with a .bak).",
    "problems": []
   },
   {
@@ -18051,6 +19523,70 @@
    "problems": []
   },
   {
+   "key": "windows/mind-map-maker",
+   "name": "Mind Map Maker",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 27,
+    "errors": 8,
+    "validate": 21,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1015
+   },
+   "note": "Checked by hand: the shop outline (4 branches holding 2, 2, 2 and 1 ideas, 7 in all) puts Stock and Money on the right (4 >= 3.5) and Shop and People on the left; no two of the 12 boxes overlap, a parent sits halfway between its first and last child, and 'R&D <shelves>' is escaped in the SVG. The .mm file opens again to the same outline. Limits: a form, not a drag-and-drop canvas: the map is edited as an indented outline (.txt) and redrawn; in the PNG, Urdu letters may not join (the SVG is right), which the result says.",
+   "problems": []
+  },
+  {
+   "key": "windows/password-manager-local",
+   "name": "Password Manager (local)",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 46,
+    "errors": 16,
+    "validate": 48,
+    "inputs": 16,
+    "outputs": 3,
+    "readme": 1659
+   },
+   "note": "Checked: the vault on disk holds no site, user name, password or master password (only scrypt N=2^17 salt, 12-byte nonce and AES-256-GCM data); a wrong master password or a changed header byte is refused; strength rules worked by hand ('password123' weak for a common password, 'abcdefghij' weak for one kind of character, 'Tr0ub4dor&3x!' strong at 13 characters with 4 kinds); reused passwords are listed against each other; generated passwords have every character kind and no O/0/I/l/1. Limits: no browser autofill or import; the GUI framework keeps no input values between runs, and password boxes are shown as dots; the Copy button copies a shown password to the clipboard, which the result warns about.",
+   "problems": []
+  },
+  {
    "key": "windows/password-generator-desktop",
    "name": "Password Generator (desktop)",
    "platform": "windows",
@@ -18179,6 +19715,70 @@
    "problems": []
   },
   {
+   "key": "windows/firewall-rule-helper",
+   "name": "Firewall Rule Helper",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 19,
+    "errors": 3,
+    "validate": 21,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 770
+   },
+   "note": "Checked: blocking C:\\Program Files\\Game Studio\\game.exe both ways creates two New-NetFirewallRule calls (Outbound and Inbound, -Action Block -Profile Any) in the group 'smallApps Firewall Rule Helper', reads them back, and Unblock removes only this app's rules for that program by rule name. The path goes into a PowerShell single-quoted string with ' and the typographic quotes \u2018 \u2019 \u201a \u201b doubled (PowerShell ends strings at all of them), and is sent with -EncodedCommand. svchost/lsass and other Windows parts are refused, Windows-folder programs get a warning, and the result warns when the firewall is off for a profile. 'One click' is: pick the .exe, press Go, confirm. Limits: Microsoft Store apps cannot be blocked by .exe and are refused with advice; already-open connections may continue until the program restarts (said on screen); needs administrator rights.",
+   "problems": []
+  },
+  {
+   "key": "windows/open-ports-viewer",
+   "name": "Open Ports Viewer",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 21,
+    "errors": 3,
+    "validate": 9,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 817
+   },
+   "note": "Checked with a hand-written netstat sample: TCP 135 on 0.0.0.0 and [::] counts once, 8 listening (protocol, port) pairs, 6 open to other devices after leaving out 127.0.0.1:5939 and [::1]:49669; 3389 is labelled Remote Desktop with service TermService and flagged, with 135 and 445, as worth checking. Port names follow IANA. A French sample with \u00c9TABLIE reads the same. Read only. Limits: it does not read firewall rules, so 'all networks' means reachable unless the firewall blocks it (said on screen); program paths are not shown, only names and services.",
+   "problems": []
+  },
+  {
    "key": "windows/2fa-code-generator-totp",
    "name": "2FA Code Generator (TOTP)",
    "platform": "windows",
@@ -18275,6 +19875,38 @@
    "problems": []
   },
   {
+   "key": "windows/wifi-device-scanner",
+   "name": "Wi\u2011Fi Device Scanner",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 33,
+    "errors": 5,
+    "validate": 23,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 1107
+   },
+   "note": "Checked with hand-written ipconfig /all (English and German) and arp -a samples: the PC 192.168.1.5/255.255.255.0 with router 192.168.1.1 gives 254 addresses 192.168.1.1-254; the phone at .20 that ignores ping is still found through the ARP table and flagged as a private random MAC (0xDA has the 0x02 bit); broadcast and multicast entries are dropped; 'Destination host unreachable' is not counted as a reply (TTL= only). Only private ranges are scanned, at most 1,024 addresses. The known-devices CSV marks known/NEW devices, is only appended to (old bytes unchanged), guards names against Excel formulas and is put back if it cannot be read after writing. Limits: maker names are not shown (the IEEE vendor list is not bundled); phones asleep may be missed; name lookup is opt-in because it asks the PC's DNS server, which may be outside the network.",
+   "problems": []
+  },
+  {
    "key": "windows/certificate-viewer",
    "name": "Certificate Viewer",
    "platform": "windows",
@@ -18304,6 +19936,38 @@
     "readme": 869
    },
    "note": "Checked by hand with certificates made in the test: valid until 1 Mar 2027 00:00 UTC seen on 17 Dec 2026 12:00 UTC leaves 14.5 + 31 + 28 = 73.5 days, shown as 73 days left; seen on 11 Mar 2027 12:00 it is 'expired 10 day(s) ago'; on 15 Feb it is 14 days and 'expires soon'. Wildcards follow RFC 6125 (*.example.pk covers www.example.pk but not a.b.example.pk, *.pk covers nothing, an IP must be listed as an IP). A two-certificate PEM chain lists the site certificate and its root with the right dates. Against a real TLS server on 127.0.0.1 with a self-signed certificate, the app reports NOT trusted with OpenSSL's reason, still shows the certificate, matches the IP, and shows TLS version and cipher; with that certificate as the trusted root the same fetch is trusted. Limits: no revocation (OCSP/CRL) check; the chain is what the server sends (Python 3.12 reads it through a private call, with the leaf alone as fallback); *.com.pk-style public-suffix wildcards are not caught; real sites could not be contacted here.",
+   "problems": []
+  },
+  {
+   "key": "windows/login-event-viewer",
+   "name": "Login Event Viewer",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 7
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 23,
+    "errors": 3,
+    "validate": 10,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 718
+   },
+   "note": "Checked with a hand-written Security log: Ayesha at the keyboard (two 4624 events a second apart, the elevated twin, shown once), unlock (type 7), bilal by Remote Desktop (type 10) from 192.168.1.20 / BILAL-LAPTOP = 3 sign-ins; SYSTEM, DWM-1 and DESKTOP-PK$ hidden; 7 failures with 0xC000006A = wrong password and 0xC0000234 = account locked out (Microsoft's 4625 codes); 6 failures for administrator from 203.0.113.9 raise the 'look into' warning. Without administrator rights it falls back to the System log's Winlogon 7001/7002 with SIDs turned into names by Windows, and says what is missing. Limits: Security-log details need 'Run as administrator'; only the newest 5,000 events are read (said when reached); lock/unlock events need an audit policy that is off by default.",
    "problems": []
   },
   {
@@ -18368,6 +20032,38 @@
     "readme": 1091
    },
    "note": "Checked the RFC 4648 vectors (foobar -> Zm9vYmFy, MZXW6YTBOI, 666f6f626172), eight 0xFF bytes by hand (Base64 //////////8=, Base32 7777777777776), 256 bits in Base64 = 44 characters and Base32 = 52; the Ed25519 pair from the RFC 8032 test-1 seed gives the RFC public key inside the ssh-ed25519 blob, and saved keys load back with cryptography's OpenSSH reader. Existing key files are never overwritten. Limits: SSH keys are saved without a passphrase (the note gives the ssh-keygen -p command to add one).",
+   "problems": []
+  },
+  {
+   "key": "windows/permission-auditor",
+   "name": "Permission Auditor",
+   "platform": "windows",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 23,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 904
+   },
+   "note": "Checked on icacls-format text: 'BUILTIN\\Users:(I)(OI)(CI)(RX)' = Read, inherited; '(RD,WD,AD)' = Write; '(IO)' entries do not apply to the item; a DENY of full control cancels the same group's allow; '*S-1-1-0' is Everyone in any language. A shop folder with 'Shared Docs' Everyone:(M), its file inheriting it, readme.txt Authenticated Users:(R), private.txt admins only and locked.txt 'Access is denied.' gives 3 shared, 2 changeable, 5 checked, 1 unreadable, and lists only where access is set (Shared Docs, readme) unless 'List every item' is ticked. Lines are matched to paths the app walked itself, so names with spaces split correctly. Limits: Windows only (icacls); localized group names beyond the default list must be added by the user; deny entries narrower than full/modify are not subtracted; no group membership expansion.",
    "problems": []
   },
   {
@@ -19587,6 +21283,38 @@
    "problems": []
   },
   {
+   "key": "android/step-counter",
+   "name": "Step Counter",
+   "platform": "android",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 26,
+    "errors": 6,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 595
+   },
+   "note": "Checked by hand: a 2 Hz bounce of 3 m/s\u00b2 for 10 s gives 20 steps at both 50 and 100 samples a second; a 20 Hz buzz (about 15% left after the 0.06 s smoothing, 0.45 < 1 m/s\u00b2) and a 0.8 m/s\u00b2 sway give none. 6000 steps x 0.70 m in 50 min = 4.20 km, 5.04 km/h, 11:54 per km, 120 steps a minute; ACSM walking VO2 = 0.1 x 84 + 3.5 = 11.9 mL/kg/min -> 208 kcal total, 147 above resting for 70 kg; running (200 m/min) uses 0.2 v + 3.5 -> 685 kcal. Honest limits: Android's own step sensor needs the ACTIVITY_RECOGNITION permission, which the shared manifest does not have, so steps are detected from the accelerometer only while the app is open and counting (screen kept on); the detector is tuned on simulated signals, not real walking data, and vehicle vibration near walking pace can add steps; calories are an estimate for level ground.",
+   "problems": []
+  },
+  {
    "key": "android/bmi-and-body-tracker",
    "name": "BMI & Body Tracker",
    "platform": "android",
@@ -19878,6 +21606,38 @@
    "key": "android/sleep-timer-and-log",
    "name": "Sleep Timer & Log",
    "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 22,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 623
+   },
+   "note": "Checked by hand: 23:30-07:15 = 7 h 45 min and 22:45-06:00 = 7 h 15 min average 7 h 30 min, 30 min short of 8 h; waking at 07:00 means bed by 22:45 (8 h + 15 min to fall asleep); bedtimes 45 min apart. Default week averages 426 min = 7 h 6 min. Limit: the app cannot run a timer or alarm, so the 'timer' part is the honest closest version, a bed-by time worked back from the wake time.",
+   "problems": []
+  },
+  {
+   "key": "android/meditation-timer",
+   "name": "Meditation Timer",
+   "platform": "android",
    "score": 93,
    "passed": true,
    "auto": {
@@ -19895,15 +21655,47 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 13,
+    "tests": 5,
+    "asserts": 30,
     "errors": 4,
-    "validate": 6,
-    "inputs": 3,
-    "outputs": 7,
-    "readme": 623
+    "validate": 11,
+    "inputs": 7,
+    "outputs": 11,
+    "readme": 614
    },
-   "note": "Checked nights 430+375+455+350+520 = 2,130/5 = 426 min = 7h6m and bed-by 06:45 - 7.5h - 15m = 23:00. Fixed 'x h 60 min' rounding and same bed/wake time now refused.",
+   "note": "Checked by hand: 15 s settling in + 20 min with bells every 5 min -> start 0:15, interval bells 5:15, 10:15, 15:15, end 20:15 (the 20-minute interval bell is the end bell, not doubled); a late tick still rings a bell exactly once (due() window test). Log: 60 min on 4 of the last 7 days, 3 days in a row at a 10-minute goal. Stopping early saves whole minutes sat (2 min 5 s -> 2). Limits: the 'bells' are soft beeps from ToneGenerator, not recorded bell sounds; nothing runs in the background, so leaving the app pauses the sit.",
+   "problems": []
+  },
+  {
+   "key": "android/breathing-coach",
+   "name": "Breathing Coach",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 4,
+    "validate": 3,
+    "inputs": 6,
+    "outputs": 7,
+    "readme": 602
+   },
+   "note": "Checked by hand: box 4-4-4-4 = 16 s, 3.75 -> 3.8 breaths a minute, 3 minutes = 11 breaths = 2 min 56 s; 4-7-8 = 19 s, 9 breaths in 3 min = 2 min 51 s with 36 s in, 63 s holding, 72 s out; 5.5-5.5 = 16 breaths. momentAt checked at several times (e.g. 15 s into 4-7-8 is breathing out, 4 s left, circle half full). Live part: a growing and shrinking circle drawn on a Canvas, step and seconds, breath count, optional soft beep. Limits: no medical claims; a safety line says to stop if dizzy. The circle runs only while the app is open.",
    "problems": []
   },
   {
@@ -19939,10 +21731,10 @@
    "problems": []
   },
   {
-   "key": "android/running-pace-calculator",
-   "name": "Running Pace Calculator",
+   "key": "android/eye-exercise-reminder",
+   "name": "Eye Exercise Reminder",
    "platform": "android",
-   "score": 95,
+   "score": 91,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -19953,21 +21745,53 @@
     "docs": 5
    },
    "review": {
-    "useful": 9,
-    "complete": 9,
+    "useful": 7,
+    "complete": 7,
     "correct": 9,
     "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 15,
-    "errors": 4,
-    "validate": 7,
+    "tests": 5,
+    "asserts": 26,
+    "errors": 5,
+    "validate": 8,
+    "inputs": 7,
+    "outputs": 7,
+    "readme": 625
+   },
+   "note": "Checked by hand: 09:00-17:00 every 20 min = 24 steps, the one at 17:00 is the end of work -> 23 breaks (09:20 to 16:40), 23 x 20 s = 7 min 40 s; 20 ft = 6.1 m; night shift 22:00-06:00 every 30 min -> 15 breaks, last 05:30 next day. Live timer: 20 minutes of work, beep, 20-second look-away countdown, beep, saves the break, repeats; 'Break now' jumps to a break. Honest limit (in the app's note): with no notification or alarm permission it cannot remind you in the background, so it works when left open on the desk while you use a computer or read; the screen stays on while it runs.",
+   "problems": []
+  },
+  {
+   "key": "android/running-pace-calculator",
+   "name": "Running Pace Calculator",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 25,
+    "errors": 7,
+    "validate": 8,
     "inputs": 4,
     "outputs": 12,
     "readme": 639
    },
-   "note": "Checked 10 km in 55:00 = 5:30/km, 8:51/mile, 10.91 km/h; Riegel 5K 3300*0.5^1.06 = 26:23, half 21.0975 km at 5:00 = 1:45:29. Huge time values crashed with an overflow; now a friendly error.",
+   "note": "Checked by hand: half marathon 21.0975 km in 1:52:30 = 6,750 s -> 319.9 s = 5:20 a km, x 1.609344 = 514.9 s = 8:35 a mile, 11.25 km/h; Riegel 10K = 6,750 x (10/21.0975)^1.06 = 3,059 s = 50:59. Default 10 km in 55:00 = 5:30/km, 8:51/mile. Limits: race predictions are Riegel's formula and only a rough guide, now said in a note.",
    "problems": []
   },
   {
@@ -20224,6 +22048,38 @@
     "readme": 612
    },
    "note": "Checked 10 kg at 0.5 kg/week = 20 weeks = 21 May from 1 Jan, 550 kcal/day (7,700 kcal/kg); 10.3 kg -> 145 days -> 26 May. No bugs found; tests strengthened.",
+   "problems": []
+  },
+  {
+   "key": "android/push-up-counter",
+   "name": "Push-up Counter",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 35,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 3,
+    "outputs": 10,
+    "readme": 613
+   },
+   "note": "Checked by hand: rep counter counts near-then-far once, ignores a second rep 200 ms after the last (bounce) and a 50 ms near spell (glitch); near = under half the sensor range, at most 3 cm. Default log: totals 37, 45, 50, 53, 58, 45; last 7 days 251; streak 14-17 Dec = 4 days (13 Dec missed); today 45 of 60, 15 to go (75%); best set 25, best day 58; average 288/6 = 48.0. Save set adds to today's line. Limits: proximity sensors differ (some only see 1-5 cm), so there is a +1 button; counting keeps the screen on only while 'Start counting' is on and stops when the app leaves the screen; not tried on a real phone in this environment.",
    "problems": []
   },
   {
@@ -20646,7 +22502,7 @@
    "key": "android/savings-goals",
    "name": "Savings Goals",
    "platform": "android",
-   "score": 92,
+   "score": 91,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -20657,21 +22513,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 9,
+    "useful": 8,
     "complete": 8,
     "correct": 9,
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 15,
-    "errors": 3,
+    "tests": 6,
+    "asserts": 22,
+    "errors": 4,
     "validate": 6,
     "inputs": 2,
     "outputs": 6,
     "readme": 586
    },
-   "note": "Checked saved 210,000, needed 690,000; bike 120,000 over 365/30.4375 = 11.99 months = 10,007/month. Added months-left column and amount caps.",
+   "note": "Checked by hand on 1 Dec 2026: Bike 120,000 by 1 Dec 2027 = 365 days = 11.99 months -> 10,007 a month. Phone 99,600 of 100,000 by 1 Mar 2027 = 90 days = 2.96 months -> 400 / 2.96 = 135 a month and 99% done. Fees due today with 20,000 left -> 20,000 now. Lakh amounts like 25,00,000 read whole. Limit: months are 30.4375 days, so per-month figures are averages.",
    "problems": []
   },
   {
@@ -20742,7 +22598,7 @@
    "key": "android/split-bills",
    "name": "Split Bills",
    "platform": "android",
-   "score": 93,
+   "score": 92,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -20755,19 +22611,19 @@
    "review": {
     "useful": 9,
     "complete": 8,
-    "correct": 10,
+    "correct": 9,
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 12,
-    "errors": 3,
+    "tests": 6,
+    "asserts": 20,
+    "errors": 4,
     "validate": 5,
     "inputs": 2,
     "outputs": 6,
     "readme": 576
    },
-   "note": "Checked nets Ali +1,600, Sara -500, Usman -1,100 by hand -> Usman pays Ali 1,100, Sara pays Ali 500; thirds of 100 sum to 66.67. Added biggest payer line and amount cap.",
+   "note": "Checked by hand: Hira paid 2,400 for 4 (600 each), Omar paid 600 for Hira and Omar (300 each): Hira +1,500, Omar -300, Zain -600, Bina -600, three transfers to Hira totalling 1,500. Default nets Ali +1,600, Sara -500, Usman -1,100. Splitting the people list and the 'shared by' list on commas is right (names, not amounts); the amount itself keeps grouping like 1,500.",
    "problems": []
   },
   {
@@ -20786,20 +22642,20 @@
    },
    "review": {
     "useful": 9,
-    "complete": 9,
+    "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 18,
-    "errors": 3,
-    "validate": 6,
+    "tests": 8,
+    "asserts": 27,
+    "errors": 6,
+    "validate": 9,
     "inputs": 2,
-    "outputs": 9,
+    "outputs": 10,
     "readme": 630
    },
-   "note": "Checked 180/400 g = 450/kg, 420/1 kg = 420/kg, 520/1,200 g = 433.33/kg, best saves 6.7%. Packs in different units couldn't be compared; sizes now accept their own unit (1.5kg vs 500g -> 300 vs 320 per kg).",
+   "note": "Checked by hand: atta 10 kg for 1,150 = 115/kg vs 5 kg for 600 = 120/kg; big bag saves 1 - 115/120 = 4%, small costs +4%. Eggs: 30 for 990 = 33 each beats 12 for 420 = 35. Default packs 450, 420 and 433.33 a kg. Limit: g and ml are treated alike (the unit is labelled g / ml).",
    "problems": []
   },
   {
@@ -20983,15 +22839,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 12,
-    "errors": 3,
-    "validate": 4,
+    "tests": 6,
+    "asserts": 20,
+    "errors": 5,
+    "validate": 5,
     "inputs": 3,
     "outputs": 8,
     "readme": 596
    },
-   "note": "Checked gross 130,000, deductions 4,500 + 8% of 80,000 + 400 = 11,300, net 118,700 (91.3%). No bugs; amount caps and tests added. Tax is typed from the payslip by design.",
+   "note": "Checked by hand: basic 60,000; house rent 45% = 27,000; utilities 10% = 6,000; gross 93,000; provident fund 8.33% = 4,998 plus tax 2,500 = 7,498; net 85,502. Default 130,000 gross, 11,300 deductions, 118,700 net. A name with a number ('Tax 2025 2,500') keeps the last number as the amount. Limits: it adds up what the user enters; income tax is an input taken from the payslip, not computed from slabs (the note says so), which honestly fits 'net pay from gross'.",
    "problems": []
   },
   {
@@ -21303,15 +23159,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 15,
-    "errors": 3,
-    "validate": 7,
+    "tests": 6,
+    "asserts": 24,
+    "errors": 6,
+    "validate": 9,
     "inputs": 5,
     "outputs": 7,
     "readme": 574
    },
-   "note": "Checked 6 x 45,000 = 270,000 due, 220,000 paid, 50,000 due; 10% rise from the anniversary gives 49,500. Payments dated before the start month were counted in 'Total paid' but not the balance; fixed. Added total due and a 50-year limit.",
+   "note": "Checked by hand to Dec 2026: Jul-Dec = 6 x 45,000 = 270,000 due; paid 4 x 45,000 + 40,000 = 220,000; 50,000 still due; Oct row 45,000 due, 40,000 paid, running balance 5,000. A 10% rise from Jul 2027 makes it 49,500. Grouped amounts like 1,80,000 and '2026-08, 45,000' read whole (Rows.words).",
    "problems": []
   },
   {
@@ -21382,7 +23238,7 @@
    "key": "android/recurring-deposit-calculator",
    "name": "Recurring Deposit Calculator",
    "platform": "android",
-   "score": 94,
+   "score": 92,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -21393,21 +23249,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 8,
+    "useful": 7,
     "complete": 8,
-    "correct": 10,
+    "correct": 9,
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 13,
-    "errors": 3,
+    "tests": 7,
+    "asserts": 23,
+    "errors": 6,
     "validate": 3,
     "inputs": 3,
     "outputs": 7,
     "readme": 649
    },
-   "note": "Checked 10,000/month at 10% for 24 months against the bank closed form P((1+i)^n-1)/(1-(1+i)^(-1/3)): 266,439.55. Had no bad-input test and no schedule; added a year-by-year value table and caps.",
+   "note": "Checked by hand: 5,000 a month at 8% (2% a quarter) for 12 months = 5,000 x sum of 1.02^(k/3) for k = 1..12 = 5,000 x 12.5293 = 62,646.63; interest 2,646.63 = 4.2% of maturity. Default 10,000 at 10% for 24 months = 266,439.55, matching the standard closed form P((1+i)^n - 1)/(1 - (1+i)^(-1/3)). Limits: assumes quarterly compounding (the common bank convention, stated in the note) and no tax; RD schemes in Pakistan may compound differently, so the rate and terms are the user's to check.",
    "problems": []
   },
   {
@@ -21696,6 +23552,38 @@
     "readme": 588
    },
    "note": "Checked for 16 Dec 2026: Fajr marked 1-15 Dec with one miss on 4 Dec -> streak 11, best 11, 14/15 = 93%, today still to mark; Walk YY-YN then 6 Y -> streak 6, 9/10 = 90% (rest day not counted); No sugar last marked 12 Dec -> 3 unmarked days end the streak, best 6, 10/12 = 83% flagged below 85%. Marks past today, future start dates and letters other than Y, N, - are refused. Limit: you add one letter a day by hand; there is no tap-to-tick button.",
+   "problems": []
+  },
+  {
+   "key": "android/pomodoro-focus",
+   "name": "Pomodoro Focus",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 34,
+    "errors": 5,
+    "validate": 12,
+    "inputs": 8,
+    "outputs": 9,
+    "readme": 590
+   },
+   "note": "Checked by hand: sample log 150+200+200+225 = 775 min = 12 h 55 min over 27 sessions, 775/7 = 110.7 -> about 1 h 51 min a day; goal 8 met on 16 Dec only -> 1 day in a row; a 25/5/15 round of 4 = 100+15+15 = 2 h 10 min; long break after the 4th and 8th focus. Live timer: Start/Pause/Resume, Skip, Stop, beeps at the end of each part, saves each finished focus session to the stats with the 'Working on' text. Limits: no background running or notifications (no permission); the timer pauses when you leave the app, and keeps going through a screen rotation.",
    "problems": []
   },
   {
@@ -22071,15 +23959,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 12,
-    "errors": 3,
+    "tests": 5,
+    "asserts": 19,
+    "errors": 4,
     "validate": 6,
     "inputs": 5,
     "outputs": 7,
     "readme": 593
    },
-   "note": "Checked 6-day rotation from 1 Dec: 16 Dec = position 3 = Night, 1 Jan = position 1 = Day, next off 17 Dec; dates before the start wrap correctly. Had no bad-input test; added.",
+   "note": "Checked by hand: 4 on, 4 off from 1 Dec 2026 -> 7 Dec is Rest (index 6), 9 Dec Day again, 1 Jan 2027 is 31 days on = 31 mod 8 = 7 = Rest; six days from 7 Dec = 4 Day, 2 Rest. Default 2-2-2 rotation: 16 Dec Night, 1 Jan Day, next off Thu 17 Dec. Splitting the rotation on commas is right here (shift names, not amounts).",
    "problems": []
   },
   {
@@ -22118,7 +24006,7 @@
    "key": "android/reading-tracker",
    "name": "Reading Tracker",
    "platform": "android",
-   "score": 92,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -22129,21 +24017,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 7,
+    "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 12,
-    "errors": 3,
-    "validate": 7,
+    "tests": 6,
+    "asserts": 21,
+    "errors": 6,
+    "validate": 10,
     "inputs": 6,
     "outputs": 7,
     "readme": 602
    },
-   "note": "Checked 150 pages in 16 days = 9.4/day, 170 left -> 19 days -> 4 Jan 2027, 12 pages/day to finish by 31 Dec. 'date: pages' lines accepted any text as the date; now validated.",
+   "note": "Checked by hand on 16 Dec 2026: 20+35+40+25+30 = 150 of 320 pages in the 16 days since 1 Dec = 9.375 -> 9.4 a day; 170 left / 9.375 = 18.1 -> 19 days -> Monday 4 Jan 2027; to finish by 31 Dec, 170 over the 15 days after today = 12 a day. Today's reading is taken as already logged, so 'finish by today' means all the pages today. Limit: pace counts idle days, which the note now says.",
    "problems": []
   },
   {
@@ -22563,6 +24451,38 @@
    "problems": []
   },
   {
+   "key": "android/qr-code-maker",
+   "name": "QR Code Maker",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 583
+   },
+   "note": "Checked against references: Reed-Solomon output matches the ISO/IEC 18004 '01234567' 1-M example (165, 36, 212, ...) and the thonky.com 'HELLO WORLD' 1-M example (196, 35, 39, ...); format bits match the standard table (L0 111011111000100, H0 001011010001001); version bits v7 000111110010010100; byte capacities 17/14/11/7 for version 1, 213 for 10-M, 2953 for 40-L; data modules left after the fixed patterns equal the formula for all 40 versions. During development an independently written decoder read back codes of versions 1 to 40 (format info, Reed-Solomon syndromes, data) without error. 'https://www.pbs.gov.pk' (22 bytes) is version 2-M, 25 x 25. Payloads: tel:, SMSTO:, mailto:?subject= (URL-encoded), vCard 3.0 with escaping. Honest limit: 'to share' is done by showing the code on screen or a screenshot; without a file provider in the shared manifest the app shares the text, not the picture.",
+   "problems": []
+  },
+  {
    "key": "android/unit-converter",
    "name": "Unit Converter",
    "platform": "android",
@@ -22592,6 +24512,134 @@
     "readme": 594
    },
    "note": "Checked mile = 1.609344 km, maund = 40 seer, seer = 80 tola, kanal = 20 marla (225 sq ft), KiB = 1,024 B. Temperature was missing entirely; added C/F/K with absolute-zero check (100 C = 212 F, -40 F = -40 C). Tiny results rounded to 0; now shown with 4 significant digits.",
+   "problems": []
+  },
+  {
+   "key": "android/compass",
+   "name": "Compass",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 39,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 6,
+    "outputs": 5,
+    "readme": 559
+   },
+   "note": "Checked by hand: the heading maths (Android's getRotationMatrix/getOrientation, east = field x gravity) gives 0/90/180/270\u00b0 for a flat phone with a 20 \u00b5T north, 40 \u00b5T down field pointing N/E/S/W, and still 0\u00b0 with the top raised 30\u00b0 (field y = 20 cos30 - 40 sin30 = -2.679). Great circle: equator 0\u00b0E to 90\u00b0E is due east and pi/2 x 6371 = 10,007.5 km; Lahore to the Kaaba 260.4\u00b0 W, 3,598 km (published Qibla for Lahore about 260\u00b0). Angle wrap: 359\u00b0 and 1\u00b0 smooth to 0\u00b0, not 180\u00b0. Limits: a phone compass is only as good as its magnetometer, so it must be held flat and away from metal/magnetic covers (the app warns when the field is outside Earth's 25-65 \u00b5T); declination is typed by the user (no location permission, so no GPS and no automatic declination); the heading assumes the phone is roughly flat.",
+   "problems": []
+  },
+  {
+   "key": "android/spirit-level",
+   "name": "Spirit Level",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 43,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 3,
+    "outputs": 6,
+    "readme": 581
+   },
+   "note": "Checked by hand: reading (9.81 sin10, 0, 9.81 cos10) is 'Left side low by 10.0\u00b0'; standing upright turned 2\u00b0 clockwise (-0.342, 9.804, 0) is 'Right end low by 2.0\u00b0'; two-way calibration offset (1.2 + -0.8)/2 = 0.2\u00b0. Slope converter: 2% over 3 m = 1.15\u00b0, 1 in 50, 20 mm/m, 6.0 cm rise, 3.001 m along the slope; 1 in 12 = 4.76\u00b0 = 8.33%; 45\u00b0 = 100% = 1 in 1. Limits: phone accelerometers are good to roughly 0.1-0.5\u00b0, so the note says to calibrate (turn-180\u00b0 method, which also cancels a camera bump) and to check important work with a real level; not tried on a real phone in this environment.",
+   "problems": []
+  },
+  {
+   "key": "android/ruler",
+   "name": "Ruler",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 33,
+    "errors": 4,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 553
+   },
+   "note": "Checked by hand: 100 cm = 1000/25.4 = 39.370 in; x16 = 629.92 -> 630 sixteenths = 39 3/8 in = 3 ft 3 3/8 in; 1.094 yd. 1 gaz = 36 in = 91.44 cm = 3 ft. 5.4 cm = 2 1/8 in to the nearest 1/32. Screen ticks: at 10 px/mm one inch is 254 px with 17 sixteenth ticks, the 16th labelled 1. Limits: the on-screen scale uses the pixel density the phone reports (ydpi, falling back to the density class when implausible), which is sometimes a little off, so the app has a CNIC/bank-card check (ISO/IEC 7810 ID-1, 85.60 mm) and 0.25% Shorter/Longer steps; the ruler is only as long as the screen.",
+   "problems": []
+  },
+  {
+   "key": "android/protractor",
+   "name": "Protractor",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 31,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 5,
+    "readme": 570
+   },
+   "note": "Checked by hand: on-screen arms from vertex (100,100): right = 0\u00b0, up = 90\u00b0, (150,50) = 45\u00b0; between 350\u00b0 and 10\u00b0 is 20\u00b0. Phone-edge mode: gravity (9.81 cos30, 9.81 sin30, 0) reads 30\u00b0. Corner check (law of cosines): 3-4-5 is 90.00\u00b0 with other angles 36.87\u00b0 and 53.13\u00b0; 1.2, 1.6, 2.05 gives cos C = -0.2025/3.84, 93.02\u00b0 (3.02\u00b0 wider than square, diagonal 0.05 longer than the 2.0 for 90\u00b0); 3, 4, 4.9 is 87.64\u00b0. Limits: the on-screen protractor only fits objects smaller than the screen; for bigger angles the phone-edge mode or the tape-measure corner check is the honest tool.",
    "problems": []
   },
   {
@@ -22755,6 +24803,70 @@
    "problems": []
   },
   {
+   "key": "android/battery-info",
+   "name": "Battery Info",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 40,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 3,
+    "outputs": 10,
+    "readme": 585
+   },
+   "note": "Checked by hand: readings 08:00 100, 10:30 86, 13:15 70, 16:40 52 -> 48% in 8 h 40 min = 5.5% an hour; to 20%: 32/5.538 = 5 h 47 min; to empty 9 h 23 min; a full charge 18 h 3 min; 5.538% of 5000 mAh = 277 mA. Per stretch 5.6, 5.8, 5.3% an hour. Charging 30 -> 75% in 1.5 h = 30% an hour, and 01:00 after 23:30 is read as the next day. Android codes: health 2 Good, 3 Overheating; status 2 Charging, 5 Full; plugged 2 USB. Limits: Android gives apps no battery capacity or wear figure, so 'health' is the status Android reports (Good/Overheating/Dead...), plus temperature and voltage; the live card polls the sticky battery broadcast every 5 s only while open; the current is an estimate from percent and typed capacity; temperature bands are rough guidance (cells are usually charged between 0 and 45 \u00b0C).",
+   "problems": []
+  },
+  {
+   "key": "android/device-info",
+   "name": "Device Info",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 28,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 5,
+    "outputs": 5,
+    "readme": 577
+   },
+   "note": "Checked by hand: 23.5 GB free minus 5 GB kept = 18,500 MB: 18,500/3 = 6,166 photos, 18,500/130 = 142.3 min = 2 h 22 min of video; 104.5 of 128 GB used = 82%. 6 of 64 GB free is under 10%. API 34 = Android 14, API 26 = 8.0 Oreo (Android API levels table). A 1080 x 2400 px screen at 400 dpi is sqrt(2.7\u00b2 + 6\u00b2) = 6.58 in. Limits: storage read with StatFs is the space for apps and files (less than the size on the box, as the note says); photo and video sizes are labelled examples to check against the user's own files; the screen size is of the usable area the phone reports.",
+   "problems": []
+  },
+  {
    "key": "android/storage-cleaner-guide",
    "name": "Storage Cleaner Guide",
    "platform": "android",
@@ -22784,6 +24896,38 @@
     "readme": 623
    },
    "note": "Checked defaults by hand: 64 GB phone, 2.5 GB free, want 10 GB -> need 7.5 GB; deletable 6.2 (WhatsApp videos) + 2.8 (20% of 14 GB camera) + 1.8 + 1.05 + 0.85 = 12.7 GB; biggest first: delete WhatsApp videos 6.2 GB then 1.3 GB of camera files -> 10 GB free = 15.6%; wanting 20 GB is short by 4.8 GB. 1500 MB = 1.5 GB (decimal units as Android shows). Items adding to more than the used space are refused as probably counted twice. Limits: the app cannot scan files (no storage access in the framework), so the user types the sizes from Settings > Storage or the Files app; tips name where to look (WhatsApp Manage storage, Files > Downloads, Clear cache).",
+   "problems": []
+  },
+  {
+   "key": "android/wifi-qr-share",
+   "name": "Wi\u2011Fi QR Share",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 22,
+    "errors": 8,
+    "validate": 10,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 578
+   },
+   "note": "Checked by hand: 'WIFI:T:WPA;S:Home WiFi;P:khan2026!;;' is 36 bytes -> version 3-M (2-M holds 26, 3-M 42), 29 x 29; ; , : \\ and \" are escaped with a backslash; open network 'WIFI:T:nopass;S:Cafe;H:true;;'; WPA needs 8-63 printable ASCII or 64 hex digits, WEP 5/13 characters or 10/26 hex; SSID at most 32 bytes (12 Urdu letters = 24 bytes OK, 17 = 34 refused). The password is hidden in the result text and Copy result. Same QR encoder and reference tests as QR Code Maker. Limits: WPA3-only uses T:SAE, which some older scanners do not know (the note says to pick WPA/WPA2 on mixed routers); the password is saved on the phone like any form value.",
    "problems": []
   },
   {
@@ -22883,6 +25027,38 @@
    "problems": []
   },
   {
+   "key": "android/altimeter",
+   "name": "Altimeter",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 21,
+    "errors": 6,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 5,
+    "readme": 571
+   },
+   "note": "Checked by hand with the ISA formula h = 44330.8 (1 - (p/p0)^0.190263): 950 hPa at 1013.25 is 540 m (1,773 ft); 900 hPa is 989 m; 950 -> 940 hPa is up 88 m; known 540 m at 950 hPa gives QNH 1013.2 hPa. Boiling point (Antoine, water): 100.0 \u00b0C at 1013.25 hPa, 98.2 \u00b0C at 950, about 71.9 \u00b0C at Everest's 337 hPa. Honest limits: the tagline says GPS, but the shared manifest has no location permission, so there is no GPS; the live part uses the pressure sensor (many budget phones have none, and then only the calculator works), and a GPS or map altitude can be typed in to work out today's sea-level pressure instead. Weather moves pressure altitude by tens of metres, as the note says.",
+   "problems": []
+  },
+  {
    "key": "android/world-clock-mobile",
    "name": "World Clock (mobile)",
    "platform": "android",
@@ -22915,6 +25091,70 @@
    "problems": []
   },
   {
+   "key": "android/metronome",
+   "name": "Metronome",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 35,
+    "errors": 4,
+    "validate": 3,
+    "inputs": 5,
+    "outputs": 21,
+    "readme": 562
+   },
+   "note": "Checked by hand: 120 BPM -> 500 ms a beat, 4/4 bar 2 s, 32 bars 1:04; delay table quarter 500 / dotted 750 / triplet 333.3, 32nd dotted 93.75 -> 93.8; 6/8 counted in eighths makes a quarter 1000 ms; 100 BPM x 128 beats = 76.8 s -> 1:17. Tap tempo: taps 500 ms apart = 120 BPM, a pause over 2 s starts again, only the last 8 taps count. Live part: BPM -5/-1/+1/+5, beats a bar, tap tempo, accented first beat, beat dots; clicks are scheduled from a fixed anchor so they do not drift, and a tempo change keeps the beat. Limits: clicks come from ToneGenerator and can wobble by a few ms; the live metronome plays beats only (the subdivision choice is for the spacing table); tempo names are rough ranges.",
+   "problems": []
+  },
+  {
+   "key": "android/counter-tally",
+   "name": "Counter (Tally)",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 33,
+    "errors": 6,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 586
+   },
+   "note": "Checked by hand: Gate A 120+64 = 184, Gate B 95, Gate C 41 -> 320 of a 400 target = 80 to go (80%), shares 57.5% / 29.7% / 12.8%; with a saved 'Gate D, 30' at Rs 500 -> 350, Rs 175,000, 117% of a 300 target. Pace: 30 counts in 2 minutes = 15 a minute. Live part: big +1 button, -1, Save (puts 'name, count' into the sheet), hold-to-clear, optional volume-key counting. Limits: one running counter at a time (saved counts make the list); the live count joins the sheet only when you press Save.",
+   "problems": []
+  },
+  {
    "key": "android/tasbeeh-counter",
    "name": "Tasbeeh Counter",
    "platform": "android",
@@ -22944,6 +25184,70 @@
     "readme": 598
    },
    "note": "Re-audit, checked by hand: 45 counted in Tasbeeh-e-Fatimah = 33 SubhanAllah done + 12 of 33 Alhamdulillah (21 to go), 45% of 100; 45 on a 33-bead tasbih = 1 round + 12 beads, 100 = 3 rounds + 1; today Istighfar 100 (done, 3 days in a row), Durood 33 of 100 (67 left), all-targets streak 2 days; last 7 days 300 + 300 + 133 = 733. 107 counted shows complete (+7 extra). Limits: the screen cannot count taps, so the user types the count from beads or a hand counter (stated in the note).",
+   "problems": []
+  },
+  {
+   "key": "android/night-light",
+   "name": "Night Light",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 5,
+    "validate": 8,
+    "inputs": 7,
+    "outputs": 8,
+    "readme": 566
+   },
+   "note": "Colour from Tanner Helland's blackbody fit, worked by hand: 2,700 K -> 255, 167, 87 (#FFA757); 1,900 K -> 255, 132, 0; 2,200 K -> 255, 146, 39; 6,500 K -> 255, 254, 250; 10,000 K red 202. 30 min from 22:00 -> 22:30; battery 80% at 5%/h -> 77.5% after, 16 h in all; 10% lasts only 2 h, so it says the battery runs out first. Live part: full-screen colour at the chosen window brightness, keeps the screen on only for the chosen minutes, then restores brightness so the phone can sleep; tap or Back turns it off. Limits: works only while the app is open; very low brightness is limited by each phone's minimum; battery use per hour is an example input, not a measured figure.",
+   "problems": []
+  },
+  {
+   "key": "android/whiteboard",
+   "name": "Whiteboard",
+   "platform": "android",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 28,
+    "errors": 6,
+    "validate": 11,
+    "inputs": 4,
+    "outputs": 12,
+    "readme": 566
+   },
+   "note": "Checked by hand on the sample notes: 4 tasks, 1 done, 2 plain points, 36 words; per person Sara 1 open 1 done, Usman 1 open, Bilal 1 open; share text in numbered, bullet and plain styles. Drawing maths tested: Ramer-Douglas-Peucker keeps the corner of an L (distance 20/sqrt 2 = 14.1) and drops a 1-unit wobble; smoothing midpoints; save/load round trip and damaged saves refused. Live part: finger drawing in 4 colours and an eraser, thin/thick, undo, hold-to-clear, saved on the phone, Share notes (text) and Share drawing. Limits: Share drawing saves the picture through MediaStore, which needs no permission only on Android 10+; on Android 8-9 the app says so and suggests a screenshot. No multi-page boards.",
    "problems": []
   },
   {
@@ -25079,15 +27383,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 16,
-    "errors": 4,
+    "tests": 6,
+    "asserts": 23,
+    "errors": 5,
     "validate": 8,
     "inputs": 5,
     "outputs": 7,
     "readme": 605
    },
-   "note": "Checked by hand: the old code charged every rider fuel for their own km, so 3 riders paid for 950 km of fuel when the car drove 380 km (total 20,865 instead of 9,246). Now each stretch is split among those in the car: 0-190 km costs 4,323.08 split 3 ways, 190-380 km 4,323.08 split 2 ways, so Ali pays 3,803 and Usman 1,641.",
+   "note": "Checked by hand: fuel 250 a litre at 10 km/l = 25 a km; riders A 100, B 100, C 50 km. 0-50 km 1,250 / 3 = 416.67 each, 50-100 km 1,250 / 2 = 625 for A and B, plus 100 each of the 300 fixed: A 1,141.67 -> 1,142, C 516.67 -> 517, total 2,800. Default trip 9,246 with Ali 3,803 and Usman 1,641. Limits: tolls are spread evenly per km (an approximation the note states); each share is rounded to the rupee, so shares can differ from the total by a rupee or two.",
    "problems": []
   },
   {
@@ -25312,6 +27616,38 @@
     "readme": 588
    },
    "note": "Checked defaults (7 days, 35 prayers): one missed and one qaza Fajr -> prayed 34/35 = 97.1%, on time 33 = 94.3%, jamaat 5+1+1+7+5 = 19, full days 5, streak 14-16 Dec = 3, Fajr 5/7 = 71%. Unlogged days are left out, not counted as missed, and the period line says how many days it covers. It is a log, not a reminder: it cannot alert at prayer times.",
+   "problems": []
+  },
+  {
+   "key": "android/azkar-counter",
+   "name": "Azkar Counter",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 38,
+    "errors": 4,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 597
+   },
+   "note": "Checked the list against Hisn al-Muslim (morning and evening chapter): Ayat al-Kursi 1, Ikhlas/Falaq/Nas 3 each, Sayyid al-Istighfar 1, Bismillahil-ladhi 3, Raditu billahi 3, Hasbiyallahu 7, Tahlil 10, Tasbih 100, Salawat 10, plus 'adada khalqihi' 3 (morning) and 'A'udhu bi-kalimatillahit-tammati' 3 (evening): 147 recitations per set, worked by hand. Streaks checked by hand on the sample log (both 2 days, morning 5, evening 2; last 7 days 5 and 4). Limits: a selection of the chapter only, transliteration only (no Arabic script), long adhkar show opening words to be read in full from the book; the live counter uses the built-in list (it cannot be edited).",
    "problems": []
   },
   {
@@ -25702,7 +28038,7 @@
    "key": "android/shop-khata",
    "name": "Shop Khata",
    "platform": "android",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -25716,18 +28052,18 @@
     "useful": 9,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 22,
-    "errors": 5,
-    "validate": 7,
+    "tests": 6,
+    "asserts": 28,
+    "errors": 6,
+    "validate": 8,
     "inputs": 4,
     "outputs": 9,
     "readme": 566
    },
-   "note": "Checked by hand on 16 Dec 2026: Rashid 3,200 + 1,800 \u2212 3,000 = 2,000, last paid 1 Nov (45 days, flagged); Naseem Bibi 6,500 over the 5,000 limit and unpaid for 92 days since 15 Sep; Haji Sahib clear; Kamran 950 (6 days, OK). Total 9,450, credit given 14,850, payments 5,400.",
+   "note": "Checked by hand on 16 Dec 2026: Rashid 3,200 + 1,800 - 3,000 = 2,000, last paid 1 Nov = 45 days (flagged at 30); Naseem Bibi 6,500 over the 5,000 limit, never paid since 15 Sep = 92 days; total to collect 9,450. Bashir +1,25,000 - 50,000 + 8,400 = 83,400 with lakh grouping read whole.",
    "problems": []
   },
   {
@@ -26022,7 +28358,7 @@
    "key": "android/salary-book",
    "name": "Salary Book",
    "platform": "android",
-   "score": 93,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -26033,21 +28369,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 8,
+    "useful": 9,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 21,
-    "errors": 4,
-    "validate": 7,
+    "tests": 6,
+    "asserts": 24,
+    "errors": 5,
+    "validate": 8,
     "inputs": 4,
     "outputs": 10,
     "readme": 563
    },
-   "note": "Checked by hand: Imran 32,000/30 = 1,066.67 a day, 2 days absent = 2,133, 6 h overtime = 800, minus 5,000 advance = 25,667; total pay 102,951 from salaries of 122,000 with 6,699 deducted and 2,650 overtime; 24,000 with 10 h at 1.5x = +1,500.",
+   "note": "Checked by hand: Imran 32,000/30 = 1,066.67 a day, 2 days = 2,133 cut, 6 h overtime at 1,066.67/8 = 800, less 5,000 advance = 25,667; Akbar 27,617; Tariq 21,667; total 102,951. 26-day month: 26,000 with 1.5 days absent and 4 h at 1.5x = 26,000 - 1,500 + 750 = 25,250. Grouped amounts like 32,000 and 5,000 read whole.",
    "problems": []
   },
   {
@@ -26118,7 +28454,7 @@
    "key": "android/profit-margin-mobile",
    "name": "Profit Margin (mobile)",
    "platform": "android",
-   "score": 94,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -26131,19 +28467,19 @@
    "review": {
     "useful": 8,
     "complete": 8,
-    "correct": 10,
+    "correct": 9,
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 21,
-    "errors": 4,
+    "tests": 6,
+    "asserts": 30,
+    "errors": 5,
     "validate": 6,
     "inputs": 5,
     "outputs": 8,
     "readme": 616
    },
-   "note": "Checked by hand: cost 800, price 1,000 gives 200 profit, 20% margin, 25% markup, and up to 20% (200) discount before a loss; 25% margin on 800 needs 800/0.75 = 1,066.67 (a 33.33% markup); 50 items give 50,000 sales, 40,000 cost and 10,000 profit.",
+   "note": "Checked by hand: cost 1,250, price 1,500 -> profit 250, margin 250/1,500 = 16.67%, markup 250/1,250 = 20%, largest discount 16.67% (250 off); 12 sold -> sales 18,000, profit 3,000. A 40% margin on 1,250 needs 1,250/0.6 = 2,083.33. Margin of 100% or more and markup of -100% are refused; cost 0 and negative quantity refused; grouped 1,250 read whole. Limit: 'Items sold' takes decimals (fine for kg), so it is a units count, not strictly items.",
    "problems": []
   },
   {

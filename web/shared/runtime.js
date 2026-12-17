@@ -59,7 +59,8 @@
   // value is saved and restored like any other (a chosen month, a list of rows).
   const fresh = new Map((spec.inputs || []).filter(i => typeof i.value === 'function').map(i => [i.id, i]));
   // Inputs marked noSave (passwords, secret text) are never written to, or read from, this browser's storage.
-  const noSaveIds = new Set((spec.inputs || []).filter(i => i.noSave).map(i => i.id));
+  // Image inputs hold decoded pixels (megabytes), so they are never saved either.
+  const noSaveIds = new Set((spec.inputs || []).filter(i => i.noSave || i.type === 'image').map(i => i.id));
   const editedKey = storeKey + ':edited';
   let edited = new Set();
 
@@ -191,6 +192,27 @@
           if (inp.binary) reader.readAsArrayBuffer(f); else reader.readAsText(f);
         } });
         break;
+      case 'image':
+        // Decoded here in the browser; compute gets { width, height, data (RGBA), name, type, size }.
+        control = el('input', { id, type: 'file', accept: inp.accept || 'image/png,image/jpeg,image/webp,image/gif,image/bmp,image/svg+xml', onchange: e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const ticket = ++decodeId;
+          results.setAttribute('aria-busy', 'true');
+          results.textContent = ''; toolbar.textContent = '';
+          results.appendChild(el('p', { class: 'sa-note', text: 'Reading the image…' }));
+          decodeImage(f).then(img => {
+            if (ticket !== decodeId) return;
+            results.removeAttribute('aria-busy');
+            values[inp.id] = img; changed(inp.id);
+          }, err => {
+            if (ticket !== decodeId) return;
+            results.removeAttribute('aria-busy');
+            values[inp.id] = ''; e.target.value = '';
+            fail(err);
+          });
+        } });
+        break;
       default: {
         const t = inp.type === 'number' ? 'text' : (inp.type || 'text');
         control = el('input', { id, type: t, inputmode: inp.type === 'number' ? 'decimal' : null, placeholder: inp.placeholder || '', min: inp.min, max: inp.max, step: inp.step, autocomplete: 'off', oninput: onval });
@@ -211,6 +233,7 @@
   const actions = el('div', { class: 'sa-actions' });
   if (spec.button) actions.appendChild(el('button', { type: 'submit', class: 'sa-btn sa-btn-primary', text: spec.button }));
   function reset() {
+    decodeId++; // an image still being read is dropped, not put back after the reset
     values = defaults(); edited.clear(); save(); grid.textContent = ''; (spec.inputs || []).forEach(i => grid.appendChild(renderInput(i))); run(true);
   }
   // Reset asks first (inline, so it works without native dialogs) whenever it
@@ -229,6 +252,200 @@
   actions.appendChild(confirmBox);
   form.appendChild(actions);
 
+  // ---------- images ----------
+  // Pixels are decoded and encoded with a canvas, which every current browser has.
+  // Where there is none (very old browsers, or test DOMs) images are explained, never a crash.
+  const MAX_FILE_BYTES = 60 * 1024 * 1024;
+  let decodeId = 0;
+  function canDraw() { return typeof window.CanvasRenderingContext2D === 'function' && typeof window.ImageData === 'function'; }
+
+  function decodeImage(file) {
+    return new Promise((resolve, reject) => {
+      const bad = msg => reject(new L.InputError(msg));
+      if (file.size > MAX_FILE_BYTES) return bad(`This file is ${L.fileSize(file.size)}. The limit is ${L.fileSize(MAX_FILE_BYTES)}.`);
+      if (!canDraw()) return bad('This browser cannot read images. Try a current version of Chrome, Edge, Firefox or Safari.');
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const w = img.naturalWidth, h = img.naturalHeight;
+          if (!w || !h) return bad('This image has no size the browser can read (an SVG needs a width and height). Try a PNG or JPEG.');
+          if (w * h > L.MAX_IMAGE_PIXELS) return bad(`This image is ${L.fmt(w, 0)} × ${L.fmt(h, 0)} pixels (${L.fmt(w * h / 1e6, 1)} megapixels). The limit is ${L.MAX_IMAGE_PIXELS / 1e6} megapixels; shrink it in another app first.`);
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          if (!ctx) return bad('This browser could not draw the image (it may be out of memory). Try a smaller image.');
+          ctx.drawImage(img, 0, 0);
+          const data = ctx.getImageData(0, 0, w, h).data;
+          resolve({ width: w, height: h, data, name: file.name || 'image', type: file.type || '', size: file.size });
+        } catch (e) { bad('This browser could not read the pixels of this image. Try another file.'); } finally { URL.revokeObjectURL(url); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); bad('This file is not an image this browser can open. Use PNG, JPEG, WebP, GIF or BMP (iPhone HEIC photos need converting to JPEG first).'); };
+      img.src = url;
+    });
+  }
+
+  const FORMAT_NAME = { 'image/png': 'PNG', 'image/jpeg': 'JPEG', 'image/webp': 'WebP' };
+  const ALIGN = { left: 1, center: 1, right: 1 }, BASELINE = { top: 1, middle: 1, bottom: 1, alphabetic: 1 };
+  const SAFE_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+  const SAFE_FONT = /^[A-Za-z0-9 ,'"-]{1,80}$/;
+
+  /** The reason an image result cannot be drawn, or '' when it is fine. */
+  function imageProblem(im) {
+    if (!im || typeof im !== 'object') return 'missing image';
+    const w = im.width, h = im.height;
+    if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1) return 'bad size';
+    if (w * h > L.MAX_IMAGE_PIXELS) return 'too many pixels';
+    if (!im.data || im.data.length !== w * h * 4) return 'pixel data does not match the size';
+    return '';
+  }
+
+  /** Draws text labels that compute placed (x, y in image pixels); the canvas renders any script, Urdu included. */
+  function drawLabels(ctx, labels) {
+    for (const lb of labels || []) {
+      if (!lb || lb.text === undefined || lb.text === null || String(lb.text) === '') continue;
+      const size = Math.max(1, Math.min(2000, Number(lb.size) || 16));
+      ctx.save();
+      ctx.globalAlpha = Number.isFinite(lb.opacity) ? Math.max(0, Math.min(1, lb.opacity)) : 1;
+      ctx.font = (lb.bold ? 'bold ' : '') + size + 'px ' + (SAFE_FONT.test(lb.font || '') ? lb.font : 'sans-serif');
+      ctx.fillStyle = SAFE_COLOR.test(lb.color || '') ? lb.color : '#000000';
+      ctx.textAlign = ALIGN[lb.align] ? lb.align : 'left';
+      ctx.textBaseline = BASELINE[lb.baseline] ? lb.baseline : 'alphabetic';
+      if (lb.shadow) { ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = size / 8; ctx.shadowOffsetX = ctx.shadowOffsetY = Math.max(1, size / 20); }
+      ctx.translate(Number(lb.x) || 0, Number(lb.y) || 0);
+      if (lb.rotate) ctx.rotate(Number(lb.rotate) * Math.PI / 180);
+      // Word-wrap to maxWidth when given; lines are spaced lineHeight apart around the anchor.
+      let lines = String(lb.text).split('\n');
+      if (lb.maxWidth > 0) {
+        const wrapped = [];
+        for (const para of lines) {
+          let line = '';
+          for (const word of para.split(/\s+/).filter(Boolean)) {
+            const tryLine = line ? line + ' ' + word : word;
+            if (line && ctx.measureText(tryLine).width > lb.maxWidth) { wrapped.push(line); line = word; } else line = tryLine;
+          }
+          wrapped.push(line);
+        }
+        lines = wrapped.slice(0, lb.maxLines > 0 ? lb.maxLines : 20);
+      }
+      const lh = lb.lineHeight > 0 ? lb.lineHeight : size * 1.2;
+      const top = ctx.textBaseline === 'middle' ? -(lines.length - 1) * lh / 2 : ctx.textBaseline === 'bottom' || ctx.textBaseline === 'alphabetic' ? -(lines.length - 1) * lh : 0;
+      lines.forEach((t, i) => {
+        if (lb.stroke && SAFE_COLOR.test(lb.stroke)) { ctx.lineWidth = Math.max(1, size / 12); ctx.strokeStyle = lb.stroke; ctx.lineJoin = 'round'; ctx.strokeText(t, 0, top + i * lh); }
+        ctx.fillText(t, 0, top + i * lh);
+      });
+      ctx.restore();
+    }
+  }
+
+  function blobBytes(blob) {
+    if (typeof blob.arrayBuffer === 'function') return blob.arrayBuffer().then(b => new Uint8Array(b));
+    return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(new Uint8Array(fr.result)); fr.onerror = rej; fr.readAsArrayBuffer(blob); });
+  }
+
+  function saveBlob(name, blob) {
+    const a = el('a', { href: URL.createObjectURL(blob), download: name });
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+
+  /** A figure with the image drawn on a canvas (scaled to fit by CSS) and a Download button. Returns { node, encoded }. */
+  function renderImage(im) {
+    const fig = el('figure', { class: 'sa-figure' });
+    const problem = imageProblem(im);
+    if (problem) {
+      fig.appendChild(el('p', { class: 'sa-note', text: 'This image could not be shown (' + problem + ').' }));
+      if (window.console) console.error('image result: ' + problem);
+      return { node: fig, encoded: Promise.resolve(null) };
+    }
+    const format = FORMAT_NAME[im.format] ? im.format : 'image/png';
+    const quality = typeof im.quality === 'number' && im.quality >= 0 && im.quality <= 1 ? im.quality : undefined;
+    let filename = L.imageFilename(im.filename || meta.slug || 'image', format);
+    const size = L.fmt(im.width, 0) + ' × ' + L.fmt(im.height, 0) + ' px';
+    const canvas = el('canvas', { class: 'sa-image-canvas' + (im.round ? ' sa-image-round' : ''), width: im.width, height: im.height, role: 'img', 'aria-label': (im.alt || 'Image preview') + ', ' + size });
+    fig.appendChild(el('div', { class: 'sa-image-frame' }, [canvas]));
+    fig.appendChild(el('figcaption', { class: 'sa-figcaption', text: (im.caption ? im.caption + ' · ' : '') + size }));
+    const btn = el('button', { type: 'button', class: 'sa-btn sa-image-download', disabled: true, text: 'Preparing ' + FORMAT_NAME[format] + '…' });
+    const bar = el('div', { class: 'sa-image-actions' }, [btn]);
+    fig.appendChild(bar);
+    if (!canDraw()) {
+      btn.remove();
+      bar.appendChild(el('p', { class: 'sa-note', text: 'This browser cannot draw the preview or save the image. Try a current version of Chrome, Edge, Firefox or Safari.' }));
+      return { node: fig, encoded: Promise.resolve(null) };
+    }
+    const encoded = new Promise(resolve => {
+      try {
+        const ctx = canvas.getContext('2d');
+        const data = im.data instanceof Uint8ClampedArray ? im.data : new Uint8ClampedArray(im.data.buffer ? im.data.buffer.slice(im.data.byteOffset || 0, (im.data.byteOffset || 0) + im.data.length) : im.data);
+        ctx.putImageData(new ImageData(data, im.width, im.height), 0, 0);
+        drawLabels(ctx, im.labels);
+        canvas.toBlob(blob => {
+          if (!blob) { btn.remove(); bar.appendChild(el('p', { class: 'sa-note', text: 'The browser could not save this image (it may be too large). Try a smaller size.' })); resolve(null); return; }
+          const got = FORMAT_NAME[blob.type] ? blob.type : 'image/png';
+          if (got !== format) {
+            filename = L.imageFilename(filename, got);
+            bar.appendChild(el('p', { class: 'sa-note', text: 'This browser cannot save ' + FORMAT_NAME[format] + ' files, so this download is ' + FORMAT_NAME[got] + ' instead.' }));
+          }
+          btn.disabled = false;
+          btn.textContent = 'Download ' + FORMAT_NAME[got] + ' (' + L.fileSize(blob.size) + ')';
+          btn.setAttribute('data-bytes', String(blob.size));
+          btn.onclick = () => saveBlob(filename, blob);
+          // Compared with the file the user chose (compressors), so they know whether it really got smaller.
+          const orig = Number(im.originalBytes);
+          if (orig > 0) {
+            const change = (1 - blob.size / orig) * 100;
+            bar.appendChild(el('p', { class: 'sa-note sa-image-compare', text: blob.size < orig
+              ? L.fmt(change, 0) + '% smaller than the original (' + L.fileSize(orig) + ').'
+              : 'Not smaller than the original (' + L.fileSize(orig) + '): keep the original, or lower the quality or size.' }));
+          }
+          resolve({ blob, type: got, width: im.width, height: im.height, filename });
+        }, format, quality);
+      } catch (e) {
+        btn.remove(); bar.appendChild(el('p', { class: 'sa-note', text: 'The browser could not draw this image (it may be out of memory). Try a smaller size.' }));
+        if (window.console) console.error(e);
+        resolve(null);
+      }
+    });
+    return { node: fig, encoded };
+  }
+
+  /** An SVG result: shown through an <img> with a data URL (so it can never run as page HTML) and offered as a file. */
+  function renderSvg(svg, filename, alt, withDownload) {
+    const text = String(svg);
+    const name = String(filename || (meta.slug || 'image') + '.svg').replace(/[^A-Za-z0-9._-]+/g, '-');
+    const fig = el('figure', { class: 'sa-figure' }, [
+      el('div', { class: 'sa-image-frame' }, [el('img', { class: 'sa-image-svg', alt: alt || 'SVG preview', src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text) })])
+    ]);
+    if (withDownload === false) return fig; // the app offers its own file (a print-size SVG) instead
+    const bytes = new Blob([text]).size;
+    fig.appendChild(el('div', { class: 'sa-image-actions' }, [el('button', { type: 'button', class: 'sa-btn sa-image-download', text: 'Download SVG (' + L.fileSize(bytes) + ')', onclick: () => download(name, text, 'image/svg+xml') })]));
+    return fig;
+  }
+
+  function renderImages(r) {
+    const list = [].concat(r.image ? [r.image] : [], Array.isArray(r.images) ? r.images : []);
+    if (!list.length && r.svg === undefined) return;
+    const wrap = el('div', { class: 'sa-images' + (list.length > 1 ? ' sa-images-many' : '') });
+    const done = list.map(im => { const x = renderImage(im); wrap.appendChild(x.node); return x.encoded; });
+    if (r.svg !== undefined && r.svg !== null && r.svg !== '') wrap.appendChild(renderSvg(r.svg, r.svgFilename, r.svgAlt, r.svgDownload));
+    results.appendChild(wrap);
+    // An .ico file packs some of the PNG images (favicons) into one download.
+    if (r.ico && Array.isArray(r.ico.from) && r.ico.from.length) {
+      const btn = el('button', { type: 'button', class: 'sa-btn sa-btn-primary sa-ico-download', disabled: true, text: 'Preparing .ico…' });
+      const box = el('div', { class: 'sa-image-actions sa-ico' }, [btn]);
+      results.insertBefore(box, wrap);
+      Promise.all(r.ico.from.map(i => done[i] || Promise.resolve(null))).then(parts => {
+        if (parts.some(p => !p || p.type !== 'image/png')) { btn.remove(); box.appendChild(el('p', { class: 'sa-note', text: 'The .ico file could not be made in this browser; use the PNG files below.' })); return null; }
+        return Promise.all(parts.map(p => blobBytes(p.blob))).then(bytes => {
+          const ico = L.icoFromPngs(parts.map((p, k) => ({ width: p.width, height: p.height, bytes: bytes[k] })));
+          const blob = new Blob([ico], { type: 'image/x-icon' });
+          const name = String(r.ico.filename || 'favicon.ico').replace(/[^A-Za-z0-9._-]+/g, '-');
+          btn.disabled = false; btn.textContent = 'Download ' + name + ' (' + L.fileSize(blob.size) + ')';
+          btn.setAttribute('data-bytes', String(blob.size));
+          btn.onclick = () => saveBlob(name, blob);
+        });
+      }).catch(e => { btn.remove(); box.appendChild(el('p', { class: 'sa-note', text: 'The .ico file could not be made in this browser; use the PNG files below.' })); if (window.console) console.error(e); });
+    }
+  }
+
   // ---------- results ----------
   let lastResult = null;
   function renderResult(r) {
@@ -241,6 +458,7 @@
       sw.style.background = r.swatch;
       results.appendChild(sw);
     }
+    renderImages(r);
     if (r.items && r.items.length) {
       const dl = el('dl', { class: 'sa-items' });
       r.items.forEach((it, i) => {

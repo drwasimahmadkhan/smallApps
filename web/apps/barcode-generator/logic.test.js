@@ -57,3 +57,10 @@ test('bad input is refused with a friendly message', () => {
   assert.throws(() => app.spec.compute({ text: 'A'.repeat(49), xmm: '0.33', hmm: '15', output: 'svg' }), /48 characters/);
   assert.throws(() => app.spec.compute({ text: ' ABC', xmm: '0.33', hmm: '15', output: 'svg' }), /spaces at the start/);
 });
+
+test('the preview is an svg result for the runtime to show as an image, not a style rule added to the page', () => {
+  const r = app.spec.compute({ text: 'SKU-2027-00451', xmm: '0.33', hmm: '15', showText: true, output: 'widths' });
+  assert.ok(r.svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'));
+  assert.equal(r.svgDownload, false);
+  assert.equal(r.filename, undefined); // the widths view offers no file
+});

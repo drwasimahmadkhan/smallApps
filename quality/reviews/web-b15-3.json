@@ -1,0 +1,80 @@
+{
+ "web/image-resizer": {
+  "useful": 9, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand: 4000 × 3000 fitted in 1920 × 1080 is 1440 × 1080 (scale min(0.48, 0.36) = 0.36); width 800 gives height 600; 25% of 1366 × 768 is 342 × 192 (341.5 rounds up); a 4 × 2 grey image with columns 0, 100, 200, 40 halves to 50 and 120 (area average). Transparent pixels saved as JPEG take the chosen background. Limits: JPEG/WebP encoding and EXIF orientation are the browser's; metadata (EXIF, GPS) is not kept, which is usually a privacy plus; WebP falls back to PNG with a note on browsers that cannot encode it.",
+  "fixed": ["Download name kept the old extension inside it (photo.jpg-640x480.jpg); the extension is now dropped first (test added)"],
+  "drop": false
+ },
+ "web/image-compressor": {
+  "useful": 9, "complete": 8, "correct": 8, "edges": 8,
+  "note": "Checked by hand: longest side 1920 on 4000 × 3000 gives 1920 × 1440; posterize to 8 levels maps 200 to 182 (step 36.43) and 20 to 36; a 200 KB target on a 4000 × 3000 photo limits the side to 1045 (2 bits per pixel: √(819,200 / 12,000,000) × 4000). The real file size and the saving against the original are shown by the runtime from the encoded file, never guessed. Honest limits: the target-size rule of thumb is labelled as such and may need a second try; PNG can only shrink through fewer pixels or colours, which the app says.",
+  "fixed": ["Optional fields used L.optionalNum; replaced by an explicit blank-or-valid-number check so typed text is always refused"],
+  "drop": false
+ },
+ "web/image-format-converter": {
+  "useful": 8, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand: a PNG with an opaque red pixel, a clear pixel and black at alpha 51 becomes JPEG pixels red, white and 204 grey (255 × 0.8) on a white background, and reports 2 of 3 see-through pixels (67%). To PNG and WebP the pixels pass untouched with transparency kept. The source type falls back to the file extension (SCAN.JPG). Limits: animated GIF keeps only its first frame and an SVG is rasterised at its own size (both said in the note); colour profiles are converted to sRGB by the browser.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/favicon-generator": {
+  "useful": 8, "complete": 9, "correct": 9, "edges": 8,
+  "note": "Checked by hand: sizes 16, 32, 48, 180 (Apple touch), 192 and 512 (web app manifest), with favicon.ico packing 16/32/48 as PNG entries (header bytes checked in lib tests); a 2:1 logo in a 32 px icon with 8% padding is 27 × 14 at 2, 9; a 64 × 32 red|blue logo cropped to a square gives a 16 px icon red on the left and blue on the right. The Apple icon is always opaque on the background colour because iOS fills transparency with black. Letter icons (any script) are drawn by the browser's canvas. Limits: no SVG favicon; each PNG downloads with its own button (no zip).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/image-cropper": {
+  "useful": 9, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand: square from 4000 × 3000 is 3000 × 3000 at 500, 0; 16:9 is 4000 × 2250 at 0, 375; 4:5 is 2400 × 3000 at 800, 0; passport 35:45 from 3000 × 4000 is 3000 × 3857 at 0, 72; zoom 200 gives 1500 × 1500 at 1250, 750; custom 5:7 from 1000 × 1000 is 714 wide at 143. Limit, said in the note: the framework has no drag handles, so the box is moved with two position numbers and checked on the preview.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/thumbnail-maker": {
+  "useful": 7, "complete": 7, "correct": 8, "edges": 7,
+  "note": "Checked by hand: 1280 × 720 JPEG (YouTube's recommended size); the band layout's accent #d62828 at 230/255 over green (0, 200, 0) gives 193, 56, 36; the overlay darkens white by 35% to 166; the split panel starts at x 704; title sizes 120 / 96 / 76 px by length (Urdu counted by letters) and 0.75 of that in the side panel; the title box ends at x 1048, clear of the timestamp corner. Limits: text is wrapped by the browser's canvas, and the badge width is estimated (0.62 em per letter); a single very long word can run past its box (said in the note). Four fixed layouts, no free placement.",
+  "fixed": ["Title y-position was set as 330 plus a hidden 30 offset for three layouts; now set directly to the centre line 360"],
+  "drop": false
+ },
+ "web/profile-picture-cropper": {
+  "useful": 8, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand on a 10 px red square: centre pixel opaque, corner pixel (nearest sample 5.83 from the centre, radius 5) clear, pixel (0, 2) has 5 of 16 sample points inside the circle so alpha 80, pixel (0, 4) all 16 inside; with a 2 px ring pixel (1, 5) is all ring colour; on a 400 × 200 black|white photo focus 100 takes the 200 × 200 white half at 200, 0, and zoom 200 takes 100 × 100 at 150, 50 with an 'enlarged' note. PNG keeps the corners see-through; a coloured square saves as JPEG. Limit: positioned by numbers, not by dragging.",
+  "fixed": ["Removed a dead branch in the ring mask that could never run"],
+  "drop": false
+ },
+ "web/placeholder-image-generator": {
+  "useful": 7, "complete": 9, "correct": 9, "edges": 9,
+  "note": "Checked by hand: 600 × 400 gives text '600 × 400' at 100 px (min(400 × 0.25, 540 / 5.4)), shape 3:2, 0.24 MP; 1920 × 1080 is 16:9 and 1200 × 628 shows 1.91:1; WCAG contrast black/white 21:1 and #767676 on white 4.54:1; the SVG escapes 'Ali & <Sons>' and sizes it 38 px. Sizes up to 8000 per side and 40 MP; text of 40 characters at most; a 5 px tall image gets no text. SVG output is shown through an <img>, never inserted as HTML.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/color-picker-from-image": {
+  "useful": 8, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand: #1e90ff is hsl(210, 100%, 56%); a black 3 × 3 with a white centre reads #ffffff at the centre, 28 grey as a 3 × 3 average (255 / 9) and 64 at the corner (only 4 pixels exist); 6 red, 3 blue, 1 green pixels give main colours 60 / 30 / 10%; three reds and one blue asked for 2 colours give (240, 3, 3) 75% and (0, 0, 250) 25% after median cut and k-means. A fully see-through point says so. Limit: the framework cannot take a click on the picture, so the point is typed as pixel numbers and shown with a crosshair on the preview.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/color-blindness-simulator": {
+  "useful": 8, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand: pure red through the Machado, Oliveira and Fernandes (2009) severity 1.0 matrices in linear RGB is (109, 95, 0) for protanopia and (163, 144, 0) for deuteranopia; every matrix row sums to 1 so mid grey stays 128; CIE Lab of sRGB red is 53.24, 80.09, 67.20 (published value); the common chart red #d62728 and green #2ca02c drop to ΔE 7.3 for deuteranopia ('hard to tell apart'). Achromatopsia is plain Rec. 709 luminance (said in the code and note). Limits: full-severity only (milder anomalous trichromacy is in between, as the note says); the ΔE thresholds 10 / 25 are a rule of thumb.",
+  "fixed": ["Comparing a colour with itself gave a meaningless table; two identical colours are now refused with a friendly message (test added)"],
+  "drop": false
+ },
+ "web/image-to-ascii": {
+  "useful": 6, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand on the ramp ' .:-=+*#%@': black gives @, white a space, grey 128 gives '=' ((1 − 128/255) × 9 = 4.48 → 4); rows for 400 × 300 at 80 columns are 30 (aspect 0.5); a 40 × 40 black|white image at 20 columns gives 10 lines of '@' × 10; full contrast boost stretches greys 100/150 to @ and space. Mostly a fun tool, hence the lower usefulness mark. Limit: needs a fixed-width font to line up (said in the note); the blocks set is Unicode, not strict ASCII.",
+  "fixed": ["A very tall image was cut to 300 rows while keeping its columns, which squashed it; it now uses fewer columns so the shape is kept (test added)"],
+  "drop": false
+ },
+ "web/watermark-adder": {
+  "useful": 8, "complete": 8, "correct": 8, "edges": 8,
+  "note": "Checked by hand: on 4000 × 3000 at 4% the text is 160 px, 90 px (3% of 3000) from the bottom-right corner at 3910, 2910; tiled on 1000 × 600 at 5% with 'ABCD' the steps are 220 across and 200 down, rows at −200 … 800 with every other row shifted 110; a half-transparent PNG saved as JPEG becomes 222 grey on white. Text is drawn by the browser's canvas, so Urdu works. Limits: the tiling spacing uses an estimated text width (0.6 em per letter) and the 'wider than the photo' warning is an estimate too; at most 2,000 tiled copies.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/gradient-wallpaper-maker": {
+  "useful": 7, "complete": 9, "correct": 9, "edges": 9,
+  "note": "Checked by hand: at 90° a 2 × 1 image sits at 0.25 and 0.75 of the gradient (CSS gradient-line length |w sin a| + |h cos a|); at 45° the top-right pixel of a 2 × 2 is at 0.75; a 4 × 1 black-to-white is 32, 96, 159, 223; three stops at t = 0.75 mix to (150, 25, 0); Bayer dithering turns a flat 100.5 into exactly eight 100s and eight 101s. The fast loop matches the reference formulas pixel by pixel; 4K takes about 0.2 s. CSS line matches the image (sRGB mixing, circle farthest-corner).",
+  "fixed": ["Drawing a 4K wallpaper took 1.25 s through per-pixel helper calls; unrolled to about 0.2 s, with a test that it still agrees pixel by pixel"],
+  "drop": false
+ }
+}
