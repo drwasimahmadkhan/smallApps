@@ -28,7 +28,7 @@ def docs(tmp_path):
     d = tmp_path / "Documents"
     (d / "Taxes 2026").mkdir(parents=True)
     (d / "node_modules" / "lib").mkdir(parents=True)
-    (d / "notes.txt").write_text("Bijli bill: Rs 8,450\n" * 20, encoding="utf-8")
+    (d / "notes.txt").write_bytes(("Bijli bill: Rs 8,450\n" * 20).encode("utf-8"))  # bytes: no CRLF on Windows
     (d / "Taxes 2026" / "رسید.txt").write_text("رسید نمبر 42", encoding="utf-8")
     (d / "Taxes 2026" / "empty.dat").write_bytes(b"")
     (d / "node_modules" / "lib" / "big.js").write_text("x" * 5000)

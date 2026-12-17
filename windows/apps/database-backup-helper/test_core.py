@@ -90,7 +90,7 @@ def test_script_for_task_scheduler(tmp_path):
     lines = text.split("\r\n")
     assert lines[0] == "@echo off" and lines[1] == "chcp 65001 >nul"
     assert 'set "PGPASSFILE=D:/Backups 100%%/school.pgpass.conf"' in lines
-    dump = next(l for l in lines if l.startswith('"C:/Program Files'))
+    dump = next(l for l in lines if l.startswith('"' + str(Path("C:/Program Files"))))  # backslashes on Windows
     base = os.path.join(str(folder), "school").replace("%", "%%")  # % doubled for cmd
     assert '--file "' + base + '-%TS%.sql.part"' in dump and dump.endswith(" school 2>>\"" + os.path.join(str(folder), "backup-log.txt").replace("%", "%%") + '"')
     assert "Select-Object -Skip 7" in text and "it''s" in text and "-match '^school-\\d{8}-\\d{6}\\.sql$'" in text

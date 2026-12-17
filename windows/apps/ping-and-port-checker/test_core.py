@@ -108,3 +108,9 @@ def test_bad_input_is_refused_with_a_message():
         core.run({"hosts": "127.0.0.1", "ports": "80", "mode": core.MODES[0], "timeout": "60", "count": "1"})
     with pytest.raises(InputError, match="Type the ports"):
         core.run({"hosts": "127.0.0.1", "ports": "", "mode": core.MODES[2], "timeout": "1", "count": "1"})
+
+
+def test_port_wait_allows_for_windows_refusal_delay():
+    assert core.port_wait(1, windows=True) == 3.5   # Windows takes about 2 s to report a closed port
+    assert core.port_wait(6, windows=True) == 6
+    assert core.port_wait(1, windows=False) == 1

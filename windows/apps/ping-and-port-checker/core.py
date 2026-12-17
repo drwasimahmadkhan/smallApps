@@ -193,6 +193,18 @@ def resolve(host: str, timeout_s: float) -> list[tuple]:
     return out
 
 
+# Windows retries a refused connection for about 2 seconds before reporting it, so a shorter
+# limit would show every closed port as "no answer". Port checks on Windows wait at least this long.
+WINDOWS_MIN_PORT_WAIT = 3.5
+
+
+def port_wait(timeout_s: float, windows: bool | None = None) -> float:
+    """Seconds to wait for one port: the user's limit, but never below Windows' refusal delay."""
+    if windows is None:
+        windows = sys.platform == "win32"
+    return max(timeout_s, WINDOWS_MIN_PORT_WAIT) if windows else timeout_s
+
+
 def check_port(addrs: list[tuple], port: int, timeout_s: float) -> tuple[str, float | None]:
     """'open' (with ms), 'closed' or 'no answer' for one port, trying each address of the host."""
     state, ms = "no answer", None
@@ -231,6 +243,7 @@ def run(v: dict, runner=subprocess.run) -> Result:
     if checks > MAX_CHECKS:
         fail(f"That is {checks:,} port checks; keep it to {MAX_CHECKS} at a time.")
 
+    port_s = port_wait(timeout_s)
     rows: list[list] = []
     resolved: dict[str, list] = {}
     for t in tg:
@@ -249,7 +262,7 @@ def run(v: dict, runner=subprocess.run) -> Result:
             if mode != MODES[2]:
                 jobs.append((t.host, "ping", ex.submit(ping, t.host, count, timeout_s, runner)))
             for p in t.ports:
-                jobs.append((t.host, p, ex.submit(check_port, addrs, p, timeout_s)))
+                jobs.append((t.host, p, ex.submit(check_port, addrs, p, port_s)))
         for host, what, fut in jobs:
             if what == "ping":
                 state, detail = ping_text(fut.result())
@@ -259,7 +272,7 @@ def run(v: dict, runner=subprocess.run) -> Result:
                 svc = next((k for k, n in NAMED.items() if n == what), "")
                 rows.append([host, f"port {what}" + (f" ({svc})" if svc else ""), state,
                              f"connected in {ms:.0f} ms" if ms is not None else
-                             ("nothing listening" if state == "closed" else f"no reply within {timeout_s:g} s")])
+                             ("nothing listening" if state == "closed" else f"no reply within {port_s:g} s")])
     open_n = sum(1 for r in rows if r[2] == "open")
     items = [("Hosts checked", str(len(tg)))]
     if mode != MODES[1]:
