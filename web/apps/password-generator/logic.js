@@ -8,7 +8,11 @@
   const SETS = { lower: 'abcdefghijklmnopqrstuvwxyz', upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', digits: '0123456789', symbols: '!@#$%^&*()-_=+[]{};:,.?/' };
   const SIMILAR = /[0O1lI|]/g;
   const NAMES = { lower: 'lower case letters', upper: 'upper case letters', digits: 'numbers', symbols: 'symbols' };
-  function pickIndex(n, rand) { return Math.floor(rand() * n); }
+  /** Unbiased index 0 .. n-1: rand() gives multiples of 2^-32, so values past the last whole multiple of n are drawn again. */
+  function pickIndex(n, rand) {
+    const limit = Math.floor(4294967296 / n) * n;
+    for (;;) { const x = Math.floor(rand() * 4294967296); if (x < limit) return x % n; }
+  }
   /** The chosen character sets after removing look-alikes and any excluded characters. */
   function pools(opts) {
     const ex = String(opts.exclude || '');
@@ -25,7 +29,8 @@
     const all = sets.join('');
     const chars = sets.map(s => s[pickIndex(s.length, rand)]);
     while (chars.length < length) chars.push(all[pickIndex(all.length, rand)]);
-    return L.shuffle(chars, rand).join('');
+    for (let i = chars.length - 1; i > 0; i--) { const j = pickIndex(i + 1, rand); const t = chars[i]; chars[i] = chars[j]; chars[j] = t; }
+    return chars.join('');
   }
   /** Upper bound on strength: length x log2(pool size). */
   function bits(length, opts) {
@@ -69,5 +74,5 @@
         note: 'Generated on your device with secure randomness and never sent anywhere. Use a different password for every account.' };
     }
   };
-  return { meta, spec, generate, bits, strength, crackTime, pools };
+  return { meta, spec, generate, bits, strength, crackTime, pools, pickIndex };
 });

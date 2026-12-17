@@ -6,16 +6,21 @@
   const meta = { slug: 'quadratic-equation-solver', name: 'Quadratic Equation Solver', tagline: 'Roots of ax²+bx+c with steps',
     features: ['Real and complex roots', 'Step-by-step working with the discriminant', 'Vertex and axis of symmetry', 'Falls back to a linear equation when a = 0'] };
   const f = n => L.fmtSmart(Math.abs(n) < 1e-12 ? 0 : n, 6);
+  // A negative number inside working is bracketed, so (−3)² is not read as −3² = −9.
+  const p = n => (n < 0 && f(n) !== '0' ? '(' + f(n) + ')' : f(n));
   function solve(a, b, c) {
     if (a === 0) {
       if (b === 0) return { kind: c === 0 ? 'all' : 'none', roots: [], steps: [c === 0 ? 'Every x is a solution (0 = 0).' : 'No solution (' + f(c) + ' = 0 is false).'] };
-      return { kind: 'linear', roots: [-c / b], steps: ['a = 0, so this is linear: ' + f(b) + 'x + ' + f(c) + ' = 0', 'x = ' + f(-c / b)] };
+      return { kind: 'linear', roots: [-c / b], steps: ['a = 0, so this is linear: ' + f(b) + 'x ' + (c < 0 ? '− ' : '+ ') + f(Math.abs(c)) + ' = 0', 'x = −c / b = ' + f(-c / b)] };
     }
     const D = b * b - 4 * a * c;
     if (!Number.isFinite(D)) L.fail('The numbers are too large to work with; scale the equation down.');
-    const steps = ['Discriminant D = b² − 4ac = ' + f(b) + '² − 4×' + f(a) + '×' + f(c) + ' = ' + f(D)];
+    const steps = ['Discriminant D = b² − 4ac = ' + p(b) + '² − 4×' + p(a) + '×' + p(c) + ' = ' + f(D)];
     const vertex = { x: -b / (2 * a), y: c - b * b / (4 * a) };
-    if (Math.abs(D) < 1e-12) { steps.push('D = 0, so there is one repeated root: x = −b / 2a = ' + f(-b / (2 * a))); return { kind: 'double', roots: [-b / (2 * a)], D, vertex, steps }; }
+    // Zero test relative to the size of b² and 4ac, so tiny coefficients (1e-6x² − 1e-14) still give two roots
+    // while rounding noise such as 0.2² − 4×1×0.01 is still read as a repeated root.
+    const scale = Math.max(b * b, Math.abs(4 * a * c));
+    if (Math.abs(D) <= 1e-12 * scale) { steps.push('D = 0, so there is one repeated root: x = −b / 2a = ' + f(-b / (2 * a))); return { kind: 'double', roots: [-b / (2 * a)], D, vertex, steps }; }
     if (D > 0) {
       const s = Math.sqrt(D);
       // numerically stable form

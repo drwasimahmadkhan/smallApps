@@ -4,7 +4,7 @@
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
   const meta = { slug: 'paint-calculator', name: 'Paint Calculator', tagline: 'How much paint a room needs',
-    features: ['Walls from room length, width and height', 'Takes off doors and windows', 'Ceiling optional, any number of coats', 'Litres and number of tins to buy'] };
+    features: ['Walls from room length, width and height, in metres or feet', 'Takes off doors and windows', 'Ceiling optional, any number of coats', 'Litres and number of tins to buy'] };
   function wallArea(l, w, h, doors, windows) { return Math.max(0, 2 * (l + w) * h - doors * 1.9 - windows * 1.5); }
   /**
    * Tins to buy: the smallest total volume that covers `litres`, then the fewest tins.
@@ -28,11 +28,13 @@
     for (let x = a; x > 0; x -= cl[from[x]]) pick[from[x]]++;
     return pick.map((n, k) => [cl[k] / 100, n]).filter(x => x[1] > 0);
   }
+  const UNITS = { m: 1, ft: 0.3048 };
   const spec = {
     inputs: [
-      { id: 'l', label: 'Room length (m)', type: 'number', value: '4' },
-      { id: 'w', label: 'Room width (m)', type: 'number', value: '3.5' },
-      { id: 'h', label: 'Wall height (m)', type: 'number', value: '2.7' },
+      { id: 'unit', label: 'Room measured in', type: 'select', value: 'm', options: [{ value: 'm', label: 'Metres' }, { value: 'ft', label: 'Feet' }] },
+      { id: 'l', label: 'Room length', type: 'number', value: '4' },
+      { id: 'w', label: 'Room width', type: 'number', value: '3.5' },
+      { id: 'h', label: 'Wall height', type: 'number', value: '2.7' },
       { id: 'doors', label: 'Doors', type: 'number', value: '1' },
       { id: 'windows', label: 'Windows', type: 'number', value: '1' },
       { id: 'ceiling', label: 'Paint the ceiling too', type: 'checkbox', value: false },
@@ -41,7 +43,10 @@
       { id: 'sizes', label: 'Tin sizes you can buy (litres)', type: 'text', value: '1, 4, 10' }
     ],
     compute(v) {
-      const l = L.num(v.l, 'Length', { min: 0.3, max: 100 }), w = L.num(v.w, 'Width', { min: 0.3, max: 100 }), h = L.num(v.h, 'Height', { min: 1, max: 20 });
+      const unit = v.unit === undefined || v.unit === '' ? 'm' : v.unit, f = L.choice(UNITS, unit, 'unit'), ft = unit === 'ft';
+      // Limits are the same room sizes in either unit: 0.3 to 100 m long, 1 to 20 m high.
+      const l = L.num(v.l, 'Length', ft ? { min: 1, max: 328 } : { min: 0.3, max: 100 }) * f, w = L.num(v.w, 'Width', ft ? { min: 1, max: 328 } : { min: 0.3, max: 100 }) * f;
+      const h = L.num(v.h, 'Height', ft ? { min: 3.3, max: 65 } : { min: 1, max: 20 }) * f;
       const doors = L.num(v.doors || '0', 'Doors', { integer: true, min: 0, max: 50 }), windows = L.num(v.windows || '0', 'Windows', { integer: true, min: 0, max: 50 });
       const coats = L.num(v.coats, 'Coats', { integer: true, min: 1, max: 5 }), cover = L.num(v.cover, 'Coverage', { min: 1, max: 30 });
       const sizes = String(v.sizes === undefined ? '' : v.sizes).split(/[,;\s]+/).filter(Boolean).map(x => L.num(x, 'Tin size', { min: 0.1, max: 50 }));
@@ -53,7 +58,7 @@
       const litres = area * coats / cover * 1.1, buy = tins(litres, sizes);
       const bought = buy.reduce((t, [s, n]) => t + s * n, 0);
       return { items: [{ label: 'Paint needed', value: L.fmt(litres, 1) + ' litres', highlight: true }, { label: 'Buy', value: buy.map(([s, n]) => `${L.fmtSmart(n)} × ${L.fmtSmart(s)} L`).join(' + ') },
-        { label: 'Area to paint', value: L.fmt(area, 1) + ' m²' + (ceil ? ` (walls ${L.fmt(walls, 1)} + ceiling ${L.fmt(ceil, 1)})` : '') },
+        { label: 'Area to paint', value: L.fmt(area, 1) + ' m²' + (ft ? ` (${L.fmt(area / 0.09290304, 0)} sq ft)` : '') + (ceil ? ` (walls ${L.fmt(walls, 1)} + ceiling ${L.fmt(ceil, 1)})` : '') },
         { label: 'You will have left over', value: L.fmt(Math.max(0, bought - litres), 1) + ' litres' }],
         note: 'Includes 10% extra for touch-ups. A standard door is about 1.9 m² and a window about 1.5 m². Rough or new plaster can need a primer first.' };
     }

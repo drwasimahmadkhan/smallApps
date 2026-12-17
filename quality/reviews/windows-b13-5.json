@@ -1,0 +1,113 @@
+{
+ "windows/to-do-desktop": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand at Wed 16-Dec-2026 10:00: bill due 14 Dec is 'Overdue by 2 days'; Call Ali due today 09:00 is overdue (time passed); Buy milk 18:00 is 'Due today'; car service due 19 Dec with remind 3 is a reminder, CNIC due 31 Dec with remind 7 (15 days away) is not: 4 tasks need attention. Monthly rent on 31 Jan 2027 done -> 28 Feb -> 31 Mar (no drift to the 28th); a daily task left since 13 Dec and done on 16 Dec moves to 17 Dec; weekly due Fri 18 Dec done early on Wed -> 25 Dec. Limits: reminders show when the list is opened (Go); the framework has no background timer, so the app cannot pop up by itself, and says so in its note. Changes are append-only rows (Added/Done/Moved/Removed), so editing a task's text means removing and re-adding it.",
+  "fixed": [
+   "Month-end repeat first drifted (31st -> 28th -> 28th); repeats now count from the original day and clamp to each month's end (test: 31 Jan -> 28 Feb -> 31 Mar)",
+   "Adding a task with no due date was refused because 'Remind me' holds its default of 1 ('A reminder needs a due date'); the reminder is now simply ignored for undated tasks (test added)"
+  ],
+  "drop": false
+ },
+ "windows/time-tracker-desktop": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand for the week Mon 14 to Sun 20 Dec 2026 at 16 Dec 17:00: Website 09:00-11:30 (2:30) + 1:45 logged = 4:15; Bug fix 23:15-00:45 = 1:30 split 0:45/0:45 across midnight; Accounts running since 14:00 = 3:00; total 8:45 = 8.75 h, at Rs 1,500/h = Rs 13,125; Website share 255/525 = 48.6% and Rs 6,375; the 2 h logged on Sun 13 Dec are outside the week. Starting Client B at 10:20 stops Client A started 09:05 at 1:15. Limits: one timer at a time (starting another stops the first); a timer over 24 hours must be stopped at a typed date and time; times are kept to the minute.",
+  "fixed": [
+   "Report crashed when grouping by project (all label forms were built eagerly); now only the chosen one is built",
+   "A session split at midnight counted 0 entries on its second day; entries are now counted per session in each group",
+   "Project spelling in a date range came from the first row inside the range; now from the first row in the log"
+  ],
+  "drop": false
+ },
+ "windows/calculator-with-history": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 2 + 3 x 4 = 14, (2 + 3) x 4 = 20, 0.1 + 0.2 = 0.3 exactly, -2^2 = -4, 2^3^2 = 512; desk-calculator percent: 200 + 10% = 220, 1,500 - 20% = 1,200, 50 x 10% = 5, 50 / 10% = 500. Tape Rent 25,000 / Bills 8,400 / Food 30,000 / - 10% / total / / 3 gives 27,000, 60,400 and 20,133.33 (Twenty Thousand One Hundred Thirty Three point Three Three); 1,30,000 in words is One Lakh Thirty Thousand, 2,50,00,000 is Two Crore Fifty Lakh. Saved tape file read back block by block. Limits: a line starting with - continues the tape (subtract), so a fresh negative number on a later line must be written (-5), as the help says; answers beyond 10^30 are refused; no trig functions (a desk calculator, not scientific).",
+  "fixed": [
+   "Large answers near 10^30 crashed the display rounding (decimal precision); rounding now uses a wider precision",
+   "The size guard for powers refused 2^99 (under the limit); it now estimates the size with a logarithm"
+  ],
+  "drop": false
+ },
+ "windows/unit-converter-desktop": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 1 acre = 43,560 sq ft = 160 marla of 272.25 sq ft = 8 kanal; 5 kanal = 27,225 sq ft = 0.625 acre; with the 225 sq ft society marla 1 kanal = 4,500 sq ft = 418.06368 m2; 1 tola = 11.6638038 g, 1 maund = 3,200 tola = 37.32417216 kg, 1 tola = 12 masha = 96 ratti; 98.6 F = 37 C, -40 C = -40 F; 10 km/l = 10 L/100 km = 23.5215 mpg (US); 1 GiB = 1.073741824 GB; 100 km/h = 62.1371 mph; 32 psi = 2.206 bar. Exact decimals, rounded to chosen significant digits; a table shows the value in every unit of its kind. Limits: marla size differs by place, so it is a choice (272.25, 250 or 225 sq ft), not a single truth; no currency (rates change and need the internet).",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/habit-tracker-desktop": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on Wed 16-Dec-2026: Walk done 1-5, 10, 13-16 Dec has a current streak of 4 and best of 5, 10 of the 16 days since it started (62%); Read Quran done 14 and 15 Dec keeps a 2-day streak marked 'do it today'; No sugar last done 12 Dec is at 0. Filling in 6-9 Dec joins the runs into a best of 10; undoing 16 Dec drops Walk to 3. The 7-day grid Thu 10 to Wed 16 shows the right ticks. Limits: daily habits only (no 3-times-a-week targets); marks are append-only (Undo rows), stopped habits keep their history and restart when marked again.",
+  "fixed": [
+   "A habit whose only mark was undone was listed as 'stopped'; it is now shown with 0 days and 'never'"
+  ],
+  "drop": false
+ },
+ "windows/journal-desktop": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with three entries: 'rain' finds 'raining' and 'Rain' (2 of 3); rain -office \"long drive\" finds only the Murree entry; #family finds 2 (top tags #family (2), #eid (1), #travel (1)); word count 12 + 9 + 6 = 27; On this day for 16 Dec 2026 shows the 16 Dec 2025 entry (a Tuesday). An entry starting '- Eid shopping' is stored as '- Eid... with a leading apostrophe so Excel does not read it as a formula, and comes back exactly as typed with its line breaks. Limits, said honestly in the app: 'private' means kept only on this computer as a plain CSV, not password-locked (Password-protected Notes does that); entries are not edited in the app (edit the CSV in Excel).",
+  "fixed": [
+   "Word count counted '-' bullets as words; only words with a letter or digit are counted now"
+  ],
+  "drop": false
+ },
+ "windows/password-protected-notes": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked: after saving two notes the file on disk holds no readable note text (JSON header + AES-256-GCM sealed data, 12-byte nonce, scrypt N=2^17 r=8 p=1); read back gives the exact text with its line break and emoji; list is newest-change first with word counts counted by hand (Locker no. 214 / Key with Ammi = 6 words); search 'PTCL home' finds 1 of 2; a wrong password, a changed header field (log_n) and a non-notes file are each refused with a plain message. Delete needs the tick plus a yes/no question; replacing needs a tick. Saves go through a .part file that is reopened before os.replace, and the previous file is kept as .bak. Limits: one .bak generation; after a password change the .bak still opens with the old password (the app says so); notes are plain text (no formatting or attachments).",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/bill-reminder-desktop": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on 16-Dec-2026: LESCO first due 10 Oct, paid twice -> next 10 Dec, overdue 6 days; water from 1 Sep never paid -> 4 due dates unpaid, 29 + 31 + 30 + 16 = 106 days late; quarterly school fee from 5 Oct -> 72 days late with 5 Jan not yet due; committee on the 31st falls on 30 Nov; overdue at usual amounts 1,200 x 4 + 15,000 + 10,000 + 8,400 = Rs 38,200; within 5 days PTCL (today) + gas (20 Dec) = Rs 6,500; per month 8,400 + 2,500 + 4,000 + 36,000/12 + 15,000/3 + 10,000 + 1,200 + 1,000 = Rs 35,100. Paying water once clears 1 Sep and leaves 3 unpaid (76 days late). Limits: alerts show when the list is opened (no background pop-up, as the framework has no timer); the usual amount is an estimate for bills that vary (electricity), while each Paid row records the real amount.",
+  "fixed": [
+   "With only one-time bills left the monthly total crashed (sum of nothing was an int, not a Decimal); fixed and covered by the stop/one-time test"
+  ],
+  "drop": false
+ },
+ "windows/bookmark-manager-desktop": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked with a Chrome-style export: 5 links, the javascript: bookmarklet skipped, https://DAWN.com recognised as the same page as http://dawn.com/, so 3 imported with folders 'Bookmarks bar' and 'Bookmarks bar/Recipes', TAGS food,eid and ADD_DATE 1735689600 = 01-Jan-2025; re-importing adds 0. Adding www.pakwheels.com/used-cars then http://PakWheels.com/used-cars/#top is refused as a duplicate; folder search 'bookmarks bar' includes its subfolder; the export opens in a browser format (Netscape HTML) and re-imports the same 3 links, folders and dates; an existing export file is never replaced ('out (2).html'). Limits: offline only, so it cannot check whether links still work or fetch page titles (a title is made from the address when none is typed); the book is append-only, a change adds an Updated row.",
+  "fixed": [
+   "Export wrote dates as local midnight, which moved them back a day when re-imported east of UTC (Pakistan, UTC+5); dates now go out as midnight UTC, and the test checks the exact ADD_DATE",
+   "Folder names from an import lost every + and = inside them (C++ became C); only leading formula characters are dropped now"
+  ],
+  "drop": false
+ },
+ "windows/snippet-library": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: a 5-line Python snippet with tabs and a blank line comes back byte for byte; its language is guessed as Python and said to be a guess; a snippet starting '-- comment' / '=SUM(A1:A3)' is stored with a leading ' (Excel-safe) and shown exactly as typed; search 'csv' finds 1, language 'sql' finds 2, '#report sum' finds the SQL report; lines 5 + 3 + 2 = 10; replacing keeps the old tags when the Tags box is empty and shows 'version 2'; a .ps1 file with a BOM and CRLF is added as PowerShell with clean line ends; an .exe is refused as not text. Limits: 32,000 characters per snippet (an Excel cell holds 32,767, so the library stays safe to open in Excel); spaces at line ends are trimmed; no syntax colouring (the window shows plain text); the language guess is a few simple patterns.",
+  "fixed": [
+   "Removing a snippet wrote its whole code again into the Removed row; the Removed row now holds only the title"
+  ],
+  "drop": false
+ }
+}

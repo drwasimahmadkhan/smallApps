@@ -10,7 +10,11 @@
     const seen = new Map(), out = [];
     let removed = 0, empty = 0;
     for (const line of L.lines(text)) {
-      if (o.dropEmpty && !line.trim()) { empty++; continue; }
+      if (!line.trim()) {
+        // blank lines are either all removed or all kept (they separate groups; they are not "duplicates")
+        if (o.dropEmpty) empty++; else out.push(o.trim ? '' : line);
+        continue;
+      }
       let key = o.trim ? line.trim().replace(/\s+/g, ' ') : line;
       if (o.ignoreCase) key = key.toLowerCase();
       if (seen.has(key)) { removed++; seen.get(key).count++; continue; }
@@ -18,7 +22,7 @@
       seen.set(key, { line: kept, count: 1 }); out.push(kept);
     }
     const dupes = [...seen.values()].filter(x => x.count > 1).sort((a, b) => b.count - a.count);
-    return { lines: out, removed, empty, dupes };
+    return { lines: out, removed, empty, dupes, total: L.lines(text).length };
   }
   const spec = {
     inputs: [
@@ -32,9 +36,9 @@
       if (!text.trim()) L.fail('Paste a list with one item per line.');
       if (text.length > 5000000) L.fail('The list is too long (over 5,000,000 characters).');
       const r = dedupe(text, v);
-      return { items: [{ label: 'Unique lines', value: String(r.lines.length) }, { label: 'Duplicates removed', value: String(r.removed) }, { label: 'Empty lines removed', value: String(r.empty) }],
+      return { items: [{ label: 'Lines kept', value: String(r.lines.length) }, { label: 'Duplicates removed', value: String(r.removed) }, { label: 'Empty lines removed', value: String(r.empty) }, { label: 'Lines read', value: String(r.total) }],
         text: r.lines.join('\n'), filename: 'unique-lines.txt',
-        table: r.dupes.length ? { caption: 'Lines that were repeated', columns: ['Line', 'Times'], rows: r.dupes.slice(0, 100).map(d => [d.line, d.count]) } : undefined };
+        table: r.dupes.length ? { caption: r.dupes.length > 100 ? `Lines that were repeated (the 100 most repeated of ${r.dupes.length})` : 'Lines that were repeated', columns: ['Line', 'Times'], rows: r.dupes.slice(0, 100).map(d => [d.line, d.count]) } : undefined };
     }
   };
   return { meta, spec, dedupe };

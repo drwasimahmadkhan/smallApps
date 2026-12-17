@@ -38,3 +38,14 @@ test('rejects bad numbers, no tin sizes and doors filling the walls', () => {
   assert.throws(() => run({ sizes: '1, big' }), /valid number/);
   assert.throws(() => run({ l: '1', w: '1', h: '1', doors: '10' }), /all the wall area/);
 });
+test('re-audit by hand in feet: a 12 x 14 ft room with 10 ft walls', () => {
+  // 2 x (12 + 14) x 10 = 520 sq ft = 48.31 m²; minus door 1.9 and window 1.5 = 44.91 m²
+  // x 2 coats / 10 m² per L x 1.1 = 9.88 L; one 10 L tin (1,000 cl, same as 4 + 4 + 1 + 1 but fewer tins)
+  const r = run({ unit: 'ft', l: '12', w: '14', h: '10' });
+  assert.equal(r.items[0].value, '9.9 litres');
+  assert.equal(r.items[1].value, '1 × 10 L');
+  assert.equal(r.items[2].value, '44.9 m² (483 sq ft)');
+  assert.equal(r.items[3].value, '0.1 litres');
+  assert.throws(() => run({ unit: 'ft', h: '2' }), /at least 3.3/);
+  assert.throws(() => run({ unit: 'yards' }), /valid unit/);
+});

@@ -1,0 +1,479 @@
+"""Habit Tracker (desktop) core: daily habits marked done, with current and best streaks, kept in a CSV log.
+
+Each mark is one row (Date, Habit, Entry, Note) added at the end of the file; a mistake is taken back with an
+Undo row, so the log is never rewritten. A streak is the number of days in a row the habit was done. Today's
+streak still counts if the habit was done yesterday (the day is not over yet), and is shown as "do it today".
+"Last 30 days" counts days done in the last 30 days, or since the first mark if the habit is newer.
+"""
+from __future__ import annotations
+
+# ---------- the book file: a CSV kept by the user, also readable in Excel ----------
+# (the same small helpers are used by each smallApps book; kept in this file so the app stands alone)
+import csv
+import difflib
+import io
+import re
+from datetime import date, datetime, time, timedelta
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+
+from smallapps_win.spec import InputError, fail, number
+
+MAX_FILE = 50 * 1024 * 1024    # bytes; a book this big is not a personal book
+MAX_TEXT = 120
+MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+FULL_MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+               "november", "december"]
+CSV_TYPES = [("CSV book", "*.csv"), ("All files", "*.*")]
+
+
+def clean(value) -> str:
+    """Trim and collapse runs of spaces, tabs and line breaks."""
+    return " ".join(str(value if value is not None else "").split())
+
+
+def key(value) -> str:
+    """How names are matched: 'pay  BILLS ' and 'Pay bills' are the same."""
+    return clean(value).casefold()
+
+
+def text(value, label: str, *, required: bool = True, max_len: int = MAX_TEXT) -> str:
+    t = clean(value)
+    if required and not t:
+        fail(f"Enter the {label.lower()}.")
+    if len(t) > max_len:
+        fail(f"{label} is too long (at most {max_len} characters).")
+    if t[:1] in ("=", "+", "@"):
+        fail(f"{label} cannot start with =, + or @ (Excel would treat it as a formula).")
+    return t
+
+
+def long_text(value, label: str, *, required: bool = True, max_len: int = 20000) -> str:
+    """Text that keeps its line breaks and indents (only blank lines at the ends are trimmed)."""
+    t = str(value if value is not None else "").replace("\r\n", "\n").replace("\r", "\n")
+    t = "\n".join(line.rstrip() for line in t.split("\n")).strip("\n")
+    if required and not t.strip():
+        fail(f"Enter the {label.lower()}.")
+    if len(t) > max_len:
+        fail(f"{label} is too long (at most {max_len:,} characters).")
+    if "\x00" in t:
+        fail(f"{label} has a hidden NUL character in it; paste it as plain text.")
+    return t
+
+
+def cell_out(t: str) -> str:
+    """A long text as stored in the CSV. Text that starts like a formula (=, +, -, @) gets a leading ' so
+    Excel shows it as text; cell_in takes it off again, so the text comes back exactly as typed."""
+    return "'" + t if t[:1] in ("=", "+", "-", "@", "'", "\t") else t
+
+
+def cell_in(t: str) -> str:
+    t = t.replace("\r\n", "\n").replace("\r", "\n")
+    return t[1:] if t[:1] == "'" and t[1:2] in ("=", "+", "-", "@", "'", "\t") else t
+
+
+def _date_parts(t: str, month_first: bool = False):
+    t = t.strip()
+    m = re.fullmatch(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", t)
+    if m:
+        return int(m[1]), int(m[2]), int(m[3])
+    m = re.fullmatch(r"(\d{1,2})[-/. ]+([A-Za-z]{3,9})[-/., ]+(\d{2}|\d{4})", t)
+    if m and m[2][:3].lower() in MONTHS and FULL_MONTHS[MONTHS.index(m[2][:3].lower())].startswith(m[2].lower()):
+        y = int(m[3])
+        return (2000 + y if y < 100 else y), MONTHS.index(m[2][:3].lower()) + 1, int(m[1])
+    m = re.fullmatch(r"(\d{1,2})[-/.](\d{1,2})[-/.](\d{2}|\d{4})", t)
+    if m:
+        y = int(m[3])
+        a, b = int(m[1]), int(m[2])
+        d, mo = (b, a) if month_first else (a, b)
+        return (2000 + y if y < 100 else y), mo, d
+    return None
+
+
+def parse_date(value, label: str, *, month_first: bool = False) -> date:
+    """16-12-2026, 16/12/2026, 2026-12-16, 16-Dec-2026 or 16-Dec-26 (Excel's way). Day comes first."""
+    t = clean(value)
+    if not t:
+        fail(f"Enter the {label.lower()}.")
+    parts = _date_parts(t, month_first)
+    try:
+        d = date(*parts) if parts else None
+    except ValueError:
+        d = None
+    if d is None:
+        fail(f"{label} \"{t}\" is not a date. Write it day first, e.g. 16-12-2026.")
+    if not 1990 <= d.year <= 2100:
+        fail(f"{label} {t} is outside the years 1990 to 2100.")
+    return d
+
+
+def optional_date(value, label: str, today: date) -> date:
+    """Empty means today."""
+    return parse_date(value, label) if clean(value) else today
+
+
+def show_date(d: date) -> str:
+    """16-Dec-2026: written this way the month can never be mistaken for the day."""
+    return f"{d.day:02d}-{MONTHS[d.month - 1].title()}-{d.year}"
+
+
+def parse_time(value, label: str) -> time:
+    """9:30, 09:30, 21:30, 9:30 pm, 9 pm or 9.30 -> a time of day."""
+    t = clean(value).lower().replace(" ", "")
+    m = re.fullmatch(r"(\d{1,2})(?:[:.](\d{2}))?(?:[:.](\d{2}))?(am|pm|a\.m\.|p\.m\.)?", t)
+    if not m or (m[2] is None and not m[4]):
+        fail(f"{label} \"{clean(value)}\" is not a time. Write it like 9:30, 21:30 or 9:30 pm.")
+    h, mi, s = int(m[1]), int(m[2] or 0), int(m[3] or 0)
+    if m[4]:
+        if not 1 <= h <= 12:
+            fail(f"{label} \"{clean(value)}\": with am or pm the hour must be 1 to 12.")
+        h = h % 12 + (12 if m[4].startswith("p") else 0)
+    if h > 23 or mi > 59 or s > 59:
+        fail(f"{label} \"{clean(value)}\" is not a time of day (00:00 to 23:59).")
+    return time(h, mi, s)
+
+
+def show_time(t: time) -> str:
+    return f"{t.hour:02d}:{t.minute:02d}"
+
+
+def book_path(value, *, must_exist: bool, what: str = "book") -> Path:
+    t = clean(value).strip('"')
+    if not t:
+        fail(f"Choose the {what} file (a .csv file; type a new name to start a new {what}).")
+    p = Path(t)
+    if p.suffix.lower() in (".xlsx", ".xls", ".xlsm", ".ods"):
+        fail(f"{p.name} is an Excel file. Use a .csv {what} (Excel can open and save CSV).")
+    if p.suffix.lower() not in (".csv", ".txt"):
+        fail(f"{p.name} is not a .csv file. Give the {what} a name ending in .csv.")
+    if p.exists() and not p.is_file():
+        fail(f"{p} is a folder, not a {what} file.")
+    if must_exist and not p.is_file():
+        fail(f"There is no {what} at {p} yet. Add the first entry to start it.")
+    if not p.parent.is_dir():
+        fail(f"Folder not found: {p.parent}")
+    return p
+
+
+def _read_text(path: Path) -> tuple[bytes, str, str]:
+    try:
+        if path.stat().st_size > MAX_FILE:
+            fail(f"{path.name} is too large to be a book file.")
+        raw = path.read_bytes()
+    except PermissionError:
+        fail(f"{path.name} is open in another program (such as Excel). Close it and try again.")
+    except OSError as e:
+        fail(f"{path.name} could not be read ({e.strerror or e}).")
+    if raw[:2] == b"PK":
+        fail(f"{path.name} is really an Excel file. In Excel use Save As, CSV.")
+    if raw.startswith(b"\xef\xbb\xbf"):
+        return raw, raw[3:].decode("utf-8", errors="replace"), "utf-8"
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw, raw.decode("utf-16", errors="replace"), "utf-16"
+    try:
+        return raw, raw.decode("utf-8"), "utf-8"
+    except UnicodeDecodeError:
+        return raw, raw.decode("cp1252", errors="replace"), "cp1252"
+
+
+def _delimiter(first_line: str) -> str:
+    d = max(",;\t", key=first_line.count)
+    return d if first_line.count(d) else ","
+
+
+def _table(path: Path, columns: list[str]):
+    raw, body, enc = _read_text(path)
+    lines = body.splitlines()
+    first = next((ln for ln in lines if ln.strip()), "")
+    delim = _delimiter(first)
+    try:
+        rows = list(csv.reader(io.StringIO(body, newline=""), delimiter=delim))
+    except csv.Error as e:
+        fail(f"{path.name} is not a readable CSV file ({e}).")
+    h = next((i for i, r in enumerate(rows) if any(c.strip() for c in r)), None)
+    if h is None:
+        return raw, enc, delim, rows, {}, h
+    header = [key(c) for c in rows[h]]
+    where = {}
+    for col in columns:
+        if key(col) not in header:
+            fail(f"{path.name} is not this kind of book: it has no \"{col}\" column. "
+                 f"The first row should be: {', '.join(columns)}.")
+        where[col] = header.index(key(col))
+    return raw, enc, delim, rows, where, h
+
+
+def read_book(path: Path, columns: list[str], keep: tuple[str, ...] = ()) -> list[tuple[int, dict]]:
+    """[(row number, {column: text})] for every non-blank row under the header. Columns in `keep` keep
+    their line breaks (long texts); the others are trimmed to one line."""
+    if not path.is_file():
+        return []
+    _, _, _, rows, where, h = _table(path, columns)
+    out = []
+    for i in range(h + 1 if h is not None else 0, len(rows)):
+        r = rows[i]
+        if not any(c.strip() for c in r):
+            continue
+        out.append((i + 1, {col: (cell_in(r[j]) if col in keep else clean(r[j])) if j < len(r) else ""
+                            for col, j in where.items()}))
+    return out
+
+
+def at_row(n: int, fn, *args, **kw):
+    """Run a check on one row of the file; a problem names the row so it can be fixed in Excel."""
+    try:
+        return fn(*args, **kw)
+    except InputError as e:
+        fail(f"Row {n} of the book: {e}")
+
+
+def append_rows(path: Path, columns: list[str], new_rows: list[dict], *, refuse_duplicate: bool = True) -> int:
+    """Add rows at the end of the book (created with a header if new). Never rewrites old rows.
+    Returns the row number of the first new row (the header is row 1)."""
+    try:
+        if not path.exists():
+            buf = io.StringIO()
+            w = csv.writer(buf, lineterminator="\r\n")
+            w.writerow(columns)
+            for values in new_rows:
+                w.writerow([values.get(c, "") for c in columns])
+            with open(path, "x", encoding="utf-8-sig", newline="") as f:  # BOM: Excel shows Urdu letters
+                f.write(buf.getvalue())
+            return 2
+        raw, enc, delim, rows, where, h = _table(path, columns)
+        if enc == "utf-16":
+            fail(f"{path.name} is saved as Unicode text. In Excel use Save As, CSV UTF-8, then try again.")
+        width = max([len(rows[h])] + [j + 1 for j in where.values()]) if h is not None else len(columns)
+        lines = []
+        for values in new_rows:
+            if h is None:
+                lines.append([values.get(c, "") for c in columns])
+                continue
+            line = [""] * width
+            for col, j in where.items():
+                line[j] = values.get(col, "")
+            lines.append(line)
+        last = next((r for r in reversed(rows) if any(c.strip() for c in r)), None)
+
+        def padded(r):
+            return [clean(c) for c in r] + [""] * (width - len(r))
+        if refuse_duplicate and last is not None and h is not None and rows.index(last) > h and lines \
+                and padded(last) == padded(lines[0]):
+            fail("This entry is exactly the same as the last row of the book, so it was not added twice. "
+                 "If it really is a second entry, add a note to tell them apart.")
+        nl = "\r\n" if b"\r\n" in raw or not raw else "\n"
+        buf = io.StringIO()
+        w = csv.writer(buf, delimiter=delim, lineterminator=nl)
+        if h is None:
+            w.writerow(columns)
+        w.writerows(lines)
+        data = ("" if not raw or raw.endswith((b"\n", b"\r")) or h is None else nl) + buf.getvalue()
+        if h is None and raw.strip():
+            data = nl + data
+        try:
+            encoded = data.encode(enc)
+        except UnicodeEncodeError:
+            fail(f"{path.name} is saved in an old encoding that cannot hold these letters. "
+                 "In Excel use Save As, CSV UTF-8, then try again.")
+        with open(path, "ab") as f:
+            f.write(encoded)
+        return len(rows) + (2 if h is None else 1)
+    except PermissionError:
+        fail(f"{path.name} is open in another program (such as Excel). Close it and try again.")
+    except FileExistsError:
+        fail(f"{path.name} was created by another program just now. Try again.")
+    except OSError as e:
+        fail(f"Could not write to {path.name} ({e.strerror or e}).")
+
+
+def add_checked(path: Path, columns: list[str], new_rows, check, *, refuse_duplicate: bool = True) -> int:
+    """append_rows, then read the whole book back with `check`. If the new rows would make the book
+    wrong the file is put back exactly as it was."""
+    if isinstance(new_rows, dict):
+        new_rows = [new_rows]
+    existed = path.exists()
+    size = path.stat().st_size if existed else 0
+    n = append_rows(path, columns, new_rows, refuse_duplicate=refuse_duplicate)
+    try:
+        check(path)
+    except InputError as e:
+        try:
+            if existed:
+                with open(path, "r+b") as f:
+                    f.truncate(size)
+            else:
+                path.unlink()
+        except OSError:
+            fail(f"This entry made the book wrong and could not be taken out again: {e} "
+                 f"Delete the rows from row {n} in Excel.")
+        fail(f"This entry was not added, because the book would then be wrong: {e}")
+    return n
+
+
+def find_name(wanted: str, names: dict[str, str], what: str) -> str:
+    """The key of a name already in the book, with a 'did you mean' hint when it is missing."""
+    k = key(wanted)
+    if k in names:
+        return k
+    close = difflib.get_close_matches(k, list(names), n=3, cutoff=0.6)
+    hint = f" Did you mean {', '.join(names[c] for c in close)}?" if close else ""
+    fail(f"There is no {what} called \"{clean(wanted)}\" in this book.{hint}")
+
+
+def date_range(start_text, end_text) -> tuple[date | None, date | None]:
+    start = parse_date(start_text, "From date") if clean(start_text) else None
+    end = parse_date(end_text, "To date") if clean(end_text) else None
+    if start and end and start > end:
+        fail("The From date is after the To date.")
+    return start, end
+
+
+def in_range(d: date, start: date | None, end: date | None) -> bool:
+    return (start is None or d >= start) and (end is None or d <= end)
+
+
+from smallapps_win.spec import Result
+
+COLUMNS = ["Date", "Habit", "Entry", "Note"]
+DONE, UNDO, STOPPED = "Done", "Undo", "Stopped"
+SHOW, MARK, UNMARK, STOP = "Show my streaks", "Mark done", "Undo a mark", "Stop tracking a habit"
+ACTIONS = [SHOW, MARK, UNMARK, STOP]
+MAX_GRID = 14
+
+
+def load(path: Path) -> dict[str, dict]:
+    """{habit key: {'name', 'days': set of dates done, 'stopped': date or None, 'row'}} in file order."""
+    habits: dict[str, dict] = {}
+    for n, e in read_book(path, COLUMNS):
+        d = at_row(n, parse_date, e["Date"], "Date")
+        name = at_row(n, text, e["Habit"], "Habit", max_len=60)
+        h = habits.setdefault(key(name), {"name": name, "days": set(), "stopped": None, "row": n})
+        entry = key(e["Entry"])
+        if entry == key(DONE):
+            if d in h["days"]:
+                fail(f"Row {n} of the book: {name} is already marked done on {show_date(d)}.")
+            h["days"].add(d)
+            h["stopped"] = None
+        elif entry == key(UNDO):
+            if d not in h["days"]:
+                fail(f"Row {n} of the book: Undo for {name} on {show_date(d)}, which was not marked done.")
+            h["days"].discard(d)
+        elif entry == key(STOPPED):
+            h["stopped"] = d
+        else:
+            fail(f"Row {n} of the book: Entry should be {DONE}, {UNDO} or {STOPPED}.")
+    return habits
+
+
+def streak_ending(days: set, last: date) -> int:
+    n = 0
+    while last - timedelta(days=n) in days:
+        n += 1
+    return n
+
+
+def best_streak(days: set) -> tuple[int, date | None]:
+    """(length, last day) of the longest run of days in a row."""
+    best, end, run_, prev = 0, None, 0, None
+    for d in sorted(days):
+        run_ = run_ + 1 if prev and (d - prev).days == 1 else 1
+        if run_ > best:
+            best, end = run_, d
+        prev = d
+    return best, end
+
+
+def current(days: set, today: date) -> tuple[int, bool]:
+    """(streak, at risk): a streak still counts today if it reached yesterday; it is at risk until done today."""
+    if today in days:
+        return streak_ending(days, today), False
+    s = streak_ending(days, today - timedelta(days=1))
+    return s, s > 0
+
+
+def plural(n: int, word: str = "day") -> str:
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def report(habits: dict, today: date, grid: int) -> Result:
+    active = [h for h in habits.values() if h["stopped"] is None]
+    stopped = [h for h in habits.values() if h["stopped"] is not None]
+    grid_days = [today - timedelta(days=i) for i in range(grid - 1, -1, -1)]
+    rows, done_today, at_risk, top = [], 0, [], (0, "")
+    best_ever = (0, "")
+    for h in sorted(active, key=lambda h: key(h["name"])):
+        days = {d for d in h["days"] if d <= today}
+        cur, risk = current(days, today)
+        best, _ = best_streak(days)
+        first = min(days, default=today)
+        window = min(30, (today - first).days + 1)
+        recent = sum(1 for d in days if (today - d).days < window)
+        done_today += today in days
+        if risk:
+            at_risk.append(h["name"])
+        if cur > top[0]:
+            top = (cur, h["name"])
+        if best > best_ever[0]:
+            best_ever = (best, h["name"])
+        rows.append([h["name"], plural(cur) + (" (do it today)" if risk else ""), plural(best),
+                     f"{recent}/{window} ({recent * 100 // window}%)", len(days), show_date(max(days)) if days else "never"]
+                    + ["\u2713" if d in days else "\u00b7" for d in grid_days])
+    cols = ["Habit", "Current streak", "Best streak", "Last 30 days", "Days done", "Last done"] + \
+        [f"{d:%a} {d.day}" for d in grid_days]
+    note = "A streak still counts while it reached yesterday; do the habit today to keep it going."
+    if stopped:
+        note += f" Not shown (stopped): {', '.join(sorted(h['name'] for h in stopped))}."
+    return Result(items=[("Done today", f"{done_today} of {len(active)} habits"),
+                         ("Longest streak now", f"{plural(top[0])} ({top[1]})" if top[0] else "none yet"),
+                         ("Keep them going today", ", ".join(at_risk) if at_risk else "nothing at risk"),
+                         ("Best streak ever", f"{plural(best_ever[0])} ({best_ever[1]})" if best_ever[0] else "none yet")],
+                  columns=cols, rows=rows, note=note)
+
+
+def new_row(v: dict, action: str, today: date, habits: dict) -> dict:
+    d = optional_date(v.get("date"), "Date", today)
+    if d > today:
+        fail(f"{show_date(d)} is in the future; a habit can only be marked once it is done.")
+    name = text(v.get("habit"), "Habit", max_len=60)
+    k = key(name)
+    note = text(v.get("note"), "Note", required=False, max_len=200)
+    if action == MARK:
+        if k not in habits:
+            close = difflib.get_close_matches(k, list(habits), n=1, cutoff=0.8)
+            if close and not v.get("new"):
+                fail(f"Did you mean {habits[close[0]]['name']}? To start a new habit called \"{name}\", "
+                     "tick \"This is a new habit\".")
+        elif d in habits[k]["days"]:
+            fail(f"{habits[k]['name']} is already marked done on {show_date(d)}.")
+        return {"Date": show_date(d), "Habit": habits[k]["name"] if k in habits else name, "Entry": DONE, "Note": note}
+    h = habits[find_name(name, {k2: h2["name"] for k2, h2 in habits.items()}, "habit")]
+    if action == UNMARK:
+        if d not in h["days"]:
+            fail(f"{h['name']} is not marked done on {show_date(d)}, so there is nothing to undo.")
+        return {"Date": show_date(d), "Habit": h["name"], "Entry": UNDO, "Note": note}
+    if h["stopped"] is not None:
+        fail(f"{h['name']} is already stopped. Marking it done again starts it again.")
+    return {"Date": show_date(today), "Habit": h["name"], "Entry": STOPPED, "Note": note}
+
+
+def run(v: dict, today: date) -> Result:
+    action = v.get("action") or SHOW
+    if action not in ACTIONS:
+        fail("Choose what to do.")
+    grid = int(number(clean(v.get("grid")) or "7", "Days in the grid", minimum=1, maximum=MAX_GRID, integer=True))
+    path = book_path(v.get("book"), must_exist=action != MARK, what="habit log")
+    msg = ""
+    if action != SHOW:
+        row = new_row(v, action, today, load(path))
+        add_checked(path, COLUMNS, row, load, refuse_duplicate=False)
+        h = load(path)[key(row["Habit"])]
+        cur, _ = current({d for d in h["days"] if d <= today}, today)
+        msg = {MARK: f"Marked {row['Habit']} done on {row['Date']}; streak now {plural(cur)}. ",
+               UNMARK: f"Took back {row['Habit']} on {row['Date']}; streak now {plural(cur)}. ",
+               STOP: f"Stopped tracking {row['Habit']}; its history is kept. "}[action]
+    habits = load(path)
+    if not habits:
+        fail(f"The habit log {path.name} has no entries yet. Mark a habit done to start it.")
+    res = report(habits, today, grid)
+    res.note = msg + res.note
+    return res

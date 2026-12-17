@@ -19,3 +19,25 @@ test('rejects bad and overflowing coefficients', () => {
   assert.throws(() => spec.compute({ a: 'x', b: '1', c: '1' }), /valid number/);
   assert.throws(() => spec.compute({ a: '1', b: '1e200', c: '1' }), /too large/);
 });
+test('re-audit: tiny coefficients keep two roots; rounding noise is still a repeated root', () => {
+  // 1e-6·x² − 1e-14 = 0 → x² = 1e-8 → x = ±1e-4 (was wrongly a double root at 0)
+  const r = solve(1e-6, 0, -1e-14);
+  assert.equal(r.kind, 'real');
+  assert.ok(Math.abs(r.roots[0] + 1e-4) < 1e-16 && Math.abs(r.roots[1] - 1e-4) < 1e-16);
+  // x² + 0.2x + 0.01 = (x + 0.1)², but 0.2² − 0.04 is 6.9e-18 in floating point
+  const d = solve(1, 0.2, 0.01);
+  assert.equal(d.kind, 'double');
+  assert.ok(Math.abs(d.roots[0] + 0.1) < 1e-15);
+});
+test('re-audit: −2x² + 4x − 10 by hand, with bracketed negatives in the working', () => {
+  const { spec } = require('./logic.js');
+  // D = 16 − 80 = −64; x = (−4 ± 8i) / −4 = 1 ∓ 2i; vertex (1, −2 + 4 − 10) = (1, −8)
+  const r = spec.compute({ a: '-2', b: '4', c: '-10' });
+  assert.equal(r.items[0].value, '1 ± 2i');
+  assert.equal(r.items[1].value, '(1, -8)');
+  assert.equal(r.items[4].value, 'downward (maximum at the vertex)');
+  assert.match(r.text, /4² − 4×\(-2\)×\(-10\) = -64/);
+  assert.match(spec.compute({ a: '1', b: '-3', c: '2' }).text, /\(-3\)² − 4×1×2 = 1/);
+  assert.match(spec.compute({ a: '0', b: '2', c: '-4' }).text, /2x − 4 = 0/);
+  assert.throws(() => spec.compute({ a: '1', b: '', c: '1' }), /valid number/);
+});

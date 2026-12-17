@@ -1,0 +1,235 @@
+{
+ "web/travel-itinerary-builder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 1 Jan 2027 is a Friday, so 9 Apr 2027 (98 days later) is a Friday and a 4-day trip ends Monday 12 Apr with 3 nights; day 3 (Sunday 11 Apr) has no plans and is listed as a free day. 2028-02-27 + 3 days passes 29 Feb 2028 and ends Wed 1 Mar. '7:30 pm' sorts as 19:30, '12 am' as 00:00 and '12 pm' as 12:00. Limits: one place per plan line, no maps or travel-time estimates; 'print' is the browser print dialog of the whole page (heading and summary lines included).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/visa-document-checklist": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: tourist + salaried + earlier visas = 6 basic + 5 short-stay + 1 itinerary + 3 job papers + 1 earlier visas = 16 items; with 1, 4, 5 ticked, 3 of 16 ready. Return 24 Jun 2027 + 6 months = 24 Dec 2027, so a passport expiring 30 Nov 2027 is 24 days short; return 31 Aug 2027 + 6 months clamps to 29 Feb 2028. 1 Jan to 15 Apr 2027 counts 105 days and triggers the 90-day short-stay warning. Limits: a general list of commonly requested documents for Pakistani applicants, not any one embassy's official list (the note says to check the embassy or visa centre); the 6-month passport rule and the 90-day short-stay limit are common rules, not universal.",
+  "fixed": [
+   "'1 days' in the passport warning now reads '1 day'"
+  ],
+  "drop": false
+ },
+ "web/jet-lag-planner": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: Karachi (UTC+5) to London (UTC+0) on 20 Jan 2027 is 5 h west; bedtime 23:00 moved 1 h later on each of the nights of 17, 18 and 19 Jan gives 00:00, 01:00 and 02:00 with wake-up 08:00 to 10:00; 2 h remain, at 1.5 h a day westward about 2 days; 02:00 Karachi is 21:00 London. In July London is UTC+1 so 4 h; New York is 10 h behind Karachi on 10 Mar 2027 and 9 h after US clocks change on 14 Mar 2027. Tokyo (+4 h) moves sleep earlier; Nepal (+45 min) stops at 45 min. Limits: a rule-of-thumb plan (1 h/day east, 1.5 h/day west), not medical advice; the difference is taken at noon UTC on the departure date, so a clock change during the trip can make it an hour off (said in the note); 27 common zones only.",
+  "fixed": [
+   "Test expectation corrected: the 'Long shift' tip only applies from 10 h, so it shows for New York before 14 Mar (10 h) and not after (9 h)"
+  ],
+  "drop": false
+ },
+ "web/distance-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against Vincenty's 1975 reference pair (Geoscience Australia): Flinders Peak to Buninyong = 54,972.271 m at 306° 52' 05.37\", entered in degrees-minutes-seconds with S/E letters; matches to under 2 mm. By hand: 1° along the equator = 6,378,137 m × π/180 = 111.319 km (69.171 mi, 60.108 nmi); on the sphere 6371.0088 × π/180 = 111.195 km; 1° along a meridian from the equator 110.574 km; opposite points (0,0) and (0,180) give π × 6371.0088 = 20,015.114 km on the sphere. Limits: straight-line distance only, not road distance (said in the note); for points more than 179° apart the sphere value is used, which can be off by up to about 0.5%.",
+  "fixed": [
+   "Place names ending in N/S/E/W (like 'Lahore') were read as a hemisphere letter and gave a confusing message; now refused as 'not a coordinate'",
+   "Vincenty's method returned a wrong value (20,015 km on a non-geodesic path) for exactly opposite points instead of failing; points over 179° apart now use the sphere, with a note"
+  ],
+  "drop": false
+ },
+ "web/currency-cash-planner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: AED 150 a day × 5 + 200 one-off = 950, +10% = 1,045, rounded up to AED 10 notes = 1,050, × Rs 76.50 = Rs 80,325; USD 60 × 4 = 240, +10% = 264, up to US$ 20 notes = 280 = Rs 78,400; total Rs 1,58,725 = US$ 566.88 at Rs 280, within a US$ 5,000 limit by 4,433.13. SAR 4,000 × 5 days +10% = 22,000 × 74.6 = Rs 16,41,200 = US$ 5,861.43, over by 861.43. Limits: rates and the State Bank cash limit are inputs with labelled example values, not live figures; one rate per currency (no buy/sell spread); the limit check converts at one US dollar rate you enter.",
+  "fixed": [
+   "Rupee amounts per currency were summed unrounded, so the lines could disagree with the total by a rupee; each line is now whole rupees and the total is their sum"
+  ],
+  "drop": false
+ },
+ "web/holiday-planner": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand on a two-week example: holiday Thu 7 Jan 2027 with a Sat-Sun weekend; 1 leave day goes on Fri 8 Jan for Thu 7 to Sun 10 (4 days); a second day goes on Wed 6 Jan making Wed 6 to Sun 10 rather than a plain long weekend. Pakistan 2027 example with 4 days: Tue 9 Mar joins Eid ul Fitr (Wed 10 to Fri 12) and the weekend for 6 days; Fri 14 May joins the weekend to Eid ul Adha (Mon 17 to Wed 19) for 6; Fri 11 Jun gives Ashura 5; Thu 4 Feb gives Kashmir Day 4; total 21. Labour Day, Independence Day and Quaid-e-Azam Day 2027 fall on Saturdays and are listed. Limits: greedy (best days off per leave day, one pick at a time), so it is a strong plan, not a proven optimum (said in the note); Eid, Ashura and Milad dates in the example are expected dates marked moon-dependent, to be replaced by the announced ones; leave capped at 120 days and plans at 3 years.",
+  "fixed": [
+   "The first version picked breaks once each and could not grow a chosen break, so spare leave went to January long weekends; picks can now extend an earlier break (Eid ul Fitr grows to 9 days)",
+   "Plain long weekends were ranked level with holiday breaks; leave now goes first to breaks around weekday public holidays",
+   "A holiday that falls on a weekend no longer counts as 'a holiday break' (it adds no day off)",
+   "Leave balance capped at 120 days so a huge entry cannot slow the page"
+  ],
+  "drop": false
+ },
+ "web/time-zone-converter": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 09:00 Karachi (UTC+5) on Wed 20 Jan 2027 = 04:00 UTC = 04:00 London and 23:00 Tue 19 Jan in New York (UTC-5); in July London is UTC+1 so 05:00; India is 30 min and Nepal 45 min ahead of Pakistan; Newfoundland in summer (UTC-2:30) is 7 h 30 min behind; 08:00 Auckland (UTC+13) on 1 Jan 2027 = 19:00 UTC on 31 Dec 2026 = 00:00 Karachi. New York 2027: 02:30 on 14 Mar does not exist (clocks jump) and is read with EST; 01:30 on 7 Nov happens twice and the first (EDT, 05:30 UTC = 10:30 PKT) is used, with a message. Limits: 41 listed places only (no free-typed zone names); rules are the browser's time zone database.",
+  "fixed": [
+   "Sub-hour differences read '0 h 30 min'; now '30 min'"
+  ],
+  "drop": false
+ },
+ "web/trip-expense-log": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: AED 120 + 85 + 169 = 374 × 76.5 = Rs 28,611; US$ 10 × 280 = Rs 2,800; plus Rs 15,000 gifts = Rs 46,411; budget 60,000 leaves 13,589 (77% used); 46,411 over 10 to 12 June (3 days) = 15,470.33 a day; 11 June is the biggest day at 12,928.50 + 2,800 = 15,728.50; shopping is 15,000 / 46,411 = 32%. Amounts are kept in whole paisa so lines, running total and categories add up. Limits: one rate per currency for the whole trip (enter what your card actually charged); the daily average counts every day from the first to the last expense; the log lives in this browser's storage (said in the note) and can be downloaded as CSV.",
+  "fixed": [
+   "A budget of 0 showed '100% used' whatever was spent; the percentage is now left out for a zero budget"
+  ],
+  "drop": false
+ },
+ "web/password-strength-meter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 7,
+  "edges": 8,
+  "note": "Checked by hand against the page's own guessing model (zxcvbn-style: the cheapest split into known patterns and single characters): random 'kQ7#vX9!pL2m' = 12 × log2(95) = 78.8 bits, about 5.4 × 10^23 guesses, very strong; 'Pakistan@123' = word 'pakistan' (3rd on the list) × 2 for the capital × 95 for '@' × 60 for the run 123 = 34,200 guesses, 1.7 s against 10,000 guesses a second; 'Ayesha1998' with Ayesha and 1998 listed as personal = 20 × 10 = 200; 'kQ7#kQ7#' = 95^4 × 2 = 162,901,250; a 4-word passphrase = 4 × log2(7,776) + 2 = 53.7 bits, 8 days at 10^10 a second. Limits: the word and common-password lists are small (about 120 each), so a password built from a word not on them (like 'Tr0ub4dor&3') is rated stronger than a real cracker would find; the note says so. The runtime saves typed values in this browser's storage, so the note tells people to press Reset after checking a real password (a framework limit, reported).",
+  "fixed": [
+   "Personal words were run through the look-alike map, so a listed year '1998' became 'i998' and the password was wrongly accused of a l33t swap",
+   "'password' itself was not flagged as a common password because the word match won the tie; common-password matches covering most of the password are now always reported",
+   "Separate-word passphrases were scored letter by letter (164 bits for 'correct horse battery staple'); now scored as Diceware words (53.7 bits)",
+   "A repeated block was scored as random characters ('1234567890' × 12 rated very strong); the block is now scored by its own patterns"
+  ],
+  "drop": false
+ },
+ "web/text-encryptor-aes": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked against an independent implementation: Node's crypto module (pbkdf2Sync SHA-256, 600,000 rounds, then aes-256-gcm) with the same 16-byte salt and 12-byte nonce gives exactly the same SA-AES1 text for 'Salaam, 1,25,000 rupees' with password 'pässwörd 1', and it decrypts back. Output length checked by hand: 8-character prefix + Base64 of 16 + 12 + UTF-8 bytes + 16. A wrong password (one capital changed) and a flipped bit both fail the GCM tag and give a friendly message; a cut-off or non-Base64 text is refused. Limits: only reads text made by this tool (its own SA-AES1 format, documented in the features); the runtime keeps typed text and password in this browser's storage, which the result note says plainly (a framework limit, reported); a forgotten password cannot be recovered.",
+  "fixed": [
+   "The encrypt result did not warn that the plain text and password are kept in this browser's storage; both results now say so and suggest Reset"
+  ],
+  "drop": false
+ },
+ "web/phishing-link-checker": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: www.hbl.com -> real site hbl.com, no signs; http://hbl.com.verify-account.xyz/login -> real site verify-account.xyz with not-https (low), 'mentions HBL' (high), .xyz (medium) and bait words (low) = Dangerous; https://hbl.com@evil.example opens evil.example; paypa1.com and rnicrosoft.com are look-alikes of paypal.com and microsoft.com; 'аpple.com' with a Cyrillic а becomes xn--pple-43d.com and is flagged twice; www.meezanbank.com.pk is not meezanbank.com when that is the expected site; a Google redirect to evil.tk is reported; bit.ly is Suspicious. Limits: offline heuristics only (the link is never opened, no blocklist lookup), so a clean result is not proof of safety (said in the note); about 40 brands and a short two-part-suffix list, so a look-alike of a brand not on the list is only caught by generic signs.",
+  "fixed": [
+   "'paypa1.com' and 'rnicrosoft.com' were reported as 'Mentions PAYPAL/MICROSOFT'; they are now called look-alikes",
+   "A link pasted without http:// was blamed for 'Not https'; it is now read as https",
+   "Punycode names were also flagged for 'several hyphens'",
+   "Endings like .shop, .online and .info were enough for 'Suspicious' on their own; they are now a low sign, keeping medium for heavily abused endings like .xyz and .tk"
+  ],
+  "drop": false
+ },
+ "web/email-header-analyzer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on the sample: the bottom Received line is the first hop at 05:01:50 +0000; the next at 10:01:55 +0500 = 05:01:55 UTC (5 s later), the last at 10:02:07 +0500 (12 s later); Date 10:01:48 +0500 gives 19 s in all; in Pakistan time the first hop is 10:01:50 PKT. Date parsing: '15 Dec 27 10:00 EST' = 15:00 UTC; 23:30 -0330 on 3 Mar 2025 = 03:00 UTC on 4 Mar. A fake bank mail (gmail sender named 'HBL Support service@hbl.com', Reply-To on a .top site, spf=softfail, dkim=none, dmarc=fail, expected hbl.com) gives all 7 warnings, and a hop stamped earlier than the one before shows 'clocks disagree'. Limits: reads the results the receiving server wrote (it does not verify DKIM signatures or look up SPF/DMARC records, which needs the network); alignment uses a short list of two-part endings like .com.pk instead of the full public suffix list.",
+  "fixed": [
+   "A header saved by Thunderbird or another mbox program starts with a 'From - date' separator line, which was refused as 'not a header field'; it is now skipped"
+  ],
+  "drop": false
+ },
+ "web/privacy-policy-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by reading the generated text for the default (contact form, orders, analytics): 10 standing sections plus Cookies = 11, numbered 1 to 11; JazzCash and Easypaisa are named as the payment services and Google Analytics in collect, cookies and sharing; 24-month keeping period with the accounting exception for orders. With nothing ticked there are 10 sections and no cookie, courier, newsletter or analytics text; newsletter, accounts and children's wording appear only when ticked. Limits: a plain-English template, not legal advice and not tailored to GDPR or any one country's law (the note and the 'Also do' line say so); it cannot check that the site really does what the policy says.",
+  "fixed": [
+   "'Changes' section said the date is 'below' though it is at the top",
+   "Policy claimed 'the site uses HTTPS' even for an http:// address; the claim is now dropped and a to-do added",
+   "Default payment example 'cash on delivery' read as if COD processed card payments; wording now covers online card or wallet payments only"
+  ],
+  "drop": false
+ },
+ "web/habit-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with today = Sun 6 Dec 2026: Walk done 1-4 Dec gives best 4 and streak 0 (5 and 6 missed); Read done 1, 2, 4, 6 gives streak 1, best 2, 4 of 6 days (67%); No sugar 2-4 gives best 3. 1 Dec 2026 is a Tuesday so the Monday-first grid starts with one blank. On 5 Dec Walk still shows a 4-day streak 'not done today yet'. Pray Fajr on 30 Dec to 2 Jan counts a 4-day streak across the year end; two log lines for the same day are merged. Limits: logging is by typing names or numbers per day (no tap-to-tick grid, which the framework's form does not offer); the log is stored only in this browser; prefixes like 'pray' are accepted only when they match one habit.",
+  "fixed": [
+   "Moving 'Today' back to look at an earlier date refused the whole log because later days existed; later days are now left out and counted in a 'Not counted' line"
+  ],
+  "drop": false
+ },
+ "web/event-rsvp-counter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on the defaults: coming = Khan 4 (party size) + Sana and Imran 2 + Chaudhry 5 + Ayesha 1 + 1 + Uncle Javed 2 = 15 people; maybe = Ahmed 3; Bilal declined; Dr. Rizvi (2 seats) has not replied; expected 15 × 0.9 + 3 × 0.5 = 15; most who could come 15 + 3 + 2 = 20, exactly the 20-seat venue; reply rate 6 of 7 (86%); Ayesha bringing 2 on a 1-seat invite and Javed not being on the list are flagged. 10 families of 5 with 8 yes and 2 maybe at 20% no-show and 25% maybe: 32 + 2.5 = 34.5, about 35. Limits: replies are typed or pasted lines, not read from WhatsApp directly; expected turnout is only as good as the maybe and no-show rates you enter. Overlaps a little with Guest List Manager, but this one is for counting pasted replies quickly rather than managing dietary needs and tables.",
+  "fixed": [
+   "'1 replies', '1 invited seats' and similar now read in the singular",
+   "A name with a comma ('Sana, Imran: yes') was split at the comma; replies now split at a colon first, then ' - ', then the last comma"
+  ],
+  "drop": false
+ },
+ "web/query-string-parser": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited by hand: the default shop URL gives q = 'winter jacket' (+ read as a space), size M and L marked repeated, utm_source flagged and dropped from the clean link https://shop.example.com/search?q=winter%20jacket&size=M&size=L#results. https://a.com/c++/notes?q=c%2B%2B+tips#part+2 now shows path /c++/notes, fragment part+2 and q = 'c++ tips'. 'example.com/page?id=7&utm_medium=social&gbraid=abc' (no https://) gives host example.com and clean link https://example.com/page?id=7. Limits: the clean link re-encodes kept values in standard form (%20 for spaces), which servers read the same; the tracker list covers common ad and email trackers, not every site's own.",
+  "fixed": [
+   "Path and fragment were decoded with query rules, so '+' in a path (/c++/notes) showed as spaces; only the query now turns + into a space",
+   "A link pasted without https:// (example.com/page?x=1) was treated as a bare query, so no host or clean link was shown",
+   "Plain text with no ?, = or & was shown as one empty 'parameter'; it is now refused with a friendly message",
+   "Added newer trackers (gbraid, wbraid, ttclid, twclid, li_fat_id, mkt_tok, srsltid)",
+   "The empty-input test now checks the message, and tests cover the fixes above"
+  ],
+  "drop": false
+ },
+ "web/remove-duplicate-lines": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audited by hand: the default list 'apple, Banana, apple, \" banana \", blank, cherry' keeps apple, Banana, cherry; 2 duplicates and 1 empty line removed out of 6 lines read; apple and Banana each appeared twice. 'a, blank, b, blank, a' with empty lines kept gives a, blank, b, blank (1 duplicate removed, blank lines left in place). Limits: compares whole lines only (no 'similar' matching), keeps the first copy, and the repeated-lines table lists the 100 most repeated (the caption says so).",
+  "fixed": [
+   "With 'Remove empty lines' off, blank lines were treated as duplicates, so every blank line after the first vanished and grouped lists ran together; blank lines are now all kept",
+   "The repeated-lines table silently stopped at 100; its caption now says when it shows only the top 100",
+   "Added a 'Lines read' count, and a test for the length limit"
+  ],
+  "drop": false
+ },
+ "web/roi-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Hand-checked the default: 2,600,000 + 180,000 - (2,000,000 + 90,000) = 690,000 profit on 2,090,000 put in = 33.01%; 10% over exactly two years annualizes to 4.88%. Logic was right, but very short holding periods gave absurd yearly rates (10% in one day printed a 16-digit percentage) and a total loss silently dropped the yearly line.",
+  "fixed": [
+   "Annualized rate above 10,000% (e.g. a gain over a few days) is now shown as too short to turn into a yearly rate instead of a huge number",
+   "A total loss now says the yearly rate is not meaningful instead of silently leaving the line out",
+   "Holding periods under a year are shown in days and carry a note that the yearly rate assumes the same pace all year",
+   "Added a re-audit test with hand-worked 1-day and 182-day cases (5% over 182 days = 10.29% a year)"
+  ],
+  "drop": false
+ },
+ "web/sales-tax-gst-calculator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Hand-checked 17% on 2,500 = 425 tax and 2,925 total, 2,925 including 17% = 2,500 before tax (divide by 1.17), and 100 including 18% = 84.75 + 15.25. Maths was right but the shown before-tax and tax could disagree with the total by a paisa, the mode was not validated and amounts were uncapped.",
+  "fixed": [
+   "Works in whole paisa so the tax is rounded once and before-tax plus tax always equals the total shown",
+   "Validates the add/remove choice with L.choice and caps the amount at 1,000,000,000,000",
+   "Added a table of the same amount at other example rates with your rate marked, and the tax's share of the final price",
+   "Labelled the 18% default as an example rate",
+   "Added two re-audit tests with hand-worked paisa cases"
+  ],
+  "drop": false
+ }
+}

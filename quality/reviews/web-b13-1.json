@@ -1,0 +1,223 @@
+{
+  "web/business-name-generator": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: Smart + Artisan shares 'art' = Smartisan; Chai + Fresh aims for 6 letters, cha|resh / cha|sh / ch|esh all join vowel to consonant, 7 and 5 letters tie, more of 'chai' kept = Charesh; one keyword gives 8 classic and 15 modern names; with a 9-character limit only 'Chai Mart' fits. Same seed gives the same list. Limits: names are made only from the user's keywords plus fixed endings, so blends can be awkward (Fresai); availability of the name or web address is not checked (the note says to search SECP and a registrar).",
+    "fixed": [
+      "'Chai' + 'ify' gave 'Chaiify'; a doubled letter at the join is now written once (Chaify)",
+      "'Smart' with the 'Smart' beginning gave 'SmartSmart'; skipped now",
+      "Blends of two keywords first cut each word in half, giving names like 'Freai'; now they join where a vowel meets a consonant"
+    ],
+    "drop": false
+  },
+  "web/email-signature-generator": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: 0300-1234567 with country code 92 -> tel:+923001234567; (042) 35761234 -> tel:+924235761234; www.example.com/ -> https://www.example.com/ shown without the slash; WCAG contrast of #767676 on white = 1.05 / (0.1812 + 0.05) = 4.54, black 21, white 1. Names with & and <b> come out escaped. Limits: the framework cannot render HTML, so the app shows the code and says how to use it (download, open in a browser, copy the rendered signature into Gmail or Outlook) instead of showing a live preview; no logo image (an image would need hosting); right-to-left Urdu names display but the layout stays left-to-right.",
+    "fixed": [
+      "A phone number written with a bracketed area code, (042) 35761234, was refused; now accepted, and a number needs at least 6 digits"
+    ],
+    "drop": false
+  },
+  "web/meeting-agenda-builder": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: start 10:00, items of 10, 25, 20 and 5 minutes with 5-minute gaps run 10:00-10:10, 10:15-10:40, 10:45-11:05, 11:10-11:15, so 75 minutes, 15 over an 11:00 finish; with no gaps the defaults fill exactly 60 minutes. A 23:30 start with a 45-minute item ends 00:15 next day, 15 minutes before a 00:30 end-by. 12 am = 00:00 and 12 pm = 12:00. Limits: one gap length for all items (no separate breaks), no attendee list or minutes-taking; an end-by earlier than the start is read as the next day.",
+    "fixed": [
+      "Item kinds were stored as their display names and crashed the summary; now stored as keys",
+      "An end-by time equal to the start was silently read as 24 hours later; now refused with a message"
+    ],
+    "drop": false
+  },
+  "web/swot-analysis-builder": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: strengths 5 + 3 (blank = 3) against a weakness of 4 gives +4 inside; an opportunity of 5 against threats 3 + 4 gives -2 outside, so the ST corner (defend with strengths); the threat marked 4 sorts above the one marked 3; with all four boxes filled the SO/WO/ST/WT ideas pair the top point of each box (the standard TOWS matrix). Limits: the balances only add the user's own importance marks, which the note says plainly; strategy ideas pair only the top point of each box, they are prompts to discuss, not advice.",
+    "fixed": [
+      "Point counts said '1 weaknesses' and '1 opportunities'; singular now"
+    ],
+    "drop": false
+  },
+  "web/business-model-canvas": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: width 130 gives floor((130 - 6) / 5) = 24-character columns and every grid line is 5 x 24 + 6 = 126 characters; inside a column 22 characters, 20 after '- ', so 'Fresh doodh patti in' (exactly 20) stays on one line and 'two' wraps; width 100 gives 96-character lines with long headings wrapped. With only Value Propositions and Revenue filled, the next block suggested is Customer Segments (customers first). Limits: printing is the browser's print of a monospaced text grid (landscape advised), not a designed poster; the shared print style keeps a 460px height limit on the text box, so a very long canvas may be cut when printed (reported as a framework issue).",
+    "fixed": [
+      "Points and headings overflowed their columns because the wrap width ignored the cell padding; every line is now exactly the same width",
+      "Headings like CUSTOMER RELATIONSHIPS were longer than narrow columns; they now wrap"
+    ],
+    "drop": false
+  },
+  "web/lean-canvas": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: fixed costs Rs 1,50,000 with Rs 3,000 earned and Rs 500 spent per customer keeps Rs 2,500 each, so 150,000 / 2,500 = 60 customers and Rs 1,80,000 revenue; 1,00,000 / 750 = 133.3 rounds up to 134. Blocks follow Ash Maurya's fill order (problem, segments, UVP, solution, channels, revenue, costs, metrics, unfair advantage) with existing alternatives, early adopters and high-level concept under their blocks; width 150 gives 28-character columns and 146-character lines. Limits: break-even uses monthly fixed costs and one average price per customer; tips are simple rule checks, not judgement; grid printing is a monospaced text grid (landscape).",
+    "fixed": [
+      "Zero fixed costs showed break-even as -0 customers; now 0"
+    ],
+    "drop": false
+  },
+  "web/job-description-generator": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: Rs 80,000 to 1,20,000 a month x 12 = Rs 9,60,000 to 14,40,000 a year (lakh grouping); posted 17 Dec 2026, closing 5 Jan 2027 = 14 + 5 = 19 days; the post's sections come out in order with '2+ years of relevant experience' first under 'What you need'. The wording check flags salesman, he, young, age limit and male only, but not 'he' inside 'the' or 'shepherd'. Limits: the wording check is a fixed phrase list (English only); the text is plain, to paste into a job site's own editor.",
+    "fixed": [],
+    "drop": false
+  },
+  "web/interview-scorecard": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 9,
+    "note": "Checked by hand: weights 40/25/20/15, Ayesha 4,5,3,4 = 1.6 + 1.25 + 0.6 + 0.6 = 4.05 (81%), Sana 3,4,5,5 = 3.95, Bilal 5,2,4,3 = 3.75 and flagged below the minimum of 3 in Communication; weights 2 and 1 on a 0-10 scale give Ali (18+6)/3, Hina (16+8)/3 and Omar (15+9)/3 all 8.00, ranked 1, 1, 1; scores 4, 4, 2 rank 1, 1, 3. Limits: one line per candidate with scores in criteria order (no per-interviewer averaging); half marks only.",
+    "fixed": [
+      "Strongest and weakest named only the first of tied criteria; now every tied criterion is listed, and a flat set of scores shows no weakest"
+    ],
+    "drop": false
+  },
+  "web/restaurant-menu-maker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: at width 30, 'Chicken Tikka' (13) and '650' (3) leave 30 - 13 - 3 - 2 = 12 dots; 'Chicken Karahi' with '1,100 / 2,000' has only 12 characters of room, so it wraps and 'Karahi' gets 9 dots; 'Half / Full' is right-aligned with 19 spaces; average of 1,100, 1,900, 700 and 650 = 1,087.5 shown as Rs 1,088; a blank section keeps the section above. Limits: a plain-text menu in a fixed-width font (no pictures or two-column print layout); the shared print style may cut a very long menu at the text box's 460px height (reported as a framework issue).",
+    "fixed": [
+      "With 'cheapest first' the dishes table stayed in typed order while the printed menu was sorted; both now follow the menu order",
+      "Cheapest and dearest were judged on the first price only without saying so; the labels now say '(first price)'"
+    ],
+    "drop": false
+  },
+  "web/table-booking-sheet": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand with tables T1:2, T2:4, T3:4, T4:6 and 90-minute sittings: Ali (4, 7:00) gets T2, Sara (2, 7:30) T1, at 8:00 the Khan family (6) T4 then Bilal (4) T3; Hina (3, 8:15) waits because T2 is held until 8:30; Omar (2, 9:00) gets T1 the minute Sara's sitting ends. 21 people booked, 18 seated, 16 of 16 seats in use at 8:00 pm. A chosen table is honoured first; a second booking on it inside the sitting is marked as a clash and a too-small table is flagged. Joined tables typed as T3+T4 seat 4 + 6 = 10 and block both tables. Limits: tables are joined only when the user types them so; one sitting length for everyone; it is a planning sheet, not a live booking system.",
+    "fixed": [
+      "The first version told users to list a joined pair as an extra table, which would let the same tables be booked twice; joined tables are now typed in the booking (T3+T4) and hold every table they use"
+    ],
+    "drop": false
+  },
+  "web/customer-feedback-form-builder": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: a rating, a yes/no, a pick-one, a 0-10 recommend score and a written answer take 10 + 5 + 10 + 10 + 45 = 80 seconds (a rough, labelled estimate) and print as 20 lines; at width 40 the 0-10 scale breaks after [5] because 3 + 10 + 6 x 4 = 37 and [6] would reach 41; 25 written questions with 3 lines each print 129 lines, about 3 A4 pages. The tally sheet lists one column per question with what to record. Limits: a plain-text form in a fixed-width font (no logo or tick-box graphics); the A4 line count assumes about 60 lines per page; answers are tallied by the user in a spreadsheet, the app does not collect them.",
+    "fixed": [
+      "The 0-10 recommend scale split over two lines at the default width; numbers now sit one space apart and fit",
+      "Date, contact and closing lines ignored the chosen width; they now wrap and stay inside it"
+    ],
+    "drop": false
+  },
+  "web/resume-builder": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand (as of 17 Dec 2026): Jul 2022 to present is 54 months and Aug 2019 to Dec 2021 is 29, total 83 = 6 years 11 months, with the Jan-Jun 2022 gap (6 months) pointed out; overlapping Jan-Dec 2020 and Jun 2020-May 2021 count 17 months once; a 5-month gap is not flagged, 6 is. Months are counted with both end months included, as LinkedIn does. Dates line up so each job line is exactly 78 characters; the HTML page escapes every value (a name with <script> comes out as text). Limits: 'one page' is a line-count estimate (about 56 lines); no photo or two-column design; the HTML page is the way to a nicer print or PDF, via the browser's print dialog.",
+    "fixed": [
+      "The default summary said '5 years' while the default jobs added up to almost 7; the summary no longer states a number"
+    ],
+    "drop": false
+  },
+  "web/text-statistics-report": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: 'The cat sat on the mat.' = 6 words, 6 syllables, 1 sentence: Flesch ease 206.835 - 6.09 - 84.6 = 116.1 (very easy), grade -1.45 shown as below grade 1; 'Reading is a beautiful habit. It helps you think.' = 9 words, 13 syllables, 2 sentences: ease 80.1, grade 3.2; 476 words at 238 wpm = 2 min, at 150 wpm = 190 s. Urdu text is counted (8 words, 2 sentences split at ۔) with common Urdu words left out of the top list and the English-only formulas left out. Limits: syllables come from a spelling rule (e.g. 'created' counts 2, not 3), so ease and grade are estimates; charts are the framework's bar rows, not graphs; overlaps in part with the Word Counter and Readability Score apps, but this one gives the whole report in one place.",
+    "fixed": [
+      "'tables' and other -bles/-ples plurals counted 1 syllable; now 2",
+      "Word-length chart said 'letters' although digits count too; now 'characters'"
+    ],
+    "drop": false
+  },
+  "web/story-prompt-generator": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: one kind of story has 8 characters x 8 goals x 6 twists x 10 settings = 3,840 prompts; all seven kinds with both setting lists = 7 x 384 x 20 = 53,760; with 10 challenges, one kind in Pakistan gives 38,400. Ten fantasy prompts use all 8 characters and 8 goals before repeating, and 10 different settings; a mix of 7 uses 7 different kinds; 'An apprentice mapmaker' gets 'An'. Same seed, same set. Limits: prompts come from fixed hand-written lists (no AI), so a long session will start to repeat parts; some random pairings read oddly (a Mars-born child in a Margalla school), which suits a writing exercise.",
+    "fixed": [],
+    "drop": false
+  },
+  "web/roman-urdu-to-urdu-helper": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: 'mera naam Ali hai' becomes میرا نام [Ali] ہے, 3 of 4 words (the name is not in the list); nahi / nahin / NAI / nhi all give نہیں; 'aap kaise hain? theek, shukriya.' gives آپ کیسے ہیں؟ ٹھیک، شکریہ۔ ; the comma inside 1,500.50 is kept and Urdu digits give ۱,۵۰۰.۵۰. Every entry uses Urdu ی ک ہ (not the Arabic look-alikes), checked by a test. 361 Urdu words with 670 spellings. Limits: word-for-word from a fixed list, as the tagline says, so grammar is not fixed, names and rarer words are left (marked or kept) and listed, and a spelling with two meanings gets one of them; in mixed English text the look-alike option leaves words such as is, in, to, or, main unchanged.",
+    "fixed": [
+      "'kaha' was mapped to کہاں (where) although it usually means کہا (said); 'kahan' stays for where",
+      "'masala' (spice) was listed as a spelling of مسئلہ (problem); removed",
+      "'chay' was listed for چھ (six) although it is usually tea; removed",
+      "Past tenses such as khaya, dekha, hua and the -ga future were missing, so ordinary sentences came out half-converted; added"
+    ],
+    "drop": false
+  },
+  "web/number-base-converter": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9,
+    "note": "Re-audit, checked by hand: 0xff = 255 = 1111 1111 = 377 octal; 255 in base 3 = 100110 (243 + 9 + 3 = 255); -2 at 16 bits = FFFE; 200 at 8 bits = C8, which read as signed is 200 - 256 = -56; -1 at 32 bits = FFFFFFFF = 4,294,967,295 unsigned; 0x7FFF reads 32,767 both ways. Big numbers are exact (BigInt). Limits: whole numbers only (no fractions such as 0.1 in binary), at most 2,000 digits.",
+    "fixed": [
+      "A positive number above the signed maximum (200 at 8 bits) showed the bit pattern C8 with no hint that as a signed value it means -56; the signed and unsigned readings of the bits are now shown",
+      "A garbage 'from' or width value silently fell back to auto/off; now refused with a message",
+      "A leading + was refused as 'not a digit'; now accepted",
+      "10.5 or 1,000 gave a confusing '\".\" is not a digit' message; now says only whole numbers are converted",
+      "Very long inputs (a pasted megabyte) could freeze the page; capped at 2,000 digits"
+    ],
+    "drop": false
+  },
+  "web/one-rep-max-calculator": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Re-audit, checked by hand: 80 kg x 5 gives Epley 80 x (1 + 5/30) = 93.3 and Brzycki 80 x 36 / 32 = 90.0, average 91.7 rounded to 2.5 = 92.5 kg; 100 lb x 10 gives 133.3 by both, 132.5 lb, and 133.33 x 0.45359 = 60.5 kg; 95% of 133.3 = 126.7 rounds to 127.5 at about 37 - 34.2 = 3 reps. Limits: estimates are least reliable above 10 reps (the note says so); two formulas only.",
+    "fixed": [
+      "A rounding step bigger than the weights (25 kg on a 20 kg lift) showed training weights of 0 kg; now refused with a message",
+      "The weight in the other unit is the estimate before plate rounding, which did not match the rounded figure; the label now says '(before rounding)'"
+    ],
+    "drop": false
+  },
+  "web/pace-calculator": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9,
+    "note": "Re-audit, checked by hand: 10 km in 55:00 = 330 s/km = 5:30 per km, x 1.609344 = 531 s = 8:51 per mile, 10.91 km/h = 6.78 mph; Riegel half marathon 3300 x 2.10975^1.06 = 7,281 s = 2:01:21; 1:30:00 at 9:00 a mile = 10 miles = 16.09 km; 26.2 miles at 9:00 = 3:55:48. Limits: Riegel predictions assume training for the longer race; from runs under 3 km they are flagged as very rough.",
+    "fixed": [
+      "Speed was shown in km/h only, though paces are offered per mile; mph added",
+      "Race predictions from a 1 km burst were shown as if reliable; a note now warns below 3 km and explains the assumption otherwise"
+    ],
+    "drop": false
+  },
+  "web/paint-calculator": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9,
+    "note": "Re-audit, checked by hand: 4 x 3.5 x 2.7 m room: 2 x 7.5 x 2.7 = 40.5 m² less door 1.9 and window 1.5 = 37.1 m², x 2 coats / 10 x 1.1 = 8.2 L, buy 2 x 4 L + 1 x 1 L; in feet, 12 x 14 ft with 10 ft walls = 520 sq ft = 48.31 m², less 3.4 = 44.9 m² (483 sq ft), 9.88 L, one 10 L tin (same 10 L as 4 + 4 + 1 + 1, fewer tins), 0.1 L left over. Limits: one standard door and window size; coverage from the tin in m² per litre; 10% extra is fixed.",
+    "fixed": [
+      "Rooms could only be entered in metres, though in Pakistan rooms are usually measured in feet (12 x 14 ft); a metres/feet choice was added, with the area also shown in sq ft"
+    ],
+    "drop": false
+  }
+}
