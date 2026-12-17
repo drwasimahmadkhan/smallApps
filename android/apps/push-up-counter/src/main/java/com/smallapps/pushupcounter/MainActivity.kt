@@ -27,7 +27,6 @@ class MainActivity : SpecActivity(), SensorEventListener {
     private var proximity: Sensor? = null
     private val counter = RepCounter()
     private var counting = false
-    private var resetting = false
     private lateinit var big: TextView
     private lateinit var status: TextView
     private lateinit var startStop: Button
@@ -92,7 +91,6 @@ class MainActivity : SpecActivity(), SensorEventListener {
     }
 
     override fun onReset() {
-        resetting = true
         store().edit().clear().apply()
     }
 

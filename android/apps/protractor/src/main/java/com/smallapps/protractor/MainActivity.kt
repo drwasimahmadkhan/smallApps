@@ -48,10 +48,8 @@ class MainActivity : SpecActivity(), SensorEventListener {
         big.text = "${Num.fmt(d, 1)}°"
     }
 
-    private var resetting = false
 
     override fun onReset() {
-        resetting = true
         store().edit().clear().apply()
     }
 
