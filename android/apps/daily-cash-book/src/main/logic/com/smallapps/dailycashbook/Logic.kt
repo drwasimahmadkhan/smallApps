@@ -5,13 +5,8 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
-
-/**
- * Splits an entry at its commas, except a comma written between two digits, which groups thousands
- * ("in, 8,400, sales" is in / 8,400 / sales). Num.parse then refuses a badly grouped number such as 8,40.
- */
-fun fields(line: String): List<String> = line.split(Regex("""(?<!\d),|,(?!\d)""")).map { it.trim() }
 
 fun buildSpec() = AppSpec(
     title = "Daily Cash Book",
@@ -28,7 +23,7 @@ fun buildSpec() = AppSpec(
     var biggestOut = "" to 0.0; var firstNegative: Int? = null
     val rows = ArrayList<List<String>>(); var run = opening
     v["list"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
-        val p = fields(line)
+        val p = Rows.fields(line)
         val kind = p[0].lowercase()
         if (p.size < 2 || kind !in setOf("in", "out")) fail("Line ${i + 1}: write in or out, the amount and a note, with commas between them, like \"in, 8400, sales\".")
         val n = Num.parse(p[1], "the amount on line ${i + 1}", positive = true, max = 1e12)

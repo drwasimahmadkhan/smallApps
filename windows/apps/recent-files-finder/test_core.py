@@ -88,6 +88,8 @@ def test_bad_inputs_are_refused(tmp_path):
     with pytest.raises(InputError, match="valid number"):
         app.compute(base(tmp_path, days="a week"), now=NOW)
     with pytest.raises(InputError, match="at most 36500"):
+        app.compute(base(tmp_path, days="1000000000"), now=NOW)
+    with pytest.raises(InputError, match="valid number"):  # exponent forms are not plain numbers
         app.compute(base(tmp_path, days="1e9"), now=NOW)
     with pytest.raises(InputError, match="at least 1"):
         app.compute(base(tmp_path, limit="0"), now=NOW)

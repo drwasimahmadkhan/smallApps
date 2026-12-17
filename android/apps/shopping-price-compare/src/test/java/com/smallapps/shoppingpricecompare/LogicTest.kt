@@ -26,4 +26,11 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseOffers("A, 100, 0\nB, 5, 1") }
         assertThrows(InputError::class.java) { parseOffers("A, 100, big\nB, 5, 1") }
     }
+
+    @Test fun groupedPriceAndSizeAreRead() {
+        // "1,250" and "1,000" used to split the line into five parts, so it was refused.
+        val l = parseOffers("Brand A, 1,250, 1,000\nBrand B, 450, 400")
+        val o = l.first { it.name == "Brand A" }
+        assertEquals(1250.0, o.price, 0.0); assertEquals(1000.0, o.qty, 0.0); assertEquals(1.25, o.perUnit, 1e-12)
+    }
 }

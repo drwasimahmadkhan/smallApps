@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.YearMonth
@@ -16,7 +17,7 @@ data class Tenant(val unit: String, val name: String, val rent: Double, val depo
 /** Lines like "Flat 1, Asif Khan, 35000, 70000, 2026-06-01, 2027-05-31" (the agreement end is optional). */
 fun parseTenants(text: String?): List<Tenant> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 5..6)
         if (p.size !in 5..6 || p[1].isEmpty())
             fail("Tenant line ${i + 1}: write unit, tenant, rent, deposit, moved in (and agreement end), like \"Flat 1, Asif, 35000, 70000, 2026-06-01, 2027-05-31\".")
         val moved = Dates.parse(p[4], "the move-in date on tenant line ${i + 1}")
@@ -58,7 +59,7 @@ fun buildSpec() = AppSpec(
     tenants.firstOrNull { ChronoUnit.YEARS.between(it.movedIn, today) >= 50 }?.let { fail("${it.name} moved in more than 50 years ago. Check the date.") }
     val paid = HashMap<String, Double>(); var thisMonth = 0.0
     v["payments"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3)
         if (p.size != 3) fail("Payment line ${i + 1}: write date, tenant, amount, like \"2026-12-05, Asif, 35000\".")
         val d = Dates.parse(p[0], "the date on payment line ${i + 1}")
         val t = tenants.firstOrNull { it.name.equals(p[1], true) } ?: fail("Payment line ${i + 1}: \"${p[1]}\" is not in your tenant list.")

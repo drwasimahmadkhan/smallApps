@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 
@@ -23,7 +24,7 @@ fun parseClothes(text: String?, today: LocalDate): List<Cloth> {
     if (lines.size > 500) fail("Keep the list to 500 items or fewer.")
     return lines.mapIndexed { i, line ->
         val n = i + 1
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 4..6)
         if (p.size !in 4..6 || p[0].isEmpty() || p[1].isEmpty())
             fail("Line $n: write name, category, season, last worn, times worn, price, like \"Black jeans, Western, All, 2026-12-12, 40, 4000\".")
         val season = SEASONS[p[2].lowercase()] ?: fail("Line $n: season should be Summer, Winter or All (not \"${p[2]}\").")

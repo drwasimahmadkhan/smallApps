@@ -5,15 +5,10 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
-
-/**
- * Splits at commas, except a comma between two digits, which groups thousands:
- * "2026-03-28, Zakat, 42,000" is date / Zakat / 42,000. Num.parse refuses a badly grouped number.
- */
-fun fields(line: String): List<String> = line.split(Regex("""(?<!\d),|,(?!\d)""")).map { it.trim() }
 
 fun buildSpec() = AppSpec(
     title = "Donation Tracker",
@@ -27,7 +22,7 @@ fun buildSpec() = AppSpec(
 ) { v ->
     val year = Num.parseInt(v["year"], "the year", min = 1900, max = 2200)
     val all = v["log"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = fields(line)
+        val p = Rows.fields(line, 3)
         if (p.size != 3) fail("Line ${i + 1}: write date, cause, amount, like \"2026-03-28, Zakat, 42000\".")
         Triple(Dates.parse(p[0], "the date on line ${i + 1}"), p[1].ifEmpty { "Other" }, Num.parse(p[2], "the amount on line ${i + 1}", positive = true, max = 1e11))
     }

@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Spend(val trip: String, val category: String, val rupees: Double)
@@ -13,7 +14,7 @@ data class Spend(val trip: String, val category: String, val rupees: Double)
 fun parseRates(text: String?): Map<String, Double> {
     val m = HashMap<String, Double>()
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2)
         if (p.size != 2 || !Regex("[A-Za-z]{2,4}").matches(p[0])) fail("Rate line ${i + 1}: write the currency code and its rate in rupees, like \"SAR, 75\".")
         m[p[0].uppercase()] = Num.parse(p[1], "Rate for ${p[0].uppercase()}", positive = true, max = 100000.0)
     }
@@ -56,7 +57,7 @@ fun buildSpec() = AppSpec(
     }
     val budgets = LinkedHashMap<String, Pair<Double, Int>>()
     v["budgets"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2..3)
         if (p.size !in 2..3 || p[0].isEmpty()) fail("Budget line ${i + 1}: write trip, budget, travellers, like \"Murree, 50000, 4\" (no commas inside numbers).")
         budgets[p[0].lowercase()] = Num.parse(p[1], "Budget on budget line ${i + 1}", min = 0.0, max = 1e10) to
             (p.getOrNull(2)?.let { Num.parseInt(it, "Travellers on budget line ${i + 1}", min = 1, max = 500) } ?: 1)

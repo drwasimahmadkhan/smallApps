@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -31,7 +32,7 @@ fun parseBookings(text: String?): List<Booking> {
     if (lines.size > 200) fail("Keep the list to 200 bookings or fewer.")
     return lines.mapIndexed { i, line ->
         val n = i + 1
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line)
         if (p.size < 6 || p[0].isEmpty() || p[1].isEmpty())
             fail("Line $n: write hotel, city, check-in, check-out, confirmation no., total price, like \"PC, Lahore, 2026-12-24, 2026-12-26, PC-88231, 42000\".")
         val cin = Dates.parse(p[2], "the check-in date on line $n")

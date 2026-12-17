@@ -25,4 +25,8 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseSubs("A, -1, monthly, 2026-01-01") }
         assertThrows(InputError::class.java) { run(mapOf("soon" to "100")) }
     }
+
+    @Test fun groupedPriceIsRead() {
+        assertEquals(12000.0, parseSubs("Internet, 12,000, yearly, 2026-03-01")[0].price, 0.0)
+    }
 }

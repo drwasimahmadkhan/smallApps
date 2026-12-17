@@ -35,4 +35,11 @@ class LogicTest {
         assertTrue(c.message!!.startsWith("Lunch, line 1:"))
         assertThrows(InputError::class.java) { parseFoods("Roti, 1,5, 120") } // a decimal comma is refused, not read as 15
     }
+
+    @Test fun groupedCaloriesAreRead() {
+        // "Biryani plate, 1,200" used to split into 1 and 200 and was read as one plate of 200 kcal.
+        val f = parseFoods("Biryani plate, 1,200\nWedding feast, 2, 1,450")
+        assertEquals(1.0, f[0].qty, 0.0); assertEquals(1200.0, f[0].kcal, 0.0)
+        assertEquals(2.0, f[1].qty, 0.0); assertEquals(1450.0, f[1].kcal, 0.0)
+    }
 }

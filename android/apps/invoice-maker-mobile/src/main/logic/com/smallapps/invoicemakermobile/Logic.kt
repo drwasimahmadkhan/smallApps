@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Item(val desc: String, val qty: Double, val rate: Double) { val amount get() = Num.round(qty * rate, 2) }
@@ -13,7 +14,7 @@ data class Item(val desc: String, val qty: Double, val rate: Double) { val amoun
 /** Lines like "Ceiling fan fitting, 8, 800": description, quantity, rate. */
 fun parseItems(text: String?): List<Item> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line)
         val desc = p.dropLast(2)
         if (p.size < 3 || desc.joinToString("").isBlank()) fail("Item line ${i + 1}: write description, quantity, rate, like \"Fan fitting, 8, 800\".")
         if (desc.drop(1).any { it.replace(".", "").all(Char::isDigit) && it.isNotEmpty() })

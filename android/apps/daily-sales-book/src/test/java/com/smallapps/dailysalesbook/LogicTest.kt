@@ -1,6 +1,7 @@
 package com.smallapps.dailysalesbook
 
 import com.smallapps.common.InputError
+import com.smallapps.common.Rows
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -23,7 +24,7 @@ class LogicTest {
     @Test fun allCosted() { val o = spec.compute(mapOf("sales" to "Milk, 10, 200, 180", "expenses" to "", "opening" to "", "closing" to "")); assertEquals("200", o.items[1].second); assertEquals("10.0%", o.items[2].second) }
     @Test fun groupedPrices() {
         // 2 x 2,850 = 5,700 sales; cost 2 x 2,700 = 5,400 -> 300 profit = 5.3% (300 / 5,700 = 5.26%).
-        assertEquals(listOf("Oil 5L", "2", "2,850", "2,700"), fields("Oil 5L, 2, 2,850, 2,700"))
+        assertEquals(listOf("Oil 5L", "2", "2,850", "2,700"), Rows.fields("Oil 5L, 2, 2,850, 2,700"))
         val o = spec.compute(mapOf("sales" to "Oil 5L, 2, 2,850, 2,700", "expenses" to "", "opening" to "1,500", "closing" to "7,200"))
         assertEquals("5,700", o.items[0].second); assertEquals("300", o.items[1].second); assertEquals("5.3%", o.items[2].second)
         assertEquals("Profit after expenses" to "300", o.items[3]); assertEquals("Matches", o.items[6].second)
@@ -32,8 +33,11 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseSales("Sugar, 0, 10") }
         assertThrows(InputError::class.java) { parseSales("") }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("closing" to "lots")) }
-        // Written without spaces the numbers run together, so the line is refused instead of misread.
-        val e = assertThrows(InputError::class.java) { parseSales("Sugar,12,160,145") }
+        // Written without spaces, 12,160,145 could be one number; only reading each comma as a separator
+        // gives the 3 or 4 fields a sale has, so the line is read as 12 at 160, cost 145.
+        val t = parseSales("Sugar,12,160,145")[0]
+        assertEquals(12.0, t.qty, 0.0); assertEquals(160.0, t.price, 0.0); assertEquals(145.0, t.cost!!, 0.0)
+        val e = assertThrows(InputError::class.java) { parseSales("Sugar") }
         assertTrue(e.message!!.contains("Line 1"))
         assertThrows(InputError::class.java) { parseSales("Oil, 2, 28,50") }
     }

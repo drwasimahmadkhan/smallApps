@@ -58,4 +58,9 @@ class LogicTest {
         assertEquals("Enter a valid number for Rent per day on line 1.", e.message)
         assertThrows(InputError::class.java) { s.compute(d + ("fine" to "-5")) }
     }
+
+    @Test fun groupedNumbersAreRead() {
+        val r = parseRentals("Chairs, Rizwan, 1,000, 15, 2026-12-12, 2026-12-14, 13,000", LocalDate.of(2026, 12, 16))[0]
+        assertEquals(1000, r.qty); assertEquals(15.0, r.rate, 0.0); assertEquals(13000.0, r.deposit, 0.0)
+    }
 }

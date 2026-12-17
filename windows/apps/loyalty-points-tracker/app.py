@@ -17,7 +17,7 @@ SPEC = {
     "button": "Go",
     "inputs": [
         Input("book", "Points book file (.csv)", "file", value=str(Path.home() / "Documents" / "Loyalty points.csv"),
-              filetypes=core.CSV_TYPES,
+              filetypes=core.CSV_TYPES, new_ok=True,
               help="Entries are added to the end of this file; old rows are never changed. "
                    "Type a new name to start a new book. It opens in Excel too"),
         Input("action", "What to do", "select", value=core.SHOW, options=[core.SHOW, core.BUY, core.USE, core.GIVE]),

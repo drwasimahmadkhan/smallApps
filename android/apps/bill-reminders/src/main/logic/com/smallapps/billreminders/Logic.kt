@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -16,7 +17,7 @@ data class Bill(val name: String, val due: LocalDate, val amount: Double?, val p
 /** Lines like "Electricity, 2026-12-22, 8500" and add ", paid" once paid. */
 fun parseBills(text: String?): List<Bill> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }.toMutableList()
+        val p = Rows.fields(line, 2..4).toMutableList()
         val paid = p.last().equals("paid", true).also { if (it) p.removeAt(p.size - 1) }
         if (p.size !in 2..3) fail("Line ${i + 1}: write bill, YYYY-MM-DD, amount (and \"paid\" when paid), like \"Electricity, 2026-12-22, 8500\". Write amounts without commas.")
         Bill(p[0].ifEmpty { "Bill ${i + 1}" }, Dates.parse(p[1], "the due date on line ${i + 1}"), p.getOrNull(2)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it, "Amount on line ${i + 1}", min = 0.0, max = 1e10) }, paid)

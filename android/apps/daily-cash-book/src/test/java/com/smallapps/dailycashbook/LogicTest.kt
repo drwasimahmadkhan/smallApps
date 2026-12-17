@@ -1,6 +1,7 @@
 package com.smallapps.dailycashbook
 
 import com.smallapps.common.InputError
+import com.smallapps.common.Rows
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -24,7 +25,7 @@ class LogicTest {
     }
     @Test fun groupedAmounts() {
         // "8,400" is eight thousand four hundred, not 8 with a note "400"; 1,000 + 8,400 - 2,500 = 6,900.
-        assertEquals(listOf("in", "8,400", "counter sales", "evening"), fields("in, 8,400, counter sales, evening"))
+        assertEquals(listOf("in", "8,400", "counter sales", "evening"), Rows.fields("in, 8,400, counter sales, evening"))
         val o = s.compute(mapOf("opening" to "1,000", "list" to "in, 8,400, sales, evening\nout,2,500,rent", "counted" to ""))
         assertEquals("6,900", o.items[0].second); assertEquals("rent (2,500)", o.items[4].second)
         assertEquals(listOf("sales, evening", "8,400", "", "9,400"), o.rows[0])

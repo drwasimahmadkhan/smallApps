@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -13,7 +14,7 @@ data class Entry(val person: String, val amount: Double, val date: java.time.Loc
 /** Lines like "Aslam, +5000, 2026-11-02": + means you gave (they owe you), - means you took or they paid back. Date is optional. */
 fun parseEntries(text: String?): List<Entry> =
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2..3)
         if (p.size !in 2..3 || p[0].isEmpty() || (!p[1].startsWith("+") && !p[1].startsWith("-")))
             fail("Line ${i + 1}: write name, +amount or -amount, like \"Aslam, +5000\". + is money you gave, - is money you took or got back.")
         val n = Num.parse(p[1].drop(1), "Amount on line ${i + 1}", positive = true, max = 1e12)

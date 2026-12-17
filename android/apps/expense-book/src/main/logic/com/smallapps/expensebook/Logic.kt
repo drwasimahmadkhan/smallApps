@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.YearMonth
@@ -17,7 +18,7 @@ data class Expense(val date: LocalDate, val category: String, val amount: Double
 /** Lines like "2026-12-05, Salaries, 90000, 3 staff" (the note may contain commas). */
 fun parseExpenses(text: String?, today: LocalDate): List<Expense> {
     val raw = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line)
         if (p.size < 3 || p[1].isEmpty()) fail("Line ${i + 1}: write date, category, amount, note, like \"2026-12-05, Salaries, 90000, 3 staff\".")
         val d = Dates.parse(p[0], "the date on line ${i + 1}")
         if (d.isAfter(today)) fail("Line ${i + 1}: the date is after today.")
@@ -32,7 +33,7 @@ fun parseExpenses(text: String?, today: LocalDate): List<Expense> {
 fun parseBudgets(text: String?): Map<String, Pair<String, Double>> {
     val out = LinkedHashMap<String, Pair<String, Double>>()
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2)
         if (p.size != 2 || p[0].isEmpty()) fail("Budget line ${i + 1}: write category, amount, like \"Rent, 60000\".")
         if (p[0].lowercase() in out) fail("Budget line ${i + 1}: ${p[0]} already has a budget.")
         out[p[0].lowercase()] = p[0] to Num.parse(p[1], "Budget on line ${i + 1}", min = 0.0, max = 1e11)

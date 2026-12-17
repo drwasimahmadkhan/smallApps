@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.util.Locale
 import kotlin.math.ceil
@@ -44,7 +45,7 @@ fun parsePayments(text: String?, parked: Int, ratePerHour: Double): List<Pay> {
     if (lines.isEmpty()) fail("Add what you paid, like \"14:05, 2 h\" or \"14:05, Rs 100\".")
     if (lines.size > 30) fail("Keep 30 payments or fewer.")
     return lines.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2)
         if (p.size != 2) fail("Payment ${i + 1}: write time, amount, like \"14:05, 2 h\", \"14:05, 45 min\" or \"14:05, Rs 100\".")
         val at = after(parked, parseTime(p[0], "the time of payment ${i + 1}"))
         if (at - parked > 16 * 60) fail("Payment ${i + 1} at ${p[0]} would be ${span(at - parked)} after you parked. If you paid when you parked, use the same time; a time before parking is read as the next day.")

@@ -138,3 +138,50 @@ test('hasOwn / own / choice ignore inherited keys', () => {
   assert.equal(L.choice(T, 'a', 'unit'), 1);
   assert.throws(() => L.choice(T, 'toString', 'unit'), /Choose a valid unit\./);
 });
+
+// ---- Lakh grouping, UTC dates, safe CSV ----
+test('fmtLakh groups in lakhs and crores; fmt is unchanged', () => {
+  assert.equal(L.fmtLakh(125000), '1,25,000.00');
+  assert.equal(L.fmtLakh(12345678.9, 1), '1,23,45,678.9');
+  assert.equal(L.fmtLakh(-125000, 0), '-1,25,000');
+  assert.equal(L.fmtLakh(999.5, 2), '999.50');
+  assert.equal(L.fmtLakh(1000, 0), '1,000');
+  assert.equal(L.fmtLakh(100000, 0), '1,00,000');
+  assert.equal(L.fmtLakh(99999.996, 2), '1,00,000.00');   // rounds up into the next group
+  assert.equal(L.fmtLakh(1234567890123.456, 2), '12,34,56,78,90,123.46');
+  assert.equal(L.fmtLakh(-0.001, 2), '0.00');              // never -0
+  assert.equal(L.fmtLakh(0.004, 2, true), '0.004');        // keepTiny as in fmt
+  assert.equal(L.fmtLakh(NaN), '—');
+  assert.equal(L.fmt(125000), '125,000.00');               // existing calls print the same
+});
+test('utcDate keeps years 0 to 99 and rolls over like Date.UTC', () => {
+  assert.equal(L.formatDate(L.utcDate(5, 0, 1)), '0005-01-01');      // Date.UTC would give 1905
+  assert.equal(L.utcDate(99, 11, 31).getUTCFullYear(), 99);
+  assert.equal(L.utcDate(0, 0, 1).getUTCFullYear(), 0);
+  assert.equal(L.formatDate(L.utcDate(2024, 12, 1)), '2025-01-01');  // month 12 -> next January
+  assert.equal(L.formatDate(L.utcDate(2024, 1, 30)), '2024-03-01');  // Feb 30 -> 1 March (leap year)
+  assert.equal(L.formatDate(L.utcDate(2026, 2, 0)), '2026-02-28');   // day 0 -> last day of the month before
+  assert.equal(L.utcDate(2026, 11, 17).getTime(), Date.UTC(2026, 11, 17));
+  assert.equal(L.utcDate(2026, 11, 17).getUTCHours(), 0);
+});
+test('csvSafeCell defuses formulas but keeps plain numbers', () => {
+  assert.equal(L.csvSafeCell('=SUM(A1:A9)'), "'=SUM(A1:A9)");
+  assert.equal(L.csvSafeCell('+cmd'), "'+cmd");
+  assert.equal(L.csvSafeCell('@x'), "'@x");
+  assert.equal(L.csvSafeCell('- note'), "'- note");
+  assert.equal(L.csvSafeCell('-'), "'-");
+  assert.equal(L.csvSafeCell('\t=1'), "'\t=1");
+  assert.equal(L.csvSafeCell('-0x10'), "'-0x10");
+  for (const n of ['-5', '+3.5', '-1,234.50', '-1,23,456', '-1e3', '-.5']) assert.equal(L.csvSafeCell(n), n);
+  assert.equal(L.csvSafeCell(-5), '-5');
+  assert.equal(L.csvSafeCell('a=b'), 'a=b');
+  assert.equal(L.csvSafeCell(null), '');
+});
+test('toCSV is unchanged by default; safe and csvFile add the guard and the BOM', () => {
+  const cols = ['Name', 'Value'], rows = [['=1+2', '-5'], ['Café', '@a,b']];
+  assert.equal(L.toCSV(cols, rows), 'Name,Value\n=1+2,-5\nCafé,"@a,b"');
+  assert.equal(L.toCSV(cols, rows, { safe: true }), 'Name,Value\n\'=1+2,-5\nCafé,"\'@a,b"');
+  assert.equal(L.CSV_BOM, '\uFEFF');
+  assert.equal(L.csvFile(cols, rows), '\uFEFFName,Value\n\'=1+2,-5\nCafé,"\'@a,b"');
+  assert.deepEqual(L.parseCSV(L.csvFile(cols, rows)), [cols, ["'=1+2", '-5'], ['Café', "'@a,b"]]); // parseCSV drops the BOM
+});

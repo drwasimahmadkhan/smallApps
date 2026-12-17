@@ -54,4 +54,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { run(mapOf("list" to "")) }
         assertThrows(InputError::class.java) { run(mapOf("months" to "0")) }
     }
+
+    @Test fun groupedNumbersAreRead() {
+        val c = parseClothes("Wedding sherwani, Formal, Winter, 2026-02-14, 3, 1,25,000", LocalDate.of(2026, 12, 16))[0]
+        assertEquals(3, c.wears); assertEquals(125000.0, c.price!!, 0.0)
+    }
 }

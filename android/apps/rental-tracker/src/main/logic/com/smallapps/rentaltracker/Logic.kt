@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -19,7 +20,7 @@ data class Rental(val item: String, val customer: String, val qty: Int, val rate
  */
 fun parseRentals(text: String?, today: LocalDate): List<Rental> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 7..9)
         val n = i + 1
         if (p.size !in 7..9 || p[0].isEmpty() || p[1].isEmpty())
             fail("Line $n: write item, customer, quantity, rent per day, out date, due back, deposit, like \"Chairs, Rizwan, 100, 15, 2026-12-12, 2026-12-14, 3000\".")

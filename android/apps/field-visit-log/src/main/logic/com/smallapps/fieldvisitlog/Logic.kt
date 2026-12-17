@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -22,7 +23,7 @@ private val isoDate = Regex("""^\d{4}-\d{2}-\d{2}$""")
  */
 fun parseVisits(text: String?, today: LocalDate): List<Visit> {
     val raw = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line)
         val n = i + 1
         if (p.size < 5 || p[1].isEmpty()) fail("Line $n: write date, client, area, km, order (0 if none), next visit, note, like \"2026-12-03, Al-Shifa Clinic, Gulshan, 18, 0, 2026-12-17, call back\".")
         val date = Dates.parse(p[0], "the date on line $n")

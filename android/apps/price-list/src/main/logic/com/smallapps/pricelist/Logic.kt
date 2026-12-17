@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 /** A heading ("# Dairy") has a null price. */
@@ -15,7 +16,7 @@ data class Line(val name: String, val price: Double?, val unit: String?)
 fun parseList(text: String?): List<Line> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
         if (line.startsWith("#")) return@mapIndexed Line(line.trimStart('#').trim().ifEmpty { fail("Line ${i + 1}: write a heading after #.") }, null, null)
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line)
         val rest = p.drop(1)
         if (p.size < 2 || p[0].isEmpty() || rest.any { it.isEmpty() }) fail("Line ${i + 1}: write item, price, unit, like \"Atta, 1850, 10 kg\".")
         val unit = rest.last().takeIf { s -> s.any { it.isLetter() } }

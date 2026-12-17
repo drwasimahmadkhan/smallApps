@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -16,7 +17,7 @@ data class Goal(val name: String, val target: Double, val saved: Double, val by:
 /** Lines like "Laptop, 150000, 40000, 2027-06-01" (name, target, saved so far, target date). */
 fun parseGoals(text: String?): List<Goal> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 4)
         if (p.size != 4) fail("Line ${i + 1}: write name, target, saved so far, YYYY-MM-DD.")
         Goal(p[0].ifEmpty { "Goal ${i + 1}" }, Num.parse(p[1], "Target on line ${i + 1}", positive = true, max = 1e12), Num.parse(p[2], "Saved on line ${i + 1}", min = 0.0, max = 1e12),
             Dates.parse(p[3], "the date on line ${i + 1}"))

@@ -62,4 +62,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { run(mapOf("count" to "4.5")) }
         assertThrows(InputError::class.java) { run(mapOf("daily" to "Istighfar, 100\nistighfar, 50")) }
     }
+
+    @Test fun groupedCountsAreRead() {
+        assertEquals(1000, parseTargets("Durood, 1,000", "daily")[0].count)
+        assertEquals(1500, parseLog("2026-12-15, Istighfar, 1,500", today)[0].count)
+    }
 }

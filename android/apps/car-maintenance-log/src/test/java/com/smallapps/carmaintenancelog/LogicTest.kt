@@ -36,4 +36,12 @@ class LogicTest {
         assertThrows(InputError::class.java) { spec.compute(d + ("perMonth" to "0.001")) }
         assertThrows(InputError::class.java) { spec.compute(d + ("list" to "Engine oil, 48200, 5000, 2026-09-10, 6.5")) }
     }
+
+    @Test fun groupedKmAreRead() {
+        val s = parseServices("Engine oil, 48,200, 5,000, 2026-09-10, 6")[0]
+        assertEquals(48200.0, s.lastKm, 0.0); assertEquals(5000.0, s.everyKm!!, 0.0)
+        // Written without spaces the five fields are still found: 48,200 | 5,000.
+        val t = parseServices("Engine oil,48,200,5,000,2026-09-10,6")[0]
+        assertEquals(48200.0, t.lastKm, 0.0); assertEquals(5000.0, t.everyKm!!, 0.0)
+    }
 }

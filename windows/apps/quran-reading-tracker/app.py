@@ -15,7 +15,7 @@ SPEC = {
     "tagline": "Track daily recitation progress",
     "button": "Save / show",
     "inputs": [
-        Input("log", "Reading log (.csv)", "file", filetypes=core.CSV_TYPES,
+        Input("log", "Reading log (.csv)", "file", filetypes=core.CSV_TYPES, new_ok=True,
               help="Your log file. Type a new name to start one; it opens in Excel"),
         Input("action", "What to do", "select", value=core.ACTIONS[0], options=core.ACTIONS),
         Input("from", "From", help="e.g. 2:142, Baqarah 142, Surah 36 (whole surah) or Juz 3 / Para 3"),

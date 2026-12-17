@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -24,7 +25,7 @@ data class Job(val customer: String, val item: String, val received: LocalDate, 
  */
 fun parseJobs(text: String?, today: LocalDate): List<Job> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 7)
         val n = i + 1
         if (p.size != 7 || p[0].isEmpty()) fail("Job line $n: write customer, item and fault, received, promised, charge, advance, status, like \"Imran, A52 screen, 2026-12-10, 2026-12-12, 6500, 2000, repairing\".")
         val received = Dates.parse(p[2], "the received date on job line $n")

@@ -119,6 +119,21 @@
     return keepTiny && n !== 0 ? fmtSmart(n, d) : s.replace(/^-/, '');
   }
 
+  /**
+   * Like fmt, but with Indian (lakh/crore) grouping: the last three digits,
+   * then groups of two. fmtLakh(125000) -> "1,25,000.00", fmtLakh(12345678.9, 1)
+   * -> "1,23,45,678.9". Rounding, "—" for non-numbers and "never -0" follow fmt.
+   */
+  function fmtLakh(n, decimals, keepTiny) {
+    const s = fmt(n, decimals, keepTiny);
+    const m = /^(-?)([\d,]+)(\.\d*)?$/.exec(s);
+    if (!m) return s; // "—", or a tiny value shown by fmtSmart
+    const digits = m[2].replace(/,/g, '');
+    const head = digits.slice(0, -3), tail = digits.slice(-3);
+    const grouped = head ? head.replace(/\B(?=(\d{2})+$)/g, ',') + ',' + tail : tail;
+    return m[1] + grouped + (m[3] || '');
+  }
+
   const SUPERSCRIPT = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
 
   /**
@@ -236,11 +251,31 @@
     return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
 
-  function toCSV(columns, rows) {
-    const lines = [columns.map(csvEscape).join(',')];
-    for (const r of rows) lines.push(r.map(csvEscape).join(','));
+  /**
+   * A cell made safe to open in a spreadsheet: text starting with = + - @ (or a
+   * tab or carriage return) would run as a formula, so it gets a leading
+   * apostrophe. Plain numbers such as "-5", "+3.5" or "-1,234.50" are kept as they are.
+   */
+  function csvSafeCell(v) {
+    const s = v === null || v === undefined ? '' : String(v);
+    if (!/^[=+\-@\t\r]/.test(s)) return s;
+    const r = readNumber(s);
+    return !r.error && s === s.trim() && Number.isFinite(r.value) ? s : "'" + s;
+  }
+
+  /** CSV text. opts.safe = true guards every cell against formula injection (csvSafeCell). */
+  function toCSV(columns, rows, opts) {
+    const cell = opts && opts.safe ? v => csvEscape(csvSafeCell(v)) : csvEscape;
+    const lines = [columns.map(cell).join(',')];
+    for (const r of rows) lines.push(r.map(cell).join(','));
     return lines.join('\n');
   }
+
+  /** UTF-8 byte order mark: Excel needs it to read non-English text in a CSV file. */
+  const CSV_BOM = '\uFEFF';
+
+  /** Contents of a CSV file to download: BOM first, formula-safe cells. */
+  function csvFile(columns, rows) { return CSV_BOM + toCSV(columns, rows, { safe: true }); }
 
   /** RFC 4180 CSV parser (quotes, escaped quotes, newlines in fields). */
   function parseCSV(text, delimiter) {
@@ -332,8 +367,8 @@
 
   return {
     convertUnits, unitConverterSpec,
-    InputError, fail, toNumber, readNumber, num, optionalNum, hasOwn, own, choice, sentence, round, fmt, fmtSmart, money, pct, sum, pmt,
-    parseDate, formatDate, longDate, daysBetween, addDays, addMonths, ymdDiff, isLeapYear, daysInMonth, todayISO,
-    WEEKDAYS, MONTHS, csvEscape, toCSV, parseCSV, lines, rng, randInt, shuffle, DAY_MS
+    InputError, fail, toNumber, readNumber, num, optionalNum, hasOwn, own, choice, sentence, round, fmt, fmtLakh, fmtSmart, money, pct, sum, pmt,
+    parseDate, formatDate, longDate, daysBetween, addDays, addMonths, ymdDiff, isLeapYear, daysInMonth, utcDate, todayISO,
+    WEEKDAYS, MONTHS, csvEscape, csvSafeCell, toCSV, csvFile, CSV_BOM, parseCSV, lines, rng, randInt, shuffle, DAY_MS
   };
 });

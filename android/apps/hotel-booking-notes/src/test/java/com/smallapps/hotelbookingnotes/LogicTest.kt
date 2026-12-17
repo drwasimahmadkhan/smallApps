@@ -56,4 +56,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseBookings("A, Lahore, 2026-12-24, 2026-12-26, X, 1000, cancel by soon") }
         assertThrows(InputError::class.java) { run(mapOf("list" to "")) }
     }
+
+    @Test fun groupedPricesAreRead() {
+        val b = parseBookings("PC, Lahore, 2026-12-24, 2026-12-26, PC-88231, 42,000, paid 10,000, breakfast included")[0]
+        assertEquals(42000.0, b.price, 0.0); assertEquals(10000.0, b.paid, 0.0); assertEquals("breakfast included", b.notes)
+    }
 }

@@ -18,6 +18,7 @@ SPEC = {
     "inputs": [
         Input("book", "Appointment book file (.csv)", "file",
               value=str(Path.home() / "Documents" / "Clinic appointments.csv"), filetypes=core.CSV_TYPES,
+              new_ok=True,
               help="Entries are added to the end of this file; old rows are never changed. Type a new name to start "
                    "a new book. It opens in Excel too"),
         Input("action", "What to do", "select", value=core.DAY, options=core.ACTIONS),

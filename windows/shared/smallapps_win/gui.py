@@ -6,7 +6,8 @@ import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from .spec import MAX_TABLE_ROWS, InputError, Result, clipboard_text, defaults, validate_spec, with_rows_note
+from .spec import (MAX_TABLE_ROWS, InputError, Result, browse_dialog, clipboard_text, defaults, validate_spec,
+                   with_rows_note)
 
 BG, CARD, INK, MUTED, BRAND, LINE, ERR = "#f6f7fb", "#ffffff", "#1d2433", "#5d6679", "#3554d1", "#e3e7ef", "#b42318"
 FONT = ("Segoe UI", 10)
@@ -112,16 +113,10 @@ class SpecApp:
             ttk.Label(box, text=inp.help, style="Muted.TLabel", wraplength=340).pack(anchor="w")
 
     def _browse(self, inp, var: tk.StringVar) -> None:
-        ft = inp.filetypes or [("All files", "*.*")]
-        if inp.type == "folder":
-            p = filedialog.askdirectory()
-        elif inp.type == "file":
-            p = filedialog.askopenfilename(filetypes=ft)
-        elif inp.type == "files":
-            ps = filedialog.askopenfilenames(filetypes=ft)
-            p = ";".join(ps)
-        else:
-            p = filedialog.asksaveasfilename(filetypes=ft, defaultextension=ft[0][1].replace("*", ""))
+        name, kw = browse_dialog(inp)
+        p = getattr(filedialog, name)(**kw)
+        if name == "askopenfilenames":
+            p = ";".join(p)
         if p:
             var.set(p)
 

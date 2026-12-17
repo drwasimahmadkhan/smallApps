@@ -161,9 +161,105 @@ object Num {
     /** "12.50%", or "—" (no % sign) when there is no number. */
     fun pct(n: Double, decimals: Int = 2) = if (n.isNaN() || n.isInfinite()) "—" else fmt(n, decimals) + "%"
 
+    /**
+     * [n] rounded to [decimals] places (halves go up, as Math.round does). A value too large to have any
+     * digits at that place (|n × 10^decimals| of 2^52 or more, where every double is a whole number) is
+     * returned unchanged; Math.round would otherwise cap it at Long.MAX_VALUE (1e300 became 9.2e16).
+     * NaN and infinities come back unchanged instead of becoming 0 or 9.2e16.
+     */
     fun round(n: Double, decimals: Int = 2): Double {
         val f = Math.pow(10.0, decimals.toDouble())
-        return Math.round(n * f) / f
+        val scaled = n * f
+        if (!(abs(scaled) < TWO_POW_52)) return n
+        return Math.round(scaled) / f
+    }
+
+    private const val TWO_POW_52 = 4503599627370496.0
+}
+
+/**
+ * Reading one typed line of a list ("Rice, 8,400" or "in, 1,25,000, sales") as fields.
+ *
+ * Amounts in Pakistan are written with grouping commas, so a plain split(",") would read "8,400" as two
+ * fields, 8 and 400. The rule here:
+ *  - A comma is a separator when it is followed by a space or anything but a digit, when it does not
+ *    follow a digit, or when the field before it does not end in a number ("2026-01-05,500" is a date
+ *    then 500; "PC-88231,42000" is PC-88231 then 42000).
+ *  - A comma between two digits, where the field so far ends in a number (digits and commas, with an
+ *    optional + or -, at the start of the field or after a space), belongs to that number: "Rice, 8,400"
+ *    is Rice | 8,400, "in, 1,25,000, sales" is in | 1,25,000 | sales, and "paid 10,000" or "Rs 3,500"
+ *    stay one field. The first such comma is kept even when the grouping is wrong ("12,5"), so Num.parse
+ *    refuses it with a clear message instead of the line being silently misread as 12 and 5. A later
+ *    comma is kept only while the number is still a thousands or lakh grouping, so "48,200,5,000" is
+ *    48,200 | 5,000 (a group of one digit cannot follow 48,200).
+ *  - Ambiguity: a line written with no space after any comma ("Sugar,2,150") gives no hint whether a
+ *    comma between digits groups a number or separates fields; the rule above reads it as Sugar | 2,150.
+ *    When the caller says how many fields a line has ([expected]) and that reading has the wrong count
+ *    but reading every comma as a separator has the right one, the second reading is used
+ *    (Sugar | 2 | 150). A line that has a comma followed by a space anywhere uses ", " between fields,
+ *    so its other commas are grouping and are never re-read this way ("Sugar, 2,150" stays Sugar | 2,150).
+ *    When both readings fit (an app taking "item, calories" or "item, qty, calories" reads "Roti,2,120"
+ *    as 2,120 calories), the rule reading is kept; writing ", " between fields avoids the question.
+ *  - With [limit] > 0 there are at most [limit] fields; the last one keeps the rest of the line, commas
+ *    and all (for a free-text note at the end).
+ * Fields are trimmed. A blank line is one empty field, as with split(",").
+ */
+object Rows {
+    private val numberSoFar = Regex("""(?:^|\s)[+-]?(\d[\d,]*)$""")
+    // A whole thousands or lakh grouping, or a lakh grouping still waiting for its last three digits (1,25).
+    private val groupingSoFar = Regex("""^(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3}|\d{1,2}(?:,\d{2})+)$""")
+    private val spaceAfterComma = Regex(""",\s""")
+
+    fun fields(line: String, expected: Int? = null, limit: Int = 0): List<String> =
+        read(line, expected?.let { it..it }, limit, words = false)
+
+    /** As [fields], for an app that accepts any count in [expected] (for example 3..4 with an optional field). */
+    fun fields(line: String, expected: IntRange, limit: Int = 0): List<String> = read(line, expected, limit, words = false)
+
+    /**
+     * As [fields], but spaces separate fields too, for lines like "2026-11-01 12,345" or "2026-10, 45,000"
+     * (empty fields are dropped, as with split(Regex("[\s,]+")) on a trimmed line).
+     */
+    fun words(line: String, expected: Int? = null): List<String> = read(line, expected?.let { it..it }, 0, words = true)
+
+    private fun read(line: String, expected: IntRange?, limit: Int, words: Boolean): List<String> {
+        val grouped = split(line, limit, words, keepNumbers = true)
+        if (expected == null || grouped.size in expected || spaceAfterComma.containsMatchIn(line)) return grouped
+        val plain = split(line, limit, words, keepNumbers = false)
+        return if (plain.size in expected) plain else grouped
+    }
+
+    private fun isDigit(c: Char) = c in '0'..'9'
+
+    /** Whether the comma at [comma] (digits on both sides) continues the number that starts the field at [start]. */
+    private fun inNumber(line: String, start: Int, comma: Int): Boolean {
+        val digits = numberSoFar.find(line.substring(start, comma).trim())?.groupValues?.get(1) ?: return false
+        if (',' !in digits) return true
+        var end = comma + 1
+        while (end < line.length && isDigit(line[end])) end++
+        return groupingSoFar.matches(digits + line.substring(comma, end))
+    }
+
+    private fun split(line: String, limit: Int, words: Boolean, keepNumbers: Boolean): List<String> {
+        val out = ArrayList<String>()
+        var start = 0
+        var i = 0
+        fun cut(end: Int) {
+            val f = line.substring(start, end).trim()
+            if (!words || f.isNotEmpty()) out += f
+            start = end + 1
+        }
+        while (i < line.length && (limit <= 0 || out.size < limit - 1)) {
+            val c = line[i]
+            if (c == ',') {
+                val betweenDigits = i > 0 && isDigit(line[i - 1]) && i + 1 < line.length && isDigit(line[i + 1])
+                if (!(keepNumbers && betweenDigits && inNumber(line, start, i))) cut(i)
+            } else if (words && c.isWhitespace()) cut(i)
+            i++
+        }
+        val last = line.substring(start).trim()
+        if (!words || last.isNotEmpty()) out += last
+        return out
     }
 }
 

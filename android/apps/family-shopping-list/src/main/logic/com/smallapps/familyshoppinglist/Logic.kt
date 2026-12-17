@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 const val ANYONE = "Anyone"
@@ -22,7 +23,7 @@ fun parseNeeds(text: String?): List<Need> {
     if (lines.isEmpty()) fail("Add at least one item, like \"Atta 10 kg, 1, Ammi, Bilal, 1250\".")
     if (lines.size > 300) fail("Keep the list to 300 items or fewer.")
     return lines.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }.toMutableList()
+        val p = Rows.fields(line, 3..6).toMutableList()
         val got = p.size > 1 && p.last().lowercase() in TICK
         if (got) p.removeAt(p.size - 1)
         if (p.size !in 3..5) fail("Line ${i + 1}: write item, quantity, asked by, who buys, price each, like \"Atta 10 kg, 1, Ammi, Bilal, 1250\". Who buys and price can be left out.")

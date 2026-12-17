@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Staff(val name: String, val salary: Double, val absent: Double, val advance: Double, val overtime: Double)
@@ -12,7 +13,7 @@ data class Staff(val name: String, val salary: Double, val absent: Double, val a
 /** Lines like "Imran, 32000, 2, 5000, 6" (name, monthly salary, days absent, advance taken, overtime hours). */
 fun parseStaff(text: String?): List<Staff> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2..5)
         if (p.size !in 2..5 || p[0].isEmpty()) fail("Line ${i + 1}: write name, salary, days absent, advance, overtime hours, like \"Imran, 32000, 2, 5000, 6\".")
         fun opt(k: Int, label: String, max: Double? = null) = p.getOrNull(k)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it, "$label on line ${i + 1}", min = 0.0, max = max) } ?: 0.0
         Staff(p[0], Num.parse(p[1], "Salary on line ${i + 1}", positive = true, max = 1e9), opt(2, "Days absent", 31.0), opt(3, "Advance", 1e9), opt(4, "Overtime hours", 400.0))

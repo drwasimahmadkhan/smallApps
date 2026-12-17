@@ -55,4 +55,10 @@ class LogicTest {
         assertTrue(e.message!!.contains("Bilal, Sara, Anyone"))
         assertThrows(InputError::class.java) { run(mapOf("budget" to "lots")) }
     }
+
+    @Test fun groupedPricesAreRead() {
+        val n = parseNeeds("Atta 20 kg, 1, Ammi, Bilal, 2,450\nRice bag, 1, Abbu, Anyone, Rs 1,25,000, got")
+        assertEquals(2450.0, n[0].price!!, 0.0); assertEquals("Bilal", n[0].buyer)
+        assertEquals(125000.0, n[1].price!!, 0.0); assertTrue(n[1].got)
+    }
 }

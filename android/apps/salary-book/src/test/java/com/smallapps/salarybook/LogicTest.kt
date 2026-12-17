@@ -28,4 +28,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseStaff(", 1000") }
         assertThrows(InputError::class.java) { s.compute(s.defaults() + ("days" to "15")) }
     }
+
+    @Test fun groupedAmountsAreRead() {
+        val s = parseStaff("Imran, 32,000, 2, 5,000, 6")[0]
+        assertEquals(32000.0, s.salary, 0.0); assertEquals(2.0, s.absent, 0.0); assertEquals(5000.0, s.advance, 0.0); assertEquals(6.0, s.overtime, 0.0)
+    }
 }

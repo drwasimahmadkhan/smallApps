@@ -25,4 +25,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseRiders("Ali, 100\nSara, -5") }
         val sp = buildSpec(); assertThrows(InputError::class.java) { sp.compute(sp.defaults() + ("avg" to "0")) }
     }
+
+    @Test fun groupedKmAreRead() {
+        val r = parseRiders("Ali, 1,250\nSara, 800")
+        assertEquals(1250.0, r[0].km, 0.0); assertEquals(800.0, r[1].km, 0.0)
+    }
 }

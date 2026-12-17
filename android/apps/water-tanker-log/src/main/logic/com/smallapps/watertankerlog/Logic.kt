@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.YearMonth
@@ -16,7 +17,7 @@ data class Tanker(val date: LocalDate, val gallons: Double, val price: Double)
 /** Lines like "2026-12-01, 3000, 5500": date, gallons, price paid. */
 fun parseTankers(text: String?): List<Tanker> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3)
         if (p.size != 3) fail("Line ${i + 1}: write date, gallons, price, like \"2026-12-01, 3000, 5500\".")
         Tanker(Dates.parse(p[0], "the date on line ${i + 1}"), Num.parse(p[1], "Gallons on line ${i + 1}", positive = true, max = 100000.0),
             Num.parse(p[2], "Price on line ${i + 1}", min = 0.0, max = 1e7))

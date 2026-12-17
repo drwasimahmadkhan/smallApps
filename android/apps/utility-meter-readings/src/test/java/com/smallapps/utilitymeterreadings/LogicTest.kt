@@ -23,4 +23,11 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseReadings("2026-01-01 100\n2026-13-01 120") }
         assertThrows(InputError::class.java) { buildSpec().compute(buildSpec().defaults() + ("price" to "abc")) }
     }
+
+    @Test fun groupedReadingsAreRead() {
+        // "12,345" used to split into 12 and 345, so the line was refused.
+        val r = parseReadings("2026-11-01 12,345\n2026-12-01, 12,610\n2026-10-01 9,800")
+        assertEquals(listOf(9800.0, 12345.0, 12610.0), r.map { it.value })
+        assertEquals(listOf(112000.0, 112450.0), parseReadings("2026-01-01 1,12,000\n2026-02-01,1,12,450").map { it.value })
+    }
 }

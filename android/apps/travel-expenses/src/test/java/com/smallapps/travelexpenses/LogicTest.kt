@@ -36,4 +36,12 @@ class LogicTest {
         assertThrows(InputError::class.java) { s.compute(mapOf("spend" to "", "budgets" to "", "rates" to "")) }
         assertThrows(InputError::class.java) { parseRates("Riyal, 75") }
     }
+
+    @Test fun groupedBudgetsAndRatesAreRead() {
+        assertEquals(1250.0, parseRates("KWD, 1,250")["KWD"]!!, 0.0)
+        // The default budgets written as 50,000 and 8,00,000 give the same result as without commas.
+        val o = s.compute(s.defaults() + ("budgets" to "Murree, 50,000, 4\nUmrah, 8,00,000, 2"))
+        assertEquals(listOf("Murree", "44,500", "50,000", "5,500 left", "11,125", "Hotel 24,000"), o.rows[0])
+        assertEquals(s.compute(s.defaults()).items, o.items); assertEquals(s.compute(s.defaults()).rows, o.rows)
+    }
 }

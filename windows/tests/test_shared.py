@@ -497,3 +497,155 @@ def test_table_rows_note_and_clipboard_text():
     r = Result(items=[("Files", "2")], text="hello", columns=["a", "b"], rows=[[1, 2], ["x", None]])
     assert clipboard_text(r) == "Files: 2\nhello\na\tb\n1\t2\nx\tNone"
     assert clipboard_text(Result(items=[("Total", "5")])) == "Total: 5"
+
+
+# ---------- spec.number: plain decimals only ----------
+
+def test_number_reads_plain_decimals_and_grouping():
+    assert number("42", "x") == 42
+    assert number(" -3.5 ", "x") == -3.5           # surrounding spaces are ignored, as on the web
+    assert number("+.5", "x") == 0.5
+    assert number("7.", "x") == 7
+    assert number("1,234,567", "x") == 1234567     # thousands
+    assert number("1,23,45,678", "x") == 12345678  # lakh
+    assert number("12,34,567.25", "x") == 1234567.25
+    assert number("-1,234.5", "x") == -1234.5
+    assert number("1,00,000", "Rent", integer=True) == 100000 and isinstance(number("5", "x", integer=True), int)
+    assert number(12, "x") == 12 and number(2.5, "x") == 2.5
+
+
+@pytest.mark.parametrize("text", ["1_000", "1e3", "3.6E-2", "nan", "NaN", "inf", "-Infinity", "0x10", "1 000",
+                                  "12abc", "--1", ".", "-", "", "   ", "\u0665", "\uff15", "1.2.3", "e5",
+                                  "1e400"])
+def test_number_refuses_other_forms_naming_the_field(text):
+    with pytest.raises(InputError, match=r"^Enter a valid number for Monthly rent\.$"):
+        number(text, "Monthly rent")
+
+
+@pytest.mark.parametrize("text", ["1,5", "120,50", ",5", "1,2345", "123,45,678", "1,,234", "1,234,5"])
+def test_number_explains_misplaced_commas(text):
+    with pytest.raises(InputError, match=r"^Commas in Amount may only group thousands, like 1,234,567 or "
+                                         r"1,23,45,678\. Use a point for decimals, like 1\.5\.$"):
+        number(text, "Amount")
+
+
+def test_number_exponent_only_when_asked_and_odd_values():
+    from smallapps_win.spec import read_number
+
+    assert number("1e3", "x", exponent=True) == 1000
+    assert number("-3.6E-2", "x", exponent=True) == -0.036
+    assert number("1,234e2", "x", exponent=True) == 123400
+    for bad in ("1e400", "nan", "1_0e2", "e3", "1e"):
+        with pytest.raises(InputError, match="valid number for x"):
+            number(bad, "x", exponent=True)
+    for bad in (True, float("nan"), float("inf"), 10 ** 400, None):
+        with pytest.raises(InputError, match="valid number for x"):
+            number(bad, "x")
+    assert read_number("1,23,456") == 123456 and read_number("1_000") is None
+    with pytest.raises(InputError, match="at most 36500"):
+        number("1,000,000,000", "Days", maximum=36500)
+
+
+# ---------- Browse… dialog for file inputs ----------
+
+def test_browse_dialog_choice():
+    from smallapps_win.spec import browse_dialog
+
+    csv_types = [("CSV book", "*.csv"), ("All files", "*.*")]
+    assert browse_dialog(Input("f", "F", "folder")) == ("askdirectory", {})
+    assert browse_dialog(Input("f", "F", "file", filetypes=csv_types)) == ("askopenfilename", {"filetypes": csv_types})
+    assert browse_dialog(Input("f", "F", "files")) == ("askopenfilenames", {"filetypes": [("All files", "*.*")]})
+    # a book: Save-as style, takes a new name, and an existing book is opened (no "replace?" question)
+    assert browse_dialog(Input("b", "Book", "file", filetypes=csv_types, new_ok=True)) == (
+        "asksaveasfilename", {"filetypes": csv_types, "defaultextension": ".csv", "confirmoverwrite": False})
+    # savefile keeps the overwrite question; only the first pattern becomes the default extension
+    assert browse_dialog(Input("o", "Out", "savefile", filetypes=[("CSV files", "*.csv *.txt")])) == (
+        "asksaveasfilename", {"filetypes": [("CSV files", "*.csv *.txt")], "defaultextension": ".csv"})
+    assert browse_dialog(Input("o", "Out", "savefile")) == (
+        "asksaveasfilename", {"filetypes": [("All files", "*.*")], "defaultextension": ""})
+    assert Input("b", "Book", "file").new_ok is False
+    for typ in ("text", "folder", "files", "savefile"):
+        with pytest.raises(ValueError, match="new_ok"):
+            Input("b", "Book", typ, new_ok=True)
+
+
+# ---------- images keep their resolution ----------
+
+def test_save_image_keeps_source_dpi(tmp_path):
+    from PIL import Image
+
+    from smallapps_win.images import open_image, save_image
+
+    src = tmp_path / "scan.jpg"
+    Image.new("RGB", (40, 30), (120, 60, 30)).save(src, "JPEG", dpi=(300, 300))  # JFIF header only, no EXIF
+    img = open_image(src)
+    assert img.info.get("dpi") == (300, 300) and "exif" not in img.info
+
+    def dpi_of(p):
+        d = Image.open(p).info.get("dpi")
+        return None if d is None else tuple(round(float(x)) for x in d)  # PNG stores dots per metre: 299.9994
+
+    for ext in (".jpg", ".png", ".tif", ".bmp"):
+        assert dpi_of(save_image(img, tmp_path / f"out{ext}")) == (300, 300), ext
+    save_image(img, tmp_path / "out.webp")  # WebP has no resolution: saved without one
+    rgba = img.convert("RGBA")              # flatten() makes a new picture; the dpi is still kept
+    assert dpi_of(save_image(rgba, tmp_path / "flat.jpg")) == (300, 300)
+    assert dpi_of(save_image(img, tmp_path / "set.jpg", dpi=(72, 96))) == (72, 96)
+    assert dpi_of(save_image(img, tmp_path / "drop.jpg", dpi=())) is None
+    assert dpi_of(save_image(Image.new("RGB", (4, 4)), tmp_path / "none.jpg")) is None  # none to keep
+    odd = Image.new("RGB", (4, 4))
+    odd.info["dpi"] = (0, 0)  # broken header values are not written
+    assert dpi_of(save_image(odd, tmp_path / "zero.png")) is None
+
+
+# ---------- PDF save never replaces a file that appeared meanwhile ----------
+
+def test_pdf_save_refuses_a_file_that_appeared_meanwhile(tmp_path):
+    from smallapps_win.pdf import save
+
+    out = tmp_path / "merged.pdf"
+
+    class Racing:
+        def write(self, f):
+            f.write(b"%PDF-1.4 ours")
+            out.write_bytes(b"someone else's file")  # appears after the name was chosen
+
+    with pytest.raises(InputError, match="appeared in .* nothing was saved"):
+        save(Racing(), out)
+    assert out.read_bytes() == b"someone else's file"
+    assert [p.name for p in tmp_path.iterdir()] == ["merged.pdf"]  # no .part left behind
+
+    class Done:
+        def write(self, f):
+            f.write(b"%PDF-1.4 done")
+
+    assert save(Done(), tmp_path / "new.pdf").read_bytes() == b"%PDF-1.4 done"
+    assert save(Done(), out, overwrite=True).read_bytes() == b"%PDF-1.4 done"  # replacing on purpose still works
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["merged.pdf", "new.pdf"]
+
+
+def test_move_no_replace_without_hard_links(tmp_path, monkeypatch):
+    import errno
+    import os
+
+    from smallapps_win import files
+
+    def no_links(a, b):
+        raise PermissionError(errno.EPERM, "Operation not permitted")  # what a FAT32 USB drive answers
+
+    monkeypatch.setattr(files.os, "link", no_links)
+    tmp, out = tmp_path / "a.part", tmp_path / "a.pdf"
+    tmp.write_bytes(b"new")
+    files.move_no_replace(tmp, out)
+    assert out.read_bytes() == b"new" and not tmp.exists()
+    tmp.write_bytes(b"newer")
+    with pytest.raises(FileExistsError):
+        files.move_no_replace(tmp, out)
+    assert out.read_bytes() == b"new" and tmp.read_bytes() == b"newer"
+    monkeypatch.undo()
+    with pytest.raises(FileExistsError):  # with hard links: refused too, nothing changed
+        files.move_no_replace(tmp, out)
+    assert out.read_bytes() == b"new" and tmp.read_bytes() == b"newer"
+    os.remove(out)
+    files.move_no_replace(tmp, out)
+    assert out.read_bytes() == b"newer" and not tmp.exists()

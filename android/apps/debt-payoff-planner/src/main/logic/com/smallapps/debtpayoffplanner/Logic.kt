@@ -5,22 +5,17 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Debt(val name: String, val balance: Double, val apr: Double, val minimum: Double)
 data class PaidOff(val name: String, val month: Int, val interest: Double)
 data class Result(val months: Int, val interest: Double, val order: List<PaidOff>)
 
-/**
- * Splits at commas, except a comma between two digits, which groups thousands:
- * "Card, 1,20,000, 36, 6,000" is Card / 1,20,000 / 36 / 6,000. Num.parse refuses a badly grouped number.
- */
-fun fields(line: String): List<String> = line.split(Regex("""(?<!\d),|,(?!\d)""")).map { it.trim() }
-
 /** Lines like "Credit card, 120000, 36, 6000" (name, balance, yearly rate %, minimum payment). */
 fun parseDebts(text: String?): List<Debt> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = fields(line)
+        val p = Rows.fields(line, 4)
         if (p.size != 4) fail("Line ${i + 1}: write name, balance, yearly rate %, minimum payment, like \"Credit card, 120000, 36, 6000\".")
         Debt(p[0].ifEmpty { "Debt ${i + 1}" }, Num.parse(p[1], "the balance on line ${i + 1}", positive = true, max = 1e11),
             Num.parse(p[2].removeSuffix("%").trim(), "the rate on line ${i + 1}", min = 0.0, max = 100.0),

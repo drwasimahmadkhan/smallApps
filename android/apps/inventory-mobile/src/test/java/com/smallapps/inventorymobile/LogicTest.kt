@@ -4,6 +4,7 @@ import com.smallapps.common.InputError
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
+import java.time.LocalDate
 
 class LogicTest {
     private val s = buildSpec()
@@ -57,5 +58,12 @@ class LogicTest {
         assertEquals("Stock line 1: that takes Rice 5 kg below zero. Check the start stock or add the stock you received first.", e.message)
         assertThrows(InputError::class.java) { s.compute(d + ("window" to "0")) }
         assertThrows(InputError::class.java) { s.compute(d + ("items" to "")) }
+    }
+
+    @Test fun groupedNumbersAreRead() {
+        val items = parseItems("Sugar 50 kg, 1,200, 300, 7,250")
+        assertEquals(1200.0, items[0].start, 0.0); assertEquals(300.0, items[0].reorderAt, 0.0); assertEquals(7250.0, items[0].cost, 0.0)
+        val m = parseMoves("2026-12-05, Sugar 50 kg, -1,050\n2026-12-06, Sugar 50 kg, +2,000", items, LocalDate.of(2026, 12, 16))
+        assertEquals(-1050.0, m[0].qty, 0.0); assertEquals(2000.0, m[1].qty, 0.0)
     }
 }

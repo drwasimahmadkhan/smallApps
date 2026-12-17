@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -18,7 +19,7 @@ data class Move(val date: LocalDate, val item: String, val qty: Double, val line
 /** Lines like "Sugar 1 kg, 40, 15, 150": item, stock at start, reorder at, cost price per unit. */
 fun parseItems(text: String?): List<Item> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 4)
         if (p.size != 4 || p[0].isEmpty()) fail("Item line ${i + 1}: write item, stock at start, reorder at, cost price, like \"Sugar 1 kg, 40, 15, 150\".")
         Item(p[0], Num.parse(p[1], "Stock on item line ${i + 1}", min = 0.0, max = 1e9),
             Num.parse(p[2], "Reorder level on item line ${i + 1}", min = 0.0, max = 1e9),
@@ -32,7 +33,7 @@ fun parseItems(text: String?): List<Item> {
 /** Lines like "2026-12-05, Sugar 1 kg, -12": + is stock received, - is stock sold or used. */
 fun parseMoves(text: String?, items: List<Item>, today: LocalDate): List<Move> =
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3)
         if (p.size != 3 || (!p[2].startsWith("+") && !p[2].startsWith("-")))
             fail("Stock line ${i + 1}: write date, item, +received or -sold, like \"2026-12-05, Sugar 1 kg, -12\".")
         val d = Dates.parse(p[0], "the date on stock line ${i + 1}")

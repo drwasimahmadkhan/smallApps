@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.YearMonth
@@ -27,7 +28,7 @@ fun parseReceipts(text: String?, today: LocalDate): List<Receipt> {
     val lines = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }
     if (lines.size > 500) fail("Keep 500 receipts or fewer; start a new list for older ones.")
     return lines.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 4..7)
         if (p.size !in 4..7 || p[1].isEmpty() || p[2].isEmpty())
             fail("Receipt ${i + 1}: write date, shop, item, amount (then warranty months, return days, photo name), like \"2026-12-10, Hafeez Centre, Phone, 85000, 12, 7\". Write amounts without commas.")
         if (p.size >= 5 && Regex("""^\d{1,3}$""").matches(p[3]) && Regex("""^\d{3}$""").matches(p[4]))

@@ -26,9 +26,16 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseBills("Gas") }
         assertThrows(InputError::class.java) { parseBills("Gas, 2026-12-32, 100") }
         assertThrows(InputError::class.java) { parseBills("Gas, 2026-12-30, -100") }
-        assertThrows(InputError::class.java) { parseBills("Electricity, 2026-12-22, 8,500") } // comma would split the amount
+        assertThrows(InputError::class.java) { parseBills("Electricity, 2026-12-22, 8,50") } // badly grouped amount
         assertThrows(InputError::class.java) { run(mapOf("bills" to "Gas, 2062-12-18, 100")) }
         val e = assertThrows(InputError::class.java) { parseBills("") }
         assertEquals("Add at least one bill.", e.message)
+    }
+
+    @Test fun groupedAmountsAreRead() {
+        // Before the shared Rows.fields, "8,500" split into 8 and 500 and the line was refused.
+        assertEquals(8500.0, parseBills("Electricity, 2026-12-22, 8,500")[0].amount!!, 0.0)
+        val b = parseBills("Rent, 2026-12-01, 1,25,000, paid")[0]
+        assertEquals(125000.0, b.amount!!, 0.0); assertTrue(b.paid)
     }
 }

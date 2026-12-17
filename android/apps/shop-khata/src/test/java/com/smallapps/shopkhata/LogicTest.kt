@@ -30,4 +30,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { run(mapOf("list" to "")) }
         assertThrows(InputError::class.java) { run(mapOf("limit" to "0")) }
     }
+
+    @Test fun groupedAmountsAreRead() {
+        val k = parseKhata("2026-11-05, Rashid, +3,200\n2026-11-09, Rashid, -1,25,000")
+        assertEquals(3200.0, k[0].amount, 0.0); assertEquals(-125000.0, k[1].amount, 0.0)
+    }
 }

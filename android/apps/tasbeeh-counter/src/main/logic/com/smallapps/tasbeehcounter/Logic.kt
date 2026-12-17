@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -20,7 +21,7 @@ fun parseTargets(text: String?, what: String): List<Target> {
     if (lines.isEmpty()) fail("Add at least one $what, like \"SubhanAllah, 33\".")
     if (lines.size > 30) fail("Add 30 lines or fewer to the $what list.")
     val out = lines.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2)
         if (p.size != 2 || p[0].isEmpty()) fail("Line ${i + 1} of the $what list: write the dhikr and a count, like \"SubhanAllah, 33\".")
         Target(p[0], Num.parseInt(p[1], "The count for ${p[0]}", min = 1, max = 100000))
     }
@@ -32,7 +33,7 @@ fun parseLog(text: String?, today: LocalDate): List<Entry> {
     val lines = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }
     if (lines.size > 5000) fail("Keep the log to 5,000 lines or fewer.")
     return lines.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3)
         if (p.size != 3 || p[1].isEmpty()) fail("Log line ${i + 1}: write date, dhikr, count, like \"2026-12-15, Istighfar, 100\".")
         val d = Dates.parse(p[0], "the date on log line ${i + 1}")
         if (d.isAfter(today)) fail("Log line ${i + 1}: the date is after today.")

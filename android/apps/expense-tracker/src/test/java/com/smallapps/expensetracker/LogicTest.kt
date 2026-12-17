@@ -25,4 +25,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + mapOf("from" to "2026-12-05", "to" to "2026-12-01")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("from" to "2027-01-01")) }
     }
+
+    @Test fun groupedAmountsAreRead() {
+        val s = parseSpends("2026-12-01, Rent, 45,000, December, paid late")[0]
+        assertEquals(45000.0, s.amount, 0.0); assertEquals("December, paid late", s.note)
+    }
 }
