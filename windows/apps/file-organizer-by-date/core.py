@@ -1,13 +1,14 @@
 """Move files into Year/Month folders using the photo's taken date or the modified date."""
 from __future__ import annotations
 
+import errno
 import filecmp
 import os
 import shutil
-import stat as stat_mod
 from datetime import datetime
 from pathlib import Path
 
+from smallapps_win.files import WalkStats, remove_partial, walk_files
 from smallapps_win.spec import fail
 
 LAYOUTS = ["Year / Month", "Year-Month (one level)", "Year"]
@@ -57,49 +58,25 @@ SKIP_NAMES = {"desktop.ini", "thumbs.db", ".ds_store"}
 SKIP_EXT = {".crdownload", ".part", ".partial", ".tmp"}
 
 
-def is_link(path: str) -> bool:
-    """A symlink or a Windows junction. Path.rglob walks into junctions, so files that live elsewhere (another
-    drive, the user profile) could have been moved into the date folders. They are never followed now."""
-    try:
-        st = os.lstat(path)
-    except OSError:
-        return True
-    return stat_mod.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == 0xA0000003
-
-
-def walk_files(src: Path, recursive: bool, stats: dict):
-    def on_error(_e):
-        stats["unreadable"] += 1
-
-    for dirpath, dirs, files in os.walk(src, onerror=on_error):
-        keep = []
-        for d in dirs if recursive else []:
-            if is_link(os.path.join(dirpath, d)):
-                stats["links"] += 1
-            else:
-                keep.append(d)
-        dirs[:] = keep
-        for name in files:
-            yield Path(dirpath) / name
-
-
-def plan(src: Path, layout: str, use_exif: bool, recursive: bool, stats: dict | None = None
-         ) -> list[tuple[Path, str, datetime, str]]:
+def plan(src: Path, layout: str, use_exif: bool, recursive: bool, stats: dict | None = None,
+         skip: Path | None = None) -> list[tuple[Path, str, datetime, str]]:
     """(file, target subfolder, date, date source) for every file to organize. `stats` receives counts of
-    'links' not followed and 'unreadable' files or folders that are left where they are."""
+    'links' not followed and 'unreadable' files or folders that are left where they are. Links and junctions
+    are never followed (files stored elsewhere stay put); the folder `skip` (a destination inside the source)
+    is not searched."""
     if not src.is_dir():
         fail(f"Folder not found: {src}")
     if layout not in LAYOUTS:
         fail("Choose a folder layout: " + ", ".join(LAYOUTS) + ".")
+    walk = WalkStats()
     st = {"links": 0, "unreadable": 0}
     out = []
-    for p in sorted(walk_files(src, recursive, st), key=lambda x: str(x).lower()):
+    found = list(walk_files(src, recursive, skip=[skip] if skip else (), stats=walk))
+    st["links"], st["unreadable"] = walk.links, walk.unreadable
+    for p in sorted(found, key=lambda x: str(x).lower()):
         try:
-            if p.is_symlink():
-                st["links"] += 1
-                continue
-            if not p.is_file() or p.name.lower() in SKIP_NAMES or p.suffix.lower() in SKIP_EXT:
-                continue
+            if p.name.lower() in SKIP_NAMES or p.suffix.lower() in SKIP_EXT or p.name.startswith("~$"):
+                continue  # Windows' folder settings, unfinished downloads, Office lock files
             dt, source = dated(p, use_exif)
             sub = folder_for(dt, layout)
         except (OSError, ValueError, OverflowError):
@@ -109,6 +86,26 @@ def plan(src: Path, layout: str, use_exif: bool, recursive: bool, stats: dict | 
     if stats is not None:
         stats.update(st)
     return out
+
+
+def move_file(p: Path, target: Path) -> None:
+    """Move p to target (which was just checked to be free). On the same drive this is a rename. To another
+    drive the file is copied, and the copy is removed again if the original cannot be deleted (in use or
+    read-only), so a failed move never leaves the file in two places."""
+    if os.path.lexists(target):
+        raise FileExistsError(errno.EEXIST, "a file with this name appeared meanwhile", str(target))
+    try:
+        os.rename(p, target)
+        return
+    except OSError as e:
+        if e.errno != errno.EXDEV:
+            raise
+    shutil.copy2(p, target)
+    try:
+        os.unlink(p)
+    except OSError:
+        remove_partial(target)
+        raise
 
 
 def apply(dest: Path, moves: list, copy: bool, failures: list | None = None) -> tuple[int, int]:
@@ -129,7 +126,10 @@ def apply(dest: Path, moves: list, copy: bool, failures: list | None = None) -> 
                 i += 1
             if done:
                 continue  # already in the right folder
-            (shutil.copy2 if copy else shutil.move)(str(p), str(target))
+            if copy:
+                shutil.copy2(p, target)
+            else:
+                move_file(p, target)
             n += 1
         except OSError as e:
             failed += 1

@@ -12,13 +12,18 @@ def compute(v: dict) -> Result:
     if v["action"] not in ACTIONS:
         fail("Choose what to do.")
     if v["action"] == ACTIONS[2]:
-        n = core.undo(folder)
-        return Result(items=[("Files given their old names back", str(n)), ("Folder", str(folder))])
+        n, missing = core.undo(folder)
+        return Result(items=[("Files given their old names back", str(n)),
+                             ("Not found (left as they are)", str(len(missing))), ("Folder", str(folder))],
+                      columns=["Name in the log not found"] if missing else [], rows=[[m] for m in missing],
+                      note="Documents moved, renamed again or deleted since the rename could not be given their "
+                           "old names." if missing else "")
     if v["source"] not in core.SOURCES or v["types"] not in TYPES:
         fail("Choose where the title comes from and which files to rename.")
     max_len = number(v["max_len"], "Longest title", integer=True, minimum=10, maximum=150)
     template = (v["template"] or "").strip() or "{title}"
-    paths = core.list_docs(folder, bool(v["subfolders"]), TYPES[v["types"]])
+    stats = core.WalkStats()
+    paths = core.list_docs(folder, bool(v["subfolders"]), TYPES[v["types"]], stats)
     if not paths:
         fail("No documents found in this folder (.docx, .pdf, .txt, .md).")
     rows = core.plan(paths, template, v["source"] == core.SOURCES[0], max_len)
@@ -27,14 +32,21 @@ def compute(v: dict) -> Result:
     skipped = sum(1 for r in rows if r["status"].startswith("skipped"))
     items = [("Documents", str(len(rows))), ("To rename", str(to_do)), ("Skipped (no title found)", str(skipped))]
     cols = ["Document", "New name", "Title found", "From", "Status"]
+    walk_note = " ".join(x for x in (
+        f"{stats.links} link(s) or junction(s) were not followed." if stats.links else "",
+        f"{stats.unreadable} folder(s) could not be read and were left out." if stats.unreadable else "") if x)
     if v["action"] == ACTIONS[1]:
         if not to_do:
             fail("Nothing to rename: every document already has its title as its name, or no title was found.")
+        if (folder / core.LOG).exists() and not core.is_own_log(folder / core.LOG):
+            fail(f"A file named {core.LOG} is already in the folder and is not this app's undo log. "
+                 "Rename or move it first, so it is not replaced.")
         n = core.apply(rows, folder / core.LOG)
         return Result(items=[("Renamed", str(n))] + items[2:], columns=cols, rows=table,
-                      note=f"An undo log was saved as {core.LOG} in the folder; choose 'Undo last rename' to go back.")
+                      note=f"An undo log was saved as {core.LOG} in the folder; choose 'Undo last rename' to go back. "
+                      + walk_note)
     return Result(items=items, columns=cols, rows=table,
-                  note="Preview only: nothing was renamed. Check the titles, then choose 'Rename files'.")
+                  note="Preview only: nothing was renamed. Check the titles, then choose 'Rename files'. " + walk_note)
 
 
 def confirm(v: dict):

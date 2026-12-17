@@ -54,7 +54,7 @@ fun buildSpec() = AppSpec(
     val due = subs.filter { ChronoUnit.DAYS.between(today, it.second) <= soon }
     Output(
         items = listOf("Per month" to Num.fmt(monthly), "Per year" to Num.fmt(monthly * 12), "Next renewal" to subs.first().let { "${it.first.name}, ${Dates.long(it.second)}" },
-            "Renewing within $soon days" to if (due.isEmpty()) "None" else due.joinToString { it.first.name }),
+            (if (soon == 0) "Renewing today" else "Renewing within $soon days") to if (due.isEmpty()) "None" else due.joinToString { it.first.name }),
         columns = listOf("Name", "Next", "Days", "Price"),
         rows = subs.map { (s, d) -> listOf(s.name, d.toString(), "${ChronoUnit.DAYS.between(today, d)}", Num.fmt(s.price)) },
         note = "Cancel a free trial a day or two before it renews, so you're not charged.",

@@ -145,16 +145,28 @@ def apply(rows: list[tuple[Path, str, str]], log_path: Path | None = None) -> in
     return len(temps)
 
 
-def undo(folder: Path, log_path: Path) -> int:
+def is_own_log(log_path: Path) -> bool:
+    """True when the file starts with this app's undo-log header (so it may be replaced by a new log)."""
+    try:
+        with open(log_path, encoding="utf-8", newline="") as f:
+            return f.readline().strip() == "old,new"
+    except (OSError, UnicodeDecodeError):
+        return False
+
+
+def undo(folder: Path, log_path: Path) -> tuple[int, list[str]]:
+    """Rename the files back. Returns (files restored, names in the log that are no longer in the folder)."""
     try:
         with open(log_path, newline="", encoding="utf-8") as f:
             pairs = [(r["old"], r["new"]) for r in csv.DictReader(f)]
     except (KeyError, csv.Error, UnicodeDecodeError, OSError):
         fail(f"{log_path.name} is not a rename log from this app.")
-    rows = []
+    rows, missing = [], []
     for old, new in pairs:
         if check_name(new) or check_name(old):  # an edited log must not move files in or out of the folder
             fail(f"{log_path.name} has a name that is not a plain file name, so nothing was undone.")
         if (folder / new).is_file():
             rows.append((folder / new, old, check_name(old) or ""))
-    return apply(rows)
+        else:
+            missing.append(new)
+    return apply(rows), missing

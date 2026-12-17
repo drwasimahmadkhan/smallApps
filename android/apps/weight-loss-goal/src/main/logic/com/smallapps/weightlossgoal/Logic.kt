@@ -41,7 +41,7 @@ fun buildSpec() = AppSpec(
     Output(
         items = listOf("Reach goal by" to Dates.long(p.target), "Time needed" to "${Num.fmt(p.weeks, 1)} weeks", "Daily calorie deficit" to "about ${Num.fmt(p.dailyDeficit, 0)} kcal", "To lose" to "${Num.fmt(now - goal, 1)} kg"),
         columns = listOf("Week", "Date", "Target kg"), rows = rows,
-        note = "0.5 to 1 kg a week is the usual safe pace. Progress is rarely a straight line; look at the trend over weeks. " +
+        note = "0.5 to 1 kg a week is the usual safe pace. The calorie figure uses the common rule of thumb of about 7,700 kcal per kg of fat; real loss slows over time, so treat the date as a rough target. " +
             if (ChronoUnit.DAYS.between(start, p.target) > 728) "Only the first two years are listed." else "",
     )
 }

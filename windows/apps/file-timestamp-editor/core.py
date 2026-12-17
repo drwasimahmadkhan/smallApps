@@ -8,14 +8,12 @@ from __future__ import annotations
 import fnmatch
 import os
 import re
-import stat
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from smallapps_win.files import split_paths
+from smallapps_win.files import WalkStats, is_link, split_paths, walk_files
 from smallapps_win.spec import fail
 
-MOUNT_POINT = 0xA0000003
 LOW, HIGH = datetime(1980, 1, 1), datetime(2099, 12, 31, 23, 59, 59)  # what FAT, ZIP and old tools can store
 EPOCH_AS_FILETIME = 116444736000000000
 PHOTO_EXT = {".jpg", ".jpeg", ".tif", ".tiff", ".png", ".webp"}
@@ -73,18 +71,11 @@ def parse_shift(text: str) -> int:
     return sign * secs
 
 
-def is_link(path: str, st: os.stat_result | None = None) -> bool:
-    try:
-        if st is None or (getattr(st, "st_file_attributes", 0) & 0x400 and not getattr(st, "st_reparse_tag", 0)):
-            st = os.lstat(path)  # a reparse point whose tag was not filled in: look again
-    except OSError:
-        return True
-    return stat.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == MOUNT_POINT
-
-
-def collect(files: str, folder: str, pattern: str, recursive: bool) -> tuple[list[Path], Path | None]:
-    """Picked files and/or the matching files of a folder (links and junctions are not followed)."""
+def collect(files: str, folder: str, pattern: str, recursive: bool) -> tuple[list[Path], Path | None, WalkStats]:
+    """Picked files and/or the matching files of a folder. Links and junctions are never followed (they are
+    counted in the returned stats, with folders that could not be read)."""
     out: list[Path] = []
+    stats = WalkStats()
     if (files or "").strip():
         out += split_paths(files, "files")
     root = None
@@ -94,24 +85,11 @@ def collect(files: str, folder: str, pattern: str, recursive: bool) -> tuple[lis
         if not root.is_dir():
             fail(f"Folder not found: {root}")
         pats = [p.strip().lower() for p in re.split(r"[;,]+", pattern or "") if p.strip()] or ["*"]
-        stack = [str(root)]
-        while stack:
-            here = stack.pop()
-            try:
-                with os.scandir(here) as it:
-                    entries = sorted(it, key=lambda e: e.name.lower())
-            except OSError:
-                continue
-            for e in entries:
-                try:
-                    st = e.stat(follow_symlinks=False)
-                except OSError:
-                    continue
-                if stat.S_ISDIR(st.st_mode):
-                    if recursive and not is_link(e.path, st):
-                        stack.append(e.path)
-                elif stat.S_ISREG(st.st_mode) and any(fnmatch.fnmatchcase(e.name.lower(), p) for p in pats):
-                    out.append(Path(e.path))
+        for p in walk_files(root, recursive=recursive, stats=stats):
+            if any(fnmatch.fnmatchcase(p.name.lower(), pat) for pat in pats):
+                out.append(p)
+                if len(out) > MAX_FILES:
+                    fail(f"That is more than {MAX_FILES:,} files. Choose a smaller folder or a narrower pattern.")
     if not (files or "").strip() and not f:
         fail("Choose some files or a folder.")
     seen, uniq = set(), []
@@ -124,7 +102,7 @@ def collect(files: str, folder: str, pattern: str, recursive: bool) -> tuple[lis
         fail("No files match in this folder.")
     if len(uniq) > MAX_FILES:
         fail(f"That is {len(uniq):,} files. Choose a smaller folder (at most {MAX_FILES:,}).")
-    return uniq, root
+    return uniq, root, stats
 
 
 def created_of(st: os.stat_result) -> float | None:
@@ -203,6 +181,9 @@ def plan(paths: list[Path], mode: str, which: str, when: datetime | None = None,
     for p in paths:
         e = {"path": p, "old_m": None, "old_c": None, "new_m": None, "new_c": None, "status": ""}
         out.append(e)
+        if is_link(p):
+            e["status"] = "skipped: a link or junction (its target is not changed)"
+            continue
         try:
             st = p.stat()
         except OSError as err:
@@ -243,12 +224,15 @@ def apply(entries: list[dict]) -> None:
         if e["status"] != "will change":
             continue
         p = e["path"]
+        done_m = False
         try:
             if e["new_m"] is not None:
-                st = p.stat()
-                os.utime(p, ns=(st.st_atime_ns, round(e["new_m"] * 1_000_000) * 1000))
+                target = win_path(str(p)) if os.name == "nt" else str(p)
+                st = os.stat(target)
+                os.utime(target, ns=(st.st_atime_ns, round(e["new_m"] * 1_000_000) * 1000))
+                done_m = True
             if e["new_c"] is not None:
                 set_created(p, e["new_c"])
             e["status"] = "changed"
         except OSError as err:
-            e["status"] = f"failed: {err.strerror or err}"
+            e["status"] = f"failed: {err.strerror or err}" + (" (the modified date was changed)" if done_m else "")

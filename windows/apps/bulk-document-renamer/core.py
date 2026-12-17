@@ -13,12 +13,13 @@ from __future__ import annotations
 import csv
 import os
 import re
-import stat
+import codecs
 import zipfile
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
+from smallapps_win.files import WalkStats, walk_files
 from smallapps_win.spec import InputError, fail
 
 DOC_EXT = (".docx", ".pdf", ".txt", ".md")
@@ -30,36 +31,30 @@ JUNK = re.compile(r"^(untitled|document\s*\d*|new document|microsoft word\s*-?\s
                   r"page\s*\d+|presentation\d*|book\d*|draft)$", re.IGNORECASE)
 MAX_PART = 50 * 1024 * 1024
 MAX_FILES = 5000
+MAX_NAME = 255
+TEMP = ".~renaming~"
+TOKEN = re.compile(r"\{(title|name|date)\}")
 
 
-def is_link(path) -> bool:
-    """A symlink or a Windows junction. These are never followed, so a scan cannot leave the chosen
-    folder or loop (os.walk and scandir only skip symlinks; they walk into junctions)."""
-    try:
-        st = os.lstat(path)
-    except OSError:
-        return True
-    return stat.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT
-
-
-def list_docs(folder: Path, subfolders: bool, types: tuple[str, ...] = DOC_EXT) -> list[Path]:
+def list_docs(folder: Path, subfolders: bool, types: tuple[str, ...] = DOC_EXT,
+              stats: WalkStats | None = None) -> list[Path]:
+    """Documents in the folder (and subfolders). Links and junctions are never followed, so a scan cannot
+    leave the chosen folder or loop; they and unreadable folders are counted in `stats`."""
     if not folder.is_dir():
         fail(f"Folder not found: {folder}")
     out = []
-    for dirpath, dirs, names in os.walk(folder):
-        dirs[:] = sorted(d for d in dirs if not is_link(Path(dirpath) / d)) if subfolders else []
-        for n in sorted(names, key=str.lower):
-            p = Path(dirpath) / n
-            if p.suffix.lower() in types and not n.startswith("~$") and n != LOG and not is_link(p):
-                out.append(p)
-        if len(out) > MAX_FILES:
-            fail(f"More than {MAX_FILES:,} documents found. Choose a smaller folder.")
+    for p in walk_files(folder, recursive=subfolders, stats=stats):
+        n = p.name
+        if p.suffix.lower() in types and not n.startswith(("~$", TEMP)) and n != LOG:
+            out.append(p)
+            if len(out) > MAX_FILES:
+                fail(f"More than {MAX_FILES:,} documents found. Choose a smaller folder.")
     return out
 
 
 def clean_title(raw: str) -> str:
     """Leftovers removed: 'Microsoft Word - Budget 2025.docx' -> 'Budget 2025'; markdown '# ' dropped."""
-    t = " ".join((raw or "").replace("\u00a0", " ").split())
+    t = " ".join((raw or "").replace("\u00a0", " ").replace("\ufffd", "").split())  # no unreadable-byte marks
     t = re.sub(r"^(microsoft (word|powerpoint|excel)\s*-\s*)", "", t, flags=re.IGNORECASE)
     t = re.sub(r"\.(docx?|pdf|txt|rtf|odt)$", "", t, flags=re.IGNORECASE)
     t = t.lstrip("#").strip()
@@ -161,18 +156,25 @@ def pdf_title(path: Path, use_property: bool) -> tuple[str, str]:
     raise ValueError("no title or text inside (a scanned PDF?)")
 
 
+def decode_start(raw: bytes) -> str:
+    """Text of the first bytes of a file: UTF-16 (with its mark), UTF-8 (a character cut off at the end of the
+    sample is dropped, not a reason to give up), else Windows-1252 (old Notepad files)."""
+    encs = ("utf-16",) if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else ("utf-8-sig",)
+    for enc in encs:
+        try:
+            return codecs.getincrementaldecoder(enc)().decode(raw, final=False)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("cp1252", errors="replace")
+
+
 def text_title(path: Path) -> tuple[str, str]:
     try:
         with open(path, "rb") as f:
             raw = f.read(64 * 1024)
     except OSError as e:
         raise ValueError(e.strerror or str(e))
-    for enc in ("utf-8-sig", "utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else ("utf-8-sig", "cp1252"):
-        try:
-            text = raw.decode(enc)
-            break
-        except UnicodeDecodeError:
-            continue
+    text = decode_start(raw)
     for line in text.splitlines():
         t = clean_title(line)
         if t:
@@ -206,7 +208,8 @@ def plan(paths: list[Path], template: str, use_property: bool, max_len: int) -> 
             row["status"] = f"skipped: {e}"
             continue
         date = datetime.fromtimestamp(p.stat().st_mtime).strftime("%Y-%m-%d")
-        stem = template.replace("{title}", safe_name(title, max_len)).replace("{name}", p.stem).replace("{date}", date)
+        parts = {"title": safe_name(title, max_len), "name": p.stem, "date": date}
+        stem = TOKEN.sub(lambda m: parts[m.group(1)], template)  # one pass: a title holding "{date}" stays as is
         stem = " ".join(INVALID.sub("", stem.replace(":", " -").replace("/", "-")).split()).strip(" .")
         row["title"], row["source"], row["stem"] = title, source, stem
         if not stem:
@@ -230,6 +233,10 @@ def plan(paths: list[Path], template: str, use_property: bool, max_len: int) -> 
             while new.lower() in taken:
                 new = f"{r['stem']} ({n}){ext}"
                 n += 1
+            if len(new) > MAX_NAME:
+                r["new"], r["status"] = "", f"skipped: the new name would be longer than {MAX_NAME} characters"
+                taken.add(r["path"].name.lower())
+                continue
             taken.add(new.lower())
             if new.lower() == r["path"].name.lower():
                 r["new"], r["status"] = r["path"].name, "unchanged"
@@ -247,7 +254,7 @@ def apply(rows: list[dict], log_path: Path | None) -> int:
     temps, done = [], []
     try:
         for i, (old, new) in enumerate(todo):
-            tmp = old.with_name(f".~renaming~{i}~{old.name}")
+            tmp = old.with_name(f"{TEMP}{i}~{old.name}")
             old.rename(tmp)
             temps.append((tmp, new, old))
         for tmp, new, old in temps:
@@ -263,15 +270,29 @@ def apply(rows: list[dict], log_path: Path | None) -> int:
                 pass
         fail(f"Renaming stopped ({e.strerror or e}); the files were put back under their old names.")
     if log_path and temps:
-        with open(log_path, "w", newline="", encoding="utf-8-sig") as f:
-            w = csv.writer(f)
-            w.writerow(["folder", "old", "new"])
-            for _, new, old in temps:
-                w.writerow([str(old.parent.relative_to(log_path.parent)), old.name, new.name])
+        try:
+            with open(log_path, "w", newline="", encoding="utf-8-sig") as f:
+                w = csv.writer(f)
+                w.writerow(["folder", "old", "new"])
+                for _, new, old in temps:
+                    w.writerow([str(old.parent.relative_to(log_path.parent)), old.name, new.name])
+        except OSError as e:
+            fail(f"The {len(temps)} documents were renamed, but the undo log could not be saved "
+                 f"({e.strerror or e}).")
     return len(temps)
 
 
-def undo(root: Path) -> int:
+def is_own_log(path: Path) -> bool:
+    """True when the file starts with this app's undo-log header, so a new log may replace it."""
+    try:
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            return f.readline().strip() == "folder,old,new"
+    except (OSError, UnicodeDecodeError):
+        return False
+
+
+def undo(root: Path) -> tuple[int, list[str]]:
+    """Give the documents their old names back. Returns (renamed back, log names no longer found)."""
     log = root / LOG
     if not log.is_file():
         fail("No rename log found in this folder, so there is nothing to undo.")
@@ -280,7 +301,7 @@ def undo(root: Path) -> int:
             entries = [(r["folder"], r["old"], r["new"]) for r in csv.DictReader(f)]
     except (KeyError, csv.Error, UnicodeDecodeError, OSError):
         fail(f"{LOG} is not a log from this app.")
-    rows = []
+    rows, missing = [], []
     for folder, old, new in entries:
         d = (root / folder).resolve()
         if root.resolve() not in (d, *d.parents) or "/" in old or "\\" in old or "/" in new or "\\" in new:
@@ -289,6 +310,8 @@ def undo(root: Path) -> int:
             if (d / old).exists():
                 fail(f"Cannot undo: {old} exists again in {d}. Move it away first.")
             rows.append({"path": d / new, "new": old, "status": "ok"})
+        else:
+            missing.append(os.path.join(folder, new) if folder not in ("", ".") else new)
     n = apply(rows, None)
     log.unlink()
-    return n
+    return n, missing

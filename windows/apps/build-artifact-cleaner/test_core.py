@@ -106,3 +106,20 @@ def test_bad_input_refused_with_friendly_message(tmp_path):
         run(tmp_path / "nope")
     assert "No build or cache folders" in run(tmp_path).note
     assert "Permanently delete" in app.confirm({"delete": True})
+
+
+def test_read_only_files_inside_go_and_symlink_tags_count_as_links(tmp_path):
+    import stat
+    from types import SimpleNamespace
+    put(tmp_path / "p" / "pyproject.toml")
+    ro = tmp_path / "p" / "dist" / "pkg-1.0.whl"
+    put(ro, 40)
+    os.chmod(ro, stat.S_IREAD)
+    put(tmp_path / "p" / "dist" / "sub" / "x.tar.gz", 60)
+    r = run(tmp_path, delete=True)
+    assert r.rows == [["Python", os.path.join("p", "dist"), "100 B", "2", "next to pyproject.toml", "Deleted"]]
+    assert not (tmp_path / "p" / "dist").exists() and (tmp_path / "p" / "pyproject.toml").exists()
+    sym = SimpleNamespace(st_mode=stat.S_IFREG, st_reparse_tag=0xA000000C, st_file_attributes=0x400)
+    jun = SimpleNamespace(st_mode=stat.S_IFDIR, st_reparse_tag=0xA0000003, st_file_attributes=0x410)
+    plain = SimpleNamespace(st_mode=stat.S_IFDIR, st_reparse_tag=0, st_file_attributes=0x10)
+    assert core.is_link("s", sym) and core.is_link("j", jun) and not core.is_link("d", plain)

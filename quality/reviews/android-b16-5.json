@@ -1,0 +1,178 @@
+{
+ "android/staff-attendance": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: Imran PPPPPOPPAPPPOPP = 12 present of 13 working days = 92.3%; Akbar 8 of 13 = 61.5% (flagged below 85%); overall 45.5 of 52 = 87.5%; at 1,000 a day with paid leave the wages are 47,500, with unpaid leave 45,500. Limit: off days are unpaid for the daily-wage total, as the note says; a monthly salary is not modelled.",
+  "fixed": [
+   "Rates were rounded to whole percent, so 11 of 13 days (84.6%) showed as 85% while flagged below 85%; now one decimal",
+   "A person with only off days was shown as 100% attendance; now 'No working days' and no made-up rate",
+   "The same name on two lines was silently listed twice; now refused with a friendly message",
+   "Tests grew to 6, covering the rounding case, all-off days, duplicate names, grouped wage 1,000 and an out-of-range alert"
+  ],
+  "drop": false
+ },
+ "android/statistics-calculator-mobile": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked with hand working: for 12 15 15 18 20 22 25 the mean is 127/7 = 18.1429, sample SD sqrt(122.857/6) = 4.5251, population SD 4.1894, Q1 15, Q3 21; 5 of 7 values are at or below 20 (71.4%) and its z-score is 1.857/4.525 = 0.41. For 2 4 4 4 5 5 7 9 the population SD is 2. Limit: a line written with commas and no spaces (1,2,3) is read as a list; with spaces, a comma between digits must be grouping.",
+  "fixed": [
+   "Values were split on every comma, so '8,400 9,100' became four values 8, 400, 9, 100; grouped amounts now stay whole and an ambiguous comma like '12,15 18' is refused with a clear message",
+   "Added a value-to-compare input (share of values at or below it and z-score) and a decimal-places input",
+   "Tests grew to 7, including grouped values, a plain comma list, the compare value and bad decimals"
+  ],
+  "drop": false
+ },
+ "android/subscription-tracker": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on 16 Dec 2026: monthly 1,100 + 479 + 6,500/12 + 15,000/3 = 7,120.67, yearly 85,448; YouTube from 2 Jul renews 2 Jan 2027 (17 days), Gym from 5 Oct quarterly renews 5 Jan (20 days), Netflix 14 Mar monthly renews 14 Jan; 31 Jan monthly steps to 31 Mar, not 28 Mar. Lines are read with Rows.fields, so 12,000 stays one price.",
+  "fixed": [
+   "With 0 warning days the label read 'Renewing within 0 days'; now 'Renewing today', with a test on a renewal falling on today"
+  ],
+  "drop": false
+ },
+ "android/supplier-payments": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on 16 Dec 2026: open 35,000 + 36,000 + 40,000 + 10,000 = 121,000; overdue City Packaging 10,000 and Ahmed's 10 Dec bill 35,000 = 45,000; due within 7 days Khan Dairy 36,000; Ahmed Traders owes 75,000 in all; 178,500 paid of 299,500 billed. Lines use Rows.fields, so 1,85,000 and 50,000 stay whole.",
+  "fixed": [
+   "Status read '1 days late' and 'In 1 days'; now '1 day late' and 'In 1 day', with a test"
+  ],
+  "drop": false
+ },
+ "android/time-zone-helper": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 15 Jan 2026 2 PM Karachi (UTC+5) is 9 AM London (UTC+0) and the shared 9-to-5 window is 2 PM to 5 PM Karachi time; in July London is UTC+1, gap -4:00, window 1 PM to 5 PM; Delhi +0:30 gives 9:00 AM to 4:30 PM; 10:30 PM Karachi is 5:30 PM London, after work hours. London 1:30 AM on 29 Mar 2026 does not exist (clocks jump), shown as 2:30 AM BST = 6:30 AM Karachi. Limit: 16 fixed cities, work day fixed at 9 to 5.",
+  "fixed": [
+   "The table called 5:00 to 5:59 PM 'work hours' while the overlap used 9 to 5; both now stop at 5 PM",
+   "A time skipped by a daylight-saving jump was silently moved; now explained in the note",
+   "Years outside 1970 to 2200 (typos like 0026, which gave odd local-mean-time offsets) are refused",
+   "Time field label said 'Time there'; now 'Time in your city'"
+  ],
+  "drop": false
+ },
+ "android/tip-and-split-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 4,850 + 10% tip = 5,335 / 4 = 1,333.75, rounded up to 1,340 each, 5,360 collected, 25 extra; 2,000 + 16% service 320 + 10% tip 200 = 2,520 / 3 = 840. Tax and tip are both on the pre-tax bill, as the note says.",
+  "fixed": [
+   "The first line was labelled 'Total with tip' although it includes tax or service; now 'Total with tax and tip'"
+  ],
+  "drop": false
+ },
+ "android/tip-calculator-mobile": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 4,850 + 10% = 5,335 / 3 = 1,778.33, rounded up to 1,780 each, 5,340 collected, real tip 490 = 10.1%; 1,000 + 15% = 1,150 / 4 = 287.50 with no rounding. Overlaps the Tip & Split app but is the simpler one-screen version.",
+  "fixed": [
+   "The rounding option '0' (meaning no rounding) was unclear; now 'No rounding'",
+   "People was parsed twice; now once",
+   "Added a no-rounding test with a grouped bill (1,000) and a refusal of 2.5 people"
+  ],
+  "drop": false
+ },
+ "android/udhaar-credit-book": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand on 16 Dec 2026: Aslam +5,000 - 2,000 = owes you 3,000 (last entry 10 Nov, 36 days ago), Sana -15,000 + 5,000 = you owe 10,000 (1 Nov, 45 days), Bilal settled; net 7,000 you owe; with a 30-day reminder both Aslam and Sana are listed, with 40 days only Sana. Ali typed -400 on 5 Dec before +1,000 on 1 Dec gives a history of 1,000 then 600. Lines use Rows.fields, so 1,25,000 stays whole.",
+  "fixed": [
+   "History ran the balance in typed order even when dates showed otherwise; now in date order when every entry is dated, and says so",
+   "Added Today and a reminder-days input with a 'No entry for over N days' line and a Days ago column, so old dues can be chased",
+   "A net of zero read '0 in your favour'; now 'Even'",
+   "Entries dated after today are refused",
+   "Tests grew to 7 with fixed dates"
+  ],
+  "drop": false
+ },
+ "android/unit-circle-quiz": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: sin 210° = -1/2, cos 150° = -√3/2 (quadrant II, reference 30°), tan 60° = √3, tan 90° undefined, 315° row = (-√2/2, √2/2, -1). Answers accept fractions, roots and decimals within 0.005. Limit: the learner picks the question; there is no random quiz mode.",
+  "fixed": [
+   "The exact answer and the whole table were shown as soon as an angle was picked, so it was not practice; a wrong answer now keeps the answer hidden and gives a quadrant and reference-angle hint, with a box to show the answer and table",
+   "An angle not on the list crashed (no exact value found); now refused",
+   "Tests grew to 8"
+  ],
+  "drop": false
+ },
+ "android/unit-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 8,
+  "note": "Checked against the standard definitions: mile = 1.609344 km (5 miles = 8.04672 km), maund = 40 seer, seer = 80 tola (tola 11.6638038 g), kanal = 20 marla, 2,000 sq ft = 8.888889 marla of 225 sq ft, old marla 272.25 sq ft = 1.21 new marla, KiB = 1,024 B, 100 C = 212 F, -40 F = -40 C.",
+  "fixed": [
+   "Only the 225 sq ft marla was offered, though older revenue records use 272.25 sq ft; both are now listed and the note says to check which one the papers use",
+   "Added a 'Convert to' input that shows one chosen unit first, refusing a unit of another kind",
+   "Tests grew to 5"
+  ],
+  "drop": false
+ },
+ "android/utility-meter-readings": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 30 days/368 units = 12.3 a day, 31 days/263 = 8.5, 19 days/143 = 7.53; 30-day estimate 225.8 units (226), cost at 50 = 11,289.47; overall 774 units over 80 days = 9.7 a day; expected reading on 20 Dec 2026 = 11,230. Gas 2 hm³ over 10 days = 0.2 a day. Lines use Rows.words, so 12,345 stays one reading.",
+  "fixed": [
+   "Per-day lines had no unit; now '7.5 units' or 'hm³' to match the meter",
+   "'Expected reading 30 days after the last' now names the date",
+   "Note says the estimate uses the rate between the last two readings",
+   "Added a gas-unit test"
+  ],
+  "drop": false
+ },
+ "android/wedding-expense-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-checked by hand: costs 650,000 + 550,000 + 180,000 + 320,000 + 450,000 + 150,000 + 90,000 + 120,000 = 2,510,000 against a 2,500,000 budget (over by 10,000); paid 1,000,000; 1,510,000 still to pay over 90 days = 13 weeks = 116,154 a week. Lines use Rows.fields and the lakh-grouped list gives identical totals. No bugs found.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/weight-loss-goal": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-checked by hand: 10 kg at 0.5 kg a week = 20 weeks = 140 days after 1 Jan 2026 = 21 May; 0.5 x 7,700 / 7 = 550 kcal a day; 10.3 kg = 20.6 weeks = 145 days = 26 May. Limit: the 7,700 kcal per kg figure is a rule of thumb.",
+  "fixed": [
+   "Note now says the calorie figure is the common 7,700 kcal per kg rule of thumb and that real loss slows, so the date is a rough target"
+  ],
+  "drop": false
+ },
+ "android/zakat-calculator-mobile": {
+  "useful": 10,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 200,000 cash + 2 tola x 350,000 = 900,000; silver nisab 52.5 tola x 4,000 = 210,000; zakat 2.5% = 22,500; gold nisab 7.5 tola x 350,000 = 2,625,000, so the same wealth is below it; wealth exactly at nisab (210,000) owes 5,250. Nisab weights 52.5 tola / 612.36 g silver and 7.5 tola / 87.48 g gold as commonly given by Pakistani scholars; rates are user inputs.",
+  "fixed": [
+   "Nisab was 612.36 g divided by an 11.6638 g tola (52.5009 tola), giving 210,003.60 instead of 52.5 x 4,000 = 210,000; now worked in tola directly",
+   "Gold or silver held with a zero rate was silently counted as nothing; now refused",
+   "Label 'Above nisab?' now 'At or above nisab?' to match the rule",
+   "Gold and silver quantity capped at 1,000,000 tola"
+  ],
+  "drop": false
+ }
+}

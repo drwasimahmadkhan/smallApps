@@ -104,3 +104,29 @@ def test_bad_inputs_are_refused(tmp_path):
     if os.name != "nt":
         with pytest.raises(InputError, match="only on Windows"):
             app.compute(base(files=str(a), which="Created only"))
+
+
+def _symlink(target: Path, link: Path, is_dir: bool = False) -> bool:
+    try:
+        os.symlink(target, link, target_is_directory=is_dir)
+        return True
+    except (OSError, NotImplementedError):
+        return False
+
+
+def test_links_are_never_followed_and_are_reported(tmp_path):
+    outside = tmp_path / "outside"
+    put(outside / "secret.txt")
+    root = tmp_path / "root"
+    put(root / "a.txt")
+    if not (_symlink(outside, root / "linked_dir", True) and _symlink(outside / "secret.txt", root / "l.txt")):
+        pytest.skip("cannot make symlinks here")
+    v = base(folder=str(root), recursive=True, action="Apply changes")
+    r = app.compute(v)
+    items = dict(r.items)
+    assert items["Changed"] == "1" and items["Links and junctions not followed"] == "2"
+    assert (outside / "secret.txt").stat().st_mtime == pytest.approx(T0)          # target untouched
+    # a link picked by hand is skipped too, and its target keeps its date
+    r = app.compute(base(files=str(root / "l.txt"), action="Apply changes"))
+    assert r.rows[0][5].startswith("skipped: a link")
+    assert (outside / "secret.txt").stat().st_mtime == pytest.approx(T0)

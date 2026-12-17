@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import stat
 from pathlib import Path
 
-from smallapps_win.files import split_paths, unique_path
+from smallapps_win.files import WalkStats, move_no_replace, remove_partial, split_paths, unique_path, walk_files
 from smallapps_win.spec import InputError, fail
 
 
@@ -150,10 +151,11 @@ def read_part(z: _zipfile.ZipFile, name: str) -> str | None:
     return None
 
 
-def write_docx(src: Path, dest: Path, finder) -> int:
-    """Copy src to dest with finder applied to every text part. Written to a temporary file first,
-    so a failure never leaves a half-written document. Returns the number of matches replaced."""
-    tmp = dest.with_name(dest.name + ".part")
+def write_docx(src: Path, dest: Path, finder, replace: bool = False) -> int:
+    """Copy src to dest with finder applied to every text part. Written to a temporary file first, so a failure
+    never leaves a half-written document. dest is replaced only when `replace` is set (editing in place);
+    otherwise an existing dest is never overwritten. Returns the number of matches replaced."""
+    tmp = unique_path(dest.with_name(dest.name + ".part"))
     total = 0
     try:
         with open_docx(src) as zin, _zipfile.ZipFile(tmp, "w") as zout:
@@ -164,16 +166,22 @@ def write_docx(src: Path, dest: Path, finder) -> int:
                     xml = read_part(zin, info.filename)
                     if xml is not None:
                         new, n = edit_xml(xml, finder)
-                        if n:
-                            data = new.encode("utf-8")
+                        if n:  # written back in the part's own encoding (Word uses UTF-8; UTF-16 is allowed)
+                            data = new.encode("utf-16" if data[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8")
                             total += n
                 zout.writestr(info, data)
-        tmp.replace(dest)
+        if replace:
+            os.replace(tmp, dest)
+        else:
+            move_no_replace(tmp, dest)
+    except FileExistsError:
+        remove_partial(tmp)
+        fail(f"{dest.name} appeared in the folder meanwhile, so it was not replaced. Run again.")
     except OSError as e:
-        tmp.unlink(missing_ok=True)
+        remove_partial(tmp)
         fail(f"Could not save {dest.name}: {e.strerror or e}. Close it in Word, or choose another folder.")
     except BaseException:
-        tmp.unlink(missing_ok=True)
+        remove_partial(tmp)
         raise
     return total
 
@@ -206,22 +214,13 @@ MAX_FILES = 5000
 MODES = ["Preview (count only)", "Save changed copies in a new folder", "Replace in the original files (keep a .bak backup)"]
 
 
-def is_link(path) -> bool:
-    """A symlink or a Windows junction. These are never followed, so a scan cannot leave the chosen
-    folder or loop (os.walk and scandir only skip symlinks; they walk into junctions)."""
-    try:
-        st = os.lstat(path)
-    except OSError:
-        return True
-    return stat.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT
-
-
 def is_word_file(p: Path) -> bool:
     # "~$report.docx" is the lock file Word keeps beside an open document, not a document
     return p.suffix.lower() == ".docx" and not p.name.startswith("~$")
 
 
-def gather(files: str, folder: str, subfolders: bool, skip: Path | None = None) -> list[Path]:
+def gather(files: str, folder: str, subfolders: bool, skip: Path | None = None,
+           stats: WalkStats | None = None) -> list[Path]:
     out: list[Path] = []
     if (files or "").strip():
         out += split_paths(files, "Word files", suffixes=(".docx",))
@@ -230,15 +229,12 @@ def gather(files: str, folder: str, subfolders: bool, skip: Path | None = None) 
         root = Path(f)
         if not root.is_dir():
             fail(f"Folder not found: {root}")
-        skip_key = os.path.normcase(str(skip.resolve())) if skip else None
-        for dirpath, dirs, names in os.walk(root):
-            dirs[:] = sorted(d for d in dirs if not is_link(Path(dirpath) / d)
-                             and not (skip_key and os.path.normcase(str((Path(dirpath) / d).resolve())) == skip_key)) \
-                if subfolders else []
-            for n in sorted(names, key=str.lower):
-                p = Path(dirpath) / n
-                if is_word_file(p) and not is_link(p):
-                    out.append(p)
+        # links and junctions are never followed, so a scan cannot leave the folder or loop
+        for p in walk_files(root, recursive=subfolders, skip=[skip] if skip else (), stats=stats):
+            if is_word_file(p):
+                out.append(p)
+                if len(out) > MAX_FILES:
+                    fail(f"More than {MAX_FILES:,} Word files. Choose a smaller folder.")
     if not (files or "").strip() and not f:
         fail("Choose Word files or a folder.")
     seen, uniq = set(), []
@@ -328,9 +324,15 @@ def process(paths: list[Path], pairs, match_case: bool, whole_words: bool, mode:
                 write_docx(p, dest, make_finder(pairs, match_case, whole_words))
                 rows.append([shown, n, f"saved as {dest.name}"])
             else:
+                if not os.access(p, os.W_OK) or not p.stat().st_mode & stat.S_IWUSR:
+                    fail("the file is read-only, so it was left as it is")
                 backup = unique_path(p.with_name(p.name + ".bak"))
-                backup.write_bytes(p.read_bytes())
-                write_docx(p, p, make_finder(pairs, match_case, whole_words))
+                shutil.copy2(p, backup)  # same bytes and dates as the original
+                try:
+                    write_docx(p, p, make_finder(pairs, match_case, whole_words), replace=True)
+                except BaseException:
+                    remove_partial(backup)  # the original was not changed, so its backup is not needed
+                    raise
                 rows.append([shown, n, f"replaced (backup {backup.name})"])
         except InputError as e:
             counts[:] = before

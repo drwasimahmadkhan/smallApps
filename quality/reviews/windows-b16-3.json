@@ -1,0 +1,120 @@
+{
+ "windows/screenshot-tool": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: corners (500,400) and (100,100) give left 100, top 100, 401 x 301 (both corner pixels count); a 200 x 200 region at (1900,1000) on a 1920 x 1080 screen is clipped to 20 x 80; '800x600-1280+16' reaches a second screen to the left; Pillow's bbox (100,200,900,800) for 100,200,800,600; a 3 x 2 red picture becomes a 40-byte BITMAPINFOHEADER plus 2 rows of 12 padded bytes, stored blue-green-red. Saves 'Bug report 2026-12-17 22-05-09.png', then '(2)' in the same second, never replacing. Limits: the framework cannot draw a drag-to-select overlay, so the closest honest versions are typed coordinates or 'between two mouse points' (beep, move, beep); protected video shows black (Windows hides it from every capture program); the Windows screen calls cannot be run on Linux CI.",
+  "fixed": [
+   "DwmGetWindowAttribute and GetSystemMetrics were called without argtypes (64-bit handle risk)",
+   "default save folder did not exist when OneDrive keeps Pictures: now falls back to OneDrive\\Pictures, then home"
+  ],
+  "drop": false
+ },
+ "windows/screen-color-picker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: #FF8000 is hsl(30, 100%, 50%) (hue 128/255*60 = 30.1), hsv(30, 100%, 100%), CMYK 0/50/100/0; grey 128 is lightness 50% and K 50%; black is K 100%. 3 x 3 average of one red and eight blue pixels = (28, 0, 227) (255/9 = 28.3, 8*255/9 = 226.7). 148 CSS names (139 distinct colours) from CSS Color 4; #4682B4 is steelblue at difference 0. At the screen's top-left corner a 9 x 9 average uses the 25 pixels that exist and the close-up shows '—' off screen. The colour log appends, reads back newest first, refuses another app's CSV without touching it and guards '=HYPERLINK(...)' names. Limit: no live magnifier (the framework has no live view); the pointer is read after a delay instead.",
+  "fixed": [
+   "an existing but empty log file got rows without a header line"
+  ],
+  "drop": false
+ },
+ "windows/wallpaper-changer": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: folder with b.jpg, A.PNG, notes.txt and sub/c.jpg lists A.PNG, b.jpg (c.jpg only with subfolders); with b.jpg showing, name order goes c, a, b; mtimes 300/100/200 give a, c, b newest first; 30 shuffle seeds each show all 5 pictures once per round and never start with the one showing; a garbage a.jpg is skipped with a reason and b.jpg is used; a symlinked folder is not followed. Registry values Fill 10/0, Fit 6/0, Stretch 2/0, Tile 0/1, Centre 0/0, Span 22/0 as Settings writes them. Every change is confirmed and the wallpaper from before can be put back. Limits: Windows' own Slideshow already rotates (this adds name/date order, any interval, broken-picture skip and a way back); rotation runs only while the window is open; pictures added after Start join on the next Start; SystemParametersInfo cannot be exercised on Linux CI.",
+  "fixed": [
+   "SystemParametersInfoW was declared two different ways for get and set (one prototype now)",
+   "the confirmation named a 'next' picture that a shuffled run would not use: now says 'a random one of N pictures'",
+   "default folder missing when OneDrive keeps Pictures"
+  ],
+  "drop": false
+ },
+ "windows/color-picker-for-devs": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: hsl(210, 50%, 40%) -> C 0.4, X 0.2, m 0.2 -> rgb(51, 102, 153) = #336699, same as #369 and 336699; rgb(100%, 50%, 0%) -> 127.5 rounds up to #FF8000; tomato = #FF6347; 0x80FF0000 is red at alpha 128/255 and looks (255, 127, 127) over white. WCAG 2.2: black on white 21.00 : 1; #777 on white L = 0.1845, (1.05)/(0.2345) = 4.477, shown cut to 4.47 and rated large-text only, as WebAIM shows it. 50% tint of #336699 = #99B3CC (178.5 rounds up), 50% shade = #1A334D. Copies #RRGGBB, lower case, rgb(), hsl() or 0xFFRRGGBB to the clipboard.",
+  "fixed": [
+   "contrast was cut to 2 decimals on the summary line but rounded in the table (4.477 showed as 4.48 there): one rule now",
+   "exactly 4.5 : 1 could show as 4.49 through float error: tiny epsilon added"
+  ],
+  "drop": false
+ },
+ "windows/brightness-control": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: a DDC/CI monitor reporting 10..60 at 35 is 50%, and 50% writes 35 back; 33% of a 0..255 range is 84.15 -> 84 and 84 reads back as 33%; supported levels 0/25/50/75/100 snap 60 to 50 and 62 to 50 (12 vs 13 away), a 45 tie between 40 and 50 goes to the brighter 50. Up 10 from 95 stops at 100; dimmer from 12 by 10 stops at 5 and never brightens a screen at 3. A one-screen WMI answer (a bare JSON object with a BOM), a two-screen list with an inactive panel, and a desktop's empty answer are all read. Limits: needs DDC/CI switched on for external monitors (TVs and some docks do not pass it); brightness writes cannot be exercised on Linux CI; 'Ask before changing' can be turned off, but levels under 10% always ask.",
+  "fixed": [
+   "'Dimmer' steps could reach 0% (a black-looking screen) without a question: they stop at 5%, and Set below 10% always asks"
+  ],
+  "drop": false
+ },
+ "windows/display-resolution-switcher": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand against wingdi.h: sizeof(DEVMODEW) = 220 with dmFields at 72, dmBitsPerPel at 168, dmPelsWidth at 172, dmDisplayFrequency at 184; DISPLAY_DEVICEW = 840 bytes. From a laptop's list (with 8- and 16-bit repeats) 9 modes become 7; 1920x1080 keeps the current 144 Hz, 1366x768 (only 60 Hz) takes 60; 2560x1440 is refused naming the nearest 1920x1080; 1366x768 is shown as ≈16:9 (683:384). A change is tested (CDS_TEST), made for the session only, and goes back by itself after 15 s unless kept, like Windows' own dialog. Limits: portrait-turned displays are refused (sent to Windows Settings) rather than risk turning them; interlaced modes are hidden; ChangeDisplaySettingsEx cannot be exercised on Linux CI.",
+  "fixed": [
+   "wstr() crashed (operator precedence in the ctypes array build), caught by the layout test",
+   "a portrait-turned display could be sent a landscape mode: refused with a message",
+   "interlaced TV modes could be picked for the same size and rate: skipped",
+   "test added for a non-English monitor name"
+  ],
+  "drop": false
+ },
+ "windows/screen-locker-timer": {
+  "useful": 6,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: GetTickCount 70,000 minus last input 10,000 = 60 s; across the 49.7-day wrap, 5,000 minus (2^32 - 5,000) = 10 s, not negative. A 5-minute watcher with a 15 s beep gives wait/warn/wait/lock for idle 100/285/290/300, stays quiet while away (400), re-arms when input returns (3) and locks again (locks = 2); input during a warning cancels it. Countdown: 50 s left wait, 10 s left warn (once), 0 lock. 0.2 s shows 0:01, 3725 s shows 1:02:05. Limits: Windows can already lock itself (sign-in options, screen saver, Dynamic lock); a video watched without touching the mouse counts as idle; runs only while the window is open.",
+  "fixed": [
+   "the polling thread overwrote the idle-minutes setting with idle seconds, so Status showed a wrong 'Locks after'"
+  ],
+  "drop": false
+ },
+ "windows/secure-clipboard-clear": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: '1:30' and '1m 30s' are 90 s, '2m' 120 s; a copy at 0 s clears at 30 s (not 29), the app's own empty is not timed again, and copies at 110 s and 130 s restart the timer so it clears at 160 s. 'Only secrets' clears Tr0ub4dor&3, sk-/ghp_ keys, a pasted private key, CNIC 42201-1234567-1, the Visa test number 4111 1111 1111 1111 (Luhn; 79927398713 is the textbook valid example) and a 6-digit code, and leaves a sentence, 03001234567, links and e-mail addresses alone. Reads EnableClipboardHistory and CloudClipboardAutomaticUpload and warns honestly that Windows' Win+V history and cloud copies cannot be removed one by one. The copied text is only looked at in memory and never shown or saved.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/window-always-on-top": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked with a realistic EnumWindows list: the cloaked Settings frame, Program Manager, this app and an untitled window are left out; the rest are numbered by program then title (Calculator, Excel, two Notepads, Word). '1', '#5', 'calculator', 'excel' (program name), 'untitled' (start of title) each find one window; 'notepad' matches two and is refused listing both with numbers; '9' and 'Photoshop' are refused. After SetWindowPos the style is read back, so 'already on top', 'unpinned', 'closed meanwhile' and 'not allowed (program runs as administrator)' are reported instead of a silent success. No confirmation: it only changes one window's stacking until it closes, nothing on the PC. Limit: window calls cannot be exercised on Linux CI.",
+  "fixed": [
+   "several window calls had no argtypes (64-bit handles)",
+   "the 'not changed' message was built from a confusing condition: now one plain message naming administrator rights"
+  ],
+  "drop": false
+ },
+ "windows/quick-launcher": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand with a Start menu folder and a Get-StartApps answer (Urdu app name included): calc -> Calculator (start of name), code -> Visual Studio Code (start of a word), vsc -> first letters, ntpd -> Notepad before Notepad++ (letters in order, shorter), word -> Word (whole name) before WordPad, xl -> Excel by alias, 7 -> 7-Zip File Manager above 7-Zip Help. 'zoom' starts Zoom Workplace, not Uninstall Zoom; an uninstaller (also unins000.exe) is only started after a question. 'Paint 3D' vs 'Paint XP' for 'pai' is not guessed. Web links and AppIDs with quotes from Get-StartApps are left out. Limits: Windows' own Start search does much of this; launching cannot be exercised on Linux CI.",
+  "fixed": [
+   "'help'/'remove' matched inside other words (Helper): now whole-word matching, and the Inno Setup uninstaller name unins000 is caught",
+   "two 'letters in order' matches were refused even when one just extends the other (ntpd: Notepad vs Notepad++): now the shorter is taken",
+   "test added: two equally good names of the same length are not guessed"
+  ],
+  "drop": false
+ }
+}

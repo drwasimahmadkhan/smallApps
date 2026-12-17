@@ -144,3 +144,38 @@ def test_bad_inputs_are_refused(tmp_path):
         app.compute(base(src, bak, skip="sub\\*.txt"))
     with pytest.raises(InputError, match="only in the backup"):
         app.compute(base(src, bak, extras="Shred"))
+
+
+def test_link_in_the_backup_is_never_written_through(tmp_path):
+    src, bak = tmp_path / "src", tmp_path / "bak"
+    put(src / "photos" / "p.jpg", b"new photo")
+    put(src / "note.txt", b"note")
+    elsewhere = tmp_path / "elsewhere"
+    put(elsewhere / "keep.txt", b"k")
+    put(elsewhere / "real-note.txt", b"theirs")
+    bak.mkdir()
+    try:
+        (bak / "photos").symlink_to(elsewhere, target_is_directory=True)   # like a junction on Windows
+        (bak / "note.txt").symlink_to(elsewhere / "real-note.txt")
+    except (OSError, NotImplementedError):
+        pytest.skip("this system does not allow symbolic links")
+    r = app.compute(base(src, bak, extras=core.EXTRAS[2], action="Mirror now"), now=NOW)
+    kinds = {row[1].replace("\\", "/"): (row[0], row[2]) for row in r.rows}
+    assert kinds["photos/p.jpg"][0] == "Conflict" and "link or junction" in kinds["photos/p.jpg"][1]
+    assert kinds["note.txt"][0] == "Conflict"
+    assert sorted(p.name for p in elsewhere.iterdir()) == ["keep.txt", "real-note.txt"]   # nothing written there
+    assert (elsewhere / "real-note.txt").read_bytes() == b"theirs" and (bak / "note.txt").is_symlink()
+    assert "2 link(s) or junction(s)" in r.note
+
+
+def test_names_differing_only_in_case_are_left_alone(tmp_path):
+    src, bak = tmp_path / "src", tmp_path / "bak"
+    put(src / "Report.txt", b"upper")
+    put(src / "report.txt", b"lower")
+    if len(list(src.iterdir())) < 2:
+        pytest.skip("this folder does not keep names that differ only in case")
+    put(src / "other.txt", b"o")
+    r = app.compute(base(src, bak, action="Mirror now"), now=NOW)
+    rows = {row[1]: (row[0], row[2]) for row in r.rows}
+    assert rows["Report.txt | report.txt"][0] == "Conflict"
+    assert dict(r.items)["New files"] == "1" and sorted(p.name for p in bak.iterdir()) == ["other.txt"]

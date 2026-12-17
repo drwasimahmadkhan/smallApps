@@ -10,6 +10,7 @@ import stat as stat_mod
 from datetime import datetime
 from pathlib import Path
 
+from smallapps_win.files import is_link_stat
 from smallapps_win.spec import fail
 
 SKIP_DIRS = {".git", ".svn", ".hg"}
@@ -104,10 +105,11 @@ def is_link(path: str, st: os.stat_result | None = None) -> bool:
     """A symlink or a Windows junction. os.walk and scandir walk into junctions, so they are checked by hand:
     following one could count, or delete, files that live outside the chosen folder."""
     try:
-        st = st or os.lstat(path)
+        if st is None or (getattr(st, "st_file_attributes", 0) & 0x400 and not getattr(st, "st_reparse_tag", 0)):
+            st = os.lstat(path)  # a reparse point whose tag was not filled in: look again
     except OSError:
         return True
-    return stat_mod.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == IO_REPARSE_TAG_MOUNT_POINT
+    return is_link_stat(st)  # symlinks (also by their Windows tag) and junctions / mount points
 
 
 def long_path(path: str) -> str:

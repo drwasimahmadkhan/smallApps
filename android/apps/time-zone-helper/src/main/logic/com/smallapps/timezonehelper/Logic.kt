@@ -24,7 +24,8 @@ private val FMT = DateTimeFormatter.ofPattern("EEE d MMM, h:mm a", Locale.US)
 fun at(home: String, whenText: String?): ZonedDateTime {
     val zone = ZoneId.of(CITIES[home] ?: fail("Pick your city."))
     if (whenText.isNullOrBlank()) return ZonedDateTime.now(zone)
-    val t = try { LocalDateTime.parse(whenText.trim().replace(" ", "T")) } catch (e: Exception) { fail("Write the time as YYYY-MM-DD HH:MM, or leave it empty for now.") }
+    val t = try { LocalDateTime.parse(whenText.trim().replace(Regex("""\s+"""), "T")) } catch (e: Exception) { fail("Write the time as YYYY-MM-DD HH:MM, like 2026-01-15 14:00, or leave it empty for now.") }
+    if (t.year !in 1970..2200) fail("Pick a year between 1970 and 2200.")
     return t.atZone(zone)
 }
 
@@ -51,7 +52,7 @@ fun buildSpec() = AppSpec(
     tagline = "Times at home and away",
     fields = listOf(
         Field("home", "Your city", FieldType.SELECT, "Karachi / Lahore", CITIES.keys.toList()),
-        Field("when", "Time there (YYYY-MM-DD HH:MM, empty for now)", FieldType.TEXT, ""),
+        Field("when", "Time in your city (YYYY-MM-DD HH:MM, empty for now)", FieldType.TEXT, ""),
         Field("other", "City to plan a call with", FieldType.SELECT, "London", CITIES.keys.toList()),
     ),
 ) { v ->
@@ -62,9 +63,11 @@ fun buildSpec() = AppSpec(
     val rows = CITIES.map { (name, id) ->
         val o = t.withZoneSameInstant(ZoneId.of(id)); val h = o.hour
         val diff = (o.offset.totalSeconds - t.offset.totalSeconds) / 60
-        listOf(name, o.format(FMT), (if (diff >= 0) "+" else "-") + "${Math.abs(diff) / 60}:" + String.format(Locale.US, "%02d", Math.abs(diff) % 60), if (h in 9..17) "work hours" else if (h in 7..21) "awake" else "night")
+        listOf(name, o.format(FMT), (if (diff >= 0) "+" else "-") + "${Math.abs(diff) / 60}:" + String.format(Locale.US, "%02d", Math.abs(diff) % 60), if (h in 9..16) "work hours" else if (h in 7..21) "awake" else "night")
     }
     Output(items = listOf("Your time" to t.format(FMT), "Time in $otherName" to other.format(FMT),
             "Both in 9 AM to 5 PM hours (your time)" to if (slots.isEmpty()) "No overlap that day" else slots.joinToString(" and ")), columns = listOf("City", "Time", "Difference", "Good to call?"), rows = rows,
-        note = "Daylight saving is applied automatically for each city on that date.")
+        note = "Daylight saving is applied automatically for each city on that date. Work hours are 9 AM to 5 PM." +
+            (if (!v["when"].isNullOrBlank() && t.toLocalDateTime() != LocalDateTime.parse(v["when"]!!.trim().replace(Regex("""\s+"""), "T")))
+                " The time you typed does not exist on that day (the clocks jump forward), so the first time after the jump is shown." else ""))
 }

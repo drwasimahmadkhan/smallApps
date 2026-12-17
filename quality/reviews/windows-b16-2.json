@@ -1,0 +1,116 @@
+{
+ "windows/webcam-usage-monitor": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: FILETIME 134419752000000000 = 2026-12-17 10:00 UTC (1970 epoch 116444736000000000 + 20804 days + 10 h); Zoom 10:00:00-10:45:30 shows length 45 min 30 s and 'Used 1 h 14 min ago' at 12:00; times shown in Pakistan time (+5 h). Limits: Windows keeps only the LAST start/stop per app (said in the note), a website shows as the browser, needs Windows 10 1903+.",
+  "fixed": [
+   "A start with no stop from days ago (crash or power cut) was shown as 'IN USE NOW'; now only starts in the last 24 h count as live, older ones are labelled 'Started, no stop recorded'"
+  ],
+  "drop": false
+ },
+ "windows/windows-update-history": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: HResult -2147023293 = 0x80070643 (2147944003 - 2^32); /Date(1797501600000)/ = 2026-12-17 10:00 UTC; cumulative update on 2026-12-10 is '7 days ago' on 17 Dec and '53 days ago' on 1 Feb 2027 (21 + 31 + 1), which triggers the late warning. A failed install of a KB that later succeeded is marked 'installed later' and not counted as failed. Limits: error explanations cover a dozen common codes from Microsoft's list, others show the hex only; dates from the COM history are taken as UTC as Windows records them.",
+  "fixed": [
+   "Windows' 'no date' value 0001-01-01 in the /Date()/ form was shown as a real date; it now shows '(no date)' like the 1899 form"
+  ],
+  "drop": false
+ },
+ "windows/printer-manager": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: Win32_PrintJob name 'Canon, Office 2nd floor, 41' splits at the LAST ', ' into the printer 'Canon, Office 2nd floor' and job 41; HP queue has jobs of 2 + 3 = 5 pages and the oldest from 09:30 has waited 2 h 30 min at 12:00 (over 30 min, flagged); DetectedErrorState 4 = 'Out of paper'; default printer 'Microsoft Print to PDF' is flagged as saving files only. Setting a default also turns off 'Let Windows manage my default printer' (LegacyDefaultPrinterMode=1, user setting) when ticked, after a confirmation. Limits: printer state is what the driver reports (said in the note).",
+  "fixed": [
+   "Fax printers (port SHRFAX:) were called 'Saves a file'; now shown as Fax"
+  ],
+  "drop": false
+ },
+ "windows/print-queue-manager": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: StatusMask 18 = 2 (Error) + 16 (Printing); mask 4 = Deleting; a job from 08:20 has waited 3 h 40 min at 12:00; with a 300-minute limit only the Error-marked job is stuck. Reset stops Spooler, waits for STOPPED, deletes only *.SPL/*.SHD (notes.txt left), starts Spooler, reports '2 of 3' when one file is locked; never deletes if the service did not stop. Every cancel and the reset are confirmed with the exact job list; dry run available.",
+  "fixed": [
+   "Jobs that vanished before cancelling were counted as cancelled; now shown as 'already gone' and counted apart"
+  ],
+  "drop": false
+ },
+ "windows/bluetooth-device-lister": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: in 'BTHENUM\\{0000110b-...-00805f9b34fb}_LOCALMFG&0002\\7&2D1A8F6C&0&001A7DDA7113_C00000000' the address is 00:1A:7D:DA:71:13, not the GUID's last group 00805f9b34fb; a headset's 3 Windows entries collapse to one row of kind Audio; LastConnected FILETIME 10:00 UTC shows 15:00 Pakistan time; a phone with an Urdu name and a serial-port driver error shows 'Problem'. Limits: 'Ready' is Windows' driver state (some classic headsets stay Ready while off, said in the note); last-connected time only where Windows recorded it; list only, unpairing is left to Settings.",
+  "fixed": [
+   "An old Bluetooth dongle that is not plugged in was listed as the adapter with status 'unknown'; now labelled 'not plugged in' and listed after the working adapter"
+  ],
+  "drop": false
+ },
+ "windows/registry-backup-tool": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: an export with 1 key and 2 value lines (the hex(2) continuation line is not a value) reads back as 1 key / 2 values; the Environment file with an @= default value counts 2 keys / 2 values; the joined file has the header once and 3 keys / 4 values; a second backup in the same minute goes into '... (2)'. reg.exe export is run without /y, with /reg:64 on 64-bit Windows and stdin closed. Limits: restore is by double-clicking the .reg (said: it does not delete newer values); HKLM keys may need administrator rights.",
+  "fixed": [
+   "'/' was turned into '\\\\', which broke real key names such as HKCR\\MIME\\Database\\Content Type\\text/html; '/' is now kept",
+   "An empty dated folder was left behind when every key failed; it is now removed"
+  ],
+  "drop": false
+ },
+ "windows/usb-autorun-guard": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand on a test drive built like an infected stick: autorun.inf with open=RECYCLER\\x.exe (file present, hidden) = Danger; Photos.lnk whose target (read from the .lnk bytes, built field by field from [MS-SHLLINK]) is cmd.exe and whose name matches the hidden+system folder Photos = Danger; hidden 'holiday.jpg.exe' = Danger; visible setup.exe and the blank-named hidden folder = Warning; System Volume Information ignored; a FOLDER named autorun.inf = Info (vaccine). Fix renamed autorun.inf to 'autorun.inf.disabled (2)' because '.disabled' already existed, cleared only the hidden+system bits of the two folders, and deleted nothing. Limits: checks the top level of each drive only; USB hard disks must be chosen as a drive (they report as fixed); suspicious files are reported, deleting them is left to the user and Microsoft Defender.",
+  "fixed": [
+   "Quotes were stripped from autorun.inf values, so open=\"My Files\\go.exe\" /q lost its path; quotes are now kept and the quoted path is read whole",
+   "The fix list was worked out again after renaming, so the result could wrongly say there was nothing to change; it is now worked out once"
+  ],
+  "drop": false
+ },
+ "windows/startup-folder-manager": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: a test Startup folder with WhatsApp.lnk -> %LOCALAPPDATA%\\WhatsApp\\WhatsApp.exe --startup (target found after expanding %LOCALAPPDATA%, OK), a shortcut to a missing HP tool (BROKEN), one on Z:\\ (drive not connected, not called broken), Notes.lnk whose StartupApproved first byte is 03 (switched off in Task Manager), a .bat (runs itself), a .url (web link) and a garbage .lnk (BROKEN: not a shortcut); desktop.ini left out. 'Remove all broken' moved 2 items into the keep folder, naming one 'broken (2).lnk' because 'broken.lnk' was already kept; 'Put back' restored by name; Add made 'Shop Accounts (2).lnk' instead of replacing an existing shortcut. Differs from Startup Apps Manager (registry on/off): this one manages the folder files. Limits: the all-users folder needs administrator rights.",
+  "fixed": [
+   "Dry run did not apply to Add and Put back (it would have made the change); it now covers every change",
+   "An invalid .lnk was described as 'target missing'; now 'BROKEN: not a Windows shortcut'",
+   "Moves to a keep folder on another drive failed (rename across drives); now copied then removed"
+  ],
+  "drop": false
+ },
+ "windows/batch-print-files": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: 'Chapter 2' sorts before 'Chapter 10'; with 2 copies of Chapter 2.pdf (1 page), Chapter 10.pdf (3 pages) and a picture (1 page) the count is (1 + 3 + 1) x 2 = 10 pages plus cover.txt not counted; an empty .docx and a .exe are reported as not printed; files go out one by one with the chosen pause before every file after the first (two 5-second waits for three printable files); each copy is sent before the next file. Limits, said in the app: Windows prints through each file type's own program, so the order holds only if the pause is long enough; PDFs need a PDF reader with a print command (Edge alone has none); pictures open Windows' Print Pictures window for each file.",
+  "fixed": [
+   "A valid PDF with no pages was counted as printable (0 pages); it is now listed as not printed with the reason"
+  ],
+  "drop": false
+ },
+ "windows/internet-usage-monitor": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: Wi-Fi readings 22:00 (1,000,000,000 received) and 02:00 (1,400,000,000) give 400,000,000 bytes, split half to 16 Dec and half to 17 Dec by time; after a restart at 09:00 the 300,000,000 counted from 0 is added; 09:00-11:00 adds 1,000,000,000. 17 Dec total 1,550,000,000 B = 1.44 GB; month total 1,770,000,000 B = 1.65 GB; with a 2 GB bundle 2,147,483,648 - 1,770,000,000 = 360.00 MB left; average 1,770,000,000 / 17 = 99.29 MB a day; projected x 31 / 17 = 3.01 GB = 150% of the limit. Limits, said in the app: Windows keeps no daily history an app can read, so usage is only known between readings (Keep recording or frequent readings needed) and traffic between the last reading and a restart is lost; GB = 1024 MB; the bundle size and renewal day are the user's own.",
+  "fixed": [
+   "Byte counters were read through a float, which rounds values above 2^53; they are now read as exact integers"
+  ],
+  "drop": false
+ }
+}

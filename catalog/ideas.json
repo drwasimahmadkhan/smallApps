@@ -1,17 +1,17 @@
 {
  "summary": {
   "total": 1000,
-  "built": 896,
+  "built": 929,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 432
+    "built": 437
    },
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 233
+    "built": 261
    },
    "android": {
     "label": "Android",
@@ -998,7 +998,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Preview a URL at common device widths",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/responsive-breakpoint-tester"
   },
   {
@@ -2328,7 +2328,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Shares of heirs under Islamic law",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/islamic-inheritance-calculator"
   },
   {
@@ -3708,7 +3708,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Add top and bottom text to images",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/meme-generator"
   },
   {
@@ -3718,7 +3718,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Simple grid collages",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/photo-collage-maker"
   },
   {
@@ -3968,7 +3968,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Place screenshots in device frames",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/mockup-frame-generator"
   },
   {
@@ -4908,7 +4908,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Print many documents in order",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/batch-print-files"
   },
   {
@@ -4918,7 +4918,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Manage startup shortcuts",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/startup-folder-manager"
   },
   {
@@ -5118,7 +5118,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Capture region and save with timestamp",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/screenshot-tool"
   },
   {
@@ -5128,7 +5128,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Pick any colour on screen",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/screen-color-picker"
   },
   {
@@ -5398,7 +5398,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Rotate desktop wallpapers from a folder",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/wallpaper-changer"
   },
   {
@@ -5768,7 +5768,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "View and clear stuck print jobs",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/print-queue-manager"
   },
   {
@@ -5958,7 +5958,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Pin any window on top",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/window-always-on-top"
   },
   {
@@ -5968,7 +5968,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Adjust screen brightness quickly",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/brightness-control"
   },
   {
@@ -5998,7 +5998,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Recent updates list",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/windows-update-history"
   },
   {
@@ -6048,7 +6048,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Back up registry keys",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/registry-backup-tool"
   },
   {
@@ -6078,7 +6078,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Change resolution quickly",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/display-resolution-switcher"
   },
   {
@@ -6088,7 +6088,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Paired devices list",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/bluetooth-device-lister"
   },
   {
@@ -6098,7 +6098,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Default printer and queue",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/printer-manager"
   },
   {
@@ -6118,7 +6118,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Data used per day",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/internet-usage-monitor"
   },
   {
@@ -6268,7 +6268,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Pick colours and copy HEX",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/color-picker-for-devs"
   },
   {
@@ -6348,7 +6348,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Create and list virtual environments",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/python-venv-manager"
   },
   {
@@ -6418,7 +6418,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Python import graph of a project",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/dependency-graph-viewer"
   },
   {
@@ -6448,7 +6448,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Capture incoming webhooks locally",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/webhook-receiver"
   },
   {
@@ -6798,7 +6798,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Launch apps by typing",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/quick-launcher"
   },
   {
@@ -6898,7 +6898,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Warn about autorun files on USB drives",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/usb-autorun-guard"
   },
   {
@@ -6948,7 +6948,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "See which app used the camera",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/webcam-usage-monitor"
   },
   {
@@ -6988,7 +6988,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Clear clipboard after a timeout",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/secure-clipboard-clear"
   },
   {
@@ -7028,7 +7028,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Lock screen after inactivity",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/screen-locker-timer"
   },
   {
@@ -7048,7 +7048,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Encrypted notes with a master password",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/secure-notes-vault"
   },
   {
@@ -7168,7 +7168,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Scan barcodes into a bill",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/barcode-scanner-billing"
   },
   {
@@ -7298,7 +7298,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Properties with details and status",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/real-estate-listings-manager"
   },
   {
@@ -7458,7 +7458,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Practise trig values",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/unit-circle-trainer"
   },
   {
@@ -7498,7 +7498,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Notes by subject and date",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/lecture-notes-organizer"
   },
   {

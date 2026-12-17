@@ -27,7 +27,7 @@ def compute(v: dict) -> Result:
     include = core.parse_patterns(v["patterns"], "the patterns", ["*"])
     exclude = core.parse_patterns(v["exclude"], "the exceptions", [])
     skip = target if core._inside(target, source) else None
-    found, errors = core.find(source, include, exclude, bool(v["recursive"]), skip)
+    found, stats = core.find(source, include, exclude, bool(v["recursive"]), skip)
     if not found:
         fail("No files match the patterns in the source folder.")
     entries = core.plan(found, target, bool(v["keep_structure"]), v["exists"])
@@ -55,9 +55,11 @@ def compute(v: dict) -> Result:
         notes.append("Preview only: nothing was copied. Choose 'Copy files' to copy.")
     if skip:
         notes.append("The target is inside the source, so it was left out of the search.")
-    if errors:
-        notes.append(f"{errors} item(s) could not be read.")
-    notes.append("Copies keep the original modified dates. Links and junctions are not followed.")
+    if stats.unreadable:
+        notes.append(f"{stats.unreadable} folder(s) or file(s) could not be read and were left out.")
+    if stats.links:
+        notes.append(f"{stats.links} link(s) or junction(s) were not followed.")
+    notes.append("Copies keep the original modified dates.")
     return Result(items=items, columns=["File", "Size", "Copy to", "Status"], rows=rows, note=" ".join(notes))
 
 

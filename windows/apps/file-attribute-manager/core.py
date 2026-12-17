@@ -11,11 +11,14 @@ import re
 import stat
 from pathlib import Path
 
+from smallapps_win.files import is_link_stat
 from smallapps_win.spec import fail
 
 READONLY, HIDDEN, SYSTEM, ARCHIVE, NORMAL = 0x1, 0x2, 0x4, 0x20, 0x80
-# Only these bits can be changed with SetFileAttributesW; others (directory, compressed ...) are kept out.
-SETTABLE = READONLY | HIDDEN | SYSTEM | ARCHIVE | NORMAL | 0x100 | 0x1000 | 0x2000
+# Only these bits can be changed with SetFileAttributesW; others (directory, compressed, reparse point ...)
+# are kept out. OneDrive's "always keep on this device" (pinned 0x80000) and "free up space" (unpinned
+# 0x100000) marks are passed back as they were, so changing the hidden flag never unpins a cloud file.
+SETTABLE = READONLY | HIDDEN | SYSTEM | ARCHIVE | NORMAL | 0x100 | 0x1000 | 0x2000 | 0x80000 | 0x100000
 MOUNT_POINT = 0xA0000003
 FLAGS = [("readonly", READONLY, "Read-only"), ("hidden", HIDDEN, "Hidden"), ("system", SYSTEM, "System"),
          ("archive", ARCHIVE, "Archive")]
@@ -42,6 +45,11 @@ def win_path(path: str) -> str:
     return "\\\\?\\UNC\\" + p[2:] if p.startswith("\\\\") else "\\\\?\\" + p
 
 
+def win_value(new: int) -> int:
+    """The value given to SetFileAttributesW: only settable bits, NORMAL when none is left."""
+    return (new & SETTABLE & ~NORMAL) or NORMAL
+
+
 def set_attrs(path: str, old: int, new: int) -> None:
     if os.name == "nt":
         import ctypes
@@ -50,8 +58,7 @@ def set_attrs(path: str, old: int, new: int) -> None:
         k32 = ctypes.WinDLL("kernel32", use_last_error=True)
         k32.SetFileAttributesW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD]
         k32.SetFileAttributesW.restype = wintypes.BOOL
-        value = new & SETTABLE & ~NORMAL
-        if not k32.SetFileAttributesW(win_path(path), value or NORMAL):
+        if not k32.SetFileAttributesW(win_path(path), win_value(new)):
             raise ctypes.WinError(ctypes.get_last_error())
         return
     if (old ^ new) & (HIDDEN | SYSTEM | ARCHIVE):
@@ -70,7 +77,7 @@ def is_link(path: str, st: os.stat_result | None = None) -> bool:
             st = os.lstat(path)  # a reparse point whose tag was not filled in: look again
     except OSError:
         return True
-    return stat.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == MOUNT_POINT
+    return is_link_stat(st)
 
 
 def flag_text(a: int) -> str:

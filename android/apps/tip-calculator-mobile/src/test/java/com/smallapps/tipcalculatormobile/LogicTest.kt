@@ -16,7 +16,13 @@ class LogicTest {
         assertEquals("1,780.00", o.items[0].second); assertEquals("485.00", o.items[1].second); assertEquals("5,335.00", o.items[2].second)
         assertEquals("5,340.00", o.items[3].second); assertEquals("490.00 (10.1%)", o.items[4].second)
     }
+    @Test fun noRounding() {
+        // 1,000 + 15% = 1,150 / 4 = 287.50 each, nothing extra collected.
+        val o = spec.compute(mapOf("bill" to "1,000", "pct" to "15", "people" to "4", "round" to "No rounding"))
+        assertEquals("287.50", o.items[0].second); assertEquals("1,150.00", o.items[3].second); assertEquals("150.00 (15.0%)", o.items[4].second)
+    }
     @Test fun bad() {
+        assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("people" to "2.5")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("people" to "0")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("bill" to "")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("pct" to "150")) }

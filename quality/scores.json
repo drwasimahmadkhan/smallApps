@@ -3107,6 +3107,38 @@
    "problems": []
   },
   {
+   "key": "web/responsive-breakpoint-tester",
+   "name": "Responsive Breakpoint Tester",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 36,
+    "errors": 9,
+    "validate": 13,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 1048
+   },
+   "note": "Honest closest version: compute cannot load another site, so it builds a downloadable HTML file that frames the URL (sandboxed iframes) at each real CSS width, scaled on screen, and explains that sites sending X-Frame-Options or CSP frame-ancestors will show blank frames. Checked by hand against the Bootstrap 5 and Tailwind docs: 991 px is Bootstrap md and 992 lg; 1366 is Bootstrap xl and Tailwind xl; 1920 is Tailwind 2xl; Bootstrap's tier query for 800 px is (min-width: 768px) and (max-width: 991.98px); a 375 px frame at 50% is a 188 x 334 box. Device sizes are well-known CSS viewport sizes (iPhone SE 375 x 667, iPhone 14 390 x 844, Pixel 7 412 x 915).",
+   "problems": []
+  },
+  {
    "key": "web/keycode-finder",
    "name": "Keycode Finder",
    "platform": "web",
@@ -7328,6 +7360,38 @@
     "readme": 800
    },
    "note": "Checked 26 of 40 = 65%; to reach 75% needs 16 in a row (42/56 = 75%); 75.5% needs 18 (43/57 = 75.44% is short). 36 of 40 can miss 8 (36/48 = 75%), not 9. With 20 classes left, 75% of 60 = 45 so attend 19. All comparisons in hundredths of a percent, so no rounding errors at the boundary. 100% after a missed class is reported as impossible.",
+   "problems": []
+  },
+  {
+   "key": "web/islamic-inheritance-calculator",
+   "name": "Islamic Inheritance Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 41,
+    "errors": 8,
+    "validate": 12,
+    "inputs": 21,
+    "outputs": 12,
+    "readme": 1272
+   },
+   "note": "Hanafi school, rules of Al-Sirajiyyah. Textbook cases checked by hand: husband + 2 full sisters = 7/6, awl to 7 (3/7, 2/7 each); Minbariyya (wife, 2 daughters, father, mother) 27/24 -> 3/27, 16/27, 4/27, 4/27, so Rs 2,700,000 gives the wife 300,000 and each daughter 800,000; Umariyyatan (husband + parents 1/2, 1/6, 1/3; wife + parents 1/4, 1/4, 1/2); with the grandfather the mother keeps 1/3 of the whole (Abu Hanifa); radd mother + daughter 1/4, 3/4 and wife + mother + daughter 1/8, 7/32, 21/32; Himariyya (husband, mother, 2 uterine, full brother) gives the full brother nothing (Hanafi, no sharing); full sister 1/2 + paternal half-sister 1/6 + uncle 1/3; two grandmothers 1/12 each. Limits, stated in the app: grandchildren through a predeceased child are refused (Pakistan's MFLO 1961 s.4 differs from the classical rule), distant kindred not covered (left-over shown unallocated when only a spouse inherits), no missing persons, unborn children or Shia rules; the app tells users to confirm with a mufti or court.",
    "problems": []
   },
   {
@@ -11651,6 +11715,70 @@
    "problems": []
   },
   {
+   "key": "web/meme-generator",
+   "name": "Meme Generator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 28,
+    "errors": 7,
+    "validate": 6,
+    "inputs": 7,
+    "outputs": 11,
+    "readme": 880
+   },
+   "note": "Checked by hand: on an 800 px picture at 10%, 'WHEN THE ELECTRICITY COMES BACK' is 80 px and wraps to WHEN THE / ELECTRICITY / COMES BACK (14 letters a line = floor(736 / 49.6)); at 20% the 11-letter word forces 5% steps 160 -> 103 px; caption bands for one 80 px line are 88 + 2 x 24 = 136 px each, so 800 x 600 becomes 800 x 872 with the picture rows 136-735. Limits: text width is estimated (0.62 of the size per capital), not measured, so a very wide font may still wrap differently (the runtime re-wraps to 96% of the width as a safety net); Impact is used only where the device has it.",
+   "problems": []
+  },
+  {
+   "key": "web/photo-collage-maker",
+   "name": "Photo Collage Maker",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 33,
+    "errors": 7,
+    "validate": 7,
+    "inputs": 7,
+    "outputs": 12,
+    "readme": 943
+   },
+   "note": "Checked by hand: 1080 px with 2 boxes and 10 px gaps -> 525 px boxes at 10 and 545; 2 x 2 on 1080 with 12 px gaps -> 522 px boxes at 12 and 546; a square photo filling a 522 x 1056 box keeps round(100 x 522 / 1056) = 49% of its width; a 200 x 100 photo fitted into that box is 522 x 261 with its top at 12 + floor(795 / 2) = 409. Auto grid: portrait 1080 x 1350 with 2 photos stacks them (1080 x 675 boxes are squarer than 540 x 1350). Limits: up to 9 photos, chosen one per field (the framework's image input takes one file each); boxes are equal (no big-plus-small layouts).",
+   "problems": []
+  },
+  {
    "key": "web/watermark-adder",
    "name": "Watermark Adder",
    "platform": "web",
@@ -12096,6 +12224,38 @@
     "readme": 1024
    },
    "note": "Checked by hand: pure red through the Machado, Oliveira and Fernandes (2009) severity 1.0 matrices in linear RGB is (109, 95, 0) for protanopia and (163, 144, 0) for deuteranopia; every matrix row sums to 1 so mid grey stays 128; CIE Lab of sRGB red is 53.24, 80.09, 67.20 (published value); the common chart red #d62728 and green #2ca02c drop to \u0394E 7.3 for deuteranopia ('hard to tell apart'). Achromatopsia is plain Rec. 709 luminance (said in the code and note). Limits: full-severity only (milder anomalous trichromacy is in between, as the note says); the \u0394E thresholds 10 / 25 are a rule of thumb.",
+   "problems": []
+  },
+  {
+   "key": "web/mockup-frame-generator",
+   "name": "Mockup Frame Generator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 7,
+    "validate": 8,
+    "inputs": 9,
+    "outputs": 8,
+    "readme": 989
+   },
+   "note": "Checked by hand: a 400 x 800 screenshot in the phone frame gets an 18 px bezel (4.5% of 400), screen radius 40, body 436 x 836 with radius 58, 35 px padding (8% of 436) -> 506 x 906 with the screen at 53, 53; the 112 x 30 camera pill sits at y 63-93; browser frame for a 1000 px page: 55 px title bar, dots at x 22, 47, 72, address bar from x 123, 851 wide. Coverage of a pixel centred on an edge is exactly 0.5. Limits: the frames are plain generic drawings, not photographic or brand devices; screenshots more than 4:1 are refused.",
    "problems": []
   },
   {
@@ -13847,15 +14007,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 12,
-    "asserts": 27,
-    "errors": 7,
-    "validate": 15,
+    "tests": 13,
+    "asserts": 33,
+    "errors": 9,
+    "validate": 16,
     "inputs": 9,
     "outputs": 3,
     "readme": 948
    },
-   "note": "Re-audited. Checked by hand: 'ali's cv.DOCX' and '{date} notes.txt' with template '{n:2} - {name}', start 9, title case -> '09 - Ali's Cv.DOCX' and '10 - {Date} Notes.txt' (the braces in the old name stay text); a.jpg, b.JPG with holiday-{n:3} -> holiday-001.jpg, holiday-002.JPG; 1.txt and 2.txt swap and undo restores their contents; two files to one name, an existing name, CON, '?' and 300-character names are all flagged before anything moves. Junctions: it lists only files directly in the chosen folder, so it never walks into one. Limits: one folder at a time (no subfolders); undo covers only the last run; regex replace uses Python syntax.",
+   "note": "Checked by hand: template '{n:2}' from 7 gives 07.txt, 08.txt; swap 1.txt <-> 2.txt works through temporary names; 'photo.JPG' -> lower is a case-only rename; reserved names (CON, NUL), forbidden characters and duplicate new names are flagged before anything is renamed; a failure part-way puts every file back. Preview is the default; undo log saved.",
    "problems": []
   },
   {
@@ -14007,15 +14167,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 9,
-    "asserts": 25,
+    "tests": 10,
+    "asserts": 30,
     "errors": 5,
     "validate": 5,
     "inputs": 7,
     "outputs": 3,
     "readme": 835
    },
-   "note": "Re-audit, checked by hand: modified 2020-02-29, 2020-03-01, 2021-03-31 -> 2020-02, 2020-03, 2021-03; EXIF 2019:07:04 10:00 beats an mtime of 2021-02-03; two a.txt -> a.txt and a (2).txt and a second recursive run moves nothing. New: a folder link (junction on Windows) to a Documents folder holding tax.pdf from 2019 is not followed, so the PDF stays where it is (before, Path.rglob walked into junctions and would have moved it into a 2019-04 folder); with Copy ticked, running again copies nothing new (identical copy recognised) while a different file with the same name still becomes 'a (2).jpg'. Unknown layouts are refused instead of silently using Year / Month; files that could not be read or moved are now named in the note. Limits: HEIC dates come from the file date (Pillow cannot read HEIC).",
+   "note": "Checked by hand: a.txt dated 2022-05-01 and sub/a.txt dated 2022-05-02 go to 2022-05 as a.txt and a (2).txt; running again moves nothing; a photo's DateTimeOriginal beats the modified date; a copy re-run adds no duplicates (content compared). Preview by default; links not followed. Limits: HEIC dates come from the modified date (Pillow cannot read HEIC).",
    "problems": []
   },
   {
@@ -14086,7 +14246,7 @@
    "key": "windows/folder-sync-mirror",
    "name": "Folder Sync (Mirror)",
    "platform": "windows",
-   "score": 93,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -14099,19 +14259,19 @@
    "review": {
     "useful": 9,
     "complete": 8,
-    "correct": 8,
-    "edges": 8
+    "correct": 9,
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 35,
+    "tests": 8,
+    "asserts": 42,
     "errors": 7,
     "validate": 10,
     "inputs": 6,
     "outputs": 3,
     "readme": 862
    },
-   "note": "Checked by hand: source a.txt (new), b.txt 4 B vs backup 2 B, c.txt same, d.txt same bytes saved an hour later, sub/e.txt (new), emptydir, Thumbs.db skipped; backup-only old.txt and gone/f.txt -> preview: 2 new, 2 changed, 2 extra files + 1 extra folder, 1 same, 3 + 5 + 4 + 4 = 16 B to copy, nothing changed; Mirror now updates b to 4 B, keeps d's new date, creates emptydir, moves old.txt and gone/f.txt into '_removed by mirror/2026-12-16 103000', removes the empty 'gone', leaves the backup's Thumbs.db; a second preview finds 5 the same and nothing to do; Keep leaves extras, Delete removes them; content mode finds a one-byte change that size-and-date misses; file-vs-folder clashes are reported and left alone; an unreadable source folder never makes its backup copy 'extra'. Limits: one way only (changes made in the backup are overwritten); no scheduling (run it yourself or use Task Scheduler); a name that differs only in case keeps the backup's spelling; long paths need Windows long-path support.",
+   "note": "Checked by hand: a.txt 3 B + sub/e.txt 5 B new, b.txt 2->4 B and d.txt saved an hour later changed, so 'To copy' = 3+5+4+4 = 16 B; c.txt same; old.txt and gone/f.txt only in the backup go to '_removed by mirror/2026-12-16 103000'. An empty source refuses to empty the backup, a drive root is refused when removing, an unreadable source folder never empties its backup copy. Limits: one-way only; a FAT drive that shifts times by exactly an hour after a DST change would recopy files (Pakistan has no DST now).",
    "problems": []
   },
   {
@@ -14534,7 +14694,7 @@
    "key": "windows/file-timestamp-editor",
    "name": "File Timestamp Editor",
    "platform": "windows",
-   "score": 92,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -14547,26 +14707,26 @@
    "review": {
     "useful": 8,
     "complete": 8,
-    "correct": 8,
-    "edges": 8
+    "correct": 9,
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 32,
+    "tests": 7,
+    "asserts": 36,
     "errors": 8,
-    "validate": 16,
+    "validate": 17,
     "inputs": 9,
     "outputs": 3,
     "readme": 1025
    },
-   "note": "Checked by hand: '06/05/2024 2:30 pm' = 6 May 2024 14:30 (day first), '-1d 3h' = -97,200 s, '-1:30' = -5,400 s, '+1 week, 2 days' = 9 days; two files set to 2024-05-06 14:30 (preview leaves 2020-03-01 12:00 untouched, apply changes both, a re-run says 'already right'); a folder shift of -1d 3h moves IMG_1.JPG from T0 to T0 - 97,200 s and leaves notes.txt alone; -15000 days would land in 1979 so both files are skipped; a JPEG with EXIF DateTimeOriginal 2023:12:25 08:15:00 gets that modified date, a .txt is skipped. Limits: the created date can only be changed on Windows (SetFileTime; its test runs on Windows CI only), elsewhere the app refuses it plainly; dates are local time; folders' own dates are not changed; dates are limited to 1980-2099.",
+   "note": "Checked by hand: shift '-1d 3h' = -(86,400 + 10,800) = -97,200 s, so a file at 2020-03-01 12:00 moves to 2020-02-29 09:00; '-1:30' = -5,400 s; '+1 week, 2 days' = 777,600 s; '06/05/2024 2:30 pm' is read day-first as 6 May 2024 14:30; -15,000 days lands in 1979 and is refused per file (outside 1980-2099). Preview is the default and changes nothing; Apply asks first. Limits: the created date can only be changed on Windows (refused elsewhere with a clear message); dates are local time.",
    "problems": []
   },
   {
    "key": "windows/file-attribute-manager",
    "name": "File Attribute Manager",
    "platform": "windows",
-   "score": 92,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -14579,19 +14739,19 @@
    "review": {
     "useful": 8,
     "complete": 8,
-    "correct": 8,
-    "edges": 8
+    "correct": 9,
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 26,
+    "tests": 7,
+    "asserts": 31,
     "errors": 5,
     "validate": 7,
     "inputs": 9,
     "outputs": 3,
     "readme": 955
    },
-   "note": "Checked by hand (USB shortcut-virus repair): photos (H+S folder), docs (H+S+A folder), docs/inner.txt (H+A), a.txt (R+A) and three plain files; Clear Hidden + Clear System -> 7 matching, 3 will change (docs -HSA -> ---A, docs/inner.txt -H-A -> ---A, photos -HS- -> ----), 4 already right; preview changes nothing; apply changes files before folders and a second run finds 0 to change; Set Read-only on *.docx (Files only) really removes write permission from report.docx and sub/Old.DOCX but not notes.txt, and Clear restores it. Limits: hidden, system and archive exist only on Windows (elsewhere each such change is reported as failed per item); SetFileAttributesW is exercised only on Windows CI; links and junctions are never changed; the Windows folder, Program Files, ProgramData and a whole system drive are refused.",
+   "note": "Checked by hand with the USB shortcut-virus case: docs (H S A) -> clear Hidden and System -> A only (-HSA -> ---A), photos (H S) -> ----, a.txt (R A) untouched; 7 items match, 3 change; files are changed before folders. SetFileAttributesW value checked bit by bit: directory|hidden|reparse (0x412) -> 0x2; directory only -> NORMAL 0x80; read-only|archive|compressed -> 0x21; hidden + OneDrive pinned -> 0x80002. Preview by default, refuses Windows/Program Files/system drive root. Limits: off Windows only read-only can be changed (other flags are reported as failed per item).",
    "problems": []
   },
   {
@@ -14662,7 +14822,7 @@
    "key": "windows/batch-file-copier",
    "name": "Batch File Copier",
    "platform": "windows",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -14676,18 +14836,18 @@
     "useful": 8,
     "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 27,
+    "tests": 8,
+    "asserts": 36,
     "errors": 7,
     "validate": 11,
     "inputs": 8,
     "outputs": 3,
     "readme": 1017
    },
-   "note": "Checked by hand: a.pdf 100 B, b.docx 200 B, c.txt, ~$b.docx (excluded), sub/d.pdf 300 B, sub/deeper/a.pdf 400 B with *.pdf; *.DOCX -> 4 files, 1000 B; copy keeps the tree and the original modified date; flat copy with 'Keep both' gives a.pdf and 'a (2).pdf' (the deeper one), with 'Skip' the second a.pdf is skipped as 'same name as a.pdf'; second run with Skip skips all 4; 'Replace if newer' replaces a.pdf edited an hour later but not b.docx touched 1 s later (2-second FAT slack); a target inside the source is left out of the search; a symlinked folder is not followed. Limits: name patterns only (no folder patterns or size/date filters); paths over 260 characters need Windows long-path support turned on, otherwise those copies are reported as failed.",
+   "note": "Checked by hand: *.pdf; *.DOCX with ~$* excluded picks a.pdf 100 B, b.docx 200 B, sub/d.pdf 300 B, sub/deeper/a.pdf 400 B = 1,000 B; a flat copy makes a.pdf and a (2).pdf; 'Replace if newer' replaces a source saved an hour later but not one 1 s newer (2 s FAT slack). Preview is the default; copies keep modified dates; the target inside the source is not searched.",
    "problems": []
   },
   {
@@ -14976,6 +15136,70 @@
     "readme": 918
    },
    "note": "Checked by hand: unix.txt 'a\\nb\\n' (LF, 2 breaks), win.txt (CRLF), mixed.txt 'a\\r\\nb\\nc' -> 'mixed (CRLF + LF)', ANSI 'caf\\xe9\\n' -> preview says 3 would change, 1 already OK; converting to CRLF gives 'a\\r\\nb\\r\\nc' (no break added at the end) and keeps the 0xE9 byte; back to LF converts all 4. Lone CR 'a\\rb\\r\\nc\\n' is left and reported ('1 lone CR left as is') unless the option is ticked, then 'a\\r\\nb\\r\\nc\\r\\n'. UTF-16 file re-encoded with its BOM; .git and node_modules are never touched; binary and UTF-32 skipped. Writes a new file then swaps it in, keeping permissions. Limits: files over 200 MB are skipped; the file's modified date changes (on purpose, so backup tools notice).",
+   "problems": []
+  },
+  {
+   "key": "windows/batch-print-files",
+   "name": "Batch Print Files",
+   "platform": "windows",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 952
+   },
+   "note": "Checked by hand: 'Chapter 2' sorts before 'Chapter 10'; with 2 copies of Chapter 2.pdf (1 page), Chapter 10.pdf (3 pages) and a picture (1 page) the count is (1 + 3 + 1) x 2 = 10 pages plus cover.txt not counted; an empty .docx and a .exe are reported as not printed; files go out one by one with the chosen pause before every file after the first (two 5-second waits for three printable files); each copy is sent before the next file. Limits, said in the app: Windows prints through each file type's own program, so the order holds only if the pause is long enough; PDFs need a PDF reader with a print command (Edge alone has none); pictures open Windows' Print Pictures window for each file.",
+   "problems": []
+  },
+  {
+   "key": "windows/startup-folder-manager",
+   "name": "Startup Folder Manager",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 6,
+    "validate": 25,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1030
+   },
+   "note": "Checked by hand: a test Startup folder with WhatsApp.lnk -> %LOCALAPPDATA%\\WhatsApp\\WhatsApp.exe --startup (target found after expanding %LOCALAPPDATA%, OK), a shortcut to a missing HP tool (BROKEN), one on Z:\\ (drive not connected, not called broken), Notes.lnk whose StartupApproved first byte is 03 (switched off in Task Manager), a .bat (runs itself), a .url (web link) and a garbage .lnk (BROKEN: not a shortcut); desktop.ini left out. 'Remove all broken' moved 2 items into the keep folder, naming one 'broken (2).lnk' because 'broken.lnk' was already kept; 'Put back' restored by name; Add made 'Shop Accounts (2).lnk' instead of replacing an existing shortcut. Differs from Startup Apps Manager (registry on/off): this one manages the folder files. Limits: the all-users folder needs administrator rights.",
    "problems": []
   },
   {
@@ -15351,15 +15575,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 17,
+    "tests": 7,
+    "asserts": 22,
     "errors": 3,
-    "validate": 4,
+    "validate": 2,
     "inputs": 7,
     "outputs": 3,
     "readme": 858
    },
-   "note": "Re-audit, checked by hand: a big-endian 16-bit TIFF (values 0, 32896, 65535, 16448, as scanners write) saved as PNG stays 16-bit with the same values; as BMP it becomes 0, 128, 255, 64 (v x 255 / 65535); a 32-bit TIFF holding 0..100000 is scaled by its maximum (70000 -> 45874 in 16-bit, 178 in 8-bit) instead of clipping; every format still round-trips 2 images; orientation-6 JPG saved upright 40x60 with orientation 1 and the camera name kept. Recursive scans skip junctions/links and the app's own 'converted ...' folders, so a second run converts 2 images again, not 4. Limits: animated GIFs keep the first frame; float TIFFs become 8-bit.",
+   "note": "Checked by hand: 16-bit gray 0, 32896, 65535, 16448 -> 8-bit 0, 128, 255, 64 (v*255/65535); a big-endian 16-bit TIFF stays 16-bit in PNG; an EXIF orientation 6 photo comes out upright 40x60 with orientation 1; with 'Keep camera details' off the GPS block is gone from JPG/PNG/WebP/TIFF output. Never overwrites (name (2)), originals untouched.",
    "problems": []
   },
   {
@@ -15479,15 +15703,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 10,
-    "asserts": 26,
+    "tests": 11,
+    "asserts": 32,
     "errors": 3,
-    "validate": 4,
+    "validate": 3,
     "inputs": 5,
     "outputs": 3,
     "readme": 764
    },
-   "note": "Re-audit, checked by hand: a phone-style JPG (photo with GPS followed by a second, GPS-tagged picture after its end marker, like an MPF depth map) now comes out as one picture ending at its own EOI, pixels identical, in both modes; the end-of-image scan skips stuffed FF 00 and restart markers (a 16-byte sample ends at byte 13). A TIFF with XMP holding GPSLatitude and IPTC city 'Lahore' in 'location only' mode keeps the camera name but neither XMP nor IPTC (as JPGs already did). A PNG text note with a home address is dropped and reported as 'text notes'. Earlier checks still pass: orientation kept as a tag on JPG with pixels byte-identical, TIFF date taken 2024:05:06 07:08:09 kept in location-only mode. Recursive scans skip junctions and 'cleaned' folders.",
+   "note": "Checked by hand: a JPG with GPS and camera model in 'Remove everything' keeps only orientation 6 and identical pixel data; 'Remove location only' drops the GPS block, keeps the camera model 'TestCam', drops XMP/IPTC; MPF extra pictures after the main image are cut. Output goes to a new folder; originals untouched. Limits: non-JPG formats are re-saved (WebP re-compressed at quality 95); HEIC is not read.",
    "problems": []
   },
   {
@@ -15584,6 +15808,70 @@
     "readme": 893
    },
    "note": "Re-audit, checked by hand: layout for cell 100 -> gap 6, caption 20; 7 photos in 3 columns -> 324x384 (+32 with a title); 7 photos at 4 per sheet -> 4 and 3; 5 photos at 3 per sheet -> 2-page PDF; half-transparent red over white -> pink. New: a second run with subfolders on placed '3 of 3' because it picked up the first run's 'contact sheets/contact sheet 01' - now 2 of 2; a 16-bit grey PNG showed as a white square - now grey (116 of 255). Limit: PDF sheets are held in memory until saved.",
+   "problems": []
+  },
+  {
+   "key": "windows/screenshot-tool",
+   "name": "Screenshot Tool",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 8,
+    "validate": 16,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1170
+   },
+   "note": "Checked by hand: corners (500,400) and (100,100) give left 100, top 100, 401 x 301 (both corner pixels count); a 200 x 200 region at (1900,1000) on a 1920 x 1080 screen is clipped to 20 x 80; '800x600-1280+16' reaches a second screen to the left; Pillow's bbox (100,200,900,800) for 100,200,800,600; a 3 x 2 red picture becomes a 40-byte BITMAPINFOHEADER plus 2 rows of 12 padded bytes, stored blue-green-red. Saves 'Bug report 2026-12-17 22-05-09.png', then '(2)' in the same second, never replacing. Limits: the framework cannot draw a drag-to-select overlay, so the closest honest versions are typed coordinates or 'between two mouse points' (beep, move, beep); protected video shows black (Windows hides it from every capture program); the Windows screen calls cannot be run on Linux CI.",
+   "problems": []
+  },
+  {
+   "key": "windows/screen-color-picker",
+   "name": "Screen Color Picker",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 31,
+    "errors": 6,
+    "validate": 22,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1084
+   },
+   "note": "Checked by hand: #FF8000 is hsl(30, 100%, 50%) (hue 128/255*60 = 30.1), hsv(30, 100%, 100%), CMYK 0/50/100/0; grey 128 is lightness 50% and K 50%; black is K 100%. 3 x 3 average of one red and eight blue pixels = (28, 0, 227) (255/9 = 28.3, 8*255/9 = 226.7). 148 CSS names (139 distinct colours) from CSS Color 4; #4682B4 is steelblue at difference 0. At the screen's top-left corner a 9 x 9 average uses the 25 pixels that exist and the close-up shows '\u2014' off screen. The colour log appends, reads back newest first, refuses another app's CSV without touching it and guards '=HYPERLINK(...)' names. Limit: no live magnifier (the framework has no live view); the pointer is read after a delay instead.",
    "problems": []
   },
   {
@@ -16192,6 +16480,38 @@
     "readme": 927
    },
    "note": "Checked by hand: dHash of a 9\u00d78 image that gets brighter to the right is 0 (no pixel brighter than its right neighbour) and its mirror image is 2^64-1, 64 bits apart; hamming(1011, 0001) = 2. On a folder with beach.png, a byte copy, a half-size WhatsApp-style JPG of it and a different mountain.png: exact mode finds 1 group (keeps the older file), 'same picture' finds 1 group of 3 keeping the 200\u00d7150 original; moving puts the 2 extras and a 'moved from.txt' log in '_duplicate images', and a rescan does not count them again. Limits: nothing is deleted; very similar burst shots can match; grouping is transitive (A~B and B~C puts A, B, C together); rotated or mirrored copies are not matched.",
+   "problems": []
+  },
+  {
+   "key": "windows/wallpaper-changer",
+   "name": "Wallpaper Changer",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 22,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 806
+   },
+   "note": "Checked by hand: folder with b.jpg, A.PNG, notes.txt and sub/c.jpg lists A.PNG, b.jpg (c.jpg only with subfolders); with b.jpg showing, name order goes c, a, b; mtimes 300/100/200 give a, c, b newest first; 30 shuffle seeds each show all 5 pictures once per round and never start with the one showing; a garbage a.jpg is skipped with a reason and b.jpg is used; a symlinked folder is not followed. Registry values Fill 10/0, Fit 6/0, Stretch 2/0, Tile 0/1, Centre 0/0, Span 22/0 as Settings writes them. Every change is confirmed and the wallpaper from before can be put back. Limits: Windows' own Slideshow already rotates (this adds name/date order, any interval, broken-picture skip and a way back); rotation runs only while the window is open; pictures added after Start join on the next Start; SystemParametersInfo cannot be exercised on Linux CI.",
    "problems": []
   },
   {
@@ -16902,7 +17222,7 @@
    "key": "windows/find-and-replace-in-documents",
    "name": "Find and Replace in Documents",
    "platform": "windows",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -16916,18 +17236,18 @@
     "useful": 9,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 26,
+    "tests": 7,
+    "asserts": 33,
     "errors": 7,
-    "validate": 17,
+    "validate": 20,
     "inputs": 10,
     "outputs": 3,
     "readme": 1013
    },
-   "note": "Checked by hand: 'ABC Traders' -> 'XYZ & Sons' whole words, any case: a.docx has it in the body, as 'abc traders', and in the header = 3; b.docx's 'ABCD Traders' is not a whole word = 0, so only a.docx is saved; 'Cli'+'ent' across runs is found. Pairs 'A => B' and 'B => C' run in one pass (A becomes B, old B becomes C, no chain). Whole-word 'Rs.' still matches 'Rs.500'. Preview / copies in a new folder / in place with .bak backups; Word lock files and junctions skipped. Limits: .docx only; text inside text boxes in headers and tracked changes is replaced as plain text; formatting of a match is that of its first run.",
+   "note": "Checked by hand: 'ABC Traders' -> 'XYZ & Sons' matches across Word runs ('Cli'+'ent'), 'abc traders' too (case off), not 'ABCD Traders' (whole words); 'Rs.' matches in 'Rs. 500' and 'Rs.500' but not 'MRs.'; A=>B with B=>C does not chain. Preview by default; copies go to a new folder; in place keeps a .bak. Limits: tracked deletions, comments, charts and embedded objects are not changed; .doc must be saved as .docx first.",
    "problems": []
   },
   {
@@ -17271,15 +17591,47 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 29,
-    "errors": 6,
-    "validate": 14,
+    "tests": 8,
+    "asserts": 40,
+    "errors": 7,
+    "validate": 16,
     "inputs": 7,
     "outputs": 3,
     "readme": 928
    },
-   "note": "Checked by hand: scan0001.docx with title property 'Annual Budget 2025: Draft' -> 'Annual Budget 2025 - Draft.docx' (':' not allowed); Doc1.docx whose Heading 1 is 'Leave Application' -> 'Leave Application.docx' (heading beats first line); file.pdf titled 'Microsoft Word - rent agreement' -> 'rent agreement.pdf'; untitled.pdf -> first line 'Electricity Bill March'. a.txt and b.txt swap names safely; a file with no title keeps its name and nothing may take it; log + Undo restore. Limits: .docx, .pdf, .txt, .md only; scanned PDFs without text keep their names; titles are only as good as what is in the file.",
+   "note": "Checked by hand: 'Annual Budget 2025: Draft' -> 'Annual Budget 2025 - Draft.docx' (':' not allowed); Heading 1 beats the first line; PDF title 'Microsoft Word - rent agreement.docx' -> 'rent agreement.pdf'; an Urdu text file '\u0628\u062c\u0644\u06cc \u06a9\u0627 \u0628\u0644' keeps its name even when the 64 KB sample cuts a letter; same titles get ' (2)'; swaps work; undo restores. Preview by default. Limits: scanned PDFs have no text and are skipped; .doc is not read.",
+   "problems": []
+  },
+  {
+   "key": "windows/print-queue-manager",
+   "name": "Print Queue Manager",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 32,
+    "errors": 8,
+    "validate": 24,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 879
+   },
+   "note": "Checked by hand: StatusMask 18 = 2 (Error) + 16 (Printing); mask 4 = Deleting; a job from 08:20 has waited 3 h 40 min at 12:00; with a 300-minute limit only the Error-marked job is stuck. Reset stops Spooler, waits for STOPPED, deletes only *.SPL/*.SHD (notes.txt left), starts Spooler, reports '2 of 3' when one file is locked; never deletes if the service did not stop. Every cancel and the reset are confirmed with the exact job list; dry run available.",
    "problems": []
   },
   {
@@ -17763,6 +18115,70 @@
    "problems": []
   },
   {
+   "key": "windows/window-always-on-top",
+   "name": "Window Always on Top",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 20,
+    "errors": 5,
+    "validate": 11,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 813
+   },
+   "note": "Checked with a realistic EnumWindows list: the cloaked Settings frame, Program Manager, this app and an untitled window are left out; the rest are numbered by program then title (Calculator, Excel, two Notepads, Word). '1', '#5', 'calculator', 'excel' (program name), 'untitled' (start of title) each find one window; 'notepad' matches two and is refused listing both with numbers; '9' and 'Photoshop' are refused. After SetWindowPos the style is read back, so 'already on top', 'unpinned', 'closed meanwhile' and 'not allowed (program runs as administrator)' are reported instead of a silent success. No confirmation: it only changes one window's stacking until it closes, nothing on the PC. Limit: window calls cannot be exercised on Linux CI.",
+   "problems": []
+  },
+  {
+   "key": "windows/brightness-control",
+   "name": "Brightness Control",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 34,
+    "errors": 8,
+    "validate": 8,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 864
+   },
+   "note": "Checked by hand: a DDC/CI monitor reporting 10..60 at 35 is 50%, and 50% writes 35 back; 33% of a 0..255 range is 84.15 -> 84 and 84 reads back as 33%; supported levels 0/25/50/75/100 snap 60 to 50 and 62 to 50 (12 vs 13 away), a 45 tie between 40 and 50 goes to the brighter 50. Up 10 from 95 stops at 100; dimmer from 12 by 10 stops at 5 and never brightens a screen at 3. A one-screen WMI answer (a bare JSON object with a BOM), a two-screen list with an inactive panel, and a desktop's empty answer are all read. Limits: needs DDC/CI switched on for external monitors (TVs and some docks do not pass it); brightness writes cannot be exercised on Linux CI; 'Ask before changing' can be turned off, but levels under 10% always ask.",
+   "problems": []
+  },
+  {
    "key": "windows/driver-lister",
    "name": "Driver Lister",
    "platform": "windows",
@@ -17792,6 +18208,38 @@
     "readme": 775
    },
    "note": "Checked by hand against 17 Dec 2026: Realtek LAN 2023-08-15 = 1220 days = 3.3 years (OK); Intel HD 520 2016-10-28 (WMI date form) = 3702 days = 10.1 years (old); an unsigned Realtek Bluetooth driver 2019-03-01 = 7.8 years with Code 43 matched although the device ID case differs; a device with no driver shows Code 28; Code 45 (unplugged) and 22 (disabled) are shown but not counted as faults; Microsoft's 2006-06-21 placeholder date is never called old. Filters for problems, old, unsigned, search and hiding Microsoft drivers each checked. Limits: it reports, it does not update drivers; Win32_PnPSignedDriver can take tens of seconds.",
+   "problems": []
+  },
+  {
+   "key": "windows/windows-update-history",
+   "name": "Windows Update History",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 36,
+    "errors": 6,
+    "validate": 11,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 748
+   },
+   "note": "Checked by hand: HResult -2147023293 = 0x80070643 (2147944003 - 2^32); /Date(1797501600000)/ = 2026-12-17 10:00 UTC; cumulative update on 2026-12-10 is '7 days ago' on 17 Dec and '53 days ago' on 1 Feb 2027 (21 + 31 + 1), which triggers the late warning. A failed install of a KB that later succeeded is marked 'installed later' and not counted as failed. Limits: error explanations cover a dozen common codes from Microsoft's list, others show the hex only; dates from the COM history are taken as UTC as Windows records them.",
    "problems": []
   },
   {
@@ -17923,6 +18371,38 @@
    "problems": []
   },
   {
+   "key": "windows/registry-backup-tool",
+   "name": "Registry Backup Tool",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 7,
+    "validate": 17,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 938
+   },
+   "note": "Checked by hand: an export with 1 key and 2 value lines (the hex(2) continuation line is not a value) reads back as 1 key / 2 values; the Environment file with an @= default value counts 2 keys / 2 values; the joined file has the header once and 3 keys / 4 values; a second backup in the same minute goes into '... (2)'. reg.exe export is run without /y, with /reg:64 on 64-bit Windows and stdin closed. Limits: restore is by double-clicking the .reg (said: it does not delete newer values); HKLM keys may need administrator rights.",
+   "problems": []
+  },
+  {
    "key": "windows/power-plan-switcher",
    "name": "Power Plan Switcher",
    "platform": "windows",
@@ -17952,6 +18432,134 @@
     "readme": 1013
    },
    "note": "Checked by hand against real powercfg /list output: the English list gives Balanced (active), High performance, Power saver with their standard GUIDs; a German list (Ausbalanciert, H\u00f6chstleistung *) is read the same way because only the GUID, the brackets and the * are used. With a stand-in that behaves like powercfg: 'saver' switches to Power saver via /setactive a1841308-..., '2' to High performance, and the active plan is read back from Windows afterwards; screen 10 / 5 min and sleep 'never' send /change monitor-timeout-ac 10, monitor-timeout-dc 5, standby-timeout-ac 0 and leave the empty one alone; Ultimate Performance is added once with -duplicatescheme e9a42b02-... and not twice. Limits: Windows only (elsewhere a clear message); Modern Standby laptops may allow only Balanced, which the error explains; times apply to the active plan; each change asks for confirmation first.",
+   "problems": []
+  },
+  {
+   "key": "windows/display-resolution-switcher",
+   "name": "Display Resolution Switcher",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 36,
+    "errors": 7,
+    "validate": 21,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 865
+   },
+   "note": "Checked by hand against wingdi.h: sizeof(DEVMODEW) = 220 with dmFields at 72, dmBitsPerPel at 168, dmPelsWidth at 172, dmDisplayFrequency at 184; DISPLAY_DEVICEW = 840 bytes. From a laptop's list (with 8- and 16-bit repeats) 9 modes become 7; 1920x1080 keeps the current 144 Hz, 1366x768 (only 60 Hz) takes 60; 2560x1440 is refused naming the nearest 1920x1080; 1366x768 is shown as \u224816:9 (683:384). A change is tested (CDS_TEST), made for the session only, and goes back by itself after 15 s unless kept, like Windows' own dialog. Limits: portrait-turned displays are refused (sent to Windows Settings) rather than risk turning them; interlaced modes are hidden; ChangeDisplaySettingsEx cannot be exercised on Linux CI.",
+   "problems": []
+  },
+  {
+   "key": "windows/bluetooth-device-lister",
+   "name": "Bluetooth Device Lister",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 4,
+    "validate": 9,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 775
+   },
+   "note": "Checked by hand: in 'BTHENUM\\{0000110b-...-00805f9b34fb}_LOCALMFG&0002\\7&2D1A8F6C&0&001A7DDA7113_C00000000' the address is 00:1A:7D:DA:71:13, not the GUID's last group 00805f9b34fb; a headset's 3 Windows entries collapse to one row of kind Audio; LastConnected FILETIME 10:00 UTC shows 15:00 Pakistan time; a phone with an Urdu name and a serial-port driver error shows 'Problem'. Limits: 'Ready' is Windows' driver state (some classic headsets stay Ready while off, said in the note); last-connected time only where Windows recorded it; list only, unpairing is left to Settings.",
+   "problems": []
+  },
+  {
+   "key": "windows/printer-manager",
+   "name": "Printer Manager",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 7,
+    "validate": 20,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 822
+   },
+   "note": "Checked by hand: Win32_PrintJob name 'Canon, Office 2nd floor, 41' splits at the LAST ', ' into the printer 'Canon, Office 2nd floor' and job 41; HP queue has jobs of 2 + 3 = 5 pages and the oldest from 09:30 has waited 2 h 30 min at 12:00 (over 30 min, flagged); DetectedErrorState 4 = 'Out of paper'; default printer 'Microsoft Print to PDF' is flagged as saving files only. Setting a default also turns off 'Let Windows manage my default printer' (LegacyDefaultPrinterMode=1, user setting) when ticked, after a confirmation. Limits: printer state is what the driver reports (said in the note).",
+   "problems": []
+  },
+  {
+   "key": "windows/internet-usage-monitor",
+   "name": "Internet Usage Monitor",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 7,
+    "validate": 29,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1049
+   },
+   "note": "Checked by hand: Wi-Fi readings 22:00 (1,000,000,000 received) and 02:00 (1,400,000,000) give 400,000,000 bytes, split half to 16 Dec and half to 17 Dec by time; after a restart at 09:00 the 300,000,000 counted from 0 is added; 09:00-11:00 adds 1,000,000,000. 17 Dec total 1,550,000,000 B = 1.44 GB; month total 1,770,000,000 B = 1.65 GB; with a 2 GB bundle 2,147,483,648 - 1,770,000,000 = 360.00 MB left; average 1,770,000,000 / 17 = 99.29 MB a day; projected x 31 / 17 = 3.01 GB = 150% of the limit. Limits, said in the app: Windows keeps no daily history an app can read, so usage is only known between readings (Keep recording or frequent readings needed) and traffic between the last reading and a restart is lost; GB = 1024 MB; the bundle size and renewal day are the user's own.",
    "problems": []
   },
   {
@@ -18403,6 +19011,38 @@
    "problems": []
   },
   {
+   "key": "windows/color-picker-for-devs",
+   "name": "Color Picker for Devs",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 7,
+    "validate": 15,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 976
+   },
+   "note": "Checked by hand: hsl(210, 50%, 40%) -> C 0.4, X 0.2, m 0.2 -> rgb(51, 102, 153) = #336699, same as #369 and 336699; rgb(100%, 50%, 0%) -> 127.5 rounds up to #FF8000; tomato = #FF6347; 0x80FF0000 is red at alpha 128/255 and looks (255, 127, 127) over white. WCAG 2.2: black on white 21.00 : 1; #777 on white L = 0.1845, (1.05)/(0.2345) = 4.477, shown cut to 4.47 and rated large-text only, as WebAIM shows it. 50% tint of #336699 = #99B3CC (178.5 rounds up), 50% shade = #1A334D. Copies #RRGGBB, lower case, rgb(), hsl() or 0xFFRRGGBB to the clipboard.",
+   "problems": []
+  },
+  {
    "key": "windows/snippet-library",
    "name": "Snippet Library",
    "platform": "windows",
@@ -18595,6 +19235,38 @@
    "problems": []
   },
   {
+   "key": "windows/python-venv-manager",
+   "name": "Python Venv Manager",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 35,
+    "errors": 12,
+    "validate": 23,
+    "inputs": 11,
+    "outputs": 3,
+    "readme": 1279
+   },
+   "note": "Checked by hand: a fake venv with pyvenv.cfg (version 3.12.1) and three packages is found as OK with 3 packages, 6 files and a size added up file by file; a venv whose base Python is gone shows as broken; a real venv made with -m venv --without-pip in tmp_path reports the running Python's version and 0 packages; a folder that already has files, the name 'con', a non-Python program and --upgrade-deps on Python 3.8 are refused with the reason. Limits: packages are read from metadata, not by running pip; creating needs a real Python (the py launcher when the app is frozen); installing requirements needs the internet and the app asks first; conda environments are not listed.",
+   "problems": []
+  },
+  {
    "key": "windows/requirements-checker",
    "name": "Requirements Checker",
    "platform": "windows",
@@ -18630,7 +19302,7 @@
    "key": "windows/node-modules-cleaner",
    "name": "Node Modules Cleaner",
    "platform": "windows",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -18644,18 +19316,18 @@
     "useful": 8,
     "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 19,
-    "errors": 4,
+    "tests": 5,
+    "asserts": 25,
+    "errors": 5,
     "validate": 3,
     "inputs": 4,
     "outputs": 3,
     "readme": 878
    },
-   "note": "Checked by hand with a fixed clock: old-shop's own newest file is 90 days old (npm's 1-day-old files inside node_modules do not count), its node_modules holds 3000 + 1000 B = 3.9 KB including a nested node_modules (part of the same folder, not listed twice); new-app (2 days) is left out by the 30-day limit; a node_modules with no package.json beside it (like AppData\\\\Roaming\\\\npm) is listed as Kept and never deleted; 0.002 MB (2097 B) keeps only old-shop. Deleting removed old-shop/node_modules, kept src/, and a linked package (npm link) was unlinked without touching its target. Honest limits: deletion is permanent (npm install brings it back); 'last changed' looks at up to 20,000 of the project's own files.",
+   "note": "Checked by hand: a project whose newest own file is exactly 30 days old is 'unused for 30 days' and is listed with days=30 but not days=31; npm's own dates inside node_modules do not count; a node_modules without package.json (global npm folder) is only listed; a read-only esbuild.exe (2,048 B = 2.0 KB) is deleted. Listing is the default; delete asks first. Limit: deletion is permanent; npm install brings it back.",
    "problems": []
   },
   {
@@ -18787,8 +19459,8 @@
    "problems": []
   },
   {
-   "key": "windows/build-artifact-cleaner",
-   "name": "Build Artifact Cleaner",
+   "key": "windows/dependency-graph-viewer",
+   "name": "Dependency Graph Viewer",
    "platform": "windows",
    "score": 92,
    "passed": true,
@@ -18807,15 +19479,47 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 24,
+    "tests": 6,
+    "asserts": 30,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1032
+   },
+   "note": "Checked by hand: a sample project of 8 modules (shop.billing, shop.stock, shop.tax, tools.run and others) gives 7 links, 3 third-party packages (numpy, PIL shown as Pillow, requests) and one cycle shop.billing -> shop.stock -> shop.billing; imports inside functions are marked lazy and under TYPE_CHECKING typing; a file that cannot be parsed and a relative import above the project are reported; DOT and Mermaid lines match the hand-written text, and saving never replaces a file. On this repo it finds 1,774 links, 6 third-party packages and no cycles. Limits: dynamic imports (importlib, __import__) are not seen; the standard-library list is the running Python's; packages reached through sys.path folders are matched only when exactly one folder fits.",
+   "problems": []
+  },
+  {
+   "key": "windows/build-artifact-cleaner",
+   "name": "Build Artifact Cleaner",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 27,
     "errors": 4,
     "validate": 5,
     "inputs": 4,
     "outputs": 3,
     "readme": 963
    },
-   "note": "Checked by hand on a projects folder: __pycache__ (100 B), pkg.egg-info (2 B) and build next to setup.py (8 B), bin and obj next to App.csproj (1000 + 10 B), target next to Cargo.toml (50 B) are found = 6 folders, 1170 B = 1.1 KB; docs/build with no project file beside it is ignored; web/dist that itself holds a package.json is listed as Kept; nothing inside node_modules is entered. Deleting removed the 6 folders, and a folder link inside __pycache__ pointing outside was removed as a link only: the file it pointed to is still there. Listing never deletes; deleting needs the tick plus a confirmation. Honest limits: deletion is permanent (not the Recycle Bin, which the framework cannot reach portably); 'build' next to package.json is deliberately not included because old Vue/webpack templates keep config source there; a generic 'dist' next to package.json may be a committed library build.",
+   "note": "Checked by hand: net/bin 1,000 + net/obj 10 + __pycache__ 100 + build 8 + egg-info 2 + rust/target 50 = 1,170 B = 1.1 KB; docs/build without a project file and web/dist holding its own package.json are left alone; a dist next to pyproject.toml holding a read-only .whl (40 B + 60 B = 100 B, 2 files) is deleted; a junction inside a deleted folder is removed as a link only. Listing is the default; delete asks first. Limit: deletion is permanent (not the Recycle Bin), as the confirm says.",
    "problems": []
   },
   {
@@ -18848,6 +19552,38 @@
     "readme": 990
    },
    "note": "Checked with real requests on 127.0.0.1 against the example routes: GET /api/products?page=2 returns the two products (query ignored) with Content-Type application/json; charset=utf-8 and CORS header *, GET /api/products/42/ returns {\"id\": \"42\", \"name\": \"Product 42\"} ({id} filled in, trailing slash ignored), POST /api/orders gives 201, DELETE /api/orders/7 gives 204 with Content-Length 0, PUT /api/products gives 405 with Allow: GET, an unknown path gives 404 listing the routes, an OPTIONS preflight echoes the requested headers, /u/me beats /u/{id}, a percent-encoded Urdu id is decoded, and a 300 ms delay is measured. Route errors (bad JSON with line and column, a route written twice even as /a and /a/, unknown method, status 700, a body on a 204) are refused. Limits: replies are fixed (no request-dependent logic beyond {name} values), it runs only while the window is open, one server at a time; changing routes needs Stop and Start.",
+   "problems": []
+  },
+  {
+   "key": "windows/webhook-receiver",
+   "name": "Webhook Receiver",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 41,
+    "errors": 10,
+    "validate": 22,
+    "inputs": 12,
+    "outputs": 3,
+    "readme": 1361
+   },
+   "note": "Checked by hand: HMAC-SHA256 against RFC 4231 test case 2 (key 'Jefe') in hex, base64 and 'sha256=' forms, and one changed byte reads as wrong; a POST to a server started on 127.0.0.1 inside the test is captured with headers, body and signature state; in strict mode an unsigned POST gets 401; a 2 KB body with a 1 KB limit gets 413; a chunked body is joined; a sender that goes silent is dropped after the timeout. Limits: listens on 127.0.0.1 unless the LAN tick is set, so a sender on the internet needs a tunnel the user sets up; captures live in memory until saved (500 kept, 200 MB cap, oldest bodies dropped first); no HTTPS.",
    "problems": []
   },
   {
@@ -19491,6 +20227,38 @@
    "problems": []
   },
   {
+   "key": "windows/quick-launcher",
+   "name": "Quick Launcher",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 30,
+    "errors": 6,
+    "validate": 15,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 996
+   },
+   "note": "Checked by hand with a Start menu folder and a Get-StartApps answer (Urdu app name included): calc -> Calculator (start of name), code -> Visual Studio Code (start of a word), vsc -> first letters, ntpd -> Notepad before Notepad++ (letters in order, shorter), word -> Word (whole name) before WordPad, xl -> Excel by alias, 7 -> 7-Zip File Manager above 7-Zip Help. 'zoom' starts Zoom Workplace, not Uninstall Zoom; an uninstaller (also unins000.exe) is only started after a question. 'Paint 3D' vs 'Paint XP' for 'pai' is not guessed. Web links and AppIDs with quotes from Get-StartApps are left out. Limits: Windows' own Start search does much of this; launching cannot be exercised on Linux CI.",
+   "problems": []
+  },
+  {
    "key": "windows/bookmark-manager-desktop",
    "name": "Bookmark Manager (desktop)",
    "platform": "windows",
@@ -19683,6 +20451,38 @@
    "problems": []
   },
   {
+   "key": "windows/usb-autorun-guard",
+   "name": "USB Autorun Guard",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 36,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 849
+   },
+   "note": "Checked by hand on a test drive built like an infected stick: autorun.inf with open=RECYCLER\\x.exe (file present, hidden) = Danger; Photos.lnk whose target (read from the .lnk bytes, built field by field from [MS-SHLLINK]) is cmd.exe and whose name matches the hidden+system folder Photos = Danger; hidden 'holiday.jpg.exe' = Danger; visible setup.exe and the blank-named hidden folder = Warning; System Volume Information ignored; a FOLDER named autorun.inf = Info (vaccine). Fix renamed autorun.inf to 'autorun.inf.disabled (2)' because '.disabled' already existed, cleared only the hidden+system bits of the two folders, and deleted nothing. Limits: checks the top level of each drive only; USB hard disks must be chosen as a drive (they report as fixed); suspicious files are reported, deleting them is left to the user and Microsoft Defender.",
+   "problems": []
+  },
+  {
    "key": "windows/hash-verifier-for-downloads",
    "name": "Hash Verifier for Downloads",
    "platform": "windows",
@@ -19776,6 +20576,38 @@
     "readme": 817
    },
    "note": "Checked with a hand-written netstat sample: TCP 135 on 0.0.0.0 and [::] counts once, 8 listening (protocol, port) pairs, 6 open to other devices after leaving out 127.0.0.1:5939 and [::1]:49669; 3389 is labelled Remote Desktop with service TermService and flagged, with 135 and 445, as worth checking. Port names follow IANA. A French sample with \u00c9TABLIE reads the same. Read only. Limits: it does not read firewall rules, so 'all networks' means reachable unless the firewall blocks it (said on screen); program paths are not shown, only names and services.",
+   "problems": []
+  },
+  {
+   "key": "windows/webcam-usage-monitor",
+   "name": "Webcam Usage Monitor",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 28,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 836
+   },
+   "note": "Checked by hand: FILETIME 134419752000000000 = 2026-12-17 10:00 UTC (1970 epoch 116444736000000000 + 20804 days + 10 h); Zoom 10:00:00-10:45:30 shows length 45 min 30 s and 'Used 1 h 14 min ago' at 12:00; times shown in Pakistan time (+5 h). Limits: Windows keeps only the LAST start/stop per app (said in the note), a website shows as the browser, needs Windows 10 1903+.",
    "problems": []
   },
   {
@@ -19875,6 +20707,38 @@
    "problems": []
   },
   {
+   "key": "windows/secure-clipboard-clear",
+   "name": "Secure Clipboard Clear",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 33,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 864
+   },
+   "note": "Checked by hand: '1:30' and '1m 30s' are 90 s, '2m' 120 s; a copy at 0 s clears at 30 s (not 29), the app's own empty is not timed again, and copies at 110 s and 130 s restart the timer so it clears at 160 s. 'Only secrets' clears Tr0ub4dor&3, sk-/ghp_ keys, a pasted private key, CNIC 42201-1234567-1, the Visa test number 4111 1111 1111 1111 (Luhn; 79927398713 is the textbook valid example) and a 6-digit code, and leaves a sentence, 03001234567, links and e-mail addresses alone. Reads EnableClipboardHistory and CloudClipboardAutomaticUpload and warns honestly that Windows' Win+V history and cloud copies cannot be removed one by one. The copied text is only looked at in memory and never shown or saved.",
+   "problems": []
+  },
+  {
    "key": "windows/wifi-device-scanner",
    "name": "Wi\u2011Fi Device Scanner",
    "platform": "windows",
@@ -19971,6 +20835,38 @@
    "problems": []
   },
   {
+   "key": "windows/screen-locker-timer",
+   "name": "Screen Locker Timer",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 22,
+    "errors": 5,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 860
+   },
+   "note": "Checked by hand: GetTickCount 70,000 minus last input 10,000 = 60 s; across the 49.7-day wrap, 5,000 minus (2^32 - 5,000) = 10 s, not negative. A 5-minute watcher with a 15 s beep gives wait/warn/wait/lock for idle 100/285/290/300, stays quiet while away (400), re-arms when input returns (3) and locks again (locks = 2); input during a warning cancels it. Countdown: 50 s left wait, 10 s left warn (once), 0 lock. 0.2 s shows 0:01, 3725 s shows 1:02:05. Limits: Windows can already lock itself (sign-in options, screen saver, Dynamic lock); a video watched without touching the mouse counts as idle; runs only while the window is open.",
+   "problems": []
+  },
+  {
    "key": "windows/sensitive-data-finder",
    "name": "Sensitive Data Finder",
    "platform": "windows",
@@ -20000,6 +20896,38 @@
     "readme": 995
    },
    "note": "Checked by hand: 4111111111111111 passes Luhn (sum 30) and is Visa while ...1112 fails and is not reported; PK36SCBL0000001123456702 (the registry's Pakistan IBAN example) passes mod 97 and fails with check digits 37 or one character short; CNIC 35202-1234567-1 is found and masked as 35202-*******-1. A folder with a .docx, a 2-page PDF, a UTF-16 CSV, a JPEG and a symlink to outside gives exactly the four expected findings and skips the link (walk_files, junction-safe). Files are only read; the report shows numbers masked. Limits: old .doc/.xls and scanned PDFs are not read; 13-digit numbers without dashes are only 'possible' CNICs; card numbers Excel stored as numbers lose digits in the file itself.",
+   "problems": []
+  },
+  {
+   "key": "windows/secure-notes-vault",
+   "name": "Secure Notes Vault",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 42,
+    "errors": 15,
+    "validate": 53,
+    "inputs": 15,
+    "outputs": 3,
+    "readme": 1624
+   },
+   "note": "Checked by hand: the vault file holds none of the note titles, text, tags or the master password; it uses scrypt with a 16-byte salt and a 12-byte nonce; a wrong master password and one changed character in the sealed data are both refused with a friendly message, and no .part file is left; history keeps the last 10 versions; restoring version 1 brings back the three lines and keeps the newer text in history; after a password change the .bak opens only with the new password. It follows password-manager-local (scrypt N=2^17, AES-GCM, atomic writes with a backup). Limits: overlaps the existing password-protected-notes app but adds notebooks, tags, pins, history and import; a forgotten master password cannot be recovered; imported .txt/.md originals stay on disk (the app says so).",
    "problems": []
   },
   {
@@ -20352,6 +21280,38 @@
     "readme": 1218
    },
    "note": "Checked by hand (moving weighted average): rice 100 @ 300 + 50 @ 330 = 46,500 / 150 = 310; sell 60 -> cost 18,600; 90 left 27,900 + 60 @ 340 = 48,300 / 150 = 322; 2 damaged = 644; sell 48 -> 15,456; 100 left = Rs 32,200. Oil (6,480 + 6,540) / 24 = 542.50, 19 left = Rs 10,307.50; total Rs 42,507.50; gross profit 44,520 - 36,768.50 = Rs 7,751.50 (17.4%). Values are exact fractions rounded only for display. Limits: moving average only (no FIFO), units are part of the item name, a purchase return must be entered as stock out at average cost.",
+   "problems": []
+  },
+  {
+   "key": "windows/barcode-scanner-billing",
+   "name": "Barcode Scanner Billing",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 34,
+    "errors": 12,
+    "validate": 55,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 1337
+   },
+   "note": "Checked by hand: GS1 check digits for 4006381333931 (EAN-13), 036000291452 (UPC-A) and 96385074 (EAN-8); a bill of pencil 1 x 25, tissue 1 x 180 (a 13-digit scan of a 12-digit code), water 3 x 95 and bread 150 = Rs 640, 5% off = Rs 32, total Rs 608, change from 1,000 = Rs 392; 17% sales tax = Rs 108.80, 748.80 rounds to Rs 749; bills saved to the sales CSV are numbered 1, 2. Sales tax is an input with example default 0. Limits: models a keyboard-wedge scanner (one code per line typed into the box), not a camera; prices are per piece, so no weighed items; the sales book has one row per bill and does not track stock.",
    "problems": []
   },
   {
@@ -20736,6 +21696,38 @@
     "readme": 1179
    },
    "note": "Checked by hand for class 8-A with English and Urdu out of 100 and Maths out of 75: Sara 90 + 85 + 70 = 245/275 = 89.09% A1 1st; Ali and Hina 210/275 = 76.36% A share 2nd; Bilal fails English (30 < 33) and is 4th; Usman absent in Urdu fails, while his Maths 25 passes because 33% of 75 is 24.75; Zara has no Maths and is Incomplete with no position. Class average (89.09 + 76.36 + 43.64 + 76.36 + 27.27) / 5 = 62.54%. Subject analysis: English average 390/6 = 65, highest 90 Sara, lowest 30 Bilal, 5 of 6 passed = 83.33%; Maths average 51 = 68.00%. Entering Zara 06 | 50 completes her at 170/275 = 61.82% B, 4th. Re-entering a mark is refused unless Replace is ticked; a wrong name for a roll no, marks above the total and a changed total are refused and nothing is added. Limits: no printed report cards (Report Card Generator does those from a sheet), positions are for the whole class, not per section, and the scale is one for all subjects.",
+   "problems": []
+  },
+  {
+   "key": "windows/real-estate-listings-manager",
+   "name": "Real Estate Listings Manager",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 7
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 34,
+    "errors": 13,
+    "validate": 64,
+    "inputs": 22,
+    "outputs": 3,
+    "readme": 1574
+   },
+   "note": "Checked by hand: '1 crore 20 lakh' = Rs 12,000,000 and '2.5 crore' = Rs 25,000,000; L-001, a 10 marla house dropped to 2 crore 40 lakh, is Rs 2,400,000 per marla; listed 1 Nov and sold 10 Dec = 39 days, the rental 10 Nov to 5 Dec = 25 days, average 32; Rs 85,000 over 1,200 sq ft = Rs 71 per sq ft; an update row holds only what changed; a listing for sale cannot be set to Rented. Records stay in a CSV the user chooses, append only, with a bad row rolled back. Limits: an update cannot clear a field back to empty; the max-price filter compares rent and sale prices on the same number when both kinds are shown; no photos or maps.",
    "problems": []
   },
   {
@@ -21187,6 +22179,38 @@
    "problems": []
   },
   {
+   "key": "windows/unit-circle-trainer",
+   "name": "Unit Circle Trainer",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 38,
+    "errors": 7,
+    "validate": 12,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 976
+   },
+   "note": "Checked by hand against the standard unit-circle table: all 48 sin/cos/tan values for the 16 angles (e.g. sin 210 = -1/2, tan 120 = -sqrt3, tan 90 undefined); reciprocals sec 120 = -2, csc 225 = -sqrt2, sec 30 = 2sqrt3/3; answers such as '1/\u221a3', '2/sqrt3', '\u2212\u00bd', '3. -1/2', 'UNDEFINED' and '0.87' are marked right, while '0.8', '__import__(...)' and '1/0' are not; the same quiz number gives the same quiz. Limits: exact values only for multiples of 30 and 45 degrees; other angles are explained with decimals only; no diagram is drawn.",
+   "problems": []
+  },
+  {
    "key": "windows/quran-reading-tracker",
    "name": "Quran Reading Tracker",
    "platform": "windows",
@@ -21280,6 +22304,38 @@
     "readme": 1117
    },
    "note": "Checked by hand with a 3-student sheet for Mon 30-Nov to Mon 7-Dec-2026 with 2-Dec a holiday: 5 school days; Ali P,P,P,Lt,P = 5/5 = 100.0%; Sara P,A,A,A,A = 1/5 = 20.0%; Bilal L,P,P,P,A = 3/5 = 60.0% (leave not attended) or 3/4 = 75.0% with leave excused; class (5+1+3)/15 = 60.0%; 2 students below 75%; Sara is absent 4 marked days in a row from 01-12 to 07-12 (the holiday and the weekend are skipped) and still absent; 30-Nov has 2 present + 1 leave = 66.7%. Day-number headings 1, 2, 3 with month 'Dec 2026' and \u2713/\u2717 marks work; a Total column is ignored. This differs from the existing Attendance Register (which keeps its own day-by-day log file): it reads the grid sheet teachers already keep in Excel (one column per day) and only reads it. Limits: CSV only (Excel must 'Save As CSV UTF-8', said in the message); marks other than P/A/L/Lt/H/\u2713/\u2717/1/0 are refused with the row and date named.",
+   "problems": []
+  },
+  {
+   "key": "windows/lecture-notes-organizer",
+   "name": "Lecture Notes Organizer",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 25,
+    "errors": 9,
+    "validate": 23,
+    "inputs": 12,
+    "outputs": 3,
+    "readme": 1377
+   },
+   "note": "Checked by hand: notes are listed by subject and date with word counts (Newton's laws: part 1 has 7 words); the Chemistry note 'One mole of carbon-12 is 12 g' has 8 words (carbon-12 counts as two); Physics has 4 notes from 2 to 16 Dec = 1.3 a week; English, last note 27 days ago, is the most behind; a search finds text inside a Word file; adding never overwrites (adds ' (2)'); a revision sheet goes into 'Revision sheets' and is not listed as a note. Limits: only .md, .txt and .docx text is read and searched; PDFs, slides and photos are counted but not read; no tags beyond subject and date.",
    "problems": []
   },
   {
@@ -22047,7 +23103,7 @@
     "outputs": 7,
     "readme": 612
    },
-   "note": "Checked 10 kg at 0.5 kg/week = 20 weeks = 21 May from 1 Jan, 550 kcal/day (7,700 kcal/kg); 10.3 kg -> 145 days -> 26 May. No bugs found; tests strengthened.",
+   "note": "Re-checked by hand: 10 kg at 0.5 kg a week = 20 weeks = 140 days after 1 Jan 2026 = 21 May; 0.5 x 7,700 / 7 = 550 kcal a day; 10.3 kg = 20.6 weeks = 145 days = 26 May. Limit: the 7,700 kcal per kg figure is a rule of thumb.",
    "problems": []
   },
   {
@@ -22374,32 +23430,32 @@
    "key": "android/udhaar-credit-book",
    "name": "Udhaar (Credit) Book",
    "platform": "android",
-   "score": 92,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
     "asserts": 10,
     "errors": 10,
     "validate": 10,
-    "depth": 8,
+    "depth": 10,
     "docs": 5
    },
    "review": {
     "useful": 9,
-    "complete": 8,
+    "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 16,
-    "errors": 4,
-    "validate": 5,
-    "inputs": 2,
-    "outputs": 10,
+    "tests": 7,
+    "asserts": 27,
+    "errors": 6,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 11,
     "readme": 611
    },
-   "note": "Checked balances: Aslam 5,000-2,000 = owes 3,000, Sana -15,000+5,000 = you owe 10,000, Bilal settled. Added a per-person history with running balance; amounts capped.",
+   "note": "Checked by hand on 16 Dec 2026: Aslam +5,000 - 2,000 = owes you 3,000 (last entry 10 Nov, 36 days ago), Sana -15,000 + 5,000 = you owe 10,000 (1 Nov, 45 days), Bilal settled; net 7,000 you owe; with a 30-day reminder both Aslam and Sana are listed, with 40 days only Sana. Ali typed -400 on 5 Dec before +1,000 on 1 Dec gives a history of 1,000 then 600. Lines use Rows.fields, so 1,25,000 stays whole.",
    "problems": []
   },
   {
@@ -22438,7 +23494,7 @@
    "key": "android/zakat-calculator-mobile",
    "name": "Zakat Calculator (mobile)",
    "platform": "android",
-   "score": 95,
+   "score": 97,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -22451,19 +23507,19 @@
    "review": {
     "useful": 10,
     "complete": 8,
-    "correct": 9,
-    "edges": 8
+    "correct": 10,
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 13,
-    "errors": 3,
-    "validate": 2,
+    "tests": 6,
+    "asserts": 19,
+    "errors": 5,
+    "validate": 4,
     "inputs": 9,
     "outputs": 13,
     "readme": 635
    },
-   "note": "Checked 200,000 + 2 tola x 350,000 = 900,000, silver nisab 612.36 g = 52.5 tola x 4,000 = 210,004, zakat 2.5% = 22,500. A zero rate gave nisab 0 and said 'not above nisab' however rich; now asks for the rate. Added an asset breakdown table.",
+   "note": "Checked by hand: 200,000 cash + 2 tola x 350,000 = 900,000; silver nisab 52.5 tola x 4,000 = 210,000; zakat 2.5% = 22,500; gold nisab 7.5 tola x 350,000 = 2,625,000, so the same wealth is below it; wealth exactly at nisab (210,000) owes 5,250. Nisab weights 52.5 tola / 612.36 g silver and 7.5 tola / 87.48 g gold as commonly given by Pakistani scholars; rates are user inputs.",
    "problems": []
   },
   {
@@ -22584,14 +23640,14 @@
    },
    "measured": {
     "tests": 5,
-    "asserts": 13,
+    "asserts": 14,
     "errors": 3,
     "validate": 7,
     "inputs": 3,
-    "outputs": 11,
+    "outputs": 10,
     "readme": 630
    },
-   "note": "Checked monthly 1,100+479+6,500/12+15,000/3 = 7,120.67; YouTube from 2 Jul monthly next renews 2 Jan 2027 (17 days); 31 Jan monthly -> 31 Mar. No bugs; price cap and tests added.",
+   "note": "Checked by hand on 16 Dec 2026: monthly 1,100 + 479 + 6,500/12 + 15,000/3 = 7,120.67, yearly 85,448; YouTube from 2 Jul renews 2 Jan 2027 (17 days), Gym from 5 Oct quarterly renews 5 Jan (20 days), Netflix 14 Mar monthly renews 14 Jan; 31 Jan monthly steps to 31 Mar, not 28 Mar. Lines are read with Rows.fields, so 12,000 stays one price.",
    "problems": []
   },
   {
@@ -22711,15 +23767,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 12,
-    "errors": 3,
-    "validate": 4,
+    "tests": 5,
+    "asserts": 16,
+    "errors": 4,
+    "validate": 3,
     "inputs": 4,
     "outputs": 5,
     "readme": 612
    },
-   "note": "Checked 4,850 + 10% = 5,335, /3 = 1,778.33 -> 1,780 each. Rounding up hid the real amount collected; added collected total and actual tip (490 = 10.1%).",
+   "note": "Checked by hand: 4,850 + 10% = 5,335 / 3 = 1,778.33, rounded up to 1,780 each, 5,340 collected, real tip 490 = 10.1%; 1,000 + 15% = 1,150 / 4 = 287.50 with no rounding. Overlaps the Tip & Split app but is the simpler one-screen version.",
    "problems": []
   },
   {
@@ -23359,7 +24415,7 @@
     "outputs": 10,
     "readme": 629
    },
-   "note": "Checked costs 2,510,000 vs budget 2,500,000, paid 1,000,000. Added optional wedding date with days left and weekly amount needed (1,510,000 over 13 weeks = 116,154); an empty 'paid' column no longer errors.",
+   "note": "Re-checked by hand: costs 650,000 + 550,000 + 180,000 + 320,000 + 450,000 + 150,000 + 90,000 + 120,000 = 2,510,000 against a 2,500,000 budget (over by 10,000); paid 1,000,000; 1,510,000 still to pay over 90 days = 13 weeks = 116,154 a week. Lines use Rows.fields and the lakh-grouped list gives identical totals. No bugs found.",
    "problems": []
   },
   {
@@ -24486,14 +25542,14 @@
    "key": "android/unit-converter",
    "name": "Unit Converter",
    "platform": "android",
-   "score": 94,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
     "asserts": 10,
     "errors": 10,
     "validate": 10,
-    "depth": 8,
+    "depth": 10,
     "docs": 5
    },
    "review": {
@@ -24503,15 +25559,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 15,
-    "errors": 3,
-    "validate": 5,
-    "inputs": 2,
-    "outputs": 13,
+    "tests": 5,
+    "asserts": 21,
+    "errors": 4,
+    "validate": 8,
+    "inputs": 3,
+    "outputs": 14,
     "readme": 594
    },
-   "note": "Checked mile = 1.609344 km, maund = 40 seer, seer = 80 tola, kanal = 20 marla (225 sq ft), KiB = 1,024 B. Temperature was missing entirely; added C/F/K with absolute-zero check (100 C = 212 F, -40 F = -40 C). Tiny results rounded to 0; now shown with 4 significant digits.",
+   "note": "Checked against the standard definitions: mile = 1.609344 km (5 miles = 8.04672 km), maund = 40 seer, seer = 80 tola (tola 11.6638038 g), kanal = 20 marla, 2,000 sq ft = 8.888889 marla of 225 sq ft, old marla 272.25 sq ft = 1.21 new marla, KiB = 1,024 B, 100 C = 212 F, -40 F = -40 C.",
    "problems": []
   },
   {
@@ -25023,7 +26079,7 @@
     "outputs": 7,
     "readme": 631
    },
-   "note": "Checked 4,850 + 10% = 5,335 / 4 = 1,333.75 -> 1,340 each, 25 extra; 2,000 + 16% + 10% = 2,520 / 3 = 840. Added collected-total row and bill cap.",
+   "note": "Checked by hand: 4,850 + 10% tip = 5,335 / 4 = 1,333.75, rounded up to 1,340 each, 5,360 collected, 25 extra; 2,000 + 16% service 320 + 10% tip 200 = 2,520 / 3 = 840. Tax and tip are both on the pre-tax bill, as the note says.",
    "problems": []
   },
   {
@@ -25542,7 +26598,7 @@
    "key": "android/unit-circle-quiz",
    "name": "Unit Circle Quiz",
    "platform": "android",
-   "score": 92,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -25556,18 +26612,18 @@
     "useful": 7,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 7,
-    "asserts": 14,
-    "errors": 3,
-    "validate": 7,
-    "inputs": 3,
-    "outputs": 6,
+    "tests": 8,
+    "asserts": 21,
+    "errors": 4,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 7,
     "readme": 594
    },
-   "note": "Checked by hand: sin 30 = 1/2, cos 30 = 0.866 accepted as \u221a3/2, tan 60 = \u221a3, tan 90 undefined. Answers accept fractions, roots and decimals; bad and empty answers and 1/0 are refused (tested).",
+   "note": "Checked by hand: sin 210\u00b0 = -1/2, cos 150\u00b0 = -\u221a3/2 (quadrant II, reference 30\u00b0), tan 60\u00b0 = \u221a3, tan 90\u00b0 undefined, 315\u00b0 row = (-\u221a2/2, \u221a2/2, -1). Answers accept fractions, roots and decimals within 0.005. Limit: the learner picks the question; there is no random quiz mode.",
    "problems": []
   },
   {
@@ -26022,32 +27078,32 @@
    "key": "android/statistics-calculator-mobile",
    "name": "Statistics Calculator (mobile)",
    "platform": "android",
-   "score": 92,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
     "asserts": 10,
     "errors": 10,
     "validate": 10,
-    "depth": 8,
+    "depth": 10,
     "docs": 5
    },
    "review": {
     "useful": 8,
     "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 27,
-    "errors": 4,
-    "validate": 3,
-    "inputs": 1,
-    "outputs": 13,
+    "tests": 7,
+    "asserts": 37,
+    "errors": 7,
+    "validate": 7,
+    "inputs": 3,
+    "outputs": 14,
     "readme": 655
    },
-   "note": "Checked with Python's statistics module: for 12 15 15 18 20 22 25 the mean is 18.1429, sample SD 4.5251, population SD 4.1894, quartiles (inclusive) 15 and 21, IQR 6. For 2 4 4 4 5 5 7 9 the population SD is 2.",
+   "note": "Checked with hand working: for 12 15 15 18 20 22 25 the mean is 127/7 = 18.1429, sample SD sqrt(122.857/6) = 4.5251, population SD 4.1894, Q1 15, Q3 21; 5 of 7 values are at or below 20 (71.4%) and its z-score is 1.857/4.525 = 0.41. For 2 4 4 4 5 5 7 9 the population SD is 2. Limit: a line written with commas and no spaces (1,2,3) is read as a list; with spaces, a comma between digits must be grouping.",
    "problems": []
   },
   {
@@ -26583,15 +27639,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 18,
+    "tests": 7,
+    "asserts": 21,
     "errors": 5,
     "validate": 7,
     "inputs": 3,
     "outputs": 10,
     "readme": 636
    },
-   "note": "Checked by hand: 30 days/368 units = 12.3 a day, 31 days/263 = 8.5, 19 days/143 = 7.53; 30-day estimate 225.8 units, cost at 50 = 11,289.47; overall 774 units over 80 days = 9.7 a day; expected next reading 11,230.",
+   "note": "Checked by hand: 30 days/368 units = 12.3 a day, 31 days/263 = 8.5, 19 days/143 = 7.53; 30-day estimate 225.8 units (226), cost at 50 = 11,289.47; overall 774 units over 80 days = 9.7 a day; expected reading on 20 Dec 2026 = 11,230. Gas 2 hm\u00b3 over 10 days = 0.2 a day. Lines use Rows.words, so 12,345 stays one reading.",
    "problems": []
   },
   {
@@ -27078,7 +28134,7 @@
    "key": "android/time-zone-helper",
    "name": "Time Zone Helper",
    "platform": "android",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -27092,18 +28148,18 @@
     "useful": 9,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 14,
-    "errors": 3,
-    "validate": 3,
+    "tests": 7,
+    "asserts": 20,
+    "errors": 4,
+    "validate": 4,
     "inputs": 3,
     "outputs": 22,
     "readme": 593
    },
-   "note": "Checked by hand: on 15 Jan 2026 2 PM Karachi (UTC+5) is 9 AM London (UTC+0); in July London is UTC+1, so the gap is \u22124:00 and both work days overlap 1 PM to 5 PM Karachi time; Delhi is +0:30, so the overlap is 9:00 AM to 4:30 PM; Los Angeles (UTC\u22128) has none.",
+   "note": "Checked by hand: 15 Jan 2026 2 PM Karachi (UTC+5) is 9 AM London (UTC+0) and the shared 9-to-5 window is 2 PM to 5 PM Karachi time; in July London is UTC+1, gap -4:00, window 1 PM to 5 PM; Delhi +0:30 gives 9:00 AM to 4:30 PM; 10:30 PM Karachi is 5:30 PM London, after work hours. London 1:30 AM on 29 Mar 2026 does not exist (clocks jump), shown as 2:30 AM BST = 6:30 AM Karachi. Limit: 16 fixed cities, work day fixed at 9 to 5.",
    "problems": []
   },
   {
@@ -28326,7 +29382,7 @@
    "key": "android/staff-attendance",
    "name": "Staff Attendance",
    "platform": "android",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -28340,18 +29396,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 18,
-    "errors": 4,
-    "validate": 6,
+    "tests": 6,
+    "asserts": 23,
+    "errors": 6,
+    "validate": 7,
     "inputs": 4,
     "outputs": 8,
     "readme": 598
    },
-   "note": "Checked by hand: Imran 12 of 13 working days = 92%, Shazia 12.5/13, Akbar 8/13 = 62% (flagged below 85%), Tariq 13/13; overall 45.5/52 = 87.5%. At 1,000 a day with paid leave the wages are 47,500; with unpaid leave 45,500.",
+   "note": "Checked by hand: Imran PPPPPOPPAPPPOPP = 12 present of 13 working days = 92.3%; Akbar 8 of 13 = 61.5% (flagged below 85%); overall 45.5 of 52 = 87.5%; at 1,000 a day with paid leave the wages are 47,500, with unpaid leave 45,500. Limit: off days are unpaid for the daily-wage total, as the note says; a monthly salary is not modelled.",
    "problems": []
   },
   {
@@ -28407,15 +29463,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 21,
+    "tests": 6,
+    "asserts": 23,
     "errors": 4,
     "validate": 8,
     "inputs": 3,
     "outputs": 9,
     "readme": 596
    },
-   "note": "Checked by hand on 16 Dec 2026: open amounts 35,000 + 36,000 + 40,000 + 10,000 = 121,000; overdue City Packaging and Ahmed's 10 Dec bill = 45,000; due within 7 days Khan Dairy 36,000; Ahmed Traders owes 75,000 in all; 178,500 paid of 299,500 billed.",
+   "note": "Checked by hand on 16 Dec 2026: open 35,000 + 36,000 + 40,000 + 10,000 = 121,000; overdue City Packaging 10,000 and Ahmed's 10 Dec bill 35,000 = 45,000; due within 7 days Khan Dairy 36,000; Ahmed Traders owes 75,000 in all; 178,500 paid of 299,500 billed. Lines use Rows.fields, so 1,85,000 and 50,000 stay whole.",
    "problems": []
   },
   {

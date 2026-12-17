@@ -30,7 +30,7 @@ def compute(v: dict) -> Result:
         fail("Changing the created date works only on Windows. Choose 'Modified only'.")
     when = core.parse_when(v["when"]) if mode == "set" else None
     shift = core.parse_shift(v["shift"]) if mode == "shift" else 0
-    paths, root = core.collect(v["files"], v["folder"], v["pattern"], bool(v["recursive"]))
+    paths, root, stats = core.collect(v["files"], v["folder"], v["pattern"], bool(v["recursive"]))
     entries = core.plan(paths, mode, which, when, shift)
     applying = v["action"] == ACTIONS[1]
     if applying:
@@ -49,7 +49,8 @@ def compute(v: dict) -> Result:
     failed = sum(1 for e in entries if e["status"].startswith("failed"))
     items = [("Changed" if applying else "Will change", str(count("changed") if applying else count("will change"))),
              ("Already right", str(count("already right"))), ("Skipped", str(skipped)), ("Failed", str(failed)),
-             ("Files", str(len(entries)))]
+             ("Files", str(len(entries))),
+             ("Links and junctions not followed", str(stats.links)), ("Folders that could not be read", str(stats.unreadable))]
     note = ("Preview only: nothing was changed. Choose 'Apply changes' to write the new dates. " if not applying else "")
     note += "Dates are in this computer's local time. The last-opened date is kept."
     return Result(items=items, columns=["File", "Modified", "New modified", "Created", "New created", "Status"],
