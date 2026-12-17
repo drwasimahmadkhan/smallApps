@@ -70,9 +70,9 @@ def open_pdf(path: Path, password: str | None = None):
 def save(writer, out: Path) -> Path:
     """Write through a temporary .part file. Any failure removes the partial file; file-system failures (no
     permission, disk full, path too long, folder gone) become a plain message."""
-    from .files import is_write_error, remove_partial, write_error_message
+    from .files import is_write_error, remove_partial, unique_path, write_error_message
 
-    tmp = out.with_name(out.name + ".part")
+    tmp = unique_path(out.with_name(out.name + ".part"))  # never replace a file of the user's that has this name
     try:
         with open(tmp, "wb") as f:
             writer.write(f)

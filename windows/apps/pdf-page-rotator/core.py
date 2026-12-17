@@ -26,6 +26,7 @@ def choose(pages: str, total: int) -> list[int]:
 def rotate(src: Path, out: Path, pages: str, angle: int) -> tuple[int, int, list[int]]:
     """Returns (pages rotated, total pages, chosen indexes)."""
     from pypdf import PdfWriter
+    from pypdf.generic import NameObject, NumberObject
 
     if angle not in ANGLES.values():
         fail("Choose how far to rotate.")
@@ -34,12 +35,23 @@ def rotate(src: Path, out: Path, pages: str, angle: int) -> tuple[int, int, list
     w = PdfWriter(clone_from=r)  # keeps bookmarks, links and form fields
     for i in chosen:
         page = w.pages[i]
-        if angle == 0:
-            page.rotation = 0
-        else:
-            page.rotate(angle)  # adds to any rotation the page already has
+        # Adds to any rotation the page already has, kept as 0, 90, 180 or 270 (some PDFs store 450 or -90).
+        page[NameObject("/Rotate")] = NumberObject(0 if angle == 0 else (current(page) + angle) % 360)
     save(w, out)
     return len(chosen), len(r.pages), chosen
+
+
+def current(page) -> int:
+    """The page's existing turn as 0, 90, 180 or 270. A damaged value (45, 'x') counts as the nearest quarter turn
+    or upright, so one odd page cannot stop the whole file."""
+    try:
+        value = page.get("/Rotate", 0)
+        value = float((value.get_object() if hasattr(value, "get_object") else value) or 0)
+    except (TypeError, ValueError):
+        return 0
+    if value != value or abs(value) > 1e6:  # NaN or absurd
+        return 0
+    return int(round(value / 90)) * 90 % 360
 
 
 def describe(idx: list[int]) -> str:

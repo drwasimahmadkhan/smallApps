@@ -1,0 +1,179 @@
+{
+ "android/kids-abc": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked A to E by hand: 5 letters, vowels A and E, C row 'see, /k/ as in cat (also /s/ as in city), Cat'. All 26 letters in order with British names (zed); every picture word starts with its letter except X (box), which is why X is left out of the starts-with game. Next/before games checked over 30 rounds: the answer is always two letters on and inside the chosen range. Scoring: c for C right (case ignored), G for small g wrong in the capital/small game. Honest limit: the phone does not speak; the note says a grown-up says the names and sounds aloud. Questions come from a seeded Random keyed on the round number, so they do not change while typing.",
+  "fixed": [
+   "Re-checked after an interrupted run: no bugs found; tests pass"
+  ],
+  "drop": false
+ },
+ "android/spelling-bee": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Levenshtein checked on the textbook pair kitten/sitting = 3, receive/recieve = 2 (two letters swapped is two edits), dog/dgo = 2 with first mistake at letter 2, ship/shi = 1 at letter 4. Own list 'cat, dog | sentence, sun, CAT' keeps 3 words (repeat dropped); 1 right of 2 spelt = 50%. Three built-in lists of 20 British-spelling words with sentences (neighbor also accepted); sentence facts checked (February shortest month, Astola island near Pasni). Limit: no text-to-speech, so a reader says the words; the Show the words box lets the reader see them, and right spellings stay hidden until spelt.",
+  "fixed": [
+   "Re-checked after an interrupted run: no bugs found; tests pass"
+  ],
+  "drop": false
+ },
+ "android/learn-arabic-letters": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against standard tajweed/Arabic grammar references: 28 letters in hija'i order; 14 sun letters ت ث د ذ ر ز س ش ص ض ط ظ ل ن; 6 non-joiners ا د ذ ر ز و; 7 isti'la (full-mouth) letters خ ص ض غ ط ق ظ. Forms checked: ب بـ ـبـ ـب and د د ـد ـد; vowels بَ ba بِ bi بُ bu. Non-joiner group = 4 sun, 2 moon (ا and و are moon) worked by hand. Quiz accepts Arabic names, Urdu names (se, zal, choti he) and the Urdu-keyboard letter ک for ك. The note states the source (MSA and Qur'an recitation), that Noorani Qaida puts و before ه, and that ha/ta spellings fit two letters. Limit: no audio.",
+  "fixed": [
+   "Re-checked after an interrupted run: no bugs found; tests pass"
+  ],
+  "drop": false
+ },
+ "android/science-facts": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Fact of the day for 2026-12-16: epoch day 20,803 (56 years with 14 leap days = 20,454, plus 349) mod 67 = 33, the fifth Earth fact (seasons and tilt); Animals only: 20,803 mod 10 = 3, the Indus river dolphin. Searched 'pakistan': 6 facts. Each of the 67 facts re-checked against its named source (NASA, USGS/NOAA, anatomy texts, Nobel records), e.g. Everest 8,848.86 m and K2 8,611 m, Saturn 0.69 g/cm3, 206 bones, Abdus Salam 1979 with Glashow and Weinberg. Limit: fixed list of 67, repeating after 67 days.",
+  "fixed": [
+   "Lightning temperature said 27,000 °C beside 50,000 °F; 50,000 °F is about 27,760 °C, so it now says about 28,000 °C"
+  ],
+  "drop": false
+ },
+ "android/quotes-collection": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Default list of 5: 2 favourites, Benjamin Franklin most quoted (2), tags work 3, learning 2, family 1, time 1. Shortest-first order worked by counting characters: 26 (Bacon), 31, 31, 35, 45 (Einstein) -> lines 5, 3, 4, 1, 2. Quote of the day for epoch day 20,803 (odd) from the 2 favourites is the second. Repeat finder treats 'Patience pays.' and 'Patience, pays!' as the same. Default attributions checked (Poor Richard's Almanack 1737 and 1748, Einstein 1929, Bacon 1597). Limit: the list lives in one text box on the phone; the note says to back it up with Copy result.",
+  "fixed": [
+   "Test comment gave the Einstein quote as 46 characters; it is 45 (order unchanged)"
+  ],
+  "drop": false
+ },
+ "android/daily-affirmations": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Default day 2026-12-16 with 3 a day: 20,803 x 3 = 62,409, mod 56 = 25, so Calm line 4, then Gratitude and Family line 4, at 08:00, 15:00 and 22:00. Tomorrow: 62,412 mod 56 = 28, Self-worth line 5. 4 a day from 08:00 to 22:00 = 840 min / 3 = 280 min apart. Times must be later than the start and at least 15 minutes apart; own list de-duplicated. Limit: no notifications, so the note says to set phone alarms at the times shown; includes a gentle note that affirmations are not treatment.",
+  "fixed": [
+   "Reminder spacing was shown as decimal hours and the test expected 1.6 hours for a 280-minute gap (really 4.67 h); now shown as '4 h 40 min' and the test was corrected"
+  ],
+  "drop": false
+ },
+ "android/kindness-challenge": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Start 2026-12-01, today 2026-12-16 = day 16 of 30. Start epoch day 20,788 + 15 = 20,803, mod 32 = 3: the first Online idea. Marks YYYNYYYYYYYYYYY: 14 of 15 = 93%, current streak 11 (days 5 to 15), best 11. Missing days before today reset the streak and are counted; before the start it shows the countdown and day 1's act; after the end it shows Finished and the unmarked days. 32 free acts, written for the app, suited to Pakistan (water for riders, not bargaining with poor vendors, checking rumours before forwarding).",
+  "fixed": [
+   "Re-checked after an interrupted run: no bugs found; tests pass"
+  ],
+  "drop": false
+ },
+ "android/daily-quote-widget": {
+  "useful": 6,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "2026-12-16: 20,803 = 23 x 904 + 11, so the 12th built-in quote (Mandela, Long Walk to Freedom); next day Steve Jobs. Qur'an only: 20,803 mod 4 = 3 -> 20:114. Each quote checked for wording and source (FDR 1933, JFK 1961, Newton to Hooke 1676, Churchill Harrow 1941, King Strength to Love 1963); Qur'an verses in the Sahih International wording, named in the app. Honest limit: Android home-screen widgets are not possible in this framework, so the app shows the day's quote and a ready-to-share line instead; the note says so.",
+  "fixed": [
+   "Re-checked after an interrupted run: no bugs found; tests pass"
+  ],
+  "drop": false
+ },
+ "android/study-pomodoro": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Classic 25/5/15 with a long break after every 4, 8 sessions from 16:00, worked by hand: 16:00-16:25, 16:30, 17:00, 17:30-17:55, long break to 18:10, 18:10, 18:40, 19:10, 19:40-20:05; 6 short + 1 long = 45 min; 3 h 20 min focus. Finish by 20:00 fits 7 (the 8th would end 20:05). Past midnight: 50/10/20 from 23:00 ends 01:50 (next day). Own times 40/5/20, long after every 2: ends 19:10. Subjects take turns; Sessions finished so far shows the next one. Honest limit: no live countdown or alarm in this framework, so it is a session planner and the note says to set the phone timer at the times shown. Caps: 30 sessions, 16-hour day.",
+  "fixed": [
+   "Built new after an interrupted run; added a finish-by mode that fits only whole sessions, and next-day labels after midnight"
+  ],
+  "drop": false
+ },
+ "android/stopwatch-and-lap-timer": {
+  "useful": 6,
+  "complete": 7,
+  "correct": 9,
+  "edges": 9,
+  "note": "Four 400 m laps 1:25.30, 1:22.10, 1:23.80, 1:21.40 by hand: total 332.60 s = 5:32.60, average 83.15 s, fastest lap 4, slowest lap 1 (3.90 s slower), lap 1 is +2.15 s on the average, pace = lap x 2.5 so the average 207.875 s/km shows 3:27.88 (half up), speed 0.4 km / 83.15 s = 17.32 km/h. Entering the running splits 1:25.30, 2:47.40, 4:11.20, 5:32.60 gives the same laps. CSV and plain-text export via Copy result. Refuses 1:5, 1:75, commas as decimals, over 24 h, zero laps and splits that do not grow. Honest limit: the framework has no live timer, so laps are timed with the phone's Clock app and entered here for analysis and export; the note says so.",
+  "fixed": [
+   "Review test caught average speed computed from the total time over one lap's distance (4.33 km/h); now uses the average lap (17.32 km/h)",
+   "All laps equal no longer names the same lap as both fastest and slowest"
+  ],
+  "drop": false
+ },
+ "android/hajj-and-umrah-guide": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Umrah: 7 steps (ihram, intention and Talbiyah, entering, 7-round Tawaf from the Black Stone with the Ka'bah on the left, two rak'ahs and Zamzam, Sa'i starting at Safa and ending at Marwah, shaving or a fingertip's length for women). Hajj Tamattu' adds 8-13 Dhul Hijjah: Mina, Arafah from midday to sunset, Muzdalifah, Jamrat al-Aqabah, sacrifice, shaving, Tawaf al-Ifadah and Sa'i, the three Jamarat in order small, middle, big, farewell Tawaf. Pebbles by hand: 7 + 21 + 21 = 49, or 70 when staying for the 13th. With 8 Dhul Hijjah = 2027-05-14 (a Friday), Arafah shows Saturday 15 May. Talbiyah wording from Sahih al-Bukhari 1549, 'Hajj is Arafah' from at-Tirmidhi 889. Essential rites marked only where all four schools agree (ihram, Tawaf, Arafah, Ifadah); Hanafi differences noted (Sa'i wajib, order on the 10th, Ifadah by the 12th, leaving Mina, joining prayers at Arafah). Limits: Ifrad and Qiran are not covered, and the app says it is a reminder, not a fatwa.",
+  "fixed": [
+   "Built new after an interrupted run; reworded 'pillars' to essential rites agreed by all four schools after checking that Sa'i and shaving are pillars only in some schools",
+   "Arafah prayers no longer say Zuhr and Asr are always joined (the Hanafi school differs)"
+  ],
+  "drop": false
+ },
+ "android/calorie-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Defaults by hand: breakfast 300 + 2 x 78 + 90 = 546, lunch 2 x 120 + 230 + 40 = 510, dinner 250 + 420 = 670, snacks 95 + 4 x 35 = 235, total 1,961 of 2,000 = 98%, 39 left; breakfast share 546 / 1,961 = 28%. Goal 1,500 -> 461 over, 131%. Biggest item karahi 420 (beats paratha 300, rice 250, 2 roti 240). Empty day shows 0 and dashes, no division by zero. Limits: calories are what the user types (no food database), one day at a time.",
+  "fixed": [
+   "Error messages said only 'line 2' though there are four meal boxes; they now name the meal, like 'the calories in Dinner, line 2'",
+   "Added a 100-line cap per meal and a Biggest item line",
+   "Tests now check the exact messages and that a decimal comma (1,5) is refused"
+  ],
+  "drop": false
+ },
+ "android/calories-burned-estimator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "kcal = MET x kg x hours. Brisk walk 4.3 x 70 kg x 0.5 h = 150.5 -> 151 kcal, 301 an hour; running 10 km/h 9.8 x 80 x 0.75 = 588, above resting 8.8 x 80 x 0.75 = 528; 100 kcal takes 100 / (9.8 x 80 / 60) = 7.65 -> 8 min. MET values re-checked against the 2011 Compendium (walking 3.5 mph 4.3, running 5 mph 8.3, cricket 4.8, badminton social 5.5, hatha yoga 2.5, rope skipping moderate 11.8). Limit: an average-adult estimate; the note says real burn varies.",
+  "fixed": [
+   "'Climbing stairs' at 8.8 MET is the Compendium's fast pace; relabelled 'Climbing stairs, fast'",
+   "'Dancing' at 5.0 MET matched no general dancing entry; now 'Dancing, general (folk, disco)' at the Compendium's 7.8",
+   "Minutes capped at 600 instead of 1,440",
+   "Added a time-to-burn-100-kcal line and tests for it and for unreadable weight"
+  ],
+  "drop": false
+ },
+ "android/car-maintenance-log": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "On 2026-12-16 at 52,900 km and 1,500 km a month: engine oil 48,200 + 5,000 - 52,900 = 300 km left = 300 / 1,500 x 30.44 = 6 days -> 22 Dec, due soon (within 500 km); air filter 2,900 km over -> 59 days back = 18 Oct, overdue; brake pads 2,100 km -> 43 days -> 28 Jan 2027; tuning 7,100 km -> 144 days but the 12-month limit (5 Apr 2027) comes first; battery last 20 Nov 2024 + 24 months is past, overdue. Insurance due 10 Jan 2027 is 25 days away: due soon. Limit: no cost log; reminders show when you open the app.",
+  "fixed": [
+   "A last-done date after today was accepted silently; now refused with a message",
+   "A tiny km-a-month (like 0.001) could push the due date past the calendar's limit and crash; now at least 10 km a month",
+   "Reminder distance capped at 100,000 km",
+   "The note now says Due soon also means within 30 days"
+  ],
+  "drop": false
+ },
+ "android/cash-counter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Defaults by hand: 2 x 5,000 + 7 x 1,000 + 13 x 100 = 18,300 in 22 notes; expected 18,400 -> Rs 100 short; one Rs 75 note added -> Rs 75 extra. Words in Pakistani grouping: 1,23,45,678 = one crore twenty-three lakh forty-five thousand six hundred seventy-eight; 18,300 = Rupees eighteen thousand three hundred only. Denominations are the current Pakistani notes and coins including the Rs 75 commemorative note; negatives, fractions and text are refused; all empty gives Rs 0.",
+  "fixed": [
+   "Added the total in words (lakh and crore), as written on cheques and deposit slips",
+   "Denomination labels and table now show Rs 1,000 and Rs 5,000 with commas",
+   "Added a note that Rs 10 notes and coins share one box"
+  ],
+  "drop": false
+ }
+}

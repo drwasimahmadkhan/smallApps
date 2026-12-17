@@ -9,9 +9,11 @@ def compute(v: dict) -> Result:
     start = int(number(v["start"], "Start at", integer=True, minimum=0, maximum=100000))
     size = number(v["size"], "Text size", minimum=6, maximum=48)
     out = output_file(v["out"], src.with_name(f"{src.stem} numbered.pdf"), ".pdf")
-    n = core.number_pages(src, out, v["format"], v["position"], start, size, bool(v["skip_first"]),
-                          v["pages"], v["prefix"].strip())
-    return Result(items=[("Pages numbered", str(n)), ("Saved as", str(out))])
+    n, first, last = core.number_pages(src, out, v["format"], v["position"], start, size, bool(v["skip_first"]),
+                                       v["pages"], v["prefix"].strip())
+    return Result(items=[("Pages numbered", str(n)), ("Saved as", str(out)), ("First number", first),
+                         ("Last number", last)],
+                  note="The original PDF is not changed. Numbers count only the pages chosen, in page order.")
 
 
 SPEC = {

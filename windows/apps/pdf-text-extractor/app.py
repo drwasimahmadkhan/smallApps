@@ -13,10 +13,14 @@ def compute(v: dict) -> Result:
     rows = core.extract(paths, out_dir, bool(v["markers"]), v.get("password") or None, bool(v.get("layout")))
     done = [r for r in rows if r[1] is not None]
     empty = sum(r[3] for r in done)
+    broken = sum(len(r[6]) for r in done)
     notes = []
     if empty:
         notes.append(f"{empty} page(s) had no text. They are probably scanned images; "
                      "text can only be read from them with OCR.")
+    if broken:
+        notes.append(f"The text of {broken} page(s) could not be read (damaged page or unusual font); "
+                     "those pages are left empty in the .txt file.")
     skipped = len(rows) - len(done)
     if skipped:
         notes.append(f"{skipped} file(s) could not be read (see the table).")
@@ -24,7 +28,7 @@ def compute(v: dict) -> Result:
     return Result(items=[("Files", f"{len(done)} of {len(rows)}"), ("Pages", str(sum(r[2] for r in done))),
                          ("Words", f"{sum(r[4] for r in done):,}")],
                   columns=["PDF", "Text file", "Pages", "Pages without text"],
-                  rows=[[s.name, str(t) if t else f"Skipped: {why}", n, e] for s, t, n, e, _, why in rows],
+                  rows=[[s.name, str(t) if t else f"Skipped: {why}", n, e] for s, t, n, e, _, why, _ in rows],
                   text=preview, note=" ".join(notes))
 
 

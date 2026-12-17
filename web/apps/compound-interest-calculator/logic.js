@@ -33,13 +33,13 @@
       { id: 'freq', label: 'Compounding', type: 'select', value: '12', options: Object.keys(FREQ).map(k => ({ value: k, label: FREQ[k] })) }
     ],
     compute(v) {
-      const P = L.num(v.principal, 'Starting amount', { min: 0 });
-      const D = L.num(v.deposit || 0, 'Monthly deposit', { min: 0 });
+      const P = L.num(v.principal, 'Starting amount', { min: 0, max: 1e13 });
+      const D = L.num(v.deposit === undefined || v.deposit === null || String(v.deposit).trim() === '' ? '0' : v.deposit, 'Monthly deposit', { min: 0, max: 1e12 });
       const r = L.num(v.rate, 'Interest rate', { min: 0, max: 100 });
       const y = L.num(v.years, 'Years', { positive: true, max: 100 });
       if (Math.round(y * 12) < 1) L.fail('Years must cover at least one month (0.1 years or more).');
+      L.choice(FREQ, String(v.freq), 'compounding frequency');
       const n = Number(v.freq);
-      if (!FREQ[n]) L.fail('Choose a compounding frequency.');
       if (P === 0 && D === 0) L.fail('Enter a starting amount or a monthly deposit.');
       const res = grow(P, r, y, n, D);
       return {
@@ -49,7 +49,7 @@
           { label: 'Interest earned', value: L.fmt(res.interest) },
           { label: 'Effective annual rate', value: L.pct(effectiveRate(r, n), 3) }
         ],
-        note: 'Deposits are added at the end of each month.',
+        note: 'Deposits are added at the end of each month. With yearly, half-yearly, quarterly or daily compounding, monthly deposits earn the equivalent monthly rate, so a deposit made part way through a period still earns its share of interest. Tax and Zakat deductions are not included.',
         table: { caption: 'Growth by year', columns: ['Year', 'Deposited', 'Balance'], rows: res.yearly.map(x => [x.year, L.fmt(x.deposits), L.fmt(x.balance)]) }
       };
     }

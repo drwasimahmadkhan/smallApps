@@ -434,6 +434,22 @@ def test_pdf_save_failures_remove_partial_file(tmp_path):
     assert list(tmp_path.iterdir()) == []
 
 
+def test_pdf_save_never_replaces_a_users_part_file(tmp_path):
+    from smallapps_win.pdf import save
+
+    keep = tmp_path / "report.pdf.part"
+    keep.write_bytes(b"the user's own file")
+
+    class Writer:
+        def write(self, f):
+            f.write(b"%PDF-1.4 done")
+
+    out = save(Writer(), tmp_path / "report.pdf")
+    assert out.read_bytes() == b"%PDF-1.4 done"
+    assert keep.read_bytes() == b"the user's own file"
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["report.pdf", "report.pdf.part"]
+
+
 # ---------- output names ----------
 
 def test_output_file_keeps_allowed_extensions(tmp_path):
