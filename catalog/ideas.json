@@ -1,22 +1,22 @@
 {
  "summary": {
   "total": 1000,
-  "built": 929,
+  "built": 954,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 437
+    "built": 442
    },
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 261
+    "built": 276
    },
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 231
+    "built": 236
    }
   }
  },
@@ -3868,7 +3868,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Draw a signature and save PNG",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/signature-pad"
   },
   {
@@ -3878,7 +3878,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Simple sketching canvas",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/drawing-pad"
   },
   {
@@ -3888,7 +3888,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Make pixel art and export PNG",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/pixel-art-editor"
   },
   {
@@ -3958,7 +3958,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Rasterize SVG at any size",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/svg-to-png-converter"
   },
   {
@@ -4508,7 +4508,7 @@
    "platform": "web",
    "category": "Security & Privacy",
    "tagline": "Read QR codes from images safely",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/qr-code-reader"
   },
   {
@@ -4838,7 +4838,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Encrypt a folder into a password archive",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/folder-lock-password"
   },
   {
@@ -4898,7 +4898,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Overwrite files before deleting",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/file-shredder"
   },
   {
@@ -5828,7 +5828,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Download and upload speed",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/network-speed-test"
   },
   {
@@ -6108,7 +6108,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "CPU temperature display",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/temperature-monitor"
   },
   {
@@ -6478,7 +6478,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Desktop sticky notes that persist",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/sticky-notes"
   },
   {
@@ -6538,7 +6538,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Remind to stand and stretch",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/break-reminder"
   },
   {
@@ -6598,7 +6598,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Several time zones at once",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/world-clock-desktop"
   },
   {
@@ -6608,7 +6608,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Countdown to an event on the desktop",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/countdown-widget"
   },
   {
@@ -6618,7 +6618,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Alarms with snooze",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/alarm-clock"
   },
   {
@@ -6658,7 +6658,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Agenda timer for meetings",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/meeting-timer"
   },
   {
@@ -6668,7 +6668,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Speaker timer with warnings",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/presentation-timer"
   },
   {
@@ -6868,7 +6868,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Overwrite files before delete",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/secure-file-shredder"
   },
   {
@@ -6878,7 +6878,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Clear history from installed browsers",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/browser-history-cleaner"
   },
   {
@@ -6888,7 +6888,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Clear recent documents and temp data",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/privacy-cleaner"
   },
   {
@@ -6938,7 +6938,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Flag suspicious startup entries",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/startup-malware-checker"
   },
   {
@@ -8578,7 +8578,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Torch with strobe and SOS",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/flashlight-with-sos"
   },
   {
@@ -8638,7 +8638,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Measure noise level in dB",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/sound-meter"
   },
   {
@@ -8828,7 +8828,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Send Morse with the flash",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/morse-flashlight"
   },
   {
@@ -8838,7 +8838,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Speed with GPS",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/speedometer-gps"
   },
   {
@@ -8878,7 +8878,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Tune with the microphone",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/guitar-tuner"
   },
   {

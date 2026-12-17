@@ -43,3 +43,11 @@ test('bad input is refused with a friendly message', () => {
   assert.throws(() => run({ items: [{ value: '1e5', weight: '1' }] }), /valid number/);
   assert.throws(() => run({ kind: 'median' }), /simple or weighted/);
 });
+
+test('grouped amounts: thousands and lakh commas are read whole, stray commas are refused', () => {
+  // (1,25,000 + 75,000) / 2 = 1,00,000
+  const r = spec.compute({ items: [{ value: '1,25,000' }, { value: '75,000' }], kind: 'simple', target: '' });
+  assert.equal(r.items[0].value, '100,000');
+  assert.equal(r.items[2].value, '200,000');
+  assert.throws(() => spec.compute({ items: [{ value: '8,4' }], kind: 'simple', target: '' }), /Commas in Row 1 value may only group thousands/);
+});

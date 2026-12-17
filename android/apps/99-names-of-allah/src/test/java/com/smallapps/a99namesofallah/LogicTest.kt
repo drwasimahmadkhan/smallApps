@@ -41,10 +41,15 @@ class LogicTest {
         assertEquals("No name matches. Try another spelling, like Raheem or Rahim.", run(mapOf("search" to "zzz")).items[0].second)
         assertEquals("All 99 learned. MashaAllah!", run(mapOf("learned" to "99")).items[3].second)
         assertEquals(99, run().rows.size)
+        assertTrue(run().note.contains("al-Tirmidhi (Jami' at-Tirmidhi, hadith 3507)"))
+        // Searching by number 99 gives the last name; "Malik" finds Al-Malik (3) and Malik-ul-Mulk (84).
+        assertEquals("As-Sabur", search("99").single().name)
+        assertEquals(listOf(3, 84), search("Malik").map { it.no })
     }
 
     @Test fun bad() {
         assertThrows(InputError::class.java) { search("100") }
+        assertThrows(InputError::class.java) { search("0") }
         assertThrows(InputError::class.java) { search("---") }
         assertThrows(InputError::class.java) { run(mapOf("from" to "50", "to" to "10")) }
         assertThrows(InputError::class.java) { run(mapOf("learned" to "-1")) }

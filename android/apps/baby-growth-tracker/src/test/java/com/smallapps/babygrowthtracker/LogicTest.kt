@@ -37,6 +37,8 @@ class LogicTest {
         assertEquals(listOf("2026-12-01", "26 weeks (6.0 months)", "7.3", "50", "0.00", "65.7", "49", "-0.02"), o.rows[3])
         assertEquals("7.3 kg at 26 weeks (6.0 months): percentile 50, normal range", o.items[0].second)
         assertEquals("16 g a day", o.items[2].second); assertEquals("7.30 kg", o.items[3].second)
+        assertEquals("WHO median weight at the latest visit's age", o.items[3].first)
+        assertTrue(o.note.startsWith("WHO Child Growth Standards (2006)"))
     }
 
     @Test fun correctedAgeAndFlags() {
@@ -54,6 +56,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { run(mapOf("visits" to "2026-05-01, 3")) } // before birth
         assertThrows(InputError::class.java) { run(mapOf("early" to "4", "visits" to "2026-06-15, 3")) } // before the due date
         assertThrows(InputError::class.java) { run(mapOf("visits" to "2026-07-01, 4\n2026-07-01, 4.1")) }
+        // Grams written with a grouping comma are read as one number and refused with a hint, not split into 3 and 200.
+        val g = assertThrows(InputError::class.java) { run(mapOf("visits" to "2026-06-01, 3,200, 49")) }
+        assertEquals("Line 1: write the weight in kg, like 3.2 for 3,200 grams.", g.message)
         val e = assertThrows(InputError::class.java) { run(mapOf("visits" to "2026-07-01, four")) }
         assertEquals("Enter a valid number for Weight on line 1.", e.message)
     }

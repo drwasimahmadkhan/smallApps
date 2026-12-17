@@ -47,3 +47,12 @@ test('refuses bad input with a friendly message', () => {
   assert.throws(() => app.spec.compute({ ...base, method: 'HEAD', bodyType: 'text', body: 'x' }), /HEAD request cannot have a body/);
   assert.throws(() => app.spec.compute({ ...base, token: 't', headers: 'Authorization: Basic x' }), /Keep one/);
 });
+
+test('PowerShell curly quotes are doubled; form field names are encoded so name@x never reads a file', () => {
+  const p = app.spec.compute({ ...base, method: 'POST', bodyType: 'text', body: 'Ali\u2019s order', shell: 'ps' });
+  assert.match(p.text, /--data-raw 'Ali\u2019\u2019s order'$/);
+  const f = app.spec.compute({ ...base, method: 'POST', bodyType: 'form', body: 'e-mail@work=ali@x.pk\nfull name=Ali' });
+  assert.match(f.text, /--data-urlencode 'e-mail%40work=ali@x\.pk'/);
+  assert.match(f.text, /--data-urlencode 'full%20name=Ali'$/);
+  assert.equal(app.spec.inputs.find(i => i.id === 'token').noSave, true);
+});

@@ -4,6 +4,7 @@ import com.smallapps.common.AppSpec
 import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 val LEVELS = listOf("mild", "moderate", "severe", "anaphylaxis")
@@ -13,11 +14,12 @@ data class Allergy(val what: String, val level: Int, val reaction: String)
 /** Lines like "Penicillin, severe, swelling and rash": allergen, mild/moderate/severe/anaphylaxis, reaction. */
 fun parseAllergies(text: String?): List<Allergy> =
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, limit = 3)
         if (p.size < 2 || p[0].isEmpty()) fail("Allergy line ${i + 1}: write allergen, severity, reaction, like \"Penicillin, severe, rash\".")
         val lv = LEVELS.indexOf(p[1].lowercase().let { if (it == "anaphylactic" || it == "life-threatening") "anaphylaxis" else it })
         if (lv < 0) fail("Allergy line ${i + 1}: severity must be mild, moderate, severe or anaphylaxis.")
-        Allergy(p[0], lv, p.drop(2).joinToString(", "))
+        if (p[0].length > 60) fail("Allergy line ${i + 1}: keep the allergen under 60 characters.")
+        Allergy(p[0], lv, p.getOrElse(2) { "" })
     }.sortedByDescending { it.level }
 
 /** Pakistani numbers: mobiles 03XX-XXXXXXX, landlines with area code, or +country code. Returns a tidy form. */
@@ -28,7 +30,8 @@ fun parsePhone(s: String, label: String): String {
     return when {
         d.startsWith("+92") || d.startsWith("0092") -> {
             val rest = d.removePrefix("+92").removePrefix("0092")
-            if (rest.length !in 9..10) fail("$label: a +92 number has 9 or 10 digits after +92.")
+            if (rest.length !in 9..10 || rest.startsWith("0")) fail("$label: a +92 number has 9 or 10 digits after +92, without the first 0, like +92 300 1234567.")
+            if (rest.startsWith("3") && rest.length != 10) fail("$label: a mobile number has 10 digits after +92, like +92 300 1234567.")
             if (rest.startsWith("3") && rest.length == 10) "+92 ${rest.substring(0, 3)} ${rest.substring(3)}" else "+92 $rest"
         }
         d.startsWith("+") -> if (d.length in 9..16) d else fail("$label: that international number looks too short or too long.")

@@ -53,7 +53,7 @@
       const rows = [['Room floor', L.fmt(r.base, 0)]];
       if (r.height) rows.push([`Ceiling ${ht > 10 ? 'above' : 'below'} 10 ft`, L.fmt(r.height, 0)]);
       if (r.sun) rows.push(['Sun and roof', L.fmt(r.sun, 0)]);
-      if (r.extraPeople) rows.push([`${people - 2} extra people`, L.fmt(r.extraPeople, 0)]);
+      if (r.extraPeople) rows.push([`${people - 2} extra ${people - 2 === 1 ? 'person' : 'people'}`, L.fmt(r.extraPeople, 0)]);
       if (r.cook) rows.push(['Kitchen', L.fmt(r.cook, 0)]);
       rows.push(['Total', L.fmt(r.total, 0)]);
       return {

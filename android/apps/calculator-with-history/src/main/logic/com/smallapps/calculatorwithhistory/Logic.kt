@@ -150,7 +150,9 @@ fun buildSpec() = AppSpec(
     val dec = Num.parseInt(v["decimals"], "Decimal places", min = 0, max = 10)
     val steps = runTape(v["tape"], mem)
     fun f(x: Double): String {
-        val s = Num.fmtSmart(Num.round(x, dec), dec).let { if (it == "-0") "0" else it }
+        // With 0 decimals Num.fmt is used: Num.fmtSmart(n, 0) drops real zeros from whole numbers of 1e15 and more ("1,000,000,000,000,").
+        val r = Num.round(x, dec)
+        val s = (if (dec == 0) Num.fmt(r, 0) else Num.fmtSmart(r, dec)).let { if (it == "-0") "0" else it }
         return if (v["commas"] == "false") s.replace(",", "") else s
     }
     val chains = steps.count { it.fresh }

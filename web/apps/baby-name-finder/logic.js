@@ -50,7 +50,7 @@ Irfan||b|Arabic|knowledge, wisdom; gratitude
 Isa||b|Arabic|the Prophet Jesus
 Ismail|Ishmael|b|Hebrew|God hears
 Jahangir||b|Persian|conqueror of the world
-Joseph|Yusuf|b|Hebrew|God will increase
+Joseph||b|Hebrew|God will increase
 Junaid||b|Arabic|young soldier, warrior
 Kaan||b|Turkish|ruler, king
 Kamran||b|Persian|successful, fortunate
@@ -86,7 +86,7 @@ Tariq|Tarik|b|Arabic|the morning star; one who knocks at night
 Umar|Omar|b|Arabic|life, long-lived
 Usman|Uthman,Osman|b|Arabic|young bustard (a bird); the third caliph
 Yasir|Yasser|b|Arabic|easy; well-off
-Yusuf|Yousaf,Yousuf|b|Arabic|the Prophet Joseph
+Yusuf|Yousaf,Yousuf|b|Hebrew|God will increase; the Prophet Joseph
 Zaid|Zayd|b|Arabic|growth, abundance
 Zain|Zayn|b|Arabic|beauty, grace
 Zakariya|Zakaria|b|Hebrew|God has remembered

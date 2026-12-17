@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
-from smallapps_win.spec import InputError, fail
+from smallapps_win.spec import InputError, fail, number
 
 ALGOS = {"SHA1": hashlib.sha1, "SHA256": hashlib.sha256, "SHA512": hashlib.sha512}
 DIGITS = ["6", "7", "8"]
@@ -68,10 +68,8 @@ def b32clean(key: bytes) -> str:
 
 
 def check_settings(digits, period, algorithm) -> tuple[int, int, str]:
-    try:
-        d, p = int(str(digits).strip()), int(str(period).strip())
-    except ValueError:
-        fail("Digits and seconds per code must be whole numbers.")
+    d = number(digits, "Digits", integer=True)
+    p = number(period, "Seconds per code", integer=True)
     if d not in (6, 7, 8):
         fail("Codes have 6, 7 or 8 digits.")
     if not 10 <= p <= 300:
@@ -148,9 +146,15 @@ def from_migration(uri: str) -> list[Account]:
         for num, val in payload:
             if num != 1:
                 continue
+            if not isinstance(val, bytes):
+                raise ValueError("account is not a message")
             f = {}
             for n, v in _fields(val):
                 f[n] = v
+            # secret, name and issuer are bytes; algorithm, digits and type are numbers: anything else is damage
+            if any(not isinstance(f.get(n, b""), bytes) for n in (1, 2, 3)) \
+                    or any(not isinstance(f.get(n, 0), int) for n in (4, 5, 6)):
+                raise ValueError("wrong field type")
             if f.get(6, 2) == 1:
                 fail("A Google Authenticator account in the export is counter-based (HOTP); only time-based codes are made.")
             name = bytes(f.get(2, b"")).decode("utf-8", "replace")
@@ -206,6 +210,9 @@ def read_qr(path: Path) -> str:
             if im.mode in ("I;16", "I;16B", "I;16L", "I", "F"):
                 from smallapps_win.images import to_8bit
                 im = to_8bit(im)
+            if "A" in im.getbands() or (im.mode == "P" and "transparency" in im.info):
+                from smallapps_win.images import flatten
+                im = flatten(im)  # a transparent screenshot: see-through parts become white, not black
             gray = np.array(im.convert("L"))
     except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError) as e:
         fail(f"{path.name} could not be opened as a picture ({e.__class__.__name__}).")
@@ -218,6 +225,16 @@ def read_qr(path: Path) -> str:
         if text:
             return text
     fail(f"No QR code could be read in {path.name}. Crop the picture closer to the QR code, or type the setup key.")
+
+
+def qr_account_text(text: str, name: str) -> str:
+    """The QR's text when it is a 2FA setup code (an otpauth link, an export, or a bare setup key)."""
+    t = (text or "").strip()
+    if t.lower().startswith(("otpauth://", "otpauth-migration://")) or re.fullmatch(r"[A-Za-z2-7=\s]{16,}", t):
+        return t
+    shown = t if len(t) <= 60 else t[:57] + "..."
+    fail(f"The QR code in {name} is not a 2FA setup code (it holds \"{shown}\"). Use the QR code the site shows "
+         "when you turn on two-step sign-in, or type its setup key.")
 
 
 # ---------- time ----------

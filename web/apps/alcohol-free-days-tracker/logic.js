@@ -19,11 +19,12 @@
     L.lines(text).forEach((raw, i) => {
       const line = raw.trim();
       if (!line || line.startsWith('#')) return;
-      const m = /^(\S+)(?:\s+(.+))?$/.exec(line);
+      // The date, then an optional drink count after a space, tab or comma ("2026-12-05, 3").
+      const m = /^([^\s,]*)(?:\s*[,\t]\s*|\s+)?(.*)$/.exec(line);
       const dt = L.parseDate(m[1], `the date on line ${i + 1}`, { minYear: 1900, maxYear: 2200 });
       if (dt < start) L.fail(`Line ${i + 1} (${m[1]}) is before the day you started tracking (${L.formatDate(start)}).`);
       if (dt > today) L.fail(`Line ${i + 1} (${m[1]}) is after today (${L.formatDate(today)}).`);
-      const drinks = m[2] === undefined ? null : L.num(m[2].trim(), `the drinks on line ${i + 1}`, { min: 0, max: 100 });
+      const drinks = m[2].trim() === '' ? null : L.num(m[2].trim(), `the drinks on line ${i + 1}`, { min: 0, max: 100 });
       const key = L.formatDate(dt);
       if (drinks === 0) L.fail(`Line ${i + 1}: a day with 0 drinks is alcohol-free; just leave it out.`);
       if (map.has(key)) L.fail(`${key} is listed twice; put that day's total drinks on one line.`);

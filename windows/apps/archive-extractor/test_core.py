@@ -164,3 +164,34 @@ def test_same_name_zips_into_one_folder_preview_matches(tmp_path):
     app.compute(base(folder=str(tmp_path), subfolders=True, dest=str(out), extract=True))
     assert (out / "scan" / "page.txt").read_text() == "feb"
     assert (out / "scan (2)" / "page.txt").read_text() == "jan"
+
+
+def test_folder_search_skips_links_and_one_failed_folder_does_not_stop_the_batch(tmp_path, monkeypatch):
+    src = tmp_path / "downloads"
+    (src / "sub").mkdir(parents=True)
+    make_zip(src / "a.zip", {"a.txt": "A"})
+    make_zip(src / "sub" / "b.zip", {"b.txt": "B"})
+    outside = tmp_path / "elsewhere"
+    outside.mkdir()
+    make_zip(outside / "c.zip", {"c.txt": "C"})
+    try:
+        os.symlink(outside, src / "linked folder", target_is_directory=True)
+        os.symlink(outside / "c.zip", src / "linked.zip")
+    except (OSError, NotImplementedError):
+        pytest.skip("this system cannot make symlinks")
+    r = app.compute(base(folder=str(src), subfolders=True))
+    assert [Path(row[0]).name for row in r.rows] == ["a.zip", "b.zip"]   # c.zip only reachable through links
+    assert "2 link(s) or junction(s) were not followed" in r.note
+    real_mkdir = Path.mkdir
+
+    def refuse(self, *a, **kw):
+        if self.name == "a":
+            raise PermissionError(13, "Access is denied")
+        return real_mkdir(self, *a, **kw)
+
+    monkeypatch.setattr(Path, "mkdir", refuse)
+    r = app.compute(base(folder=str(src), subfolders=True, extract=True))
+    assert r.rows[0][4].startswith("not extracted: could not make the folder")
+    assert r.rows[1][4] == "extracted 1 file(s)" and (src / "sub" / "b" / "b.txt").read_text() == "B"
+    assert dict(r.items)["Zips extracted"] == "1 of 2" and dict(r.items)["Problems"] == "1"
+    assert core.safe_parts("con .txt") is None and core.safe_parts("Nul") is None   # Windows device names

@@ -122,3 +122,13 @@ def test_bad_input(tmp_path):
     (tmp_path / "notes.csv").write_text("Name,Phone\nAli,123\n", encoding="utf-8")
     with pytest.raises(InputError, match="not a quiz"):
         mark(tmp_path / "notes.csv", "B")
+
+
+def test_formula_like_options_are_guarded_and_read_back(tmp_path):
+    quiz = tmp_path / "maths.csv"
+    add(quiz, "Which is the opposite of 7?", "-7\n7\n- seven (written)", "A")
+    rows = list(csv.reader(quiz.read_text(encoding="utf-8-sig").splitlines()))
+    assert rows[1][1:4] == ["-7", "7", "'- seven (written)"]   # a plain number stays a number; text is guarded
+    qs = core.load_quiz(quiz)
+    assert qs[0].options == ["-7", "7", "- seven (written)"]
+    assert dict(mark(quiz, "A").items)["Score"] == "1 out of 1"

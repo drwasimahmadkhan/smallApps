@@ -66,11 +66,15 @@ def compute(v: dict, now: datetime | None = None, run_task=schtasks) -> Result:
         if done.failed:
             notes.append("Files that could not be copied (often open in another program) are listed below.")
         if prune:
-            gone, bad = core.prune(core.existing(src, dest), keep)
+            own, other = core.own_backups(src, dest)
+            gone, bad = core.prune(own, keep)
             if gone:
                 notes.append(f"Deleted {gone} older backup(s), keeping the newest {keep}.")
             if bad:
                 notes.append(f"{bad} older backup(s) could not be deleted.")
+            if other:
+                notes.append(f"{other} backup(s) with this folder's name are not listed in '{core.LOG}' as made "
+                             "from this folder, so they were left alone.")
         rows = [[f, why] for f, why in done.failed]
         return Result(items=items, columns=["File not copied", "Why"], rows=rows, note=" ".join(notes))
     if action in (core.SHOW_TASK, core.CREATE_TASK):
@@ -100,9 +104,13 @@ def compute(v: dict, now: datetime | None = None, run_task=schtasks) -> Result:
         if fmt == core.FOLDER and total > free:
             notes.append("Not enough free space for a folder copy; try a zip file or another drive.")
         notes.append("Nothing was copied.")
-        if keep and len(backups) > keep:
-            notes.append(f"{len(backups) - keep} backup(s) are older than the newest {keep}"
+        own, other = core.own_backups(src, dest)
+        if keep and len(own) > keep:
+            notes.append(f"{len(own) - keep} backup(s) are older than the newest {keep}"
                          + (" and would be deleted after the next backup." if prune else "."))
+        if other:
+            notes.append(f"{other} backup(s) with this folder's name are not in '{core.LOG}' as made from this "
+                         "folder; they are never deleted.")
     if stats.links:
         notes.append(f"{stats.links} link(s) or junction(s) inside are not followed and not backed up.")
     rows = [[p.name, "zip" if p.suffix.lower() == ".zip" else "folder"] for p in backups]

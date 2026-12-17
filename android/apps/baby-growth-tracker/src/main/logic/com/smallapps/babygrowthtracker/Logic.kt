@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -94,10 +95,15 @@ data class Visit(val date: LocalDate, val weight: Double, val length: Double?)
 
 /** "2026-08-01, 6.2, 61" (date, weight kg, length cm); length is optional. */
 fun parseVisits(text: String?): List<Visit> {
-    val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+    val lines = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }
+    if (lines.size > 60) fail("Keep 60 measurements or fewer.")
+    val out = lines.mapIndexed { i, line ->
+        val p = Rows.fields(line, 2..3)
         if (p.size !in 2..3) fail("Line ${i + 1}: write date, weight in kg, length in cm, like \"2026-08-01, 6.2, 61\".")
-        Visit(Dates.parse(p[0], "the date on line ${i + 1}"), Num.parse(p[1], "Weight on line ${i + 1}", min = 0.5, max = 25.0),
+        val kg = Num.parse(p[1], "Weight on line ${i + 1}", min = 0.5)
+        if (kg >= 500 && kg <= 25_000) fail("Line ${i + 1}: write the weight in kg, like ${Num.fmtSmart(kg / 1000, 3)} for ${Num.fmtSmart(kg)} grams.")
+        if (kg > 25) fail("Weight on line ${i + 1} must be at most 25 kg.")
+        Visit(Dates.parse(p[0], "the date on line ${i + 1}"), kg,
             p.getOrNull(2)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it, "Length on line ${i + 1}", min = 35.0, max = 100.0) })
     }.sortedBy { it.date }
     if (out.isEmpty()) fail("Add at least one weighing: date, weight in kg, length in cm.")
@@ -141,7 +147,7 @@ fun buildSpec() = AppSpec(
             "Latest weight" to "${Num.fmtSmart(last.v.weight, 2)} kg at ${age(last.days)}: percentile ${percentile(last.wz)}, ${weightFlag(last.wz)}",
             "Latest length" to (lastLen?.let { "${Num.fmtSmart(it.v.length!!, 1)} cm at ${age(it.days)}: percentile ${percentile(it.lz!!)}, ${lengthFlag(it.lz)}" } ?: "No length entered"),
             "Weight gain since the visit before" to (gain?.let { "${Num.fmt(it, 0)} g a day" } ?: "Add a second weighing"),
-            "Typical (median) weight at this age" to "${Num.fmt(lmsAt(wt, last.days.toDouble()).m, 2)} kg",
+            "WHO median weight at the latest visit's age" to "${Num.fmt(lmsAt(wt, last.days.toDouble()).m, 2)} kg",
         ),
         columns = listOf("Date", "Age", "Weight kg", "Weight pct", "Weight z", "Length cm", "Length pct", "Length z"),
         rows = rows.map { r ->

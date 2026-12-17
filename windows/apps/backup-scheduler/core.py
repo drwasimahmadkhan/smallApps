@@ -5,7 +5,8 @@ A backup is named after the folder and the time it started, e.g. "Documents 2026
 "Documents 2026-12-17 2105.zip". It is written under a ".part" name first and only gets its real name once
 every file is in, so a half-done backup never looks complete. Links and junctions inside the source are not
 followed. Each run adds a line to "backup log.csv" in the backup folder. Old backups are deleted only when
-the user ticks that option, and only ones this app named for this source.
+the user ticks that option, and only ones that log lists as made from this very source folder (so D:\\Docs and
+E:\\Docs backed up to one drive never delete each other's backups).
 
 Scheduling uses Windows' own Task Scheduler (schtasks.exe). The app writes a small .cmd file into the backup
 folder that runs this app with --run and the chosen settings, and schtasks runs that file on the schedule.
@@ -18,13 +19,15 @@ import errno
 import os
 import re
 import shutil
+import stat
+import sys
 import zipfile
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-from smallapps_win.files import (WalkStats, csv_safe_cell, is_write_error, move_no_replace, remove_partial,
-                                 unique_path, walk_files, write_error_message)
+from smallapps_win.files import (WalkStats, csv_safe_cell, is_link, is_write_error, move_no_replace,
+                                 remove_partial, unique_path, walk_files, write_error_message)
 from smallapps_win.spec import InputError, fail, number
 
 PREVIEW, BACKUP, SHOW_TASK, CREATE_TASK = ("Plan: count files, copy nothing", "Back up now",
@@ -107,19 +110,69 @@ def plan(src: Path, dest: Path, stats: WalkStats) -> tuple[int, int]:
 
 
 def existing(src: Path, dest: Path) -> list[Path]:
-    """Backups of this source in dest, newest first (names this app makes only)."""
+    """Backups of this source in dest, newest first (names this app makes only; links are never counted)."""
     pat = re.compile(re.escape(base_name(src)) + r" (\d{4}-\d{2}-\d{2} \d{4})(?: \((\d+)\))?(\.zip)?",
                      re.IGNORECASE)
     found = []
     for e in os.scandir(dest):
         m = pat.fullmatch(e.name)
-        if not m:
+        if not m or is_link(e.path):
             continue
         ok = e.is_file(follow_symlinks=False) if m.group(3) else e.is_dir(follow_symlinks=False)
         if ok:
             found.append((m.group(1), int(m.group(2) or 1), Path(e.path)))
     found.sort(key=lambda t: (t[0], t[1]), reverse=True)
     return [p for _, _, p in found]
+
+
+def logged_for(src: Path, dest: Path) -> set[str]:
+    """Names (case-folded) of the backups that the log in dest says were made from this very source folder.
+    Two sources with the same folder name (D:\\Docs and E:\\Docs) make backups with the same names, so only
+    the log tells them apart; a backup the log does not list is never deleted."""
+    log = dest / LOG
+    try:
+        text = log.read_text(encoding="utf-8-sig", errors="replace")
+    except OSError:
+        return set()
+    want, names = _norm(src), set()
+    for row in csv.reader(text.splitlines()):
+        if len(row) < 3 or row[:3] == LOG_COLUMNS[:3]:
+            continue
+        source, name = (_unguard(c) for c in row[1:3])
+        if source.strip() and _norm(source.strip()) == want:
+            names.add(name.strip().casefold())
+    return names
+
+
+def _unguard(cell: str) -> str:
+    """Undo csv_safe_cell's leading ' (written so Excel never runs a cell as a formula)."""
+    return cell[1:] if cell[:1] == "'" and cell[1:2] in ("=", "+", "-", "@", "\t", "\r") else cell
+
+
+def own_backups(src: Path, dest: Path) -> tuple[list[Path], int]:
+    """(backups of this source that the log confirms, newest first; how many with the name were left out)."""
+    named, logged = existing(src, dest), logged_for(src, dest)
+    own = [p for p in named if p.name.casefold() in logged]
+    return own, len(named) - len(own)
+
+
+def _clear_read_only(func, path, _exc) -> None:
+    """rmtree helper: Windows refuses to delete read-only files (copy2 keeps a source's read-only flag)."""
+    try:
+        os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
+        func(path)
+    except OSError:
+        pass
+
+
+def remove_tree(path: Path) -> None:
+    """Delete a backup folder, read-only files included; raises OSError if something is left."""
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=_clear_read_only)
+    else:
+        shutil.rmtree(path, onerror=_clear_read_only)
+    if os.path.lexists(path):
+        raise OSError(errno.ENOTEMPTY, "could not delete everything", str(path))
 
 
 def _disk_full(e: OSError) -> bool:
@@ -146,6 +199,7 @@ def run_backup(src: Path, dest: Path, fmt: str, now: datetime) -> Done:
                 except OSError as e:
                     if _disk_full(e):
                         raise
+                    remove_partial(target)  # a half-copied file must not look like a good copy
                     done.failed.append((str(rel), e.strerror or str(e)))
                     continue
                 done.files += 1
@@ -173,7 +227,10 @@ def run_backup(src: Path, dest: Path, fmt: str, now: datetime) -> Done:
                 move_no_replace(work, final)
     except OSError as e:
         if fmt == FOLDER:
-            shutil.rmtree(work, ignore_errors=True)
+            try:
+                remove_tree(work)
+            except OSError:
+                pass
         else:
             remove_partial(work)
         if is_write_error(e):
@@ -191,10 +248,14 @@ def prune(backups: list[Path], keep: int) -> tuple[int, int]:
         return 0, 0
     for p in backups[keep:]:
         try:
-            if p.is_dir() and not os.path.islink(p):
-                shutil.rmtree(p)
+            if is_link(p):
+                continue  # never delete through a link or junction
+            if p.is_dir():
+                remove_tree(p)
             else:
-                p.unlink()
+                remove_partial(p)  # clears a read-only flag if needed
+                if p.exists():
+                    raise OSError(errno.EACCES, "could not delete", str(p))
             gone += 1
         except OSError:
             bad += 1
@@ -325,7 +386,7 @@ def cli(argv: list[str], now: datetime) -> tuple[int, str]:
         keep = keep_count(opts["--keep"])
         done = run_backup(src, dest, ZIP if opts["--format"] == "zip" else FOLDER, now)
         write_log(dest, now, src, done)
-        prune(existing(src, dest), keep)
+        prune(own_backups(src, dest)[0], keep)
     except InputError as e:
         return 1, str(e)
     return (0 if not done.failed else 3), f"{done.path.name}: {done.files} files, {len(done.failed)} problems"

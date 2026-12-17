@@ -23,12 +23,50 @@ def package(slug: str) -> str:
     return re.sub(r"^(\d)", r"a\1", slug.replace("-", ""))
 
 
-def readme(idea: dict) -> str:
+# Permissions an app may list in android/apps/SLUG/permissions.txt, one full name per line (# starts a comment).
+# Same rules as android/build.gradle.kts and common/.../Permissions.kt: keep all three in step.
+ALLOWED_PERMISSIONS = {
+    "android.permission.RECORD_AUDIO": "microphone",
+    "android.permission.ACCESS_FINE_LOCATION": "precise location (GPS)",
+    "android.permission.ACCESS_COARSE_LOCATION": "approximate location",
+    "android.permission.CAMERA": "camera",
+    "android.permission.POST_NOTIFICATIONS": "notifications",
+    "android.permission.VIBRATE": "vibration",
+}
+
+
+def permissions(app_dir: Path) -> list:
+    """The app's permissions.txt as a list of names (empty when there is none); ValueError naming the problem."""
+    f = app_dir / "permissions.txt"
+    if not f.exists():
+        return []
+    names = []
+    for line in f.read_text(encoding="utf-8").splitlines():
+        name = line.split("#", 1)[0].strip()
+        if name and name not in names:
+            names.append(name)
+    bad = [n for n in names if n not in ALLOWED_PERMISSIONS]
+    if bad:
+        raise ValueError(f"permissions.txt: not allowed: {', '.join(bad)} (allowed: {', '.join(ALLOWED_PERMISSIONS)})")
+    if "android.permission.ACCESS_FINE_LOCATION" in names and "android.permission.ACCESS_COARSE_LOCATION" not in names:
+        raise ValueError("permissions.txt: android.permission.ACCESS_FINE_LOCATION needs android.permission.ACCESS_COARSE_LOCATION too")
+    return names
+
+
+def platform_line(perms: list) -> str:
+    if not perms:
+        return "no special permissions"
+    words = [ALLOWED_PERMISSIONS[p] for p in perms]
+    listed = words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+    return f"asks for {listed} permission (used only while the app is open, on the phone)"
+
+
+def readme(idea: dict, perms: list = ()) -> str:
     return f"""# {idea['name']}
 
 {idea['tagline']}.
 
-- **Platform:** Android 8.0+ (API 26), no special permissions
+- **Platform:** Android 8.0+ (API 26), {platform_line(list(perms))}
 - **Category:** {idea['category']}
 - **Package:** `com.smallapps.{package(idea['slug'])}`
 
@@ -70,13 +108,18 @@ def main() -> None:
         pkg = package(d.name)
         logic = list((d / "src/main/logic/com/smallapps" / pkg).glob("*.kt"))
         build = d / "build.gradle.kts"
+        try:
+            perms = permissions(d)
+        except ValueError as e:
+            errors.append(f"{d.name}: {e}")
+            continue
         if cmd == "readme":
             if not build.exists():
                 build.write_text(BUILD_STUB, encoding="utf-8")
             p = d / "README.md"
             cur = p.read_text(encoding="utf-8") if p.exists() else ""
             if not cur or MARK in cur or cur.strip() == "placeholder":
-                p.write_text(readme(idea), encoding="utf-8")
+                p.write_text(readme(idea, perms), encoding="utf-8")
             continue
         if not logic:
             errors.append(f"{d.name}: no logic in src/main/logic/com/smallapps/{pkg}/")
@@ -96,7 +139,7 @@ def main() -> None:
             errors.append(f"{d.name}: needs a unit test")
         if not (d / "src/main/java/com/smallapps" / pkg / "MainActivity.kt").exists():
             errors.append(f"{d.name}: needs MainActivity.kt")
-        if (d / "README.md").read_text(encoding="utf-8") != readme(idea) and MARK in (d / "README.md").read_text(encoding="utf-8"):
+        if (d / "README.md").read_text(encoding="utf-8") != readme(idea, perms) and MARK in (d / "README.md").read_text(encoding="utf-8"):
             errors.append(f"{d.name}: README is stale (run apps.py readme)")
     if errors:
         sys.exit("\n".join("ERROR: " + e for e in errors))

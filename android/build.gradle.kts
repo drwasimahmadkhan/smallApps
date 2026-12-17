@@ -21,6 +21,51 @@ fun appTitle(slug: String): String {
 
 fun packageOf(slug: String) = slug.replace("-", "").replace(Regex("^(\\d)"), "a$1")
 
+// Permissions an app may list in android/apps/SLUG/permissions.txt, one full name per line (# starts a comment).
+// The same rules live in common/src/main/logic/com/smallapps/common/Permissions.kt and tools/apps.py: keep all three in step.
+val allowedPermissions = listOf(
+    "android.permission.RECORD_AUDIO",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.CAMERA",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.VIBRATE",
+)
+
+// Hardware a permission implies, declared as not required so the app still installs on phones without it.
+val impliedFeatures = mapOf(
+    "android.permission.RECORD_AUDIO" to "android.hardware.microphone",
+    "android.permission.ACCESS_FINE_LOCATION" to "android.hardware.location.gps",
+    "android.permission.CAMERA" to "android.hardware.camera",
+)
+
+fun appPermissions(file: java.io.File): List<String> {
+    val names = file.readLines().map { it.substringBefore('#').trim() }.filter { it.isNotEmpty() }.distinct()
+    val bad = names.filter { it !in allowedPermissions }
+    if (bad.isNotEmpty()) {
+        throw GradleException("$file: permission not allowed: ${bad.joinToString(", ")}. Allowed, one per line: ${allowedPermissions.joinToString(", ")}")
+    }
+    if ("android.permission.ACCESS_FINE_LOCATION" in names && "android.permission.ACCESS_COARSE_LOCATION" !in names) {
+        throw GradleException("$file: android.permission.ACCESS_FINE_LOCATION needs android.permission.ACCESS_COARSE_LOCATION on its own line too")
+    }
+    return names
+}
+
+// The shared manifest with the app's <uses-permission> lines added before <application>; rewritten only when it changes.
+fun manifestWithPermissions(template: java.io.File, permissions: List<String>, out: java.io.File): java.io.File {
+    val xml = template.readText()
+    val app = xml.indexOf("<application")
+    if (app < 0) throw GradleException("$template: no <application> element")
+    val at = xml.lastIndexOf('\n', app) + 1
+    val lines = permissions.joinToString("") { "    <uses-permission android:name=\"$it\" />\n" } +
+        permissions.mapNotNull { impliedFeatures[it] }.distinct()
+            .joinToString("") { "    <uses-feature android:name=\"$it\" android:required=\"false\" />\n" }
+    val text = xml.substring(0, at) + lines + xml.substring(at)
+    out.parentFile.mkdirs()
+    if (!out.isFile || out.readText() != text) out.writeText(text)
+    return out
+}
+
 subprojects {
     // ":apps" is only the folder that holds the app modules; it has no build of its own.
     if (path == ":apps") return@subprojects
@@ -33,6 +78,13 @@ subprojects {
     }
 
     if (isApp) {
+        // An app with its own permissions.txt gets a copy of the shared manifest with those permissions added
+        // (kept in android/build/, which a module's clean task does not delete); every other app uses the template as before.
+        val template = rootDir.resolve("app-template/AndroidManifest.xml")
+        val permissionsFile = projectDir.resolve("permissions.txt")
+        val appManifest = if (permissionsFile.isFile) {
+            manifestWithPermissions(template, appPermissions(permissionsFile), rootDir.resolve("build/generated-manifests/$name/AndroidManifest.xml"))
+        } else template
         extensions.configure<ApplicationExtension> {
             val pkg = packageOf(name)
             namespace = "com.smallapps.$pkg"
@@ -46,7 +98,7 @@ subprojects {
                 resValue("string", "app_name", appTitle(name))
             }
             sourceSets.getByName("main") {
-                manifest.srcFile(rootDir.resolve("app-template/AndroidManifest.xml"))
+                manifest.srcFile(appManifest)
                 java.srcDirs("src/main/logic")
                 res.srcDirs(rootDir.resolve("app-template/res"))
             }

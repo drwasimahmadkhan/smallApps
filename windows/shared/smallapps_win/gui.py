@@ -69,6 +69,8 @@ class SpecApp:
         self.run_btn = ttk.Button(btns, text=sp.get("button", "Run"), style="Accent.TButton", command=self.run)
         self.run_btn.pack(side="left")
         ttk.Button(btns, text="Reset", command=self.reset).pack(side="left", padx=6)
+        if sp.get("live"):  # apps with a live window (clocks, timers, notes): see live.py
+            ttk.Button(btns, text=sp.get("live_button", "Open live window"), command=self.open_live).pack(side="left")
         self.progress = ttk.Progressbar(btns, mode="indeterminate", length=120)
 
         self.error = ttk.Label(out, text="", style="Error.TLabel", wraplength=360)
@@ -113,6 +115,11 @@ class SpecApp:
             self.vars[inp.id] = v
         if inp.help:
             ttk.Label(box, text=inp.help, style="Muted.TLabel", wraplength=340).pack(anchor="w")
+
+    def open_live(self) -> None:
+        from .live import open_live
+        self.error.configure(text="")
+        open_live(self.root, self.spec, self.values(), self.show_error)
 
     def _browse(self, inp, var: tk.StringVar) -> None:
         name, kw = browse_dialog(inp)
@@ -226,5 +233,10 @@ def run(spec: dict) -> None:
     except Exception:
         pass
     root = tk.Tk()
-    SpecApp(root, spec)
+    started = False
+    if spec.get("live") and spec.get("start") == "live":  # the live window is the main window
+        from .live import start_live
+        started = start_live(root, spec)
+    if not started:
+        SpecApp(root, spec)
     root.mainloop()

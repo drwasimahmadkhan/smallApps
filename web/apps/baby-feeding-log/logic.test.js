@@ -37,3 +37,13 @@ test('refuses missing or unreadable values with friendly messages', () => {
   assert.throws(() => run({ rows: [] }), /at least one entry/);
   assert.throws(() => run({ every: '0' }), /at least 0.5/);
 });
+
+test('sleep that runs past midnight counts on the day it started; blank rows are skipped', () => {
+  const rows = [{ date: '2026-12-10', time: '22:00', kind: 'sleep', minutes: '300' }, { date: '', time: '', kind: 'breast', minutes: '', amount: '' },
+    { date: '2026-12-11', time: '03:00', kind: 'breast', minutes: '25' }];
+  const d = app.daily(app.entries(rows, false));
+  assert.deepEqual(d.map(x => [x.date, x.sleepMin, x.feeds]), [['2026-12-10', 300, 0], ['2026-12-11', 0, 1]]);
+  const r = run({ rows });
+  assert.equal(r.items[1].value, '06:00'); // 03:00 + 3 h, same day
+  assert.equal(r.items[5].value, '0.5 feeds, 0 ml by bottle, 2 h 30 min sleep'); // 1 feed and 300 min over 2 days
+});

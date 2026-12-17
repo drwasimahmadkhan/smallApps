@@ -46,6 +46,18 @@ class LogicTest {
         assertEquals("0", e.items[0].second); assertEquals("10:00–20:00", e.items[3].second); assertEquals("0 min of 10 h", e.items[2].second)
     }
 
+    @Test fun spellingsAndServiceCommas() {
+        // "canceled" and "No show" are read as cancelled and no-show; hours may be written with "to".
+        val b = parseBookings("2026-12-16, 11:00, 30, Nida, Wax, canceled\n2026-12-16, 11:30, 30, Iqra, Wax, No show")
+        assertEquals(listOf("cancelled", "no-show"), b.map { it.status })
+        // Nida cancelled, so only Iqra 11:30-12:00 is busy in 09:00-13:00: free 09:00-11:30 and 12:00-13:00, busy 30 min of 4 h.
+        val o = s.compute(d + mapOf("bookings" to "2026-12-16, 11:00, 30, Nida, Wax, canceled\n2026-12-16, 11:30, 30, Iqra, Wax, No show", "hours" to "09:00 to 13:00"))
+        assertEquals("09:00–11:30, 12:00–13:00", o.items[3].second); assertEquals("30 min of 4 h", o.items[2].second)
+        // A service written with a comma gives six fields, and its second part is not a status, so the line is refused.
+        val e = assertThrows(InputError::class.java) { parseBookings("2026-12-16, 10:00, 45, Sara, Cut, wash") }
+        assertEquals("Line 1: at the end write only done, cancelled or no-show.", e.message)
+    }
+
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseBookings("2026-12-16, 10:00, 45, Sara") }
         assertThrows(InputError::class.java) { parseBookings("2026-12-16, 25:00, 45, Sara, Cut") }

@@ -340,7 +340,10 @@ function fakeCanvas(w, opts) {
       measureText: t => ({ width: t.length * 10 }),
       fillText(t, x, y) { calls.push(['fillText', t, x, y]); }, strokeText(t, x, y) { calls.push(['strokeText', t, x, y]); },
       putImageData(img, x, y) { calls.push(['putImageData', img.width, img.height, Array.from(img.data)]); },
-      drawImage() { calls.push(['drawImage']); },
+      drawImage(im, x, y, ww, hh) { calls.push(['drawImage', ww, hh]); },
+      beginPath() {}, moveTo(x, y) { calls.push(['moveTo', x, y]); }, lineTo(x, y) { calls.push(['lineTo', x, y]); }, stroke() { calls.push(['stroke']); },
+      arc(x, y, r) { calls.push(['arc', x, y, r]); }, fill() { calls.push(['fill']); }, setTransform() {}, clearRect() {},
+      fillRect(x, y, ww, hh) { calls.push(['fillRect', x, y, ww, hh]); },
       getImageData: (x, y, ww, hh) => ({ data: new w.Uint8ClampedArray(ww * hh * 4).fill(7) }),
       set font(v) { calls.push(['font', v]); }, set fillStyle(v) { calls.push(['fillStyle', v]); },
       set textAlign(v) { this._a = v; }, get textAlign() { return this._a; }, set textBaseline(v) { this._b = v; }, get textBaseline() { return this._b; },
@@ -493,5 +496,143 @@ test('an svg preview can leave the download to the app (svgDownload: false)', ()
   assert.ok(w.document.querySelector('img.sa-image-svg'));
   assert.equal(w.document.querySelector('.sa-image-download'), null);
   assert.ok([...w.document.querySelectorAll('.sa-toolbar button')].some(b => b.textContent === 'Download'));
+  w.close();
+});
+
+// ---- Drawing pads (type: 'draw') ----
+/** Pointer event at client x, y on the pad canvas (jsdom has no PointerEvent, so a MouseEvent of that type). */
+function pointer(w, type, x, y) {
+  const c = w.document.querySelector('.sa-draw-canvas');
+  const e = new w.MouseEvent(type, { clientX: x, clientY: y, bubbles: true, cancelable: true, button: 0 });
+  Object.defineProperty(e, 'pointerId', { value: 1 });
+  c.dispatchEvent(e);
+}
+/** Makes the pad canvas appear on screen at 0, 0 with the given size in CSS pixels. */
+function onScreen(w, width, height) {
+  w.document.querySelector('.sa-draw-canvas').getBoundingClientRect = () => ({ left: 0, top: 0, width, height, right: width, bottom: height });
+}
+const pressed = w => [...w.document.querySelectorAll('.sa-draw [aria-pressed=true]')].map(b => b.getAttribute('aria-label') || b.textContent);
+
+test('a freehand pad turns pointer strokes into strokes and pixels for compute, never saved, with undo and clear', () => {
+  const seen = [];
+  const spec = { inputs: [{ id: 'pad', label: 'Signature', type: 'draw', width: 100, height: 50, colors: ['#000000', '#0000ff'], sizes: [2, 4], eraser: true },
+    { id: 'n', label: 'N', type: 'number', value: '1' }],
+    compute: v => { seen.push(v.pad); return { items: [{ label: 'Strokes', value: v.pad.strokes.length }] }; } };
+  const w = boot(spec, null, null, x => { fakeCanvas(x); });
+  const d = w.document;
+  assert.equal(d.querySelector('.sa-draw-canvas').style.touchAction, 'none');
+  assert.equal(d.querySelector('.sa-draw-undo').disabled, true);
+  assert.equal(d.querySelector('.sa-draw-clear').disabled, true);
+  assert.deepEqual(pressed(w), ['Colour #000000']);
+  onScreen(w, 200, 100); // shown at twice its size: client (20, 20) is pad point (10, 10)
+  pointer(w, 'pointerdown', 20, 20); pointer(w, 'pointermove', 40, 20); pointer(w, 'pointermove', 40.4, 20); pointer(w, 'pointermove', 60, 20); pointer(w, 'pointerup', 60, 20);
+  w.SmallRuntime.run();
+  const got = seen[seen.length - 1];
+  // The move to 40.4 is 0.2 pad pixels from the last point, under the 0.5 step, so it is skipped.
+  assert.deepEqual(JSON.parse(JSON.stringify(got.strokes)), [{ color: '#000000', size: 2, erase: false, points: [[10, 10], [20, 10], [30, 10]] }]);
+  assert.equal(got.width, 100); assert.equal(got.height, 50); assert.equal(got.data.length, 100 * 50 * 4);
+  // Pen 2 along y = 10: pixel (20, 9) has its centre 0.5 away (full ink); pixel (20, 12) is 2.5 away (none).
+  assert.equal(got.data[(9 * 100 + 20) * 4 + 3], 255);
+  assert.equal(got.data[(12 * 100 + 20) * 4 + 3], 0);
+  typeInto(w, 'n', '2');
+  assert.deepEqual(stored(w), { n: '2' }, 'the drawing is never written to storage');
+  // Blue with the eraser picked: the eraser wins over the colour, and is drawn as an erase stroke.
+  d.querySelectorAll('.sa-draw-swatch')[1].click();
+  d.querySelector('.sa-draw-mode').click();
+  assert.deepEqual(pressed(w), ['Eraser']);
+  d.querySelector('.sa-draw-size').value = '4'; d.querySelector('.sa-draw-size').dispatchEvent(new w.Event('change'));
+  pointer(w, 'pointerdown', 100, 50); pointer(w, 'pointerup', 100, 50);
+  w.SmallRuntime.run();
+  assert.deepEqual(JSON.parse(JSON.stringify(seen[seen.length - 1].strokes[1])), { color: '#0000ff', size: 4, erase: true, points: [[50, 25]] });
+  d.querySelector('.sa-draw-undo').click(); w.SmallRuntime.run();
+  assert.equal(seen[seen.length - 1].strokes.length, 1);
+  d.querySelector('.sa-draw-clear').click(); w.SmallRuntime.run();
+  assert.equal(seen[seen.length - 1].strokes.length, 0);
+  assert.equal(seen[seen.length - 1].data[(9 * 100 + 20) * 4 + 3], 0, 'pixels cleared too');
+  assert.match(d.querySelector('.sa-draw-status').textContent, /Undo brings it back/);
+  d.querySelector('.sa-draw-undo').click(); w.SmallRuntime.run();
+  assert.equal(seen[seen.length - 1].strokes.length, 1, 'undo brings a cleared drawing back');
+  assert.equal(seen[seen.length - 1].data[(9 * 100 + 20) * 4 + 3], 255);
+  w.close();
+});
+
+test('a grid pad fills cells by tap and drag, flood-fills, resizes and undoes', () => {
+  const seen = [];
+  const spec = { inputs: [{ id: 'art', label: 'Pixel art', type: 'draw', grid: { size: 8, sizes: [8, 16] }, colors: ['#ff0000', '#00ff00'], eraser: true, fill: true }],
+    compute: v => { seen.push(v.art); return { items: [{ label: 'Filled', value: v.art.cells.filter(Boolean).length }] }; } };
+  const w = boot(spec, null, null, x => { fakeCanvas(x); });
+  const d = w.document, last = () => seen[seen.length - 1];
+  assert.equal(w.SmallRuntime.getValues().art.cells.length, 64);
+  onScreen(w, 160, 160); // 8 cells of 20 CSS pixels
+  // Tap the cell in column 1 of row 0, then drag to column 4: the cells between are filled too (no gaps).
+  pointer(w, 'pointerdown', 25, 5); pointer(w, 'pointermove', 85, 5); pointer(w, 'pointerup', 85, 5);
+  w.SmallRuntime.run();
+  assert.deepEqual(JSON.parse(JSON.stringify(last().cells.slice(0, 6))), ['', '#ff0000', '#ff0000', '#ff0000', '#ff0000', '']);
+  assert.deepEqual(Array.from(last().data.slice(4, 8)), [255, 0, 0, 255]); // one pixel per cell
+  assert.deepEqual(Array.from(last().data.slice(0, 4)), [0, 0, 0, 0]);
+  // Fill in green from an empty cell: every empty cell connected to it (64 - 4 = 60) turns green.
+  d.querySelectorAll('.sa-draw-swatch')[1].click();
+  d.querySelector('.sa-draw-mode[data-mode=fill]').click();
+  pointer(w, 'pointerdown', 5, 155); pointer(w, 'pointerup', 5, 155);
+  w.SmallRuntime.run();
+  assert.equal(last().cells.filter(c => c === '#00ff00').length, 60);
+  assert.equal(last().cells.filter(c => c === '#ff0000').length, 4);
+  d.querySelector('.sa-draw-undo').click(); w.SmallRuntime.run();
+  assert.equal(last().cells.filter(Boolean).length, 4);
+  // Growing to 16 × 16 keeps the drawing in the top-left corner; undo goes back to 8 × 8.
+  const sel = d.querySelector('.sa-draw-grid-size');
+  sel.value = '16'; sel.dispatchEvent(new w.Event('change'));
+  w.SmallRuntime.run();
+  assert.equal(last().cols, 16); assert.equal(last().cells.length, 256); assert.equal(last().cells[1], '#ff0000');
+  assert.equal(last().data.length, 16 * 16 * 4);
+  d.querySelector('.sa-draw-undo').click(); w.SmallRuntime.run();
+  assert.equal(last().cols, 8); assert.equal(sel.value, '8');
+  w.close();
+});
+
+test('rasterSvg draws an SVG through an <img> data URL onto a canvas and offers a PNG', async () => {
+  let calls, src = null;
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="2"><rect width="4" height="2" fill="red"/></svg>';
+  const w = boot({ inputs: [{ id: 'n', label: 'N', type: 'number', value: '1' }], compute: () => ({ rasterSvg: { svg, width: 40, height: 20, background: '#ffffff', filename: 'logo' }, items: [{ label: 'Size', value: '40 × 20' }] }) },
+    null, null, x => { calls = fakeCanvas(x); x.Image = class { set src(v) { src = v; setTimeout(() => this.onload(), 0); } }; });
+  const d = w.document;
+  await settle(w, () => !d.querySelector('.sa-raster .sa-image-download').disabled);
+  assert.equal(src, 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+  assert.ok(calls.some(c => c[0] === 'fillRect' && c[3] === 40 && c[4] === 20), 'background painted first');
+  assert.deepEqual(calls.find(c => c[0] === 'drawImage'), ['drawImage', 40, 20]);
+  assert.deepEqual(calls.find(c => c[0] === 'toBlob'), ['toBlob', 'image/png', undefined]);
+  assert.equal(d.querySelector('.sa-raster .sa-image-download').textContent, 'Download PNG (7 bytes)');
+  const got = catchDownloads(w);
+  d.querySelector('.sa-raster .sa-image-download').click();
+  assert.equal(got[0].name, 'logo.png');
+  w.close();
+  // An SVG the browser cannot draw is explained, never an error.
+  const w2 = boot({ inputs: [{ id: 'n', label: 'N', type: 'number', value: '1' }], compute: () => ({ rasterSvg: { svg: '<svg/>', width: 4, height: 4 } }) },
+    null, null, x => { fakeCanvas(x); x.Image = class { set src(v) { setTimeout(() => this.onerror(), 0); } }; });
+  await settle(w2, () => w2.document.querySelector('.sa-raster-problem'));
+  assert.match(w2.document.querySelector('.sa-raster-problem').textContent, /could not draw this SVG/);
+  assert.equal(w2.document.querySelector('.sa-error'), null);
+  w2.close();
+});
+
+test('a pad without a canvas is explained; Reset asks before throwing a drawing away', () => {
+  const spec = { inputs: [{ id: 'pad', label: 'Pad', type: 'draw', width: 40, height: 20 }], compute: v => ({ items: [{ label: 'Strokes', value: v.pad.strokes.length }] }) };
+  const w0 = boot(spec);
+  assert.match(w0.document.querySelector('.sa-draw-status').textContent, /cannot show a drawing pad/);
+  assert.equal(w0.document.querySelector('.sa-error'), null);
+  assert.equal(w0.SmallRuntime.lastResult().items[0].value, 0);
+  w0.close();
+  const w = boot(spec, null, null, x => { fakeCanvas(x); });
+  const d = w.document;
+  d.querySelector('.sa-reset').click(); // nothing drawn yet: resets at once
+  assert.equal(d.querySelector('.sa-confirm').hidden, true);
+  onScreen(w, 40, 20);
+  pointer(w, 'pointerdown', 5, 5); pointer(w, 'pointerup', 5, 5);
+  assert.equal(w.SmallRuntime.getValues().pad.strokes.length, 1);
+  d.querySelector('.sa-reset').click();
+  assert.equal(d.querySelector('.sa-confirm').hidden, false, 'asks first');
+  d.querySelector('.sa-reset-yes').click();
+  assert.equal(w.SmallRuntime.getValues().pad.strokes.length, 0);
+  assert.equal(d.querySelectorAll('.sa-draw-canvas').length, 1, 'one fresh pad');
   w.close();
 });

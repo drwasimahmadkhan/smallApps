@@ -39,3 +39,12 @@ test('refuses blank, zero, words, tiny rooms, half people and unknown climates',
   assert.throws(() => run({ people: '2.5' }), /whole number/);
   assert.throws(() => run({ climate: 'arctic' }), /valid climate/);
 });
+
+test('heat-load table lists each part; 3 people is one extra person (600 BTU/h); 8 ft ceiling lowers the load', () => {
+  const r = run({ people: '3' });
+  assert.deepEqual(r.table.rows, [['Room floor', '10,080'], ['1 extra person', '600'], ['Total', '10,680']]);
+  // 8 ft ceiling: 10,080 x (0.8 - 1) = -2,016, total 8,064 BTU/h = 0.67 ton
+  const low = run({ ht: '8' });
+  assert.equal(low.items[2].value, '8,064 BTU/h');
+  assert.equal(low.items[1].value, '0.67 ton');
+});

@@ -4,12 +4,17 @@ import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.text.Editable
 import android.text.InputType
 import android.text.TextWatcher
@@ -18,6 +23,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.view.WindowManager
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -87,7 +93,21 @@ abstract class SpecActivity : Activity() {
         render()
     }
 
+    override fun onResume() {
+        super.onResume()
+        onScreen = true
+        // The permission dialog is a screen of its own: our screen comes back once the user has answered it.
+        val p = pendingPermission
+        if (p != null && p.sawPause) {
+            pendingPermission = null
+            // Posted, so the app's own onResume finishes first; dropped if the app left the screen meanwhile.
+            handler.post { if (onScreen && !isFinishing) p.onResult(hasPermission(p.name)) }
+        }
+    }
+
     override fun onPause() {
+        onScreen = false
+        pendingPermission?.sawPause = true
         super.onPause()
         if (resetting) return
         val e = getSharedPreferences("values", Context.MODE_PRIVATE).edit()
@@ -129,6 +149,86 @@ abstract class SpecActivity : Activity() {
 
     /** Recomputes the result card, for example after the live part changed something it shows. */
     protected fun refreshResult() = render()
+
+    // ----- Runtime permissions (the app lists them in android/apps/SLUG/permissions.txt) -----
+
+    private class PendingPermission(val name: String, val onResult: (Boolean) -> Unit) { var sawPause = false }
+    private var pendingPermission: PendingPermission? = null
+
+    /** True between onResume and onPause. */
+    protected var onScreen = false
+        private set
+
+    /**
+     * Whether the user has allowed [name] (for example Permissions.RECORD_AUDIO). Before Android 6 permissions
+     * are granted at install. Called through reflection because the local check compiles against old API stubs.
+     */
+    protected fun hasPermission(name: String): Boolean {
+        if (Build.VERSION.SDK_INT < 23) return true
+        return try {
+            val check = Context::class.java.getMethod("checkSelfPermission", String::class.java)
+            check.invoke(this, name) == PackageManager.PERMISSION_GRANTED
+        } catch (e: Exception) {
+            checkCallingOrSelfPermission(name) == PackageManager.PERMISSION_GRANTED
+        }
+    }
+
+    /**
+     * Asks Android for [name] (and [alsoAsk] in the same dialog, for example coarse location with fine) and later
+     * calls [onResult] with whether [name] was allowed. The answer is read when this screen comes back after the
+     * dialog, so no onRequestPermissionsResult override is needed; it may never come if the user leaves the app,
+     * so apps also check [hasPermission] in onResume. [onResult] runs on the main thread, after the app's onResume.
+     * The permission must be listed in the app's permissions.txt, or Android refuses it without a dialog.
+     */
+    protected fun requestPermission(name: String, alsoAsk: List<String> = emptyList(), onResult: (Boolean) -> Unit) {
+        if (hasPermission(name)) { handler.post { if (!isFinishing) onResult(true) }; return }
+        try {
+            val ask = Activity::class.java.getMethod("requestPermissions", Array<String>::class.java, Int::class.javaPrimitiveType)
+            pendingPermission = PendingPermission(name, onResult)
+            ask.invoke(this, (listOf(name) + alsoAsk).distinct().toTypedArray(), PERMISSION_REQUEST)
+        } catch (e: Exception) {
+            pendingPermission = null
+            handler.post { if (!isFinishing) onResult(false) }
+        }
+    }
+
+    /** Opens this app's page in the phone's Settings, where a permission refused with "Don't ask again" can be allowed. */
+    protected fun openAppSettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+        } catch (e: Exception) {
+            Toast.makeText(this, "Open Settings > Apps > ${spec.title} > Permissions.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    /**
+     * A friendly line with "Ask again" and "Open settings" buttons, for the live card while a permission is
+     * refused. It starts hidden: set its visibility to VISIBLE while the permission is missing.
+     */
+    protected fun permissionNotice(message: String, onAskAgain: () -> Unit): LinearLayout {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE; setPadding(0, dp(6), 0, dp(6)) }
+        box.addView(text(message, 15f, err))
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        row.addView(compactButton("Ask again") { onAskAgain() }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        row.addView(compactButton("Open settings") { openAppSettings() }, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        box.addView(row, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        return box
+    }
+
+    // ----- Screen helpers for live parts -----
+
+    /** Keeps the screen on (only while something runs, such as a timer or a measurement). */
+    protected fun keepScreenOn(on: Boolean) {
+        if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    /** Full screen brightness for this app's window (a screen light), or back to the phone's own setting. */
+    protected fun fullBrightness(on: Boolean) {
+        val lp = window.attributes
+        lp.screenBrightness = if (on) 1f else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+        window.attributes = lp
+    }
 
     private fun resetAll() {
         resetting = true
@@ -256,6 +356,8 @@ abstract class SpecActivity : Activity() {
         setTextColor(color)
         if (bold) setTypeface(typeface, Typeface.BOLD)
     }
+
+    private companion object { const val PERMISSION_REQUEST = 7301 }
 
     protected fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
 }

@@ -28,7 +28,21 @@
     return e;
   }
 
+  /** A blank drawing for a draw input: freehand strokes, or a grid of empty cells (pixel art). */
+  function emptyDrawing(inp) {
+    if (inp.grid) {
+      const n = gridStart(inp);
+      return { cols: n, rows: n, cells: new Array(n * n).fill(''), width: n, height: n, data: new Uint8ClampedArray(n * n * 4) };
+    }
+    const w = drawSide(inp.width, 600), h = drawSide(inp.height, 300);
+    return { width: w, height: h, strokes: [], data: new Uint8ClampedArray(w * h * 4) };
+  }
+  function drawSide(n, fallback) { return Number.isInteger(n) && n >= 1 && n <= L.DRAW_MAX_SIDE ? n : fallback; }
+  function gridSizes(inp) { return (Array.isArray(inp.grid.sizes) && inp.grid.sizes.length ? inp.grid.sizes : [inp.grid.size || 16]).filter(n => Number.isInteger(n) && n >= 1 && n <= L.GRID_MAX); }
+  function gridStart(inp) { const s = gridSizes(inp); return s.indexOf(inp.grid.size) !== -1 ? inp.grid.size : s[0] || 16; }
+
   function defaultFor(inp) {
+    if (inp.type === 'draw') return emptyDrawing(inp);
     let d = typeof inp.value === 'function' ? inp.value() : inp.value;
     if (d === undefined) d = inp.type === 'checkbox' ? false : inp.type === 'rows' ? [] : '';
     return inp.type === 'rows' ? JSON.parse(JSON.stringify(d)) : d;
@@ -59,8 +73,9 @@
   // value is saved and restored like any other (a chosen month, a list of rows).
   const fresh = new Map((spec.inputs || []).filter(i => typeof i.value === 'function').map(i => [i.id, i]));
   // Inputs marked noSave (passwords, secret text) are never written to, or read from, this browser's storage.
-  // Image inputs hold decoded pixels (megabytes), so they are never saved either.
-  const noSaveIds = new Set((spec.inputs || []).filter(i => i.noSave || i.type === 'image').map(i => i.id));
+  // Image inputs hold decoded pixels (megabytes), so they are never saved either; nor are drawings
+  // (a signature must not stay behind in the browser): they live only while the page is open.
+  const noSaveIds = new Set((spec.inputs || []).filter(i => i.noSave || i.type === 'image' || i.type === 'draw').map(i => i.id));
   const editedKey = storeKey + ':edited';
   let edited = new Set();
 
@@ -192,6 +207,9 @@
           if (inp.binary) reader.readAsArrayBuffer(f); else reader.readAsText(f);
         } });
         break;
+      case 'draw':
+        control = renderDraw(inp, id);
+        break;
       case 'image':
         // Decoded here in the browser; compute gets { width, height, data (RGBA), name, type, size }.
         control = el('input', { id, type: 'file', accept: inp.accept || 'image/png,image/jpeg,image/webp,image/gif,image/bmp,image/svg+xml', onchange: e => {
@@ -219,7 +237,7 @@
         control.value = v;
       }
     }
-    const label = el('label', { for: inp.type === 'rows' ? null : id, class: 'sa-label', text: inp.label });
+    const label = el('label', { for: inp.type === 'rows' || inp.type === 'draw' ? null : id, class: 'sa-label', text: inp.label });
     const row = el('div', { class: 'sa-field sa-field-' + (inp.type || 'text') + (inp.wide ? ' sa-wide' : '') }, [
       inp.type === 'checkbox' ? el('div', { class: 'sa-check' }, [control, label]) : label,
       inp.type === 'checkbox' ? null : control,
@@ -239,7 +257,7 @@
   // Reset asks first (inline, so it works without native dialogs) whenever it
   // would throw away anything: typed values or saved rows.
   const resetBtn = el('button', { type: 'button', class: 'sa-btn sa-btn-ghost sa-reset', text: 'Reset', onclick: () => {
-    if (JSON.stringify(values) === JSON.stringify(defaults())) { reset(); return; }
+    if (JSON.stringify(values, storable) === JSON.stringify(defaults(), storable)) { reset(); return; }
     resetBtn.hidden = true; confirmBox.hidden = false; confirmBox.querySelector('.sa-reset-cancel').focus();
   } });
   function closeConfirm() { confirmBox.hidden = true; resetBtn.hidden = false; }
@@ -251,6 +269,272 @@
   actions.appendChild(resetBtn);
   actions.appendChild(confirmBox);
   form.appendChild(actions);
+
+
+  // ---------- drawing pads (type: 'draw') ----------
+  // Freehand: the user draws strokes with a mouse, finger or pen; compute gets
+  // { width, height, strokes: [{ color, size, erase, points: [[x, y], ...] }], data } where data is the
+  // ink as RGBA on a transparent background (L.rasterStrokes, so it matches what Node tests compute).
+  // Grid (inp.grid = { size, sizes }): a tap fills one cell; compute gets { cols, rows, cells, width, height, data }.
+  // Options: width, height, background ('#rrggbb' or 'transparent'), colors, customColor, sizes, size, eraser, fill.
+  const DRAW_POINT_STEP = 0.5, DRAW_HISTORY = 200;
+  function renderDraw(inp, id) {
+    const isGrid = !!inp.grid;
+    const colors = (Array.isArray(inp.colors) && inp.colors.length ? inp.colors : ['#000000']).filter(c => /^#[0-9a-f]{6}$/i.test(c));
+    const sizes = (Array.isArray(inp.sizes) && inp.sizes.length ? inp.sizes : [3]).filter(n => typeof n === 'number' && n >= 0.5 && n <= 400);
+    const tool = { color: colors[0] || '#000000', size: sizes.indexOf(inp.size) !== -1 ? inp.size : sizes[0] || 3, mode: 'pen' };
+    let cur = values[inp.id] && typeof values[inp.id] === 'object' ? values[inp.id] : emptyDrawing(inp);
+    let history = [], active = null;
+    let raster = null; // freehand: the cached ink image, updated stroke by stroke
+
+    const wrap = el('div', { class: 'sa-draw' + (isGrid ? ' sa-draw-grid' : '') });
+    const tools = el('div', { class: 'sa-draw-tools', role: 'toolbar', 'aria-label': inp.label + ' tools' });
+    const canvas = el('canvas', { id, class: 'sa-draw-canvas', role: 'img', 'aria-label': inp.label + (isGrid ? ': tap a square to colour it' : ': draw here with a mouse, finger or pen') });
+    canvas.style.touchAction = 'none';
+    const frame = el('div', { class: 'sa-draw-frame' + (inp.background === 'transparent' || isGrid ? ' sa-draw-checker' : '') }, [canvas]);
+    if (!isGrid && inp.background !== 'transparent') canvas.style.background = /^#[0-9a-f]{6}$/i.test(inp.background || '') ? inp.background : '#ffffff';
+    const status = el('small', { class: 'sa-help sa-draw-status', 'aria-live': 'polite' });
+
+    // Tools: colours, custom colour, pen size, eraser / fill, undo, clear.
+    const modeBtns = [];
+    const swatches = colors.map(c => {
+      const b = el('button', { type: 'button', class: 'sa-draw-swatch', title: c, 'aria-label': 'Colour ' + c, 'aria-pressed': 'false', onclick: () => { tool.color = c; setMode(tool.mode === 'erase' ? 'pen' : tool.mode); } });
+      b.style.background = c;
+      return b;
+    });
+    tools.append(...swatches);
+    let custom = null;
+    if (inp.customColor) {
+      custom = el('input', { type: 'color', class: 'sa-draw-custom', 'aria-label': 'Choose another colour', value: tool.color, oninput: e => { tool.color = e.target.value.toLowerCase(); setMode(tool.mode === 'erase' ? 'pen' : tool.mode); } });
+      tools.appendChild(custom);
+    }
+    if (!isGrid && sizes.length > 1) {
+      tools.appendChild(el('select', { class: 'sa-draw-size', 'aria-label': 'Pen size', onchange: e => { tool.size = Number(e.target.value); } },
+        sizes.map(n => el('option', { value: String(n), text: 'Pen ' + n + ' px', selected: n === tool.size }))));
+    }
+    const modeButton = (mode, text) => { const b = el('button', { type: 'button', class: 'sa-btn sa-draw-mode', 'data-mode': mode, 'aria-pressed': 'false', text, onclick: () => setMode(tool.mode === mode ? 'pen' : mode) }); modeBtns.push(b); tools.appendChild(b); };
+    if (inp.eraser) modeButton('erase', 'Eraser');
+    if (isGrid && inp.fill) modeButton('fill', 'Fill');
+    let sizeSel = null;
+    if (isGrid && gridSizes(inp).length > 1) {
+      sizeSel = el('select', { class: 'sa-draw-grid-size', 'aria-label': 'Grid size', onchange: e => resizeGrid(Number(e.target.value)) },
+        gridSizes(inp).map(n => el('option', { value: String(n), text: n + ' × ' + n, selected: n === cur.cols })));
+      tools.appendChild(sizeSel);
+    }
+    const undoBtn = el('button', { type: 'button', class: 'sa-btn sa-draw-undo', text: 'Undo', onclick: undo });
+    const clearBtn = el('button', { type: 'button', class: 'sa-btn sa-btn-ghost sa-draw-clear', text: 'Clear', title: 'Clear the pad (Undo brings it back)', onclick: clear });
+    tools.append(undoBtn, clearBtn);
+    wrap.append(tools, frame, status);
+
+    function setMode(m) {
+      tool.mode = m;
+      swatches.forEach((b, i) => b.setAttribute('aria-pressed', String(m !== 'erase' && colors[i] === tool.color)));
+      modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m)));
+    }
+    setMode('pen');
+
+    const empty = () => (isGrid ? cur.cells.every(c => !c) : !cur.strokes.length);
+    function refreshButtons() { undoBtn.disabled = !history.length; clearBtn.disabled = empty(); }
+    /** Stores the new drawing in values (with its pixels) and recomputes. */
+    function commit(next) {
+      if (isGrid) next.data = L.cellsImage(next.cols, next.rows, next.cells).data;
+      else {
+        if (!raster || next.strokes.length !== cur.strokes.length + 1) raster = L.rasterStrokes(next.width, next.height, next.strokes);
+        else L.drawStrokes(raster, next.strokes.slice(-1));
+        next.data = raster.data;
+      }
+      cur = next; values[inp.id] = next;
+      paint(); refreshButtons(); changed(inp.id);
+    }
+    function remember() { history.push(cur); if (history.length > DRAW_HISTORY) history.shift(); }
+    function undo() { if (!history.length) return; const prev = history.pop(); raster = null; if (isGrid && sizeSel) sizeSel.value = String(prev.cols); commit(Object.assign({}, prev)); }
+    function clear() {
+      if (empty()) return;
+      remember(); raster = null;
+      commit(isGrid ? { cols: cur.cols, rows: cur.rows, cells: new Array(cur.cols * cur.rows).fill(''), width: cur.cols, height: cur.rows } : { width: cur.width, height: cur.height, strokes: [] });
+      status.textContent = 'Cleared. Undo brings it back.';
+    }
+    function resizeGrid(n) {
+      if (n === cur.cols) return;
+      remember();
+      const cells = new Array(n * n).fill('');
+      for (let y = 0; y < Math.min(n, cur.rows); y++) for (let x = 0; x < Math.min(n, cur.cols); x++) cells[y * n + x] = cur.cells[y * cur.cols + x];
+      commit({ cols: n, rows: n, cells, width: n, height: n });
+      status.textContent = n < history[history.length - 1].cols ? 'Squares outside the new size were cut off. Undo brings them back.' : '';
+    }
+
+    // ---- painting the pad on screen ----
+    const can = canDraw();
+    const ctx = can ? canvas.getContext('2d') : null;
+    if (!ctx) status.textContent = 'This browser cannot show a drawing pad. Try a current version of Chrome, Edge, Firefox or Safari.';
+    let cell = 1, dpr = 1;
+    function size() {
+      if (isGrid) { cell = Math.max(4, Math.floor(512 / cur.cols)); canvas.width = cur.cols * cell; canvas.height = cur.rows * cell; }
+      else { dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1)); canvas.width = Math.round(cur.width * dpr); canvas.height = Math.round(cur.height * dpr); }
+    }
+    function strokeOn(c, st, from) {
+      c.globalCompositeOperation = st.erase ? 'destination-out' : 'source-over';
+      c.strokeStyle = c.fillStyle = st.color; c.lineWidth = st.size; c.lineCap = 'round'; c.lineJoin = 'round';
+      const p = st.points;
+      if (p.length === 1) { c.beginPath(); c.arc(p[0][0], p[0][1], st.size / 2, 0, Math.PI * 2); c.fill(); return; }
+      c.beginPath(); c.moveTo(p[Math.max(0, from - 1)][0], p[Math.max(0, from - 1)][1]);
+      for (let i = Math.max(1, from); i < p.length; i++) c.lineTo(p[i][0], p[i][1]);
+      c.stroke();
+    }
+    function paint() {
+      if (!ctx) return;
+      if (canvas.width !== (isGrid ? cur.cols * cell : Math.round(cur.width * dpr)) || (isGrid && canvas.height !== cur.rows * cell)) size();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (isGrid) {
+        cur.cells.forEach((c, i) => { if (c) { ctx.fillStyle = c; ctx.fillRect((i % cur.cols) * cell, Math.floor(i / cur.cols) * cell, cell, cell); } });
+        if (cell >= 6) {
+          ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 1; ctx.beginPath();
+          for (let k = 1; k < cur.cols; k++) { ctx.moveTo(k * cell + 0.5, 0); ctx.lineTo(k * cell + 0.5, canvas.height); }
+          for (let k = 1; k < cur.rows; k++) { ctx.moveTo(0, k * cell + 0.5); ctx.lineTo(canvas.width, k * cell + 0.5); }
+          ctx.stroke();
+        }
+        return;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (const st of cur.strokes) strokeOn(ctx, st, 0);
+      if (active) strokeOn(ctx, active, 0);
+    }
+    if (ctx) { size(); paint(); }
+    refreshButtons();
+
+    // ---- pointer input (mouse, touch and pen alike) ----
+    function at(e) {
+      const r = canvas.getBoundingClientRect();
+      const W = isGrid ? cur.cols : cur.width, H = isGrid ? cur.rows : cur.height;
+      if (!r.width || !r.height) return null;
+      const x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+      return [Math.round(Math.max(-W, Math.min(2 * W, x)) * 100) / 100, Math.round(Math.max(-H, Math.min(2 * H, y)) * 100) / 100];
+    }
+    let pointer = null, gridDraft = null, lastCell = -1;
+    function cellAt(p) { const x = Math.floor(p[0]), y = Math.floor(p[1]); return x >= 0 && y >= 0 && x < cur.cols && y < cur.rows ? y * cur.cols + x : -1; }
+    function paintCell(k) {
+      if (k < 0) return;
+      const c = tool.mode === 'erase' ? '' : tool.color;
+      if (gridDraft[k] === c) return;
+      gridDraft[k] = c;
+      if (ctx) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect((k % cur.cols) * cell, Math.floor(k / cur.cols) * cell, cell, cell); if (c) { ctx.fillStyle = c; ctx.fillRect((k % cur.cols) * cell, Math.floor(k / cur.cols) * cell, cell, cell); } }
+    }
+    function lineCells(a, b) { // every cell on the way from cell a to cell b, so a quick drag leaves no gaps
+      let x0 = a % cur.cols, y0 = Math.floor(a / cur.cols); const x1 = b % cur.cols, y1 = Math.floor(b / cur.cols);
+      const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+      let err = dx + dy;
+      for (;;) { paintCell(y0 * cur.cols + x0); if (x0 === x1 && y0 === y1) break; const e2 = 2 * err; if (e2 >= dy) { err += dy; x0 += sx; } if (e2 <= dx) { err += dx; y0 += sy; } }
+    }
+    function floodFill(k) {
+      const from = gridDraft[k], to = tool.color;
+      if (k < 0 || from === to) return;
+      const stack = [k];
+      while (stack.length) {
+        const i = stack.pop();
+        if (gridDraft[i] !== from) continue;
+        gridDraft[i] = to;
+        const x = i % cur.cols, y = Math.floor(i / cur.cols);
+        if (x > 0) stack.push(i - 1); if (x + 1 < cur.cols) stack.push(i + 1);
+        if (y > 0) stack.push(i - cur.cols); if (y + 1 < cur.rows) stack.push(i + cur.cols);
+      }
+    }
+    function down(e) {
+      if (pointer !== null || (e.button !== undefined && e.button > 0)) return; // a second finger does not start another stroke
+      const p = at(e);
+      if (!p) return;
+      if (e.preventDefault) e.preventDefault();
+      if (canvas.setPointerCapture && e.pointerId !== undefined) { try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ } }
+      pointer = e.pointerId === undefined ? 'mouse' : e.pointerId;
+      if (isGrid) {
+        gridDraft = cur.cells.slice();
+        const k = cellAt(p);
+        if (tool.mode === 'fill') { floodFill(k); finish(); return; }
+        lastCell = k; paintCell(k);
+        return;
+      }
+      const total = cur.strokes.reduce((n, st) => n + st.points.length, 0);
+      if (cur.strokes.length >= 5000 || total >= 190000) { status.textContent = 'The pad is full. Undo or Clear to draw more.'; pointer = null; return; }
+      active = { color: tool.color, size: tool.size, erase: tool.mode === 'erase', points: [p] };
+      if (ctx) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); strokeOn(ctx, active, 0); }
+    }
+    function move(e) {
+      if (pointer === null || (e.pointerId !== undefined && e.pointerId !== pointer && pointer !== 'mouse')) return;
+      const list = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [];
+      for (const ev of list.length ? list : [e]) {
+        const p = at(ev);
+        if (!p) continue;
+        if (isGrid) { const k = cellAt(p); if (k >= 0 && k !== lastCell) { if (lastCell >= 0) lineCells(lastCell, k); else paintCell(k); lastCell = k; } continue; }
+        if (!active || active.points.length >= 10000) continue;
+        const q = active.points[active.points.length - 1];
+        if (Math.hypot(p[0] - q[0], p[1] - q[1]) < DRAW_POINT_STEP) continue;
+        active.points.push(p);
+        if (ctx) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); strokeOn(ctx, active, active.points.length - 1); }
+      }
+    }
+    function finish() {
+      if (pointer === null) return;
+      pointer = null;
+      if (isGrid) {
+        const draft = gridDraft; gridDraft = null; lastCell = -1;
+        if (!draft || draft.every((c, i) => c === cur.cells[i])) { paint(); return; }
+        remember(); commit({ cols: cur.cols, rows: cur.rows, cells: draft, width: cur.cols, height: cur.rows });
+        return;
+      }
+      const st = active; active = null;
+      if (!st) return;
+      remember(); status.textContent = '';
+      commit({ width: cur.width, height: cur.height, strokes: cur.strokes.concat([st]) });
+    }
+    canvas.addEventListener('pointerdown', down);
+    canvas.addEventListener('pointermove', move);
+    canvas.addEventListener('pointerup', finish);
+    canvas.addEventListener('pointercancel', finish);
+    canvas.addEventListener('lostpointercapture', finish);
+    return wrap;
+  }
+
+  // ---------- SVG drawn into a PNG by the browser (rasterSvg results) ----------
+  /**
+   * r.rasterSvg = { svg, width, height, background ('#rrggbb' or ''), filename, alt }: the SVG text is
+   * loaded into an <img> from a data URL (it can never run as page HTML), drawn onto a canvas of
+   * width × height over the background, and offered as a PNG download.
+   */
+  function renderRasterSvg(o) {
+    const fig = el('figure', { class: 'sa-figure sa-raster' });
+    const w = o && o.width, h = o && o.height;
+    if (!o || typeof o.svg !== 'string' || !Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w * h > L.MAX_IMAGE_PIXELS) {
+      fig.appendChild(el('p', { class: 'sa-note', text: 'This SVG could not be drawn (bad size).' }));
+      return fig;
+    }
+    const size = L.fmt(w, 0) + ' × ' + L.fmt(h, 0) + ' px';
+    const filename = L.imageFilename(o.filename || meta.slug || 'image', 'image/png');
+    const canvas = el('canvas', { class: 'sa-image-canvas', width: w, height: h, role: 'img', 'aria-label': (o.alt || 'PNG preview') + ', ' + size });
+    const btn = el('button', { type: 'button', class: 'sa-btn sa-image-download', disabled: true, text: 'Drawing the PNG…' });
+    const bar = el('div', { class: 'sa-image-actions' }, [btn]);
+    fig.append(el('div', { class: 'sa-image-frame' }, [canvas]), el('figcaption', { class: 'sa-figcaption', text: 'PNG · ' + size }), bar);
+    const problem = text => { btn.remove(); bar.appendChild(el('p', { class: 'sa-note sa-raster-problem', text })); };
+    if (!canDraw()) { problem('This browser cannot draw the PNG. Try a current version of Chrome, Edge, Firefox or Safari.'); return fig; }
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const ctx = canvas.getContext('2d');
+        if (o.background && /^#[0-9a-f]{6}$/i.test(o.background)) { ctx.fillStyle = o.background; ctx.fillRect(0, 0, w, h); }
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob(blob => {
+          if (!blob) { problem('The browser could not save this PNG (it may be too large). Try a smaller size.'); return; }
+          btn.disabled = false;
+          btn.textContent = 'Download PNG (' + L.fileSize(blob.size) + ')';
+          btn.setAttribute('data-bytes', String(blob.size));
+          btn.onclick = () => saveBlob(filename, blob);
+        }, 'image/png');
+      } catch (e) { problem('This browser would not turn this SVG into a PNG (it may block it for safety, or be out of memory). Try another browser or a smaller size.'); }
+    };
+    img.onerror = () => problem('This browser could not draw this SVG. It may use features browsers do not draw from a file, such as web fonts or linked images.');
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(o.svg);
+    return fig;
+  }
 
   // ---------- images ----------
   // Pixels are decoded and encoded with a canvas, which every current browser has.
@@ -422,9 +706,10 @@
 
   function renderImages(r) {
     const list = [].concat(r.image ? [r.image] : [], Array.isArray(r.images) ? r.images : []);
-    if (!list.length && r.svg === undefined) return;
+    if (!list.length && r.svg === undefined && !r.rasterSvg) return;
     const wrap = el('div', { class: 'sa-images' + (list.length > 1 ? ' sa-images-many' : '') });
     const done = list.map(im => { const x = renderImage(im); wrap.appendChild(x.node); return x.encoded; });
+    if (r.rasterSvg) wrap.appendChild(renderRasterSvg(r.rasterSvg));
     if (r.svg !== undefined && r.svg !== null && r.svg !== '') wrap.appendChild(renderSvg(r.svg, r.svgFilename, r.svgAlt, r.svgDownload));
     results.appendChild(wrap);
     // An .ico file packs some of the PNG images (favicons) into one download.

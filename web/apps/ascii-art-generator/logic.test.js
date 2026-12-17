@@ -41,3 +41,12 @@ test('bad input is refused with a friendly message', () => {
   assert.throws(() => run({ spacing: 'x' }), /valid number/);
   assert.throws(() => run({ fill: 'toString' }), /Choose a valid drawing character/);
 });
+
+test('symbols drawn with themselves stay literal, and the # comment frame leaves room for "# "', () => {
+  // "$" as its own fill must not be read as a replacement pattern: first row of $ is " ####"
+  assert.equal(run({ text: '$', fill: 'letter' }).text.split('\n')[0], ' $$$$');
+  const c = run({ text: 'HI', border: 'hashes' }).text.split('\n');
+  assert.deepEqual([c[0], c.length], ['# #   # ###', 5]);
+  // width 20 with a box leaves 16 inside: "HI" (9) fits, "HI HI" (5 + 1 + 3 + 1 + 3 for the space + 1 + 5 + 1 + 3 = 23) does not
+  assert.equal(run({ text: 'HI HI', width: '20', border: 'box' }).items[1].value, '2 ("HI", "HI")');
+});

@@ -30,6 +30,7 @@ from smallapps_win.spec import fail, number
 ACTIONS = ["Start", "Stop", "Show status and recent requests", "Check routes only"]
 METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS")
 MAX_ROUTES, MAX_TEXT, MAX_REQUEST_BODY, LOG_SIZE = 500, 5 * 1024 * 1024, 1024 * 1024, 200
+REQUEST_TIMEOUT = 10  # seconds a client may stay silent while sending a request before it is cut off
 NO_BODY = (204, 304)
 _KEY = re.compile(r"\s*([A-Za-z]+)\s+(\S+)(?:\s+(\d{3}))?\s*")
 _PARAM = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
@@ -147,6 +148,9 @@ def match(routes: list[Route], method: str, raw_path: str):
 class Handler(BaseHTTPRequestHandler):
     server_version = "smallAppsMockServer/1.0"
     protocol_version = "HTTP/1.1"
+    # Socket timeout for each connection: a client that stops sending halfway (or keeps an idle keep-alive
+    # connection open) is dropped after this many seconds instead of holding a server thread forever.
+    timeout = REQUEST_TIMEOUT
 
     def __init__(self, *a, routes, delay, cors, log, **kw):
         self.routes, self.delay, self.cors, self.log = routes, delay, cors, log

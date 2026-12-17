@@ -325,3 +325,76 @@ test('imageResize shrinking one axis and enlarging the other, in either pass ord
   assert.deepEqual(px(L.imageResize(col, 2, 1)).filter((_, i) => i % 4 === 0), [50, 50]);
   assert.throws(() => L.imageResize(grey([1]), 0, 1), /The new size must be at least 1 × 1/);
 });
+
+// ---- Drawings: strokes rasterised with round caps, checked against coverage worked out by hand ----
+const alphaGrid = im => { const out = []; for (let y = 0; y < im.height; y++) { const r = []; for (let x = 0; x < im.width; x++) r.push(im.data[(y * im.width + x) * 4 + 3]); out.push(r); } return out; };
+
+test('rasterStrokes: a dot is a round disc with a one-pixel soft edge', () => {
+  // Pen 2 (radius 1) at 2.5, 2.5, the centre of pixel (2, 2). Coverage = 1 + 0.5 - distance from the pixel centre:
+  // centre 0 -> 1 (255); side neighbours 1 -> 0.5 (128); diagonals √2 = 1.414 -> 0.086 (22); two away 2 -> 0.
+  const im = L.rasterStrokes(5, 5, [{ color: '#000000', size: 2, points: [[2.5, 2.5]] }]);
+  assert.deepEqual(alphaGrid(im), [[0, 0, 0, 0, 0], [0, 22, 128, 22, 0], [0, 128, 255, 128, 0], [0, 22, 128, 22, 0], [0, 0, 0, 0, 0]]);
+  assert.deepEqual(L.imagePixel(im, 2, 2), [0, 0, 0, 255]);
+});
+
+test('rasterStrokes: a line has round caps; erase removes paint; background flattens', () => {
+  // Pen 1 from (1, 2.5) to (4, 2.5): row 2 (centre y 2.5) is on the line. Pixels 1-3 are fully covered,
+  // pixel 0 (centre 0.5) and pixel 4 (centre 4.5) are 0.5 from the round caps -> half (128). Rows 1 and 3 are 1 away -> 0.
+  const line = [{ color: '#ff0000', size: 1, points: [[1, 2.5], [2, 2.5], [4, 2.5]] }];
+  const im = L.rasterStrokes(5, 4, line);
+  assert.deepEqual(alphaGrid(im)[2], [128, 255, 255, 255, 128]);
+  assert.deepEqual(alphaGrid(im)[1], [0, 0, 0, 0, 0]);
+  assert.deepEqual(L.imagePixel(im, 2, 2), [255, 0, 0, 255]);
+  // An eraser dot of pen 1 at the centre of pixel (2, 2) removes it completely; the neighbours' centres are
+  // 1 away (0.5 + 0.5 - 1 = 0), so they keep their paint. A pen-3 eraser there (1.5 + 0.5 - 1 = 1) clears them too.
+  L.drawStrokes(im, [{ color: '#000000', size: 1, erase: true, points: [[2.5, 2.5]] }]);
+  assert.deepEqual(alphaGrid(im)[2], [128, 255, 0, 255, 128]);
+  L.drawStrokes(im, [{ color: '#000000', size: 3, erase: true, points: [[2.5, 2.5]] }]);
+  assert.deepEqual(alphaGrid(im)[2], [128, 0, 0, 0, 128]);
+  // Over white: the half-covered end pixel keeps alpha 128, so green and blue are 255 × (1 - 128/255) = 127.
+  // Scale 2 doubles every coordinate.
+  const flat = L.rasterStrokes(5, 4, line, { background: [255, 255, 255] });
+  assert.deepEqual(L.imagePixel(flat, 0, 2), [255, 127, 127, 255]);
+  assert.deepEqual(L.imagePixel(flat, 0, 0), [255, 255, 255, 255]);
+  assert.equal(alphaGrid(L.rasterStrokes(10, 8, line, { scale: 2 }))[5][4], 255); // (2, 2.5) -> (4, 5): row 5 is on the line
+});
+
+test('strokeBounds, fitStrokes and imageTrim', () => {
+  const b = L.strokeBounds([{ color: '#000000', size: 4, points: [[12, 22], [108, 68]] }, { color: '#000000', size: 50, erase: true, points: [[0, 0]] }]);
+  assert.deepEqual(b, { x0: 10, y0: 20, x1: 110, y1: 70, width: 100, height: 50 }); // pen 4 adds 2 on each side; erasers do not count
+  assert.equal(L.strokeBounds([]), null);
+  // 100 × 50 of ink into 220 wide with a 10 margin: scale (220 - 20) / 100 = 2, height 50 × 2 + 20 = 120,
+  // and the ink's corner (10, 20) lands at (10, 10): dx = 10 - 20 = -10, dy = 10 - 40 = -30.
+  assert.deepEqual(L.fitStrokes(b, 220, 10), { scale: 2, dx: -10, dy: -30, width: 220, height: 120 });
+  assert.throws(() => L.fitStrokes(b, 20, 10), /more than twice the margin/);
+  // One opaque pixel at (3, 1) of a 5 × 5 image, trimmed with a 1-pixel margin -> 3 × 3 with the pixel in the middle.
+  const im = L.imageNew(5, 5); L.setPixel(im, 3, 1, [9, 8, 7, 255]);
+  assert.deepEqual(L.inkBounds(im), { x: 3, y: 1, width: 1, height: 1 });
+  const t = L.imageTrim(im, 1);
+  assert.equal(t.width, 3); assert.equal(t.height, 3);
+  assert.deepEqual(L.imagePixel(t, 1, 1), [9, 8, 7, 255]);
+  assert.deepEqual(L.imagePixel(t, 0, 0), [0, 0, 0, 0]);
+  assert.equal(L.imageTrim(L.imageNew(2, 2), 4), null);
+});
+
+test('scaleNearest and cellsImage keep hard pixel edges', () => {
+  const g = L.cellsImage(2, 1, ['#ff0000', '']);
+  assert.deepEqual(Array.from(g.data), [255, 0, 0, 255, 0, 0, 0, 0]);
+  const big = L.scaleNearest(g, 2); // each pixel becomes a 2 × 2 block
+  assert.equal(big.width, 4); assert.equal(big.height, 2);
+  assert.deepEqual(alphaGrid(big), [[255, 255, 0, 0], [255, 255, 0, 0]]);
+  assert.deepEqual(L.imagePixel(big, 1, 1), [255, 0, 0, 255]);
+  assert.throws(() => L.scaleNearest(g, 1.5), /whole number/);
+  assert.throws(() => L.scaleNearest(L.imageNew(4000, 4000), 2), /The limit is 40 megapixels/);
+});
+
+test('drawingInput checks and copies a drawing, and refuses anything else', () => {
+  assert.equal(L.drawingInput(''), null);
+  const d = L.drawingInput({ width: 10, height: 5, strokes: [{ color: '#AABBCC', size: 3, points: [[1, 2]] }], data: 'ignored' });
+  assert.deepEqual(d, { grid: false, width: 10, height: 5, strokes: [{ color: '#aabbcc', size: 3, erase: false, points: [[1, 2]] }] });
+  assert.deepEqual(L.drawingInput({ cols: 2, rows: 1, cells: ['#FF0000', null] }).cells, ['#ff0000', '']);
+  assert.throws(() => L.drawingInput({ width: 10, height: 5, strokes: [{ color: 'red', size: 3, points: [[1, 2]] }] }, 'your signature'), /Could not read your signature\. Press Clear/);
+  assert.throws(() => L.drawingInput({ width: 10, height: 5, strokes: [{ color: '#000000', size: 3, points: [[NaN, 2]] }] }), /Could not read the drawing/);
+  assert.throws(() => L.drawingInput({ cols: 2, rows: 2, cells: ['', ''] }), /Could not read/);
+  assert.throws(() => L.drawingInput('a picture'), /Could not read/);
+});
