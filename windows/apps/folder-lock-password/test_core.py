@@ -174,11 +174,13 @@ def test_links_are_not_followed_and_crafted_names_are_refused(tmp_path):
         pytest.skip("cannot make links here")
     plan = core.plan_folder(src)
     assert [rel for _, rel in plan.files] == ["keep.txt"] and plan.stats.links == 1
-    # two names that differ only in case could not both come back on Windows: the second is reported, not stored
-    (src / "KEEP.txt").write_bytes(b"K")
-    r = run(folder=str(src))
-    assert dict(r.items)["Files locked"] == "1 of 2"
-    assert [row[2] for row in r.rows if row[0] == "keep.txt"] == ["NOT LOCKED: this name cannot be made on Windows"]
+    # two names that differ only in case could not both come back on Windows: the second is reported, not stored.
+    # Only a case-sensitive folder (Linux) can hold both; on Windows "KEEP.txt" is the same file as "keep.txt".
+    if not (src / "KEEP.txt").exists():
+        (src / "KEEP.txt").write_bytes(b"K")
+        r = run(folder=str(src))
+        assert dict(r.items)["Files locked"] == "1 of 2"
+        assert [row[2] for row in r.rows if row[0] == "keep.txt"] == ["NOT LOCKED: this name cannot be made on Windows"]
     # a vault (made with the right password) that names a path outside the folder is refused, nothing written
     vault = tmp_path / "evil.vault"
     salt, prefix = b"s" * 16, b"p" * 7
