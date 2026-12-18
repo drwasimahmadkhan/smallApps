@@ -53,8 +53,10 @@ fun kind(body: String): String {
     val compact = t.replace(Regex("[\\s-]"), "")
     return when {
         Regex("^[A-Za-z]{2}\\d{2}[A-Za-z0-9]{11,30}$").matches(compact) -> {
-            val ok = ibanValid(compact) && (!compact.uppercase().startsWith("PK") || compact.length == 24)
-            if (ok) "IBAN, check digits OK" else "IBAN, check digits WRONG: re-copy it"
+            val pk = compact.uppercase().startsWith("PK")
+            val ok = ibanValid(compact) && (!pk || compact.length == 24)
+            // A code from another country that fails the check may simply not be an IBAN (a tracking or order code).
+            if (ok) "IBAN, check digits OK" else if (pk) "IBAN, check digits WRONG: re-copy it" else "Code (if it is an IBAN, its check digits are WRONG)"
         }
         Regex("^(\\+92|0092|92|0)3\\d{9}$").matches(compact) -> "Pakistani mobile " + compact.takeLast(10).let { "0${it.take(3)} ${it.drop(3)}" }
         Regex("^\\d{5}-\\d{7}-\\d$").matches(t) -> "CNIC number (format only)"

@@ -2,6 +2,8 @@
 
 Agenda timer for meetings.
 
+The **Run meeting timer** button opens a live window that updates by itself; nothing runs while that window is closed.
+
 - **Platform:** Windows 10/11 (also runs on macOS/Linux with Python)
 - **Category:** Productivity
 - **Extra libraries:** none (Python standard library only)

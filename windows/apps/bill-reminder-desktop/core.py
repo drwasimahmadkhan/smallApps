@@ -45,9 +45,7 @@ def text(value, label: str, *, required: bool = True, max_len: int = MAX_TEXT) -
         fail(f"Enter the {label.lower()}.")
     if len(t) > max_len:
         fail(f"{label} is too long (at most {max_len} characters).")
-    if t[:1] in ("=", "+", "@"):
-        fail(f"{label} cannot start with =, + or @ (Excel would treat it as a formula).")
-    return t
+    return t  # = + @ are fine (a note like +92 300 1234567): cell_out guards every cell on write
 
 
 def cell_out(value) -> str:
@@ -220,6 +218,10 @@ def read_book(path: Path, columns: list[str], keep: tuple[str, ...] = ()) -> lis
         r = rows[i]
         if not any(c.strip() for c in r):
             continue
+        if h is not None and len(r) > len(rows[h]):  # e.g. 8,400 typed without quotes: split into 8 and 400
+            fail(f"Row {i + 1} of the book has {len(r)} values but the first row names only {len(rows[h])} columns. "
+                 "A number with a comma, like 8,400, must be in quotes (\"8,400\") or written 8400; Excel's Save As "
+                 "CSV does this by itself.")
         out.append((i + 1, {col: (cell_in(r[j]) if col in keep else cell_in(clean(r[j]))) if j < len(r) else ""
                             for col, j in where.items()}))
     return out

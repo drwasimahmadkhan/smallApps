@@ -158,7 +158,10 @@ object Num {
         if (n == 0.0 || abs(n) < 1e-12) return "0"
         if (abs(n) < 1e-9) return tiny(n)
         if (abs(n - n.roundToLong()) < 1e-9 && abs(n) < 1e15) return String.format(Locale.US, "%,d", n.roundToLong())
-        val s = String.format(Locale.US, "%,.${maxDecimals}f", n).trimEnd('0').trimEnd('.')
+        val raw = String.format(Locale.US, "%,.${maxDecimals.coerceAtLeast(0)}f", n)
+        // Trim zeros only after a decimal point: with no point, "1,200,000,000,000,000" or "1,230" (0 decimals)
+        // must keep its zeros.
+        val s = if ('.' in raw) raw.trimEnd('0').trimEnd('.') else raw
         return if (allZero(s)) tiny(n) else s
     }
 

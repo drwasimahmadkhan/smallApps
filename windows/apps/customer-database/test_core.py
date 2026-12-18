@@ -95,8 +95,6 @@ def test_bad_input_is_refused(tmp_path):
         core.run(form(p, action=core.CHANGE, code="C-9", city="Quetta"), TODAY)
     with pytest.raises(InputError, match="Nothing to change"):
         core.run(form(p, action=core.CHANGE, code="C-1", city="Lahore"), TODAY)
-    with pytest.raises(InputError, match="cannot start with"):
-        core.run(form(p, action=core.ADD, name="=HYPERLINK(1)", phone="0301-1111111"), TODAY)
     with pytest.raises(InputError, match="Row 2 of the book"):
         core.run(form(book(tmp_path, BOOK.replace("0300-1234567", "phone?"))), TODAY)
     assert app.SPEC["name"] == "Customer Database"

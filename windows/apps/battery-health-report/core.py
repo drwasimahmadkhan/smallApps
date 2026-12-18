@@ -69,21 +69,45 @@ def parse_xml(text: str) -> tuple[list[dict], list[dict]]:
     return bats, hist
 
 
+_NUM = r"\d[\d.,\s\u00a0\u202f']*?\s*mWh"
+
+
+def _values_after(plain: str, label: str) -> list[str]:
+    """The mWh values right after a label: one per battery, as the report has a column for each battery
+    ("DESIGN CAPACITY 45,000 mWh 23,480 mWh"). The capacity history table puts dates after its headings, so it
+    gives nothing here."""
+    m = re.search(r"\b" + label + r"((?:\s+" + _NUM + r")+)", plain, re.I)
+    return re.findall(r"(\d[\d.,\s\u00a0\u202f']*?)\s*mWh", m.group(1)) if m else []
+
+
+def _words_after(plain: str, label: str, nxt: str, n: int) -> list[str]:
+    """Text values between a label and the next one: split per battery when the count fits, else ''."""
+    m = re.search(r"\b" + label + r"\s+(.*?)\s+" + nxt + r"\b", plain, re.I)
+    if not m:
+        return [""] * n
+    seg = m.group(1).strip()
+    if n == 1:
+        return [seg]
+    parts = seg.split()
+    return parts if len(parts) == n else [""] * n
+
+
 def parse_html(text: str) -> list[dict]:
-    """Batteries from the usual battery-report.html (its 'Installed batteries' table)."""
+    """Batteries from the usual battery-report.html (its 'Installed batteries' table, one column per battery)."""
     plain = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
-    num = r"(\d[\d.,\s\u00a0\u202f']*?)\s*mWh"
-    designs = [_mwh(m) for m in re.findall(r"DESIGN CAPACITY\s+" + num, plain, re.I)]
-    fulls = [_mwh(m) for m in re.findall(r"FULL CHARGE CAPACITY\s+" + num, plain, re.I)]
-    cycles = re.findall(r"CYCLE COUNT\s+(\d+|-)", plain, re.I)
-    chem = re.findall(r"CHEMISTRY\s+(\S+)", plain, re.I)
-    maker = re.findall(r"MANUFACTURER\s+(\S+)", plain, re.I)
+    designs = [_mwh(m) for m in _values_after(plain, "DESIGN CAPACITY")]
+    fulls = [_mwh(m) for m in _values_after(plain, "FULL CHARGE CAPACITY")]
     if not designs or len(designs) != len(fulls):
         fail("No battery capacities were found in this report. Make the report again with "
              "'powercfg /batteryreport' (or choose the .xml version).")
-    return [{"id": f"Battery {i}", "maker": maker[i - 1] if i <= len(maker) else "",
-             "chemistry": chem[i - 1] if i <= len(chem) else "", "design": d, "full": f,
-             "cycles": cycles[i - 1] if i <= len(cycles) else "", "relative": False}
+    n = len(designs)
+    m = re.search(r"\bCYCLE COUNT((?:\s+(?:\d+|-))+)", plain, re.I)
+    cycles = m.group(1).split()[:n] if m else []
+    cycles += [""] * (n - len(cycles))
+    chem = _words_after(plain, "CHEMISTRY", "DESIGN CAPACITY", n)
+    maker = _words_after(plain, "MANUFACTURER", "(?:SERIAL NUMBER|CHEMISTRY)", n)
+    return [{"id": f"Battery {i}", "maker": maker[i - 1], "chemistry": chem[i - 1], "design": d, "full": f,
+             "cycles": cycles[i - 1], "relative": False}
             for i, (d, f) in enumerate(zip(designs, fulls), 1)]
 
 
@@ -140,7 +164,9 @@ def evaluate(text: str, v: dict) -> Result:
         if hours is not None and h is not None:
             items.append((f"Expected battery life now{tag}", f"about {hours * min(h, 100) / 100:.1f} hours "
                           f"(was {hours:g} when new)"))
-        cyc = b["cycles"] if re.fullmatch(r"\d{1,6}", str(b["cycles"] or "")) and str(b["cycles"]) != "0" else "not reported"
+        cyc = str(b["cycles"] or "")
+        cyc = (cyc if cyc != "0" else "0 (many batteries do not report cycles)") if re.fullmatch(r"\d{1,6}", cyc) \
+            else "not reported"
         name = " ".join(x for x in (b["maker"], b["id"]) if x) or f"Battery{tag}"
         rows += [[name, "Design capacity (when new)", f"{b['design']:,}{unit}" if b["design"] else "not reported"],
                  [name, "Full charge capacity (now)", f"{b['full']:,}{unit}" if b["full"] else "not reported"],
@@ -149,6 +175,7 @@ def evaluate(text: str, v: dict) -> Result:
         if h is not None and h > 100:
             notes.append("Health above 100% is normal for a new battery: it holds a little more than its rating.")
     if v.get("history") and hist:
+        hist = sorted(hist, key=lambda e: e["date"])
         first, last = hist[0], hist[-1]
         h0, h1 = health(first["full"], first["design"]), health(last["full"], last["design"])
         items.append(("Change in the report's history", f"{h0:.0f}% on {first['date']} to {h1:.0f}% on {last['date']}"))

@@ -114,3 +114,35 @@ def test_bad_input_is_refused(tmp_path):
         app.compute(v(which=core.WINDOWS), {"TEMP": str(temp)}, NOW)
     with pytest.raises(InputError, match="which temp folder"):
         app.compute(v(which="Everything"), env, NOW)
+
+
+def test_short_8_3_names_are_compared_as_long_paths(monkeypatch):
+    # Windows often gives %TEMP% as C:\Users\ALIKHA~1\AppData\Local\Temp while LOCALAPPDATA is spelled out:
+    # both name the same folder, which must count once. (GetLongPathNameW is stood in for by a fake here.)
+    real = core.long_path
+    monkeypatch.setattr(core, "long_path", lambda p: real(str(p).replace("ALIKHA~1", "AliKhan")))
+    short = os.path.join(os.sep, "x", "Users", "ALIKHA~1", "AppData", "Local", "Temp")
+    env = {"TEMP": short, "TMP": short + os.sep, "LOCALAPPDATA": os.path.join(os.sep, "x", "Users", "AliKhan",
+                                                                              "AppData", "Local")}
+    assert core._norm(short) == core._norm(Path(env["LOCALAPPDATA"]) / "Temp")
+    assert core.known_temp(env)[core.MINE] == [Path(short)]           # one folder, not three
+    assert core._norm(short) != core._norm(os.path.join(os.sep, "x", "Users", "AliKhan", "AppData", "Local"))
+
+
+def test_home_given_by_another_name_is_still_refused(tmp_path):
+    # A short or linked name for the home folder ("TEMPUS~1" for C:\Users\TempUser) contains "temp", so only
+    # the long, resolved path shows it is the home folder; a link named Temp that leads to Documents is refused.
+    home = tmp_path / "TempUser"
+    docs = home / "Documents"
+    make(docs / "thesis.docx", 100, 400)
+    try:
+        (tmp_path / "TEMPUS~1").symlink_to(home, target_is_directory=True)
+        (tmp_path / "Temp").symlink_to(docs, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("this system does not allow symbolic links")
+    env = {"USERPROFILE": str(home)}
+    with pytest.raises(InputError, match="not a temp folder"):
+        app.compute(v(which=core.OTHER, other=str(tmp_path / "TEMPUS~1"), delete=True, days="0"), env, NOW)
+    with pytest.raises(InputError, match='"Temp" leads to .*Documents", which does not look like a temp folder'):
+        app.compute(v(delete=True, days="0"), {"TEMP": str(tmp_path / "Temp")}, NOW)
+    assert (docs / "thesis.docx").exists()

@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -13,7 +14,7 @@ import java.time.temporal.ChronoUnit
 data class Customer(val name: String, val phone: String, val digits: String, val area: String, val last: LocalDate?, val note: String)
 
 /**
- * Pakistani numbers: "+92 321 7654321", "0092-321-7654321", "3217654321" and "0321 7654321" all become "0321-7654321".
+ * Pakistani numbers: "+92 321 7654321", "0092-321-7654321", "92 321 7654321", "3217654321" and "0321 7654321" all become "0321-7654321".
  * Landlines and other numbers are kept as typed. Returns (display, digits only).
  */
 fun phone(raw: String, label: String): Pair<String, String> {
@@ -21,7 +22,7 @@ fun phone(raw: String, label: String): Pair<String, String> {
     if (t.isEmpty()) return "—" to ""
     if (!Regex("""^\+?[0-9 ()\-]+$""").matches(t)) fail("$label: \"$t\" is not a phone number. Use digits, spaces, dashes or a leading +.")
     var d = t.filter { it.isDigit() }
-    if (t.startsWith("+92")) d = "0" + d.drop(2) else if (d.startsWith("0092")) d = "0" + d.drop(4) else if (Regex("""^3\d{9}$""").matches(d)) d = "0$d"
+    if (t.startsWith("+92")) d = "0" + d.drop(2) else if (d.startsWith("0092")) d = "0" + d.drop(4) else if (Regex("""^923\d{9}$""").matches(d)) d = "0" + d.drop(2) else if (Regex("""^3\d{9}$""").matches(d)) d = "0$d"
     if (d.length !in 7..13) fail("$label: \"$t\" has ${d.length} digits; a phone number has 7 to 13.")
     return (if (Regex("""^03\d{9}$""").matches(d)) d.take(4) + "-" + d.drop(4) else t) to d
 }
@@ -29,12 +30,13 @@ fun phone(raw: String, label: String): Pair<String, String> {
 /** Lines like "Haji Aslam, 0300-1234567, Saddar, 2026-12-10, buys rice in bulk" (the note may contain commas). */
 fun parseCustomers(text: String?, today: LocalDate): List<Customer> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        // Rows keeps the note (5th field) exactly as typed, "owes 8,400" included; split(",") turned it into "owes 8, 400".
+        val p = Rows.fields(line, 4..5, limit = 5)
         if (p.size < 4 || p[0].isEmpty()) fail("Line ${i + 1}: write name, phone, area, last contact date, note, like \"Haji Aslam, 0300-1234567, Saddar, 2026-12-10, buys rice\".")
         val (shown, digits) = phone(p[1], "Line ${i + 1}")
         val last = p[3].takeIf { it.isNotEmpty() }?.let { Dates.parse(it, "the last contact date on line ${i + 1}") }
         if (last != null && last.isAfter(today)) fail("Line ${i + 1}: the last contact date is after today.")
-        Customer(p[0], shown, digits, p[2], last, p.drop(4).joinToString(", ").trim())
+        Customer(p[0], shown, digits, p[2], last, p.getOrNull(4).orEmpty())
     }
     if (out.isEmpty()) fail("Add at least one customer.")
     return out

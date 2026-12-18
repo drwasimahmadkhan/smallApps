@@ -115,8 +115,6 @@ def test_bad_input_is_refused(tmp_path):
         core.run(form(p, action=core.MARK, task="pay gas bil"), NOW)
     with pytest.raises(InputError, match="already on your list"):
         core.run(form(p, action=core.ADD, task="PAY GAS BILL", due="today"), NOW)
-    with pytest.raises(InputError, match="formula"):
-        core.run(form(p, action=core.ADD, task="=HYPERLINK(1)"), NOW)
     # a broken row in the file is named by its row number
     p.write_text("Date,Task,Entry,Due,Time,Repeat,Remind,Priority,Note\n16-12-2026,A,Done,,,,,,\n", encoding="utf-8")
     with pytest.raises(InputError, match="Row 2 of the book"):

@@ -6,9 +6,13 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
+
+/** "7", "7 days", "1 day", "7d" or "1,000 days": call again every so many days. */
+private val EVERY = Regex("""^([+-]?[\d,.]+)\s*(?:days?|d)?$""", RegexOption.IGNORE_CASE)
 
 data class Contact(val name: String, val last: LocalDate, val due: LocalDate, val note: String, val line: Int)
 
@@ -19,13 +23,15 @@ fun parseContacts(text: String?, today: LocalDate): List<Contact> {
     if (lines.size > 500) fail("Keep the list to 500 people or fewer.")
     return lines.mapIndexed { i, line ->
         val n = i + 1
-        val p = line.split(",").map { it.trim() }
+        // Rows keeps a grouped number ("1,000 days") whole, and the 4th field keeps the note's own commas as typed.
+        val p = Rows.fields(line, 3..4, limit = 4)
         if (p.size < 3 || p[0].isEmpty()) fail("Line $n: write name, last spoke (YYYY-MM-DD), call-back date or every how many days, like \"Ahmed, 2026-12-10, 7\".")
         val last = Dates.parse(p[1], "the last-spoke date on line $n")
         if (last.isAfter(today)) fail("Line $n: the last-spoke date is after today.")
-        val due = if (p[2].contains("-")) Dates.parse(p[2], "the call-back date on line $n").also { if (it.isBefore(last)) fail("Line $n: the call-back date is before the last time you spoke.") }
-            else last.plusDays(Num.parseInt(p[2].removeSuffix("days").removeSuffix("d").trim(), "Days between calls on line $n", min = 1, max = 3650).toLong())
-        Contact(p[0], last, due, p.drop(3).joinToString(", "), i)
+        val every = EVERY.matchEntire(p[2])
+        val due = if (every == null) Dates.parse(p[2], "the call-back date on line $n").also { if (it.isBefore(last)) fail("Line $n: the call-back date is before the last time you spoke.") }
+            else last.plusDays(Num.parseInt(every.groupValues[1], "Days between calls on line $n", min = 1, max = 3650).toLong())
+        Contact(p[0], last, due, p.getOrNull(3).orEmpty(), i)
     }
 }
 

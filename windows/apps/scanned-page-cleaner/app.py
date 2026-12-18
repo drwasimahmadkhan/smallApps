@@ -5,7 +5,7 @@ from pathlib import Path
 import core
 from smallapps_win.files import WalkStats, split_paths, unique_path, walk_files
 from smallapps_win.images import IMAGE_EXT, open_image, output_dir, save_image
-from smallapps_win.spec import Input, Result, fail
+from smallapps_win.spec import Input, InputError, Result, fail
 
 TYPES = [("Scans", " ".join("*" + e for e in IMAGE_EXT + (".pdf",))), ("All files", "*.*")]
 
@@ -44,7 +44,7 @@ def compute(v: dict) -> Result:
     for p in paths:
         try:
             pages = core.pdf_pages(p) if p.suffix.lower() == ".pdf" else [(p.name, open_image(p))]
-        except ValueError as e:
+        except (ValueError, InputError) as e:  # a locked or broken PDF skips that file, not the batch
             rows.append([p.name, "", "", "", f"Skipped: {e}"])
             continue
         for n, (label, img) in enumerate(pages, 1):
@@ -61,7 +61,7 @@ def compute(v: dict) -> Result:
                     saved = save_image(res, unique_path(out / (stem + ".png"))).name
                 done += 1
                 rows.append([label, saved, f"{angle:+.2f}°" if angle else "level", f"{ink * 100:.1f}%", "OK"])
-            except ValueError as e:
+            except (ValueError, InputError) as e:  # a failed save (InputError) skips this page, not the batch
                 rows.append([label, "", "", "", f"Skipped: {e}"])
     items = [("Pages cleaned", str(done)), ("Pages skipped", str(len(rows) - done))]
     if pdf_pages:

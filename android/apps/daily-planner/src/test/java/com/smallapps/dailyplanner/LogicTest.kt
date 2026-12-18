@@ -40,13 +40,22 @@ class LogicTest {
         assertEquals("Overlap", o.rows[0][3]); assertEquals("Overlap", o.rows[1][3])
     }
 
+    @Test fun dashesAndCommasInActivities() {
+        // An en dash between times is read like "-"; the activity keeps its own commas and amounts. 09:15 to 10:45 is 1 h 30 min.
+        val b = parsePlan("09:15–10:45, Bank: deposit Rs 8,400, pay bills")[0]
+        assertEquals(555, b.start); assertEquals(645, b.end)
+        assertEquals("Bank: deposit Rs 8,400, pay bills", b.what)
+        assertEquals("1 h 30 min", length(b.end - b.start))
+    }
+
     @Test fun helpers() { assertEquals(450, minutes("7:30", "t")); assertEquals("1 h 5 min", length(65)); assertEquals("45 min", length(45)) }
 
     @Test fun bad() {
         assertThrows(InputError::class.java) { parsePlan("") }
         assertThrows(InputError::class.java) { parsePlan("9 to 10, Gym") }
         assertThrows(InputError::class.java) { parsePlan("10:00-09:00, Gym") }
-        assertThrows(InputError::class.java) { parsePlan("09:00-09:75, Gym") }
+        val e75 = assertThrows(InputError::class.java) { parsePlan("09:00-09:75, Gym") }
+        assertEquals("The end time on line 1 is not a real time of day.", e75.message)
         assertThrows(InputError::class.java) { parsePlan("24:00-24:00, Gym") }
         val e = assertThrows(InputError::class.java) { run(mapOf("dayEnd" to "05:00")) }
         assertTrue(e.message!!.contains("end after"))

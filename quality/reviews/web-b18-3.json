@@ -1,0 +1,35 @@
+{
+ "web/audio-recorder": {
+  "useful": 8, "complete": 8, "correct": 8, "edges": 8,
+  "note": "Checked by hand: a 1 s, 440 Hz tone at amplitude 0.5 recorded at 48 kHz gives a 96,044-byte mono WAV (44 + 48,000 x 2, shown 93.8 KB), peak 20 log10(0.5) = -6.0 dBFS and RMS 0.5/sqrt2 = -9.0 dBFS; at 16 kHz the WAV is 32,044 bytes and the tone matches the ideal 16 kHz samples within 0.002, while a 12 kHz tone (above the new 8 kHz limit) is cut by over 70 dB. The WAV header and samples were read back byte by byte. Limits: Start/Stop only (no pause); WAV for up to about 22 minutes, longer notes download as the original WebM/MP4/Ogg only; the recording lives in the page until downloaded. Recording paths are tested with fake getUserMedia/MediaRecorder in jsdom: no real browser was available here to try a microphone.",
+  "fixed": ["Resampling a 10-minute note took 21 s: rebuilt as a precomputed polyphase windowed-sinc filter (1.3 s, cached per recording)",
+   "A silent note showed 'silent: silent: ...' as its level", "A recording over about 22 minutes would have been decoded anyway (hundreds of MB, can crash a phone tab): the runtime now skips decoding and says to download the original",
+   "File labels read 'WEBM'; now use the format name (WebM, MP4)"],
+  "drop": false
+ },
+ "web/audio-trimmer": {
+  "useful": 8, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand at 10 samples a second: cutting 0.5-1.5 s of a flat 0.5 signal keeps exactly 10 samples, a 0.3 s fade-in gives gains 0, 1/3, 2/3 and a 0.2 s fade-out gives 1/2 then 0; normalising a 0.25 peak to -6 dBFS multiplies by 10^(-6/20)/0.25 (+6.04 dB); stereo 0.6/0.2 mixes to 0.4. A 1 kHz sine at 44.1 kHz cut at 0.5 s keeps 44,100 samples starting exactly at original sample 22,050. Limits: saves WAV only (browsers have no MP3 encoder), files are decoded at 44.1 kHz, about 12 minutes of stereo at most, cut points are typed (the waveform shows them but cannot be dragged); a player under the chooser shows the position when paused.",
+  "fixed": ["Typing the end time exactly as the app shows the length (rounded to hundredths) was refused as past the end; now accepted as the end",
+   "Files with more than 8 channels would have had extra channels dropped silently; now refused with a message"],
+  "drop": false
+ },
+ "web/video-frame-grabber": {
+  "useful": 7, "complete": 8, "correct": 8, "edges": 8,
+  "note": "Checked by hand: a 1920 x 1080 video scaled to 640 wide gives 640 x 360 frames (1080 x 640 / 1920); 'every 5 s' on a 12.5 s video gives 0, 5 and 10 s and on a 10 s video 0 and 5 (the very end often has no picture); a 600 s video every 5 s is refused as 120 frames with advice of at least 10 s; 40 full-HD frames are refused as 82.9 megapixels. File names carry frame number and time (holiday-02-0m05s.png). Limits: each frame has its own download (no ZIP); 60 frames and 48 megapixels at a time; the frame shown at a time is whatever the browser seeks to, which can be a frame early or late in some files; iPhone Safari may not read frames from a video it has not played. Tested with a fake <video> and canvas in jsdom; not tried in a real browser here.",
+  "fixed": ["Typing the video's length as shown (rounded) was refused as after the end", "Seeking to the time the video already shows could wait for a 'seeked' event that some browsers do not send: now answered at once"],
+  "drop": false
+ },
+ "web/video-to-gif": {
+  "useful": 8, "complete": 8, "correct": 8, "edges": 8,
+  "note": "Checked by hand: 3 s at 10 fps from 1:00 of a 1280 x 720 video asks for 30 frames at 60.0, 60.1 ... 62.9 s at 320 x 180, and the GIF read back has 30 frames of 10 hundredths, the NETSCAPE loop block and size 320 x 180; at 15 fps the delays are 7, 6, 7, 7, 6, 7 ... summing to 100 for 15 frames; 'play once' leaves out the loop block; starting 1 s before the end of a 4 s video gives a 1 s GIF with a note. The GIF encoder (LZW with table resets, median-cut palette) is tested by decoding its bytes with an independent decoder. Limits: up to 15 s, 480 px and 15 fps; one palette for all frames and no dithering, so gradients band; no sound; encoding blocks the page for a second or two on long clips.",
+  "fixed": ["After choosing a video the page kept saying 'Opening the video...' until the button was pressed; now says it is ready", "The page showed no sign of work while the GIF was encoded; it now says 'Working on the pictures...' and paints before encoding"],
+  "drop": false
+ },
+ "web/screen-recorder-browser": {
+  "useful": 8, "complete": 7, "correct": 8, "edges": 7,
+  "note": "Checked by hand: a 60 s, 7,500,000-byte recording shows 7.15 MB (7,500,000 / 1,048,576) and 1.00 Mbit/s (7,500,000 x 8 / 60); WebM (VP9, Opus) and Safari's MP4 keep their own extension; the time limit (1-120 whole minutes) and frame rate reach getDisplayMedia when Start is pressed. The runtime test checks the red notice and tab title while recording, the microphone being added and mixed, and the stop when sharing ends (fake getDisplayMedia/MediaRecorder). Honest limits stated in the app: desktop Chrome, Edge, Firefox and Safari 13+ on a Mac only; most phones cannot; browsers write WebM without a stored length, so some players cannot seek it (no WebM repair is attempted); the video is held in memory until downloaded. Not tried with a real screen here.",
+  "fixed": ["The frame-rate option was looked up with a plain object index ('constructor' would pass a function); now uses L.own", "A mixing AudioContext created after the sharing dialog could start suspended (silent sound); now resumed", "The download read 'WEBM video'; now 'WebM video'"],
+  "drop": false
+ }
+}

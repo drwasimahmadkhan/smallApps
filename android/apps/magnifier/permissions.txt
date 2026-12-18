@@ -1,0 +1,2 @@
+# Camera for the magnifier picture, only while the screen is open (asked when the app opens; nothing is saved or sent)
+android.permission.CAMERA

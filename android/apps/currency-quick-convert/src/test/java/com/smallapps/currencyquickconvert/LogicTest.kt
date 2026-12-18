@@ -36,6 +36,13 @@ class LogicTest {
         assertEquals("0 AED is" to "0.00 PKR", run(mapOf("amount" to "0")).items[0])
     }
 
+    @Test fun smallRateAndGroupedAmount() {
+        // Rial-sized rate: 1 IRR = 0.0066 PKR. 1,500,000 IRR x 0.0066 = 9,900 PKR; 1 / 0.0066 = 151.5152 IRR per PKR.
+        val o = run(mapOf("local" to "IRR", "rate" to "0.0066", "fee" to "0", "amount" to "1,500,000"))
+        assertEquals("1,500,000 IRR is" to "9,900.00 PKR", o.items[0])
+        assertEquals("1 PKR = 151.5152 IRR", o.items[4].second)
+    }
+
     @Test fun ladderAmounts() {
         assertEquals(listOf(1000.0, 5000.0), parseLadder("1,000 5,000"))
         assertEquals(listOf(1.0, 5.0, 10.0), parseLadder("1,5,10"))
@@ -44,6 +51,10 @@ class LogicTest {
 
     @Test fun bad() {
         assertThrows(InputError::class.java) { run(mapOf("rate" to "0")) }
+        // A rate so small that 1 / rate would be astronomically large is refused with the limit named.
+        val tiny = assertThrows(InputError::class.java) { run(mapOf("rate" to "1e-300")) }
+        assertEquals("Rate must be at least 0.00000001.", tiny.message)
+        assertThrows(InputError::class.java) { run(mapOf("rate" to "1,5")) }
         assertThrows(InputError::class.java) { run(mapOf("rate" to "seventy")) }
         assertThrows(InputError::class.java) { run(mapOf("local" to "Dirham")) }
         assertThrows(InputError::class.java) { run(mapOf("local" to "pkr")) }

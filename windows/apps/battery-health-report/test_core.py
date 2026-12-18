@@ -108,3 +108,29 @@ def test_bad_options_and_files_are_refused_kindly(tmp_path):
     with pytest.raises(InputError, match="Choose the saved"):
         core.read_report_file("  ")
     assert core.report_args("C:\\t\\r.xml") == ["powercfg", "/batteryreport", "/xml", "/output", "C:\\t\\r.xml"]
+
+
+# A ThinkPad with two batteries: the HTML report has one column per battery.
+TWO = """<html><body><h2>Installed batteries</h2><table>
+<tr><td>NAME</td><td>01AV489</td><td>01AV490</td></tr>
+<tr><td>MANUFACTURER</td><td>SMP</td><td>LGC</td></tr>
+<tr><td>SERIAL NUMBER</td><td>123</td><td>456</td></tr>
+<tr><td>CHEMISTRY</td><td>LiP</td><td>LION</td></tr>
+<tr><td>DESIGN CAPACITY</td><td>23,480 mWh</td><td>23,200 mWh</td></tr>
+<tr><td>FULL CHARGE CAPACITY</td><td>17,610 mWh</td><td>11,600 mWh</td></tr>
+<tr><td>CYCLE COUNT</td><td>412</td><td>0</td></tr></table>
+<h2>Recent usage</h2><table><tr><td>START TIME</td><td>CAPACITY REMAINING</td></tr>
+<tr><td>2026-12-01 09:00:00</td><td>9,000 mWh</td></tr></table></body></html>"""
+
+
+def test_html_report_with_two_batteries_reads_both():
+    res = core.evaluate(TWO, {"limit": "80"})
+    items = dict(res.items)
+    # 17,610 / 23,480 = 0.75 exactly; 11,600 / 23,200 = 0.50 exactly
+    assert items["Battery health 1"] == "75%" and items["Battery health 2"] == "50%"
+    assert items["Verdict 1"] == "Worn: lasts noticeably less than new"     # 60 <= 75 < 80
+    assert items["Verdict 2"] == "Weak: consider replacing the battery"     # 50 < 60
+    rows = {(r[0], r[1]): r[2] for r in res.rows}
+    assert rows[("LGC Battery 2", "Full charge capacity (now)")] == "11,600 mWh"
+    assert rows[("SMP Battery 1", "Charge cycles")] == "412" and rows[("LGC Battery 2", "Chemistry")] == "LION"
+    assert rows[("LGC Battery 2", "Charge cycles")] == "0 (many batteries do not report cycles)"

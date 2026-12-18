@@ -32,4 +32,23 @@ class PermissionsTest {
         assertEquals("precise location (GPS)", Permissions.describe(Permissions.FINE_LOCATION))
         assertEquals("body sensors", Permissions.describe("android.permission.BODY_SENSORS"))
     }
+
+    @Test fun readsFeatures() {
+        assertEquals(listOf("reminders"), Permissions.parseFeatures("# notifications while closed\nreminders\n  reminders  # again\n"))
+        assertEquals(emptyList<String>(), Permissions.parseFeatures(""))
+        val e = assertThrows(IllegalArgumentException::class.java) { Permissions.parseFeatures("alarms") }
+        assertTrue(e.message!!.contains("not allowed: alarms"))
+        // A permission is not a feature: it belongs in permissions.txt.
+        assertThrows(IllegalArgumentException::class.java) { Permissions.parseFeatures("android.permission.POST_NOTIFICATIONS") }
+        // The boot permission comes only with the reminder feature (which also adds its receiver), never on its own.
+        assertThrows(IllegalArgumentException::class.java) { Permissions.parse("android.permission.RECEIVE_BOOT_COMPLETED") }
+    }
+
+    @Test fun featurePermissionsJoinTheAppsOwn() {
+        assertEquals(listOf("android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED"),
+            Permissions.manifestPermissions(emptyList(), listOf("reminders")))
+        assertEquals(listOf("android.permission.VIBRATE", "android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED"),
+            Permissions.manifestPermissions(listOf("android.permission.VIBRATE", "android.permission.POST_NOTIFICATIONS"), listOf("reminders")))
+        assertEquals(listOf("android.permission.CAMERA"), Permissions.manifestPermissions(listOf("android.permission.CAMERA"), emptyList()))
+    }
 }

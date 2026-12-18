@@ -1,0 +1,40 @@
+{
+ "android/water-reminder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 70 kg x 35 ml = 2,450 ml + 30 min exercise at 500 ml/h = 250 ml -> 2,700 ml = 10.8 glasses of 250 ml (11); awake 07:00-23:00 every 60 min gives 15 reminders 08:00-22:00 of 180 ml each; 4 of 300 ml glasses against 2,300 ml is 52%. Night shift 14:00-06:00 every 120 gives 7 reminders 16:00-04:00. Limits: the per-kg figure is a common rule of thumb (named as such, not given a source it lacks) and overestimates for heavy people; the note names EFSA 2010 adequate intakes (2.0 L women, 2.5 L men, drinks and food) for comparison and says to follow a doctor's fluid limit. Notifications fire while the app is closed through the shared ReminderEngine, inexact (up to about 15 minutes late) to avoid the exact-alarm permission; the glass count resets each day when the app is opened. Not run on a device here; CI builds the APK.",
+  "fixed": [
+   "Removed a sweat-rate figure attributed to ACSM that I could not verify; the help now gives a range and the weigh-before-and-after method",
+   "The reminder text no longer says tapping logs a glass (a tap opens the app, where +1 glass logs it)",
+   "The +/- buttons failed the local compile on old Android (LinearLayout.gravity getter); now setGravity"
+  ],
+  "drop": false
+ },
+ "android/medicine-reminder": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on Fri 2026-12-18 10:00: antibiotic 08:00+20:00 from 15 Dec for 7 days ends Mon 21 Dec (day 4 of 7); tablet 09:00 since 8 Nov is day 41; over the last 7 days 7 + 7 = 14 doses were due, 6 logged taken (43%), 1 missed, 7 not logged; next dose is the antibiotic at 20:00; after 20:30 the next reminder is 08:00 tomorrow. Log lines at the dose time override earlier ones; a line up to 3 hours off matches the nearest unlogged dose; unknown names and far-off times are listed as not matched rather than dropped. Limits: a reminder and log only, never medical advice, no doses suggested (the user types the name and dose as prescribed); reminders are inexact (up to about 15 minutes late, skipped if more than an hour late, for example with the phone off); 'Time now' is set when the app opens. Weekly doses checked: vitamin D 9 pm on Sun for 8 weeks from 1 Dec ends 25 Jan 2027 and the next dose after Fri 18 Dec is Sun 20 Dec 21:00. Not run on a device here; CI builds the APK.",
+  "fixed": [
+   "Medicine names containing commas (Panadol, 500 mg) broke the log lines the Taken button writes; the log now reads the middle fields as the name",
+   "Weekly medicines (for example vitamin D on Sundays) could not be entered; times now take \"on Sun\" or \"on Mon-Fri\" and courses take \"8 weeks\", and a course with none of those weekdays is refused",
+   "\"7 days\" is accepted as well as 7",
+   "A second tap on Taken or Missed could log a dose twice; the buttons hide after one tap"
+  ],
+  "drop": false
+ },
+ "android/posture-reminder-mobile": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 09:00-17:00 every 45 min with a 13:00-14:00 quiet hour gives 9 nudges (09:45 ... 12:45, 14:15 ... 16:30; 13:30 is quiet), longest gap 90 min (12:45-14:15); after Friday 16:30 the next nudge is Monday 09:45; log Mon 3+2, Tue 5, Thu 2, Fri 3+2.5 gives this week 6 breaks, 17.5 min on 4 days and a streak of 2 (Wed empty); days off do not break a streak. Night shift 22:00-06:00 every 60 gives 7 nudges 23:00-05:00. Limits: the six tips are general workstation advice (as in the NHS guidance on sitting at a desk), not treatment; nudges are inexact (up to about 15 minutes late). Not run on a device here; CI builds the APK.",
+  "fixed": [
+   "The weekly summary said '1 days'; it now says '1 day'"
+  ],
+  "drop": false
+ }
+}

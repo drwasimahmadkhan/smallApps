@@ -37,21 +37,22 @@ def recycle(paths: list[Path]) -> None:
 
     names = core.recycle_list(paths)
     buf = (ctypes.c_wchar * len(names))(*names)  # keeps the zeros between names
-    op = SHFILEOPSTRUCTW(None, 3, ctypes.cast(buf, ctypes.c_void_p), None, 0x4 | 0x10 | 0x40 | 0x400, False, None,
-                         None)  # FO_DELETE; silent, no questions, allow undo (= Recycle Bin), no error boxes
+    op = SHFILEOPSTRUCTW(None, 3, ctypes.cast(buf, ctypes.c_void_p), None, core.RECYCLE_FLAGS, False, None,
+                         None)  # FO_DELETE to the Recycle Bin; asks first where a drive has no Recycle Bin
     ctypes.windll.shell32.SHFileOperationW(ctypes.byref(op))
 
 
-def quiet_exists(path: str) -> bool:
-    """os.path.exists, but an empty card reader or DVD drive cannot pop up an "insert a disk" box on Windows."""
+def quiet_exists(path: str) -> bool | None:
+    """core.exists_or_unknown, but an empty card reader or DVD drive cannot pop up an "insert a disk" box on
+    Windows."""
     if os.name != "nt":
-        return os.path.exists(path)
+        return core.exists_or_unknown(path)
     import ctypes
 
     k32 = ctypes.windll.kernel32
     old = k32.SetErrorMode(1)  # SEM_FAILCRITICALERRORS
     try:
-        return os.path.exists(path)
+        return core.exists_or_unknown(path)
     finally:
         k32.SetErrorMode(old)
 
@@ -76,9 +77,9 @@ def compute(v: dict, exists=quiet_exists, env: dict | None = None) -> Result:
     stats = WalkStats()
     links = core.scan(folder, bool(v.get("recursive")), env, exists, stats, skip=[target])
     chosen = core.to_remove(links, bool(v.get("drives_too")))
-    done = 0
+    done, log_error = 0, ""
     if chosen and action == core.ACTIONS[1]:
-        done = core.move_to(chosen, target)
+        done, log_error = core.move_to(chosen, target)
     elif chosen and action == core.ACTIONS[2]:
         if os.name != "nt":
             fail("The Recycle Bin can only be used on Windows. Choose 'Move them to a folder'.")
@@ -97,7 +98,9 @@ def compute(v: dict, exists=quiet_exists, env: dict | None = None) -> Result:
         items.insert(0, ("Shortcuts removed", f"{done} of {len(chosen)}"))
     notes = []
     if action == core.ACTIONS[1] and done:
-        notes.append(f"Moved to {target}; '{core.LOG}' there lists where each one was.")
+        notes.append(log_error or f"Moved to {target}; '{core.LOG}' there lists where each one was.")
+    if chosen and action != core.ACTIONS[0] and done < len(chosen):
+        notes.append(f"{len(chosen) - done} could not be removed; the Done column says why.")
     elif action == core.ACTIONS[0]:
         notes.append("Nothing was changed." if chosen else "No broken shortcuts found.")
     if count(core.NO_DRIVE) and not v.get("drives_too"):

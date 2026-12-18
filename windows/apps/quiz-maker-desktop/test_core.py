@@ -102,8 +102,6 @@ def test_bad_input(tmp_path):
     before = quiz.read_bytes()
     with pytest.raises(InputError, match="A, B, C, D"):
         add(quiz, "Largest planet?", "Mars\nJupiter\nVenus\nEarth", "E")
-    with pytest.raises(InputError, match="formula"):
-        add(quiz, "=1+1", "1\n2", "B")
     with pytest.raises(InputError, match="same"):
         add(quiz, "Pick one", "Red\nred", "A")
     with pytest.raises(InputError, match="already has this question"):

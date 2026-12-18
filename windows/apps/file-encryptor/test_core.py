@@ -135,3 +135,23 @@ def test_bad_input_refused_with_friendly_message(tmp_path):
         run(files=str(f), password="password\ud83d", confirm="password\ud83d")
     with pytest.raises(InputError, match="is a file, not a folder"):
         run(files=str(f), out=str(f))
+
+
+def test_a_file_that_appears_meanwhile_is_never_replaced(tmp_path, monkeypatch):
+    # Another program (or a second run) creates the output name while the file is being encrypted.
+    src = tmp_path / "a.txt"
+    src.write_bytes(b"hello")
+    out = tmp_path / "a.txt.enc"
+    real = core._write_through_part
+
+    def racing(dest, writer):
+        def write(f):
+            writer(f)
+            dest.write_bytes(b"their file")  # appears after the name was chosen, before the move
+        return real(dest, write)
+
+    monkeypatch.setattr(core, "_write_through_part", racing)
+    with pytest.raises(InputError, match="appeared in .* while this one was being written"):
+        run(files=str(src))  # one file: the reason is said plainly
+    assert out.read_bytes() == b"their file"
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["a.txt", "a.txt.enc"]  # no .part left behind

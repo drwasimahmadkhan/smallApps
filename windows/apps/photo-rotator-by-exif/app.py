@@ -3,7 +3,7 @@ import core
 from smallapps_win.images import FILETYPES, collect, output_dir
 from pathlib import Path
 
-from smallapps_win.spec import Input, Result, fail, number
+from smallapps_win.spec import Input, InputError, Result, fail, number
 
 
 def compute(v: dict) -> Result:
@@ -16,7 +16,7 @@ def compute(v: dict) -> Result:
     paths = collect(v["files"], v["folder"], bool(v["recursive"]), skip=[chosen] if chosen else [],
                     skip_names=["upright"])
     folder = (v["folder"] or "").strip().strip('"')
-    rows, fixed, upright, skipped, out = [], 0, 0, 0, None
+    rows, fixed, upright, skipped, unsaved, out = [], 0, 0, 0, 0, None
     for p in paths:
         name = core.shown_name(p, Path(folder)) if folder else p.name
         try:
@@ -32,11 +32,21 @@ def compute(v: dict) -> Result:
         except ValueError as e:
             skipped += 1
             rows.append([name, f"Skipped: {e}", ""])
+        except InputError as e:  # save_image could not write this copy (disk full, a file appeared...): go on
+            unsaved += 1
+            rows.append([name, f"Not saved: {e}", ""])
     items = [("Photos fixed", f"{fixed} of {len(paths)}"), ("Already upright", str(upright)),
-             ("Could not be read", str(skipped)), ("Folder", str(out) if out else "—")]
+             ("Could not be read", str(skipped)), ("Could not be saved", str(unsaved)),
+             ("Folder", str(out) if out else "—")]
+    if unsaved:
+        note = f"{unsaved} fixed cop{'y' if unsaved == 1 else 'ies'} could not be saved (see the table). "
+    else:
+        note = ""
     if fixed:
-        note = ("Fixed copies are saved in the folder above; your originals are unchanged. "
-                "JPG photos are saved again at the quality you chose, so set 95 or more to keep them sharp.")
+        note += ("Fixed copies are saved in the folder above; your originals are unchanged. "
+                 "JPG photos are saved again at the quality you chose, so set 95 or more to keep them sharp.")
+    elif unsaved:
+        note += "Your originals are unchanged. Free some space or choose another save folder, then run again."
     elif skipped and not upright:
         note = "None of these files could be read as a picture. Nothing was saved."
     elif skipped:

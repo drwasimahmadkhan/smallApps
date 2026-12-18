@@ -152,3 +152,36 @@ def test_bad_input_is_refused(tmp_path):
         app.compute({**base, "where": "Everywhere"})
     links = core.scan(tmp_path, True, {}, lambda p: False, WalkStats())
     assert links == []
+
+
+def test_a_target_that_cannot_be_checked_is_never_called_broken(tmp_path):
+    # Another user's folder (no permission) makes os.path.exists say False; such a shortcut must be kept.
+    here = {"C:\\": True, r"C:\Users\Sara\Documents\plan.docx": None}
+    assert core.classify(r"C:\Users\Sara\Documents\plan.docx", here.get) == core.UNKNOWN
+    assert core.classify(r"E:\photo.jpg", {"E:\\": None}.get) == core.UNKNOWN
+    f = tmp_path / "a.txt"
+    f.write_text("x")
+    assert core.exists_or_unknown(str(f)) is True
+    assert core.exists_or_unknown(str(tmp_path / "gone.exe")) is False
+    assert core.exists_or_unknown(str(tmp_path / "gone" / "x.exe")) is False
+    assert core.exists_or_unknown("bad\0name") is None
+    assert core.RECYCLE_FLAGS == 0x4454          # 0x4 + 0x10 + 0x40 + 0x400 + 0x4000 (asks before deleting for good)
+
+
+def test_moved_names_are_safe_in_the_list_and_links_are_not_followed(tmp_path):
+    desk = tmp_path / "Desktop"
+    desk.mkdir()
+    (desk / "=calc.lnk").write_bytes(lnk(local=r"C:\Old\calc.exe"))
+    elsewhere = tmp_path / "Elsewhere"
+    elsewhere.mkdir()
+    (elsewhere / "Gone too.lnk").write_bytes(lnk(local=r"C:\Old\x.exe"))
+    try:
+        (desk / "linked").symlink_to(elsewhere, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pass  # links cannot be made here; the rest still runs
+    bin_ = tmp_path / "Bin"
+    r = app.compute({"where": app.OTHER, "folder": str(desk), "recursive": True, "action": core.ACTIONS[1],
+                     "drives_too": False, "target": str(bin_)}, exists={"C:\\"}.__contains__, env={})
+    assert r.items[0] == ("Shortcuts removed", "1 of 1") and (elsewhere / "Gone too.lnk").exists()
+    with open(bin_ / core.LOG, newline="", encoding="utf-8-sig") as f:
+        assert list(csv.reader(f))[1][0] == "'=calc.lnk"           # shows as text in Excel, never runs

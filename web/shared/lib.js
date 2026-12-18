@@ -790,6 +790,379 @@
     return img;
   }
 
+  // ---- Audio, video and recordings (plain objects; the runtime decodes files and records) ----
+  // Decoded audio is { sampleRate, channels: [Float32Array, ...], duration, name, size }: one array of
+  // samples from -1 to 1 per channel, all the same length. The runtime shares these arrays between runs
+  // (they can be hundreds of megabytes), so treat them as read-only and make new arrays for changes.
+  const MAX_AUDIO_SAMPLES = 64000000; // all channels together: about 11 minutes of 48 kHz stereo (256 MB)
+  const MAX_AUDIO_CHANNELS = 8;
+  const MAX_GRAB_FRAMES = 600;        // video frames one result may ask the runtime for
+  const MAX_GRAB_PIXELS = 48000000;   // all those frames together (192 MB of RGBA)
+
+  /** "1:05.3" for 65.3 seconds, "1:02:03" past an hour; rounded first, so 59.96 s is "1:00.0", never "0:60.0". */
+  function fmtTime(seconds, decimals) {
+    const d = decimals === undefined ? 1 : decimals;
+    if (!Number.isFinite(seconds)) return '—';
+    const f = Math.pow(10, d);
+    const total = Math.round(Math.abs(seconds) * f) / f;
+    const h = Math.floor(total / 3600), m = Math.floor((total - h * 3600) / 60);
+    const s = (total - h * 3600 - m * 60).toFixed(d);
+    const ss = (Number(s) < 10 ? '0' : '') + s;
+    return (seconds < 0 && total > 0 ? '-' : '') + (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + ss;
+  }
+
+  /**
+   * A time typed as seconds ("75", "7.5") or as minutes:seconds ("1:15", "1:15.5") or hours:minutes:seconds
+   * ("1:02:03"). Seconds and minutes after a colon must be below 60. Blank returns opts.blank when given;
+   * opts.max refuses longer times.
+   */
+  function parseTime(value, label, opts) {
+    const o = opts || {};
+    const name = label || 'the time';
+    const s = typeof value === 'number' && Number.isFinite(value) ? String(value) : String(value === undefined || value === null ? '' : value).trim();
+    if (s === '') {
+      if (o.blank !== undefined) return o.blank;
+      fail(`Enter ${name} in seconds (like 75) or as minutes:seconds (like 1:15).`);
+    }
+    const parts = s.split(':');
+    const last = parts[parts.length - 1];
+    const ok = parts.length <= 3 && /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(last) && parts.slice(0, -1).every(p => /^\d+$/.test(p));
+    if (!ok) fail(`Enter ${name} in seconds (like 75) or as minutes:seconds (like 1:15), not "${s.slice(0, 20)}".`);
+    const nums = parts.map(Number);
+    if (parts.length > 1 && nums[nums.length - 1] >= 60) fail(`The seconds in ${name} must be below 60 (write 1:15, not 0:75).`);
+    if (parts.length === 3 && nums[1] >= 60) fail(`The minutes in ${name} must be below 60 (write 1:15:00, not 0:75:00).`);
+    const secs = parts.length === 3 ? nums[0] * 3600 + nums[1] * 60 + nums[2] : parts.length === 2 ? nums[0] * 60 + nums[1] : nums[0];
+    if (!Number.isFinite(secs)) fail(`Enter ${name} in seconds (like 75) or as minutes:seconds (like 1:15).`);
+    if (o.max !== undefined && secs > o.max) fail(`${sentence(name)} must be at most ${fmtTime(o.max)} (${fmt(o.max, 1)} seconds).`);
+    return secs;
+  }
+
+  /**
+   * The decoded audio from an audio input or a recording, or null when none is there yet. Anything that is
+   * not whole, usable audio is refused with a friendly message. Returns the same object with frames
+   * (samples per channel) and duration filled in.
+   */
+  function audioInput(v, label) {
+    if (v === undefined || v === null || v === '') return null;
+    const what = label || 'the audio';
+    if (typeof v !== 'object' || !Array.isArray(v.channels) || !v.channels.length) fail(`Could not read ${what}. Choose the file again.`);
+    if (!Number.isInteger(v.sampleRate) || v.sampleRate < 1 || v.sampleRate > 768000) fail(`Could not read ${what}: its sample rate is not usable.`);
+    if (v.channels.length > MAX_AUDIO_CHANNELS) fail(`${sentence(what)} has ${v.channels.length} channels; the limit is ${MAX_AUDIO_CHANNELS}.`);
+    const n = v.channels[0] && v.channels[0].length;
+    if (n * v.channels.length > MAX_AUDIO_SAMPLES) fail(`${sentence(what)} is too long to work on in the browser (${fmtTime(n / v.sampleRate, 0)}). The limit is about ${fmt(MAX_AUDIO_SAMPLES / v.channels.length / v.sampleRate / 60, 0)} minutes at this quality.`);
+    if (!v.channels.every(c => c && ArrayBuffer.isView(c) && c.length === n)) fail(`Could not read ${what}: its channels are incomplete. Choose the file again.`);
+    if (!n) fail(`${sentence(what)} is empty (0 seconds of sound).`);
+    return Object.assign({}, v, { frames: n, duration: n / v.sampleRate });
+  }
+
+  /** The loudest sample of the audio, from 0 (silence) to 1 (full scale). */
+  function audioPeak(audio) {
+    let p = 0;
+    for (const c of audio.channels) for (let i = 0; i < c.length; i++) { const a = Math.abs(c[i]); if (a > p) p = a; }
+    return p;
+  }
+
+  /** A level from 0 to 1 in decibels below full scale: 1 → 0 dBFS, 0.5 → −6.02 dBFS, 0 → −Infinity. */
+  function dbfs(level) { return level > 0 ? 20 * Math.log10(level) : -Infinity; }
+
+  /** Size in bytes of a 16-bit PCM WAV file with this many frames and channels. */
+  function wavSize(frames, channels) { return 44 + frames * channels * 2; }
+
+  /**
+   * A 16-bit PCM WAV file (RIFF, little-endian) of the audio, its channels interleaved. Samples are clipped
+   * to −1…1 and rounded: −1 → −32768, 1 → 32767; anything that is not a number becomes silence.
+   */
+  function encodeWav(audio) {
+    const ch = audio.channels, c = ch.length, n = c ? ch[0].length : 0, rate = audio.sampleRate;
+    if (!c || !Number.isInteger(rate) || rate < 1 || !ch.every(x => x.length === n)) fail('This audio cannot be saved as WAV (it has no channels or they differ in length).');
+    const size = wavSize(n, c);
+    if (size > 4294967295) fail('This audio is too long for one WAV file (over 4 GB).');
+    const out = new Uint8Array(size), dv = new DataView(out.buffer);
+    const tag = (at, s) => { for (let k = 0; k < 4; k++) out[at + k] = s.charCodeAt(k); };
+    tag(0, 'RIFF'); dv.setUint32(4, size - 8, true); tag(8, 'WAVE');
+    tag(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, c, true);
+    dv.setUint32(24, rate, true); dv.setUint32(28, rate * c * 2, true); dv.setUint16(32, c * 2, true); dv.setUint16(34, 16, true);
+    tag(36, 'data'); dv.setUint32(40, n * c * 2, true);
+    let at = 44;
+    for (let i = 0; i < n; i++) {
+      for (let k = 0; k < c; k++) {
+        let s = ch[k][i];
+        s = s > 1 ? 1 : s < -1 ? -1 : s === s ? s : 0; // NaN is the only value not equal to itself
+        dv.setInt16(at, s < 0 ? Math.round(s * 32768) : Math.round(s * 32767), true);
+        at += 2;
+      }
+    }
+    return out;
+  }
+
+  /**
+   * Smallest and largest sample (all channels) in each of `columns` equal slices of frames from..to,
+   * for drawing a waveform. Returns { min, max } as Float32Arrays of length columns.
+   */
+  function audioPeaks(audio, columns, from, to) {
+    const n = audio.channels[0].length, a = Math.max(0, Math.floor(from || 0)), b = Math.min(n, to === undefined ? n : Math.ceil(to));
+    const min = new Float32Array(columns), max = new Float32Array(columns);
+    if (b <= a) return { min, max };
+    for (let col = 0; col < columns; col++) {
+      const s = a + Math.floor((b - a) * col / columns), e = Math.max(s + 1, a + Math.floor((b - a) * (col + 1) / columns));
+      let lo = Infinity, hi = -Infinity;
+      for (const c of audio.channels) for (let i = s; i < e && i < b; i++) { const x = c[i]; if (x < lo) lo = x; if (x > hi) hi = x; }
+      min[col] = lo === Infinity ? 0 : Math.max(-1, lo); max[col] = hi === -Infinity ? 0 : Math.min(1, hi);
+    }
+    return { min, max };
+  }
+
+  /**
+   * A waveform picture (SVG text) of the whole audio. opts: width, height, keepFrom and keepTo (seconds):
+   * the part outside them is greyed out, as a trimmer cuts it.
+   */
+  function waveformSvg(audio, opts) {
+    const o = opts || {};
+    const W = o.width || 800, H = o.height || 160, n = audio.channels[0].length, dur = n / audio.sampleRate;
+    const p = audioPeaks(audio, W, 0, n);
+    const y = v => (H / 2 - v * (H / 2 - 2)).toFixed(1);
+    let d = '';
+    for (let x = 0; x < W; x++) d += `M${x + 0.5} ${y(p.max[x])}V${Math.max(Number(y(p.min[x])), Number(y(p.max[x])) + 1).toFixed(1)}`;
+    const parts = [`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`,
+      `<rect width="${W}" height="${H}" fill="#f8fafc"/>`, `<path d="M0 ${H / 2}H${W}" stroke="#cbd5e1" stroke-width="1"/>`,
+      `<path d="${d}" stroke="#2563eb" stroke-width="1"/>`];
+    if (o.keepFrom !== undefined || o.keepTo !== undefined) {
+      const xa = Math.max(0, Math.min(W, (o.keepFrom || 0) / dur * W)), xb = Math.max(xa, Math.min(W, (o.keepTo === undefined ? dur : o.keepTo) / dur * W));
+      if (xa > 0) parts.push(`<rect width="${xa.toFixed(1)}" height="${H}" fill="#475569" fill-opacity="0.55"/>`);
+      if (xb < W) parts.push(`<rect x="${xb.toFixed(1)}" width="${(W - xb).toFixed(1)}" height="${H}" fill="#475569" fill-opacity="0.55"/>`);
+      parts.push(`<path d="M${xa.toFixed(1)} 0V${H}M${xb.toFixed(1)} 0V${H}" stroke="#dc2626" stroke-width="2"/>`);
+    }
+    parts.push('</svg>');
+    return parts.join('');
+  }
+
+  /**
+   * The video from a video input, or null when none is chosen yet: { name, type, size, width, height,
+   * duration, frames }. frames holds the pictures the runtime grabbed for the last request (see videoFrames).
+   */
+  function videoInput(v, label) {
+    if (v === undefined || v === null || v === '') return null;
+    const what = label || 'the video';
+    if (typeof v !== 'object') fail(`Could not read ${what}. Choose the file again.`);
+    if (!Number.isInteger(v.width) || !Number.isInteger(v.height) || v.width < 1 || v.height < 1) fail(`${sentence(what)} has no picture this browser can show (it may be audio only).`);
+    if (!Number.isFinite(v.duration) || v.duration <= 0) fail(`The length of ${what} could not be read. Try another file.`);
+    return v;
+  }
+
+  /**
+   * A request for the runtime to grab pictures from a video input: compute returns it as result.grab and is
+   * run again with video.frames filled in. Times are in seconds, the size in whole pixels for every frame.
+   */
+  function grabRequest(input, times, width, height) {
+    if (!Array.isArray(times) || !times.length) fail('Choose at least one time to take a frame from.');
+    if (times.length > MAX_GRAB_FRAMES) fail(`That is ${fmt(times.length, 0)} frames; the limit is ${MAX_GRAB_FRAMES} at a time.`);
+    if (!times.every(t => typeof t === 'number' && Number.isFinite(t) && t >= 0)) fail('Frame times must be numbers of seconds from 0 up.');
+    checkSize(width, height, 'Each frame');
+    const px = times.length * width * height;
+    if (px > MAX_GRAB_PIXELS) fail(`That is ${fmt(times.length, 0)} frames of ${fmt(width, 0)} × ${fmt(height, 0)} pixels (${fmt(px / 1e6, 1)} megapixels in all). The limit is ${MAX_GRAB_PIXELS / 1e6} megapixels: use fewer frames or a smaller width.`);
+    return { input, times: times.slice(), width, height };
+  }
+
+  /**
+   * The frames a video carries for exactly these times and this size ([{ time, width, height, data }]),
+   * or null when they still have to be grabbed (return grabRequest(...) as result.grab then).
+   */
+  function videoFrames(video, times, width, height) {
+    const f = video && video.frames;
+    if (!Array.isArray(f) || f.length !== times.length) return null;
+    for (let i = 0; i < f.length; i++) {
+      const x = f[i];
+      if (!x || Math.abs(x.time - times[i]) > 1e-6 || x.width !== width || x.height !== height || !x.data || x.data.length !== width * height * 4) return null;
+    }
+    return f;
+  }
+
+  // Recordings (type: 'record' inputs) are { source, name, type, size, duration, blob, audio, width, height, withMic }.
+  const RECORDER_TYPES = {
+    audio: ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg'],
+    video: ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4;codecs=avc1,mp4a', 'video/mp4']
+  };
+  /** The first recording format the browser supports (isSupported is MediaRecorder.isTypeSupported), or '' to let it choose. */
+  function recorderType(kind, isSupported) {
+    for (const t of RECORDER_TYPES[kind] || []) { try { if (isSupported(t)) return t; } catch (e) { /* treat as unsupported */ } }
+    return '';
+  }
+  const MEDIA_EXT = { 'audio/webm': 'webm', 'video/webm': 'webm', 'audio/mp4': 'm4a', 'video/mp4': 'mp4', 'audio/ogg': 'ogg', 'video/ogg': 'ogv', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/mpeg': 'mp3', 'video/quicktime': 'mov', 'image/gif': 'gif', 'video/x-matroska': 'mkv' };
+  /** File extension for a media type such as "audio/webm;codecs=opus" ("webm"); "bin" when unknown. */
+  function mediaExtension(mime) { return own(MEDIA_EXT, String(mime || '').split(';')[0].trim().toLowerCase(), 'bin'); }
+  /** A short name for a media type: "WebM (Opus)", "MP4", "WAV". */
+  function mediaFormatName(mime) {
+    const m = String(mime || '').toLowerCase(), ext = mediaExtension(m);
+    const base = { webm: 'WebM', m4a: 'MP4 audio (M4A)', mp4: 'MP4', ogg: 'Ogg', ogv: 'Ogg video', wav: 'WAV', mp3: 'MP3', mov: 'QuickTime (MOV)', gif: 'GIF', mkv: 'Matroska' }[ext] || (m.split(';')[0] || 'unknown type');
+    const codecs = /codecs="?([^";]+)/.exec(m);
+    return codecs ? `${base} (${codecs[1].split(',').map(c => c.trim().replace(/^vp0?9.*/, 'VP9').replace(/^vp0?8.*/, 'VP8').replace(/^opus$/, 'Opus').replace(/^avc1.*/, 'H.264').replace(/^mp4a.*/, 'AAC')).join(', ')})` : base;
+  }
+  /** A safe download name with the given extension (letters, digits, dot, dash and underscore). */
+  function mediaFilename(base, ext) {
+    const stem = String(base || 'recording').replace(/\.[A-Za-z0-9]{1,5}$/, '').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '').slice(0, 80) || 'recording';
+    return stem + '.' + String(ext || 'bin').replace(/[^a-z0-9]/gi, '').toLowerCase();
+  }
+  /** The recording from a record input, or null when there is none yet. */
+  function recordingInput(v, label) {
+    if (v === undefined || v === null || v === '') return null;
+    const what = label || 'the recording';
+    if (typeof v !== 'object' || !Number.isFinite(v.size) || v.size < 0 || !Number.isFinite(v.duration) || v.duration < 0) fail(`Could not read ${what}. Record it again.`);
+    if (v.size === 0) fail(`${sentence(what)} is empty: the browser saved no data. Record again, for at least a second.`);
+    return v;
+  }
+
+  // ---- GIF (GIF89a, encoded here in plain JavaScript) ----
+
+  /**
+   * A palette of at most maxColors (2 to 256) colours for RGBA frames (alpha is ignored), by median cut,
+   * and a function giving each pixel's palette index. When the frames use maxColors colours or fewer,
+   * the palette is exactly those colours.
+   */
+  function quantize(frames, maxColors) {
+    const N = maxColors;
+    if (!Number.isInteger(N) || N < 2 || N > 256) fail('The number of colours must be a whole number from 2 to 256.');
+    // 1. Exact colours, while there are few enough.
+    const exact = new Map();
+    let few = true;
+    for (const f of frames) {
+      const d = f.data;
+      for (let i = 0; few && i < d.length; i += 4) {
+        const key = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
+        if (!exact.has(key)) { if (exact.size >= N) few = false; else exact.set(key, exact.size); }
+      }
+      if (!few) break;
+    }
+    if (few) {
+      const palette = [...exact.keys()].map(k => [k >> 16, (k >> 8) & 255, k & 255]);
+      if (palette.length < 2) palette.push(palette.length ? [palette[0][0] ^ 255, palette[0][1] ^ 255, palette[0][2] ^ 255] : [0, 0, 0], [255, 255, 255]);
+      return { palette: palette.slice(0, Math.max(2, palette.length)), index: (r, g, b) => exact.get((r << 16) | (g << 8) | b) };
+    }
+    // 2. Median cut on a 5-bit-per-channel histogram, keeping the real colour sums for each box's average.
+    const cnt = new Float64Array(32768), sr = new Float64Array(32768), sg = new Float64Array(32768), sb = new Float64Array(32768);
+    for (const f of frames) {
+      const d = f.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const k = ((d[i] >> 3) << 10) | ((d[i + 1] >> 3) << 5) | (d[i + 2] >> 3);
+        cnt[k]++; sr[k] += d[i]; sg[k] += d[i + 1]; sb[k] += d[i + 2];
+      }
+    }
+    const bins = [];
+    for (let k = 0; k < 32768; k++) if (cnt[k]) bins.push(k);
+    const comp = (k, c) => (c === 0 ? k >> 10 : c === 1 ? (k >> 5) & 31 : k & 31);
+    const boxInfo = list => {
+      let total = 0; const lo = [31, 31, 31], hi = [0, 0, 0];
+      for (const k of list) { total += cnt[k]; for (let c = 0; c < 3; c++) { const v = comp(k, c); if (v < lo[c]) lo[c] = v; if (v > hi[c]) hi[c] = v; } }
+      const range = [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]];
+      const axis = range[1] >= range[0] && range[1] >= range[2] ? 1 : range[0] >= range[2] ? 0 : 2;
+      return { list, total, axis, range: range[axis] };
+    };
+    const boxes = [boxInfo(bins)];
+    while (boxes.length < N) {
+      // Split the box with the most pixels × widest range (so big, varied areas get more colours).
+      let best = -1, score = 0;
+      boxes.forEach((b, i) => { const s = b.range > 0 ? b.total * (b.range + 1) : 0; if (s > score) { score = s; best = i; } });
+      if (best < 0) break;
+      const b = boxes[best];
+      const sorted = b.list.slice().sort((x, y) => comp(x, b.axis) - comp(y, b.axis) || x - y);
+      let acc = 0, cut = 1;
+      for (let i = 0; i < sorted.length - 1; i++) { acc += cnt[sorted[i]]; if (acc >= b.total / 2) { cut = i + 1; break; } cut = i + 1; }
+      // Never split between two bins with the same value on the axis.
+      while (cut < sorted.length && cut > 0 && comp(sorted[cut], b.axis) === comp(sorted[cut - 1], b.axis)) cut++;
+      if (cut >= sorted.length) { cut = sorted.length - 1; while (cut > 0 && comp(sorted[cut], b.axis) === comp(sorted[cut - 1], b.axis)) cut--; }
+      if (cut <= 0) { b.range = 0; continue; }
+      boxes.splice(best, 1, boxInfo(sorted.slice(0, cut)), boxInfo(sorted.slice(cut)));
+    }
+    const palette = boxes.map(b => {
+      let n = 0, r = 0, g = 0, bl = 0;
+      for (const k of b.list) { n += cnt[k]; r += sr[k]; g += sg[k]; bl += sb[k]; }
+      return [Math.round(r / n), Math.round(g / n), Math.round(bl / n)];
+    });
+    // Each 5-bit bin maps to the palette colour nearest its own average colour (worked out once per bin).
+    const cache = new Int16Array(32768).fill(-1);
+    const nearest = k => {
+      const r = sr[k] / cnt[k], g = sg[k] / cnt[k], b = sb[k] / cnt[k];
+      let bi = 0, bd = Infinity;
+      for (let i = 0; i < palette.length; i++) { const p = palette[i], dd = (p[0] - r) * (p[0] - r) * 2 + (p[1] - g) * (p[1] - g) * 4 + (p[2] - b) * (p[2] - b) * 3; if (dd < bd) { bd = dd; bi = i; } }
+      return bi;
+    };
+    return { palette, index: (r, g, b) => { const k = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3); let x = cache[k]; if (x < 0) { x = nearest(k); cache[k] = x; } return x; } };
+  }
+
+  /** Frame delays in hundredths of a second for n frames at fps, rounded so the total time stays right (15 fps → 7, 6, 7, …). */
+  function gifDelays(n, fps) {
+    const out = [];
+    for (let i = 0; i < n; i++) out.push(Math.round((i + 1) * 100 / fps) - Math.round(i * 100 / fps));
+    return out;
+  }
+
+  /** GIF LZW compression of palette indices, written into sub-blocks of at most 255 bytes. */
+  function lzwBlocks(indices, minCode, push) {
+    const clear = 1 << minCode, eoi = clear + 1;
+    let size = minCode + 1, next = eoi + 1;
+    const child = new Int32Array(4096 * 256), stamp = new Int32Array(4096 * 256);
+    let gen = 1, cur = 0, bits = 0;
+    const block = new Uint8Array(255);
+    let bl = 0;
+    const byte = b => { block[bl++] = b; if (bl === 255) { push(255); for (let i = 0; i < 255; i++) push(block[i]); bl = 0; } };
+    const put = code => { cur |= code << bits; bits += size; while (bits >= 8) { byte(cur & 255); cur >>>= 8; bits -= 8; } };
+    put(clear);
+    let prefix = indices[0];
+    for (let i = 1; i < indices.length; i++) {
+      const k = indices[i], key = (prefix << 8) | k;
+      if (stamp[key] === gen) { prefix = child[key]; continue; }
+      put(prefix);
+      if (next === 4096) { put(clear); gen++; size = minCode + 1; next = eoi + 1; }
+      else { if (next >= (1 << size)) size++; child[key] = next++; stamp[key] = gen; }
+      prefix = k;
+    }
+    put(prefix); put(eoi);
+    if (bits > 0) byte(cur & 255);
+    if (bl) { push(bl); for (let i = 0; i < bl; i++) push(block[i]); }
+    push(0);
+  }
+
+  /**
+   * An animated GIF (GIF89a) of RGBA frames, all the same size. One palette of opts.colors (2-256, default
+   * 256) is shared by every frame; transparency is not kept. opts.delays: hundredths of a second per frame
+   * (or opts.delay for all); opts.loop: true (default) repeats forever, false plays once.
+   */
+  function encodeGif(frames, opts) {
+    const o = opts || {};
+    if (!Array.isArray(frames) || !frames.length) fail('A GIF needs at least one frame.');
+    const W = frames[0].width, H = frames[0].height;
+    checkSize(W, H, 'The GIF');
+    if (W > 65535 || H > 65535) fail('A GIF can be at most 65,535 pixels on each side.');
+    frames.forEach((f, i) => { if (f.width !== W || f.height !== H || !f.data || f.data.length !== W * H * 4) fail(`Frame ${i + 1} is not the same size as the first.`); });
+    const q = quantize(frames, o.colors === undefined ? 256 : o.colors);
+    let bitsN = 1;
+    while ((1 << bitsN) < q.palette.length) bitsN++;
+    const minCode = Math.max(2, bitsN);
+    let buf = new Uint8Array(1 << 16), len = 0;
+    const push = b => { if (len === buf.length) { const nb = new Uint8Array(buf.length * 2); nb.set(buf); buf = nb; } buf[len++] = b; };
+    const u16 = v => { push(v & 255); push((v >> 8) & 255); };
+    for (const ch of 'GIF89a') push(ch.charCodeAt(0));
+    u16(W); u16(H);
+    push(0x80 | (7 << 4) | (bitsN - 1)); push(0); push(0); // global table, 8-bit colour resolution, table size; background 0; square pixels
+    for (let i = 0; i < (1 << bitsN); i++) { const p = q.palette[i] || [0, 0, 0]; push(p[0]); push(p[1]); push(p[2]); }
+    if (o.loop !== false && frames.length > 1) {
+      push(0x21); push(0xFF); push(11); for (const ch of 'NETSCAPE2.0') push(ch.charCodeAt(0));
+      push(3); push(1); u16(0); push(0); // loop count 0 = forever
+    }
+    const idx = new Uint8Array(W * H);
+    frames.forEach((f, n) => {
+      const delay = Array.isArray(o.delays) ? o.delays[n] : o.delay;
+      const cs = Math.max(0, Math.min(65535, Math.round(Number(delay) || 0)));
+      push(0x21); push(0xF9); push(4); push(1 << 2); u16(cs); push(0); push(0); // graphic control: keep frame, delay, no transparency
+      push(0x2C); u16(0); u16(0); u16(W); u16(H); push(0); // image descriptor, no local table, not interlaced
+      const d = f.data;
+      for (let i = 0, j = 0; j < idx.length; i += 4, j++) idx[j] = q.index(d[i], d[i + 1], d[i + 2]);
+      push(minCode);
+      lzwBlocks(idx, minCode, push);
+    });
+    push(0x3B);
+    return buf.slice(0, len);
+  }
+
   return {
     convertUnits, unitConverterSpec,
     InputError, fail, toNumber, readNumber, num, optionalNum, hasOwn, own, choice, sentence, round, fmt, fmtLakh, fmtSmart, money, pct, sum, pmt,
@@ -797,6 +1170,8 @@
     WEEKDAYS, MONTHS, csvEscape, csvSafeCell, toCSV, csvFile, CSV_BOM, parseCSV, lines, rng, randInt, shuffle, DAY_MS,
     MAX_IMAGE_PIXELS, IMAGE_FORMATS, imageNew, imageInput, imagePixel, setPixel, imageCrop, imageResize, resampleWeights, blendPixel, imageFillRect, imageDraw,
     parseHexColor, toHex, fitRatio, coverCrop, imageFlatten, imageSeeThrough, fileSize, imageFilename, icoFromPngs,
-    drawingInput, drawStrokes, rasterStrokes, strokeBounds, fitStrokes, inkBounds, imageTrim, scaleNearest, cellsImage, DRAW_MAX_SIDE, GRID_MAX
+    drawingInput, drawStrokes, rasterStrokes, strokeBounds, fitStrokes, inkBounds, imageTrim, scaleNearest, cellsImage, DRAW_MAX_SIDE, GRID_MAX,
+    MAX_AUDIO_SAMPLES, MAX_AUDIO_CHANNELS, MAX_GRAB_FRAMES, MAX_GRAB_PIXELS, fmtTime, parseTime, audioInput, audioPeak, dbfs, wavSize, encodeWav, audioPeaks, waveformSvg,
+    videoInput, grabRequest, videoFrames, RECORDER_TYPES, recorderType, mediaExtension, mediaFormatName, mediaFilename, recordingInput, quantize, gifDelays, encodeGif
   };
 });

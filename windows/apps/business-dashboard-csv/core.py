@@ -52,9 +52,7 @@ def text(value, label: str, *, required: bool = True, max_len: int = MAX_TEXT) -
         fail(f"Enter the {label.lower()}.")
     if len(t) > max_len:
         fail(f"{label} is too long (at most {max_len} characters).")
-    if t[:1] in ("=", "+", "@"):
-        fail(f"{label} cannot start with =, + or @ (Excel would treat it as a formula).")
-    return t
+    return t  # = + @ are fine (a note like +92 300 1234567): cell_out guards every cell on write
 
 
 def cell_out(value) -> str:
@@ -352,7 +350,8 @@ import html
 from datetime import timedelta
 from fractions import Fraction
 
-from smallapps_win.files import output_file, remove_partial, write_error_message
+from smallapps_win.files import (is_write_error, move_no_replace, output_file, remove_partial, unique_path,
+                                 write_error_message)
 from smallapps_win.spec import Result
 
 PERIODS = ["Month", "Week", "Day"]
@@ -398,6 +397,15 @@ def signed_money(value, label: str) -> int:
     return -p if neg else p
 
 
+def too_wide(n: int, row: list[str], width: int, name: str) -> None:
+    """Refuse a row with more cells than the first row has names: almost always an amount typed as 8,400
+    without quotes, which the comma splits into 8 and 400 (the amount would silently read as 8)."""
+    if len(row) > width:
+        fail(f"Row {n} of {name} has {len(row)} values but the first row names only {width} columns. A number "
+             f"with a comma, like 8,400, must be in quotes (\"8,400\") or written 8400; Excel's Save As CSV does "
+             "this by itself. If the extra column is real, give it a name in the first row.")
+
+
 def read_sales(path: Path, start, end) -> dict:
     _, body, _ = _read_text(path)
     first = next((ln for ln in body.splitlines() if ln.strip()), "")
@@ -413,6 +421,8 @@ def read_sales(path: Path, start, end) -> dict:
     if c["amount"] is None and (c["qty"] is None or c["rate"] is None):
         fail(f"{path.name} needs an Amount column (or Qty and Rate columns).")
     body_rows = [(i + 1, r) for i, r in enumerate(rows) if i > h and any(x.strip() for x in r)]
+    for n, r in body_rows:
+        too_wide(n, r, len(rows[h]), path.name)
     if len(body_rows) > MAX_ROWS:
         fail(f"{path.name} has more than {MAX_ROWS:,} rows, which is more than this app handles.")
     mf = month_first_file([(n, {"Date": r[c["date"]] if c["date"] < len(r) else ""}) for n, r in body_rows], "Date")
@@ -577,9 +587,10 @@ def run(v: dict) -> Result:
     per: dict = {}
     for s in sales:
         k, _ = period_of(s["date"], by)
-        p = per.setdefault(k, [0, 0])
+        p = per.setdefault(k, [0, 0, 0])  # net (returns taken off), number of sales, sales before returns
         p[0] += s["amount"]
         p[1] += s["amount"] > 0
+        p[2] += max(s["amount"], 0)
     periods = all_periods(first, last, by)
     net = sum(s["amount"] for s in sales)
     gross = sum(s["amount"] for s in sales if s["amount"] > 0)
@@ -587,8 +598,10 @@ def run(v: dict) -> Result:
     count = sum(1 for s in sales if s["amount"] > 0)
     rows, prev = [], None
     for k, label in periods:
-        amt, n = per.get(k, [0, 0])
-        rows.append([label, rs(amt), n, rs(int(Fraction(amt, n) + Fraction(1, 2))) if n else "", change(amt, prev)])
+        amt, n, gross_k = per.get(k, [0, 0, 0])
+        # average sale = sales before returns / number of sales, as the Average sale at the top
+        rows.append([label, rs(amt), n, rs(int(Fraction(gross_k, n) + Fraction(1, 2))) if n else "",
+                     change(amt, prev)])
         prev = amt
     best = max(periods, key=lambda p: (per.get(p[0], [0])[0], p[0]))
     items_tot = totals(sales, "item")
@@ -614,16 +627,17 @@ def run(v: dict) -> Result:
         page = dashboard_html(f"Sales dashboard: {path.stem}", kpis, charts,
                               (["Period", "Net sales", "Sales", "Average sale", "Change"], rows))
         out = output_file(v.get("out"), path.with_name(f"{path.stem} dashboard.html"), ".html")
-        tmp = out.with_name(out.name + ".part")
+        tmp = unique_path(out.with_name(out.name + ".part"))  # never over a file of that name
         try:
-            with open(tmp, "x", encoding="utf-8", newline="\n") as f:
-                f.write(page)
-            tmp.replace(out)
+            tmp.write_bytes(page.encode("utf-8"))
+            move_no_replace(tmp, out)  # never replaces a file that appeared at `out` meanwhile
         except FileExistsError:
-            fail(f"{tmp.name} is in the way (left from an earlier try). Delete it or choose another name.")
+            remove_partial(tmp)
+            fail(f"A file named {out.name} appeared while the dashboard was being saved, so it was left as it is. "
+                 "Run again.")
         except OSError as e:
             remove_partial(tmp)
-            fail(write_error_message(out, e))
+            fail(write_error_message(out, e) if is_write_error(e) else f"Cannot write {out} ({e}).")
         saved = f"Charts saved to {out}: open it in a browser (it prints too). "
     notes = [saved or "Tick Save the dashboard to get the charts as a web page. "]
     if data["skipped"]:

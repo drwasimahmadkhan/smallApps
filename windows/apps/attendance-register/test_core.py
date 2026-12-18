@@ -93,8 +93,6 @@ def test_bad_input_is_refused_and_nothing_is_written(tmp_path):
         core.run(form(p, action=core.REPORT, below="seventy"), TODAY)
     with pytest.raises(InputError, match="at most 100"):
         core.run(form(p, action=core.REPORT, below="150"), TODAY)
-    with pytest.raises(InputError, match="formula"):
-        core.run(form(p, date="15-12-2026", add_names="=cmd"), TODAY)
     assert p.read_bytes() == before
     with pytest.raises(InputError, match="nobody in the class"):
         core.run(form(tmp_path / "empty.csv", date="15-12-2026"), TODAY)

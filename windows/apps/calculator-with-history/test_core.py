@@ -91,3 +91,18 @@ def test_bad_input_is_refused(tmp_path):
 def test_spec_matches_catalog():
     assert app.SPEC["name"] == "Calculator with History" and app.SPEC["tagline"] == "Calculator that keeps a tape"
     assert dict(core.run(form(app.SPEC["inputs"][0].value), NOW).items)["Answer"] == "60,400"
+
+
+def test_negatives_carry_and_huge_totals():
+    # "-5" on a new line carries on (100 - 5 = 95); "(-5)" is a new amount; "x2" doubles the line above.
+    r = core.run(form("100\n-5\n(-5)\nx2\ntotal"), NOW)
+    assert [row[3] for row in r.rows] == ["100", "95", "-5", "-10", "85"]          # 95 + (-10) = 85
+    assert dict(r.items)["In words"] == "Eighty Five"
+    r = core.run(form("Grand: 1,00,00,000\n+ 12.5%", decimals="0"), NOW)        # 1 crore + 12.5% = 1,12,50,000
+    assert r.rows[1][3] == "1,12,50,000" and dict(r.items)["In words"] == "One Crore Twelve Lakh Fifty Thousand"
+    assert core.show(Decimal("-0.004"), 2, True) == "0"                            # no "-0.00"
+    big = "\n".join(["9" * 29] * 20)                                               # each under 10^30, sum is not
+    with pytest.raises(InputError, match="too large"):
+        core.run(form(big), NOW)
+    with pytest.raises(InputError, match="too large"):
+        core.run(form(big + "\ntotal"), NOW)

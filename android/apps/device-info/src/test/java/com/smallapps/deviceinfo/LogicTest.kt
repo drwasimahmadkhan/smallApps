@@ -29,6 +29,11 @@ class LogicTest {
         val tight = run(mapOf("total" to "64", "free" to "6", "keep" to "2"))
         assertEquals("Under 10% free: getting full", tight.items[4].second)
         assertEquals("1,333 photos", tight.items[0].second)
+        // Nothing free, nothing kept: full, not "below your 0 GB reserve". 64 - 0 = 64.0 GB used = 100%.
+        val full = run(mapOf("total" to "64", "free" to "0", "keep" to "0"))
+        assertEquals("Full: free up space before saving anything", full.items[4].second)
+        assertEquals("100% (64.0 of 64 GB)", full.items[3].second)
+        assertEquals("0 photos", full.items[0].second)
     }
 
     @Test fun phoneFacts() {

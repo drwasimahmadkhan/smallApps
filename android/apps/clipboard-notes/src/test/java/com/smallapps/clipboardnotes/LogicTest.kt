@@ -26,6 +26,9 @@ class LogicTest {
         // GB82 WEST 1234 5698 7654 32 is the standard valid example in ISO 13616; changing the last digit breaks the mod-97 check.
         assertTrue(ibanValid("GB82 WEST 1234 5698 7654 32"))
         assertFalse(ibanValid("GB82 WEST 1234 5698 7654 33"))
+        assertEquals("IBAN, check digits OK", kind("GB82 WEST 1234 5698 7654 32"))
+        // A non-Pakistani code that fails the mod-97 check is not called a wrong IBAN outright.
+        assertEquals("Code (if it is an IBAN, its check digits are WRONG)", kind("LP00123456789PK"))
         assertEquals("IBAN, check digits WRONG: re-copy it", kind("PK36SCBL0000001123456703"))
         // A Pakistani IBAN must be 24 characters.
         assertEquals("IBAN, check digits WRONG: re-copy it", kind("PK36SCBL00000011234567020"))

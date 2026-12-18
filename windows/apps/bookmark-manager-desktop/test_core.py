@@ -114,8 +114,6 @@ def test_bad_input_is_refused(tmp_path):
         core.run(form(p, action=core.ADD, url="javascript:alert(1)"), TODAY)
     with pytest.raises(InputError, match="needs a site name"):
         core.run(form(p, action=core.ADD, url="https://nodot"), TODAY)
-    with pytest.raises(InputError, match="formula"):
-        core.run(form(p, action=core.ADD, url="example.com", title="=cmd|' /C calc'!A0"), TODAY)
     with pytest.raises(InputError, match="one word"):
         core.run(form(p, action=core.ADD, url="example.com", tags="good stuff!"), TODAY)
     with pytest.raises(InputError, match="no bookmark book"):
@@ -133,3 +131,31 @@ def test_bad_input_is_refused(tmp_path):
 
 def test_spec_matches_catalog():
     assert app.SPEC["name"] == "Bookmark Manager (desktop)" and app.SPEC["tagline"] == "Organise links offline"
+
+
+def test_titles_starting_with_formula_signs_are_kept_safely(tmp_path):
+    # "@ali on X" or "=cmd..." titles are accepted (no longer cut or refused) and stored with a leading ' so
+    # Excel shows them as text; reading the book gives back exactly what was typed.
+    p = tmp_path / "links.csv"
+    core.run(form(p, action=core.ADD, url="example.com", title="=cmd|' /C calc'!A0", note="+92 300 1234567"), TODAY)
+    src = tmp_path / "export.html"
+    src.write_text('<DL><p><DT><H3>@Work</H3><DL><p><DT><A HREF="https://x.com/ali">@ali on X</A></DL><p></DL><p>',
+                   encoding="utf-8")
+    r = core.run(form(p, action=core.IMPORT, import_file=str(src)), TODAY)
+    rows = {row[0]: row for row in r.rows}
+    assert rows["=cmd|' /C calc'!A0"][5] == "+92 300 1234567"
+    assert rows["@ali on X"][2] == "@Work"
+    lines = p.read_text(encoding="utf-8-sig").splitlines()
+    assert lines[1] == "16-Dec-2026,'=cmd|' /C calc'!A0,https://example.com,,,'+92 300 1234567,Added"
+    assert lines[2] == "16-Dec-2026,'@ali on X,https://x.com/ali,'@Work,,,Added"
+    r = core.run(form(p, action=core.ADD, url="localhost:3000/admin"), TODAY)   # a local test site with a port
+    assert {row[0]: row[1] for row in r.rows}["localhost - admin"] == "https://localhost:3000/admin"
+
+
+def test_a_hand_typed_row_with_an_extra_comma_is_named_not_misread(tmp_path):
+    # "Tax, FBR" typed in Notepad without quotes would shift the address into the Folder column
+    p = tmp_path / "links.csv"
+    p.write_text("Added,Title,URL,Folder,Tags,Note,Entry\n16-12-2026,Tax, FBR,https://fbr.gov.pk,,,,Added\n",
+                 encoding="utf-8")
+    with pytest.raises(InputError, match=r"Row 2 of the book has 8 values but the first row names only 7"):
+        core.run(form(p), TODAY)

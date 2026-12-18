@@ -108,8 +108,6 @@ def test_bad_input_is_refused_and_nothing_is_written(tmp_path):
         core.run(form(p, action=core.CHANGE, name="Ahmad Raza", city="Multan"), TODAY)
     with pytest.raises(InputError, match="Nothing to change"):
         core.run(form(p, action=core.CHANGE, name="Ahmed Raza", city="Lahore"), TODAY)
-    with pytest.raises(InputError, match="formula"):
-        core.run(form(p, action=core.ADD, name="=HYPERLINK(1)", phone="0333-0000000"), TODAY)
     with pytest.raises(InputError, match="valid number"):
         core.run(form(p, action=core.BIRTHDAYS, days="a month"), TODAY)
     assert p.read_bytes() == before

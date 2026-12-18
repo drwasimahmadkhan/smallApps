@@ -109,3 +109,23 @@ def test_bad_input_is_refused(tmp_path):
     run(image=str(big), message="second")  # never overwrites: the second goes to "big hidden (2).png"
     assert run(mode=core.MODES[1], image=str(tmp_path / "big hidden.png")).text == "first"
     assert run(mode=core.MODES[1], image=str(tmp_path / "big hidden (2).png")).text == "second"
+
+
+def test_a_failed_save_is_a_friendly_message_and_leaves_nothing(tmp_path, monkeypatch):
+    # save_image turns a disk-full error into InputError (not ValueError); nothing half-written is left behind
+    import errno
+
+    src = tmp_path / "big.png"
+    Image.new("RGB", (50, 50)).save(src)
+    real_save = Image.Image.save
+
+    def full_disk(self, fp, *a, **k):
+        if str(fp).endswith(".part"):
+            Path(fp).write_bytes(b"half")
+            raise OSError(errno.ENOSPC, "No space left on device")
+        return real_save(self, fp, *a, **k)
+
+    monkeypatch.setattr(Image.Image, "save", full_disk)
+    with pytest.raises(InputError, match="disk is full"):
+        run(image=str(src), message="secret")
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["big.png"]

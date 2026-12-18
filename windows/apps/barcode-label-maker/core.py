@@ -238,12 +238,17 @@ def ean_full(code: str, length: int) -> str:
     if not code.isdigit() or not code.isascii():
         fail(f"{name} codes are digits only; \"{code}\" is not. Use Code 128 for letters.")
     if len(code) == length - 1:
+        if length == 13 and ean_check("0" + code[:-1]) == int(code[-1]):
+            # 12 digits that already end in a valid check digit: a UPC-A code from an imported pack (whose
+            # EAN-13 is 0 + those 12), or 12 digits of a new EAN-13. Guessing would print a wrong barcode.
+            fail(f"{code} could be a 12-digit UPC code from the pack or the start of a new EAN-13 number. Type all "
+                 f"13 digits: 0{code} for the UPC code, or {code}{ean_check(code)} for a new EAN-13.")
         return code + str(ean_check(code))
     if len(code) == length:
         right = ean_check(code[:-1])
         if int(code[-1]) != right:
             fail(f"The check digit of {name} {code} is wrong: it should end in {right} ({code[:-1]}{right}). "
-                 "Check the number on the pack.")
+                 "Check the number on the pack, or choose Barcode type Code 128 for your shop's own number.")
         return code
     fail(f"An {name} code has {length - 1} digits (the check digit is added) or {length}; \"{code}\" has {len(code)}.")
 
@@ -366,6 +371,11 @@ def check_text(text: str, label: str) -> str:
     return t
 
 
+# A number written with thousands (1,250) or lakh (1,25,000) grouping, standing on its own. "100,30" is not one
+# (price 100, 30 copies typed without spaces), nor is "100, 3".
+GROUPED = re.compile(r"(?<![\d.])(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?!\d)")
+
+
 def parse_items(text: str) -> list[dict]:
     """Lines 'code, name, price, copies'; only the code is needed. Text in "quotes" may hold commas."""
     import csv
@@ -375,9 +385,9 @@ def parse_items(text: str) -> list[dict]:
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         unquoted = re.sub(r'"[^"]*"', "", line)
-        if re.search(r"\d,\d{2,3}(?!\d)", unquoted):
-            fail(f"Line {n}: write the price without a comma (1250) or in quotes (\"1,250\"), so it is not "
-                 "mistaken for the number of copies.")
+        if GROUPED.search(unquoted):  # 1,250 or 1,25,000 typed bare: a price, or price 1 and 250 copies?
+            fail(f"Line {n}: write the price without a comma (1250) or in quotes (\"1,250\"), and put a space "
+                 "after the commas between the parts, so the price is not mistaken for the number of copies.")
         parts = [p.strip() for p in next(csv.reader([line], skipinitialspace=True))]
         if len(parts) > 4:
             fail(f"Line {n} has {len(parts)} parts; write code, name, price, copies (put a name with a comma "

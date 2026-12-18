@@ -1,0 +1,50 @@
+{
+  "windows/word-to-pdf-batch": {
+    "useful": 8, "complete": 8, "correct": 8, "edges": 8,
+    "note": "Checked by hand: two report.docx files (one in a subfolder) with report.pdf already in the output folder become 'report (2).pdf' and 'report (3).pdf' (never replaced), '~$report.docx' lock files are skipped, a .docx starting with the OLE header is reported as password protected, a bad zip as damaged, an RTF without '{\\rtf' as not RTF, and an existing Letter.pdf keeps its bytes while 'Letter (2).pdf' is written. Each PDF is checked with pypdf before it is moved into place. Limits: it needs Word or LibreOffice installed (says so when neither is found); the Word and soffice calls were only tested with sample output on Linux, not run on a real PC here; layout fidelity is whatever Word/LibreOffice export gives.",
+    "fixed": ["Windows PowerShell 5.1 does not unroll a top-level JSON array, so a one-file batch would have been read as a single string of characters; the job is now always an object {\"files\": [...]}"],
+    "drop": false
+  },
+  "windows/pdf-to-images": {
+    "useful": 8, "complete": 8, "correct": 9, "edges": 8,
+    "note": "Checked by hand: an A4 page (595 x 842 pt) at 150 dpi is 595/72*150 = 1239.6 -> 1240 by 842/72*150 = 1754.2 -> 1754 px, a Letter page at 300 dpi is 2550 x 3300, a page rotated 90 swaps them; page ranges like '1-3, 7' pick exactly those pages and names are 'invoice-page01.png' with at least two digits; pages bigger than 16000 px a side or 60 megapixels are refused before rendering. Files are created with CreateNew so nothing is overwritten. Limits: rendering uses Windows.Data.Pdf from PowerShell, which was only exercised with sample output here; password-protected PDFs are refused rather than opened.",
+    "fixed": [],
+    "drop": false
+  },
+  "windows/pronunciation-practice": {
+    "useful": 7, "complete": 8, "correct": 8, "edges": 8,
+    "note": "Checked by hand: 'schedule', 'Schedule', 'Wednesday', 'vegetable' becomes 3 words (case-insensitive duplicates dropped), 'Wed-nesday' is spelled 'W, E, D, N, E, S, D, A, Y', plan(['cat','dog'], spell, 2 repeats) = spelling then the word twice for each, voice 'en-gb' picks Microsoft Hazel from the sample voice list, and the self-marked log orders words marked hard last time first. Words reach PowerShell as base64 JSON so apostrophes and accents cannot break the script. Limits: it does not listen to or score your voice (you mark good/hard yourself); speech uses the SAPI voices installed on the PC; the speak call was tested with sample output only.",
+    "fixed": [],
+    "drop": false
+  },
+  "windows/focus-mode-blocker": {
+    "useful": 8, "complete": 8, "correct": 9, "edges": 9,
+    "note": "Checked by hand: blocking youtube.com for 31 minutes at 16:00 adds 9 lines (start mark, 'blocked until 2026-12-17 16:31', 0.0.0.0 and :: for youtube.com, www. and m., end mark) after the user's untouched lines, the status shows '31:00 left (until 16:31)', and Unblock gives back the exact original bytes with a timestamped backup each time. A block whose lines were edited by hand, or a damaged mark, is refused rather than guessed at; Windows Update and Microsoft names and IP addresses are refused. The confirmation shows the exact lines first. Limits: needs the app run as administrator to write the hosts file; browsers with secure DNS (DoH) or cached connections may ignore hosts until restarted, which the app says; the timer only auto-unblocks while its window is open.",
+    "fixed": ["the timer window chimed on every tick after the time was up; now once per block", "the blank line before the block was not removed on unblock in one case, so repeated block/unblock grew the file; now the original bytes come back exactly"],
+    "drop": false
+  },
+  "windows/hotkey-launcher": {
+    "useful": 8, "complete": 7, "correct": 8, "edges": 8,
+    "note": "Checked by hand: adding 'Ctrl+Alt+N' for a folder and 'Win+Shift+G' for https://mail.google.com lists both as ready; 'ctrl+alt+n' written another way replaces the earlier row; arguments '-v --x' are stored with a leading quote so Excel cannot treat them as a formula and read back as typed; 'notepad.exe' without a path is refused with 'give the full path', mailto: is unsupported. Hotkeys are parsed by the new shared hotkeys module, which refuses Ctrl+Alt+Delete, Win+L, Alt+F4, plain letters and duplicates, and reports 'already taken by Windows or another program' when RegisterHotKey fails. Programs are started with a list of arguments, never a shell. Limits: RegisterHotKey was not run here (tests use a fake backend); hotkeys work only while the app window is open.",
+    "fixed": ["the live window refused to open with the default list path when Documents did not exist; it now opens and explains instead"],
+    "drop": false
+  },
+  "windows/quick-notes-hotkey": {
+    "useful": 8, "complete": 8, "correct": 9, "edges": 8,
+    "note": "Checked by hand: saving 'Call Bilal about the invoice' at 14:05 to a new file writes '--- 2026-12-17 14:05 ---' then the note with CRLF line ends; text typed in Notepad before the first header is kept as an undated note; a note line that looks like a header is stored with a leading space so it cannot split the note; a cp1252 file is refused and left byte for byte unchanged; the unsaved draft survives closing the window. Win+Shift+N brings the window to the front. Limits: plain text only (no rich text), one notes file at a time, the hotkey only works while the app is running; RegisterHotKey tested through a fake backend only.",
+    "fixed": ["a note line looking like a header split the note on reading because the reader stripped the leading space; now matched without stripping the start of the line"],
+    "drop": false
+  },
+  "windows/volume-mixer-shortcuts": {
+    "useful": 7, "complete": 7, "correct": 8, "edges": 8,
+    "note": "Checked by hand: 'Chrome.exe = 30%' sets chrome to 0.30, 'master = +10' raises the master by 0.10, 'vlc = - 5' lowers by 0.05, 'spotify=mute'/'unmute'/'toggle' work; with the master at 50% an app at 20% is reported as about 10% heard, and a muted app as '0% (muted)'. Numbers go to the C# helper with InvariantCulture so a PC using a decimal comma still gets 0.5. Limits: per-app volume uses the Core Audio COM interfaces through a small C# helper compiled by PowerShell Add-Type, which was not run on a real PC here and takes about a second each time; only apps currently playing sound (with an audio session) can be changed; default output device only.",
+    "fixed": ["a muted app was reported as still heard at its slider level; it now shows 0% (muted)"],
+    "drop": false
+  },
+  "windows/screenshot-to-code-notes": {
+    "useful": 7, "complete": 8, "correct": 8, "edges": 8,
+    "note": "Checked by hand: box '20, 30, 100, 40: should be 4,500' on a 200 x 100 screenshot draws red edges at x=20 and x=119 (x + width - 1) with the inside untouched and the original image unchanged; a box ending at 900 px on an 800 px picture is refused; OCR words whose second line starts 32 px right of the left edge with 8 px letters gets 4 spaces of indent, and a 26 px gap between lines becomes a blank line, giving a python code block; an existing 'shot bug note.md' is kept and 'shot bug note (2).md' plus the marked PNG are written; the temporary OCR copy is removed. Limits: text reading uses Windows OCR (Windows.Media.Ocr) and says which language packs are installed when the chosen one is missing; OCR quality on small fonts and the indent guess on proportional fonts are approximate; the OCR call was only tested with sample output here.",
+    "fixed": [],
+    "drop": false
+  }
+}

@@ -129,3 +129,32 @@ def test_bad_input_is_refused(tmp_path):
 
 def test_spec_matches_catalog():
     assert app.SPEC["name"] == "Bill Reminder (desktop)" and app.SPEC["tagline"] == "Recurring bill alerts"
+
+
+def test_notes_starting_with_plus_or_equals_are_kept_safely(tmp_path):
+    # a phone number or "=" note is accepted now; the book stores it with a leading ' so Excel never runs it
+    q = tmp_path / "bills.csv"
+    core.run(form(q, action=core.ADD, bill="Committee", amount="8,400", due="31-12-2026",
+                  note="+92 300 1234567 (collector)"), TODAY)
+    core.run(form(q, action=core.PAY, bill="committee", amount="8,400", paid_on="16-12-2026", note="=paid by JazzCash"),
+             TODAY)
+    lines = q.read_text(encoding="utf-8-sig").splitlines()
+    assert lines[1] == "16-Dec-2026,Committee,Bill added,8400,31-Dec-2026,Monthly,'+92 300 1234567 (collector)"
+    assert lines[2] == "16-Dec-2026,Committee,Paid,8400,31-Dec-2026,,'=paid by JazzCash"
+    r = core.run(form(q), TODAY)
+    assert r.rows == [["Committee", "31-Jan-2027", "in 46 days", "Rs 8,400", "Monthly", "16-Dec-2026, Rs 8,400",
+                       "+92 300 1234567 (collector)"]]          # paid early: next is 31 Jan (16 Dec + 46 days)
+    assert dict(r.items)["Paid this month"] == "Rs 8,400"
+
+
+def test_an_unquoted_grouped_amount_is_refused_not_misread(tmp_path):
+    # "9,150" typed in Notepad without quotes would be split into 9 and 150: the payment would read as Rs 9
+    p = tmp_path / "bills.csv"
+    p.write_text("Date,Bill,Entry,Amount,Due date,Repeat,Note\n01-10-2026,LESCO,Bill added,8400,10-10-2026,Monthly,\n"
+                 "08-10-2026,LESCO,Paid,9,150,10-10-2026,,\n", encoding="utf-8")
+    with pytest.raises(InputError, match=r"Row 3 of the book has 8 values .*8,400"):
+        core.run(form(p), TODAY)
+    p.write_text("Date,Bill,Entry,Amount,Due date,Repeat,Note\n01-10-2026,LESCO,Bill added,\"8,400\",10-10-2026,"
+                 "Monthly,\n08-10-2026,LESCO,Paid,\"9,150\",10-10-2026,,\n", encoding="utf-8")
+    r = core.run(form(p), TODAY)
+    assert r.rows[0][3] == "Rs 8,400" and r.rows[0][5] == "08-Oct-2026, Rs 9,150"

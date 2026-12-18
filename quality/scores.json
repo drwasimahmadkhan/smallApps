@@ -1,6 +1,6 @@
 {
  "pass_mark": 70,
- "average": 93.6,
+ "average": 93.5,
  "apps": [
   {
    "key": "web/loan-emi-calculator",
@@ -8099,6 +8099,38 @@
    "problems": []
   },
   {
+   "key": "web/child-growth-percentile",
+   "name": "Child Growth Percentile",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 54,
+    "errors": 9,
+    "validate": 11,
+    "inputs": 6,
+    "outputs": 11,
+    "readme": 1140
+   },
+   "note": "Reference: WHO Child Growth Standards (2006), weight-for-age and length/height-for-age, birth to 5 years, monthly L, M, S for boys and girls (length table 0-24 months, height table 24-60 months). Checked by hand: boy at exactly 48 months (1,461 days) with L -0.1131, M 16.3489, S 0.12759 gives P3 12.9 kg and P97 20.9 kg, height M 103.3273, S 0.04059 gives P3 95.4 cm and P97 111.2 cm, matching WHO's percentile tables; a 2.5 kg newborn boy is z = ((2.5/3.3464)^0.3487 - 1)/(0.3487 x 0.14602) = -1.90, 2.9th percentile; WHO's -2/+2 SD values for girls at birth (2.4/4.2 kg), 12 months (68.9/79.2 cm) and 60 months (13.7/24.9 kg, 99.9/118.9 cm) come back from the curve. Every table was cross-checked against WHO's published SD tables at 0, 6, 12, 24, 36, 48 and 60 months (all seven SD lines to 0.1), first-year rows are identical to the already-reviewed Android baby-growth-tracker table, and all rows are smooth month to month. Limits: weight-for-length/height and BMI-for-age are left out (I could not copy those WHO tables exactly offline, so I did not include them) and the app says so; ages between whole months use straight-line steps between monthly values, not WHO's daily tables; it is not a diagnosis and says so.",
+   "problems": []
+  },
+  {
    "key": "web/baby-feeding-log",
    "name": "Baby Feeding Log",
    "platform": "web",
@@ -12035,6 +12067,198 @@
    "problems": []
   },
   {
+   "key": "web/icon-search-open-icons",
+   "name": "Icon Search (open icons)",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 49,
+    "errors": 15,
+    "validate": 18,
+    "inputs": 7,
+    "outputs": 8,
+    "readme": 1005
+   },
+   "note": "Bundles 261 icons of Feather Icons 4.29.0 (MIT, Cole Bemis; licence text in LICENSE-feather.txt, attribution in the result note), brand logos left out. Checked by hand: the 'x' icon builds to exactly <line x1=18 y1=6 x2=6 y2=18/><line x1=6 y1=6 x2=18 y2=18> on a 24 grid; 48 px with stroke 2 draws 2 x 48/24 = 4 px; the arc M2 12 A10 10 0 0 1 22 12 tops out at y = 2. Every icon was rendered to a contact sheet and looked at, and a test checks every shape stays inside the 24 x 24 grid. Search by name and search words (plural falls back to singular), row number or name to pick, size 8-1024 px, stroke 0.5-4, colour, currentColor option, SVG code to copy, SVG and PNG download (PNG drawn by the shared runtime from the SVG). SVG text is built from parsed numbers and strictly checked path data, never pasted HTML. Limits: the search words are this app's own, not Feather's tags; PNG export depends on the browser's canvas.",
+   "problems": []
+  },
+  {
+   "key": "web/screen-recorder-browser",
+   "name": "Screen Recorder (browser)",
+   "platform": "web",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 7
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 29,
+    "errors": 5,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 1144
+   },
+   "note": "Checked by hand: a 60 s, 7,500,000-byte recording shows 7.15 MB (7,500,000 / 1,048,576) and 1.00 Mbit/s (7,500,000 x 8 / 60); WebM (VP9, Opus) and Safari's MP4 keep their own extension; the time limit (1-120 whole minutes) and frame rate reach getDisplayMedia when Start is pressed. The runtime test checks the red notice and tab title while recording, the microphone being added and mixed, and the stop when sharing ends (fake getDisplayMedia/MediaRecorder). Honest limits stated in the app: desktop Chrome, Edge, Firefox and Safari 13+ on a Mac only; most phones cannot; browsers write WebM without a stored length, so some players cannot seek it (no WebM repair is attempted); the video is held in memory until downloaded. Not tried with a real screen here.",
+   "problems": []
+  },
+  {
+   "key": "web/audio-recorder",
+   "name": "Audio Recorder",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 4,
+    "validate": 3,
+    "inputs": 5,
+    "outputs": 14,
+    "readme": 1101
+   },
+   "note": "Checked by hand: a 1 s, 440 Hz tone at amplitude 0.5 recorded at 48 kHz gives a 96,044-byte mono WAV (44 + 48,000 x 2, shown 93.8 KB), peak 20 log10(0.5) = -6.0 dBFS and RMS 0.5/sqrt2 = -9.0 dBFS; at 16 kHz the WAV is 32,044 bytes and the tone matches the ideal 16 kHz samples within 0.002, while a 12 kHz tone (above the new 8 kHz limit) is cut by over 70 dB. The WAV header and samples were read back byte by byte. Limits: Start/Stop only (no pause); WAV for up to about 22 minutes, longer notes download as the original WebM/MP4/Ogg only; the recording lives in the page until downloaded. Recording paths are tested with fake getUserMedia/MediaRecorder in jsdom: no real browser was available here to try a microphone.",
+   "problems": []
+  },
+  {
+   "key": "web/audio-trimmer",
+   "name": "Audio Trimmer",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 37,
+    "errors": 11,
+    "validate": 9,
+    "inputs": 8,
+    "outputs": 10,
+    "readme": 1007
+   },
+   "note": "Checked by hand at 10 samples a second: cutting 0.5-1.5 s of a flat 0.5 signal keeps exactly 10 samples, a 0.3 s fade-in gives gains 0, 1/3, 2/3 and a 0.2 s fade-out gives 1/2 then 0; normalising a 0.25 peak to -6 dBFS multiplies by 10^(-6/20)/0.25 (+6.04 dB); stereo 0.6/0.2 mixes to 0.4. A 1 kHz sine at 44.1 kHz cut at 0.5 s keeps 44,100 samples starting exactly at original sample 22,050. Limits: saves WAV only (browsers have no MP3 encoder), files are decoded at 44.1 kHz, about 12 minutes of stereo at most, cut points are typed (the waveform shows them but cannot be dragged); a player under the chooser shows the position when paused.",
+   "problems": []
+  },
+  {
+   "key": "web/video-to-gif",
+   "name": "Video to GIF",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 33,
+    "errors": 8,
+    "validate": 5,
+    "inputs": 7,
+    "outputs": 8,
+    "readme": 900
+   },
+   "note": "Checked by hand: 3 s at 10 fps from 1:00 of a 1280 x 720 video asks for 30 frames at 60.0, 60.1 ... 62.9 s at 320 x 180, and the GIF read back has 30 frames of 10 hundredths, the NETSCAPE loop block and size 320 x 180; at 15 fps the delays are 7, 6, 7, 7, 6, 7 ... summing to 100 for 15 frames; 'play once' leaves out the loop block; starting 1 s before the end of a 4 s video gives a 1 s GIF with a note. The GIF encoder (LZW with table resets, median-cut palette) is tested by decoding its bytes with an independent decoder. Limits: up to 15 s, 480 px and 15 fps; one palette for all frames and no dithering, so gradients band; no sound; encoding blocks the page for a second or two on long clips.",
+   "problems": []
+  },
+  {
+   "key": "web/video-frame-grabber",
+   "name": "Video Frame Grabber",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 30,
+    "errors": 11,
+    "validate": 8,
+    "inputs": 6,
+    "outputs": 9,
+    "readme": 1025
+   },
+   "note": "Checked by hand: a 1920 x 1080 video scaled to 640 wide gives 640 x 360 frames (1080 x 640 / 1920); 'every 5 s' on a 12.5 s video gives 0, 5 and 10 s and on a 10 s video 0 and 5 (the very end often has no picture); a 600 s video every 5 s is refused as 120 frames with advice of at least 10 s; 40 full-HD frames are refused as 82.9 megapixels. File names carry frame number and time (holiday-02-0m05s.png). Limits: each frame has its own download (no ZIP); 60 frames and 48 megapixels at a time; the frame shown at a time is whatever the browser seeks to, which can be a frame early or late in some files; iPhone Safari may not read frames from a video it has not played. Tested with a fake <video> and canvas in jsdom; not tried in a real browser here.",
+   "problems": []
+  },
+  {
    "key": "web/signature-pad",
    "name": "Signature Pad",
    "platform": "web",
@@ -14333,7 +14557,7 @@
     "validate": 5,
     "inputs": 7,
     "outputs": 3,
-    "readme": 835
+    "readme": 843
    },
    "note": "Checked by hand: a.txt dated 2022-05-01 and sub/a.txt dated 2022-05-02 go to 2022-05 as a.txt and a (2).txt; running again moves nothing; a photo's DateTimeOriginal beats the modified date; a copy re-run adds no duplicates (content compared). Preview by default; links not followed. Limits: HEIC dates come from the modified date (Pillow cannot read HEIC).",
    "problems": []
@@ -15494,7 +15718,7 @@
    "key": "windows/broken-shortcut-cleaner",
    "name": "Broken Shortcut Cleaner",
    "platform": "windows",
-   "score": 92,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -15507,19 +15731,19 @@
    "review": {
     "useful": 7,
     "complete": 8,
-    "correct": 8,
+    "correct": 9,
     "edges": 9
    },
    "measured": {
-    "tests": 7,
-    "asserts": 30,
+    "tests": 9,
+    "asserts": 39,
     "errors": 5,
     "validate": 5,
     "inputs": 6,
     "outputs": 3,
     "readme": 903
    },
-   "note": "Checked with .lnk files built byte by byte from MS-SHLLINK: LocalBasePath 'C:\\Program Files\\App\\app.exe' and a Unicode-only Urdu path read back exactly; NetName '\\\\SHOP-PC\\Accounts' + suffix '2026\\ledger.xlsx' joins correctly; an environment block '%ProgramFiles%\\Tally\\tally.exe' expands case-insensitively; a relative '..\\Tools\\calc.exe' resolves next to the shortcut. Classification: drive present + file missing = broken; F: not plugged in = 'drive not connected' (kept unless ticked); network and item-list-only shortcuts are never called broken. Moving puts Gone.lnk in the chosen folder with a CSV of where it was. Limits: shortcuts that only have an item list (This PC, Control Panel) are not judged; the Recycle Bin option uses SHFileOperation and is Windows-only.",
+   "note": "Checked by hand: an existing target is OK, a missing file on a present drive is BROKEN, and an empty target, an unexpanded %MissingVar% path or one whose existence cannot be checked (an unreadable E: drive) is now UNKNOWN ('target cannot be read or checked') and never offered for removal. Moving broken shortcuts writes a log with csv_safe_cell and reports if the log could not be written; recycle uses FOF_WANTNUKEWARNING so Windows warns before deleting outright (flags 0x4454 = 0x4 + 0x10 + 0x40 + 0x400 + 0x4000). Limits: network targets are left as UNKNOWN; only .lnk files, not .url.",
    "problems": []
   },
   {
@@ -15543,9 +15767,9 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 20,
-    "errors": 9,
+    "tests": 8,
+    "asserts": 26,
+    "errors": 11,
     "validate": 8,
     "inputs": 5,
     "outputs": 3,
@@ -15863,8 +16087,8 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 20,
+    "tests": 6,
+    "asserts": 23,
     "errors": 5,
     "validate": 9,
     "inputs": 12,
@@ -15959,8 +16183,8 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 21,
+    "tests": 6,
+    "asserts": 24,
     "errors": 5,
     "validate": 6,
     "inputs": 8,
@@ -16259,6 +16483,38 @@
    "problems": []
   },
   {
+   "key": "windows/audio-converter",
+   "name": "Audio Converter",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 9,
+    "asserts": 53,
+    "errors": 9,
+    "validate": 22,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 1429
+   },
+   "note": "Checked by hand: MP3 192 kbps mono 44.1 kHz builds '-map 0:a:0 -vn -sn -dn -map_metadata 0 -ar 44100 -ac 1 -c:a libmp3lame -b:a 192k'; OGG 150 kbps picks Vorbis q5 (nominal 160 kbps per the Xiph/Wikipedia table). With real FFmpeg 6.1 a 1.5 s 22,050 Hz WAV became a 16 kHz FLAC of 1.5 s; a video with an Urdu name became M4A; a broken file failed with 'FFmpeg cannot read this file' while the other converted; an existing output gets '(2)'. Progress window shows percent, speed and time left (120 s file, 30 s done at 2x = 45 s left). Honest limits: only the first sound track is converted; WAV output is 16-bit; needs the user's FFmpeg.",
+   "problems": []
+  },
+  {
    "key": "windows/audio-normalizer",
    "name": "Audio Normalizer",
    "platform": "windows",
@@ -16320,6 +16576,102 @@
     "readme": 1185
    },
    "note": "Checked by hand with hand-built tag bytes: an ID3v2.3 file gets TIT2 = 00 'Tere Bina' (Latin-1), its COMM and APIC frames byte for byte, the audio bytes untouched and its ID3v1 title/artist/year rewritten with the track kept; a v2.4 Urdu title is stored as UTF-8 (encoding 03) and a v2.3 Urdu album as UTF-16 with BOM FF FE; '02_Dil_Dil_Pakistan.mp3' with {name} gives 'Dil Dil Pakistan' and track 2/2. Limits: title/artist/album/year/track only (no cover art or lyrics editing), ID3v2.2 tags are reported and left alone, the file's modified date changes.",
+   "problems": []
+  },
+  {
+   "key": "windows/video-cutter",
+   "name": "Video Cutter",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 33,
+    "errors": 9,
+    "validate": 25,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1464
+   },
+   "note": "Checked by hand: '1:30 - 2:45' = 90 s to 165 s gives '-ss 90.000 -i ... -t 75.000 ... -c copy -avoid_negative_ts make_zero' and the file 'wedding 01m30s-02m45s.mp4'; with real FFmpeg an exact cut 3-5 s of a test video lasts 2.0 s and a fast cut starts at the keyframe at 2 s (about 3 s long), which the app explains. A line ending after the video goes to the end with a note; a start after the end, an end before the start and bad times are refused. Honest limits: fast mode keeps picture and sound tracks only (no subtitles or chapters) and its table shows the requested times, not the keyframe; exact mode always writes H.264 MP4 at CRF 18 (big but clean).",
+   "problems": []
+  },
+  {
+   "key": "windows/video-merger",
+   "name": "Video Merger",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 28,
+    "errors": 4,
+    "validate": 25,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1364
+   },
+   "note": "Checked by hand: two matching 10 s clips join by copying (list file 'file 'C:\\Videos\\Ali'\\''s birthday.mp4'' keeps backslashes and escapes the quote); a 640x360 clip among 1280x720 ones switches Auto to re-encode with the reason shown; 1280x720 at 480p = 853.3 -> 854x480. With real FFmpeg a 2 s 320x240 clip with sound plus a 1.5 s 640x360 clip without sound joined into 3.5 s at 320x240 with sound (silence added). Honest limits: Auto compares codec, size, frame rate (to 0.01), turn and sound format, so phone clips with slightly different average frame rates are re-encoded (slower but safe), and a fast join of clips that match on paper but differ inside can still glitch (the note says to re-encode then); re-encode uses the first clip's frame rate.",
+   "problems": []
+  },
+  {
+   "key": "windows/video-compressor",
+   "name": "Video Compressor",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 28,
+    "errors": 7,
+    "validate": 27,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 1390
+   },
+   "note": "Checked by hand: 16 MB over 120 s with 128 kbps sound = 16 x 1,048,576 x 8 x 0.98 / 120 - 128,000 = 968,111 bit/s -> 968 kbps; a 10-minute video with 64 kbps sound needs at least (100+64) kbps x 600 / 8 / 0.98 = 11.97 MB -> 12 MB. With real FFmpeg a 67.6 MB test video aimed at 2 MB (2612 kbps by the same formula) came out 1.90 MB, and 720p made an upright 540x960 clip stay 540x960 while 480p made it 480x854. Honest limits: a size target lands a few percent under the target, not exactly on it; H.264 + AAC MP4 only; the original is never changed and a bigger result is reported as BIGGER.",
    "problems": []
   },
   {
@@ -16439,8 +16791,8 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 19,
+    "tests": 6,
+    "asserts": 23,
     "errors": 3,
     "validate": 2,
     "inputs": 5,
@@ -16672,6 +17024,102 @@
     "readme": 707
    },
    "note": "Re-audit. Single files only, so no folder walk (junctions do not apply). Checked by hand: GPS 33 deg 52' 4.8\" S, 70 deg 30' W = -33.868000, -70.500000; 31 deg 30' N, 74 deg 20' E = 31.500000, 74.333333; 100 x 50 px = 0.005 MP, not 0.0; a 400 MP header is read without tripping Pillow's bomb guard, which is put back afterwards; text from the photo starting with = is written to CSV with a leading ' so Excel does not run it. Limits: HEIC is not read; MakerNote is shown only as its size unless asked.",
+   "problems": []
+  },
+  {
+   "key": "windows/webcam-snapshot",
+   "name": "Webcam Snapshot",
+   "platform": "windows",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 35,
+    "errors": 7,
+    "validate": 17,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1395
+   },
+   "note": "Checked by hand: countdown 5 s and 3 photos every 10 s from a press at 100 s gives shots at 105, 115 and 125 s; the window shows 5, then 3 (amber) at 102.5 s; files are named 'Class 9 2026-12-18 14-05-05 001.jpg' etc. and are real JPEGs, saved into an Urdu-named folder. The camera turns on only after Start and is released after the last photo, on Stop, on errors and when the window is closed; gaps of 30 s or more turn it off between photos. Honest limits: the framework's live window shows text only, so there is no live preview to frame the shot (Test camera reports size and brightness instead); camera behaviour with real drivers was not run here (fake camera in tests).",
+   "problems": []
+  },
+  {
+   "key": "windows/screen-recorder",
+   "name": "Screen Recorder",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 6,
+    "validate": 18,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1366
+   },
+   "note": "Checked by hand: 2 s at 4 frames a second = 8 frames written and read back with OpenCV; with a grab costing 0.5 s only 3 grabs fit and 5 repeats keep the video at 8 frames = real time; 2560x1440 capped to 1920 long side = 1920x1080, 1366x768 to 1280 = 1280x718 (719.6 rounded down to even). The always-on-top window shows a red '\u25cf REC' line the whole time and the recording stops and is saved if that window is closed. Honest limits: no sound (stated in the app); OpenCV's MP4 writer (MPEG-4 Part 2) makes fairly big files (measured about 21-28 MB a minute for text screens at 10 fps; the app points to Video Compressor); the mouse pointer is drawn as a ring because screen grabs do not include it; not run on a real Windows desktop here.",
+   "problems": []
+  },
+  {
+   "key": "windows/audio-recorder",
+   "name": "Audio Recorder",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 39,
+    "errors": 8,
+    "validate": 32,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1338
+   },
+   "note": "Checked by hand: 44,100 Hz mono 16-bit gives the MCI line 'bytespersec 88200 alignment 2' (44,100 x 1 x 2) and 48 kHz stereo 192,000 / 4; a 1.5 s 8 kHz mono test WAV reads as 24,000 data bytes and a 16384-amplitude tone as peak 0.5 = -6.02 dBFS. Records with Windows' own MCI (winmm) through ctypes, one command thread; file names never replace (tested with an existing file of the same second); MP3 through the user's FFmpeg, found and checked before recording starts. Honest limits: uses Windows' default recording device (no device picker, no live level meter, no pause); MCI itself could not be run on Linux, so the Windows calls are covered only by the command-string and fake-device tests; MP3 needs FFmpeg.",
    "problems": []
   },
   {
@@ -16963,6 +17411,38 @@
    "problems": []
   },
   {
+   "key": "windows/pdf-to-images",
+   "name": "PDF to Images",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 7,
+    "validate": 12,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 990
+   },
+   "note": "Checked by hand: an A4 page (595 x 842 pt) at 150 dpi is 595/72*150 = 1239.6 -> 1240 by 842/72*150 = 1754.2 -> 1754 px, a Letter page at 300 dpi is 2550 x 3300, a page rotated 90 swaps them; page ranges like '1-3, 7' pick exactly those pages and names are 'invoice-page01.png' with at least two digits; pages bigger than 16000 px a side or 60 megapixels are refused before rendering. Files are created with CreateNew so nothing is overwritten. Limits: rendering uses Windows.Data.Pdf from PowerShell, which was only exercised with sample output here; password-protected PDFs are refused rather than opened.",
+   "problems": []
+  },
+  {
    "key": "windows/pdf-password-protect",
    "name": "PDF Password Protect",
    "platform": "windows",
@@ -17155,6 +17635,38 @@
    "problems": []
   },
   {
+   "key": "windows/word-to-pdf-batch",
+   "name": "Word to PDF (batch)",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 33,
+    "errors": 4,
+    "validate": 12,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1083
+   },
+   "note": "Checked by hand: two report.docx files (one in a subfolder) with report.pdf already in the output folder become 'report (2).pdf' and 'report (3).pdf' (never replaced), '~$report.docx' lock files are skipped, a .docx starting with the OLE header is reported as password protected, a bad zip as damaged, an RTF without '{\\rtf' as not RTF, and an existing Letter.pdf keeps its bytes while 'Letter (2).pdf' is written. Each PDF is checked with pypdf before it is moved into place. Limits: it needs Word or LibreOffice installed (says so when neither is found); the Word and soffice calls were only tested with sample output on Linux, not run on a real PC here; layout fidelity is whatever Word/LibreOffice export gives.",
+   "problems": []
+  },
+  {
    "key": "windows/excel-to-csv-batch",
    "name": "Excel to CSV (batch)",
    "platform": "windows",
@@ -17338,7 +17850,7 @@
     "tests": 5,
     "asserts": 20,
     "errors": 1,
-    "validate": 55,
+    "validate": 54,
     "inputs": 16,
     "outputs": 3,
     "readme": 1959
@@ -17574,7 +18086,7 @@
    "key": "windows/barcode-label-maker",
    "name": "Barcode Label Maker",
    "platform": "windows",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -17588,18 +18100,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 33,
-    "errors": 10,
-    "validate": 41,
+    "tests": 7,
+    "asserts": 40,
+    "errors": 13,
+    "validate": 42,
     "inputs": 11,
     "outputs": 3,
     "readme": 1291
    },
-   "note": "Checked by hand: EAN-13 400638133393 -> check digit 1 (4+0+0+18+3+24+1+9+3+9+9+9 = 89), EAN-8 9638507 -> 4; Code 128 PJJ123C -> Start B, values 48 42 42 17 18 19 35, check (104+48+84+126+68+90+114+245) mod 103 = 55; 12345678 -> Start C with check 47; SKU-1042 switches to Code C for the last 4 digits, check 65; Start B and Stop bar patterns match the standard (11010010000, 1100011101011). Rendered EAN-13 and EAN-8 labels were decoded back by OpenCV's barcode reader. The 65-up A4 sheet grid starts at 4.67 mm / 10.7 mm (Avery L7651 margins). On rolls the module width is a whole number of 203-dpi dots. Limits: OpenCV cannot read Code 128, so Code 128 is checked against hand-worked values, not by scanning; names must use English letters (built-in PDF font); no UPC-E or QR on labels.",
+   "note": "Re-checked by hand: EAN-13 400638133393 -> check 1 (sum 89); UPC-A 036000291452 already ends in its own check digit 2, so typing those 12 digits is now refused as ambiguous (type 0036000291452 for that UPC, or the 13 digits of a new EAN-13) instead of silently adding a second check digit and printing a wrong code; 12345678 as EAN-13 refused; Code 128 of 12345678 is Start C 12 34 56 78, check 47. CSV rows 'SKU-1,Soap,100,30' are accepted, while an unquoted grouped price like 8,400 or 1,25,000 is refused with a hint to quote it or put a space after the separating comma. Limits: only EAN-13, EAN-8 and Code 128; label sizes are the built-in sheet layouts; a PNG save failure leaves the PDF in place and says so.",
    "problems": []
   },
   {
@@ -17687,8 +18199,8 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 25,
+    "tests": 5,
+    "asserts": 28,
     "errors": 4,
     "validate": 8,
     "inputs": 9,
@@ -17975,15 +18487,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 29,
+    "tests": 5,
+    "asserts": 35,
     "errors": 8,
     "validate": 17,
     "inputs": 5,
     "outputs": 3,
     "readme": 984
    },
-   "note": "Checked by hand: 48,450 / 57,000 mWh = 85% health, 15% wear, Good at an 80% mark; 6 h when new x 0.85 = about 5.1 h now; history 56,000/57,000 = 98% (Jan 2024) to 85% (Dec 2026); a seller's HTML report with German grouping 50.000 / 32.000 mWh = 64% = Worn (Weak when the mark is 90%); 58,710/57,000 = 103% with a note that above 100% is normal for a new battery; relative-capacity batteries show 70% without mWh. Reads a fresh powercfg /batteryreport /xml (in a temporary folder) or a saved .xml/.html report, which helps check a second-hand laptop. Limits: the HTML capacity-history table is not read (only the XML history); powercfg itself only runs on Windows.",
+   "note": "Checked by hand: XML report 48,450 / 57,000 mWh = 85%; HTML report 32,000 / 50,000 = 64%; a two-battery HTML report gives 17,610 / 23,480 = 75% and 11,600 / 23,200 = 50%, both now read (before only the first battery was read). Cycle count 0 shows '0 (many batteries do not report cycles)'; capacity history rows are sorted by date. Limits: relies on the English powercfg /batteryreport layout; desktops with no battery get a clear message, not a report.",
    "problems": []
   },
   {
@@ -18371,6 +18883,70 @@
    "problems": []
   },
   {
+   "key": "windows/clipboard-manager",
+   "name": "Clipboard Manager",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 33,
+    "errors": 4,
+    "validate": 22,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1152
+   },
+   "note": "Checked by hand: kept 'Meeting at 4 pm', a link, the phone 0300-1234567, an e-mail and 4111 1111 1111 1112 (fails the Luhn check); not kept 'Tr0ub4dor&3x' (password-like), CNIC 35202-1234567-1, 4111 1111 1111 1111 (passes Luhn), a 6-digit code, a GitHub token, text over 100,000 characters, and copies the copying program marks private (ExcludeClipboardContentFromMonitorProcessing / CanIncludeInClipboardHistory = 0). Copying a text again moves it to the top; 60 clips of 100,000 characters keep the newest 50 (5 million character cap). Live with a fake clipboard: browse Older/Newer keeps the same clip selected when a new copy arrives, Copy back puts it on the clipboard and it moves to the top, search 'LINE two' finds the two-line clip; the CSV keeps '=1+1' as text ('=1+1) and reads it back exactly. Saved-file search: 2 of 3 clips contain 'invoice', newest first; a bad time names spreadsheet row 4 (a two-line clip is one row). Limits: text only (never images or files); kept only while the window is open unless a CSV is chosen; the window looks twice a second, so of several copies within half a second only the last is kept; choosing a clip is by Older/Newer buttons (the framework's live window has no clickable list); reading and writing the clipboard is Windows-only.",
+   "problems": []
+  },
+  {
+   "key": "windows/hotkey-launcher",
+   "name": "Hotkey Launcher",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 30,
+    "errors": 6,
+    "validate": 27,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 1175
+   },
+   "note": "Checked by hand: adding 'Ctrl+Alt+N' for a folder and 'Win+Shift+G' for https://mail.google.com lists both as ready; 'ctrl+alt+n' written another way replaces the earlier row; arguments '-v --x' are stored with a leading quote so Excel cannot treat them as a formula and read back as typed; 'notepad.exe' without a path is refused with 'give the full path', mailto: is unsupported. Hotkeys are parsed by the new shared hotkeys module, which refuses Ctrl+Alt+Delete, Win+L, Alt+F4, plain letters and duplicates, and reports 'already taken by Windows or another program' when RegisterHotKey fails. Programs are started with a list of arguments, never a shell. Limits: RegisterHotKey was not run here (tests use a fake backend); hotkeys work only while the app window is open.",
+   "problems": []
+  },
+  {
    "key": "windows/window-always-on-top",
    "name": "Window Always on Top",
    "platform": "windows",
@@ -18432,6 +19008,38 @@
     "readme": 864
    },
    "note": "Checked by hand: a DDC/CI monitor reporting 10..60 at 35 is 50%, and 50% writes 35 back; 33% of a 0..255 range is 84.15 -> 84 and 84 reads back as 33%; supported levels 0/25/50/75/100 snap 60 to 50 and 62 to 50 (12 vs 13 away), a 45 tie between 40 and 50 goes to the brighter 50. Up 10 from 95 stops at 100; dimmer from 12 by 10 stops at 5 and never brightens a screen at 3. A one-screen WMI answer (a bare JSON object with a BOM), a two-screen list with an inactive panel, and a desktop's empty answer are all read. Limits: needs DDC/CI switched on for external monitors (TVs and some docks do not pass it); brightness writes cannot be exercised on Linux CI; 'Ask before changing' can be turned off, but levels under 10% always ask.",
+   "problems": []
+  },
+  {
+   "key": "windows/volume-mixer-shortcuts",
+   "name": "Volume Mixer Shortcuts",
+   "platform": "windows",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 9,
+    "validate": 22,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1173
+   },
+   "note": "Checked by hand: 'Chrome.exe = 30%' sets chrome to 0.30, 'master = +10' raises the master by 0.10, 'vlc = - 5' lowers by 0.05, 'spotify=mute'/'unmute'/'toggle' work; with the master at 50% an app at 20% is reported as about 10% heard, and a muted app as '0% (muted)'. Numbers go to the C# helper with InvariantCulture so a PC using a decimal comma still gets 0.5. Limits: per-app volume uses the Core Audio COM interfaces through a small C# helper compiled by PowerShell Add-Type, which was not run on a real PC here and takes about a second each time; only apps currently playing sound (with an audio session) can be changed; default output device only.",
    "problems": []
   },
   {
@@ -19127,15 +19735,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 25,
-    "errors": 7,
+    "tests": 8,
+    "asserts": 31,
+    "errors": 8,
     "validate": 19,
     "inputs": 6,
     "outputs": 3,
     "readme": 918
    },
-   "note": "Checked against RFC 4648 section 10 vectors: '' -> '', f -> Zg==, fo -> Zm8=, foo -> Zm9v, foob -> Zm9vYg==, fooba -> Zm9vYmE=, foobar -> Zm9vYmFy, and back; bytes FB FF -> +/8= (standard) and -_8= (URL-safe). 57 bytes make exactly one 76-character MIME line, the 58th byte starts a second ('YQ=='); a 4-byte PNG header -> data:image/png;base64,iVBORw==; 2560 bytes -> 4 x ceil(2560/3) = 3416 characters, 33.4% bigger. Decoding names the file from .b64.txt, a data URI type or the file signature (GIF89a -> .gif, %PDF -> .pdf), reads Notepad 'Unicode' files and never overwrites. Bad Base64 names the first bad character and its position. Limits: 100 MB per file, 400 MB per run; results over 1,000,000 characters are saved rather than shown.",
+   "note": "Checked by hand: 'foo' encodes to Zm9v and 'fo' to Zm8= (a.txt.b64.txt, b.txt.b64.txt); decoding notes.txt.b64.txt now gives back the .txt name, saved as 'notes (2).txt' because notes.txt is still there (it came back as notes.bin before); report.pdf.b64 gives report.pdf; a bare .b64 with no name inside gets an extension guessed from the first bytes. Encode and decode both write through a .part file and move_no_replace, so an existing file is never overwritten and a disk-full error leaves nothing behind. Limits: whole file held in memory; extension guessing covers only common signatures.",
    "problems": []
   },
   {
@@ -19331,6 +19939,38 @@
    "problems": []
   },
   {
+   "key": "windows/screenshot-to-code-notes",
+   "name": "Screenshot to Code Notes",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 33,
+    "errors": 9,
+    "validate": 22,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1269
+   },
+   "note": "Checked by hand: box '20, 30, 100, 40: should be 4,500' on a 200 x 100 screenshot draws red edges at x=20 and x=119 (x + width - 1) with the inside untouched and the original image unchanged; a box ending at 900 px on an 800 px picture is refused; OCR words whose second line starts 32 px right of the left edge with 8 px letters gets 4 spaces of indent, and a 26 px gap between lines becomes a blank line, giving a python code block; an existing 'shot bug note.md' is kept and 'shot bug note (2).md' plus the marked PNG are written; the temporary OCR copy is removed. Limits: text reading uses Windows OCR (Windows.Media.Ocr) and says which language packs are installed when the chosen one is missing; OCR quality on small fonts and the indent guess on proportional fonts are approximate; the OCR call was only tested with sample output here.",
+   "problems": []
+  },
+  {
    "key": "windows/snippet-library",
    "name": "Snippet Library",
    "platform": "windows",
@@ -19354,7 +19994,7 @@
     "tests": 5,
     "asserts": 26,
     "errors": 8,
-    "validate": 52,
+    "validate": 51,
     "inputs": 8,
     "outputs": 3,
     "readme": 1086
@@ -19965,9 +20605,41 @@
     "validate": 10,
     "inputs": 4,
     "outputs": 3,
-    "readme": 851
+    "readme": 991
    },
    "note": "Checked by hand: three notes, search 'SHOP milk' finds only the shopping note (37 characters: 16 + newline + 20), 'plumber bill' finds none (every word must be in one note), sorting by last edit / creation / A-Z; export to .txt writes the note with its date, a second export goes to 'out (2).txt' and never replaces the first; CSV export shows '=HYPERLINK(...)' as text. The note window saves as you type (within about a second, atomically, to %APPDATA%\\smallApps\\sticky-notes\\notes.json), opens on the last edited note, drops an empty note when you move away, asks before deleting, and keeps a file it cannot read as notes.broken.json instead of overwriting it; searching never changes the file. Limits: one note window showing one note at a time (Previous/Next), always on top if you like, not several separate notes stuck on the desktop; plain text only; nothing shows while the app is closed.",
+   "problems": []
+  },
+  {
+   "key": "windows/pomodoro-timer-tray",
+   "name": "Pomodoro Timer (tray)",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 33,
+    "errors": 7,
+    "validate": 30,
+    "inputs": 13,
+    "outputs": 3,
+    "readme": 1420
+   },
+   "note": "Checked by hand: 5 pomodoros of 25 min with 5 min breaks and a 15 min break after every 4th, from 09:00: focus 09:00-09:25, 09:30-09:55, 10:00-10:25, 10:30-10:55, long break 10:55-11:10, last focus 11:10-11:35; 125 min focus = 2 h 5 min, breaks 3x5+15 = 30 min, session 2 h 35 min. Night plan 23:00 with 50/10 crosses midnight and says (+1 day). Live: Start at 0 s, 25:00 shown, warn in the last minute, at 1500 s the pomodoro is counted, logged as 2026-12-18,09:00,09:25,25,Report and the 5 min break starts by itself; the next focus waits for Start (option). A block found 5 min late (PC asleep) is not counted. Log summary of a hand-made CSV: 4 pomodoros, 125 min, 2 days, average 2.0, by task Report 3 / 100 min; unreadable rows named by spreadsheet row. Limits: the framework has no tray icon, so the 'tray' timer is a small always-on-top window (said in the app); nothing runs while it is closed; a log row that cannot be written (file open in Excel) is retried after the next pomodoro but lost if the window is closed first.",
    "problems": []
   },
   {
@@ -19992,14 +20664,46 @@
    },
    "measured": {
     "tests": 5,
-    "asserts": 31,
-    "errors": 10,
-    "validate": 50,
+    "asserts": 30,
+    "errors": 9,
+    "validate": 49,
     "inputs": 9,
     "outputs": 3,
     "readme": 1150
    },
    "note": "Checked by hand at Wed 16-Dec-2026 10:00: bill due 14 Dec is 'Overdue by 2 days'; Call Ali due today 09:00 is overdue (time passed); Buy milk 18:00 is 'Due today'; car service due 19 Dec with remind 3 is a reminder, CNIC due 31 Dec with remind 7 (15 days away) is not: 4 tasks need attention. Monthly rent on 31 Jan 2027 done -> 28 Feb -> 31 Mar (no drift to the 28th); a daily task left since 13 Dec and done on 16 Dec moves to 17 Dec; weekly due Fri 18 Dec done early on Wed -> 25 Dec. Limits: reminders show when the list is opened (Go); the framework has no background timer, so the app cannot pop up by itself, and says so in its note. Changes are append-only rows (Added/Done/Moved/Removed), so editing a task's text means removing and re-adding it.",
+   "problems": []
+  },
+  {
+   "key": "windows/reminder-popup",
+   "name": "Reminder Popup",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 3,
+    "validate": 14,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 1081
+   },
+   "note": "Checked by hand from Fri 18 Dec 2026 13:00 over 24 h: 'every 2 h from 09:00 to 17:00' rings at 13:00 (now), 15:00, 17:00, Sat 09:00, 11:00 (Sat 13:00 is exactly 24 h on and not included); 'in 20 min' at 13:20; 'at 2:30 pm' 14:30; 'daily 21:00' 21:00; the 20-12-2026 date is past the window and 16-12-2026 is reported as in the past: 8 pop-ups. Lengths: 1h30m = 1 h 30 min = 1:30 = 1.5 h = 5400 s; 3 days = 259200 s. Live: 'in 20 min Tea' pops at 13:20 in alert colour, comes to the front, chimes at 0, 15 and 30 s then stays quietly; Snooze 5 brings it back at 13:26; after a 3 h sleep 'every 45 min Water' reports 'Missed: Water x3 (last due 15:15)' and still pops the 16:00 one (26 min late, under the 30 min limit). Saved reminders, applied time and last check come back after a restart; first start shows no example reminders. Limits: pops up only while the window is open (no tray, no wake from sleep); overlaps a little with Alarm Clock, but this one is for relative ('in', 'every') reminders with messages.",
    "problems": []
   },
   {
@@ -20026,12 +20730,44 @@
     "tests": 5,
     "asserts": 26,
     "errors": 10,
-    "validate": 61,
+    "validate": 60,
     "inputs": 12,
     "outputs": 3,
     "readme": 1188
    },
    "note": "Checked by hand for the week Mon 14 to Sun 20 Dec 2026 at 16 Dec 17:00: Website 09:00-11:30 (2:30) + 1:45 logged = 4:15; Bug fix 23:15-00:45 = 1:30 split 0:45/0:45 across midnight; Accounts running since 14:00 = 3:00; total 8:45 = 8.75 h, at Rs 1,500/h = Rs 13,125; Website share 255/525 = 48.6% and Rs 6,375; the 2 h logged on Sun 13 Dec are outside the week. Starting Client B at 10:20 stops Client A started 09:05 at 1:15. Limits: one timer at a time (starting another stops the first); a timer over 24 hours must be stopped at a typed date and time; times are kept to the minute.",
+   "problems": []
+  },
+  {
+   "key": "windows/app-usage-tracker",
+   "name": "App Usage Tracker",
+   "platform": "windows",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 5,
+    "validate": 25,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1213
+   },
+   "note": "Checked by hand with explicit samples every 5 s and away after 1 min: chrome 10:00:00-10:00:10 (10 s); Word from 10:00:10 with the last key press at 10:00:40; at 10:01:40 the 60 untouched seconds are moved to Away, so Word gets 30 s and Away 10:00:40-10:01:50 70 s; a 890 s gap (PC asleep) counts only one 5 s interval and 885 s are reported as not counted; a 10 min stretch in one program is written as two 300 s rows. Log: formula-looking names (=cmd.exe) are written with a leading apostrophe and read back exactly; columns moved in Excel stay under their headings. Summary of a hand-made log: chrome 3600+900 = 1 h 15 min and Word 1800+2700 = 1 h 15 min, 50.0% each of 2 h 30 min active, away 15 min, 2 days, average 1 h 15 min; two bad rows named. Privacy: titles only when ticked, nothing sent anywhere, says it records only while open. Limits: records only while its window is open and recording (no service, no start with Windows); Store apps may all show as ApplicationFrameHost.exe; the first 'away' minutes of a stretch already written to the log (rows are cut every 5 min) are not moved back; time across midnight goes to the day the stretch began.",
    "problems": []
   },
   {
@@ -20061,9 +20797,73 @@
     "validate": 7,
     "inputs": 6,
     "outputs": 3,
-    "readme": 862
+    "readme": 980
    },
    "note": "Checked by hand: 09:00-17:00 with 50-min work, 5-min breaks and a 30-min break after every 4th block: 09:00-09:50 work, 09:50-09:55 break, ... 12:35-13:05 long break, last work 15:50-16:40 (the next 30-min break would pass 17:00 so it is not planned): 8 blocks = 6 h 40 min of work, 6 short + 1 long = 1 h of breaks. 09:00-10:00 with 45/10 gives a final 5-minute work block and says so; 22:00-02:00 is a night shift ending the next day. Live: 5/1/2-min cycle shows 03:20 at 100 s and the next break's clock time, amber in the last minute, green 'time to stand up and stretch' with a chime and a tip at each break, Skip jumps to the next block, Pause holds. Tips are general everyday advice (20-20-20 rule as described by the American Academy of Ophthalmology), not medical advice. Limits: runs only while its window is open; it does not notice that you are away from the PC, so use Pause.",
+   "problems": []
+  },
+  {
+   "key": "windows/daily-planner-desktop",
+   "name": "Daily Planner (desktop)",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 19,
+    "errors": 3,
+    "validate": 9,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 1165
+   },
+   "note": "Checked by hand: day 09:00-18:00 with 13:00-14:00 Lunch and Zuhr and 16:00-16:30 Team call leaves gaps 09:00-13:00, 14:00-16:00, 16:30-18:00. Urgent '! Call the supplier 15m' goes first 09:00-09:15, then (5 min gaps) report 2h 09:20-11:20, emails 30m 11:25-11:55, gym 1h30m does not fit before 13:00 so 14:00-15:30; 'Read 4h' does not fit even split (60+25+90 = 175 min free in pieces) and is listed under Did not fit; 'x Bank visit' is left out as done. Totals 255 min of tasks, 90 fixed, 195 free = 540. With 'Read 2h' and split on: 12:00-13:00, 15:35-16:00, 16:30-17:05 (parts 1-3, no piece under 15 min). Live window: at 09:58:30 'Now: Report until 10:00', 01:30 left in amber; at 10:00 it chimes for the fixed Call; after marking Report done and adding Tea, Re-plan from now at 10:40 puts Emails 10:40-11:00 and Tea 11:00-11:15. Overlapping fixed blocks, blocks outside the day, tasks without a length, under 5 min or over 12 h are refused naming the line. Limits: one day only (no night shift past midnight); tasks are placed first-fit in typed order, not optimised.",
+   "problems": []
+  },
+  {
+   "key": "windows/quick-notes-hotkey",
+   "name": "Quick Notes Hotkey",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 22,
+    "errors": 6,
+    "validate": 19,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1142
+   },
+   "note": "Checked by hand: saving 'Call Bilal about the invoice' at 14:05 to a new file writes '--- 2026-12-17 14:05 ---' then the note with CRLF line ends; text typed in Notepad before the first header is kept as an undated note; a note line that looks like a header is stored with a leading space so it cannot split the note; a cp1252 file is refused and left byte for byte unchanged; the unsaved draft survives closing the window. Win+Shift+N brings the window to the front. Limits: plain text only (no rich text), one notes file at a time, the hotkey only works while the app is running; RegisterHotKey tested through a fake backend only.",
    "problems": []
   },
   {
@@ -20119,15 +20919,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 33,
-    "errors": 10,
-    "validate": 36,
+    "tests": 7,
+    "asserts": 39,
+    "errors": 12,
+    "validate": 38,
     "inputs": 5,
     "outputs": 3,
     "readme": 1116
    },
-   "note": "Checked by hand: 2 + 3 x 4 = 14, (2 + 3) x 4 = 20, 0.1 + 0.2 = 0.3 exactly, -2^2 = -4, 2^3^2 = 512; desk-calculator percent: 200 + 10% = 220, 1,500 - 20% = 1,200, 50 x 10% = 5, 50 / 10% = 500. Tape Rent 25,000 / Bills 8,400 / Food 30,000 / - 10% / total / / 3 gives 27,000, 60,400 and 20,133.33 (Twenty Thousand One Hundred Thirty Three point Three Three); 1,30,000 in words is One Lakh Thirty Thousand, 2,50,00,000 is Two Crore Fifty Lakh. Saved tape file read back block by block. Limits: a line starting with - continues the tape (subtract), so a fresh negative number on a later line must be written (-5), as the help says; answers beyond 10^30 are refused; no trig functions (a desk calculator, not scientific).",
+   "note": "Re-checked by hand: tape 100 / -5 / (-5) / x2 / total gives 100, 95, -5, -10, 85; 1,00,00,000 + 12.5% = 1,12,50,000 (One Crore Twelve Lakh Fifty Thousand); -0.004 shows 0, not -0; 200 + 10% = 220 and 2^3^2 = 512 still hold. A total beyond the safe range is refused with 'The total is too large' instead of printing an overflowed number. Limits: a line starting with - continues the tape; no scientific functions.",
    "problems": []
   },
   {
@@ -20189,7 +20989,7 @@
     "validate": 9,
     "inputs": 5,
     "outputs": 3,
-    "readme": 1004
+    "readme": 1144
    },
    "note": "Checked by hand: 12:00 in New York on 1 Jul 2026 (EDT, UTC-4) = 16:00 UTC = 21:00 Karachi, 17:00 London (BST), 20:00 Dubai, 02:00 next day Sydney (AEST). US clocks change on 8 Mar 2026 (1 Mar is a Sunday): 10:00 Karachi = 00:00 EST, 13:00 Karachi = 04:00 EDT; 02:30 New York that night is refused as nonexistent, 01:30 on 1 Nov is flagged as happening twice. Half-hour zones: 12:00 Karachi = 12:30 Delhi, 12:45 Kathmandu, 10:30 Tehran, 11:30 Kabul. Every city's rule is also cross-checked hour by hour around every clock change 2025-2032 against the IANA database where it is installed (Linux CI; skipped on Windows). Limits: no tzdata allowed, so 62 cities carry built-in 2026 rules (EU, US, AU, NZ summer time); places whose rules change yearly (Egypt, Morocco, Chile, Israel, Lebanon) are left out with a message; dates before 2025 are refused because rules differed (Kazakhstan moved to UTC+5 in 2024). Working hours are judged by time of day only, not weekends. The live clocks run only while the window is open.",
    "problems": []
@@ -20221,7 +21021,7 @@
     "validate": 5,
     "inputs": 4,
     "outputs": 3,
-    "readme": 879
+    "readme": 1004
    },
    "note": "Checked by hand: Thu 17 Dec 2026 10:00 to Fri 25 Dec 18:30 = 8 days 8 h 30 min = 200.5 h, 8 nights, working days strictly in between Fri 18-Thu 24 = 5 with Sat/Sun off and 6 with Sunday off; milestones 7/3/1 days = Fri 18, Tue 22, Thu 24 Dec. 364 days in between = 52 weeks = 260 working days; Feb 2027 to 1 Mar = 28 days. The live window rounds time left up (0.4 s left shows 00:00:01), turns amber in the last hour, green with one chime when the time comes (no chime if opened after). Limits: 'on the desktop' is a small always-on-top window, not a gadget pinned to the wallpaper; nothing runs while it is closed; public holidays are not known (only the chosen weekend days are skipped); wall-clock times, so a summer-time change elsewhere can shift an hour (Pakistan has none).",
    "problems": []
@@ -20253,7 +21053,7 @@
     "validate": 6,
     "inputs": 4,
     "outputs": 3,
-    "readme": 868
+    "readme": 1008
    },
    "note": "Checked by hand from Thu 17 Dec 2026 08:00: Mon-Fri 13:30 rings today in 5 h 30 min, once 16:45 in 8 h 45 min, weekdays 07:00 Fri in 23 h, Sat,Sun 09:00 on Sat 19, a dated 06:00 alarm on Sun 20, and a 1 Dec one-off is reported as past. Live: two 07:00 alarms ring together ('+1 more'), chime every 4 s, Snooze moves one to 07:05, Stop ends the other; the snoozed one rings at 07:05; an unanswered ring stops itself after 10 minutes and is listed; after the PC sleeps from 07:16 to 09:00 next day, that day's 07:00 alarm is listed as missed, not rung two hours late. Repeats: Daily, Weekdays, Weekends, Mon,Wed,Fri, ranges like Fri-Mon, a date, Once. The alarm list and snooze are saved atomically in %APPDATA%\\smallApps\\alarm-clock. Limits stated in the app: rings only while the window is open (it may be minimised; it comes to the front when ringing); does not wake a sleeping PC; no tray icon or start with Windows.",
    "problems": []
@@ -20282,7 +21082,7 @@
     "tests": 5,
     "asserts": 28,
     "errors": 9,
-    "validate": 46,
+    "validate": 45,
     "inputs": 7,
     "outputs": 3,
     "readme": 999
@@ -20314,7 +21114,7 @@
     "tests": 5,
     "asserts": 25,
     "errors": 8,
-    "validate": 44,
+    "validate": 43,
     "inputs": 10,
     "outputs": 3,
     "readme": 1072
@@ -20381,7 +21181,7 @@
     "validate": 8,
     "inputs": 5,
     "outputs": 3,
-    "readme": 858
+    "readme": 978
    },
    "note": "Checked by hand: agenda 5+10+15+10+5 = 45 min from 10:30 ends 11:15; 6 people at Rs 1,000/h = Rs 100 a minute, so Rs 4,500 in all, Rs 500 for the 5-minute welcome and Rs 1,500 for the 15-minute item; a Rs 176,000 monthly salary over the stated 176 working hours gives the same Rs 1,000/h. Live run (2 people at Rs 1,800/h = Rs 1 a second): 2-minute item shows 00:40 at 80 s, amber at 25 s left (warning at a quarter of the item, at most 1 minute), red '+00:01' with one chime when it runs over; after Next at 130 s cost so far is Rs 130; finishing at 170 s shows 'Took 02:50 (-00:10 vs. plan) \u00b7 cost Rs 170'. Agenda lines take 'Item | 5', 'Item - 10 min' or 'Item 7.5'. Limits: cost counts only attendees' time; a name ending in a number needs the '|' form; the live timer runs only while its window is open.",
    "problems": []
@@ -20413,9 +21213,73 @@
     "validate": 8,
     "inputs": 5,
     "outputs": 3,
-    "readme": 900
+    "readme": 1022
    },
    "note": "Checked by hand: 20 min slot - 5 min questions = 15 min talk over 15 slides = 1 min each, slide 15 from 14:00 to 15:00, warnings at 10:00 (5 min left) and 14:00 (1 min left). Uneven split: 600 s over 7 slides ends slides at 86, 171, 257, 343, 429, 514, 600 s (cumulative rounding, so they add up exactly). Live: 2-minute talk with 1-minute questions shows 01:50 at 10 s, amber with a chime at 1 min left, red with a chime at 30 s, green 'Time for questions' with a chime at the end of the talk, '+00:05 Over the time slot' with a chime after it, and which slide you should be on. Refuses questions that fill the slot, warnings after the end, a final warning before the first, fractional slide counts. Limits: no remote clicker or link to PowerPoint, so the slide shown is where you should be by time, not where you are; runs only while the window is open.",
+   "problems": []
+  },
+  {
+   "key": "windows/typing-speed-test-desktop",
+   "name": "Typing Speed Test (desktop)",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 28,
+    "errors": 4,
+    "validate": 32,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1261
+   },
+   "note": "Checked by hand with the standard definitions (word = 5 keystrokes): target 'the cat sat on the mat', typed 'the cat sta on the mat' in 30 s: 17 letters + 5 spaces = 22 keystrokes, gross 22/5/0.5 = 8.8 WPM, net 8.8 - 1/0.5 = 6.8 WPM, accuracy 20/22 = 90.9% (sta vs sat: 1 of 3 letters right). 250 right keystrokes in 60 s = 50 WPM. Time up mid-word: 'good mor' is a correct start (no error, 8 keystrokes), 'good mxr' is a wrong word. Sample 'good mornin class' for 'good morning class' in 12 s: 17 keystrokes, 17.0 WPM, accuracy 17/18 = 94.4%. Live: the clock starts with the first key, 30 s test needs 110 words of text, the result is frozen at 30 s and typing after the end is ignored; the result row is added to the CSV. History: best 42 WPM, last-5 average (30+36+42)/3 = 36.0. Limits: the window sees the box 5 times a second, so the clock may start/stop up to 0.2 s late; backspaced mistakes are not counted, only what is left; words are compared position by position, so a skipped word also makes the following ones wrong (as most tests do).",
+   "problems": []
+  },
+  {
+   "key": "windows/focus-mode-blocker",
+   "name": "Focus Mode Blocker",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 5,
+    "validate": 24,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1181
+   },
+   "note": "Checked by hand: blocking youtube.com for 31 minutes at 16:00 adds 9 lines (start mark, 'blocked until 2026-12-17 16:31', 0.0.0.0 and :: for youtube.com, www. and m., end mark) after the user's untouched lines, the status shows '31:00 left (until 16:31)', and Unblock gives back the exact original bytes with a timestamped backup each time. A block whose lines were edited by hand, or a damaged mark, is refused rather than guessed at; Windows Update and Microsoft names and IP addresses are refused. The confirmation shows the exact lines first. Limits: needs the app run as administrator to write the hosts file; browsers with secure DNS (DoH) or cached connections may ignore hosts until restarted, which the app says; the timer only auto-unblocks while its window is open.",
    "problems": []
   },
   {
@@ -20440,9 +21304,9 @@
    },
    "measured": {
     "tests": 5,
-    "asserts": 38,
-    "errors": 11,
-    "validate": 53,
+    "asserts": 37,
+    "errors": 10,
+    "validate": 52,
     "inputs": 15,
     "outputs": 3,
     "readme": 1528
@@ -20474,7 +21338,7 @@
     "tests": 5,
     "asserts": 36,
     "errors": 11,
-    "validate": 48,
+    "validate": 47,
     "inputs": 10,
     "outputs": 3,
     "readme": 1315
@@ -20486,7 +21350,7 @@
    "key": "windows/bill-reminder-desktop",
    "name": "Bill Reminder (desktop)",
    "platform": "windows",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -20500,18 +21364,18 @@
     "useful": 9,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 35,
-    "errors": 11,
+    "tests": 7,
+    "asserts": 41,
+    "errors": 12,
     "validate": 52,
     "inputs": 9,
     "outputs": 3,
     "readme": 1162
    },
-   "note": "Checked by hand on 16-Dec-2026: LESCO first due 10 Oct, paid twice -> next 10 Dec, overdue 6 days; water from 1 Sep never paid -> 4 due dates unpaid, 29 + 31 + 30 + 16 = 106 days late; quarterly school fee from 5 Oct -> 72 days late with 5 Jan not yet due; committee on the 31st falls on 30 Nov; overdue at usual amounts 1,200 x 4 + 15,000 + 10,000 + 8,400 = Rs 38,200; within 5 days PTCL (today) + gas (20 Dec) = Rs 6,500; per month 8,400 + 2,500 + 4,000 + 36,000/12 + 15,000/3 + 10,000 + 1,200 + 1,000 = Rs 35,100. Paying water once clears 1 Sep and leaves 3 unpaid (76 days late). Limits: alerts show when the list is opened (no background pop-up, as the framework has no timer); the usual amount is an estimate for bills that vary (electricity), while each Paid row records the real amount.",
+   "note": "Checked by hand: a monthly Committee bill due 31-Dec-2026 paid early on 16-Dec-2026 (8,400) logs 'Paid,8400' and moves the next due date to 31-Jan-2027; notes '+92 300 1234567 (collector)' and '=paid by JazzCash' are stored with a leading ' and read back exactly as typed. A hand-typed book row with an unquoted 9,150 (one cell too many) is now refused with the row number and a hint to quote it; quoted \"9,150\" reads as 9150. Limits: reminders show only while the app is open; no recurring-bill calendar sync.",
    "problems": []
   },
   {
@@ -20538,7 +21402,7 @@
     "tests": 5,
     "asserts": 31,
     "errors": 10,
-    "validate": 46,
+    "validate": 45,
     "inputs": 10,
     "outputs": 3,
     "readme": 1315
@@ -20568,9 +21432,9 @@
    },
    "measured": {
     "tests": 7,
-    "asserts": 39,
-    "errors": 13,
-    "validate": 48,
+    "asserts": 38,
+    "errors": 12,
+    "validate": 47,
     "inputs": 14,
     "outputs": 3,
     "readme": 1601
@@ -20602,7 +21466,7 @@
     "tests": 5,
     "asserts": 27,
     "errors": 14,
-    "validate": 49,
+    "validate": 48,
     "inputs": 9,
     "outputs": 3,
     "readme": 1198
@@ -20634,7 +21498,7 @@
     "tests": 5,
     "asserts": 34,
     "errors": 10,
-    "validate": 44,
+    "validate": 43,
     "inputs": 12,
     "outputs": 3,
     "readme": 1302
@@ -20666,7 +21530,7 @@
     "tests": 5,
     "asserts": 27,
     "errors": 12,
-    "validate": 55,
+    "validate": 54,
     "inputs": 10,
     "outputs": 3,
     "readme": 1148
@@ -20698,7 +21562,7 @@
     "tests": 5,
     "asserts": 38,
     "errors": 15,
-    "validate": 57,
+    "validate": 56,
     "inputs": 10,
     "outputs": 3,
     "readme": 1488
@@ -20730,7 +21594,7 @@
     "tests": 5,
     "asserts": 31,
     "errors": 11,
-    "validate": 53,
+    "validate": 52,
     "inputs": 9,
     "outputs": 3,
     "readme": 1364
@@ -20774,7 +21638,7 @@
    "key": "windows/bookmark-manager-desktop",
    "name": "Bookmark Manager (desktop)",
    "platform": "windows",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -20788,18 +21652,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 33,
+    "tests": 7,
+    "asserts": 38,
     "errors": 11,
-    "validate": 64,
+    "validate": 65,
     "inputs": 10,
     "outputs": 3,
     "readme": 1332
    },
-   "note": "Checked with a Chrome-style export: 5 links, the javascript: bookmarklet skipped, https://DAWN.com recognised as the same page as http://dawn.com/, so 3 imported with folders 'Bookmarks bar' and 'Bookmarks bar/Recipes', TAGS food,eid and ADD_DATE 1735689600 = 01-Jan-2025; re-importing adds 0. Adding www.pakwheels.com/used-cars then http://PakWheels.com/used-cars/#top is refused as a duplicate; folder search 'bookmarks bar' includes its subfolder; the export opens in a browser format (Netscape HTML) and re-imports the same 3 links, folders and dates; an existing export file is never replaced ('out (2).html'). Limits: offline only, so it cannot check whether links still work or fetch page titles (a title is made from the address when none is typed); the book is append-only, a change adds an Updated row.",
+   "note": "Checked by hand: importing a browser HTML export keeps titles like '=cmd...' and '@ali on X' and folder '@Work' exactly (they used to be stripped) and the saved book guards them with a leading '; localhost:3000/admin is accepted as a link; export writes through a .part file and never replaces an existing file; a book row with an extra cell is refused with its row number. Limits: no live browser sync, no dead-link checking, duplicates found by exact URL only.",
    "problems": []
   },
   {
@@ -20919,9 +21783,9 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 30,
-    "errors": 10,
+    "tests": 7,
+    "asserts": 33,
+    "errors": 11,
     "validate": 12,
     "inputs": 5,
     "outputs": 3,
@@ -21335,9 +22199,9 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 26,
-    "errors": 10,
+    "tests": 6,
+    "asserts": 28,
+    "errors": 11,
     "validate": 16,
     "inputs": 5,
     "outputs": 3,
@@ -21687,10 +22551,10 @@
     "edges": 8
    },
    "measured": {
-    "tests": 9,
-    "asserts": 45,
-    "errors": 16,
-    "validate": 37,
+    "tests": 10,
+    "asserts": 47,
+    "errors": 15,
+    "validate": 36,
     "inputs": 8,
     "outputs": 3,
     "readme": 1145
@@ -21722,7 +22586,7 @@
     "tests": 5,
     "asserts": 22,
     "errors": 6,
-    "validate": 36,
+    "validate": 35,
     "inputs": 8,
     "outputs": 3,
     "readme": 1130
@@ -21754,7 +22618,7 @@
     "tests": 6,
     "asserts": 25,
     "errors": 9,
-    "validate": 44,
+    "validate": 43,
     "inputs": 12,
     "outputs": 3,
     "readme": 1083
@@ -21786,7 +22650,7 @@
     "tests": 5,
     "asserts": 20,
     "errors": 1,
-    "validate": 54,
+    "validate": 53,
     "inputs": 14,
     "outputs": 3,
     "readme": 1729
@@ -21818,7 +22682,7 @@
     "tests": 6,
     "asserts": 29,
     "errors": 7,
-    "validate": 50,
+    "validate": 49,
     "inputs": 14,
     "outputs": 3,
     "readme": 1582
@@ -21850,7 +22714,7 @@
     "tests": 5,
     "asserts": 29,
     "errors": 8,
-    "validate": 59,
+    "validate": 58,
     "inputs": 9,
     "outputs": 3,
     "readme": 1406
@@ -21882,7 +22746,7 @@
     "tests": 4,
     "asserts": 27,
     "errors": 7,
-    "validate": 48,
+    "validate": 47,
     "inputs": 8,
     "outputs": 3,
     "readme": 1269
@@ -21914,7 +22778,7 @@
     "tests": 6,
     "asserts": 24,
     "errors": 8,
-    "validate": 40,
+    "validate": 39,
     "inputs": 10,
     "outputs": 3,
     "readme": 1218
@@ -21946,7 +22810,7 @@
     "tests": 6,
     "asserts": 34,
     "errors": 12,
-    "validate": 55,
+    "validate": 54,
     "inputs": 9,
     "outputs": 3,
     "readme": 1337
@@ -21978,7 +22842,7 @@
     "tests": 5,
     "asserts": 24,
     "errors": 9,
-    "validate": 53,
+    "validate": 52,
     "inputs": 13,
     "outputs": 3,
     "readme": 1340
@@ -22010,7 +22874,7 @@
     "tests": 5,
     "asserts": 19,
     "errors": 5,
-    "validate": 38,
+    "validate": 37,
     "inputs": 10,
     "outputs": 3,
     "readme": 1135
@@ -22042,7 +22906,7 @@
     "tests": 5,
     "asserts": 21,
     "errors": 6,
-    "validate": 39,
+    "validate": 38,
     "inputs": 10,
     "outputs": 3,
     "readme": 1155
@@ -22074,7 +22938,7 @@
     "tests": 5,
     "asserts": 31,
     "errors": 9,
-    "validate": 47,
+    "validate": 46,
     "inputs": 6,
     "outputs": 3,
     "readme": 1298
@@ -22104,9 +22968,9 @@
    },
    "measured": {
     "tests": 4,
-    "asserts": 30,
-    "errors": 8,
-    "validate": 52,
+    "asserts": 29,
+    "errors": 7,
+    "validate": 51,
     "inputs": 16,
     "outputs": 3,
     "readme": 1582
@@ -22138,7 +23002,7 @@
     "tests": 5,
     "asserts": 23,
     "errors": 7,
-    "validate": 42,
+    "validate": 41,
     "inputs": 9,
     "outputs": 3,
     "readme": 1209
@@ -22170,7 +23034,7 @@
     "tests": 4,
     "asserts": 23,
     "errors": 8,
-    "validate": 53,
+    "validate": 52,
     "inputs": 12,
     "outputs": 3,
     "readme": 1338
@@ -22202,7 +23066,7 @@
     "tests": 4,
     "asserts": 24,
     "errors": 7,
-    "validate": 62,
+    "validate": 61,
     "inputs": 17,
     "outputs": 3,
     "readme": 1662
@@ -22234,7 +23098,7 @@
     "tests": 4,
     "asserts": 22,
     "errors": 7,
-    "validate": 48,
+    "validate": 47,
     "inputs": 13,
     "outputs": 3,
     "readme": 1480
@@ -22298,7 +23162,7 @@
     "tests": 5,
     "asserts": 22,
     "errors": 7,
-    "validate": 61,
+    "validate": 60,
     "inputs": 14,
     "outputs": 3,
     "readme": 1582
@@ -22330,7 +23194,7 @@
     "tests": 4,
     "asserts": 28,
     "errors": 8,
-    "validate": 53,
+    "validate": 52,
     "inputs": 10,
     "outputs": 3,
     "readme": 1179
@@ -22362,7 +23226,7 @@
     "tests": 5,
     "asserts": 34,
     "errors": 13,
-    "validate": 64,
+    "validate": 63,
     "inputs": 22,
     "outputs": 3,
     "readme": 1574
@@ -22406,7 +23270,7 @@
    "key": "windows/business-dashboard-csv",
    "name": "Business Dashboard (CSV)",
    "platform": "windows",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -22420,18 +23284,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 23,
-    "errors": 6,
+    "tests": 6,
+    "asserts": 28,
+    "errors": 8,
     "validate": 48,
     "inputs": 7,
     "outputs": 3,
     "readme": 1079
    },
-   "note": "Checked by hand with 7 rows (one a return of 450): net 300 + 700 + 750 + 900 + 700 + 1,500 - 450 = 4,400; 6 sales of 4,850 average 808.33; Oct 1,000, Nov 2,350 (+135.00%), Dec 1,050 ((1,050 - 2,350)/2,350 = -55.32%); top item Sugar 2,550; Cash 2,800 with cash/Cash taken as one; Saturday 2,200 and Thursday 1,000 (weekdays checked on a calendar). Weekly totals from Qty x Rate (3 x 20.50 = 61.50) show an empty week as 0 and -100.00%, and a change from 0 as n/a. The four SVG charts in the saved page parse as XML, item names are HTML-escaped, a second run saves dashboard (2).html. Limits: the window itself cannot draw charts, so the charts are only in the saved web page (said in the note); no profit (no cost column), one file at a time.",
+   "note": "Checked by hand: a ';' separated file with 8,400 and 1,25,000 gives Net Rs 133,400 over 2 sales, average Rs 66,700; the per-month Average sale now uses sales before returns / count like the top KPI (December: one sale of 1,500 and a 450 return gives net Rs 1,050 and average Rs 1,500; it showed Rs 1,050 as the average before). Overall 4,400 net from 6 sales of 4,850 = Rs 808.33 average. An unquoted 8,400 in a comma file is refused with the row number instead of shifting columns. The dashboard file is written through a .part file and an existing file is kept. Limits: one currency per file; dates must be day-first or ISO.",
    "problems": []
   },
   {
@@ -22488,9 +23352,9 @@
    },
    "measured": {
     "tests": 6,
-    "asserts": 37,
-    "errors": 11,
-    "validate": 42,
+    "asserts": 36,
+    "errors": 10,
+    "validate": 41,
     "inputs": 13,
     "outputs": 3,
     "readme": 1284
@@ -22624,6 +23488,38 @@
     "readme": 1271
    },
    "note": "Checked by hand: a plan of 8 MCQs x 1, short 'attempt 6 of 9' x 2 and long '2 of 3' x 5 totals 8 + 12 + 10 = 30 marks with 20 questions printed, and the PDF heads read (8 x 1 = 8), Attempt any 6 (6 x 2 = 12), Attempt any 2 (2 x 5 = 10). Four MCQs over four chapters take one from each; eight short questions take two from each; a chapter filter keeps to that chapter; no question repeats in a paper; every MCQ key letter points at the option starred in the bank after shuffling. The same paper number gives the same paper, sets A and B differ. The PDF was rendered and checked; the Word file is valid XML and carries Urdu right-to-left. Limits: the PDF's built-in font is English-only (Urdu is refused with advice to choose Word); no pictures or equations in questions; the bank is a text or CSV file (an Excel .xlsx is refused with advice to save it as CSV).",
+   "problems": []
+  },
+  {
+   "key": "windows/typing-tutor-desktop",
+   "name": "Typing Tutor (desktop)",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 30,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 878
+   },
+   "note": "Checked: lessons 1-8 use only the keys taught so far (asdf; jkl;; g h; e i; r t y u; q w o p; c v b n m; z x , . /), each starts with drills on its new keys and then real words from the built-in list (e.g. 'idea', 'side' in lesson 4); lines are the same every time. Line score by hand: 'sad dda add' for 'sad dad add' = 9 right (3+1+1+1+3), 2 wrong (81.8%), missed keys a and d; 11 keystrokes in 6 s = 22 WPM; 'flas' for 'flask glass' = 4 right, 6 wrong. Live: Enter scores the line and clears the box; a 3-line lesson with one wrong key passes the 90% goal, best score saved and Lesson \u25b6 opens lesson 2; progress comes back after restart; the next lesson is locked until the current one is passed. Progress table read from a hand-written JSON (bad entries ignored); a broken file gives a message. Limits: English QWERTY only (no Urdu keyboard lessons); only the text left in the box is scored (corrected slips are not counted); timing per line has 0.2 s resolution.",
    "problems": []
   },
   {
@@ -22874,7 +23770,7 @@
     "tests": 6,
     "asserts": 29,
     "errors": 3,
-    "validate": 39,
+    "validate": 38,
     "inputs": 7,
     "outputs": 3,
     "readme": 1071
@@ -22976,6 +23872,102 @@
     "readme": 1377
    },
    "note": "Checked by hand: notes are listed by subject and date with word counts (Newton's laws: part 1 has 7 words); the Chemistry note 'One mole of carbon-12 is 12 g' has 8 words (carbon-12 counts as two); Physics has 4 notes from 2 to 16 Dec = 1.3 a week; English, last note 27 days ago, is the most behind; a search finds text inside a Word file; adding never overwrites (adds ' (2)'); a revision sheet goes into 'Revision sheets' and is not listed as a note. Limits: only .md, .txt and .docx text is read and searched; PDFs, slides and photos are counted but not read; no tags beyond subject and date.",
+   "problems": []
+  },
+  {
+   "key": "windows/pronunciation-practice",
+   "name": "Pronunciation Practice",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 32,
+    "errors": 10,
+    "validate": 36,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1206
+   },
+   "note": "Checked by hand: 'schedule', 'Schedule', 'Wednesday', 'vegetable' becomes 3 words (case-insensitive duplicates dropped), 'Wed-nesday' is spelled 'W, E, D, N, E, S, D, A, Y', plan(['cat','dog'], spell, 2 repeats) = spelling then the word twice for each, voice 'en-gb' picks Microsoft Hazel from the sample voice list, and the self-marked log orders words marked hard last time first. Words reach PowerShell as base64 JSON so apostrophes and accents cannot break the script. Limits: it does not listen to or score your voice (you mark good/hard yourself); speech uses the SAPI voices installed on the PC; the speak call was tested with sample output only.",
+   "problems": []
+  },
+  {
+   "key": "windows/kids-learning-games",
+   "name": "Kids Learning Games",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 952
+   },
+   "note": "Checked: Urdu letters written twice independently (code point escapes and the literal alphabet in the test) and compared, 39 letters in the order of the Wikipedia 'Urdu alphabet' article, with the Urdu forms keheh \u06a9, heh goal \u06c1, Farsi yeh \u06cc and yeh barree \u06d2 (not Arabic look-alikes); the 'what comes next' game never asks after \u0646 or \u06c1 and leaves out \u06ba \u06be \u0621, whose place differs between school charts, so every answer is right on any chart. 300 random questions of each kind checked against arithmetic: star count = answer, a+b and a-b answers, letters next by code point, capital/small pairs; distractors stay within the chosen biggest number and the three choices always differ. Play: right first time earns a star and chimes; one wrong answer says 'Try again' in amber and crosses the choice; two wrong shows the right answer and no star; no clock anywhere. Worksheets repeat exactly with the same worksheet number. Limits: the live window's buttons have fixed labels, so answers are picked with three shape buttons (\u25cf \u25a0 \u25b2) matching the shapes beside the answers; Urdu letters shown with left-to-right marks so each stays beside its shape, not checked on a real screen here (no tkinter in this sandbox); no sound of letter names.",
+   "problems": []
+  },
+  {
+   "key": "android/water-reminder",
+   "name": "Water Reminder",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 37,
+    "errors": 8,
+    "validate": 9,
+    "inputs": 10,
+    "outputs": 10,
+    "readme": 777
+   },
+   "note": "Checked by hand: 70 kg x 35 ml = 2,450 ml + 30 min exercise at 500 ml/h = 250 ml -> 2,700 ml = 10.8 glasses of 250 ml (11); awake 07:00-23:00 every 60 min gives 15 reminders 08:00-22:00 of 180 ml each; 4 of 300 ml glasses against 2,300 ml is 52%. Night shift 14:00-06:00 every 120 gives 7 reminders 16:00-04:00. Limits: the per-kg figure is a common rule of thumb (named as such, not given a source it lacks) and overestimates for heavy people; the note names EFSA 2010 adequate intakes (2.0 L women, 2.5 L men, drinks and food) for comparison and says to follow a doctor's fluid limit. Notifications fire while the app is closed through the shared ReminderEngine, inexact (up to about 15 minutes late) to avoid the exact-alarm permission; the glass count resets each day when the app is opened. Not run on a device here; CI builds the APK.",
    "problems": []
   },
   {
@@ -23136,6 +24128,38 @@
     "readme": 630
    },
    "note": "Checked by hand: 3:00 warm-up + 2 sets x 8 x (40 + 20 s) + 1:00 between sets + 2:00 cool-down = 22:00; work 16 x 40 = 10:40 (48%); set 2 round 1 starts at 12:00, cool-down at 20:00. Tabata 8 x (20 + 10) = 4:00, work 2:40 (67%), 2 : 1. Limits (honest, the tagline promises beeps): this framework has no live timer, sound or notifications, so the app builds the full interval plan with start times to follow on the phone's stopwatch or to type into the phone's own timer; the note says it cannot beep. Every round is work then rest (Tabata-style), with an optional extra rest between sets.",
+   "problems": []
+  },
+  {
+   "key": "android/medicine-reminder",
+   "name": "Medicine Reminder",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 50,
+    "errors": 12,
+    "validate": 18,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 772
+   },
+   "note": "Checked by hand on Fri 2026-12-18 10:00: antibiotic 08:00+20:00 from 15 Dec for 7 days ends Mon 21 Dec (day 4 of 7); tablet 09:00 since 8 Nov is day 41; over the last 7 days 7 + 7 = 14 doses were due, 6 logged taken (43%), 1 missed, 7 not logged; next dose is the antibiotic at 20:00; after 20:30 the next reminder is 08:00 tomorrow. Log lines at the dose time override earlier ones; a line up to 3 hours off matches the nearest unlogged dose; unknown names and far-off times are listed as not matched rather than dropped. Limits: a reminder and log only, never medical advice, no doses suggested (the user types the name and dose as prescribed); reminders are inexact (up to about 15 minutes late, skipped if more than an hour late, for example with the phone off); 'Time now' is set when the app opens. Weekly doses checked: vitamin D 9 pm on Sun for 8 weeks from 1 Dec ends 25 Jan 2027 and the next dose after Fri 18 Dec is Sun 20 Dec 21:00. Not run on a device here; CI builds the APK.",
    "problems": []
   },
   {
@@ -23459,6 +24483,38 @@
    "problems": []
   },
   {
+   "key": "android/posture-reminder-mobile",
+   "name": "Posture Reminder (mobile)",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 35,
+    "errors": 9,
+    "validate": 9,
+    "inputs": 9,
+    "outputs": 9,
+    "readme": 795
+   },
+   "note": "Checked by hand: 09:00-17:00 every 45 min with a 13:00-14:00 quiet hour gives 9 nudges (09:45 ... 12:45, 14:15 ... 16:30; 13:30 is quiet), longest gap 90 min (12:45-14:15); after Friday 16:30 the next nudge is Monday 09:45; log Mon 3+2, Tue 5, Thu 2, Fri 3+2.5 gives this week 6 breaks, 17.5 min on 4 days and a streak of 2 (Wed empty); days off do not break a streak. Night shift 22:00-06:00 every 60 gives 7 nudges 23:00-05:00. Limits: the six tips are general workstation advice (as in the NHS guidance on sitting at a desk), not treatment; nudges are inexact (up to about 15 minutes late). Not run on a device here; CI builds the APK.",
+   "problems": []
+  },
+  {
    "key": "android/running-pace-calculator",
    "name": "Running Pace Calculator",
    "platform": "android",
@@ -23639,15 +24695,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 32,
-    "errors": 9,
+    "tests": 5,
+    "asserts": 38,
+    "errors": 11,
     "validate": 16,
     "inputs": 4,
     "outputs": 9,
     "readme": 624
    },
-   "note": "Checked defaults on 16 Dec 2026 by hand: fees 1,500 + 3,000 + 3,000 + 3,500 + 1,500 = Rs 12,500; Dr. Sana's 5 Nov follow-up counts as kept (seen again 8 Nov), Dr. Ayesha's 20 Dec is in 4 days, Dr. Bilal's 14 Dec was missed 2 days ago; Augmentin 10 Dec for 7 days ends 16 Dec (last day, 2 doses), on 12 Dec it has 5 days / 10 doses; Panadol 10-12 Dec and hydrocortisone (to 3 Nov) are finished. Limits: a follow-up counts as kept by any later visit to the same doctor name (spelling must match, case ignored); doses left assume today's doses are not yet taken; a booked future visit is written as 'next' on the last visit, not as its own line. A notebook, not medical advice.",
+   "note": "Re-audit. Defaults on 16 Dec: fees 1,500 + 3,000 + 3,000 + 3,500 + 1,500 = Rs 12,500; Dr. Sana's 5 Nov follow-up was kept (seen 8 Nov); Dr. Ayesha's 20 Dec is in 4 days; Dr. Bilal's 14 Dec was missed 2 days ago. Augmentin 625mg from 10 Dec for 7 days ends 16 Dec, 3 doses left today; on 12 Dec 5 days x 3 = 15 doses. Fields use '|', so commas in notes are safe. Limits: a notebook, not advice; the example prescriptions are clearly marked as examples to replace.",
    "problems": []
   },
   {
@@ -25303,15 +26359,47 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 29,
+    "tests": 6,
+    "asserts": 34,
     "errors": 6,
     "validate": 7,
     "inputs": 5,
     "outputs": 8,
     "readme": 591
    },
-   "note": "Checked the default day: blocks total 30+60+300+60+180+60+60+30 = 780 min = 13 h; 05:30-23:00 is 1,050 min so 4 h 30 min free in four gaps (07:00-08:00, 17:00-17:30, 18:30-20:00, 21:00-22:30). At 15:10 the office block has 1 h 50 min left and Kids' homework at 17:30 is next. Overlapping blocks are flagged, not double counted (09:00-10:30 and 10:00-11:00 cover 2 h). Plans stay within one day; 24:00 is allowed only as an end time. The 'time now' box is filled when the app opens and does not tick by itself.",
+   "note": "Re-audit. Defaults: 30 + 60 + 300 + 60 + 180 + 60 + 60 + 30 = 780 min = 13 h planned; day 05:30-23:00 = 1,050 min, so 270 min = 4 h 30 min free in four gaps; at 15:10 the 14:00-17:00 block has 1 h 50 min left. Overlaps found pairwise and marked. Only the first comma ends the times, so activities keep commas and amounts (new test with 'deposit Rs 8,400, pay bills'). Limits: one day only, no notifications.",
+   "problems": []
+  },
+  {
+   "key": "android/voice-notes",
+   "name": "Voice Notes",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 38,
+    "errors": 8,
+    "validate": 15,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 637
+   },
+   "note": "Checked by hand: notes of 0:45, 12:05 and 1:23 total 853 s = 14:13; with today 18 Dec, the notes of the 18th and 17th are in the last 7 days and the 11th is not; #home matches 'Call plumber #home' and 'Shopping list #Home' (2:08); 32 kbps AAC is 240,000 bytes a minute (0.24 MB, 14 MB an hour), 128 kbps 0.96 MB a minute. Recording is AAC in .m4a in the app's private folder with MediaRecorder, only while the screen is open (leaving saves and stops it), with a 60 minute cap and a free-space check; notes can be played, renamed, deleted after a confirmation and searched by words or #tags. Limits: sharing a private file needs a FileProvider in the manifest, which these apps cannot declare, so Share first saves a copy to Music/Voice Notes through MediaStore (Android 10 and newer) and shares that copy; on Android 8 and 9 sharing is not offered and the app says so.",
    "problems": []
   },
   {
@@ -25446,7 +26534,7 @@
    "key": "android/clipboard-notes",
    "name": "Clipboard Notes",
    "platform": "android",
-   "score": 91,
+   "score": 92,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -25458,20 +26546,20 @@
    },
    "review": {
     "useful": 7,
-    "complete": 7,
+    "complete": 8,
     "correct": 9,
     "edges": 8
    },
    "measured": {
     "tests": 5,
-    "asserts": 26,
+    "asserts": 28,
     "errors": 5,
     "validate": 5,
     "inputs": 3,
     "outputs": 7,
     "readme": 599
    },
-   "note": "Checked: 'PK36 SCBL 0000 0011 2345 6702' is 24 characters + 5 spaces = 29 characters in 6 groups and passes the ISO 13616 mod-97 check (verified independently: remainder 1); GB82 WEST 1234 5698 7654 32 (the standard ISO example) passes, changing the last digit fails (remainder 28); a PK IBAN of 25 characters is flagged. '+92 321 7654321' is shown as mobile 0321 7654321. Preview of 'Order 4417 delivered to gate 2, ask for Bilal' (45 chars) cuts to 29 chars + ellipsis. Honest limits: Android does not let the app read the clipboard, so the user pastes text in; the open snippet is shown alone in a selectable box so it can be copied on its own (Copy result copies the whole summary); CNIC is a format check only (no public checksum); an IBAN check catches typing mistakes, not a wrong account.",
+   "note": "Re-audit. Checked the default IBAN PK36 SCBL 0000 0011 2345 6702 by hand with mod 97 (rearranged digits mod 97 = 1, valid) and GB82 WEST 1234 5698 7654 32 (the ISO 13616 example, valid; last digit 3 gives a failure). Snippet 1 is 29 characters, 6 words; +92 321 7654321 reads as 0321 7654321. Pick is limited to 1..number of snippets, search is case-insensitive. Limits: Android does not allow watching the clipboard, so text is pasted in (the note says so); a line of --- inside a snippet splits it; CNIC is a format check only.",
    "problems": []
   },
   {
@@ -25823,7 +26911,7 @@
     "outputs": 8,
     "readme": 614
    },
-   "note": "2026-12-16: 20,803 = 23 x 904 + 11, so the 12th built-in quote (Mandela, Long Walk to Freedom); next day Steve Jobs. Qur'an only: 20,803 mod 4 = 3 -> 20:114. Each quote checked for wording and source (FDR 1933, JFK 1961, Newton to Hooke 1676, Churchill Harrow 1941, King Strength to Love 1963); Qur'an verses in the Sahih International wording, named in the app. Honest limit: Android home-screen widgets are not possible in this framework, so the app shows the day's quote and a ready-to-share line instead; the note says so.",
+   "note": "Re-audit. Rotation: epoch day 20,803 mod 23 = 11, the 12th quote (Mandela, Long Walk to Freedom); Faith only: 20,803 mod 4 = 3, Qur'an 20:114. Checked every built-in quote's wording and source against well-known records: Roosevelt 1933 inaugural, Kennedy 1961 inaugural, Newton to Hooke 1676, Einstein (Viereck 1929; letter to Eduard 1930), Franklin's Poor Richard 1737 and 1748, Churchill at Harrow 1941, King's Strength to Love 1963, Mandela 1994, Jobs at Stanford 2005, Kay at PARC 1971, Gretzky in The Hockey News 1983, Bacon 1597; the four verses match the Sahih International translation (94:6, 2:286, 13:11, 20:114). Limits: Android home-screen widgets are not possible in this framework, so it is an in-app quote of the day (the note says so honestly).",
    "problems": []
   },
   {
@@ -25911,15 +26999,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 21,
-    "errors": 6,
+    "tests": 6,
+    "asserts": 30,
+    "errors": 9,
     "validate": 10,
     "inputs": 3,
     "outputs": 7,
     "readme": 608
    },
-   "note": "Checked for 16 Dec 2026: Usman last called 1 Oct, every 60 days -> 30 Nov, 16 days overdue and 76 days since the call; Bilal 12 Dec + 3 = 15 Dec and Ahmed's 15 Dec date both 1 day overdue; Phupho 20 Nov + 30 = 20 Dec in 4 days. Call-back dates before the last call and last-call dates after today are refused. Limit: no notification; you open the app to see who to call.",
+   "note": "Re-audit. Defaults on 2026-12-16 checked by hand: Usman 1 Oct + 60 days = 30 Nov, 16 days overdue and 76 days since the call; Bilal 12 Dec + 3 = 15 Dec, 1 day overdue; Phupho 20 Nov + 30 = 20 Dec, in 4 days. New check: 1 Dec 2026 + 1,000 days = 27 Aug 2029 (365 + 366 + 31 = 762 to 1 Jan 2029, then day 239 of 2029). Limits: no notifications (the note says so); a name may not contain a comma.",
    "problems": []
   },
   {
@@ -26179,6 +27267,38 @@
    "problems": []
   },
   {
+   "key": "android/qr-and-barcode-scanner",
+   "name": "QR & Barcode Scanner",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 60,
+    "errors": 8,
+    "validate": 10,
+    "inputs": 4,
+    "outputs": 16,
+    "readme": 679
+   },
+   "note": "Checked by hand: EAN-13 4006381333931 (odd places 20 + even places 23 x 3 = 89, check 1, prefix 400 GS1 Germany), UPC-A 036000291452 (check 2), EAN-8 96385074 (check 4), ISBN 0-306-40615-2 (weighted sum 132 = 11 x 12) -> ISBN-13 9780306406157. The QR decoder reads the published codeword examples (ISO '01234567' numeric, thonky 'HELLO WORLD' alphanumeric), corrects 5 wrong bytes of the ISO 1-M block and refuses 6, and round-trips byte, UTF-8 (Urdu) and Wi-Fi texts at all four levels from the qr-code-maker encoder (copied into the tests). Camera-like frames decode upright, turned 30 and 180 degrees, under uneven light and noise, and a version 7 code under real perspective. Limits: the camera part uses the old Camera API preview frames and was not run on a phone here; very large codes (version 15 and up) held at a strong slant may not read, mirrored codes are tried, Data Matrix/PDF417/Code 128 are not read (QR, EAN-13, UPC-A and EAN-8 only). Links are only shown as text with warnings, never opened.",
+   "problems": []
+  },
+  {
    "key": "android/qr-code-maker",
    "name": "QR Code Maker",
    "platform": "android",
@@ -26271,7 +27391,7 @@
     "outputs": 5,
     "readme": 559
    },
-   "note": "Checked by hand: the heading maths (Android's getRotationMatrix/getOrientation, east = field x gravity) gives 0/90/180/270\u00b0 for a flat phone with a 20 \u00b5T north, 40 \u00b5T down field pointing N/E/S/W, and still 0\u00b0 with the top raised 30\u00b0 (field y = 20 cos30 - 40 sin30 = -2.679). Great circle: equator 0\u00b0E to 90\u00b0E is due east and pi/2 x 6371 = 10,007.5 km; Lahore to the Kaaba 260.4\u00b0 W, 3,598 km (published Qibla for Lahore about 260\u00b0). Angle wrap: 359\u00b0 and 1\u00b0 smooth to 0\u00b0, not 180\u00b0. Limits: a phone compass is only as good as its magnetometer, so it must be held flat and away from metal/magnetic covers (the app warns when the field is outside Earth's 25-65 \u00b5T); declination is typed by the user (no location permission, so no GPS and no automatic declination); the heading assumes the phone is roughly flat.",
+   "note": "Re-audit. Recomputed Lahore (31.5204, 74.3587) to the Kaaba (21.4225, 39.8262) independently with the great-circle bearing and haversine formulas: 260.37 deg true and 3,598.4 km; the app shows 260.4 deg W and 3,598 km (published Qibla for Lahore is about 260 deg). Equator 0 to 90 E is 90 deg and pi/2 x 6371 = 10,007.5 km. Declination 2 deg E gives magnetic 258.4 deg; reading 90 magnetic gives 92 true and back bearing 270. Sensor heading matches Android's getRotationMatrix/getOrientation maths and is tested flat and tilted. Limits: declination is typed (no model built in); the live needle depends on the phone's magnetometer and calibration.",
    "problems": []
   },
   {
@@ -26336,6 +27456,38 @@
     "readme": 631
    },
    "note": "Checked by hand: a half-scale sine (peak 16384) has RMS 16384/sqrt2 = -9.03 dBFS; Android CDD reference 2,500 RMS = -22.35 dBFS reads 94 dB with the default 116.4 offset. NIOSH log 120 min at 88 dB + 30 min at 94 dB + 300 min at 60 dB = 50% + 50% + 0 = 100%, TWA 85.0, Leq 85.3 dB over 7 h 30 min; OSHA same log 18.95% + 10.88% = 30%, TWA 81.3. Honest limits: phone microphones are not calibrated (the CDD allows several dB either way), readings are unweighted, not dB(A), and the meter only runs while the screen is open.",
+   "problems": []
+  },
+  {
+   "key": "android/magnifier",
+   "name": "Magnifier",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 24,
+    "errors": 6,
+    "validate": 8,
+    "inputs": 7,
+    "outputs": 8,
+    "readme": 613
+   },
+   "note": "Checked by hand: at 12 cm with a 50 degree view the camera sees 2 x 120 x tan 25 = 111.9 mm of page, 56.0 mm at 2x; on a 62 mm picture that is 1.1x, so 7 pt print looks like 8 pt (2.7 mm letters); 14 pt needs 14/7 x 111.9/62 = 3.6x, or 6.6 cm at 2x, which is nearer than the 10 cm focus limit and is flagged. 10 cm, 60 degrees, 4x, 65 mm: 28.87 mm seen, 2.25x. Live part: camera preview with zoom steps of at least 25%, light, freeze and tap-to-focus, released in onPause. Limits: zoom on the old Camera API is mostly digital, the view angle and screen size are what the phone reports (approximate, said on screen), and freeze only holds the picture (nothing is saved).",
    "problems": []
   },
   {
@@ -26616,14 +27768,14 @@
    },
    "measured": {
     "tests": 4,
-    "asserts": 28,
+    "asserts": 31,
     "errors": 5,
     "validate": 6,
     "inputs": 5,
     "outputs": 5,
     "readme": 577
    },
-   "note": "Checked by hand: 23.5 GB free minus 5 GB kept = 18,500 MB: 18,500/3 = 6,166 photos, 18,500/130 = 142.3 min = 2 h 22 min of video; 104.5 of 128 GB used = 82%. 6 of 64 GB free is under 10%. API 34 = Android 14, API 26 = 8.0 Oreo (Android API levels table). A 1080 x 2400 px screen at 400 dpi is sqrt(2.7\u00b2 + 6\u00b2) = 6.58 in. Limits: storage read with StatFs is the space for apps and files (less than the size on the box, as the note says); photo and video sizes are labelled examples to check against the user's own files; the screen size is of the usable area the phone reports.",
+   "note": "Re-audit. 23.5 GB free - 5 GB kept = 18,500 MB: 18,500 / 3 = 6,166 photos, 18,500 / 130 = 142.3 min = 2 h 22 min; used 104.5 of 128 GB = 81.6% = 82%. 1080 x 2400 px at 400 dpi = 2.7 x 6 in, diagonal 6.58 in. API 34 = Android 14, API 36 = Android 16 (Android API levels table). GB is decimal, as Android Settings shows. Limits: the live card reads storage for apps and files, not the system partition (the note says so).",
    "problems": []
   },
   {
@@ -27000,14 +28152,14 @@
    },
    "measured": {
     "tests": 5,
-    "asserts": 33,
+    "asserts": 34,
     "errors": 6,
     "validate": 6,
     "inputs": 4,
     "outputs": 8,
     "readme": 586
    },
-   "note": "Checked by hand: Gate A 120+64 = 184, Gate B 95, Gate C 41 -> 320 of a 400 target = 80 to go (80%), shares 57.5% / 29.7% / 12.8%; with a saved 'Gate D, 30' at Rs 500 -> 350, Rs 175,000, 117% of a 300 target. Pace: 30 counts in 2 minutes = 15 a minute. Live part: big +1 button, -1, Save (puts 'name, count' into the sheet), hold-to-clear, optional volume-key counting. Limits: one running counter at a time (saved counts make the list); the live count joins the sheet only when you press Save.",
+   "note": "Re-audit. Defaults by hand: Gate A 120 + 64 = 184, total 320 against 400 = 80 to go (80%); shares 184/320 = 57.5%, 95/320 = 29.7%, 41/320 = 12.8%. With a saved 'Gate D, 30' and Rs 500 each: 350 x 500 = Rs 175,000, 350/300 = 117%. Lines already used Rows.fields, so 'Cartons, 1,200' and 'Bags, 1,05,000' read whole and 'Gate 2,50' reads as Gate 2 = 50 (new test). Tap counter capped at 999,999, counts 0..10,000,000 per line. Limits: the tap counter's count lives on the phone; typed counts are whole numbers only.",
    "problems": []
   },
   {
@@ -28643,6 +29795,38 @@
    "problems": []
   },
   {
+   "key": "android/emergency-sos",
+   "name": "Emergency SOS",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 31,
+    "errors": 8,
+    "validate": 14,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 682
+   },
+   "note": "Checked by hand: the default message with the preview point is 141 plain characters, so 1 SMS per contact (GSM 7-bit: 160 single, 153 per part; 161 -> 2, 307 -> 3; '[5\u20ac]' counts 7 because [ ] and \u20ac are extension characters); Urdu goes as UCS-2, 70 single and 67 per part. 0300 1234567 and +92 321 7654321 are Pakistani mobiles, 042-35761234 is flagged as a landline. The SOS button gets one location fix (GPS and network, best within 25 m or after 25 s, else the last fix under 30 minutes old, marked as older) and opens the user's own SMS app (smsto:) or share sheet with the message filled in; Police 15 and Rescue 1122 only open the dialer. It never sends an SMS or calls by itself. Limits: some SMS apps take only the first of several recipients, so there is also a button per contact; nothing runs in the background.",
+   "problems": []
+  },
+  {
    "key": "android/family-calendar",
    "name": "Family Calendar",
    "platform": "android",
@@ -28870,7 +30054,7 @@
    "key": "android/currency-quick-convert",
    "name": "Currency Quick Convert",
    "platform": "android",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -28884,18 +30068,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 27,
-    "errors": 8,
+    "tests": 6,
+    "asserts": 32,
+    "errors": 10,
     "validate": 8,
     "inputs": 7,
     "outputs": 7,
     "readme": 625
    },
-   "note": "Checked by hand: 250 AED x 76.5 = 19,125 PKR, plus 4% = 765 -> 19,890 PKR, effective 79.56 per AED; the other way 10,000 PKR / 76.5 = 130.72 AED, after the charge 10,000 / 79.56 = 125.69 AED; 37.5 SAR x 74.9 = 2,808.75. Rate and card charge are inputs labelled as examples, not live rates. Differs from the existing Currency Converter by the travel card/exchange charge and the quick price table.",
+   "note": "Re-audit. 250 AED at 76.5 = 19,125 PKR; +4% = 19,890 (charge 765); 1 AED = 79.56 with the charge; 1 PKR = 0.0131 AED. Other way 10,000 PKR / 76.5 = 130.72 AED, / 79.56 = 125.69 AED. New check: 1,500,000 IRR x 0.0066 = 9,900 PKR and 1 / 0.0066 = 151.5152. Rates and charges are inputs with example defaults, never claimed live (note says so). Limits: the quick-table reading of '100,200,500' is one number (valid grouping); write ', ' or spaces between amounts as the help says.",
    "problems": []
   },
   {
@@ -29663,7 +30847,7 @@
     "outputs": 11,
     "readme": 598
    },
-   "note": "Checked by hand: 10-16 Dec counts 3,2,3,3,3,3,2 = 19; today has 2 of 3 so the streak counts back from 15 Dec: 15,14,13,12 = 4 (11 Dec had 2); with a goal of 2 it is 7; 'Ammi' appears on 4 days, 'chai' on 3; 16 Dec is day 350 so the prompt is the first of ten; on 18 Dec the newest entry a week old is 11 Dec.",
+   "note": "Re-audit. Defaults on 16 Dec: counts 3, 2, 3, 3, 3, 3, 2 = 19 things; today 2 of 3, so the streak counts back from 15 Dec: 15, 14, 13, 12 = 4 (11 Dec had 2). 16 Dec is day 350 of 2026, 350 mod 10 = 0, the first prompt. On 18 Dec the newest entry at least 7 days old is 11 Dec. Items are split on ';', so commas and amounts inside a good thing are kept. Limits: themes are simple repeated words with a stop list.",
    "problems": []
   },
   {
@@ -29702,7 +30886,7 @@
    "key": "android/digital-detox-timer",
    "name": "Digital Detox Timer",
    "platform": "android",
-   "score": 91,
+   "score": 92,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -29714,20 +30898,20 @@
    },
    "review": {
     "useful": 7,
-    "complete": 7,
+    "complete": 8,
     "correct": 9,
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 27,
-    "errors": 8,
-    "validate": 20,
+    "tests": 5,
+    "asserts": 34,
+    "errors": 10,
+    "validate": 21,
     "inputs": 4,
     "outputs": 9,
     "readme": 620
    },
-   "note": "Checked defaults on 16 Dec 2026: 10-16 Dec = 45+90+30+60+20+75+50 = 370 min = 6h 10m, 53m a day; 60-minute goal met on 11, 13 and 15 Dec; today 50 of 60 (10m to go) so the streak is 1 day waiting for today; best day Fri 11 Dec 1h 30m; screen time 1500 min over 6 logged days = 4h 10m a day. 23:00-01:00 counts 2h on the start day; with last week's 5h and this week's 4h 30m screen time it says down 30m. A day adding up to more than 24 h is refused (double entry). Limits: Android does not let the app read usage or run a timer, so phone-free sessions and Digital Wellbeing screen time are typed in.",
+   "note": "Re-audit. Defaults 10-16 Dec: 45 + 90 + 30 + 60 + 20 + 75 + 50 = 370 min = 6h 10m, 52.9 = 53m a day; goal 60 met on 11, 13, 15 Dec; streak 1 waiting on today. Screen time 1,500 min / 6 days = 250 = 4h 10m a day. 23:00-01:00 crosses midnight = 120 min. New check: '1,200' minutes = 20h. Limits: Android does not let the app read usage or run a background timer, so times are logged by hand (note says so).",
    "problems": []
   },
   {
@@ -29759,7 +30943,7 @@
     "outputs": 7,
     "readme": 614
    },
-   "note": "Default day 2026-12-16 with 3 a day: 20,803 x 3 = 62,409, mod 56 = 25, so Calm line 4, then Gratitude and Family line 4, at 08:00, 15:00 and 22:00. Tomorrow: 62,412 mod 56 = 28, Self-worth line 5. 4 a day from 08:00 to 22:00 = 840 min / 3 = 280 min apart. Times must be later than the start and at least 15 minutes apart; own list de-duplicated. Limit: no notifications, so the note says to set phone alarms at the times shown; includes a gentle note that affirmations are not treatment.",
+   "note": "Re-audit. 2026-12-16 is epoch day 20,803 (checked with a date table); 3 a day: 62,409 mod 56 = 25, so the mixed list's item 25 (Calm, 4th line), then items 26 and 27; tomorrow 62,412 mod 56 = 28. 3 reminders from 08:00 to 22:00 = 840 min / 2 = every 7 h; 4 gives 280 min = 4 h 40 min. Reminders are original wording, not quotes or religious text. Limits: no notifications (the note says to set alarms); times are 24-hour.",
    "problems": []
   },
   {
@@ -30135,15 +31319,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 29,
+    "tests": 6,
+    "asserts": 33,
     "errors": 7,
     "validate": 8,
     "inputs": 4,
     "outputs": 8,
     "readme": 578
    },
-   "note": "Checked on 16 Dec: Shahid last contact 2 Sep = 28 + 31 + 30 + 16 = 105 days, Farah 28 Oct = 49, Bilal 15 Nov = 31, so 3 due at a 30-day limit. '+92 321 7654321', '0092 321...' and '3217654321' all become 0321-7654321; the same number typed two ways is flagged as a duplicate. Search 'rice saddar' finds only Haji Aslam. Limit: no call/WhatsApp button (framework has no intents); numbers can be copied.",
+   "note": "Re-audit. Days since last contact on 16 Dec checked by hand: Shahid 2 Sep = 28 + 31 + 30 + 16 = 105; Farah 28 Oct = 49; Bilal 15 Nov = 31; follow-up after 30 days lists those three, oldest first. +92 321 7654321, 0092 and 3217654321 all show as 0321-7654321; duplicate phone numbers are found by digits. Limits: names and areas may not contain commas; landlines are shown as typed.",
    "problems": []
   },
   {
@@ -30168,14 +31352,14 @@
    },
    "measured": {
     "tests": 5,
-    "asserts": 26,
+    "asserts": 28,
     "errors": 5,
     "validate": 13,
     "inputs": 5,
     "outputs": 11,
     "readme": 595
    },
-   "note": "Checked defaults for 16 Dec: COD owed by courier 2,800 + 2,600 = 5,400; on the way 5,100 + 3,900 + 1,800 = 10,800; LEO-2002 booked 9 Dec is 7 days > 5 so late; 3 delivered of 4 finished = 75%; return loss 250 + 150 = 400; charges 7 x 250 + 150 = 1,900. Built for online sellers using TCS, Leopards and similar with cash on delivery. Limit: one flat courier charge, not per city or weight.",
+   "note": "Re-audit. Defaults on 16 Dec: COD owed by the courier 2,800 + 2,600 = 5,400; on the way 5,100 + 3,900 + 1,800 = 10,800 in 3 parcels; LEO-2002 booked 9 Dec is 7 days old (late after 5); 3 delivered of 4 finished = 75%; return loss 250 + 150 = 400; charges 7 x 250 + 150 = 1,900. Already uses Rows.fields: '12,800' and a no-space line '...,Karachi,2,800,delivered' both read COD whole (new test). Limits: one courier rate for all parcels; amounts are shown without an Rs sign.",
    "problems": []
   },
   {
