@@ -55,7 +55,7 @@ def permissions(app_dir: Path) -> list:
 
 # Shared features an app may list in android/apps/SLUG/features.txt, one short name per line (# starts a comment),
 # with the permissions each adds to the manifest. Same list as android/build.gradle.kts and common/.../Permissions.kt (FEATURES).
-# "reminders": the shared reminder notifications (common/.../ReminderEngine.kt) that fire while the app is closed.
+# "reminders": the shared reminder notifications (features/reminders/java/.../ReminderEngine.kt) that fire while the app is closed.
 ALLOWED_FEATURES = {
     "reminders": ["android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED"],
 }

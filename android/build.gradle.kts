@@ -53,7 +53,7 @@ fun appPermissions(file: java.io.File): List<String> {
 
 // Shared features an app may list in android/apps/SLUG/features.txt, one short name per line (# starts a comment).
 // The same list lives in common/src/main/logic/com/smallapps/common/Permissions.kt (FEATURES) and tools/apps.py: keep all three in step.
-// "reminders": the shared reminder notifications (common/src/main/java/com/smallapps/common/ReminderEngine.kt), which fire
+// "reminders": the shared reminder notifications (features/reminders/java/com/smallapps/common/ReminderEngine.kt), which fire
 // while the app is closed. Each feature adds these permissions to the manifest:
 val featurePermissions = mapOf(
     "reminders" to listOf("android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED"),
@@ -153,7 +153,12 @@ subprojects {
                 java.srcDirs("src/main/logic")
                 res.srcDirs(rootDir.resolve("app-template/res"))
                 // The reminder notification icon, only for apps with the "reminders" feature.
-                if ("reminders" in featureNames) res.srcDirs(rootDir.resolve("app-template/res-reminders"))
+                // The reminder code itself is compiled into those apps only, so lint never sees notification code in
+                // an app that lacks the POST_NOTIFICATIONS permission.
+                if ("reminders" in featureNames) {
+                    res.srcDirs(rootDir.resolve("app-template/res-reminders"))
+                    java.srcDirs(rootDir.resolve("features/reminders/java"))
+                }
             }
             buildTypes {
                 getByName("release") {
