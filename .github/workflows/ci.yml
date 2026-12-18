@@ -65,12 +65,16 @@ jobs:
           $base = if ($env:GITHUB_BASE_REF) { "origin/$env:GITHUB_BASE_REF" } else { "${{ github.event.before }}" }
           $apps = python tools/changed_apps.py $base
           foreach ($a in $apps) { if ($a) { cmd /c build.bat $a; if ($LASTEXITCODE -ne 0) { exit 1 } } }
+      # The build above is the check. Pull-request builds are kept 3 days for testing, and a full artifact
+      # storage quota on the account must not turn a passing build red (release.yml keeps its uploads strict).
       - uses: actions/upload-artifact@v4
         if: matrix.os == 'windows-latest'
+        continue-on-error: true
         with:
           name: windows-exe
           path: windows/dist/*.exe
           if-no-files-found: ignore
+          retention-days: 3
 
   android-logic:
     name: Android logic (JVM)
@@ -97,6 +101,8 @@ jobs:
       - name: Unit tests, lint and release APKs for every app
         run: ./gradlew testDebugUnitTest lintDebug assembleRelease --console=plain
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: android-apk
           path: android/apps/*/build/outputs/apk/release/*.apk
+          retention-days: 3
