@@ -6,11 +6,18 @@ import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
 import com.smallapps.common.fail
-import kotlin.math.pow
+import kotlin.math.expm1
+import kotlin.math.ln1p
 
+/**
+ * EMI = P r (1+r)^n / ((1+r)^n - 1) with r the monthly rate. (1+r)^n - 1 is worked out as expm1(n ln(1+r)),
+ * so a very small rate does not lose its digits to rounding (1 + 1e-12 is barely different from 1).
+ */
 fun emi(principal: Double, annualPct: Double, months: Int): Double {
     val r = annualPct / 1200.0
-    return if (r == 0.0) principal / months else principal * r * (1 + r).pow(months) / ((1 + r).pow(months) - 1)
+    if (r == 0.0) return principal / months
+    val g = expm1(months * ln1p(r))
+    return principal * r * (1 + g) / g
 }
 
 data class Row(val month: Int, val payment: Double, val principal: Double, val interest: Double, val balance: Double)
@@ -39,8 +46,10 @@ fun buildSpec() = AppSpec(
 ) { v ->
     val p = Num.parse(v["amount"], "Loan amount", positive = true, max = 1e12)
     val rate = Num.parse(v["rate"], "Interest rate", min = 0.0, max = 100.0)
-    val t = Num.parse(v["tenure"], "Tenure", positive = true)
-    val months = Math.round(if (v["unit"] == "Months") t else t * 12).toInt()
+    val inMonths = v["unit"] == "Months"
+    val t = Num.parse(v["tenure"], "Tenure", positive = true, max = if (inMonths) 600.0 else 50.0)
+    if (inMonths && t != Math.floor(t)) fail("Tenure in months must be a whole number.")
+    val months = Math.round(if (inMonths) t else t * 12).toInt()
     if (months !in 1..600) fail("Tenure must be between 1 and 600 months.")
     val rows = schedule(p, rate, months)
     val total = rows.sumOf { it.payment }
@@ -50,8 +59,10 @@ fun buildSpec() = AppSpec(
             "Total interest" to Num.fmt(total - p),
             "Total payment" to Num.fmt(total),
             "Installments" to months.toString(),
+            "Interest as % of loan" to Num.pct((total - p) / p * 100),
         ),
-        columns = listOf("Month", "Payment", "Interest", "Balance"),
-        rows = rows.map { listOf(it.month.toString(), Num.fmt(it.payment), Num.fmt(it.interest), Num.fmt(it.balance)) },
+        columns = listOf("Month", "Payment", "Principal", "Interest", "Balance"),
+        rows = rows.map { listOf(it.month.toString(), Num.fmt(it.payment), Num.fmt(it.principal), Num.fmt(it.interest), Num.fmt(it.balance)) },
+        note = "A fixed-rate loan with equal monthly installments. A year of tenure that is not whole months is rounded to the nearest month. Banks may round each installment or charge fees, so their figures can differ by a few rupees.",
     )
 }

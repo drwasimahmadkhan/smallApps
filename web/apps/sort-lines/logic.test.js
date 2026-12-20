@@ -15,3 +15,15 @@ test('compute reports removed lines and rejects bad modes', () => {
   assert.equal(r.items[1].value, '1');
   assert.throws(() => sortLines('a', 'zz'), /sort order/);
 });
+
+test('re-audit: descending keeps equal lines in their original order; lines with no number stay last', () => {
+  assert.deepEqual(sortLines('ab\ncd\nefg', 'len', { descending: true }), ['efg', 'ab', 'cd']);
+  assert.deepEqual(sortLines('none\n5 a\n40 b', 'num', { descending: true }), ['40 b', '5 a', 'none']);
+});
+test('re-audit: the number in a line by hand: a hyphen between words is not a minus; odd commas are not grouping', () => {
+  assert.deepEqual(sortLines('Room A-12\nRoom B-3\nItem 1,2,3\nRs 1,25,000\nRs 99,000', 'num'), ['Item 1,2,3', 'Room B-3', 'Room A-12', 'Rs 99,000', 'Rs 1,25,000']);
+});
+test('re-audit: names of built-in object keys are refused as sort orders', () => {
+  assert.throws(() => sortLines('b\na', 'constructor'), /valid sort order/);
+  assert.throws(() => sortLines('b\na', 'toString'), /valid sort order/);
+});

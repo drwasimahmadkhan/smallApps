@@ -1,17 +1,17 @@
 {
  "summary": {
   "total": 1000,
-  "built": 738,
+  "built": 823,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 364
+    "built": 419
    },
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 163
+    "built": 193
    },
    "android": {
     "label": "Android",
@@ -848,7 +848,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Estimate how long a password takes to crack",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/password-hash-strength-checker"
   },
   {
@@ -978,7 +978,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Remove metadata and whitespace from SVG files",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/svg-optimizer"
   },
   {
@@ -988,7 +988,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Convert an image into a data URI",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/image-to-base64"
   },
   {
@@ -1008,7 +1008,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Press a key to see its key and code values",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/keycode-finder"
   },
   {
@@ -1078,7 +1078,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Complexity of common algorithms and data structures",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/big-o-cheat-sheet"
   },
   {
@@ -1098,7 +1098,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Save and search reusable code snippets in the browser",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/snippet-manager"
   },
   {
@@ -1218,7 +1218,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Read any text aloud with the browser voice",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/text-to-speech-reader"
   },
   {
@@ -1448,7 +1448,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Measure words per minute and accuracy",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/typing-speed-test"
   },
   {
@@ -1518,7 +1518,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Search and copy emoji by name",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/emoji-picker"
   },
   {
@@ -1578,7 +1578,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Focus and break cycles with sound and stats",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/pomodoro-timer"
   },
   {
@@ -1598,7 +1598,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Drag tasks between columns, stored locally",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/kanban-board"
   },
   {
@@ -1628,7 +1628,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Time-block your day by the hour",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/daily-planner"
   },
   {
@@ -1658,7 +1658,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Precise stopwatch with lap times",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/stopwatch-with-laps"
   },
   {
@@ -1668,7 +1668,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Current time in several cities",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/world-clock"
   },
   {
@@ -1738,7 +1738,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Quick notes autosaved in the browser",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/notes-pad"
   },
   {
@@ -1818,7 +1818,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Save links with tags in the browser",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/bookmark-organizer"
   },
   {
@@ -1828,7 +1828,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Guided weekly reflection questions",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/weekly-review-template"
   },
   {
@@ -1838,7 +1838,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "White, pink and brown noise in the browser",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/focus-sound-generator"
   },
   {
@@ -1848,7 +1848,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Month calendar with notes per day",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/simple-calendar"
   },
   {
@@ -1868,7 +1868,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Private daily entries stored locally",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/daily-journal"
   },
   {
@@ -1878,7 +1878,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Three good things a day with history",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/gratitude-journal"
   },
   {
@@ -1968,7 +1968,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Start page of your favourite links",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/password-free-quick-links"
   },
   {
@@ -2088,7 +2088,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Search elements with key properties",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/periodic-table"
   },
   {
@@ -2238,7 +2238,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Lessons for home row and beyond",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/typing-tutor"
   },
   {
@@ -2578,7 +2578,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "EPI schedule dates from date of birth",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/vaccination-schedule-child"
   },
   {
@@ -2588,7 +2588,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Intermittent fasting windows and progress",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/fasting-timer"
   },
   {
@@ -2618,7 +2618,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Guided stretches with timers",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/stretching-routine-timer"
   },
   {
@@ -2628,7 +2628,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Reminders to rest your eyes",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/eye-break-reminder-20-20-20"
   },
   {
@@ -2638,7 +2638,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Gentle reminders to sit straight",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/posture-reminder"
   },
   {
@@ -2648,7 +2648,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Box and 4-7-8 breathing guide",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/breathing-exercise"
   },
   {
@@ -2938,7 +2938,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "QR codes for links, text and Wi‑Fi",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/qr-code-generator"
   },
   {
@@ -2948,7 +2948,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Code 128 barcodes for products",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/barcode-generator"
   },
   {
@@ -2958,7 +2958,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Print-ready business cards",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/business-card-maker"
   },
   {
@@ -2968,7 +2968,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Company letterhead to print",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/letterhead-maker"
   },
   {
@@ -3628,7 +3628,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Harmonious palettes from a base colour",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/color-palette-generator"
   },
   {
@@ -3738,7 +3738,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Read photo metadata",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/exif-viewer"
   },
   {
@@ -3748,7 +3748,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Strip location and camera data",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/exif-remover"
   },
   {
@@ -3778,7 +3778,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Preview heading and body font pairs",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/font-pairing-preview"
   },
   {
@@ -3788,7 +3788,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Design buttons and copy CSS",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/css-button-generator"
   },
   {
@@ -3798,7 +3798,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Visual border radius editor",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/border-radius-previewer"
   },
   {
@@ -3898,7 +3898,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Turn text into ASCII banners",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/ascii-art-generator"
   },
   {
@@ -3918,7 +3918,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Recommended sizes per platform",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/social-media-image-sizes"
   },
   {
@@ -3998,7 +3998,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Search names by meaning and origin",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/baby-name-finder"
   },
   {
@@ -4098,7 +4098,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Simple family tree chart",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/family-tree-builder"
   },
   {
@@ -4108,7 +4108,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Printable emergency info card",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/emergency-contacts-card"
   },
   {
@@ -4138,7 +4138,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Oil change and service intervals",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/car-service-reminder"
   },
   {
@@ -4148,7 +4148,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Meaning of care label symbols",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/laundry-symbol-guide"
   },
   {
@@ -4158,7 +4158,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Tasks before and after moving house",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/moving-checklist"
   },
   {
@@ -4218,7 +4218,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Random gift exchange pairs",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/secret-gift-exchange"
   },
   {
@@ -4328,7 +4328,7 @@
    "platform": "web",
    "category": "Travel",
    "tagline": "Packing and ritual checklist",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/hajj-and-umrah-checklist"
   },
   {
@@ -4338,7 +4338,7 @@
    "platform": "web",
    "category": "Travel",
    "tagline": "Common phrases in several languages",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/travel-phrasebook"
   },
   {
@@ -4418,7 +4418,7 @@
    "platform": "web",
    "category": "Security & Privacy",
    "tagline": "Make text unreadable before sharing",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/secure-note-shredder"
   },
   {
@@ -4468,7 +4468,7 @@
    "platform": "web",
    "category": "Security & Privacy",
    "tagline": "Steps after an account leak",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/data-breach-hygiene-checklist"
   },
   {
@@ -4488,7 +4488,7 @@
    "platform": "web",
    "category": "Security & Privacy",
    "tagline": "Simple terms for small sites",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/terms-of-service-generator"
   },
   {
@@ -4518,7 +4518,7 @@
    "platform": "web",
    "category": "Security & Privacy",
    "tagline": "Simple consent banner code",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/cookie-banner-generator"
   },
   {
@@ -5468,7 +5468,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Shrink PDF file size",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pdf-compressor"
   },
   {
@@ -5558,7 +5558,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Export sheets to CSV",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/excel-to-csv-batch"
   },
   {
@@ -5568,7 +5568,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Convert CSV files to XLSX",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/csv-to-excel"
   },
   {
@@ -5578,7 +5578,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Personalised letters from a sheet",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/mail-merge-excel-plus-template"
   },
   {
@@ -5678,7 +5678,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Print receipts on thermal printers",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/receipt-printer-thermal"
   },
   {
@@ -5688,7 +5688,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Product barcode labels to print",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/barcode-label-maker"
   },
   {
@@ -5698,7 +5698,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Export OneNote-like notes to text files",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/notes-to-text-exporter"
   },
   {
@@ -5858,7 +5858,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Check hosts and open ports",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/ping-and-port-checker"
   },
   {
@@ -5878,7 +5878,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Edit hosts entries safely",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/hosts-file-editor"
   },
   {
@@ -5918,7 +5918,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Schedule shutdown, restart or sleep",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/shutdown-timer"
   },
   {
@@ -6028,7 +6028,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Edit PATH and variables safely",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/environment-variables-editor"
   },
   {
@@ -6038,7 +6038,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Preview installed fonts",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/font-viewer"
   },
   {
@@ -6058,7 +6058,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Change power plans quickly",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/power-plan-switcher"
   },
   {
@@ -6168,7 +6168,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Serve a folder over HTTP",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/local-web-server"
   },
   {
@@ -6178,7 +6178,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Send HTTP requests and see responses",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/api-tester"
   },
   {
@@ -6248,7 +6248,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Switch .env profiles",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/env-switcher"
   },
   {
@@ -6258,7 +6258,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Create SSH keys with a GUI",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/ssh-key-generator"
   },
   {
@@ -6438,7 +6438,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Return fixed JSON for endpoints",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/mock-server"
   },
   {
@@ -6458,7 +6458,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Dump MySQL or Postgres on schedule",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/database-backup-helper"
   },
   {
@@ -6468,7 +6468,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Browse and copy Unicode characters",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/character-map"
   },
   {
@@ -6568,7 +6568,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Expand abbreviations into text",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/text-expander"
   },
   {
@@ -6968,7 +6968,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Backup folders into encrypted archives",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/encrypted-backup"
   },
   {
@@ -6978,7 +6978,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Hide text inside images",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/steganography-tool"
   },
   {
@@ -7008,7 +7008,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "View SSL certificates of sites",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/certificate-viewer"
   },
   {
@@ -7078,7 +7078,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Billing counter for small shops",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/point-of-sale-pos-lite"
   },
   {
@@ -7268,7 +7268,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Table orders and kitchen slips",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/restaurant-order-taker"
   },
   {
@@ -7308,7 +7308,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Numbered tickets with QR codes",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/event-ticket-generator"
   },
   {
@@ -7418,7 +7418,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Elements with details",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/periodic-table-desktop"
   },
   {
@@ -7428,7 +7428,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Plot functions of x",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/graph-plotter"
   },
   {
@@ -7488,7 +7488,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Attendance with reports",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/student-attendance-desktop"
   },
   {

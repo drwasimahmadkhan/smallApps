@@ -1,0 +1,139 @@
+{
+ "windows/graph-plotter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 2x^2+3 at x=2 is 11; -x^2 at 3 is -9 (not +9); 2^3^2 = 2^9 = 512; (-8)^(1/3) = -2. x^2-4 on [-5,5] crosses zero at -2 and 2, lowest -4 at x=0, highest 21 at the end x=-5, meets the y axis at -4; sin x on [-4,4] crosses at -pi, 0, pi (3.14159); tan x gives no false zeros at +-pi/2 and its highest point is reported as 'none (runs off without limit near x = 1.57...)'; 1/x is never zero and has a gap at 0; in degrees sin 180 is exactly 0 and tan 90 is undefined. Looked at the saved PNG: grid, labelled ticks, axes, four coloured curves with gaps at asymptotes and a legend. Limits: the window shows results, a table and the saved picture (opened in the Photos app), not a live zoomable graph, because the framework has no drawing area; zeros and extremes are numeric (2,400 samples, about 4-5 decimals) and a zero where the curve only touches the axis is found only when a sample lands on it; values that underflow below about 1e-300 count as 0.",
+  "fixed": [
+   "tan x reported huge 'lowest/highest' values like 1.6e16 at an asymptote; now said to run off without limit (also for 1/x and ln x near 0).",
+   "A zero right at the edge of a gap (sqrt(9-x^2) at x=3) was missed; exact zeros are now taken point by point.",
+   "floor(x) listed hundreds of zeros on [0,1); a stretch of zeros is now one entry.",
+   "In degrees sin 180 gave 1.2e-16 and tan 90 gave 1.6e16; quarter turns are now exact.",
+   "'sin 2x' was read as sin(2)*x; it now means sin(2x) as in textbooks.",
+   "Positions near 0 printed as 1.49e-08; x values are now rounded to the window's scale and the minimum keeps the exact sample point.",
+   "x and y ranges now accept 1e6 style numbers; tiny ranges keep enough decimals in the table."
+  ],
+  "drop": false
+ },
+ "windows/periodic-table-desktop": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand against the IUPAC abridged table: H2SO4 = 2(1.008)+32.06+4(15.999) = 98.072 g/mol; Ca(OH)2 = 74.092; CuSO4\u00b75H2O = 249.677 (249.68 as in textbooks); K4[Fe(CN)6] = 368.35; Mg3(PO4)2 = 262.86; 36 g of water = 36/18.015 = 1.9983 mol; glucose is 40.00% carbon. Iron is group 8, period 4, d-block, [Ar] 3d6 4s2; Cu and Cr show the 4s1 exceptions; Ce [Xe] 4f1 5d1 6s2; halogens F, Cl, Br, I, At, Ts; metals + non-metals + metalloids = 92 + 20 + 6 = 118. Limits: electronegativity is left blank where no agreed Pauling value exists (noble gases, some lanthanides, heavy actinides); configurations from 104 on are marked predicted; La-Lu and Ac-Lr are shown as the f-block rows without a group number; no clickable grid picture, the window shows details and tables.",
+  "fixed": [
+   "'2H2O' was silently taken as two molecules (36.03 g/mol); a number at the start is now refused with a hint, while hydrate numbers after a dot still work.",
+   "Lowercase formulas such as 'h2o' gave a vague error; now says symbols start with a capital (Co vs CO).",
+   "Molar mass rows now follow Hill order (C, H, then A-Z) so they match textbook answers."
+  ],
+  "drop": false
+ },
+ "windows/hosts-file-editor": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with a copy of the Windows sample hosts file (CRLF): the commented example '# 102.54.94.97 rhino.acme.com # source server' shows as an entry that is off; blocking the pasted address https://www.Facebook.com/home and youtube.com appends one line '0.0.0.0 facebook.com www.facebook.com youtube.com www.youtube.com # blocked', keeps every old byte and CRLF, and writes hosts.backup-20261217-153000 first; blocking again changes nothing and makes no second backup; moving nas.lan from 192.168.1.20 to .30 splits the shared line and leaves printer.lan alone; off/on comments and uncomments with the note kept; a second active line for the same name and a bad IP 999.1.1.1 are reported (Windows uses the first line). Limits: saving needs the app run as administrator and antivirus may block hosts changes (both explained in the error); browsers keep their own DNS cache; the DNS flush runs only on Windows. Tests use temporary files only.",
+  "fixed": [
+   "A note in Urdu would have crashed the save in an ANSI hosts file; notes must now be plain ASCII without '#'.",
+   "Blocking www.site.com left site.com open; both forms are now blocked either way.",
+   "Blocking localhost is refused because it would break local programs.",
+   "The file is re-read before writing so a change made by another program in between is not overwritten."
+  ],
+  "drop": false
+ },
+ "windows/ping-and-port-checker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with real sample outputs: a Windows ping with three 'Reply ... TTL=64' lines (3 ms, <1 ms, 5 ms) and one time-out reads as 3 of 4 replies, min 1 / avg 3 / max 5 ms; 'Reply from 10.0.0.2: Destination host unreachable' (which Windows itself counts as received) is correctly 0 replies; Linux 'ttl=64 time=0.045 ms' lines work too. A listening socket on 127.0.0.1 started inside the test reads as open and a just-freed port as closed (connection refused). Ports '80, 443 8000-8002, rdp, http' give 80, 443, 8000-8002, 3389 with no repeats; 'example.com:8080' adds that port for that host only. Limits: ping uses the system ping command (no admin needed); TCP only (UDP ports cannot be checked reliably without a reply protocol); 'no answer' cannot tell a firewall from a switched-off computer, which the result text says; up to 20 hosts and 500 checks at a time, 0.1-10 s limit.",
+  "fixed": [
+   "Router 'Destination host unreachable' replies were counted as successful pings; only replies carrying TTL= count now.",
+   "'-n 100 host' style text could have been passed to ping as an option; hosts starting with '-' are refused and ping runs without a shell.",
+   "A slow name lookup could hold the window; lookups now time out without waiting for the stuck thread.",
+   "Ports of a host whose name could not be found were counted in 'Open ports x of y'; now shown as not checked."
+  ],
+  "drop": false
+ },
+ "windows/shutdown-timer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with 'now' fixed at Thu 17-Dec-2026 22:15: '90', '1:30', '90m', '1h 30m', '1 hour and 30 minutes' and '1.5h' all give 5,400 s and the command shutdown /s /t 5400 /c \"...\", described as 'Shut down this computer at 23:45 today (in 1 h 30 min)'; '11:30 pm' is 4,500 s away; '6 am' has passed so it is tomorrow 06:00, 27,900 s (7 h 45 min); '12 am' is midnight tonight; restart now with force gives shutdown /r /t 0 /f; cancel is shutdown /a (code 1116 = nothing scheduled is reported in words). Limits: Windows has no built-in sleep/hibernate timer, so those are timed by the app itself and the window must stay open (said in the result and the confirm question); hibernate needs hibernation turned on in Windows; a second shutdown while one is scheduled is refused with 'cancel it first' (code 1190); every start asks for confirmation; on other systems only the plan is shown.",
+  "fixed": [
+   "'-5' and words like 'soon' were not refused clearly; they now get a 'not a length of time' message.",
+   "/f was added to timed shutdowns although Windows already implies it there; now only used with a delay of 0, and the help says timed shutdowns close programs anyway.",
+   "A past clock time (6 am at 22:15) now means tomorrow, and the description says 'tomorrow' instead of a bare time."
+  ],
+  "drop": false
+ },
+ "windows/power-plan-switcher": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand against real powercfg /list output: the English list gives Balanced (active), High performance, Power saver with their standard GUIDs; a German list (Ausbalanciert, H\u00f6chstleistung *) is read the same way because only the GUID, the brackets and the * are used. With a stand-in that behaves like powercfg: 'saver' switches to Power saver via /setactive a1841308-..., '2' to High performance, and the active plan is read back from Windows afterwards; screen 10 / 5 min and sleep 'never' send /change monitor-timeout-ac 10, monitor-timeout-dc 5, standby-timeout-ac 0 and leave the empty one alone; Ultimate Performance is added once with -duplicatescheme e9a42b02-... and not twice. Limits: Windows only (elsewhere a clear message); Modern Standby laptops may allow only Balanced, which the error explains; times apply to the active plan; each change asks for confirmation first.",
+  "fixed": [
+   "'power' matched two plans and silently took the first; an ambiguous part-name now lists the matches.",
+   "Bad minutes (5000, 2.5) were checked after the plan list was read; all times are now checked before any powercfg change runs."
+  ],
+  "drop": false
+ },
+ "windows/environment-variables-editor": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with a sample User PATH 'C:\\Users\\ali\\bin;;C:\\Old\\tool;c:\\users\\ALI\\bin\\;C:\\Python313\\;' over a System PATH '%SystemRoot%\\system32;%SystemRoot%;C:\\Python313': the check marks entry 2 empty, 3 missing, 4 the same folder as entry 1 (Windows ignores case and the trailing backslash) and 5 also in the System PATH; the System entries pass once %SystemRoot% is expanded. Adding C:\\Tools\\bin at the start keeps every other entry byte for byte; adding c:\\tools\\BIN\\ again is refused as already there; removing C:\\Users\\ali\\bin takes out both spellings; Clean up (with 'missing') leaves 'C:\\Users\\ali\\bin;C:\\Python313\\' and reports 5 -> 2. Setting java_home then JAVA_HOME changes the same variable and switches it to REG_EXPAND_SZ once it uses %USERPROFILE%. Every change first appends 'when, scope, name, type, old value' to the backup text file. Limits: Windows only (registry via winreg, then WM_SETTINGCHANGE is broadcast); System changes need 'Run as administrator'; programs already open keep old values (said in the result); the PATH logic is tested with an in-memory store, the registry calls themselves only run on Windows.",
+  "fixed": [
+   "A variable name typed in a different case (JAVA_HOME vs java_home) would have created a second value; names are now matched without case, as Windows does.",
+   "Deleting the whole PATH is refused; single folders are removed instead.",
+   "A value using %VAR% was saved as plain text (not expanded by Windows); it is now saved as REG_EXPAND_SZ.",
+   "If the backup file cannot be written, nothing is changed."
+  ],
+  "drop": false
+ },
+ "windows/font-viewer": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: Pillow's bundled Aileron font reads as family 'Aileron', style 'Regular', has A-Z, a-z and 0-9 but none of the Urdu letters, so 'Hello \u0627\u0631\u062f\u0648' is missing exactly \u0627 \u0631 \u062f \u0648; 'ABC \u0633\u0644\u0627\u0645 \u0633\u0644\u0627\u0645' is missing 4 (each letter once). Cross-checked the character-map reader against fontconfig on this machine's 92 font files: the fonts having alef and lam (U+0627, U+0644) are the same 12 files both ways. A broken .ttf and an old .fon are listed with a reason instead of crashing; the preview sheet (1400 px wide, one row per font) was looked at and never replaces an existing picture. Limits: the framework has no live font list, so previews come as a PNG sheet (opened in Photos) of up to 120 fonts with a name filter for the rest; without Raqm, Pillow draws Urdu unjoined (said on the result), while the coverage check stays exact; bitmap .fon fonts are listed but not drawn.",
+  "fixed": [
+   "Reading every font fully (CJK fonts are 15-20 MB) would have been slow on C:\\Windows\\Fonts; files are now memory-mapped and only the needed tables are read.",
+   "Symbol fonts such as Wingdings map pictures at U+F020-F0FF and looked like they had letters; those codes are no longer counted.",
+   "An empty .ttf crashed the mapping; it is now listed as 'cannot be read'."
+  ],
+  "drop": false
+ },
+ "windows/text-expander": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with 'now' Thu 17-Dec-2026 15:30: ';ad, please deliver on ;today to ;addr. Not ;addrx or x;ad' becomes 'Assalam o Alaikum, please deliver on Thursday, 17-12-2026 at 15:30 to House 12, Street 4 / G-9/2, Islamabad. Not ;addrx or x;ad' (3 expansions; ';ad' does not eat the start of ';addr' because longer abbreviations are tried first, and ';addrx' / 'x;ad' are left alone). Changing brb adds a row and the later row counts; removing adds an empty row; the file keeps every old row. '=SUM(A1:A10)' is stored as '=SUM... with a guarding apostrophe so Excel never runs it, and reads back exactly; '{{...}}' gives real braces; '/SUM' does not match '/sum'. Limits (honest version of the tagline): it does not expand as you type in other programs, which would need a system-wide keyboard hook; you type or paste text in the app and the expanded text goes to the clipboard (clip.exe, Unicode kept) to paste anywhere.",
+  "fixed": [
+   "A shorter abbreviation (;ad) could replace the start of a longer one (;addr); longest-first matching with word edges fixes it.",
+   "An expansion starting with = would run as a formula when the book is opened in Excel; cells are now guarded and un-guarded on reading.",
+   "A misspelt fill-in like {tomorow} was only noticed when expanding; it is now refused when the snippet is added, as is an unpaired brace.",
+   "A bad row added to the book is taken out again so the book stays readable."
+  ],
+  "drop": false
+ },
+ "windows/student-attendance-desktop": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with a 3-student sheet for Mon 30-Nov to Mon 7-Dec-2026 with 2-Dec a holiday: 5 school days; Ali P,P,P,Lt,P = 5/5 = 100.0%; Sara P,A,A,A,A = 1/5 = 20.0%; Bilal L,P,P,P,A = 3/5 = 60.0% (leave not attended) or 3/4 = 75.0% with leave excused; class (5+1+3)/15 = 60.0%; 2 students below 75%; Sara is absent 4 marked days in a row from 01-12 to 07-12 (the holiday and the weekend are skipped) and still absent; 30-Nov has 2 present + 1 leave = 66.7%. Day-number headings 1, 2, 3 with month 'Dec 2026' and \u2713/\u2717 marks work; a Total column is ignored. This differs from the existing Attendance Register (which keeps its own day-by-day log file): it reads the grid sheet teachers already keep in Excel (one column per day) and only reads it. Limits: CSV only (Excel must 'Save As CSV UTF-8', said in the message); marks other than P/A/L/Lt/H/\u2713/\u2717/1/0 are refused with the row and date named.",
+  "fixed": [
+   "'x' was read as absent, but some teachers tick present with an x; it is now refused as unclear instead of guessed.",
+   "Day columns headed 1-31 without a month gave 'no day columns'; the message now asks for the month, and 30 in February is refused as not a real date.",
+   "A run of absences was broken by a holiday or weekend between them; unmarked days are now skipped."
+  ],
+  "drop": false
+ }
+}

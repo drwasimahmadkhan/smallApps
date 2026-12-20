@@ -8,8 +8,9 @@ km/h, mph, m/s and knots.
 
 ## Features
 
-- km/h, mph, m/s, knots, ft/s
-- Time to cover 100 km at that speed
+- km/h, mph, m/s, knots and ft/s, by the exact definitions (1 mile = 1,609.344 m, 1 knot = 1,852 m per hour)
+- Time to cover 100 km at that speed, and the time per kilometre
+- Very slow speeds show the time in years too
 
 ## Run
 
