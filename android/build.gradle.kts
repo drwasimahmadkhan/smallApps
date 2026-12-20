@@ -77,7 +77,11 @@ subprojects {
                 sourceCompatibility = JavaVersion.VERSION_17
                 targetCompatibility = JavaVersion.VERSION_17
             }
+            testOptions { unitTests.isIncludeAndroidResources = true }
         }
-        dependencies { add("testImplementation", "junit:junit:4.13.2") }
+        dependencies {
+            add("testImplementation", "junit:junit:4.13.2")
+            add("testImplementation", "org.robolectric:robolectric:4.14.1")
+        }
     }
 }

@@ -1,5 +1,6 @@
 package com.smallapps.common
 
+import java.text.DecimalFormatSymbols
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToLong
@@ -52,8 +53,62 @@ class AppSpec(
 }
 
 object Num {
+    /*
+     * Number format rule (locale/grouping-aware, without guessing):
+     *  - A dot is always the decimal separator and may appear at most once.
+     *  - Commas are thousands grouping when every group is valid: the first group has
+     *    1-3 digits and does not start with zero, and each later group has exactly 3
+     *    digits, e.g. "1,500" -> 1500 and "1,234,567.89" -> 1234567.89.
+     *  - A single comma with no dot that is not valid grouping is a decimal comma:
+     *    "1,5" -> 1.5 and "12,50" -> 12.5. This also covers "1,50".
+     *  - For a single comma without a dot, comma-decimal locales take precedence.
+     *    For example, "1,500" is 1.5 in Germany and 1500 in the US.
+     *  - Any other comma use (",5", "5,", "1,23,456", "1,50,000", or a comma next to a dot
+     *    that is not valid grouping such as "1,50.5") is rejected as malformed.
+     */
+    private fun parseNumber(raw: String): Double? {
+        if (raw.isEmpty()) return null
+        if (',' !in raw) return raw.toDoubleOrNull()
+
+        var s = raw
+        var sign = ""
+        if (s[0] == '+' || s[0] == '-') {
+            sign = s.substring(0, 1)
+            s = s.substring(1)
+        }
+        if (s.isEmpty()) return null
+
+        val dot = s.indexOf('.')
+        if (dot >= 0 && dot != s.lastIndexOf('.')) return null
+        val intPart = if (dot >= 0) s.substring(0, dot) else s
+        val fracPart = if (dot >= 0) s.substring(dot + 1) else null
+        if (intPart.isEmpty()) return null
+        if (!intPart.all { it in '0'..'9' || it == ',' }) return null
+        if (fracPart != null && (fracPart.isEmpty() || !fracPart.all { it in '0'..'9' })) return null
+
+        val groups = intPart.split(',')
+        if (groups.any { g -> g.isEmpty() || !g.all { it in '0'..'9' } }) return null
+        val normalized = when {
+            fracPart == null && groups.size == 2 &&
+                DecimalFormatSymbols.getInstance(Locale.getDefault(Locale.Category.FORMAT)).decimalSeparator == ',' ->
+                groups.joinToString(".")
+            isValidGrouping(groups) -> groups.joinToString("") + (fracPart?.let { ".$it" } ?: "")
+            fracPart == null && groups.size == 2 -> groups[0] + "." + groups[1]
+            else -> return null
+        }
+        return (sign + normalized).toDoubleOrNull()
+    }
+
+    private fun isValidGrouping(groups: List<String>): Boolean {
+        if (groups.size < 2) return false
+        val first = groups[0]
+        if (first.length !in 1..3) return false
+        if (first == "0" || (first.length > 1 && first[0] == '0')) return false
+        return groups.drop(1).all { it.length == 3 }
+    }
+
     fun parse(value: String?, label: String, min: Double? = null, max: Double? = null, positive: Boolean = false): Double {
-        val n = value?.replace(",", "")?.trim()?.toDoubleOrNull() ?: fail("Enter a valid number for $label.")
+        val n = parseNumber(value?.trim().orEmpty()) ?: fail("Enter a valid number for $label.")
         if (n.isNaN() || n.isInfinite()) fail("Enter a valid number for $label.")
         if (positive && n <= 0) fail("$label must be greater than 0.")
         if (min != null && n < min) fail("$label must be at least ${fmtSmart(min)}.")
@@ -67,7 +122,13 @@ object Num {
         return d.toInt()
     }
 
-    fun optional(value: String?): Double? = value?.replace(",", "")?.trim()?.toDoubleOrNull()
+    fun optional(value: String?): Double? {
+        val raw = value?.trim().orEmpty()
+        if (raw.isEmpty()) return null
+        val n = parseNumber(raw) ?: fail("Enter a valid number.")
+        if (n.isNaN() || n.isInfinite()) fail("Enter a valid number.")
+        return n
+    }
 
     /** 1234567.891 -> "1,234,567.89" */
     fun fmt(n: Double, decimals: Int = 2): String =

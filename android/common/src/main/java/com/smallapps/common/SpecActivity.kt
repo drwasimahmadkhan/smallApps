@@ -7,6 +7,7 @@ import android.content.Context
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -43,7 +44,9 @@ abstract class SpecActivity : Activity() {
     private lateinit var results: LinearLayout
     private val handler = Handler(Looper.getMainLooper())
     private val recompute = Runnable { render() }
-    private var lastCopyText = ""
+    private val clearClipboard = Runnable { clearCopiedClip() }
+    private var copiedText: String? = null
+    private var resetting = false
 
     private val ink = Color.parseColor("#1D2433")
     private val muted = Color.parseColor("#5D6679")
@@ -63,24 +66,37 @@ abstract class SpecActivity : Activity() {
         val form = card()
         spec.fields.forEach { form.addView(fieldView(it)) }
         form.addView(Button(this).apply {
-            text = "Reset"
+            text = getString(R.string.spec_reset)
             setOnClickListener { resetAll() }
         }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = dp(8) })
         root.addView(form)
         results = card()
         root.addView(results, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(14) })
-        setContentView(ScrollView(this).apply { setBackgroundColor(bg); addView(root) })
+        // fitsSystemWindows applies the system-bar insets as padding on targetSdk 35 edge-to-edge.
+        setContentView(ScrollView(this).apply {
+            setBackgroundColor(bg)
+            fitsSystemWindows = true
+            addView(root)
+        })
         render()
     }
 
     override fun onPause() {
         super.onPause()
+        if (resetting) return
         val e = getSharedPreferences("values", Context.MODE_PRIVATE).edit()
         spec.toSave(values).forEach { (k, v) -> if (v == null) e.remove(k) else e.putString(k, v) }
         e.apply()
     }
 
+    override fun onDestroy() {
+        handler.removeCallbacksAndMessages(null)
+        clearCopiedClip()
+        super.onDestroy()
+    }
+
     private fun resetAll() {
+        resetting = true
         getSharedPreferences("values", Context.MODE_PRIVATE).edit().clear().apply()
         recreate()
     }
@@ -174,15 +190,55 @@ abstract class SpecActivity : Activity() {
             out.rows.forEach { copy.append(it.joinToString("\t")).append('\n') }
         }
         if (out.note.isNotEmpty()) results.addView(text(out.note, 13f, muted).apply { setPadding(0, dp(8), 0, 0) })
-        lastCopyText = copy.toString().trim()
+        val copyText = copy.toString().trim()
         results.addView(Button(this).apply {
-            text = "Copy result"
-            setOnClickListener {
-                val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                cm.setPrimaryClip(ClipData.newPlainText(spec.title, lastCopyText))
-                Toast.makeText(this@SpecActivity, "Copied", Toast.LENGTH_SHORT).show()
-            }
+            text = getString(R.string.spec_copy_result)
+            setOnClickListener { copyResult(copyText) }
         }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { topMargin = dp(10) })
+    }
+
+    private fun copyResult(text: String) {
+        val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val clip = ClipData.newPlainText(spec.title, text)
+        markSensitive(clip)
+        cm.setPrimaryClip(clip)
+        Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show()
+        copiedText = text
+        handler.removeCallbacks(clearClipboard)
+        handler.postDelayed(clearClipboard, CLIPBOARD_CLEAR_MS)
+    }
+
+    /** Flag copied results as sensitive on Android 13+ so the system can hide the clipboard preview. */
+    private fun markSensitive(clip: ClipData) {
+        if (Build.VERSION.SDK_INT < 33) return
+        try {
+            val bundleClass = Class.forName("android.os.PersistableBundle")
+            val extras = bundleClass.getDeclaredConstructor().newInstance()
+            bundleClass.getMethod("putBoolean", String::class.java, Boolean::class.javaPrimitiveType)
+                .invoke(extras, "android.content.extra.IS_SENSITIVE", true)
+            val desc = clip.description
+            desc.javaClass.getMethod("setExtras", bundleClass).invoke(desc, extras)
+        } catch (_: Exception) {
+            // Still copy the text if this runtime cannot mark the clip.
+        }
+    }
+
+    private fun clearCopiedClip() {
+        val text = copiedText ?: return
+        copiedText = null
+        val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        val clip = cm.primaryClip ?: return
+        if (clip.description?.label?.toString() != spec.title) return
+        if (clip.itemCount == 0 || clip.getItemAt(0)?.text?.toString() != text) return
+        try {
+            if (Build.VERSION.SDK_INT >= 28) {
+                cm.javaClass.getMethod("clearPrimaryClip").invoke(cm)
+                return
+            }
+        } catch (_: Exception) {
+            // Fall back to replacing the clip below.
+        }
+        cm.setPrimaryClip(ClipData.newPlainText("", ""))
     }
 
     private fun row(cells: List<String>, header: Boolean) = TableRow(this).apply {
@@ -205,4 +261,8 @@ abstract class SpecActivity : Activity() {
     }
 
     private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
+
+    private companion object {
+        const val CLIPBOARD_CLEAR_MS = 30_000L
+    }
 }
