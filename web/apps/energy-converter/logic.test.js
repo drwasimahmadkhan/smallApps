@@ -23,3 +23,14 @@ test('rejects negative, text, overflow and unknown units', () => {
   assert.throws(() => run('1e300', 'kwh', 'ev'), /too large/);
   assert.throws(() => run('1', 'therm', 'j'), /convert from/);
 });
+test('food energy: 2,000 kcal = 8,368 kJ = 2.3244 kWh, enough for a 100 W bulb for 23.244 hours', () => {
+  const r = run('2000', 'kcal', 'kj');
+  assert.equal(r.items[0].value, '8,368');
+  assert.equal(r.items[1].value, '23.244444 hours'); // 8,368,000 J / 100 W / 3,600
+  assert.equal(run('2000', 'kcal', 'kwh').items[0].value, '2.3244444');
+});
+test('gas: 1 MMBtu = 1,055,055,852.62 J / 3.6e6 = 293.07107 kWh; 10 MMBtu = 10,000,000 BTU', () => {
+  assert.equal(run('1', 'mmbtu', 'kwh').items[0].value, '293.07107');
+  assert.equal(run('10', 'mmbtu', 'btu').items[0].value, '10,000,000');
+  assert.throws(() => run('', 'mmbtu', 'kwh'), /valid number/);
+});

@@ -217,7 +217,7 @@
       const width = b => Number.isFinite(b.value) ? Math.min(100, Math.max(1, Math.round(Math.abs(b.value) / scale(b) * 100))) : 0;
       results.appendChild(el('div', { class: 'sa-bars' }, r.bars.map(b => el('div', { class: 'sa-bar-row' }, [
         el('span', { class: 'sa-bar-label', text: b.label }),
-        el('span', { class: 'sa-bar-track' }, [el('span', { class: 'sa-bar-fill', style: 'width:' + width(b) + '%' })]),
+        el('span', { class: 'sa-bar-track' }, [el('span', { class: b.value < 0 ? 'sa-bar-fill sa-bar-neg' : 'sa-bar-fill', style: 'width:' + width(b) + '%' })]),
         el('span', { class: 'sa-bar-value', text: b.display !== undefined ? b.display : L.fmtSmart(b.value, 2) })
       ]))));
     }

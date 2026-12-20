@@ -1,22 +1,22 @@
 {
  "summary": {
   "total": 1000,
-  "built": 502,
+  "built": 578,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 199
+    "built": 244
    },
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 103
+    "built": 123
    },
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 200
+    "built": 211
    }
   }
  },
@@ -88,7 +88,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Salaried income tax by slab for the current tax year",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/income-tax-estimator-pakistan"
   },
   {
@@ -2028,7 +2028,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Printable tables for any number",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/multiplication-table-generator"
   },
   {
@@ -2038,7 +2038,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Random arithmetic worksheets with answers",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/math-practice-generator"
   },
   {
@@ -2268,7 +2268,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Standard and scientific notation",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/scientific-notation-converter"
   },
   {
@@ -2308,7 +2308,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Curve class marks to a target average",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/grade-curve-calculator"
   },
   {
@@ -2318,7 +2318,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Classes needed to reach required attendance",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/attendance-percentage-calculator"
   },
   {
@@ -2338,7 +2338,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Convert between Gregorian and Hijri dates",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/hijri-date-converter"
   },
   {
@@ -2348,7 +2348,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Area and perimeter of common shapes",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/geometry-calculator"
   },
   {
@@ -2358,7 +2358,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Volume of cubes, cylinders, spheres and cones",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/volume-calculator"
   },
   {
@@ -2368,7 +2368,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Missing side of a right triangle",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/pythagoras-calculator"
   },
   {
@@ -2388,7 +2388,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Daily calories to maintain, lose or gain weight",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/bmr-and-calorie-calculator"
   },
   {
@@ -2398,7 +2398,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Body fat percentage by the US Navy method",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/body-fat-calculator"
   },
   {
@@ -2488,7 +2488,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Hours of sleep owed over a week",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/sleep-debt-calculator"
   },
   {
@@ -2538,7 +2538,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Steps to kilometres and calories",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/steps-to-distance-converter"
   },
   {
@@ -2548,7 +2548,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Health risk from waist and hip measurement",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/waist-to-hip-ratio"
   },
   {
@@ -2668,7 +2668,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Daily protein need for your goal",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/protein-intake-calculator"
   },
   {
@@ -2798,7 +2798,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "12-month cash in and out projection",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/cash-flow-forecast"
   },
   {
@@ -2828,7 +2828,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Selling price from cost, margin and tax",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/pricing-calculator"
   },
   {
@@ -2848,7 +2848,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Gross, deductions and net for a team",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/payroll-calculator"
   },
   {
@@ -2858,7 +2858,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Tiered commission on sales",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/sales-commission-calculator"
   },
   {
@@ -2878,7 +2878,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "One-time and monthly startup costs",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/startup-cost-calculator"
   },
   {
@@ -2888,7 +2888,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "CLV from revenue, margin and churn",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/customer-lifetime-value"
   },
   {
@@ -2898,7 +2898,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Monthly churn and retention",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/churn-rate-calculator"
   },
   {
@@ -2908,7 +2908,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Visitors to sales conversion",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/conversion-rate-calculator"
   },
   {
@@ -2918,7 +2918,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Return on ad spend and cost per acquisition",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/ad-spend-roi-roas"
   },
   {
@@ -3128,7 +3128,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Gross margin by product",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/gross-margin-calculator"
   },
   {
@@ -3138,7 +3138,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Revenue, cost and margin per unit",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/unit-economics-calculator"
   },
   {
@@ -3148,7 +3148,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Current ratio and working capital",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/working-capital-calculator"
   },
   {
@@ -3158,7 +3158,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Schedule for business loans",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/loan-amortization-for-business"
   },
   {
@@ -3168,7 +3168,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Estimate project price from tasks and rate",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/freelance-project-estimator"
   },
   {
@@ -3288,7 +3288,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "km/l, l/100km and mpg",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/fuel-economy-converter"
   },
   {
@@ -3298,7 +3298,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Cups, spoons and grams by ingredient",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/cooking-measurement-converter"
   },
   {
@@ -3308,7 +3308,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "US, UK, EU and PK shoe sizes",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/shoe-size-converter"
   },
   {
@@ -3338,7 +3338,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Hz, kHz, MHz and GHz",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/frequency-converter"
   },
   {
@@ -3358,7 +3358,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Bricks, cement and sand for a wall",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/construction-material-estimator"
   },
   {
@@ -3388,7 +3388,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Concrete volume and bags",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/concrete-calculator"
   },
   {
@@ -3398,7 +3398,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "AC tonnage by room size",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/air-conditioner-size-calculator"
   },
   {
@@ -3408,7 +3408,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Panels and battery for daily load",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/solar-panel-calculator"
   },
   {
@@ -3418,7 +3418,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Battery backup time for a load",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/ups-backup-calculator"
   },
   {
@@ -3428,7 +3428,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Cable size for current and length",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/wire-size-calculator"
   },
   {
@@ -3438,7 +3438,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Voltage, current, resistance and power",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/ohm-s-law-calculator"
   },
   {
@@ -3448,7 +3448,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Resistance value from bands",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/resistor-color-code"
   },
   {
@@ -3458,7 +3458,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Running cost per appliance",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/electricity-cost-of-appliance"
   },
   {
@@ -3468,7 +3468,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Capacity of round and rectangular tanks",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/water-tank-capacity"
   },
   {
@@ -3478,7 +3478,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Increase or decrease between values",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/percentage-change-calculator"
   },
   {
@@ -6308,7 +6308,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Compare two files side by side",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/diff-tool"
   },
   {
@@ -6318,7 +6318,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Generate IDs and secrets",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/uuid-and-token-generator"
   },
   {
@@ -6328,7 +6328,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Epoch to date and back",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/timestamp-converter"
   },
   {
@@ -6698,7 +6698,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Offline address book",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/contacts-book"
   },
   {
@@ -6708,7 +6708,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Personal expenses with reports",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/expense-tracker-desktop"
   },
   {
@@ -6728,7 +6728,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Stock and sales for a small shop",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/inventory-manager-shop"
   },
   {
@@ -6738,7 +6738,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Daily attendance for a class or team",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/attendance-register"
   },
   {
@@ -6748,7 +6748,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Books issued and returned",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/library-manager"
   },
   {
@@ -6758,7 +6758,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Members, fees and expiry",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/gym-member-manager"
   },
   {
@@ -6768,7 +6768,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Patient appointments for a small clinic",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/clinic-appointment-book"
   },
   {
@@ -6778,7 +6778,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "School fee receipts and dues",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/fee-collection-register"
   },
   {
@@ -6788,7 +6788,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Tenants, rent and receipts",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/rent-collection-manager"
   },
   {
@@ -6838,7 +6838,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Strong passwords offline",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/password-generator-desktop"
   },
   {
@@ -6848,7 +6848,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Encrypt files with a password",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/file-encryptor"
   },
   {
@@ -6858,7 +6858,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Encrypt text snippets",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/text-encryptor-desktop"
   },
   {
@@ -6908,7 +6908,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Check downloaded files against hashes",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/hash-verifier-for-downloads"
   },
   {
@@ -6958,7 +6958,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Offline authenticator codes",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/2fa-code-generator-totp"
   },
   {
@@ -7038,7 +7038,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Find card numbers and IDs in files",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/sensitive-data-finder"
   },
   {
@@ -7058,7 +7058,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Secure keys and tokens",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/random-key-generator"
   },
   {
@@ -7118,7 +7118,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Quotes saved as PDF",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/quotation-generator-desktop"
   },
   {
@@ -8328,7 +8328,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Laps with export",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/stopwatch-and-lap-timer"
   },
   {
@@ -8458,7 +8458,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Motivational quote each day",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/daily-quote-widget"
   },
   {
@@ -9088,7 +9088,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Alphabet with sounds",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/kids-abc"
   },
   {
@@ -9108,7 +9108,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Hear and spell words",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/spelling-bee"
   },
   {
@@ -9148,7 +9148,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Letters with sounds",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/learn-arabic-letters"
   },
   {
@@ -9158,7 +9158,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Daily science fact",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/science-facts"
   },
   {
@@ -9218,7 +9218,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Focus timer for students",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/study-pomodoro"
   },
   {
@@ -9578,7 +9578,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Rituals and checklist offline",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/hajj-and-umrah-guide"
   },
   {
@@ -9758,7 +9758,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Save favourite quotes",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/quotes-collection"
   },
   {
@@ -9778,7 +9778,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Positive reminders",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/daily-affirmations"
   },
   {
@@ -9808,7 +9808,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Daily kind act ideas",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/kindness-challenge"
   },
   {

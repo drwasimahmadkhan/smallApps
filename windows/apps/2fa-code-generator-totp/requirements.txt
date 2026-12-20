@@ -1,0 +1,4 @@
+Pillow==13.0.0
+opencv-python-headless==5.1.0.95
+numpy==2.5.3
+cryptography==50.0.1

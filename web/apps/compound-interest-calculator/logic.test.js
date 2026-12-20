@@ -39,4 +39,12 @@ test('rejects bad, negative and empty input with a friendly message', () => {
   assert.throws(() => app.spec.compute({ ...ok, rate: '-5' }), /at least 0/);
   assert.throws(() => app.spec.compute({ ...ok, years: '0.01' }), /one month/);
   assert.throws(() => app.spec.compute({ ...ok, principal: '0' }), /starting amount or a monthly deposit/);
+  assert.throws(() => app.spec.compute({ ...ok, freq: 'toString' }), /valid compounding frequency/);
+  assert.throws(() => app.spec.compute({ ...ok, principal: '1e300' }), /at most/);
+  assert.throws(() => app.spec.compute({ ...ok, deposit: 'some' }), /valid number for Monthly deposit/);
+});
+test('a blank deposit means none: 1,000 at 5% yearly for 1 year = 1,050', () => {
+  const r = app.spec.compute({ principal: '1000', deposit: '', rate: '5', years: '1', freq: '1' });
+  assert.equal(r.items[0].value, '1,050.00');
+  assert.equal(r.items[2].value, '50.00');
 });

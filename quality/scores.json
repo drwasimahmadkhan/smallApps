@@ -1,6 +1,6 @@
 {
  "pass_mark": 70,
- "average": 93.7,
+ "average": 93.8,
  "apps": [
   {
    "key": "web/loan-emi-calculator",
@@ -38,7 +38,7 @@
    "key": "web/compound-interest-calculator",
    "name": "Compound Interest Calculator",
    "platform": "web",
-   "score": 95,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -52,18 +52,18 @@
     "useful": 9,
     "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 8,
-    "asserts": 13,
-    "errors": 4,
+    "tests": 9,
+    "asserts": 18,
+    "errors": 7,
     "validate": 7,
     "inputs": 5,
     "outputs": 7,
     "readme": 650
    },
-   "note": "Checked 1,000 at 12% monthly for 1 year = 1,126.83, 10,000 at 8% quarterly for 5 years = 14,859.47, 100/month at 1%/month for 12 months = 1,268.25 (ordinary annuity), and defaults 2,319,153.94. Added effective annual rate and deposit-timing note.",
+   "note": "Re-audit: checked 1,000 at 10% yearly for 2 years = 1,210; 10,000 at 8% quarterly for 5 years = 1.02^20 x 10,000 = 14,859.47; 100/month at 12% for a year = 1,268.25 (ordinary annuity); defaults 100,000 x 1.008333^120 = 270,704 plus 10,000 x 204.84 = 2,048,450, total 2,319,153.94. Limit: non-monthly compounding with monthly deposits uses the equivalent monthly rate (now stated in the note).",
    "problems": []
   },
   {
@@ -192,6 +192,38 @@
     "readme": 677
    },
    "note": "Checked defaults by hand: 200,000 cash + 2 tola (23.3276 g) gold at 30,000/g = 899,828, silver nisab 612.36 g x 350 = 214,326, zakat 2.5% = 22,495.70. Nisab weights 87.48 g / 612.36 g and tola 11.6638 g are the usual figures.",
+   "problems": []
+  },
+  {
+   "key": "web/income-tax-estimator-pakistan",
+   "name": "Income Tax Estimator (Pakistan)",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 24,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 8,
+    "outputs": 9,
+    "readme": 744
+   },
+   "note": "Checked Rs 150,000 a month = 1.8m a year: 6,000 + 11% of 600,000 = 72,000 a year, 6,000 a month, 4.00% effective; the fixed amounts 6,000 / 116,000 / 346,000 / 616,000 at 1.2m / 2.2m / 3.2m / 4.1m match the Finance Act 2025 salaried table; 12m a year = 616,000 + 35% of 7.9m = 3,381,000 plus 9% surcharge 304,290. Honest limits: slabs and surcharge are editable labelled examples for tax year 2026, not a promise of current law; tax credits and non-salaried rules are not covered.",
    "problems": []
   },
   {
@@ -326,7 +358,7 @@
    "key": "web/credit-card-payoff-calculator",
    "name": "Credit Card Payoff Calculator",
    "platform": "web",
-   "score": 95,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -340,18 +372,18 @@
     "useful": 9,
     "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 16,
-    "errors": 3,
+    "tests": 7,
+    "asserts": 22,
+    "errors": 5,
     "validate": 4,
     "inputs": 4,
     "outputs": 11,
     "readme": 703
    },
-   "note": "Checked 150,000 at 36% APR paying 10,000: 21 months, interest 52,279.33, last payment 2,279.33 (simulated by hand), and payment to clear in 12 months 15,069.31 by the annuity formula.",
+   "note": "Re-audit: 150,000 at 36% APR (3% a month) paying 10,000: n = -ln(1 - 0.03 x 150,000/10,000)/ln(1.03) = 20.2, so 21 months, last payment 2,279.33, interest 52,279.33; payment to clear in 12 months = annuity 15,069.31; in 1 month = 150,000 x 1.03 = 154,500.",
    "problems": []
   },
   {
@@ -454,7 +486,7 @@
    "key": "web/car-loan-calculator",
    "name": "Car Loan Calculator",
    "platform": "web",
-   "score": 95,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -468,18 +500,18 @@
     "useful": 9,
     "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
     "tests": 6,
-    "asserts": 16,
-    "errors": 5,
-    "validate": 7,
+    "asserts": 21,
+    "errors": 8,
+    "validate": 8,
     "inputs": 8,
     "outputs": 6,
     "readme": 709
    },
-   "note": "Checked 6,500,000 with 30% down: loan 4,550,000, 16% for 60 months EMI 110,647.16, interest 2,088,829.59 by the annuity formula; insurance and fee totals by hand.",
+   "note": "Re-audit. Checked 6,500,000 with 30% down: loan 4,550,000 at 16% for 60 months, EMI 110,647.16, interest 2,088,829.59 = 60 x 110,647.16 - 4,550,000; with 120,000 a year insurance 120,647.16 a month; 1,500,000 with 20% down at 0% for 1 year = 100,000 a month and no interest.",
    "problems": []
   },
   {
@@ -614,7 +646,7 @@
    "key": "web/discount-calculator",
    "name": "Discount Calculator",
    "platform": "web",
-   "score": 93,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -625,21 +657,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 8,
+    "useful": 9,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 12,
-    "errors": 3,
-    "validate": 4,
+    "tests": 7,
+    "asserts": 19,
+    "errors": 6,
+    "validate": 5,
     "inputs": 4,
-    "outputs": 4,
+    "outputs": 7,
     "readme": 650
    },
-   "note": "Checked 5,000 less 20% then 10% = 3,600 (28% combined, not 30%); with 200 coupon and 17% tax = 3,978. Added flat coupon and sales tax inputs.",
+   "note": "Re-audit. Checked 5,000 less 20% then 10% = 3,600 (28% combined, not 30%); less a 200 coupon = 3,400; plus 17% tax = 3,978; 100 with '20 10' = 72; a coupon bigger than the price gives 0, not a negative price. Re-checked on a later pass: '20%, 10%' and '20 % 10' both read as two discounts; '-10' is refused.",
    "problems": []
   },
   {
@@ -1655,15 +1687,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 13,
-    "errors": 3,
-    "validate": 3,
+    "tests": 8,
+    "asserts": 22,
+    "errors": 7,
+    "validate": 6,
     "inputs": 4,
     "outputs": 5,
     "readme": 696
    },
-   "note": "Checked quoted commas, escaped quotes and line breaks inside fields, delimiter detection, type detection (007 and 20-digit ids stay text). Now warns when rows have more cells than the header instead of dropping them silently.",
+   "note": "Re-audit: checked 'name,age,ok / \"Khan, Sara\",29,true / Ali,007,' -> Khan, Sara with age 29 and ok true; 007 stays text; 20-digit ids stay text; doubled quotes and line breaks inside quotes per RFC 4180.",
    "problems": []
   },
   {
@@ -1975,15 +2007,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 7,
-    "asserts": 15,
-    "errors": 3,
+    "tests": 8,
+    "asserts": 22,
+    "errors": 7,
     "validate": 5,
     "inputs": 3,
     "outputs": 7,
     "readme": 670
    },
-   "note": "Checked hsl(120,100%,50%) = #00ff00, rgba(0,0,0,.5) = #00000080, CMYK of #3554d1 = 75/60/0/18 by hand, 50% tint/shade of red = #ff8080/#800000. Added CMYK and a tints/shades table.",
+   "note": "Re-audit. Checked hsl(120,100%,50%) = #00ff00, hsl(-120,100%,50%) = #0000ff, rgba(0,0,0,.5) = #00000080, CMYK of #3554d1: k = 1 - 209/255 = 18%, c = (1 - 53/255 - .18) / .82 = 75%; 50% tint and shade of red = #ff8080 and #800000.",
    "problems": []
   },
   {
@@ -2263,15 +2295,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 15,
-    "errors": 3,
-    "validate": 3,
+    "tests": 6,
+    "asserts": 24,
+    "errors": 5,
+    "validate": 5,
     "inputs": 3,
     "outputs": 7,
     "readme": 650
    },
-   "note": "Checked 755 <-> rwxr-xr-x, 4755 = rwsr-xr-x, 1777 = rwxrwxrwt, 2640 = rw-r-S---, drwxrwsr-x = 2775, 754 = u=rwx,g=rx,o=r. Added folder wording and the u=/g=/o= form.",
+   "note": "Re-audit. Checked 755 <-> rwxr-xr-x, 4755 = rwsr-xr-x = u=rwxs,g=rx,o=rx, 1777 = rwxrwxrwt = u=rwx,g=rwx,o=rwxt, 2640 = rw-r-S---, drwxrwsr-x = 2775, -rw-r--r-- = 644; command for 'my file' is chmod 666 'my file'.",
    "problems": []
   },
   {
@@ -3319,15 +3351,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 16,
+    "tests": 9,
+    "asserts": 24,
     "errors": 1,
     "validate": 2,
     "inputs": 3,
     "outputs": 6,
     "readme": 629
    },
-   "note": "Checked 'the lord of the rings' -> 'The Lord of the Rings', last word capitalised ('What Is It For'), code cases (camel/snake/kebab/constant/pascal), toggle. Acronyms like NASA/PDF are now kept.",
+   "note": "Re-audit. Checked 'the lord of the rings' -> 'The Lord of the Rings', 'THE LORD OF THE RINGS' with keep acronyms on -> 'The Lord of the Rings', 'a NASA and PDF guide' -> 'A NASA and PDF Guide', sentence case \"i think i'm right, i.e., it works\" -> \"I think I'm right, i.e., it works\". Limit: a run of 3 or more capital words is treated as shouting, so three acronyms in a row are lower-cased; 'e.g. word' still starts a new sentence.",
    "problems": []
   },
   {
@@ -4646,7 +4678,7 @@
    "key": "web/date-difference-calculator",
    "name": "Date Difference Calculator",
    "platform": "web",
-   "score": 97,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -4658,20 +4690,20 @@
    },
    "review": {
     "useful": 9,
-    "complete": 9,
-    "correct": 10,
+    "complete": 8,
+    "correct": 9,
     "edges": 9
    },
    "measured": {
-    "tests": 7,
-    "asserts": 14,
+    "tests": 9,
+    "asserts": 19,
     "errors": 2,
     "validate": 3,
     "inputs": 3,
     "outputs": 7,
     "readme": 668
    },
-   "note": "Checked 2024-01-01 to 2025-01-01 = 366 days; 2026-01-01 to 2026-12-25 = 358 days = 11 months 24 days, 256 weekdays (51 weeks x 5 + one Thursday); Jan 31 -> Mar 1 = 1 month 1 day; end-date-inclusive and swap.",
+   "note": "Re-audit. Checked 2024-01-01 to 2025-01-01 = 366 days, 1 year; 2026-01-31 to 2026-03-01 = 1 month 1 day; 2026-01-01 to 2026-12-25 = 358 days = 51 weeks 1 day, 256 weekdays (51 \u00d7 5 + Thursday 24 Dec); swapped dates are put in order with a note. Re-checked on a later pass: weekend count uses whole weeks (2 each) plus the leftover days, so long spans stay fast. Month-end convention checked: 2024-02-29 to 2025-02-28 = 1 year (365 days), to 2025-03-01 = 1 year 1 day; 2024-01-31 to 2024-02-29 = 1 month. Limit: a month counted from the 31st to a shorter month's last day is a whole month, the usual convention.",
    "problems": []
   },
   {
@@ -5155,6 +5187,70 @@
    "problems": []
   },
   {
+   "key": "web/multiplication-table-generator",
+   "name": "Multiplication Table Generator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 29,
+    "errors": 9,
+    "validate": 13,
+    "inputs": 4,
+    "outputs": 6,
+    "readme": 803
+   },
+   "note": "Checked table of 7 from 1 to 10 (7 ... 70, lined up on =), 2-4 and 9 up to 12 (12 \u00d7 9 = 108), decimals exact (0.1 \u00d7 3 = 0.3, 2.125 \u00d7 8 = 17), 125,000 \u00d7 20 = 2,500,000 and -3 \u00d7 2 = -6. Practice-sheet mode leaves blanks.",
+   "problems": []
+  },
+  {
+   "key": "web/math-practice-generator",
+   "name": "Math Practice Generator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 19,
+    "errors": 7,
+    "validate": 7,
+    "inputs": 6,
+    "outputs": 6,
+    "readme": 852
+   },
+   "note": "Every answer is re-checked in the test by redoing the sum from the question text (all four operations and the mix, 50 questions each); 3 + 3 = 6 with smallest = largest = 3; subtraction never negative unless allowed; division always whole with a non-zero divisor; the same worksheet number gives the same sheet. Limit: in division the number being divided can be larger than the 'largest number' (the note says so).",
+   "problems": []
+  },
+  {
    "key": "web/quadratic-equation-solver",
    "name": "Quadratic Equation Solver",
    "platform": "web",
@@ -5475,6 +5571,38 @@
    "problems": []
   },
   {
+   "key": "web/scientific-notation-converter",
+   "name": "Scientific Notation Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 40,
+    "errors": 10,
+    "validate": 12,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 772
+   },
+   "note": "Checked 0.000045 = 4.5 \u00d7 10\u207b\u2075 (E: 4.5e-5, engineering 45 \u00d7 10\u207b\u2076, 2 s.f.), 6.022 \u00d7 10^23 written out in full, 9.996 to 3 s.f. = 1.00 \u00d7 10\u00b9 (carry), 1200 = 1.2 \u00d7 10\u00b3 with trailing zeros as placeholders and 1200. = 1.200 \u00d7 10\u00b3. Works on the digits as text, so no floating-point noise. Limits: powers of ten from -1000 to 1000; standard form is not written out beyond 100 zeros.",
+   "problems": []
+  },
+  {
    "key": "web/percentage-calculator",
    "name": "Percentage Calculator",
    "platform": "web",
@@ -5571,6 +5699,198 @@
    "problems": []
   },
   {
+   "key": "web/grade-curve-calculator",
+   "name": "Grade Curve Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 25,
+    "errors": 7,
+    "validate": 13,
+    "inputs": 6,
+    "outputs": 11,
+    "readme": 813
+   },
+   "note": "Checked by hand: marks 45, 62, 38, 71, 55 average 54.2; +5.8 each to reach 60, rounded to 51, 68, 44, 77, 61 = average 60.2; pass count 3 before, 4 after. Scale factor 60/54.2 = 1.107; close-the-gap factor 40/45.8. Capping at full marks is solved exactly (90 and 50 to 85 needs +20, not +17.5). Limits: a 'Name, 45, 50' line takes the last number as the mark; at most 1,000 students.",
+   "problems": []
+  },
+  {
+   "key": "web/attendance-percentage-calculator",
+   "name": "Attendance Percentage Calculator",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 23,
+    "errors": 7,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 12,
+    "readme": 800
+   },
+   "note": "Checked 26 of 40 = 65%; to reach 75% needs 16 in a row (42/56 = 75%); 75.5% needs 18 (43/57 = 75.44% is short). 36 of 40 can miss 8 (36/48 = 75%), not 9. With 20 classes left, 75% of 60 = 45 so attend 19. All comparisons in hundredths of a percent, so no rounding errors at the boundary. 100% after a missed class is reported as impossible.",
+   "problems": []
+  },
+  {
+   "key": "web/hijri-date-converter",
+   "name": "Hijri Date Converter",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 23,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 6,
+    "outputs": 11,
+    "readme": 747
+   },
+   "note": "Checked the epoch 1 Muharram 1 AH = JDN 1948440 = Friday 19 July 622 (Gregorian), 2000-01-01 = 24 Ramadan 1420, 1 Muharram 1446 = Monday 8 July 2024, 1 Ramadan 1447 = Wednesday 18 February 2026, and compared every third day from 1900 to 2099 with ICU's islamic-civil calendar: no differences. Honest limit: this is the tabular (civil) calendar; real month starts in Pakistan (Ruet-e-Hilal) or Saudi Arabia (Umm al-Qura) can differ by a day or two, which the note says and the \u00b12 day adjustment covers.",
+   "problems": []
+  },
+  {
+   "key": "web/geometry-calculator",
+   "name": "Geometry Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 16,
+    "errors": 8,
+    "validate": 8,
+    "inputs": 7,
+    "outputs": 15,
+    "readme": 744
+   },
+   "note": "Checked rectangle 12 \u00d7 8 ft = 96 ft\u00b2, perimeter 40, diagonal \u221a208 = 14.4222, 8.9187 m\u00b2; 3-4-5 triangle by Heron = 6 with a 90.00\u00b0 angle; circle r 7 = 153.938 / 43.982; trapezium 10/6/h3 = 24 with legs \u221a13; regular hexagon side 2 = 6\u221a3. Honest limits: the trapezium assumes equal legs and says so; ellipse perimeter uses Ramanujan's approximation and says so.",
+   "problems": []
+  },
+  {
+   "key": "web/volume-calculator",
+   "name": "Volume Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 19,
+    "errors": 6,
+    "validate": 5,
+    "inputs": 6,
+    "outputs": 12,
+    "readme": 720
+   },
+   "note": "Checked a water tank: cylinder r 0.5 m, h 1.2 m = 0.3\u03c0 = 0.9425 m\u00b3 = 942.48 L = 207.32 imperial or 248.98 US gallons, surface 1.7\u03c0 = 5.3407 m\u00b2; diameter 1 m gives the same; cone r 3 h 4 = 12\u03c0, slant 5; 1 ft cube = 28.32 L. Limits: capacity is of the measured inside size; no tilted or partly filled tanks.",
+   "problems": []
+  },
+  {
+   "key": "web/pythagoras-calculator",
+   "name": "Pythagoras Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 31,
+    "errors": 6,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 14,
+    "readme": 721
+   },
+   "note": "Checked 3, 4 -> 5 with angles 36.87\u00b0 and 53.13\u00b0, area 6, height to hypotenuse 2.4; 5 and 13 -> 12 with working 169 \u2212 25 = 144; 8, 17 -> 15; 1, 1 -> \u221a2 = 1.4142. Missing leg uses (c \u2212 a)(c + a) so tiny differences stay accurate. Three sides: 6-8-10 right, 6-8-11 obtuse, 1-2-5 not a triangle. Re-checked on a later pass: 20, 21 -> 29 (400 + 441 = 841) and 99 with hypotenuse 4901 -> 4900 (4802 \u00d7 5000 = 4900\u00b2).",
+   "problems": []
+  },
+  {
    "key": "web/bmi-calculator",
    "name": "BMI Calculator",
    "platform": "web",
@@ -5600,6 +5920,70 @@
     "readme": 638
    },
    "note": "Re-audit. 72 kg at 1.72 m = 72/2.9584 = 24.3, Overweight on the Asian cut-off (23), healthy range 54.7-68.0 kg; 5 ft 9 in and 154 lb = 69.853 kg / 1.7526^2 = 22.7. Limit: adults only (now stated); BMI ignores muscle and build.",
+   "problems": []
+  },
+  {
+   "key": "web/bmr-and-calorie-calculator",
+   "name": "BMR & Calorie Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 8,
+    "validate": 9,
+    "inputs": 6,
+    "outputs": 14,
+    "readme": 805
+   },
+   "note": "Checked Mifflin-St Jeor for a man 30, 70 kg, 175 cm: 700 + 1093.75 \u2212 150 + 5 = 1,648.75; \u00d7 1.55 = 2,556 kcal; minus 3,850/7 = 550 for 0.5 kg a week = 2,006. Woman 25, 60 kg, 165 cm: 1,345.25 \u00d7 1.2 = 1,614; losing 1 kg a week (514 kcal) is flagged below 1,200. Katch-McArdle at 20% fat: 370 + 21.6 \u00d7 56 = 1,579.6. 5'9\" = 175.26 cm. Limits: adults 18+, estimates within about 10%, not for pregnancy (the note says so).",
+   "problems": []
+  },
+  {
+   "key": "web/body-fat-calculator",
+   "name": "Body Fat Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 7,
+    "outputs": 8,
+    "readme": 702
+   },
+   "note": "Checked the US Navy formula for a man 178/38/86 cm: log10 48 = 1.681241, log10 178 = 2.250420, 495 / 1.059495 \u2212 450 = 17.2% (Fitness on the ACE chart), and a woman 165/34/76/100 cm = 29.4% (Average), fat mass 18.2 kg of 62 kg. ACE band edges (men 6, 14, 18, 25; women 14, 21, 25, 32) checked. Limits: tape method is about \u00b13-4 points; inches are converted to cm and the metric formula used (the note says the inch formula differs by about 0.1 point).",
    "problems": []
   },
   {
@@ -5795,6 +6179,198 @@
    "problems": []
   },
   {
+   "key": "web/sleep-debt-calculator",
+   "name": "Sleep Debt Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 8,
+    "validate": 9,
+    "inputs": 5,
+    "outputs": 10,
+    "readme": 748
+   },
+   "note": "Checked a week of 6, 6.5, 7, 5:30, 7, 9 and 8.5 hours against an 8-hour need: 49.5 h of 56 h = 6 h 30 min of debt, average 7 h 04 min, 5 of 7 nights short; running debt 2, 3.5, 4.5, 7, 8, 7, 6.5 h; catching up over 7 days = 390/7 = 56 min extra a night, over 2 days = 3 h 15 min (flagged as more than 2 hours). Honest limits: longer nights later in the week are netted against short ones, and the note says recovery is not exact.",
+   "problems": []
+  },
+  {
+   "key": "web/steps-to-distance-converter",
+   "name": "Steps to Distance Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 9,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 12,
+    "readme": 810
+   },
+   "note": "Checked 10,000 steps at 170 cm: step 0.414 \u00d7 170 = 70.38 cm, 7.038 km = 4.37 miles, 1,421 steps per km; at 4.8 km/h 1.466 h = 1 h 28 min; 3.5 MET \u00d7 70 kg \u00d7 1.46625 h = 359 kcal (257 above rest). A measured 75 cm step: 8,000 steps = 6 km, brisk 5.6 km/h = 1 h 4 min, 4.3 \u00d7 80 \u00d7 1.0714 = 369 kcal. MET values from the Compendium of Physical Activities. Honest limits: for walking only (running needs different step length and METs, so it is not offered); the 0.414 \u00d7 height step is an average estimate, so a measured step length can be typed in.",
+   "problems": []
+  },
+  {
+   "key": "web/waist-to-hip-ratio",
+   "name": "Waist-to-Hip Ratio",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 28,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 6,
+    "outputs": 12,
+    "readme": 731
+   },
+   "note": "Checked a man 94/100 cm: ratio 0.94 \u2265 WHO 0.90 = substantially increased risk; waist 94 \u2265 South Asian 90 cm = increased risk; waist-to-height 94/172 = 0.55; waist under 90 cm brings the ratio under 0.90. Woman 78/100 = 0.78, low risk. Inches 37/39.4 give the same. Limits: screening signs for adults only, not a diagnosis; the apple/pear label simply follows the WHO cut-off.",
+   "problems": []
+  },
+  {
+   "key": "web/protein-intake-calculator",
+   "name": "Protein Intake Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 7,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 16,
+    "readme": 855
+   },
+   "note": "Checked 70 kg building muscle: 1.6 to 2.2 g/kg = 112 to 154 g, target the middle 133 g, 44 g a meal over 3 meals, 532 kcal; 60 kg sedentary: 0.8 to 1.0 g/kg = 48 to 60 g, target 54 g; 110 kg with an 80 kg goal weight, losing fat: 128 to 192 g, 160 g, 32% of 2,000 kcal; pregnancy 1.1 g/kg (RDA), breastfeeding 1.3 g/kg (RDA). Honest limits: ranges are common guidance (RDA, sports-nutrition reviews), not a prescription; food protein values are rounded USDA figures; not for kidney disease (the note says so).",
+   "problems": []
+  },
+  {
+   "key": "web/cash-flow-forecast",
+   "name": "Cash Flow Forecast",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 6,
+    "validate": 8,
+    "inputs": 9,
+    "outputs": 9,
+    "readme": 729
+   },
+   "note": "Checked opening 100,000 with sales 300,000 a month, rent 50,000, salaries 200,000, advance tax 60,000 every 3 months from month 3 and 150,000 equipment in month 2: Jan closes 150,000, Feb 50,000, Mar 40,000 (the lowest), year end 310,000 on 3,600,000 in and 3,390,000 out; starting with 0 in Nov 2027 runs out in Dec 2027 by 50,000; 10% growth gives 100,000 then 121,000 two months on.",
+   "problems": []
+  },
+  {
+   "key": "web/pricing-calculator",
+   "name": "Pricing Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 7,
+    "outputs": 10,
+    "readme": 699
+   },
+   "note": "Checked cost 800 + 200 extra at a 25% margin: 1,000 / 0.75 = 1,333.33, +18% GST = 1,573.33, rounded up to 1,580; 1,580 / 1.18 = 1,338.98 before tax, profit 338.98 = 25.32% kept. 10% fee: 1,000 / (1 - 0.25 - 0.10) = 1,538.46. 25% markup = 1,250. Limits: one item at a time; GST rate is an editable example.",
+   "problems": []
+  },
+  {
    "key": "web/markup-calculator",
    "name": "Markup Calculator",
    "platform": "web",
@@ -5824,6 +6400,390 @@
     "readme": 625
    },
    "note": "Re-audit. Rechecked 800 at 25% markup = 1,000 = 20% margin, 600 at 40% margin = 1,000 (66.67% markup) and 1,500 at 30% markup = 1,950 with margin 450 / 1,950 = 23.08%. Simple conversion; no tax or discount stacking.",
+   "problems": []
+  },
+  {
+   "key": "web/payroll-calculator",
+   "name": "Payroll Calculator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 19,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 12,
+    "outputs": 10,
+    "readme": 712
+   },
+   "note": "Checked Ali: 50,000 + 20,000 = 70,000 gross, 10% PF 5,000 + EOBI 370 + tax 1,000 = 6,370 off, net 63,630, employer cost 70,000 + 5,000 + 1,850 = 76,850; Sara with 10 h overtime at 600 = 116,000 gross, net 99,130; team net 162,760. Limits: income tax per person is typed in (not worked out here); EOBI amounts are labelled examples to check against the current minimum wage.",
+   "problems": []
+  },
+  {
+   "key": "web/sales-commission-calculator",
+   "name": "Sales Commission Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 5,
+    "validate": 8,
+    "inputs": 8,
+    "outputs": 8,
+    "readme": 737
+   },
+   "note": "Checked marginal tiers 0-500k 2%, 500k-1m 4%, 1m+ 6%: 1.2m = 10,000 + 20,000 + 12,000 = 42,000 (3.50%); 450,000 = 9,000; team 51,000 on 1,650,000 = 3.09%. Whole-amount method: 1.2m x 6% = 72,000, exactly 500,000 reaches the 4% tier, 499,999 stays at 2%. Tiers not starting at 0 earn nothing below the first tier.",
+   "problems": []
+  },
+  {
+   "key": "web/startup-cost-calculator",
+   "name": "Startup Cost Calculator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 21,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 7,
+    "outputs": 10,
+    "readme": 699
+   },
+   "note": "Checked 500,000 + 200,000 one-time + (80,000 + 120,000) x 6 months = 1,900,000, +10% = 2,090,000; with 1,500,000 available the gap is 590,000 and (1,500,000 - 700,000) / 200,000 = 4.0 months covered. Limits: months covered ignore the contingency and any sales coming in (said in the note).",
+   "problems": []
+  },
+  {
+   "key": "web/customer-lifetime-value",
+   "name": "Customer Lifetime Value",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 5,
+    "outputs": 10,
+    "readme": 691
+   },
+   "note": "Checked 2,000 a month x 60% = 1,200 profit, 5% churn = 20 months, CLV 24,000; CAC 6,000 gives 4.00 : 1 and a 5-month payback; first year 0.95^12 = 54.0% still active, 1,200 x (1 - 0.54036) / 0.05 = 11,031.36 earned. Yearly: 50,000 x 40% / 25% = 80,000 over 4 years. Limits: constant churn, no discounting (said in the note).",
+   "problems": []
+  },
+  {
+   "key": "web/churn-rate-calculator",
+   "name": "Churn Rate Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 6,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 723
+   },
+   "note": "Checked 1,000 start + 150 new - 1,050 end = 100 lost, churn 10%, retention (1,050 - 150) / 1,000 = 90%, yearly 1 - 0.9^12 = 71.76%, lifetime 10 months; quarter with 27% churn = 1 - 0.73^(1/3) = 9.96% a month; projection 1,050 x 0.9 + 150 = 1,095 levelling off at 150 / 0.1 = 1,500.",
+   "problems": []
+  },
+  {
+   "key": "web/conversion-rate-calculator",
+   "name": "Conversion Rate Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 22,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 7,
+    "outputs": 10,
+    "readme": 725
+   },
+   "note": "Checked 250 sales from 10,000 visitors = 2.50%, 40 visitors per sale, AOV 1,000,000 / 250 = 4,000, 100 per visitor; at 3% = 300 sales (50 more), 1,200,000 revenue; funnel cart 12%, checkout 400 / 1,200 = 33.33%, sales 250 / 400 = 62.5%, weakest step visitors to cart. Limit: assumes one order per visitor at most (sales above visitors are refused).",
+   "problems": []
+  },
+  {
+   "key": "web/ad-spend-roi-roas",
+   "name": "Ad Spend ROI (ROAS)",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 7,
+    "outputs": 10,
+    "readme": 692
+   },
+   "note": "Checked Facebook 200,000 / 50,000 = 4x, CPA 1,250, profit 40% x 200,000 - 50,000 = 30,000, ROI 60%; totals 260,000 / 80,000 = 3.25x, CPA 80,000 / 55 = 1,454.55, profit 24,000; break-even ROAS 100 / 40 = 2.5x so Google at 2x loses 6,000; 30,000 fees give 2.36x and a 6,000 loss.",
+   "problems": []
+  },
+  {
+   "key": "web/gross-margin-calculator",
+   "name": "Gross Margin Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 7,
+    "outputs": 10,
+    "readme": 696
+   },
+   "note": "Checked tea 100 x 500 = 50,000 revenue, 30,000 cost, 40%; range revenue 100,000, COGS 73,000, margin 27% (not the 23.3% simple average), tea's share of profit 20,000 / 27,000 = 74.1%; rice sold at 300 with cost 320 = -6.67% and flagged as a loss.",
+   "problems": []
+  },
+  {
+   "key": "web/unit-economics-calculator",
+   "name": "Unit Economics Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 7,
+    "outputs": 10,
+    "readme": 717
+   },
+   "note": "Checked price 1,000 with 400 + 50 + 150 + 2% fee = 620 variable, contribution 380 (38%), break-even 190,000 / 380 = 500 units (190,001 needs 501); at 800 units profit 800 x 380 - 190,000 = 114,000, full cost 620 + 237.50 = 857.50; at 300 units a 76,000 loss; price 500 never breaks even.",
+   "problems": []
+  },
+  {
+   "key": "web/working-capital-calculator",
+   "name": "Working Capital Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 20,
+    "errors": 4,
+    "validate": 2,
+    "inputs": 9,
+    "outputs": 9,
+    "readme": 731
+   },
+   "note": "Checked assets 200,000 + 300,000 + 500,000 = 1,000,000 against 500,000 liabilities: working capital 500,000, current 2.00, quick 1.00, cash 0.40; days 300,000 / 3,650,000 x 365 = 30, stock 500,000 / 2,920,000 x 365 = 62.5, payables 50, cash conversion cycle 42.5; payables 1,200,000 give a 300,000 shortfall and a 0.77 ratio.",
+   "problems": []
+  },
+  {
+   "key": "web/loan-amortization-for-business",
+   "name": "Loan Amortization for Business",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 28,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 7,
+    "outputs": 14,
+    "readme": 785
+   },
+   "note": "Checked 1,200,000 at 12% for 12 months: 1% a month, annuity 106,618.55, first row interest 12,000 and principal 94,618.55; quarterly 1,000,000 at 16% over 2 years: 4% a quarter, 148,527.83 with no grace, or 2 interest-only quarters of 40,000 then 190,761.90; dates clamp 31 Jan to 28 Feb. Limits: fixed rate only (KIBOR resets are not modelled, said in the note).",
+   "problems": []
+  },
+  {
+   "key": "web/freelance-project-estimator",
+   "name": "Freelance Project Estimator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 20,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 9,
+    "outputs": 10,
+    "readme": 752
+   },
+   "note": "Checked 33 to 47 hours at 3,000: high 141,000 + 15% buffer 21,150 + 5,000 expenses = 167,150, / 0.9 for a 10% platform fee = 185,722.22 (fee 18,572.22, 50% deposit 92,861.11); low 132,055.56; kept rate (167,150 - 5,000) / 47 = 3,450 an hour. Limit: the buffer is applied to labour only, not to expenses (the table shows it as its own line).",
    "problems": []
   },
   {
@@ -6054,7 +7014,7 @@
    "key": "web/data-size-converter",
    "name": "Data Size Converter",
    "platform": "web",
-   "score": 96,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -6066,20 +7026,20 @@
    },
    "review": {
     "useful": 8,
-    "complete": 9,
-    "correct": 10,
+    "complete": 8,
+    "correct": 9,
     "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 14,
-    "errors": 5,
+    "tests": 6,
+    "asserts": 20,
+    "errors": 6,
     "validate": 4,
-    "inputs": 8,
+    "inputs": 9,
     "outputs": 6,
     "readme": 633
    },
-   "note": "Checked 1 TB = 931.32257 GiB, 1 KiB = 1,024 B, 1 Gb = 125 MB; 1 TB at 100 Mbps = 80,000 s = 22 h 13 min 20 s.",
+   "note": "Re-audit. Checked 1 TB = 1e12 / 1024\u00b3 = 931.32257 GiB and 8e12 bits at 100 Mbps = 80,000 s = 22 h 13 min 20 s; 1 KiB = 1,024 B = 8,192 bits = 8.192 kb; 1 Gb = 125 MB; 1 Mb = 1,000 kb; 1 GiB = 1.0737418 GB; 700 MB at 8 Mbps = 11 min 40 s. No wrong results found. Limit: units stop at PB/PiB; no input cap, but anything that overflows is refused with a message.",
    "problems": []
   },
   {
@@ -6118,7 +7078,7 @@
    "key": "web/energy-converter",
    "name": "Energy Converter",
    "platform": "web",
-   "score": 95,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -6131,19 +7091,19 @@
    "review": {
     "useful": 8,
     "complete": 8,
-    "correct": 10,
+    "correct": 9,
     "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 11,
-    "errors": 4,
+    "tests": 6,
+    "asserts": 17,
+    "errors": 5,
     "validate": 3,
-    "inputs": 11,
+    "inputs": 12,
     "outputs": 6,
-    "readme": 609
+    "readme": 614
    },
-   "note": "Checked 1 kWh = 860.42065 kcal = 3,412.1416 BTU, 1 kcal = 4.184 kJ; 1 eV in kWh now shows 4.45049 \u00d7 10\u207b\u00b2\u2076 instead of 0.",
+   "note": "Re-audit. Checked 1 kWh = 3.6e6 J / 4,184 = 860.42065 kcal and 3,412.1416 BTU (IT BTU 1,055.05585262 J); 1 kcal = 4.184 kJ; 1 eV = 4.45049 \u00d7 10\u207b\u00b2\u2076 kWh; 2,000 kcal = 8,368 kJ = 2.3244444 kWh = a 100 W bulb for 23.24 hours; 1 MMBtu = 1.05505585262e9 J / 3.6e6 = 293.07107 kWh. No wrong results found. Limit: no therms or foot-pounds; the bulb line is only an illustration.",
    "problems": []
   },
   {
@@ -6179,6 +7139,102 @@
    "problems": []
   },
   {
+   "key": "web/fuel-economy-converter",
+   "name": "Fuel Economy Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 7,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 14,
+    "readme": 721
+   },
+   "note": "Checked 15 km/l by hand: 100/15 = 6.67 l/100km, 15 x 3.7854/1.6093 = 35.28 mpg US, 15 x 4.5461/1.6093 = 42.37 mpg UK; 370 km trip = 24.67 L x Rs 265 = Rs 6,537. Also 30 mpg US = 7.84 l/100km against the 235.215/x reference. Fuel price is an editable example, not a current rate.",
+   "problems": []
+  },
+  {
+   "key": "web/cooking-measurement-converter",
+   "name": "Cooking Measurement Converter",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 25,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 4,
+    "outputs": 34,
+    "readme": 741
+   },
+   "note": "Checked 2 US cups of plain flour = 2 x 120 g = 240 g (King Arthur chart), 100 g sugar = 0.5 cup, 1 tbsp butter = 227/16 = 14.19 g, metric cup flour = 250 x 120/236.6 = 126.8 g. Limit: cup weights are averages for spooned, levelled measures; the note says packing changes them.",
+   "problems": []
+  },
+  {
+   "key": "web/shoe-size-converter",
+   "name": "Shoe Size Converter",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 7,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 13,
+    "readme": 675
+   },
+   "note": "Checked men UK 8 = US 9 = EU 1.27 x 33 = 41.9 -> 42 and women EU 38 = UK 4.92 -> 5 = US 7 against standard retail charts. Limits: brands differ by up to half a size; foot length from the barleycorn/Paris point formulas (UK 8 = 26.2 cm) runs a little shorter than some brand charts; PK size is shown as UK numbering (men) or UK/EU (women), which is how local shops label them.",
+   "problems": []
+  },
+  {
    "key": "web/angle-converter",
    "name": "Angle Converter",
    "platform": "web",
@@ -6211,6 +7267,38 @@
    "problems": []
   },
   {
+   "key": "web/frequency-converter",
+   "name": "Frequency Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 21,
+    "errors": 6,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 24,
+    "readme": 684
+   },
+   "note": "Checked 100 MHz = 0.1 GHz, period 1/1e8 = 10 ns, wavelength 299,792,458/1e8 = 2.998 m, quarter wave 74.95 cm; sound at 1 kHz = 343/1000 = 34.3 cm; 3,000 rpm = 50 Hz; 20 ms = 50 Hz.",
+   "problems": []
+  },
+  {
    "key": "web/land-area-calculator-marla-kanal",
    "name": "Land Area Calculator (Marla/Kanal)",
    "platform": "web",
@@ -6240,6 +7328,38 @@
     "readme": 728
    },
    "note": "Checked 10 marla (225) = 0.5 kanal = 2,250 sq ft; 30 x 75 ft = 10 marla; 35 x 70 ft = 2,450 sq ft = 10 marla 8 sarsai; 10 x 15 gaz = 6 marla; 8 kanal at 272.25 = 1 acre = 43,560 sq ft.",
+   "problems": []
+  },
+  {
+   "key": "web/construction-material-estimator",
+   "name": "Construction Material Estimator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 19,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 9,
+    "outputs": 9,
+    "readme": 740
+   },
+   "note": "Worked a 10 x 10 ft 9 in wall by hand: 144/(9.375 x 3.375) = 4.551 bricks per sq ft per leaf -> 910.2, +5% = 956; wall 78.125 cft less 64.0 cft of brick = 14.125 cft wet mortar, x 1.33 x 1.05 = 19.73 cft dry, 1:6 -> 2.30 bags and 16.9 cft sand; cost Rs 21,616 at the example prices. Limits: assumes 9 x 4.5 x 3 in bricks with 3/8 in joints (local thumb rules that use thinner joints give a few percent more bricks); prices are labelled examples; plaster and foundations are not included.",
    "problems": []
   },
   {
@@ -6307,6 +7427,326 @@
    "problems": []
   },
   {
+   "key": "web/concrete-calculator",
+   "name": "Concrete Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 17,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 9,
+    "outputs": 11,
+    "readme": 691
+   },
+   "note": "Checked 10 x 10 ft x 4 in slab = 33.33 cft (0.944 m3); dry x 1.54 x 1.05 = 53.9 cft; 1:2:4 -> cement 7.7 cft / 1.226 = 6.28 bags (buy 7), sand 15.4 cft, crush 30.8 cft. Round column 12 in x 10 ft = pi x 0.5^2 x 10 = 7.85 cft. Limit: nominal volume mixes only; the note says to follow an engineer's design mix for structural work.",
+   "problems": []
+  },
+  {
+   "key": "web/air-conditioner-size-calculator",
+   "name": "Air Conditioner Size Calculator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 7,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 18,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 7,
+    "outputs": 15,
+    "readme": 739
+   },
+   "note": "Checked 14 x 12 ft room in a very hot city: 168 x 60 = 10,080 BTU/h = 0.84 ton -> 1 ton; top floor x 1.25 = 12,600 -> 1.5 ton; 12 ft ceiling, 4 people and kitchen = 12,096 + 1,200 + 4,000 = 17,296. Limits: a rule of thumb (60/45/30 BTU per sq ft by climate, matching common dealer guidance of 1 ton per 150-200 sq ft in Pakistani summers), not a full heat-load survey; the note says so.",
+   "problems": []
+  },
+  {
+   "key": "web/solar-panel-calculator",
+   "name": "Solar Panel Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 18,
+    "errors": 7,
+    "validate": 12,
+    "inputs": 11,
+    "outputs": 10,
+    "readme": 719
+   },
+   "note": "Worked the default home by hand: day 3,335 Wh, night 3,492 Wh; lithium panels (3,335 + 3,492/0.95)/0.8 = 8,763 Wh / 5.5 h / 550 W = 2.9 -> 3 panels; battery 3,492/(0.9 x 0.92) = 4.22 kWh = 176 Ah at 24 V; inverter 1,232 W x 1.25 = 1.54 kW. Lead-acid gives 4 panels and 4 x 12 V 200 Ah. Limits: sun hours and losses are user inputs with example defaults; inverter size assumes everything on at once and the note warns about motor surge.",
+   "problems": []
+  },
+  {
+   "key": "web/ups-backup-calculator",
+   "name": "UPS Backup Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 7,
+    "validate": 6,
+    "inputs": 6,
+    "outputs": 11,
+    "readme": 697
+   },
+   "note": "Checked 300 W on one 12 V 100 Ah tubular battery: 300/(0.85 x 12) = 29.41 A; Peukert factor (100/(29.41 x 20))^0.25 = 0.642; 0.8 x 100/29.41 x 0.642 = 1.75 h = 1 h 45 min (2 h 43 min without the drain factor). Limits: Peukert exponents (1.25 tubular, 1.15 AGM, 1.05 lithium) are typical values, not a specific battery's datasheet; ageing and heat are mentioned in the note.",
+   "problems": []
+  },
+  {
+   "key": "web/wire-size-calculator",
+   "name": "Wire Size Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 21,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 8,
+    "outputs": 9,
+    "readme": 730
+   },
+   "note": "Checked against BS 7671 Tables 4D1A/4D1B/4B1: 20 A, 20 m, 40 C, in conduit -> 1.5 mm2 is 17.5 x 0.87 = 15.2 A (too small), 2.5 mm2 is 24 x 0.87 = 20.9 A, drop 18 mV/A/m x 20 x 20 = 7.2 V = 3.13%; at 40 m the drop is 6.26% so 4 mm2 (3.83%). 7/29 = 7 x pi x 0.3683^2 = 2.98 mm2. Limits: single-phase copper PVC only, 1 to 35 mm2; watts converted at power factor 1 (note says to use label current for motors).",
+   "problems": []
+  },
+  {
+   "key": "web/ohm-s-law-calculator",
+   "name": "Ohm's Law Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 7,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 698
+   },
+   "note": "Checked 12 V across 4.7 kOhm: I = 2.553 mA, P = 144/4,700 = 30.64 mW (1/8 W resistor with 2x margin); 1,000 W heater on 230 V: I = 4.348 A, R = 52.9 Ohm; every one of the six input pairs gives 10 V, 2 A, 5 Ohm, 20 W.",
+   "problems": []
+  },
+  {
+   "key": "web/resistor-color-code",
+   "name": "Resistor Color Code",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 30,
+    "errors": 7,
+    "validate": 15,
+    "inputs": 9,
+    "outputs": 8,
+    "readme": 721
+   },
+   "note": "Checked yellow-violet-red-gold = 47 x 100 = 4.7 kOhm +/-5% (4,465 to 4,935 Ohm), brown-black-black-brown-brown = 1 kOhm +/-1%, 6-band orange-orange-black-silver-brown-red = 3.3 Ohm +/-1% 50 ppm/C, all per IEC 60062; reverse lookup 220 Ohm = red-red-brown, 0.22 Ohm uses silver. E12/E24/E96 membership checked by hand for 4.7k, 5.1k, 4.75k and 4.8k.",
+   "problems": []
+  },
+  {
+   "key": "web/electricity-cost-of-appliance",
+   "name": "Electricity Cost of Appliance",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 7,
+    "validate": 8,
+    "inputs": 7,
+    "outputs": 9,
+    "readme": 748
+   },
+   "note": "Worked the default list: 2,880 + 8,800 + 2,400 + 432 + 500 = 15,012 Wh a day; x 30 = 450.4 kWh x Rs 60 = Rs 27,022 a month; AC is 8.8/15.012 = 59%. One 100 W bulb 10 h x 31 days at Rs 45 = 31 units = Rs 1,395. Limit: one flat rate per unit; the rate is a labelled example and the note says slab tariffs, taxes and fixed charges change the real rate.",
+   "problems": []
+  },
+  {
+   "key": "web/water-tank-capacity",
+   "name": "Water Tank Capacity",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 26,
+    "errors": 8,
+    "validate": 7,
+    "inputs": 8,
+    "outputs": 13,
+    "readme": 769
+   },
+   "note": "Checked 5 x 4 x 4 ft = 80 cft x 28.317 = 2,265 L = 498 UK gal; half depth = 1,133 L; upright 4 ft x 5 ft = 62.83 cft = 1,779 L; lying tank 1 m x 2 m = 1,571 L, with 0.25 m of water a circular segment 0.25 acos(0.5) - 0.25 sqrt(0.1875) = 0.1536 m2 x 2 = 307 L.",
+   "problems": []
+  },
+  {
+   "key": "web/percentage-change-calculator",
+   "name": "Percentage Change Calculator",
+   "platform": "web",
+   "score": 97,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 7,
+    "validate": 7,
+    "inputs": 5,
+    "outputs": 14,
+    "readme": 803
+   },
+   "note": "Checked 250 -> 320 = +70/250 = +28%, back -70/320 = -21.88%, percentage difference 70/285 = 24.56%; 200 -> 160 = -20% needs +25%; 100 -> 200 over 5 years = 2^(1/5) - 1 = 14.87% a year; series 1,200/1,350/1,280/1,500 = +12.50%, -5.19%, +17.19%, total +25%, steady 1.25^(1/3) - 1 = 7.72% a step.",
+   "problems": []
+  },
+  {
    "key": "web/contrast-checker",
    "name": "Contrast Checker",
    "platform": "web",
@@ -6327,15 +7767,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 18,
-    "errors": 4,
-    "validate": 2,
+    "tests": 6,
+    "asserts": 24,
+    "errors": 6,
+    "validate": 3,
     "inputs": 3,
     "outputs": 8,
     "readme": 653
    },
-   "note": "Checked WCAG ratios by hand: #777 on white 4.478 (shown 4.47, fail), #7a7a7a 4.29, red on white 3.998; suggested #767676 is the known lightest grey passing AA on white (4.54).",
+   "note": "Re-audit: checked #7a7a7a on white by the WCAG 2.x formula: channel 122/255 -> linear 0.1946, ratio 1.05/0.2446 = 4.29:1 (fails AA normal); #777 on white = 4.478 shown rounded down as 4.47; black on white 21:1; red on white 3.998:1. Suggested #767676 reaches 4.54:1.",
    "problems": []
   },
   {
@@ -7846,7 +9286,7 @@
    "key": "windows/icon-converter-ico",
    "name": "Icon Converter (ICO)",
    "platform": "windows",
-   "score": 95,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -7858,27 +9298,27 @@
    },
    "review": {
     "useful": 8,
-    "complete": 9,
+    "complete": 8,
     "correct": 9,
-    "edges": 9
+    "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 12,
-    "errors": 2,
+    "tests": 7,
+    "asserts": 18,
+    "errors": 3,
     "validate": 5,
     "inputs": 5,
     "outputs": 3,
     "readme": 771
    },
-   "note": "Checked: 300x150 padded -> ICO holding exactly 16, 32, 256; 90x30 bar cropped keeps the red middle third at the centre; sizes '256, 16 16 ,32' -> [16, 32, 256]; 4, 512, 16.5 refused.",
+   "note": "Re-audit. Junctions first: the folder is read with images.collect (walk_files, not recursive), so links and junctions are skipped; a new test puts a linked picture and a linked folder in the chosen folder and only the real picture is made into an icon. Checked by hand: a 300 x 150 PNG padded to 300 x 300 holds exactly 16, 32 and 256; a 90 x 30 strip cropped to its middle keeps the red middle third; a 16-bit grey PNG at 32768 of 65535 becomes about 128 of 255, not white; a 30 px source enlarged to 64 px is reported as soft. Limits: sizes 8 to 256 px (the ICO limit); sources smaller than the largest size are enlarged.",
    "problems": []
   },
   {
    "key": "windows/image-to-pdf",
    "name": "Image to PDF",
    "platform": "windows",
-   "score": 96,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -7892,18 +9332,18 @@
     "useful": 9,
     "complete": 9,
     "correct": 9,
-    "edges": 9
+    "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 13,
-    "errors": 3,
-    "validate": 7,
+    "tests": 7,
+    "asserts": 19,
+    "errors": 4,
+    "validate": 8,
     "inputs": 8,
     "outputs": 3,
-    "readme": 792
+    "readme": 883
    },
-   "note": "Checked: A4 at 150 dpi = 210/25.4*150 x 297/25.4*150 = 1240x1754 px -> 595x842 pt; landscape picture turns the page to 842x595; Letter at 300 dpi = 2550x3300 px -> 612x792 pt; a 100x50 picture is not enlarged (5000 red pixels).",
+   "note": "Re-audit. The folder is read with images.collect (walk_files), so junctions and links are not followed. Checked by hand: A4 at 150 dpi = 210/25.4 x 150 = 1240 x 1754 px, written as 595 x 842 pt; Letter at 300 dpi = 2550 x 3300 px = 612 x 792 pt; a 100 x 50 picture is centred, never enlarged (5,000 red pixels); a 600 x 300 picture saved at 200 dpi with Same as each image is 3 x 1.5 in = 216 x 108 pt, and one with no saved dpi uses the Quality dpi (150): 288 x 144 pt. Unreadable pictures are listed as skipped; nothing half-written is left. Limits: pages are images (JPEG-compressed by Pillow), so text in them is not searchable.",
    "problems": []
   },
   {
@@ -8262,7 +9702,7 @@
    "key": "windows/image-metadata-viewer",
    "name": "Image Metadata Viewer",
    "platform": "windows",
-   "score": 95,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -8274,20 +9714,20 @@
    },
    "review": {
     "useful": 8,
-    "complete": 9,
+    "complete": 8,
     "correct": 9,
-    "edges": 9
+    "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 15,
-    "errors": 3,
-    "validate": 2,
+    "tests": 8,
+    "asserts": 27,
+    "errors": 4,
+    "validate": 3,
     "inputs": 3,
     "outputs": 3,
     "readme": 707
    },
-   "note": "Checked GPS by hand: 31 30' 0\" N, 74 20' 0\" E -> 31.500000, 74.333333; 33 52' 4.8\" S, 70 30' W -> -33.868000, -70.500000; altitude 2240.4 -> 2240 m.",
+   "note": "Re-audit. Single files only, so no folder walk (junctions do not apply). Checked by hand: GPS 33 deg 52' 4.8\" S, 70 deg 30' W = -33.868000, -70.500000; 31 deg 30' N, 74 deg 20' E = 31.500000, 74.333333; 100 x 50 px = 0.005 MP, not 0.0; a 400 MP header is read without tripping Pillow's bomb guard, which is put back afterwards; text from the photo starting with = is written to CSV with a leading ' so Excel does not run it. Limits: HEIC is not read; MakerNote is shown only as its size unless asked.",
    "problems": []
   },
   {
@@ -8471,22 +9911,22 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 14,
+    "tests": 6,
+    "asserts": 17,
     "errors": 5,
     "validate": 3,
     "inputs": 4,
     "outputs": 3,
     "readme": 754
    },
-   "note": "Checked: pages 2-3 anti-clockwise on 3 pages -> rotations 0, 270, 270; 'even' + 180 on 5 pages where page 4 was already 90 -> 0, 180, 0, 270, 0; 'Back to normal' sets all to 0; [0,1,2,4,6,7] described as '1-3, 5, 7-8'.",
+   "note": "Re-audit. Checked by hand: rotating pages 2-3 of a 3-page file 90\u00b0 anti-clockwise gives /Rotate [0, 270, 270]; 'even' on 5 pages picks 2 and 4, and a page already at 90 plus 180 = 270; 'Back to normal' resets all to 0 and the text still reads 1..5. A page stored at 270 turned another 180 is 450, i.e. 90 after a full turn, and the output now says 90. Never overwrites ('<name> rotated.pdf', then (2)...). No folder walking, so the junction issue does not apply. Limits: rotates the whole page view (not content inside the page); the 'Back to normal' option undoes /Rotate only, so a scan whose picture itself is sideways stays sideways.",
    "problems": []
   },
   {
    "key": "windows/pdf-page-extractor",
    "name": "PDF Page Extractor",
    "platform": "windows",
-   "score": 96,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -8500,25 +9940,25 @@
     "useful": 9,
     "complete": 9,
     "correct": 9,
-    "edges": 9
+    "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 10,
-    "errors": 4,
-    "validate": 5,
+    "tests": 6,
+    "asserts": 18,
+    "errors": 7,
+    "validate": 6,
     "inputs": 4,
     "outputs": 3,
     "readme": 726
    },
-   "note": "Checked: '3, 1-2' on A-D -> C, A, B; '2-' on A-C -> B, C; remove '2, 4-' on A-E -> A, C; 0 and 3-1 refused as outside 1 to 3; removing all pages refused.",
+   "note": "Re-audit. One PDF file, no folder walk (junctions do not apply). Checked by hand: pages 3, 1-2 of A-B-C-D give C, A, B (order kept); removing 2, 4- from A-E leaves A, C; 2-4 typed with an en dash (as Word writes it) gives B, C, D, and a page asked for twice is written twice; 0 and 3-1 are refused as outside 1 to 3; removing every page is refused; an existing file is never overwritten. Limits: a PDF with a real open password must be unlocked first (PDF Unlocker); links between pages and bookmarks are not carried over.",
    "problems": []
   },
   {
    "key": "windows/pdf-password-protect",
    "name": "PDF Password Protect",
    "platform": "windows",
-   "score": 96,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -8529,21 +9969,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 9,
+    "useful": 8,
     "complete": 9,
     "correct": 9,
-    "edges": 9
+    "edges": 8
    },
    "measured": {
     "tests": 6,
-    "asserts": 14,
+    "asserts": 18,
     "errors": 5,
     "validate": 5,
     "inputs": 7,
     "outputs": 3,
     "readme": 828
    },
-   "note": "Checked: AES-256 file refuses a wrong password and opens with the right one ('Secret page' text intact); with print and copy off and no owner password, opening with the open password now gives USER (not OWNER) rights and PRINT/EXTRACT bits are clear. Strength: 's3cret-Pass1' Strong, 'abcdefg1' Fair, 'abc' Weak.",
+   "note": "Re-audit. Protected a 1-page PDF: it is AES-256 encrypted, a wrong password is refused, the right one opens it with the text intact; with printing off and no owner password, the open password gives only user rights (PasswordType.USER_PASSWORD) and the print bit is clear, so the limit really holds. An Urdu password ('\u0645\u06cc\u0631\u0627 \u067e\u0627\u0633 \u0648\u0631\u0688') round-trips. Passwords over 127 UTF-8 bytes (the PDF 2.0 limit) and an owner password equal to the open one are refused; an already-protected file is refused. No folder walking. Limits: print/copy limits are honoured by well-behaved readers only (the PDF standard cannot enforce them); strength is a rough guide.",
    "problems": []
   },
   {
@@ -8582,7 +10022,7 @@
    "key": "windows/pdf-text-extractor",
    "name": "PDF Text Extractor",
    "platform": "windows",
-   "score": 96,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -8593,21 +10033,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 9,
+    "useful": 8,
     "complete": 9,
     "correct": 9,
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 14,
-    "errors": 4,
-    "validate": 2,
+    "tests": 8,
+    "asserts": 20,
+    "errors": 6,
+    "validate": 5,
     "inputs": 5,
     "outputs": 3,
     "readme": 772
    },
-   "note": "Checked: 'Alpha one'/'Alpha two' + 'Beta' -> 2 files, 3 pages, 5 words, page markers '--- Page 2 ---'; existing a.txt kept and output goes to 'a (2).txt'; an AES-256 file opens only with its password; scanned (empty) pages counted for the OCR note.",
+   "note": "Re-audit. Two PDFs ('Alpha one','Alpha two' and 'Beta') give 3 pages and 5 words, an existing a.txt is kept and the new one saved as 'a (2).txt'; b.txt is exactly '--- Page 1 ---' then 'Beta'. A broken file next to a good one is skipped with its reason while the good one is extracted; a locked PDF needs its password ('not correct' for a wrong one). No folder walking (files are chosen), so the junction issue does not apply. Limits: scanned pages have no text (no OCR; the note says so); layout mode is pypdf's approximation of columns.",
    "problems": []
   },
   {
@@ -8646,7 +10086,7 @@
    "key": "windows/pdf-page-numberer",
    "name": "PDF Page Numberer",
    "platform": "windows",
-   "score": 95,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -8660,18 +10100,18 @@
     "useful": 8,
     "complete": 9,
     "correct": 9,
-    "edges": 9
+    "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 14,
-    "errors": 6,
-    "validate": 7,
+    "tests": 7,
+    "asserts": 18,
+    "errors": 7,
+    "validate": 8,
     "inputs": 9,
     "outputs": 3,
     "readme": 845
    },
-   "note": "Checked: 3 pages with cover skipped -> cover blank, 'Page 1 of 2', 'Page 2 of 2'; start 7 with prefix DOC-1 -> 'DOC-1 - 7 -'; roman by hand 4 iv, 9 ix, 40 xl, 1994 mcmxciv; book mode puts odd page numbers right and even left.",
+   "note": "Re-audit. Checked placement by hand: on an A4 page turned 90\u00b0 the visible page is 842 wide, so '1' at 10 pt (Helvetica width 556/1000 x 10 = 5.56 pt) sits at x = (842 - 5.56)/2 = 418.2, y = 28, which is what the output holds; on a page cropped to x 100-400 it sits at 100 + (300 - 5.56)/2 = 247.2, y = 100 + 28 = 128. 'Page 1 of N' with the cover skipped gives 'Page 1 of 2' / 'Page 2 of 2' on a 3-page file; ranges '2-3, 2, 3' number each page once; roman numerals checked against the standard forms (iv, xl, cd, mcmxciv). Opens files only, writes a new '<name> numbered.pdf' (never overwrites). No folder walking, so the junction issue does not apply. Limits: the built-in Helvetica has only Latin letters (Urdu prefixes are refused with a message); 'of N' counts the numbered pages from the start value, not the whole file.",
    "problems": []
   },
   {
@@ -9251,6 +10691,102 @@
    "problems": []
   },
   {
+   "key": "windows/diff-tool",
+   "name": "Diff Tool",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 4,
+    "validate": 12,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 811
+   },
+   "note": "Checked a household budget by hand: electricity 4200 -> 5100, milk added, total 95700 -> 102600 gives 2 changed / 0 removed / 1 added, 8 lines the same and 2 x 8 / (10 + 11) = 76.2% alike, with the word-level change shown. The saved .diff matches the standard unified format (--- / +++ / @@ -1,2 +1,2 @@). UTF-8 BOM vs UTF-16 and CRLF vs LF are reported as 'same text, different bytes'; .docx paragraphs are compared; binary files are compared byte by byte. Limits: the window shows the two sides as table columns (no colouring; the saved web page is coloured); files up to 20 MB / 50,000 lines; a long stretch made only of the same few repeated lines is shown as changed as a whole (the note says so).",
+   "problems": []
+  },
+  {
+   "key": "windows/uuid-and-token-generator",
+   "name": "UUID and Token Generator",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 36,
+    "errors": 10,
+    "validate": 19,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1096
+   },
+   "note": "Rebuilt the RFC 9562 Appendix A v7 example 017F22E2-79B0-7CC3-98C4-DC0C0C07398F from its fields and read its time (2022-02-22 19:22:22 UTC, 0x017F22E279B0 ms); the RFC's v1 and v6 examples read the same time. uuid5/uuid3 of python.org in the DNS namespace match the Python documentation (886313e1-..., 6fa459ea-...). ULID by hand: 1 ms is the 10th character, a '1' in the 2nd character is 2^40 ms = 2004-11-03 19:53:47.776 UTC. Tokens: 32 bytes URL-safe = 43 characters. Limits: v7 and ULIDs made in one run share one millisecond and are sorted, not counter-incremented.",
+   "problems": []
+  },
+  {
+   "key": "windows/timestamp-converter",
+   "name": "Timestamp Converter",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 32,
+    "errors": 8,
+    "validate": 16,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 941
+   },
+   "note": "Checked by hand: 0 = 1970-01-01 (a Thursday), 1234567890 = 2009-02-13 23:31:30 UTC, 2147483647 = 2038-01-19 03:14:07 UTC; 2026-12-17 14:30 in Pakistan (+05:00) = 1,735,689,600 + 715 days + 9.5 h = 1797499800, read the same from 17/12/2026 2:30 PM, 17 Dec 2026 14:30, an RFC 2822 date and 13:30+04:00; Excel day of 1700000000 at +05:00 = 25569 + (1700000000 + 18000)/86400 = 45245.134259; FILETIME of 1970 = 116444736000000000. Kept in integer nanoseconds, so 1700000000.123 stays exact. Limits: named zones with summer time are not built in (fixed offsets, or 'local' for this PC's zone); Auto reads 12-digit numbers as milliseconds, so seconds after the year 5138 need the unit chosen.",
+   "problems": []
+  },
+  {
    "key": "windows/node-modules-cleaner",
    "name": "Node Modules Cleaner",
    "platform": "windows",
@@ -9347,6 +10883,518 @@
    "problems": []
   },
   {
+   "key": "windows/contacts-book",
+   "name": "Contacts Book",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 38,
+    "errors": 11,
+    "validate": 53,
+    "inputs": 15,
+    "outputs": 3,
+    "readme": 1528
+   },
+   "note": "Checked by hand: +92 300 1234567, 923001234567 and 03001234567 are all kept as 0300-1234567 and match each other; +44 20 7946 0000 is kept as 0044 20 7946 0000 so Excel does not read it as a formula, and exported as +442079460000. Birthdays on 16 Dec 2026: Ahmed (16-Dec-1990) today, turns 36; Bilal (1 Jan) in 16 days; Sana (29 Feb 2000) falls on 28 Feb 2027 = 15 + 31 + 28 = 74 days, turns 27; Tariq's 15 Dec has passed. Change keeps untyped fields and '-' empties one; rename and delete add rows (the last row counts); one number cannot belong to two contacts. vCard 3.0 lines are CRLF and folded at 75 bytes. Limits: no vCard import from a phone; Excel may re-save birthdays as 16-Dec-90, which is read back as 1990; a deleted contact's old rows stay in the file (by design, append only).",
+   "problems": []
+  },
+  {
+   "key": "windows/expense-tracker-desktop",
+   "name": "Expense Tracker (desktop)",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 36,
+    "errors": 11,
+    "validate": 48,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1315
+   },
+   "note": "Checked by hand: December to the 16th = 13,500 + 5,500 + 9,000 + 1,250.50 = Rs 29,250.50; November to the same day = 12,000 + 5,000 + 8,500 = 25,500, so up 3,750.50 / 25,500 = 14.7% (a fair compare, not against the whole of November). Average a day 29,250.50 / 16 = 1,828.16. Budget 60,000 leaves 30,749.50 for 16 days (16-31 Dec) = Rs 1,921.84 a day. Groceries share 13,500 / 29,250.50 = 46.2%. Year 2026: 73,750.50 over Oct-Dec (3 months) = 24,583.50 a month. Limits: one currency (rupees); the yearly average counts the running month as a whole month (said in the note); no recurring expenses.",
+   "problems": []
+  },
+  {
+   "key": "windows/inventory-manager-shop",
+   "name": "Inventory Manager (shop)",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 10,
+    "validate": 46,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1315
+   },
+   "note": "Checked by hand: Sugar 50 kg @ 150 + 50 @ 160 = 15,500 / 100 = Rs 155 a kg; sold 30 (cost 4,650), 2 kg damaged (310), counted 65 when the book said 68 (3 short = 465), sold 25.5 (3,952.50) -> 39.5 kg worth Rs 6,122.50, at or below its reorder level of 40 (short by 0.5). Days of stock left = 39.5 x 30 / 55.5 kg sold in 30 days = 21. Sales 10,720 - cost 9,182.50 = profit 1,537.50 = 14.3% of sales. Adding 60 kg @ 170 gives (6,122.50 + 10,200) / 99.5 = Rs 164.05. Selling more than is in stock (also a back-dated sale) is refused with the row number. Limits: units are part of the item name (no unit conversion); stock is valued at moving average cost; a stock count at zero stock values found goods at the last cost.",
+   "problems": []
+  },
+  {
+   "key": "windows/attendance-register",
+   "name": "Attendance Register",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 34,
+    "errors": 12,
+    "validate": 48,
+    "inputs": 14,
+    "outputs": 3,
+    "readme": 1601
+   },
+   "note": "Checked by hand: 3 days, 5 pupils (Ali P,P,A; Sara Late,P,P; Bilal A,A,A; Hina P,Leave,P; Zain joins day 3) gives 8 attended of 13 person-days = 61.538% -> 61.5%, Hina 2/3 = 66.7%, Bilal 0.0%, and 'below 70%' lists Bilal, Ali, Hina. A correction row for 11 Dec turns Bilal's day to Present: 1 of 3 = 33.3%. Class list carries over from the last marked day, removed names stop, a missed day can be filled in later. Limits: leave counts as a day not attended (stated in the note, as most school registers do); correcting a person who was not marked on the last day adds them back to the class from then on (shown as 'Was: not marked'); one register file per class.",
+   "problems": []
+  },
+  {
+   "key": "windows/library-manager",
+   "name": "Library Manager",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 14,
+    "validate": 49,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 1198
+   },
+   "note": "Checked by hand: URD-5 #1 issued 20 Nov for 14 days is due 4 Dec; returned 6 Dec = 2 days late x Rs 5 = Rs 10 written into the book. Math 8 issued 1 Dec is due 15 Dec, 1 day late on 16 Dec = Rs 5 if returned today. Sci-7 issued 25 Nov, renewed 8 Dec for 14 days -> due 22 Dec. Re-issuing a book that is out, returning one that is not, renewing an overdue book (fine first) and back-dated returns are refused; rows edited in Excel are replayed and a bad row is named. Limits: each copy needs its own code; fines use the rate typed at return time.",
+   "problems": []
+  },
+  {
+   "key": "windows/gym-member-manager",
+   "name": "Gym Member Manager",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 34,
+    "errors": 10,
+    "validate": 44,
+    "inputs": 12,
+    "outputs": 3,
+    "readme": 1302
+   },
+   "note": "Checked by hand: one month from 16 Dec 2026 is valid till 15 Jan 2027; 31 Jan + 1 month ends 28 Feb (29 Feb in 2028); 30 Nov + 3 months ends 28 Feb. Ali paid 1 Oct and early on 25 Oct (so 1-30 Nov), then lapsed and paid 3 months on 10 Dec -> till 9 Mar 2027 = 83 days left on 16 Dec. Fees collected 3000x4 + 8000 + 2500 = Rs 22,500. Bilal paying 2 months on 16 Dec while active till 19 Dec runs 20 Dec to 19 Feb. The same phone under another name and a near-duplicate new name are refused. Limits: a month that starts on the 29th-31st ends on the last day of the shorter month (one or two extra days), which is the usual gym practice.",
+   "problems": []
+  },
+  {
+   "key": "windows/clinic-appointment-book",
+   "name": "Clinic Appointment Book",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 12,
+    "validate": 55,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1148
+   },
+   "note": "Checked by hand: clinic 5-7 PM with 20-minute slots has 5:00, 5:20, 5:40, 6:00, 6:20, 6:40; with Ali 5:00, Bilal 6:00, Hina 6:40 booked and Sara's 5:20 cancelled, the free slots are 5:20, 5:40, 6:20 (3). 5:10 PM clashes with 5:00 and suggests 5:20; 6:50 does not fit before 7:00. Times read as 6:30 PM, 6.30pm, 18:30, 0930, 12 am. Patient found by +92 333 1112223 matches 0333 1112223. Limits: clinics open past midnight must close at 23:59; a booking can be made for a time already past today (for walk-ins).",
+   "problems": []
+  },
+  {
+   "key": "windows/fee-collection-register",
+   "name": "Fee Collection Register",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 38,
+    "errors": 15,
+    "validate": 57,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1488
+   },
+   "note": "Checked by hand: payments clear the oldest month first, so a student charged Rs 3,000 for Oct, Nov and Dec who paid Rs 4,500 still owes Rs 4,500 with Nov (part) and Dec unpaid; a concession lowers dues like a payment and is refused above the dues; receipts number 1, 2, 3 and a reused number is refused; the amount in words follows the Pakistani style (125,000 -> One Lakh Twenty Five Thousand Rupees only). Charging a whole class uses each student's last fee and skips those marked as left; a month more than one ahead is refused. Limits: one register per school; fee rates are whatever the school types (no built-in fee table).",
+   "problems": []
+  },
+  {
+   "key": "windows/rent-collection-manager",
+   "name": "Rent Collection Manager",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 11,
+    "validate": 53,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 1364
+   },
+   "note": "Checked by hand: Imran moved in 31 Aug at Rs 25,000 (rent due 31 Aug, 30 Sep, 31 Oct, 30 Nov; 31 Dec not yet), rent raised to Rs 27,500 from 1 Nov, paid Rs 75,000 -> 25,000x3 + 27,500 - 75,000 = Rs 27,500 due for Nov. Shazia moved in 10 Dec at Rs 15,000 plus a Rs 2,000 bill = Rs 17,000. Total due Rs 44,500. Moving Imran out on 15 Dec with a Rs 50,000 deposit: return Rs 22,500. Receipt in words: Thirty Thousand Rupees only. Limits: rent is paid in advance and a started month is owed in full (no part months); a returning tenant needs a new name for a new tenancy.",
+   "problems": []
+  },
+  {
+   "key": "windows/password-generator-desktop",
+   "name": "Password Generator (desktop)",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 8,
+    "validate": 10,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 991
+   },
+   "note": "Checked by hand: lower-case + digits at length 2 gives 36^2 - 26^2 - 10^2 = 520 passwords with both kinds (inclusion-exclusion), 10 lower-case letters = 10 x log2(26) = 47.0 bits (Fair), 60 bits averages 2^59 / 1e11 = 66.7 days to crack. A 4000-draw run with sets {a,b},{c} gives each of ac, ca, bc, cb about a quarter of the time, so rejection sampling keeps the choice uniform. Limits: the crack-time figure assumes 1e11 guesses a second and says so; there is no word-based (passphrase) mode.",
+   "problems": []
+  },
+  {
+   "key": "windows/file-encryptor",
+   "name": "File Encryptor",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 30,
+    "errors": 10,
+    "validate": 12,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 817
+   },
+   "note": "Checked a 430-byte file in 100-byte chunks: 43-byte header + 430 + 5 x 16 tag bytes = 553 bytes, and the file decrypts with an independent reader built from the documented format and Python's own hashlib.scrypt. Flipped byte, cut file, lost chunk and added bytes are all refused with no half-written output; wrong password says so. Originals are never changed; outputs never overwrite (photo (2).jpg). Limits: no folder mode (choose many files), scrypt costs about 128 MB and a third of a second per run.",
+   "problems": []
+  },
+  {
+   "key": "windows/text-encryptor-desktop",
+   "name": "Text Encryptor (desktop)",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 13,
+    "validate": 18,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 780
+   },
+   "note": "Checked a 30-character message: 32-byte header + 30 + 16-byte tag = 78 bytes, decrypted independently with hashlib.scrypt + AESGCM following the documented layout. Text wrapped at 40 characters by an e-mail app still decrypts; one changed character, a cut line and a wrong password are refused. Urdu and emoji survive the round trip. Limits: only text up to 1,000,000 characters; both sides need this app (the format is documented in core.py).",
+   "problems": []
+  },
+  {
+   "key": "windows/hash-verifier-for-downloads",
+   "name": "Hash Verifier for Downloads",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 1002
+   },
+   "note": "Checked with the FIPS 180 / RFC 1321 digests of 'abc' (SHA-256 ba7816bf..., MD5 900150..., SHA-1 a9993e..., SHA-512 ddaf35...): a page text with the SHA-256 in 8 groups is joined and verified, a SHA256SUMS file inside a PGP-signed message gives MISMATCH / VERIFIED / NOT LISTED for three files, and a BSD 'SHA512 (name) = ...' line verifies a renamed download. Differs from Checksum Verifier by reading hashes out of any pasted page text and by checking the newest file in Downloads. Limits: the Downloads folder is taken as the user folder's Downloads (a moved Downloads folder needs the file chosen); a hash cannot prove the page itself is honest (the note says so).",
+   "problems": []
+  },
+  {
+   "key": "windows/2fa-code-generator-totp",
+   "name": "2FA Code Generator (TOTP)",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 30,
+    "errors": 11,
+    "validate": 47,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1262
+   },
+   "note": "Checked against RFC 4226 Appendix D (755224, 287082, 359152, 520489) and every RFC 6238 Appendix B SHA1/SHA256/SHA512 vector (94287082 at t=59 ... 65353130 at t=20000000000); a Google Authenticator export payload built by hand and a generated QR picture read back the same codes. The vault stores keys AES-GCM encrypted (the key text is not in the file) and keeps a .bak. Limits: the window does not tick live, so the user presses Generate again and the codes are only as right as the PC clock (the note says so); HOTP counter codes are refused, not made.",
+   "problems": []
+  },
+  {
+   "key": "windows/sensitive-data-finder",
+   "name": "Sensitive Data Finder",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 5,
+    "validate": 4,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 995
+   },
+   "note": "Checked by hand: 4111111111111111 passes Luhn (sum 30) and is Visa while ...1112 fails and is not reported; PK36SCBL0000001123456702 (the registry's Pakistan IBAN example) passes mod 97 and fails with check digits 37 or one character short; CNIC 35202-1234567-1 is found and masked as 35202-*******-1. A folder with a .docx, a 2-page PDF, a UTF-16 CSV, a JPEG and a symlink to outside gives exactly the four expected findings and skips the link (walk_files, junction-safe). Files are only read; the report shows numbers masked. Limits: old .doc/.xls and scanned PDFs are not read; 13-digit numbers without dashes are only 'possible' CNICs; card numbers Excel stored as numbers lose digits in the file itself.",
+   "problems": []
+  },
+  {
+   "key": "windows/random-key-generator",
+   "name": "Random Key Generator",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 38,
+    "errors": 10,
+    "validate": 16,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1091
+   },
+   "note": "Checked the RFC 4648 vectors (foobar -> Zm9vYmFy, MZXW6YTBOI, 666f6f626172), eight 0xFF bytes by hand (Base64 //////////8=, Base32 7777777777776), 256 bits in Base64 = 44 characters and Base32 = 52; the Ed25519 pair from the RFC 8032 test-1 seed gives the RFC public key inside the ssh-ed25519 blob, and saved keys load back with cryptography's OpenSSH reader. Existing key files are never overwritten. Limits: SSH keys are saved without a passphrase (the note gives the ssh-keygen -p command to add one).",
+   "problems": []
+  },
+  {
    "key": "windows/customer-ledger-khata",
    "name": "Customer Ledger (Khata)",
    "platform": "windows",
@@ -9440,6 +11488,38 @@
     "readme": 1083
    },
    "note": "Checked by hand: 14 Dec 2 x 150 + (3 x 210 - 30) = 900; 15 Dec 150 + 2.5 x 380 = 1,100; 16 Dec 1.25 x 165 = 206.25; total Rs 2,206.25, average over 3 selling days 735.4166 -> Rs 735.42; shares rice 950/2,206.25 = 43.1%, sugar 9.3%; 1.5 x 10.01 = 15.015 -> 15.02 (half up). Every Amount in the file is re-checked against Qty x Rate - Discount, so an Excel edit cannot give a silently wrong total. Limits: no link to stock or the khata (credit sales are only totalled), no receipt printing; Qty summed by day mixes items (said in the note).",
+   "problems": []
+  },
+  {
+   "key": "windows/quotation-generator-desktop",
+   "name": "Quotation Generator (desktop)",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 1,
+    "validate": 54,
+    "inputs": 14,
+    "outputs": 3,
+    "readme": 1729
+   },
+   "note": "Checked by hand: 4 x 8,500 = 34,000; 25 x 349.99 = 8,749.75; 1.5 x 12,400 = 18,600; subtotal 61,349.75; 5% discount = 3,067.4875 -> 3,067.49; 58,282.26 x 18% = 10,490.8068 -> 10,490.81; total Rs 68,773.07, in words Sixty Eight Thousand Seven Hundred Seventy Three Rupees and 7 Paisa only. Rs 1,22,500 -> One Lakh Twenty Two Thousand Five Hundred. The PDF was rendered and looked at (one page, and 80 wrapped items over several pages with the header repeated and page x of y). Register numbers Q-1, Q-2, keeps a prefix and zeros (Q-0012 -> Q-0013); an existing PDF is never overwritten; a failed PDF takes the register row out again. Limits: the built-in PDF font has no Urdu script (refused with a message); no logo image; the sales tax rate is whatever is typed (0 by default, 18 shown only as an example).",
    "problems": []
   },
   {
@@ -9702,7 +11782,7 @@
    "key": "android/calorie-tracker",
    "name": "Calorie Tracker",
    "platform": "android",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -9716,18 +11796,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
     "tests": 5,
-    "asserts": 17,
-    "errors": 4,
-    "validate": 5,
+    "asserts": 24,
+    "errors": 7,
+    "validate": 6,
     "inputs": 5,
-    "outputs": 12,
+    "outputs": 13,
     "readme": 609
    },
-   "note": "Checked defaults by hand: 546+510+670+235 = 1,961 kcal, dinner 670/1961 = 34%. Added % of goal, empty-day and bad-input tests (zero qty, negative kcal, zero goal).",
+   "note": "Defaults by hand: breakfast 300 + 2 x 78 + 90 = 546, lunch 2 x 120 + 230 + 40 = 510, dinner 250 + 420 = 670, snacks 95 + 4 x 35 = 235, total 1,961 of 2,000 = 98%, 39 left; breakfast share 546 / 1,961 = 28%. Goal 1,500 -> 461 over, 131%. Biggest item karahi 420 (beats paratha 300, rice 250, 2 roti 240). Empty day shows 0 and dashes, no division by zero. Limits: calories are what the user types (no food database), one day at a time.",
    "problems": []
   },
   {
@@ -10502,7 +12582,7 @@
    "key": "android/calories-burned-estimator",
    "name": "Calories Burned Estimator",
    "platform": "android",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -10516,18 +12596,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
     "tests": 4,
-    "asserts": 12,
-    "errors": 3,
+    "asserts": 18,
+    "errors": 5,
     "validate": 3,
     "inputs": 3,
-    "outputs": 23,
+    "outputs": 24,
     "readme": 646
    },
-   "note": "MET values match the Compendium of Physical Activities; checked 4.3 MET x 70 kg x 0.5 h = 150.5 kcal and 9.8 x 80 x 0.75 = 588. Added net (above resting) calories.",
+   "note": "kcal = MET x kg x hours. Brisk walk 4.3 x 70 kg x 0.5 h = 150.5 -> 151 kcal, 301 an hour; running 10 km/h 9.8 x 80 x 0.75 = 588, above resting 8.8 x 80 x 0.75 = 528; 100 kcal takes 100 / (9.8 x 80 / 60) = 7.65 -> 8 min. MET values re-checked against the 2011 Compendium (walking 3.5 mph 4.3, running 5 mph 8.3, cricket 4.8, badminton social 5.5, hatha yoga 2.5, rope skipping moderate 11.8). Limit: an average-adult estimate; the note says real burn varies.",
    "problems": []
   },
   {
@@ -11206,7 +13286,7 @@
    "key": "android/cash-counter",
    "name": "Cash Counter",
    "platform": "android",
-   "score": 92,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -11220,18 +13300,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 10,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 12,
+    "tests": 5,
+    "asserts": 19,
     "errors": 3,
     "validate": 2,
     "inputs": 2,
-    "outputs": 6,
+    "outputs": 7,
     "readme": 580
    },
-   "note": "Checked 2x5,000 + 7x1,000 + 13x100 = 18,300 in 22 notes, PKR denominations incl. Rs 75. Expected total silently ignored garbage like 'abc'; now a friendly error.",
+   "note": "Defaults by hand: 2 x 5,000 + 7 x 1,000 + 13 x 100 = 18,300 in 22 notes; expected 18,400 -> Rs 100 short; one Rs 75 note added -> Rs 75 extra. Words in Pakistani grouping: 1,23,45,678 = one crore twenty-three lakh forty-five thousand six hundred seventy-eight; 18,300 = Rupees eighteen thousand three hundred only. Denominations are the current Pakistani notes and coins including the Rs 75 commemorative note; negatives, fractions and text are refused; all empty gives Rs 0.",
    "problems": []
   },
   {
@@ -11875,6 +13955,38 @@
    "problems": []
   },
   {
+   "key": "android/stopwatch-and-lap-timer",
+   "name": "Stopwatch & Lap Timer",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 7,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 40,
+    "errors": 10,
+    "validate": 17,
+    "inputs": 5,
+    "outputs": 10,
+    "readme": 625
+   },
+   "note": "Four 400 m laps 1:25.30, 1:22.10, 1:23.80, 1:21.40 by hand: total 332.60 s = 5:32.60, average 83.15 s, fastest lap 4, slowest lap 1 (3.90 s slower), lap 1 is +2.15 s on the average, pace = lap x 2.5 so the average 207.875 s/km shows 3:27.88 (half up), speed 0.4 km / 83.15 s = 17.32 km/h. Entering the running splits 1:25.30, 2:47.40, 4:11.20, 5:32.60 gives the same laps. CSV and plain-text export via Copy result. Refuses 1:5, 1:75, commas as decimals, over 24 h, zero laps and splits that do not grow. Honest limit: the framework has no live timer, so laps are timed with the phone's Clock app and entered here for analysis and export; the note says so.",
+   "problems": []
+  },
+  {
    "key": "android/timer-presets",
    "name": "Timer Presets",
    "platform": "android",
@@ -12259,6 +14371,38 @@
    "problems": []
   },
   {
+   "key": "android/daily-quote-widget",
+   "name": "Daily Quote Widget",
+   "platform": "android",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 26,
+    "errors": 6,
+    "validate": 6,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 614
+   },
+   "note": "2026-12-16: 20,803 = 23 x 904 + 11, so the 12th built-in quote (Mandela, Long Walk to Freedom); next day Steve Jobs. Qur'an only: 20,803 mod 4 = 3 -> 20:114. Each quote checked for wording and source (FDR 1933, JFK 1961, Newton to Hooke 1676, Churchill Harrow 1941, King Strength to Love 1963); Qur'an verses in the Sahih International wording, named in the app. Honest limit: Android home-screen widgets are not possible in this framework, so the app shows the day's quote and a ready-to-share line instead; the note says so.",
+   "problems": []
+  },
+  {
    "key": "android/simple-calendar-notes",
    "name": "Simple Calendar Notes",
    "platform": "android",
@@ -12390,7 +14534,7 @@
    "key": "android/car-maintenance-log",
    "name": "Car Maintenance Log",
    "platform": "android",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -12404,18 +14548,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
     "tests": 4,
-    "asserts": 12,
-    "errors": 3,
-    "validate": 12,
+    "asserts": 17,
+    "errors": 6,
+    "validate": 13,
     "inputs": 5,
     "outputs": 6,
     "readme": 614
    },
-   "note": "Checked oil 48,200+5,000-52,900 = 300 km = 6 days at 1,500 km/month -> 22 Dec; air filter 2,900 km over; brakes 2,100 km -> 28 Jan; date-only limits work. A 'last km' above the odometer gave nonsense; now refused.",
+   "note": "On 2026-12-16 at 52,900 km and 1,500 km a month: engine oil 48,200 + 5,000 - 52,900 = 300 km left = 300 / 1,500 x 30.44 = 6 days -> 22 Dec, due soon (within 500 km); air filter 2,900 km over -> 59 days back = 18 Oct, overdue; brake pads 2,100 km -> 43 days -> 28 Jan 2027; tuning 7,100 km -> 144 days but the 12-month limit (5 Apr 2027) comes first; battery last 20 Nov 2024 + 24 months is past, overdue. Insurance due 10 Jan 2027 is 25 days away: due soon. Limit: no cost log; reminders show when you open the app.",
    "problems": []
   },
   {
@@ -13475,6 +15619,38 @@
    "problems": []
   },
   {
+   "key": "android/kids-abc",
+   "name": "Kids ABC",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 35,
+    "errors": 8,
+    "validate": 8,
+    "inputs": 6,
+    "outputs": 9,
+    "readme": 555
+   },
+   "note": "Checked A to E by hand: 5 letters, vowels A and E, C row 'see, /k/ as in cat (also /s/ as in city), Cat'. All 26 letters in order with British names (zed); every picture word starts with its letter except X (box), which is why X is left out of the starts-with game. Next/before games checked over 30 rounds: the answer is always two letters on and inside the chosen range. Scoring: c for C right (case ignored), G for small g wrong in the capital/small game. Honest limit: the phone does not speak; the note says a grown-up says the names and sounds aloud. Questions come from a seeded Random keyed on the round number, so they do not change while typing.",
+   "problems": []
+  },
+  {
    "key": "android/kids-counting",
    "name": "Kids Counting",
    "platform": "android",
@@ -13507,6 +15683,38 @@
    "problems": []
   },
   {
+   "key": "android/spelling-bee",
+   "name": "Spelling Bee",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 32,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 6,
+    "outputs": 6,
+    "readme": 575
+   },
+   "note": "Levenshtein checked on the textbook pair kitten/sitting = 3, receive/recieve = 2 (two letters swapped is two edits), dog/dgo = 2 with first mistake at letter 2, ship/shi = 1 at letter 4. Own list 'cat, dog | sentence, sun, CAT' keeps 3 words (repeat dropped); 1 right of 2 spelt = 50%. Three built-in lists of 20 British-spelling words with sentences (neighbor also accepted); sentence facts checked (February shortest month, Astola island near Pasni). Limit: no text-to-speech, so a reader says the words; the Show the words box lets the reader see them, and right spellings stay hidden until spelt.",
+   "problems": []
+  },
+  {
    "key": "android/quran-recitation-tracker",
    "name": "Quran Recitation Tracker",
    "platform": "android",
@@ -13536,6 +15744,70 @@
     "readme": 636
    },
    "note": "Checked by hand: pages 1-162 of the 604-page Madani mushaf = 26.8%; page 163 is in Juz 9 (Juz n starts at page 20(n-1)+2, Juz 30 at 582); read today so 17 Dec to 15 Jan = 30 days for 442 pages = 15 a day; last 7 days 72 pages = 10.3 a day -> about 43 days (28 Jan 2027); a 30-page booklet read 1-20, 21-30 then 1-5 counts one khatam and 16.7%. Other mushaf sizes give approximate Juz, labelled 'about'.",
+   "problems": []
+  },
+  {
+   "key": "android/learn-arabic-letters",
+   "name": "Learn Arabic Letters",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 38,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 7,
+    "outputs": 10,
+    "readme": 613
+   },
+   "note": "Checked against standard tajweed/Arabic grammar references: 28 letters in hija'i order; 14 sun letters \u062a \u062b \u062f \u0630 \u0631 \u0632 \u0633 \u0634 \u0635 \u0636 \u0637 \u0638 \u0644 \u0646; 6 non-joiners \u0627 \u062f \u0630 \u0631 \u0632 \u0648; 7 isti'la (full-mouth) letters \u062e \u0635 \u0636 \u063a \u0637 \u0642 \u0638. Forms checked: \u0628 \u0628\u0640 \u0640\u0628\u0640 \u0640\u0628 and \u062f \u062f \u0640\u062f \u0640\u062f; vowels \u0628\u064e ba \u0628\u0650 bi \u0628\u064f bu. Non-joiner group = 4 sun, 2 moon (\u0627 and \u0648 are moon) worked by hand. Quiz accepts Arabic names, Urdu names (se, zal, choti he) and the Urdu-keyboard letter \u06a9 for \u0643. The note states the source (MSA and Qur'an recitation), that Noorani Qaida puts \u0648 before \u0647, and that ha/ta spellings fit two letters. Limit: no audio.",
+   "problems": []
+  },
+  {
+   "key": "android/science-facts",
+   "name": "Science Facts",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 25,
+    "errors": 5,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 578
+   },
+   "note": "Fact of the day for 2026-12-16: epoch day 20,803 (56 years with 14 leap days = 20,454, plus 349) mod 67 = 33, the fifth Earth fact (seasons and tilt); Animals only: 20,803 mod 10 = 3, the Indus river dolphin. Searched 'pakistan': 6 facts. Each of the 67 facts re-checked against its named source (NASA, USGS/NOAA, anatomy texts, Nobel records), e.g. Everest 8,848.86 m and K2 8,611 m, Saturn 0.69 g/cm3, 206 bones, Abdus Salam 1979 with Glashow and Weinberg. Limit: fixed list of 67, repeating after 67 days.",
    "problems": []
   },
   {
@@ -13696,6 +15968,38 @@
     "readme": 626
    },
    "note": "Checked by hand: x\u00b2 \u2212 5x + 6 has D = 1, roots 2 and 3, vertex (2.5, \u22120.25), sum 5, product 6; 2x\u00b2 \u2212 5x \u2212 3 gives \u22120.5 and 3; x\u00b2 + 2x + 5 gives \u22121 \u00b1 2i; 4x \u2212 10 = 0 gives 2.5. The stable formula keeps the small root of x\u00b2 \u2212 1e8x + 1 at 1e-8.",
+   "problems": []
+  },
+  {
+   "key": "android/study-pomodoro",
+   "name": "Study Pomodoro",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 34,
+    "errors": 9,
+    "validate": 13,
+    "inputs": 11,
+    "outputs": 8,
+    "readme": 589
+   },
+   "note": "Classic 25/5/15 with a long break after every 4, 8 sessions from 16:00, worked by hand: 16:00-16:25, 16:30, 17:00, 17:30-17:55, long break to 18:10, 18:10, 18:40, 19:10, 19:40-20:05; 6 short + 1 long = 45 min; 3 h 20 min focus. Finish by 20:00 fits 7 (the 8th would end 20:05). Past midnight: 50/10/20 from 23:00 ends 01:50 (next day). Own times 40/5/20, long after every 2: ends 19:10. Subjects take turns; Sessions finished so far shows the next one. Honest limit: no live countdown or alarm in this framework, so it is a session planner and the note says to set the phone timer at the times shown. Caps: 30 sessions, 16-hour day.",
    "problems": []
   },
   {
@@ -14787,6 +17091,38 @@
    "problems": []
   },
   {
+   "key": "android/hajj-and-umrah-guide",
+   "name": "Hajj & Umrah Guide",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 34,
+    "errors": 6,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 617
+   },
+   "note": "Umrah: 7 steps (ihram, intention and Talbiyah, entering, 7-round Tawaf from the Black Stone with the Ka'bah on the left, two rak'ahs and Zamzam, Sa'i starting at Safa and ending at Marwah, shaving or a fingertip's length for women). Hajj Tamattu' adds 8-13 Dhul Hijjah: Mina, Arafah from midday to sunset, Muzdalifah, Jamrat al-Aqabah, sacrifice, shaving, Tawaf al-Ifadah and Sa'i, the three Jamarat in order small, middle, big, farewell Tawaf. Pebbles by hand: 7 + 21 + 21 = 49, or 70 when staying for the 13th. With 8 Dhul Hijjah = 2027-05-14 (a Friday), Arafah shows Saturday 15 May. Talbiyah wording from Sahih al-Bukhari 1549, 'Hajj is Arafah' from at-Tirmidhi 889. Essential rites marked only where all four schools agree (ihram, Tawaf, Arafah, Ifadah); Hanafi differences noted (Sa'i wajib, order on the 10th, Ifadah by the 12th, leaving Mina, joining prayers at Arafah). Limits: Ifrad and Qiran are not covered, and the app says it is a reminder, not a fatwa.",
+   "problems": []
+  },
+  {
    "key": "android/qibla-finder",
    "name": "Qibla Finder",
    "platform": "android",
@@ -15299,6 +17635,38 @@
    "problems": []
   },
   {
+   "key": "android/quotes-collection",
+   "name": "Quotes Collection",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 31,
+    "errors": 7,
+    "validate": 11,
+    "inputs": 6,
+    "outputs": 9,
+    "readme": 612
+   },
+   "note": "Default list of 5: 2 favourites, Benjamin Franklin most quoted (2), tags work 3, learning 2, family 1, time 1. Shortest-first order worked by counting characters: 26 (Bacon), 31, 31, 35, 45 (Einstein) -> lines 5, 3, 4, 1, 2. Quote of the day for epoch day 20,803 (odd) from the 2 favourites is the second. Repeat finder treats 'Patience pays.' and 'Patience, pays!' as the same. Default attributions checked (Poor Richard's Almanack 1737 and 1748, Einstein 1929, Bacon 1597). Limit: the list lives in one text box on the phone; the note says to back it up with Copy result.",
+   "problems": []
+  },
+  {
    "key": "android/digital-detox-timer",
    "name": "Digital Detox Timer",
    "platform": "android",
@@ -15328,6 +17696,38 @@
     "readme": 620
    },
    "note": "Checked defaults on 16 Dec 2026: 10-16 Dec = 45+90+30+60+20+75+50 = 370 min = 6h 10m, 53m a day; 60-minute goal met on 11, 13 and 15 Dec; today 50 of 60 (10m to go) so the streak is 1 day waiting for today; best day Fri 11 Dec 1h 30m; screen time 1500 min over 6 logged days = 4h 10m a day. 23:00-01:00 counts 2h on the start day; with last week's 5h and this week's 4h 30m screen time it says down 30m. A day adding up to more than 24 h is refused (double entry). Limits: Android does not let the app read usage or run a timer, so phone-free sessions and Digital Wellbeing screen time are typed in.",
+   "problems": []
+  },
+  {
+   "key": "android/daily-affirmations",
+   "name": "Daily Affirmations",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 30,
+    "errors": 7,
+    "validate": 9,
+    "inputs": 7,
+    "outputs": 7,
+    "readme": 614
+   },
+   "note": "Default day 2026-12-16 with 3 a day: 20,803 x 3 = 62,409, mod 56 = 25, so Calm line 4, then Gratitude and Family line 4, at 08:00, 15:00 and 22:00. Tomorrow: 62,412 mod 56 = 28, Self-worth line 5. 4 a day from 08:00 to 22:00 = 840 min / 3 = 280 min apart. Times must be later than the start and at least 15 minutes apart; own list de-duplicated. Limit: no notifications, so the note says to set phone alarms at the times shown; includes a gentle note that affirmations are not treatment.",
    "problems": []
   },
   {
@@ -15392,6 +17792,38 @@
     "readme": 613
    },
    "note": "Checked by hand: this week 190 + 170 + 255 + 210 + 165 + 160 + 150 = 1,300 min / 7 = 3:06 a day, goal 3:00 met on 4 days; the week before 1,740 / 7 = 248.6, so 1:03 less a day (25% down); YouTube 505 min = 8:25 (1:12 a day), over its 1:00 limit on 4 days; 185.7 min x 365 = 1,130 hours, 47 days a year; streak 3 (14-16 Dec). With today not yet logged, the week is 6 days at 3:05 and the streak still counts to yesterday. Limits (honest): the app cannot read phone usage (no such permission in this framework); times are typed from Digital Wellbeing. Averages use logged days only.",
+   "problems": []
+  },
+  {
+   "key": "android/kindness-challenge",
+   "name": "Kindness Challenge",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 35,
+    "errors": 6,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 616
+   },
+   "note": "Start 2026-12-01, today 2026-12-16 = day 16 of 30. Start epoch day 20,788 + 15 = 20,803, mod 32 = 3: the first Online idea. Marks YYYNYYYYYYYYYYY: 14 of 15 = 93%, current streak 11 (days 5 to 15), best 11. Missing days before today reset the streak and are counted; before the start it shows the countdown and day 1's act; after the end it shows Finished and the unmarked days. 32 free acts, written for the app, suited to Pakistan (water for riders, not bargaining with poor vendors, checking rumours before forwarding).",
    "problems": []
   },
   {

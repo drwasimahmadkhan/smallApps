@@ -60,6 +60,14 @@ test('bars respect a given max and otherwise scale to the largest', () => {
   w2.close();
 });
 
+test('a negative bar is drawn in the loss colour with the same length rule', () => {
+  const w = boot({ inputs: [{ id: 'n', label: 'N', type: 'number', value: '1' }], compute: () => ({ bars: [{ label: 'Gain', value: 40 }, { label: 'Loss', value: -20 }] }) });
+  const fills = [...w.document.querySelectorAll('.sa-bar-fill')];
+  assert.deepEqual(fills.map(e => e.style.width), ['100%', '50%']); // 20 / 40
+  assert.deepEqual(fills.map(e => e.classList.contains('sa-bar-neg')), [false, true]);
+  w.close();
+});
+
 test('Reset asks before clearing saved rows', () => {
   const spec = {
     inputs: [

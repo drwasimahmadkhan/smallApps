@@ -39,10 +39,11 @@ fun buildSpec() = AppSpec(
         Field("soon", "Remind when within (km)", default = "500"),
     ),
 ) { v ->
-    val km = Num.parse(v["km"], "Odometer", min = 0.0, max = 5e6); val per = Num.parse(v["perMonth"], "Km a month", positive = true, max = 50_000.0)
-    val today = Dates.parse(v["today"], "today"); val soonKm = Num.parse(v["soon"], "Remind distance", min = 0.0)
+    val km = Num.parse(v["km"], "Odometer", min = 0.0, max = 5e6); val per = Num.parse(v["perMonth"], "Km a month", min = 10.0, max = 50_000.0)
+    val today = Dates.parse(v["today"], "today"); val soonKm = Num.parse(v["soon"], "Remind distance", min = 0.0, max = 100_000.0)
     val rows = parseServices(v["list"]).map { s ->
         if (s.lastKm > km) fail("${s.name}: last done at ${Num.fmt(s.lastKm, 0)} km, more than the odometer now.")
+        if (s.lastDate.isAfter(today)) fail("${s.name}: the date last done, ${s.lastDate}, is after today.")
         val kmLeft = s.everyKm?.let { s.lastKm + it - km }
         val byDate = s.everyMonths?.let { s.lastDate.plusMonths(it.toLong()) }
         val byKmDate = kmLeft?.let { today.plusDays(Math.round(it / per * 30.4375)) }
@@ -56,6 +57,7 @@ fun buildSpec() = AppSpec(
             "Due soon" to rows.filter { it[3] == "Due soon" }.joinToString(", ") { it[0] }.ifEmpty { "None" },
             "Next up" to (rows.firstOrNull { it[3] == "OK" }?.let { "${it[0]} by ${it[2]}" } ?: "—")),
         columns = listOf("Service", "Distance", "Due by", "Status"), rows = rows,
-        note = "The due date is whichever comes first: the time limit or when you'll reach the km limit at your usual driving. Check your car's manual for intervals.",
+        note = "The due date is whichever comes first: the time limit or when you'll reach the km limit at your usual driving. " +
+            "Due soon means within your reminder distance or 30 days. Check your car's manual for intervals.",
     )
 }

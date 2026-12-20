@@ -19,9 +19,22 @@ def base(src, **kw):
 
 def test_numbers(tmp_path):
     src = make_pdf(tmp_path / "a.pdf", ["Cover", "Intro", "End"])
-    out = Path(app.compute(base(src, skip_first=True)).items[1][1])
+    r = app.compute(base(src, skip_first=True))
+    out = Path(r.items[1][1])
     t = pdf_texts(out)
     assert "Page" not in t[0] and "Page 1 of 2" in t[1] and "Page 2 of 2" in t[2]
+    assert dict(r.items)["First number"] == "Page 1 of 2" and dict(r.items)["Last number"] == "Page 2 of 2"
+
+
+def test_overlapping_ranges_number_each_page_once(tmp_path):
+    # by hand: "2-3, 2, 3" is pages 2 and 3 once each -> "2 / 3" and "3 / 3" when starting at 2
+    src = make_pdf(tmp_path / "a.pdf", ["A", "B", "C"])
+    r = app.compute(base(src, format="1 / N", pages="2-3, 2, 3", start="2"))
+    t = pdf_texts(Path(r.items[1][1]))
+    assert t[0] == "A" and t[1].count("/") == 1 and "2 / 3" in t[1] and "3 / 3" in t[2]
+    assert dict(r.items)["Pages numbered"] == "2"
+    with pytest.raises(InputError, match="too wide"):
+        app.compute(base(src, prefix="X" * 60, size="48"))
 
 
 @pytest.mark.parametrize("pos", core.POSITIONS)

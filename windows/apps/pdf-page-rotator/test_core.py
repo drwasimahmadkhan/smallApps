@@ -59,3 +59,23 @@ def test_more_bad_input(tmp_path):
         app.compute({"file": str(src), "pages": "1", "angle": "45°", "out": ""})
     with pytest.raises(InputError, match="Choose the PDF"):
         app.compute({"file": "", "pages": "1", "angle": "180°", "out": ""})
+
+
+def test_turns_stay_between_0_and_270(tmp_path):
+    """By hand: 270 + 180 = 450, which is 90 after a full turn; -90 + 90 = 0; a damaged 45 counts as 0 (nearest
+    quarter turn), so + 90 clockwise = 90; an upright page + 90 anti-clockwise = 270."""
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import NameObject, NumberObject
+
+    src = make_pdf(tmp_path / "s.pdf", ["A", "B", "C", "D"])
+    w = PdfWriter(clone_from=str(src))
+    for i, turn in ((0, 270), (1, -90), (2, 45)):
+        w.pages[i][NameObject("/Rotate")] = NumberObject(turn)
+    with open(tmp_path / "odd.pdf", "wb") as f:
+        w.write(f)
+    r = app.compute({"file": str(tmp_path / "odd.pdf"), "pages": "1", "angle": "180°", "out": ""})
+    assert PdfReader(r.items[2][1]).pages[0].rotation == 90
+    r = app.compute({"file": str(tmp_path / "odd.pdf"), "pages": "2-3", "angle": "90° clockwise", "out": ""})
+    assert [p.rotation for p in PdfReader(r.items[2][1]).pages] == [270, 0, 90, 0]
+    r = app.compute({"file": str(tmp_path / "odd.pdf"), "pages": "4", "angle": "90° anti-clockwise", "out": ""})
+    assert PdfReader(r.items[2][1]).pages[3].rotation == 270
