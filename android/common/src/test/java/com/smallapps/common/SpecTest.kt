@@ -220,4 +220,11 @@ class SpecTest {
         assertEquals(listOf("5,1", "2"), Rows.words("5,1 2,"))
         assertEquals(listOf("5", "1", "2"), Rows.words("5,1 2,", 3))
     }
+
+    @Test fun limitMessagesKeepYearsUngrouped() {
+        val year = assertThrows(InputError::class.java) { Num.parseInt("2030", "Year", min = 1900, max = 2026) }
+        assertEquals("Year must be at most 2026.", year.message)
+        val big = assertThrows(InputError::class.java) { Num.parse("2", "Amount", min = 25000.0) }
+        assertEquals("Amount must be at least 25,000.", big.message)
+    }
 }

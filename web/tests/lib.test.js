@@ -185,3 +185,27 @@ test('toCSV is unchanged by default; safe and csvFile add the guard and the BOM'
   assert.equal(L.csvFile(cols, rows), '\uFEFFName,Value\n\'=1+2,-5\nCafé,"\'@a,b"');
   assert.deepEqual(L.parseCSV(L.csvFile(cols, rows)), [cols, ["'=1+2", '-5'], ['Café', "'@a,b"]]); // parseCSV drops the BOM
 });
+
+test('randInt is unbiased, stays in range and reaches ranges wider than 2^32', () => {
+  // A rand() that walks every 32-bit step: with 3 values, each must come up equally often.
+  let i = 0;
+  const steps = 3 * 1000;
+  const walk = () => ((i++ * 1431655765) % 4294967296) / 4294967296;
+  const counts = [0, 0, 0];
+  for (let k = 0; k < steps; k++) counts[L.randInt(walk, 0, 2)]++;
+  assert.ok(Math.max(...counts) - Math.min(...counts) <= steps * 0.05);
+  const r = L.rng(7);
+  for (let k = 0; k < 2000; k++) { const x = L.randInt(r, -5, 5); assert.ok(x >= -5 && x <= 5 && Number.isInteger(x)); }
+  let big = false;
+  for (let k = 0; k < 50; k++) if (L.randInt(r, 0, 1e15) > 4294967296) big = true;
+  assert.ok(big);
+  assert.equal(L.randInt(r, 4, 4), 4);
+  assert.throws(() => L.randInt(r, 0, 2 ** 60), RangeError);
+});
+
+test('shuffle keeps every item and does not change the input', () => {
+  const a = [1, 2, 3, 4, 5, 6, 7, 8];
+  const s = L.shuffle(a, L.rng(3));
+  assert.deepEqual([...s].sort((x, y) => x - y), a);
+  assert.deepEqual(a, [1, 2, 3, 4, 5, 6, 7, 8]);
+});

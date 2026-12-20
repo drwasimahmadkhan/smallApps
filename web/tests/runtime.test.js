@@ -306,3 +306,21 @@ test('a binary file input gives compute the bytes; text stays the default', asyn
   w.close();
 });
 const L_hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+test('a noSave input (a password) is never written to storage or read back from it', () => {
+  const spec = {
+    inputs: [
+      { id: 'pw', label: 'Password', type: 'text', value: 'example', noSave: true },
+      { id: 'n', label: 'Count', type: 'number', value: '1' }
+    ],
+    compute: v => ({ items: [{ label: 'Echo', value: v.pw + ' ' + v.n }] })
+  };
+  const w = boot(spec, { pw: 'old secret', n: '4' });
+  assert.equal(w.SmallRuntime.getValues().pw, 'example'); // an old saved password is ignored
+  assert.equal(w.SmallRuntime.getValues().n, '4');
+  typeInto(w, 'pw', 'my real password');
+  typeInto(w, 'n', '9');
+  assert.equal(w.SmallRuntime.getValues().pw, 'my real password');
+  assert.deepEqual(stored(w), { n: '9' });
+  assert.ok(!JSON.stringify(storageOf(w)).includes('my real password'));
+});

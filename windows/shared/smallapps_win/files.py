@@ -260,3 +260,16 @@ def remove_partial(tmp: Path) -> None:
         Path(tmp).unlink(missing_ok=True)
     except OSError:
         pass
+
+
+_PLAIN_NUMBER = re.compile(r"[+-]?(\d{1,3}(,\d{2,3})*|\d+)(\.\d+)?%?")
+
+
+def csv_safe_cell(value) -> str:
+    """A table cell made safe to open in Excel: text that starts like a formula (= + - @, tab or
+    return) gets a leading apostrophe, so it shows as typed and never runs. Plain numbers such as
+    "-1,250.50" or "+5%" are left alone, so they still add up."""
+    s = "" if value is None else str(value)
+    if not s or s[0] not in "=+-@\t\r":
+        return s
+    return s if _PLAIN_NUMBER.fullmatch(s) else "'" + s

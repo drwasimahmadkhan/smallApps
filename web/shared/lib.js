@@ -322,12 +322,30 @@
     };
   }
 
-  function randInt(rand, min, max) { return min + Math.floor(rand() * (max - min + 1)); }
+  const TWO32 = 4294967296, TWO53 = 9007199254740992;
+  /**
+   * A whole number from min to max inclusive, every value equally likely (no modulo bias).
+   * rand() gives 32-bit steps, so ranges wider than 2^32 combine two draws (up to 2^53 values).
+   */
+  function randInt(rand, min, max) {
+    const n = max - min + 1;
+    if (!Number.isSafeInteger(min) || !Number.isSafeInteger(max) || n < 1 || n > TWO53) throw new RangeError('randInt range must be whole numbers within 2^53');
+    if (n === 1) return min;
+    if (n <= TWO32) {
+      const limit = TWO32 - (TWO32 % n); // draws at or above this would favour low values
+      for (;;) { const x = Math.floor(rand() * TWO32); if (x < limit) return min + Math.floor(x * n / limit); }
+    }
+    const limit = TWO53 - (TWO53 % n);
+    for (;;) {
+      const x = Math.floor(rand() * 2097152) * TWO32 + Math.floor(rand() * TWO32);
+      if (x < limit) return min + (x % n);
+    }
+  }
 
   function shuffle(arr, rand) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(rand() * (i + 1));
+      const j = randInt(rand, 0, i);
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
