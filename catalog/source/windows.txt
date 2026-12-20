@@ -159,7 +159,7 @@ Environment Variables Editor | Edit PATH and variables safely
 Font Viewer | Preview installed fonts
 Registry Backup Tool | Back up registry keys
 Power Plan Switcher | Change power plans quickly
-Desktop Icon Saver | Save and restore icon layout
+Restore Point Creator | Make and list System Restore points
 Display Resolution Switcher | Change resolution quickly
 Bluetooth Device Lister | Paired devices list
 Printer Manager | Default printer and queue

@@ -21,7 +21,11 @@ import java.time.ZoneId
  */
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == ReminderEngine.ACTION_FIRE) ReminderEngine.run(context)
+        when (intent.action) {
+            ReminderEngine.ACTION_FIRE -> ReminderEngine.run(context)
+            PlaceWatch.ACTION_PLACE -> PlaceWatch.onAlert(context, intent)
+            QuietSwitch.ACTION_QUIET -> QuietSwitch.run(context, fromAlarm = true)
+        }
     }
 }
 
@@ -34,7 +38,12 @@ class ReminderRestartReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED,
-            Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED -> ReminderEngine.run(context)
+            Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED -> {
+                ReminderEngine.run(context)
+                // Apps without places or quiet hours have nothing saved, so these do nothing there.
+                PlaceWatch.restore(context)
+                QuietSwitch.run(context)
+            }
         }
     }
 }
@@ -130,7 +139,15 @@ object ReminderEngine {
         val pi = alarmIntent(c)
         val next = Reminders.next(plans, local(nowMs))
         if (next == null) { am.cancel(pi); return }
-        val at = Reminders.alarmAt(nowMs, millis(next.second))
+        setAlarm(c, Reminders.alarmAt(nowMs, millis(next.second)), pi)
+    }
+
+    /** The epoch milliseconds of a local time, for other parts of the reminder feature. */
+    fun epochMs(t: LocalDateTime): Long = millis(t)
+
+    /** Sets an inexact alarm that still fires while the phone dozes (no exact-alarm permission needed) for [pi] at [at]. */
+    fun setAlarm(c: Context, at: Long, pi: PendingIntent) {
+        val am = c.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         try {
             // Android 6+: inexact but allowed while the phone dozes, and no exact-alarm permission is needed.
             AlarmManager::class.java.getMethod("setAndAllowWhileIdle", Int::class.javaPrimitiveType, Long::class.javaPrimitiveType, PendingIntent::class.java)
@@ -141,14 +158,14 @@ object ReminderEngine {
     }
 
     /** PendingIntent.FLAG_IMMUTABLE (Android 6+, required from Android 12), read by name for the old local API stubs. */
-    private fun immutable(): Int = try { PendingIntent::class.java.getField("FLAG_IMMUTABLE").getInt(null) } catch (e: Exception) { 0 }
+    fun immutable(): Int = try { PendingIntent::class.java.getField("FLAG_IMMUTABLE").getInt(null) } catch (e: Exception) { 0 }
 
     private fun alarmIntent(c: Context): PendingIntent =
         PendingIntent.getBroadcast(c, ALARM_REQUEST, Intent(c, ReminderReceiver::class.java).setAction(ACTION_FIRE),
             PendingIntent.FLAG_UPDATE_CURRENT or immutable())
 
     /** The notification channel (Android 8+), made through reflection so this compiles against the old local API stubs. */
-    private fun ensureChannel(c: Context) {
+    fun ensureChannel(c: Context) {
         if (Build.VERSION.SDK_INT < 26) return
         try {
             val nm = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -167,25 +184,31 @@ object ReminderEngine {
 
     // The app asks for POST_NOTIFICATIONS (ReminderActivity) before reminders can be turned on, and features.txt adds it
     // to the manifest; without it Android 13+ simply drops the notification.
+    private fun show(c: Context, index: Int, plan: ReminderPlan, slot: LocalDateTime) =
+        notifyNow(c, NOTIFY_BASE + index.coerceIn(0, 99), plan.title, Reminders.messageFor(plan, slot), millis(slot))
+
+    /**
+     * Shows one notification on the shared reminders channel; tapping it opens the app. [id] 7400-7499 are the reminder
+     * plans' own; other parts of the reminder feature use their own ids.
+     */
     @SuppressLint("NotificationPermission", "MissingPermission")
-    private fun show(c: Context, index: Int, plan: ReminderPlan, slot: LocalDateTime) {
+    fun notifyNow(c: Context, id: Int, title: String, text: String, whenMs: Long = System.currentTimeMillis()) {
         ensureChannel(c)
         val nm = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val text = Reminders.messageFor(plan, slot)
         val icon = c.resources.getIdentifier("ic_notify", "drawable", c.packageName).takeIf { it != 0 } ?: c.applicationInfo.icon
         @Suppress("DEPRECATION")
         val b = Notification.Builder(c)
             .setSmallIcon(icon)
-            .setContentTitle(plan.title)
+            .setContentTitle(title)
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
-            .setWhen(millis(slot))
+            .setWhen(whenMs)
             .setAutoCancel(true)
         try { Notification.Builder::class.java.getMethod("setChannelId", String::class.java).invoke(b, CHANNEL) } catch (e: Exception) { }
         c.packageManager.getLaunchIntentForPackage(c.packageName)?.let { open ->
             open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             b.setContentIntent(PendingIntent.getActivity(c, OPEN_REQUEST, open, PendingIntent.FLAG_UPDATE_CURRENT or immutable()))
         }
-        nm.notify(NOTIFY_BASE + index.coerceIn(0, 99), b.build())
+        nm.notify(id, b.build())
     }
 }

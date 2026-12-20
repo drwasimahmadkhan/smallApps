@@ -27,6 +27,16 @@ class PermissionsTest {
         assertThrows(IllegalArgumentException::class.java) { Permissions.parse("android.permission.INTERNET") }
     }
 
+    @Test fun backgroundLocationAndDoNotDisturbAccess() {
+        val names = Permissions.parse("android.permission.ACCESS_FINE_LOCATION\nandroid.permission.ACCESS_COARSE_LOCATION\n" +
+            "android.permission.ACCESS_BACKGROUND_LOCATION\nandroid.permission.ACCESS_NOTIFICATION_POLICY")
+        assertEquals(4, names.size)
+        // Background location is only ever granted on top of location while in use, so it cannot be listed alone.
+        val e = assertThrows(IllegalArgumentException::class.java) { Permissions.parse("android.permission.ACCESS_BACKGROUND_LOCATION") }
+        assertTrue(e.message!!.contains("ACCESS_FINE_LOCATION"))
+        assertEquals("switching Do Not Disturb", Permissions.describe(Permissions.NOTIFICATION_POLICY))
+    }
+
     @Test fun friendlyNames() {
         assertEquals("the microphone", Permissions.describe(Permissions.RECORD_AUDIO))
         assertEquals("precise location (GPS)", Permissions.describe(Permissions.FINE_LOCATION))

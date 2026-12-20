@@ -25,6 +25,10 @@ object Permissions {
     const val POST_NOTIFICATIONS = "android.permission.POST_NOTIFICATIONS"
     const val VIBRATE = "android.permission.VIBRATE"
     const val RECEIVE_BOOT_COMPLETED = "android.permission.RECEIVE_BOOT_COMPLETED"
+    /** Location while the app is closed (Android 10+); the user grants it on the settings page ("Allow all the time"). */
+    const val BACKGROUND_LOCATION = "android.permission.ACCESS_BACKGROUND_LOCATION"
+    /** Lets the app switch Do Not Disturb, once the user also allows it on the "Do Not Disturb access" settings page. */
+    const val NOTIFICATION_POLICY = "android.permission.ACCESS_NOTIFICATION_POLICY"
 
     /** Shared reminder notifications that fire while the app is closed. */
     const val REMINDERS = "reminders"
@@ -32,7 +36,7 @@ object Permissions {
     /** The features an app may list in features.txt, with the permissions each one adds to the app's manifest. */
     val FEATURES: Map<String, List<String>> = mapOf(REMINDERS to listOf(POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED))
 
-    val ALLOWED = listOf(RECORD_AUDIO, FINE_LOCATION, COARSE_LOCATION, CAMERA, POST_NOTIFICATIONS, VIBRATE)
+    val ALLOWED = listOf(RECORD_AUDIO, FINE_LOCATION, COARSE_LOCATION, CAMERA, POST_NOTIFICATIONS, VIBRATE, BACKGROUND_LOCATION, NOTIFICATION_POLICY)
 
     /** The permission names in a permissions.txt, in file order without repeats; IllegalArgumentException if one is not allowed. */
     fun parse(text: String): List<String> {
@@ -43,6 +47,9 @@ object Permissions {
         }
         require(FINE_LOCATION !in names || COARSE_LOCATION in names) {
             "permissions.txt: $FINE_LOCATION needs $COARSE_LOCATION on its own line too (Android 12+ asks for both together)"
+        }
+        require(BACKGROUND_LOCATION !in names || FINE_LOCATION in names) {
+            "permissions.txt: $BACKGROUND_LOCATION needs $FINE_LOCATION (and $COARSE_LOCATION): it can only be granted after location while in use"
         }
         return names
     }
@@ -70,6 +77,8 @@ object Permissions {
         POST_NOTIFICATIONS -> "notifications"
         VIBRATE -> "vibration"
         RECEIVE_BOOT_COMPLETED -> "starting reminders again after the phone restarts"
+        BACKGROUND_LOCATION -> "location while the app is closed (\"Allow all the time\")"
+        NOTIFICATION_POLICY -> "switching Do Not Disturb"
         else -> name.substringAfterLast('.').lowercase().replace('_', ' ')
     }
 }

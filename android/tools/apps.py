@@ -32,6 +32,8 @@ ALLOWED_PERMISSIONS = {
     "android.permission.CAMERA": "camera",
     "android.permission.POST_NOTIFICATIONS": "notifications",
     "android.permission.VIBRATE": "vibration",
+    "android.permission.ACCESS_BACKGROUND_LOCATION": "location while the app is closed (only if you choose \"Allow all the time\")",
+    "android.permission.ACCESS_NOTIFICATION_POLICY": "Do Not Disturb access (switched only at the quiet-hours times you set)",
 }
 
 
@@ -50,6 +52,8 @@ def permissions(app_dir: Path) -> list:
         raise ValueError(f"permissions.txt: not allowed: {', '.join(bad)} (allowed: {', '.join(ALLOWED_PERMISSIONS)})")
     if "android.permission.ACCESS_FINE_LOCATION" in names and "android.permission.ACCESS_COARSE_LOCATION" not in names:
         raise ValueError("permissions.txt: android.permission.ACCESS_FINE_LOCATION needs android.permission.ACCESS_COARSE_LOCATION too")
+    if "android.permission.ACCESS_BACKGROUND_LOCATION" in names and "android.permission.ACCESS_FINE_LOCATION" not in names:
+        raise ValueError("permissions.txt: android.permission.ACCESS_BACKGROUND_LOCATION needs android.permission.ACCESS_FINE_LOCATION too")
     return names
 
 

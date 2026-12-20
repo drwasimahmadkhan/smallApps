@@ -1,0 +1,17 @@
+{
+ "windows/restore-point-creator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: WMI time 20261218093005.123456-000 (UTC) is 14:30 on a Pakistan PC (UTC+5); /Date(1797586205000)/ = 20,805 days after 1 Jan 1970 + 9:30:05 = 18 Dec 2026 09:30:05 UTC; '18.12.2026 14:30:05' (German), '12/18/2026 2:30 PM' (US) and Urdu digits read as 18 Dec 2026 14:30; '04/03/2026' is read day first and flagged as unclear. With the newest point at 14:30 and the PC clock at 20:30, Windows' 1440-minute rule means the next point is allowed after 2026-12-19 14:30, which the app warns about before asking and explains afterwards when the before/after list shows no new sequence number. The description is single-quoted for PowerShell (', curly single quotes doubled; $, backticks and double quotes stay literal) and the script goes in -EncodedCommand as an argument list. Limits: admin and System Protection are detected from IsUserAnAdmin and the registry (RPSessionInterval, DisableSR policy), which says whether protection is on for any drive, not specifically C:; Windows' error text then covers the rest. It does not turn System Protection on or change the creation frequency for you (it says where to); it never deletes restore points. WMI times are assumed to carry their own UTC offset; restore-point type numbers above 13 show as 'Other (type N)'.",
+  "fixed": [
+   "a point made 5 h 59 min ago read '5 hours ago'; hours now round to the nearest",
+   "the table after a slow create could call the new point 'in the future'; the clock now moves to the newest point",
+   "a failed list said 'could not make the restore point'; it now says 'could not list the restore points'",
+   "an empty list for a non-administrator now says Windows may show points only to administrators",
+   "curly single quotes (which PowerShell treats as quotes) are now doubled too"
+  ],
+  "drop": false
+ }
+}

@@ -1,22 +1,22 @@
 {
  "summary": {
   "total": 1000,
-  "built": 991,
+  "built": 1000,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 449
+    "built": 450
    },
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 299
+    "built": 300
    },
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 243
+    "built": 250
    }
   }
  },
@@ -2708,7 +2708,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "mg/kg dosing arithmetic for caregivers",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/dosage-by-weight-calculator"
   },
   {
@@ -6063,13 +6063,13 @@
   },
   {
    "id": 605,
-   "slug": "desktop-icon-saver",
-   "name": "Desktop Icon Saver",
+   "slug": "restore-point-creator",
+   "name": "Restore Point Creator",
    "platform": "windows",
    "category": "System & Maintenance",
-   "tagline": "Save and restore icon layout",
-   "status": "planned",
-   "path": "windows/apps/desktop-icon-saver"
+   "tagline": "Make and list System Restore points",
+   "status": "built",
+   "path": "windows/apps/restore-point-creator"
   },
   {
    "id": 606,
@@ -8308,7 +8308,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Reminders when you reach a place",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/reminder-by-location"
   },
   {
@@ -8508,7 +8508,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Quiet hours schedule",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/do-not-disturb-scheduler"
   },
   {
@@ -8768,7 +8768,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Copy text from photos",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/text-scanner-ocr"
   },
   {
@@ -8778,7 +8778,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Scan pages to PDF",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/document-scanner"
   },
   {
@@ -8788,7 +8788,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Open PDFs offline",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/pdf-viewer-lite"
   },
   {
@@ -9128,7 +9128,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Daily duas offline",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/islamic-duas-collection"
   },
   {
@@ -9138,7 +9138,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "One hadith each day",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/hadith-of-the-day"
   },
   {
