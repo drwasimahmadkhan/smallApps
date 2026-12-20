@@ -10,7 +10,7 @@ Reduce photo size with quality control.
 
 - **Images (pick files, or a folder below)**
 - **Or a folder of images**
-- **Include subfolders**
+- **Include subfolders** — Subfolders are copied into the output; earlier 'compressed' folders are skipped
 - **Quality (10-100, 75 is a good balance)**
 - **Limit longest side to (px, 0 = keep size)**
 - **Save as**

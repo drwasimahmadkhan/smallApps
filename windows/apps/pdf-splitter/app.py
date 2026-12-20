@@ -29,9 +29,13 @@ def compute(v: dict) -> Result:
         fail(f"The save folder is a file, not a folder: {out_dir}")
     files = core.split(src, out_dir, groups, titles)
     used = len({i for g in groups for i in g})
+    note = ""
+    if mode == core.MODES[2] and len(groups) == 1 and "," in v["ranges"]:
+        note = ("Everything went into one file because the ranges are separated by commas. "
+                "Separate them with ; to get one file for each range.")
     return Result(items=[("Files created", str(len(files))), ("Folder", str(out_dir)),
                          ("Pages in the PDF", str(total)), ("Pages not in any file", str(total - used))],
-                  columns=["File", "Pages"], rows=[[f.name, len(g)] for f, g in zip(files, groups)])
+                  columns=["File", "Pages"], rows=[[f.name, len(g)] for f, g in zip(files, groups)], note=note)
 
 
 SPEC = {

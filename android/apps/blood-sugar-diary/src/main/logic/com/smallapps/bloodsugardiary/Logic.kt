@@ -45,7 +45,8 @@ fun buildSpec() = AppSpec(
     Output(
         items = listOf("Average" to "${show(log.map { it.mg }.average())} $unit", "In range" to Num.pct((log.size - lows - highs) * 100.0 / log.size, 0),
             "Lows" to "$lows", "Highs" to "$highs",
-            "Estimated A1c" to Num.pct((log.map { it.mg }.average() + 46.7) / 28.7, 1)),
+            "Estimated A1c" to Num.pct((log.map { it.mg }.average() + 46.7) / 28.7, 1),
+            "Readings" to log.map { it.date }.let { d -> "${log.size} over ${java.time.temporal.ChronoUnit.DAYS.between(d.min(), d.max()) + 1} days (${d.min()} to ${d.max()})" }),
         columns = listOf("When", "Readings", "Average", "Lowest", "Highest"),
         rows = groups.map { (t, l) -> listOf(t, "${l.size}", show(l.map { it.mg }.average()), show(l.minOf { it.mg }), show(l.maxOf { it.mg })) },
         note = "Estimated A1c uses the ADAG formula and means little until you have about 3 months of readings. Targets differ from person to person; set the limits your doctor gave you. If a low reading comes with shaking, sweating or confusion, take sugar right away and get help.",

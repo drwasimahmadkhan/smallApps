@@ -1,22 +1,22 @@
 {
  "summary": {
   "total": 1000,
-  "built": 428,
+  "built": 502,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 169
+    "built": 199
    },
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 83
+    "built": 103
    },
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 176
+    "built": 200
    }
   }
  },
@@ -328,7 +328,7 @@
    "platform": "web",
    "category": "Finance",
    "tagline": "Monthly bill from units with slab-based tariff",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/electricity-bill-estimator"
   },
   {
@@ -858,7 +858,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Convert between bytes, KB, MB, GB with binary or decimal",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/byte-size-converter"
   },
   {
@@ -968,7 +968,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Convert pasted spreadsheet rows to a Markdown table",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/table-to-markdown"
   },
   {
@@ -1108,7 +1108,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Characters, bytes and lines of any text",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/string-length-counter"
   },
   {
@@ -1118,7 +1118,7 @@
    "platform": "web",
    "category": "Developer Tools",
    "tagline": "Choose an open-source license by your needs",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/license-picker"
   },
   {
@@ -1238,7 +1238,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Count paragraphs and average sentence length",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/paragraph-counter"
   },
   {
@@ -1248,7 +1248,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Fill reusable email templates with variables",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/email-template-builder"
   },
   {
@@ -1428,7 +1428,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Pick key sentences from a long text",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/text-summarizer-extractive"
   },
   {
@@ -1508,7 +1508,7 @@
    "platform": "web",
    "category": "Text & Writing",
    "tagline": "Hashtags from keywords for posts",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/hashtag-generator"
   },
   {
@@ -1678,7 +1678,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Find overlapping working hours across zones",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/time-zone-meeting-planner"
   },
   {
@@ -1698,7 +1698,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Business days between dates excluding holidays",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/working-days-calculator"
   },
   {
@@ -1728,7 +1728,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "ISO week number of any date",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/week-number-finder"
   },
   {
@@ -1768,7 +1768,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Score options against weighted criteria",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/decision-matrix"
   },
   {
@@ -1778,7 +1778,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Weigh a decision with scored pros and cons",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/pros-and-cons-list"
   },
   {
@@ -1798,7 +1798,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Rotate staff shifts across a week",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/shift-schedule-planner"
   },
   {
@@ -1888,7 +1888,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Tasks that repeat daily, weekly or monthly",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/recurring-task-planner"
   },
   {
@@ -1898,7 +1898,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Weekly hours from start and end times with breaks",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/timesheet-calculator"
   },
   {
@@ -1908,7 +1908,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Add and subtract time durations",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/hours-and-minutes-calculator"
   },
   {
@@ -1918,7 +1918,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Best bedtime or wake time by sleep cycles",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/sleep-calculator"
   },
   {
@@ -1988,7 +1988,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Cumulative GPA across semesters",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/cgpa-calculator"
   },
   {
@@ -1998,7 +1998,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Convert between marks percentage and CGPA",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/percentage-to-cgpa-converter"
   },
   {
@@ -2058,7 +2058,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Add, subtract, multiply and divide fractions",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/fraction-calculator"
   },
   {
@@ -2118,7 +2118,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Mean, median, mode, variance and standard deviation",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/statistics-calculator"
   },
   {
@@ -2128,7 +2128,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Combinations, permutations and basic probability",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/probability-calculator"
   },
   {
@@ -2138,7 +2138,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Add, multiply and find determinant and inverse",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/matrix-calculator"
   },
   {
@@ -2158,7 +2158,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Molar mass from a chemical formula",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/molar-mass-calculator"
   },
   {
@@ -2248,7 +2248,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Convert numbers to Roman numerals and back",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/roman-numeral-converter"
   },
   {
@@ -2258,7 +2258,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Round to significant figures",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/significant-figures-calculator"
   },
   {
@@ -2288,7 +2288,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Simplify and scale ratios",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/ratio-calculator"
   },
   {
@@ -2298,7 +2298,7 @@
    "platform": "web",
    "category": "Education & Study",
    "tagline": "Simple and weighted averages",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/average-calculator"
   },
   {
@@ -6128,7 +6128,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Tree view for large JSON files",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/json-viewer-desktop"
   },
   {
@@ -6138,7 +6138,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Tail and filter big log files",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/log-file-viewer"
   },
   {
@@ -6148,7 +6148,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Test regex against files",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/regex-tester-desktop"
   },
   {
@@ -6198,7 +6198,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Edit CSV files in a grid",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/csv-editor"
   },
   {
@@ -6208,7 +6208,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Encode files to Base64",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/base64-file-encoder"
   },
   {
@@ -6218,7 +6218,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "MD5, SHA-1, SHA-256 of files",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/hash-calculator"
   },
   {
@@ -6238,7 +6238,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Lines of code by language",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/code-line-counter"
   },
   {
@@ -6368,7 +6368,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Delete node_modules folders to free space",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/node-modules-cleaner"
   },
   {
@@ -6408,7 +6408,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Find TODO and FIXME across a project",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/todo-comment-finder"
   },
   {
@@ -6428,7 +6428,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Remove build and cache folders",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/build-artifact-cleaner"
   },
   {
@@ -7088,7 +7088,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Customer credit and payments book",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/customer-ledger-khata"
   },
   {
@@ -7098,7 +7098,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Purchases and payments to suppliers",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/supplier-ledger"
   },
   {
@@ -7108,7 +7108,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Daily sales with totals",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/sales-register"
   },
   {
@@ -7158,7 +7158,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Inventory value by average cost",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/stock-valuation"
   },
   {
@@ -7178,7 +7178,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Customer orders and status",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/order-tracker"
   },
   {
@@ -7188,7 +7188,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Business expenses by category",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/expense-book-business"
   },
   {
@@ -7198,7 +7198,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Daily cash in and out",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/cash-book"
   },
   {
@@ -7228,7 +7228,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Points per customer",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/loyalty-points-tracker"
   },
   {
@@ -7278,7 +7278,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Measurements and delivery dates",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/tailor-order-book"
   },
   {
@@ -7368,7 +7368,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Totals, grades and positions",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/marks-sheet-calculator"
   },
   {
@@ -7768,7 +7768,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Steps for common emergencies",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/first-aid-guide-offline"
   },
   {
@@ -7838,7 +7838,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Store reports and results offline",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/health-records-vault"
   },
   {
@@ -8158,7 +8158,7 @@
    "platform": "android",
    "category": "Finance",
    "tagline": "Photograph and store receipts",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/receipts-keeper"
   },
   {
@@ -8338,7 +8338,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Named timers for cooking and more",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/timer-presets"
   },
   {
@@ -8348,7 +8348,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Save copied text for later",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/clipboard-notes"
   },
   {
@@ -8358,7 +8358,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "One-tap favourite contacts",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/quick-contacts-dial"
   },
   {
@@ -8388,7 +8388,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Private daily journal with lock",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/journal"
   },
   {
@@ -8748,7 +8748,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Find big files to delete",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/storage-cleaner-guide"
   },
   {
@@ -8798,7 +8798,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Measure plot sizes on maps",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/screen-ruler-for-plots"
   },
   {
@@ -8978,7 +8978,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Daily new words",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/vocabulary-builder-mobile"
   },
   {
@@ -8988,7 +8988,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Common words offline",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/english-to-urdu-dictionary-offline"
   },
   {
@@ -9078,7 +9078,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Typing drills on phone",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/typing-practice"
   },
   {
@@ -9098,7 +9098,7 @@
    "platform": "android",
    "category": "Education",
    "tagline": "Numbers and counting games",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/kids-counting"
   },
   {
@@ -9278,7 +9278,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Height and weight percentiles",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/baby-growth-tracker"
   },
   {
@@ -9498,7 +9498,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Trip packing",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/packing-list"
   },
   {
@@ -9518,7 +9518,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Useful phrases offline",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/phrasebook"
   },
   {
@@ -9548,7 +9548,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Meter expiry reminder",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/parking-timer"
   },
   {
@@ -9588,7 +9588,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Direction of Qibla with compass",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/qibla-finder"
   },
   {
@@ -9598,7 +9598,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Accurate prayer times by location",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/prayer-times"
   },
   {
@@ -9628,7 +9628,7 @@
    "platform": "android",
    "category": "Travel",
    "tagline": "Documents per visa type",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/visa-checklist"
   },
   {
@@ -9678,7 +9678,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Sehri and iftar times",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/ramadan-timetable"
   },
   {
@@ -9708,7 +9708,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Names with meanings",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/99-names-of-allah"
   },
   {
@@ -9718,7 +9718,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Shares of heirs",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/islamic-inheritance-mobile"
   },
   {
@@ -9768,7 +9768,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Time away from phone",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/digital-detox-timer"
   },
   {

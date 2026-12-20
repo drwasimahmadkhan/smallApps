@@ -10,7 +10,9 @@ Encode or decode Base64 text safely with Unicode.
 
 - Full Unicode (Urdu, emoji) support
 - URL-safe variant
-- Clear error for invalid input
+- Binary data shown as hex bytes
+- Accepts a pasted data: URL
+- Clear error for invalid input or wrong padding
 
 ## Run
 

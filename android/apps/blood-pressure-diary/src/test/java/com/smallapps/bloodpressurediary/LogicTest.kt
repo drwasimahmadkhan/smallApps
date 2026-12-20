@@ -17,6 +17,12 @@ class LogicTest {
         assertEquals("Normal", category(118, 76)); assertEquals("Elevated", category(124, 78)); assertEquals("High, stage 1", category(119, 80))
         assertEquals("High, stage 2", category(150, 85)); assertEquals("High, stage 2", category(180, 120)); assertEquals("Very high (seek care now)", category(185, 100))
     }
+    @Test fun boundaries() {
+        // ACC/AHA 2017: 120-129 with bottom under 80 is elevated; a bottom of exactly 80 is stage 1; 140 or 90 is stage 2.
+        assertEquals("Elevated", category(129, 79)); assertEquals("High, stage 1", category(120, 80)); assertEquals("High, stage 1", category(139, 89))
+        assertEquals("High, stage 2", category(140, 70)); assertEquals("High, stage 2", category(110, 90)); assertEquals("Very high (seek care now)", category(150, 121))
+        assertEquals("Average of the last 5", spec.compute(spec.defaults()).items[0].first)
+    }
     @Test fun lastTwo() {
         // (126+124)/2 = 125, (80+79)/2 = 79.5 rounds to 80.
         val o = spec.compute(spec.defaults() + ("last" to "2")); assertEquals("125/80", o.items[0].second)

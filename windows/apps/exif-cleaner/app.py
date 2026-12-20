@@ -1,13 +1,13 @@
 """EXIF Cleaner — remove location and camera metadata in bulk."""
 import core
-from smallapps_win.images import FILETYPES, collect, output_dir
+from smallapps_win.images import FILETYPES, output_dir
 from smallapps_win.spec import Input, Result, fail
 
 
 def compute(v: dict) -> Result:
     if v["mode"] not in core.MODES:
         fail("Choose what to remove.")
-    paths = collect(v["files"], v["folder"], bool(v["recursive"]))
+    paths, skipped = core.collect_images(v["files"], v["folder"], bool(v["recursive"]), v["out"], core.OUT_NAMES)
     out = output_dir(v["out"], paths[0], "cleaned")
     rows, ok, located = [], 0, 0
     for p in paths:
@@ -21,7 +21,9 @@ def compute(v: dict) -> Result:
     return Result(items=[("Photos cleaned", f"{ok} of {len(paths)}"), ("Had a location", str(located)),
                          ("Folder", str(out))],
                   columns=["Photo", "Saved as", "Removed"], rows=rows,
-                  note="JPG photos keep their exact picture quality. Your original files are unchanged.")
+                  note="JPG photos keep their exact picture quality. Your original files are unchanged."
+                  + (f" {skipped} subfolder(s) were not searched: links/junctions, the output folder, or 'cleaned' "
+                     "folders from earlier runs." if skipped else ""))
 
 
 SPEC = {

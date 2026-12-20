@@ -37,7 +37,8 @@ fun buildSpec() = AppSpec(
     val waistCm = last.waist * cm
     val waistRisk = when { waistCm > w2 -> "high risk (above ${w2.toInt()} cm)"; waistCm > w1 -> "increased risk (above ${w1.toInt()} cm)"; else -> "low risk" }
     val chests = log.mapNotNull { it.chest }
-    fun change(a: Double, b: Double) = (if (b - a > 0) "+" else "") + Num.fmtSmart(Num.round(b - a, 1), 1) + " $u"
+    // Round first, then pick the sign, so a 0.04 change shows "0", not "+0".
+    fun change(a: Double, b: Double) = Num.round(b - a, 1).let { c -> (if (c > 0) "+" else "") + Num.fmtSmart(if (c == 0.0) 0.0 else c, 1) } + " $u"
     Output(
         items = listOf("Waist change" to change(first.waist, last.waist), "Hips change" to change(first.hips, last.hips),
             "Waist-to-hip ratio" to "${Num.fmt(whr, 2)} (${if (whr < limit) "below" else "at or above"} ${Num.fmt(limit, 2)})",

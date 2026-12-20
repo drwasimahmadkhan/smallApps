@@ -8,7 +8,7 @@ Sort a messy folder into subfolders by file type.
 
 ## Options
 
-- **Folder to organize** — Only files directly in this folder are moved.
+- **Folder to organize** — Only files directly in this folder are moved. Unfinished downloads, Office lock files (~$...), links and system files stay.
 - **Also move unknown types into 'Other'**
 - **Move the files**
 
