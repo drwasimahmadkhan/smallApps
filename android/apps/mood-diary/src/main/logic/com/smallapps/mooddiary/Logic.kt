@@ -82,6 +82,6 @@ fun buildSpec() = AppSpec(
         columns = listOf("Date", "Mood", "Note"),
         rows = all.reversed().map { listOf(it.date.toString(), "${it.mood} ${WORDS[it.mood - 1]}", it.note) },
         note = (if (low) "Your mood has been low for a while. Talking to someone you trust, or to a doctor, really can help. " else "") +
-            "Your diary stays on this phone. Tags show the average mood on days you used them, not what caused it.",
+            "Android cloud backup is disabled for your diary. Tags show the average mood on days you used them, not what caused it.",
     )
 }

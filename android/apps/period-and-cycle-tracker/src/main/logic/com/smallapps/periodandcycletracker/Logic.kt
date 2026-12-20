@@ -38,6 +38,6 @@ fun buildSpec() = AppSpec(
         columns = listOf("Started", "Cycle length"), rows = ds.zipWithNext().map { (a, b) -> listOf(a.toString(), "${ChronoUnit.DAYS.between(a, b)} days") },
         note = (if (day - 1 > avg && day <= avg + 15) "Today is ${day - 1 - avg} days past the expected start; add the start date once your period comes. " else "") +
             (if (spread > 7) "Your cycle length varies by $spread days, so these dates are rougher than usual. " else "") +
-            "Predictions are estimates and are not birth control. Everything stays on this phone.",
+            "Predictions are estimates and are not birth control. Android cloud backup is disabled for your cycle data.",
     )
 }
