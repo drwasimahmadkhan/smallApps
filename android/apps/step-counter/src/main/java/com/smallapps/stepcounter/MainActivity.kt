@@ -27,7 +27,6 @@ class MainActivity : SpecActivity(), SensorEventListener {
     private var accel: Sensor? = null
     private var detector = StepDetector()
     private var counting = false
-    private var resetting = false
     private var countedMs = 0L
     private var since = 0L
     private lateinit var big: TextView
@@ -99,7 +98,6 @@ class MainActivity : SpecActivity(), SensorEventListener {
     }
 
     override fun onReset() {
-        resetting = true
         store().edit().clear().apply()
     }
 

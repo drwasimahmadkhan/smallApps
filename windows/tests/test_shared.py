@@ -664,3 +664,37 @@ def test_csv_safe_cell_guards_formulas_but_keeps_numbers():
     assert csv_safe_cell("Rent") == "Rent"
     assert csv_safe_cell(None) == ""
     assert csv_safe_cell(-3) == "-3"
+
+
+def test_save_image_never_replaces_a_file_that_appears_meanwhile(tmp_path, monkeypatch):
+    from PIL import Image
+    from smallapps_win import images
+    from smallapps_win.spec import InputError
+
+    own_part = tmp_path / "out.png.part"
+    own_part.write_bytes(b"user's own file")
+    out = tmp_path / "out.png"
+    real_save = Image.Image.save
+
+    def save_then_race(self, fp, *a, **kw):
+        real_save(self, fp, *a, **kw)
+        out.write_bytes(b"other program")  # a file appears at `out` after the name was chosen
+
+    monkeypatch.setattr(Image.Image, "save", save_then_race)
+    with pytest.raises(InputError, match="appeared"):
+        images.save_image(Image.new("RGB", (2, 2)), out)
+    assert out.read_bytes() == b"other program"
+    assert own_part.read_bytes() == b"user's own file"
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["out.png", "out.png.part"]
+
+
+def test_save_image_replaces_a_file_the_caller_chose(tmp_path):
+    from PIL import Image
+    from smallapps_win import images
+
+    out = tmp_path / "photo.png"
+    images.save_image(Image.new("RGB", (2, 2), (255, 0, 0)), out)
+    images.save_image(Image.new("RGB", (3, 3), (0, 0, 255)), out)  # in-place edit of an existing file
+    with Image.open(out) as im:
+        assert im.size == (3, 3) and im.getpixel((0, 0)) == (0, 0, 255)
+    assert [p.name for p in tmp_path.iterdir()] == ["photo.png"]

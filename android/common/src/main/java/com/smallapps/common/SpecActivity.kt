@@ -44,6 +44,11 @@ abstract class SpecActivity : Activity() {
     abstract val spec: AppSpec
 
     private val values = HashMap<String, String>()
+    private val controls = HashMap<String, View>()
+
+    /** True while Reset rebuilds the screen, so onPause must not write the old values back. */
+    protected var resetting = false
+        private set
     private lateinit var results: LinearLayout
     private val handler = Handler(Looper.getMainLooper())
     private val recompute = Runnable { render() }
@@ -84,6 +89,7 @@ abstract class SpecActivity : Activity() {
 
     override fun onPause() {
         super.onPause()
+        if (resetting) return
         val e = getSharedPreferences("values", Context.MODE_PRIVATE).edit()
         spec.toSave(values).forEach { (k, v) -> if (v == null) e.remove(k) else e.putString(k, v) }
         e.apply()
@@ -98,10 +104,34 @@ abstract class SpecActivity : Activity() {
     /** Small key-value storage of this app, for live parts that keep a count or a log. */
     protected fun store() = getSharedPreferences("live", Context.MODE_PRIVATE)
 
+    /** The form's current values (a copy), for live parts that use a typed setting such as a target or offset. */
+    protected fun currentValues(): Map<String, String> = HashMap(values)
+
+    /** Puts a value into a form field (for example "Use this reading"), updating the control and the result. */
+    protected fun setField(id: String, value: String) {
+        val f = spec.fields.firstOrNull { it.id == id } ?: return
+        when (val c = controls[id]) {
+            is Spinner -> f.options.indexOf(value).takeIf { it >= 0 }?.let { c.setSelection(it) }
+            is CheckBox -> c.isChecked = value == "true"
+            is EditText -> c.setText(value)
+        }
+        set(id, value)
+    }
+
+    /** A button that may shrink below the theme's minimum width, so three or four fit in one row on small phones. */
+    protected fun compactButton(label: String, onClick: () -> Unit) = Button(this).apply {
+        text = label
+        minWidth = 0
+        minimumWidth = 0
+        setPadding(dp(8), paddingTop, dp(8), paddingBottom)
+        setOnClickListener { onClick() }
+    }
+
     /** Recomputes the result card, for example after the live part changed something it shows. */
     protected fun refreshResult() = render()
 
     private fun resetAll() {
+        resetting = true
         getSharedPreferences("values", Context.MODE_PRIVATE).edit().clear().apply()
         onReset()
         recreate()
@@ -141,6 +171,7 @@ abstract class SpecActivity : Activity() {
                 })
             }
         }
+        controls[f.id] = control
         box.addView(control, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         if (f.help.isNotEmpty()) box.addView(text(f.help, 12f, muted))
         return box

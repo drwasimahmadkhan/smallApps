@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import csv
 import threading
+from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from .files import csv_safe_cell
+from .files import csv_safe_cell, write_error_message
 from .spec import (MAX_TABLE_ROWS, InputError, Result, browse_dialog, clipboard_text, defaults, validate_spec,
                    with_rows_note)
 
@@ -209,10 +210,13 @@ class SpecApp:
             return
         path = filedialog.asksaveasfilename(defaultextension=".csv", filetypes=[("CSV", "*.csv")])
         if path:
-            with open(path, "w", newline="", encoding="utf-8-sig") as f:
-                w = csv.writer(f)
-                w.writerow([csv_safe_cell(c) for c in self.result.columns])
-                w.writerows([[csv_safe_cell(c) for c in row] for row in self.result.rows])
+            try:
+                with open(path, "w", newline="", encoding="utf-8-sig") as f:
+                    w = csv.writer(f)
+                    w.writerow([csv_safe_cell(c) for c in self.result.columns])
+                    w.writerows([[csv_safe_cell(c) for c in row] for row in self.result.rows])
+            except OSError as e:  # open in Excel, read-only, disk full...
+                messagebox.showerror(self.spec["name"], write_error_message(Path(path), e))
 
 
 def run(spec: dict) -> None:

@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 from typing import Callable, Iterable
 
-from .files import WalkStats, is_write_error, remove_partial, split_paths, unique_path, walk_files, write_error_message
+from .files import WalkStats, is_write_error, move_no_replace, remove_partial, split_paths, unique_path, walk_files, write_error_message
 from .spec import fail
 
 IMAGE_EXT = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".tif", ".tiff")
@@ -207,10 +207,20 @@ def save_image(img, path: Path, quality: int = 90, exif: bytes | None = None, ke
         kw["icc_profile"] = _icc_for(fmt, img.mode, icc)  # None: PNG/TIFF would otherwise copy a wrong one
     if keep_dpi and fmt in DPI_FORMATS:
         kw["dpi"] = keep_dpi
-    tmp = path.with_name(path.name + ".part")
+    # A file already at `path` is one the caller chose to replace (an in-place edit). Otherwise the finished
+    # picture never replaces a file that appeared there after the name was chosen (another program, a 2nd run).
+    replace = path.exists()
+    tmp = unique_path(path.with_name(path.name + ".part"))  # never write over a user's own "x.jpg.part"
     try:
         img.save(tmp, fmt, **kw)
-        tmp.replace(path)
+        if replace:
+            tmp.replace(path)
+        else:
+            move_no_replace(tmp, path)
+    except FileExistsError:
+        remove_partial(tmp)
+        fail(f"A file named {path.name} appeared in {path.parent} while this one was being made, so it was left "
+             "as it is and nothing was saved. Run again to save under a new name.")
     except PermissionError:
         remove_partial(tmp)
         fail(f"Cannot write {path}. Choose another folder.")
