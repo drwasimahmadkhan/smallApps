@@ -27,6 +27,7 @@ fun payoff(debts: List<Debt>, budget: Double, method: String): Result {
     val order = if (method == "Avalanche (highest rate first)") debts.sortedByDescending { it.apr } else debts.sortedBy { it.balance }
     val bal = order.map { it.balance }.toMutableList()
     val done = mutableListOf<Pair<String, Int>>()
+    val finished = BooleanArray(order.size)
     var interest = 0.0
     var month = 0
     if (budget < debts.sumOf { it.minimum }) fail("Your monthly budget is less than the minimum payments (${Num.fmt(debts.sumOf { it.minimum })}).")
@@ -37,7 +38,7 @@ fun payoff(debts: List<Debt>, budget: Double, method: String): Result {
         var left = budget
         for (i in order.indices) if (bal[i] > 0) { val pay = minOf(order[i].minimum, bal[i]); bal[i] -= pay; left -= pay }
         for (i in order.indices) if (bal[i] > 0 && left > 0) { val pay = minOf(left, bal[i]); bal[i] -= pay; left -= pay }
-        for (i in order.indices) if (bal[i] <= 0.005 && done.none { it.first == order[i].name }) { bal[i] = 0.0; done += order[i].name to month }
+        for (i in order.indices) if (bal[i] <= 0.005 && !finished[i]) { bal[i] = 0.0; finished[i] = true; done += order[i].name to month }
     }
     return Result(month, interest, done)
 }

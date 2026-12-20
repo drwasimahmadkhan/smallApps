@@ -37,6 +37,13 @@ class LogicTest {
         assertEquals("No feeds logged yet", o.items[0].second); assertEquals("None logged", o.items[3].second); assertEquals(6, o.items.size)
     }
 
+    @Test fun bothSidesClearsStaleSide() {
+        // Last breastfeed used both sides, so do not keep showing the side from the older left-only feed.
+        val o = run(mapOf("log" to "06:00 breast 10 L\n09:00 breast L 10 R 10"))
+        assertEquals("Either (last feed used both sides)", o.items[2].second)
+        assertEquals(listOf("09:00", "Breastfeed (both sides)", "20 min"), o.rows[1])
+    }
+
     @Test fun badInput() {
         assertThrows(InputError::class.java) { parseDay("8 bottle 90") }
         assertThrows(InputError::class.java) { parseDay("08:30 bottle") }

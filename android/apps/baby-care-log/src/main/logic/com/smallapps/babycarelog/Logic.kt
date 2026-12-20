@@ -98,13 +98,13 @@ fun buildSpec() = AppSpec(
         "${hhmm(f.time)} (${dur(ago).let { if (ago == 0) "just now" else "$it ago" }}); " +
             if (wait > 0) "next around ${hhmm((f.time + Math.round(every * 60).toInt()) % 1440)}" else "next feed is due now"
     } ?: "No feeds logged yet"
-    val lastSide = breasts.lastOrNull { it.side == 'L' || it.side == 'R' }?.side
+    val lastSide = breasts.lastOrNull { it.side != null }?.side
     Output(
         items = listOfNotNull(
             "Last feed" to lastText,
             "Feeds" to "${feeds.size} (${bottles.size} bottle${if (bottles.size == 1) "" else "s"}, ${bottles.sumOf { it.amount ?: 0 }} ml; " +
                 "${breasts.size} breastfeed${if (breasts.size == 1) "" else "s"}, ${breasts.sumOf { it.amount ?: 0 }} min)",
-            "Next breast side" to when (lastSide) { 'L' -> "Right (last was left)"; 'R' -> "Left (last was right)"; else -> "Either" },
+            "Next breast side" to when (lastSide) { 'L' -> "Right (last was left)"; 'R' -> "Left (last was right)"; 'B' -> "Either (last feed used both sides)"; else -> "Either" },
             "Sleep" to if (sleeps.isEmpty()) "None logged" else "${dur(sleeps.sumOf { it.amount ?: 0 })} in ${sleeps.size} sleep${if (sleeps.size == 1) "" else "s"}; longest ${dur(sleeps.maxOf { it.amount ?: 0 })}",
             "Diapers" to "$wet wet, $dirty dirty (${day.count { it.kind in setOf(Kind.WET, Kind.DIRTY, Kind.BOTH) }} changes)",
             "Wet diaper check" to if (wet >= 6) "$wet wet: a good sign of enough milk" else "$wet so far; after the first week, 6 or more a day is the usual sign of enough milk",

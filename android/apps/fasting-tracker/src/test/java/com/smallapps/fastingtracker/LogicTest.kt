@@ -37,6 +37,12 @@ class LogicTest {
         assertEquals("None logged", run(mapOf("log" to "")).items[3].second)
     }
 
+    @Test fun customThirtyHourFastClampsEatingWindow() {
+        // Plan: Custom 30 h from Tue 15 Dec 20:00 reaches its goal Thu 17 Dec 02:00; no negative eating window.
+        val o = run(mapOf("plan" to "Custom", "custom" to "30"))
+        assertEquals("Thu 17 Dec, 02:00 to Thu 17 Dec, 02:00 (0 h)", o.items[2].second)
+    }
+
     @Test fun badInput() {
         assertThrows(InputError::class.java) { parseLog("2026-12-10 20:00") }
         assertThrows(InputError::class.java) { parseLog("2026-12-11 20:00, 2026-12-10 12:00") }

@@ -17,6 +17,10 @@ class LogicTest {
     @Test fun snowballOrder() { val r = payoff(parseDebts("Big, 5000, 30, 100\nSmall, 500, 5, 50"), 600.0, "Snowball"); assertEquals("Small", r.order[0].first); assertEquals("Big", payoff(parseDebts("Big, 5000, 30, 100\nSmall, 500, 5, 50"), 600.0, "Avalanche (highest rate first)").order[0].first) }
     @Test fun avalancheCheaper() { val d = parseDebts("Big, 5000, 30, 100\nSmall, 500, 5, 50"); assertTrue(payoff(d, 600.0, "Avalanche (highest rate first)").interest <= payoff(d, 600.0, "Snowball").interest) }
     @Test fun screen() { val o = spec.compute(spec.defaults()); assertEquals(3, o.rows.size); assertEquals("Friend", o.rows[0][0]); assertTrue(o.items[0].second.endsWith("months")) }
+    @Test fun duplicateNamesBothListed() {
+        val r = payoff(parseDebts("Loan, 100, 0, 50\nLoan, 200, 0, 50"), 100.0, "Snowball")
+        assertEquals(2, r.order.size); assertEquals(listOf("Loan", "Loan"), r.order.map { it.first })
+    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { payoff(parseDebts("A, 1000, 10, 100"), 50.0, "Snowball") }
         assertThrows(InputError::class.java) { parseDebts("A, 1000") }

@@ -9,13 +9,19 @@ import com.smallapps.common.fail
 
 /** Lines like "PKR 280.5" meaning how much of that currency one unit of the base buys. */
 fun parseRates(text: String?, base: String): Map<String, Double> {
-    val out = linkedMapOf(base to 1.0)
+    val b = base.trim().uppercase()
+    val out = linkedMapOf(b to 1.0)
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
         val p = line.split(Regex("""[\s=:]+""")).filter { it.isNotEmpty() }
         if (p.size != 2) fail("Rate line ${i + 1}: write a code and a rate, like \"PKR 280\".")
-        val rate = Num.parse(p[1], "Rate for ${p[0].uppercase()}", positive = true, max = 1e9)
-        if (p[0].equals(base, true) && rate != 1.0) fail("Rate line ${i + 1}: $base is the base currency, so its rate is 1.")
-        out[p[0].uppercase()] = rate
+        val c = p[0].trim().uppercase()
+        val rate = Num.parse(p[1], "Rate for $c", positive = true, max = 1e9)
+        if (c == b) {
+            if (rate != 1.0) fail("Rate line ${i + 1}: $b is the base currency, so its rate is 1.")
+            return@forEachIndexed
+        }
+        if (c in out) fail("Rate line ${i + 1}: $c is listed twice. Keep one rate for it.")
+        out[c] = rate
     }
     if (out.size < 2) fail("Add at least one rate.")
     return out

@@ -12,7 +12,7 @@ import java.time.LocalDate
 import java.time.MonthDay
 import java.time.temporal.ChronoUnit
 
-data class Person(val name: String, val day: MonthDay, val year: Int?)
+data class Person(val name: String, val day: MonthDay, val year: Int?, val born: LocalDate? = null)
 
 /** Lines like "Ammi, 1962-03-14" or "Sara, 03-14" when the year isn't known. */
 fun parsePeople(text: String?): List<Person> {
@@ -20,8 +20,9 @@ fun parsePeople(text: String?): List<Person> {
         val k = line.lastIndexOf(','); if (k <= 0) fail("Line ${i + 1}: write name, date, like \"Ammi, 1962-03-14\" or \"Sara, 03-14\".")
         val d = line.substring(k + 1).trim()
         val full = Regex("""^\d{4}-\d{2}-\d{2}$""").matches(d)
-        val md = try { if (full) MonthDay.from(Dates.parse(d, "the date on line ${i + 1}")) else MonthDay.parse("--$d") } catch (e: java.time.DateTimeException) { fail("Line ${i + 1}: write the date as YYYY-MM-DD or MM-DD.") }
-        Person(line.substring(0, k).trim(), md, if (full) d.take(4).toInt() else null)
+        val born = if (full) Dates.parse(d, "the date on line ${i + 1}") else null
+        val md = born?.let { MonthDay.from(it) } ?: try { MonthDay.parse("--$d") } catch (e: java.time.DateTimeException) { fail("Line ${i + 1}: write the date as YYYY-MM-DD or MM-DD.") }
+        Person(line.substring(0, k).trim(), md, born?.year, born)
     }
     if (out.isEmpty()) fail("Add at least one birthday.")
     return out
@@ -45,7 +46,7 @@ fun buildSpec() = AppSpec(
 ) { v ->
     val today = Dates.parse(v["today"], "today"); val ahead = Num.parseInt(v["ahead"], "Days before", min = 0, max = 60)
     val people = parsePeople(v["list"])
-    people.firstOrNull { it.year != null && it.year > today.year }?.let { fail("${it.name}'s birth year is after today.") }
+    people.firstOrNull { it.born != null && it.born.isAfter(today) }?.let { fail("${it.name}'s birth date ${it.born} is after today.") }
     val list = people.map { it to next(it, today) }.sortedBy { it.second }
     val rows = list.map { (p, d) ->
         val days = ChronoUnit.DAYS.between(today, d)

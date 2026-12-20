@@ -95,7 +95,11 @@ fun buildSpec() = AppSpec(
             "Weight change" to if (log.size < 2) "Add another weight to see the change" else "${signed(last.kg - first.kg, 1)} kg since ${first.date} (BMI ${signed(bmi - first.kg / m2, 1)})",
             "Trend" to (perDay?.let { "${signed(it * 7, 2)} kg a week" } ?: "Needs weights on two different dates"),
             "Healthy weight for your height" to "${Num.fmt(low, 1)} to ${Num.fmt(high, 1)} kg",
-            "To reach the healthy range" to when { last.kg > high -> "Lose ${Num.fmt(last.kg - high, 1)} kg"; last.kg < low -> "Gain ${Num.fmt(low - last.kg, 1)} kg"; else -> "You are in it" },
+            "To reach the healthy range" to when (category(bmi, asian)) {
+                "Healthy" -> "You are in it"
+                "Underweight" -> "Gain ${Num.fmt(maxOf(low - last.kg, 0.1), 1)} kg"
+                else -> "Lose ${Num.fmt(maxOf(last.kg - high, 0.1), 1)} kg"
+            },
             goalText?.let { "Goal" to it },
             "Height" to "${Num.fmt(cm, 1)} cm (${(totalIn / 12).toInt()} ft ${Num.fmtSmart(Num.round(totalIn % 12, 1))} in)",
         ),

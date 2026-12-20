@@ -20,6 +20,14 @@ class LogicTest {
     }
     @Test fun leap() { assertEquals(LocalDate.of(2028, 2, 29), next(parsePeople("Z, 02-29")[0], LocalDate.of(2028, 1, 1))) }
     @Test fun within() { assertEquals("Abbu", spec.compute(d + ("ahead" to "14")).items[1].second) }
+    @Test fun sameYearFutureRejected() {
+        // Later this month in the same year is still a future date of birth.
+        assertThrows(InputError::class.java) { spec.compute(d + ("list" to "Baby, 2026-12-20")) }
+        assertEquals("Baby's birth date 2026-12-20 is after today.", assertThrows(InputError::class.java) { spec.compute(d + ("list" to "Baby, 2026-12-20")) }.message)
+        // Today itself is a valid date of birth.
+        val o = spec.compute(d + ("list" to "Baby, 2026-12-16"))
+        assertEquals("Baby", o.rows[0][0]); assertEquals("Today", o.rows[0][2]); assertEquals("0", o.rows[0][3])
+    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { parsePeople("Ali, 13-40") }
         assertThrows(InputError::class.java) { parsePeople("Ali 03-14") }

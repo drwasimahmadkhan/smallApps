@@ -19,16 +19,27 @@ fun clock(s: String?, label: String): Int {
 
 fun hhmm(min: Int): String { val x = ((min % 1440) + 1440) % 1440; return String.format(java.util.Locale.US, "%02d:%02d", x / 60, x % 60) }
 
-/** Times of each glass, spread evenly over the awake hours between iftar and the end of sehri. */
-fun plan(iftar: Int, sehri: Int, sleep: Int, wake: Int, glasses: Int): List<Int> {
+/** Minutes awake between iftar and the end of sehri, leaving out sleep. */
+fun awakeMinutes(iftar: Int, sehri: Int, sleep: Int, wake: Int): Int = windows(iftar, sehri, sleep, wake).sumOf { it.second - it.first }
+
+/** Awake stretches as minutes after iftar: before sleep, and from waking until sehri ends. */
+fun windows(iftar: Int, sehri: Int, sleep: Int, wake: Int): List<Pair<Int, Int>> {
     fun after(t: Int) = ((t - iftar) % 1440 + 1440) % 1440
     val end = after(sehri).let { if (it == 0) fail("Iftar and sehri can't be the same time.") else it }
     val s = after(sleep); val w = after(wake)
-    val windows = when {
-        s < w && w <= end -> listOf(0 to s, w to end)   // sleep, then wake for sehri
-        s in 1 until end && w > end -> listOf(0 to s)   // sleeps through sehri
-        else -> listOf(0 to end)                        // no sleep in the night
+    if (s in 1 until end && w in 1 until s) fail("You wake for sehri (${hhmm(wake)}) before you go to sleep (${hhmm(sleep)}). Check the two times.")
+    if (s == 0 && w >= end) return emptyList()
+    return when {
+        s == 0 && w in 1 until end -> listOf(w to end)
+        s < w && w <= end -> listOf(0 to s, w to end).filter { it.second > it.first }   // sleep, then wake for sehri
+        s in 1 until end && w > end -> listOf(0 to s)                                   // sleeps through sehri
+        else -> listOf(0 to end)                                                        // no sleep in the night
     }
+}
+
+/** Times of each glass, spread evenly over the awake hours between iftar and the end of sehri. */
+fun plan(iftar: Int, sehri: Int, sleep: Int, wake: Int, glasses: Int): List<Int> {
+    val windows = windows(iftar, sehri, sleep, wake)
     val awake = windows.sumOf { it.second - it.first }
     if (awake <= 0) fail("There is no time awake between iftar and sehri. Check the times.")
     return (0 until glasses).map { k ->

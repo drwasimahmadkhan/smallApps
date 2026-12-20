@@ -62,7 +62,7 @@ fun buildSpec() = AppSpec(
     val rows = CITIES.map { (name, id) ->
         val o = t.withZoneSameInstant(ZoneId.of(id)); val h = o.hour
         val diff = (o.offset.totalSeconds - t.offset.totalSeconds) / 60
-        listOf(name, o.format(FMT), (if (diff >= 0) "+" else "-") + "${Math.abs(diff) / 60}:" + String.format(Locale.US, "%02d", Math.abs(diff) % 60), if (h in 9..17) "work hours" else if (h in 7..21) "awake" else "night")
+        listOf(name, o.format(FMT), (if (diff >= 0) "+" else "-") + "${Math.abs(diff) / 60}:" + String.format(Locale.US, "%02d", Math.abs(diff) % 60), if (h in 9..16) "work hours" else if (h in 7..21) "awake" else "night")
     }
     Output(items = listOf("Your time" to t.format(FMT), "Time in $otherName" to other.format(FMT),
             "Both in 9 AM to 5 PM hours (your time)" to if (slots.isEmpty()) "No overlap that day" else slots.joinToString(" and ")), columns = listOf("City", "Time", "Difference", "Good to call?"), rows = rows,

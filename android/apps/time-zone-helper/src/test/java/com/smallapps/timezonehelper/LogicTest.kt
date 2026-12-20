@@ -23,6 +23,13 @@ class LogicTest {
         // Delhi is 30 minutes ahead: both in work hours 9:00 AM to 4:30 PM Karachi time
         assertEquals("9:00 AM to 4:30 PM", run("other" to "Delhi / Mumbai").items[2].second)
     }
+    @Test fun workHoursEndAtFive() {
+        // 17:30 in Karachi is past the 9:00-17:00 work window, even though overlap only checks up to 16:59.
+        val r = run("when" to "2026-01-15 17:30").rows.first { it[0] == "Karachi / Lahore" }
+        assertEquals("awake", r[3])
+        val before = run("when" to "2026-01-15 16:30").rows.first { it[0] == "Karachi / Lahore" }
+        assertEquals("work hours", before[3])
+    }
     @Test fun noOverlap() { assertEquals("No overlap that day", run("other" to "Los Angeles").items[2].second); assertEquals("night", run().rows.first { it[0] == "Los Angeles" }[3]) }
     @Test fun bad() {
         assertThrows(InputError::class.java) { s.compute(mapOf("home" to "Dubai", "when" to "tomorrow", "other" to "London")) }

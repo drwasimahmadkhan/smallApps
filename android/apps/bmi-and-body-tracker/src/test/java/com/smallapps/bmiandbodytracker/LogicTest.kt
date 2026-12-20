@@ -42,6 +42,13 @@ class LogicTest {
         assertEquals(6, o.items.size)
     }
 
+    @Test fun healthyWeightJustOverCutoff() {
+        // 170 cm (2.89 m2), 66.2 kg is BMI 22.9 and Healthy on the Asian scale; copy says in range, not "Lose 0.0 kg".
+        val o = run(mapOf("height" to "170", "log" to "2026-12-01, 66.2", "goal" to ""))
+        assertEquals("22.9, Healthy (Asian scale)", o.items[0].second)
+        assertEquals("You are in it", o.items[4].second)
+    }
+
     @Test fun unsafeGoal() {
         // 50 / 2.8961 = 17.3, below 18.5, so no date is promised.
         // 0.1 kg in 334 days: 19.9 kg more would take about 66,000 days.

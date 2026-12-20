@@ -19,6 +19,14 @@ class LogicTest {
         assertEquals(listOf("19:00", "22:00"), plan(17 * 60 + 30, 5 * 60 + 15, 23 * 60 + 30, 6 * 60, 2).map { hhmm(it) })
     }
     @Test fun roundsUp() { assertEquals("9", spec.compute(spec.defaults() + mapOf("goal" to "2", "glass" to "230")).items[0].second) }
+    @Test fun sleepAtIftarThroughSehriHasNoAwakeTime() {
+        // Asleep from iftar (17:30) until 06:00, after sehri (05:15): no awake window, so no glasses are planned.
+        val e = assertThrows(InputError::class.java) { plan(17 * 60 + 30, 5 * 60 + 15, 17 * 60 + 30, 6 * 60, 2) }
+        assertEquals("There is no time awake between iftar and sehri. Check the times.", e.message)
+        assertEquals(0, awakeMinutes(17 * 60 + 30, 5 * 60 + 15, 17 * 60 + 30, 6 * 60))
+        // Waking before sehri leaves just the awake stretch from wake to sehri.
+        assertEquals(60, awakeMinutes(17 * 60 + 30, 5 * 60 + 15, 17 * 60 + 30, 4 * 60 + 15))
+    }
     @Test fun badTime() {
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("iftar" to "25:00")) }
         assertThrows(InputError::class.java) { plan(300, 300, 0, 0, 2) }

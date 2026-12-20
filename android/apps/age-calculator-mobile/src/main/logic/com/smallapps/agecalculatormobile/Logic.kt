@@ -16,7 +16,9 @@ data class Age(val period: Period, val days: Long, val next: LocalDate, val unti
 
 fun age(birth: LocalDate, on: LocalDate): Age {
     if (on.isBefore(birth)) fail("Date of birth must be before the 'age on' date.")
-    val p = Period.between(birth, on)
+    val p = if (birth.monthValue == 2 && birth.dayOfMonth == 29 && !on.isLeapYear && on.monthValue == 2 && on.dayOfMonth == 28)
+        Period.ofYears(on.year - birth.year)
+    else Period.between(birth, on)
     var next = birth.plusYears((p.years + 1).toLong())
     if (p.months == 0 && p.days == 0) next = on
     return Age(p, ChronoUnit.DAYS.between(birth, on), next, ChronoUnit.DAYS.between(on, next))
