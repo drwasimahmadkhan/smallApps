@@ -28,6 +28,8 @@ fun versus(diff: Double, unit: String = "kg"): String {
     return when { d > 0 -> "+${Num.fmtSmart(d)} $unit"; d < 0 -> "−${Num.fmtSmart(-d)} $unit"; else -> "Same volume" }
 }
 
+fun count(n: Int, word: String) = "$n $word" + if (n == 1) "" else "s"
+
 /** Epley estimate of a one-rep max; only meaningful up to about 10 reps. */
 fun oneRepMax(kg: Double, reps: Int) = if (reps == 1) kg else kg * (1 + reps / 30.0)
 
@@ -50,12 +52,14 @@ fun buildSpec() = AppSpec(
             "Exercises" to "${today.size}") +
             (if (last.isNotEmpty()) listOf("Versus last time" to versus(volume - last.sumOf { it.sets * it.reps * it.kg }, u)) else emptyList()),
         columns = listOf("Exercise", "Sets", u, "Est. 1RM", "Change"),
-        rows = today.map { s ->
-            val prev = last.firstOrNull { it.exercise.equals(s.exercise, true) }
+        rows = today.mapIndexed { i, s ->
+            // The 2nd "Squat" line today is compared with the 2nd "Squat" line last time, so warm-up and working sets line up.
+            val nth = today.take(i).count { it.exercise.equals(s.exercise, true) }
+            val prev = last.filter { it.exercise.equals(s.exercise, true) }.getOrNull(nth)
             listOf(s.exercise, "${s.sets}×${s.reps}", Num.fmtSmart(s.kg, 2), if (s.kg > 0 && s.reps <= 10) Num.fmt(oneRepMax(s.kg, s.reps), 1) else "—",
-                when { prev == null -> "New"; s.kg > prev.kg -> "+${Num.fmtSmart(s.kg - prev.kg, 2)} $u"; s.kg < prev.kg -> "−${Num.fmtSmart(prev.kg - s.kg, 2)} $u"; s.reps > prev.reps -> "+${s.reps - prev.reps} reps"; s.reps < prev.reps -> "−${prev.reps - s.reps} reps"
-                    s.sets > prev.sets -> "+${s.sets - prev.sets} sets"; s.sets < prev.sets -> "−${prev.sets - s.sets} sets"; else -> "Same" })
+                when { prev == null -> "New"; s.kg > prev.kg -> "+${Num.fmtSmart(s.kg - prev.kg, 2)} $u"; s.kg < prev.kg -> "−${Num.fmtSmart(prev.kg - s.kg, 2)} $u"; s.reps > prev.reps -> "+" + count(s.reps - prev.reps, "rep"); s.reps < prev.reps -> "−" + count(prev.reps - s.reps, "rep")
+                    s.sets > prev.sets -> "+" + count(s.sets - prev.sets, "set"); s.sets < prev.sets -> "−" + count(prev.sets - s.sets, "set"); else -> "Same" })
         },
-        note = "Est. 1RM uses the Epley formula and is shown only for sets of 10 reps or fewer. Add weight in small steps once every set reaches the target reps with good form.",
+        note = "Est. 1RM uses the Epley formula and is shown only for sets of 10 reps or fewer. Body-weight exercises (0 kg) add no volume. When an exercise has several lines, each is compared with the same line last time. Add weight in small steps once every set reaches the target reps with good form.",
     )
 }
