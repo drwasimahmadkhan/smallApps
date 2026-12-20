@@ -30,4 +30,15 @@ class LogicTest {
         val g = parseGoals("Car, 25,00,000, 4,50,000, 2028-06-30")[0]
         assertEquals(2500000.0, g.target, 0.0); assertEquals(450000.0, g.saved, 0.0)
     }
+
+    @Test fun dueTodayAndNearlyThere() {
+        // Due today (1 Dec) with 20,000 left: save it now, not "Date passed". 99,600 of 100,000 is 99.6%, shown as 99% because 400 is left.
+        val o = run(mapOf("goals" to "Fees, 50000, 30000, 2026-12-01\nPhone, 100000, 99600, 2027-03-01\nOld, 1000, 0, 2026-11-30"))
+        assertEquals(listOf("Fees", "60%", "20,000", "0", "20,000"), o.rows[0])
+        // Phone: 90 days = 2.96 months, so 400 / 2.96 = 135.
+        assertEquals(listOf("Phone", "99%", "400", "3.0", "135"), o.rows[1])
+        assertEquals("Date passed", o.rows[2][4]); assertEquals("20,135", o.items[2].second)
+        assertTrue(o.note.startsWith("Not in the monthly total because the date has passed: Old."))
+        assertEquals("Line 2: write name, target, saved so far, YYYY-MM-DD.", assertThrows(InputError::class.java) { parseGoals("A, 1, 0, 2027-01-01\nB, 100") }.message)
+    }
 }

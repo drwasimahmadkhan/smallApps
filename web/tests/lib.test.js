@@ -209,3 +209,119 @@ test('shuffle keeps every item and does not change the input', () => {
   assert.deepEqual([...s].sort((x, y) => x - y), a);
   assert.deepEqual(a, [1, 2, 3, 4, 5, 6, 7, 8]);
 });
+
+// ---- Images: pure RGBA helpers, checked against pixels worked out by hand ----
+const px = (img) => Array.from(img.data);
+const grey = vals => ({ width: vals.length, height: 1, data: new Uint8ClampedArray(vals.flatMap(v => [v, v, v, 255])) });
+
+test('imageNew, imagePixel and setPixel', () => {
+  const im = L.imageNew(2, 2, [10, 20, 30, 255]);
+  assert.deepEqual(px(im), [10, 20, 30, 255, 10, 20, 30, 255, 10, 20, 30, 255, 10, 20, 30, 255]);
+  L.setPixel(im, 1, 1, [1, 2, 3]);
+  assert.deepEqual(L.imagePixel(im, 1, 1), [1, 2, 3, 255]); // alpha defaults to opaque
+  assert.deepEqual(L.imagePixel(im, 0, 1), [10, 20, 30, 255]);
+  assert.deepEqual(px(L.imageNew(1, 1)), [0, 0, 0, 0]); // transparent by default
+  assert.throws(() => L.imagePixel(im, 2, 0), /outside the 2 × 2 image/);
+  assert.throws(() => L.imageNew(0, 5), /at least 1 × 1/);
+  assert.throws(() => L.imageNew(10000, 5000), /50\.0 megapixels\)\. The limit is 40 megapixels/);
+});
+
+test('imageCrop copies the right rectangle and refuses one outside the image', () => {
+  // 3 × 2 image whose red channel is 10 × x + y: (0,0)=0 (1,0)=10 (2,0)=20 / (0,1)=1 (1,1)=11 (2,1)=21
+  const im = L.imageNew(3, 2, [0, 0, 0, 255]);
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 3; x++) L.setPixel(im, x, y, [10 * x + y, 0, 0, 255]);
+  const c = L.imageCrop(im, 1, 0, 2, 2);
+  assert.equal(c.width, 2); assert.equal(c.height, 2);
+  assert.deepEqual([0, 1, 2, 3].map(i => c.data[i * 4]), [10, 20, 11, 21]);
+  assert.throws(() => L.imageCrop(im, 2, 0, 2, 1), /goes outside the 3 × 2 image/);
+  assert.throws(() => L.imageCrop(im, 0.5, 0, 1, 1), /goes outside/);
+});
+
+test('imageResize: area average when shrinking', () => {
+  // 4 → 2: (0 + 100) / 2 = 50, (200 + 255) / 2 = 227.5 → 228
+  assert.deepEqual(px(L.imageResize(grey([0, 100, 200, 255]), 2, 1)), [50, 50, 50, 255, 228, 228, 228, 255]);
+  // 3 → 2: each output covers 1.5 pixels: (0 + 0.5 × 90) / 1.5 = 30, (0.5 × 90 + 180) / 1.5 = 150
+  assert.deepEqual(px(L.imageResize(grey([0, 90, 180]), 2, 1)).filter((_, i) => i % 4 === 0), [30, 150]);
+  // 2 × 2 → 1 × 1 is the mean of all four: (0 + 40 + 80 + 120) / 4 = 60
+  const sq = { width: 2, height: 2, data: new Uint8ClampedArray([0, 0, 0, 255, 40, 40, 40, 255, 80, 80, 80, 255, 120, 120, 120, 255]) };
+  assert.deepEqual(px(L.imageResize(sq, 1, 1)), [60, 60, 60, 255]);
+});
+
+test('imageResize: bilinear when enlarging, unchanged at the same size', () => {
+  // 2 → 4: centres map to -0.25, 0.25, 0.75, 1.25 → clamped 0, 0.25, 0.75, 1 → 0, 63.75, 191.25, 255
+  assert.deepEqual(px(L.imageResize(grey([0, 255]), 4, 1)).filter((_, i) => i % 4 === 0), [0, 64, 191, 255]);
+  // 1 × 2 → 1 × 4 the same down a column
+  const col = { width: 1, height: 2, data: new Uint8ClampedArray([0, 0, 0, 255, 255, 255, 255, 255]) };
+  assert.deepEqual(px(L.imageResize(col, 1, 4)).filter((_, i) => i % 4 === 0), [0, 64, 191, 255]);
+  const same = grey([7, 99, 250]);
+  assert.deepEqual(px(L.imageResize(same, 3, 1)), px(same));
+});
+
+test('imageResize weights colour by alpha, so a transparent neighbour does not tint', () => {
+  // Opaque red beside transparent blue: the mix is red at half opacity, not purple.
+  const im = { width: 2, height: 1, data: new Uint8ClampedArray([255, 0, 0, 255, 0, 0, 255, 0]) };
+  assert.deepEqual(px(L.imageResize(im, 1, 1)), [255, 0, 0, 128]);
+  // All transparent stays all zero (no division by zero).
+  assert.deepEqual(px(L.imageResize({ width: 2, height: 1, data: new Uint8ClampedArray(8) }, 1, 1)), [0, 0, 0, 0]);
+});
+
+test('blending, rectangles, colours, fitting and file names', () => {
+  const im = L.imageNew(2, 1, [0, 0, 0, 255]);
+  L.imageFillRect(im, 1, 0, 5, 5, [255, 255, 255, 128]); // clipped to the image; 255 × 128/255 ≈ 128
+  assert.deepEqual(px(im), [0, 0, 0, 255, 128, 128, 128, 255]);
+  const top = L.imageNew(1, 1, [200, 100, 0, 255]);
+  L.imageDraw(im, top, 0, 0);
+  assert.deepEqual(L.imagePixel(im, 0, 0), [200, 100, 0, 255]);
+  assert.deepEqual(L.parseHexColor('#1e90ff'), [30, 144, 255]);
+  assert.deepEqual(L.parseHexColor('f00'), [255, 0, 0]);
+  assert.throws(() => L.parseHexColor('blue', 'the text colour'), /Enter the text colour as a hex code/);
+  assert.equal(L.toHex([30, 144, 255]), '#1e90ff');
+  assert.deepEqual(L.fitRatio(1920, 1080, 1, 1), { width: 1080, height: 1080 });
+  assert.deepEqual(L.fitRatio(1000, 1000, 16, 9), { width: 1000, height: 563 }); // 1000 × 9 / 16 = 562.5
+  assert.equal(L.fileSize(812), '812 bytes');
+  assert.equal(L.fileSize(14540), '14.2 KB');
+  assert.equal(L.imageFilename('My photo (1).HEIC', 'image/webp'), 'My-photo-1.webp');
+  assert.equal(L.imageFilename('', 'image/jpeg'), 'image.jpg');
+});
+
+test('imageInput accepts a decoded image, ignores "none chosen" and refuses broken data', () => {
+  assert.equal(L.imageInput(''), null);
+  const ok = { width: 1, height: 1, data: new Uint8ClampedArray(4), name: 'a.png' };
+  assert.equal(L.imageInput(ok), ok);
+  assert.throws(() => L.imageInput('C:\\fakepath\\a.png', 'the photo'), /Could not read the photo/);
+  assert.throws(() => L.imageInput({ width: 2, height: 2, data: new Uint8ClampedArray(4) }), /incomplete/);
+});
+
+test('icoFromPngs writes the ICO header and directory by the format', () => {
+  const a = new Uint8Array([1, 2, 3]), b = new Uint8Array([9, 9]);
+  const ico = L.icoFromPngs([{ width: 16, height: 16, bytes: a }, { width: 256, height: 256, bytes: b }]);
+  assert.equal(ico.length, 6 + 32 + 5);
+  assert.deepEqual(Array.from(ico.subarray(0, 6)), [0, 0, 1, 0, 2, 0]);              // reserved, type 1 = icon, 2 images
+  assert.deepEqual(Array.from(ico.subarray(6, 22)), [16, 16, 0, 0, 1, 0, 32, 0, 3, 0, 0, 0, 38, 0, 0, 0]); // first PNG at byte 38
+  assert.deepEqual(Array.from(ico.subarray(22, 26)), [0, 0, 0, 0]);                  // 256 is written as 0
+  assert.deepEqual(Array.from(ico.subarray(30, 38)), [2, 0, 0, 0, 41, 0, 0, 0]);       // 2 bytes at 38 + 3 = 41
+  assert.deepEqual(Array.from(ico.subarray(38)), [1, 2, 3, 9, 9]);
+  assert.throws(() => L.icoFromPngs([{ width: 512, height: 512, bytes: a }]), /1 to 256 pixels/);
+});
+
+test('coverCrop, imageFlatten and imageSeeThrough', () => {
+  // 4000 × 3000 to a centred square: 3000 × 3000 starting 500 px in
+  assert.deepEqual(L.coverCrop(4000, 3000, 1, 1), { x: 500, y: 0, width: 3000, height: 3000 });
+  // 3000 × 4000 portrait to 16:9: 3000 × 1687.5 → 1688 high, centred: (4000 − 1688) / 2 = 1156
+  assert.deepEqual(L.coverCrop(3000, 4000, 16, 9), { x: 0, y: 1156, width: 3000, height: 1688 });
+  // top-left focus and 2× zoom: 1500 × 1500 at 0, 0
+  assert.deepEqual(L.coverCrop(4000, 3000, 1, 1, 0, 0, 2), { x: 0, y: 0, width: 1500, height: 1500 });
+  // Half-transparent black over white: 0 × 0.5 + 255 × 0.5 = 127.5 → 128 (alpha 128 is 0.502, so 127)
+  const im = { width: 2, height: 1, data: new Uint8ClampedArray([0, 0, 0, 128, 10, 20, 30, 255]) };
+  assert.deepEqual(Array.from(L.imageFlatten(im, [255, 255, 255]).data), [127, 127, 127, 255, 10, 20, 30, 255]);
+  assert.equal(L.imageSeeThrough(im), 1);
+});
+
+test('imageResize shrinking one axis and enlarging the other, in either pass order', () => {
+  // 2 × 1 → 1 × 2 (across first): the row [0, 100] averages to 50, then that one row fills both
+  assert.deepEqual(px(L.imageResize(grey([0, 100]), 1, 2)).filter((_, i) => i % 4 === 0), [50, 50]);
+  // 1 × 2 → 2 × 1 (down first): the column [0, 100] averages to 50, then fills both columns
+  const col = { width: 1, height: 2, data: new Uint8ClampedArray([0, 0, 0, 255, 100, 100, 100, 255]) };
+  assert.deepEqual(px(L.imageResize(col, 2, 1)).filter((_, i) => i % 4 === 0), [50, 50]);
+  assert.throws(() => L.imageResize(grey([1]), 0, 1), /The new size must be at least 1 × 1/);
+});

@@ -11,16 +11,16 @@ import com.smallapps.common.fail
 import com.smallapps.common.Dates
 import java.time.temporal.ChronoUnit
 
-data class KhataEntry(val date: java.time.LocalDate, val customer: String, val amount: Double)
+data class KhataEntry(val date: java.time.LocalDate, val customer: String, val amount: Double, val line: Int = 0)
 
 /** Lines like "2026-11-05, Rashid, +3200": + is goods given on credit, - is a payment received. */
 fun parseKhata(text: String?): List<KhataEntry> =
-    text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = Rows.fields(line, 3)
+    text.orEmpty().lines().withIndex().filter { it.value.isNotBlank() }.map { (i, line) ->
+        val p = Rows.fields(line.trim(), 3)
         if (p.size != 3 || p[1].isEmpty() || (!p[2].startsWith("+") && !p[2].startsWith("-")))
             fail("Line ${i + 1}: write date, customer, +credit or -payment, like \"2026-11-05, Rashid, +3200\".")
         val n = Num.parse(p[2].drop(1), "Amount on line ${i + 1}", positive = true, max = 1e12)
-        KhataEntry(Dates.parse(p[0], "the date on line ${i + 1}"), p[1], if (p[2].startsWith("-")) -n else n)
+        KhataEntry(Dates.parse(p[0], "the date on line ${i + 1}"), p[1], if (p[2].startsWith("-")) -n else n, i + 1)
     }
 
 fun buildSpec() = AppSpec(
@@ -38,6 +38,7 @@ fun buildSpec() = AppSpec(
     val limit = Num.parse(v["limit"], "Credit limit", positive = true, max = 1e12)
     val days = Num.parseInt(v["days"], "Days", min = 1, max = 3650)
     val today = Dates.parse(v["today"], "today")
+    list.firstOrNull { it.date.isAfter(today) }?.let { fail("The date on line ${it.line} (${it.date}) is after today. Check the date or today's date.") }
     val rows = list.groupBy { it.customer.lowercase() }.map { (_, e) ->
         val bal = e.sumOf { it.amount }
         val lastPay = e.filter { it.amount < 0 }.maxOfOrNull { it.date }

@@ -18,7 +18,7 @@ Review (scored by a reviewer against the app's purpose, 40 points), from quality
 
 An app passes when it meets every automated minimum, has a review, and scores at least 70.
 
-**823 of 823 built apps pass. Average score 93.7/100.**
+**896 of 896 built apps pass. Average score 93.6/100.**
 
 Regenerate with `python quality/score.py`. CI runs `python quality/score.py --check`.
 
@@ -27,17 +27,21 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | 99 Names of Allah | android | 92 | pass |
 | Age Calculator (mobile) | android | 93 | pass |
 | Allergy Card | android | 92 | pass |
+| Altimeter | android | 91 | pass |
 | Appointments Book | android | 93 | pass |
 | Area Measure (Marla) | android | 96 | pass |
 | Attendance Calculator (mobile) | android | 95 | pass |
+| Azkar Counter | android | 92 | pass |
 | BMI & Body Tracker | android | 94 | pass |
 | Baby Care Log | android | 93 | pass |
 | Baby Growth Tracker | android | 92 | pass |
+| Battery Info | android | 91 | pass |
 | Bill Reminders | android | 92 | pass |
 | Birthday Reminder | android | 92 | pass |
 | Blood Pressure Diary | android | 90 | pass |
 | Blood Sugar Diary | android | 92 | pass |
 | Body Measurements Log | android | 91 | pass |
+| Breathing Coach | android | 93 | pass |
 | Budget Planner | android | 96 | pass |
 | CGPA Calculator (mobile) | android | 97 | pass |
 | Calculator with History | android | 93 | pass |
@@ -51,7 +55,9 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Class Timetable | android | 93 | pass |
 | Clipboard Notes | android | 91 | pass |
 | Committee (BC) Tracker | android | 96 | pass |
+| Compass | android | 93 | pass |
 | Contact Follow-up | android | 92 | pass |
+| Counter (Tally) | android | 93 | pass |
 | Credit Card Due Tracker | android | 93 | pass |
 | Currency Converter (mobile) | android | 95 | pass |
 | Currency Quick Convert | android | 93 | pass |
@@ -66,6 +72,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Debt Payoff Planner | android | 97 | pass |
 | Decision Maker | android | 90 | pass |
 | Delivery Tracker | android | 94 | pass |
+| Device Info | android | 92 | pass |
 | Digital Detox Timer | android | 91 | pass |
 | Discount Calculator (mobile) | android | 96 | pass |
 | Doctor Visit Notes | android | 93 | pass |
@@ -77,6 +84,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Exam Countdown | android | 94 | pass |
 | Expense Book | android | 93 | pass |
 | Expense Tracker | android | 95 | pass |
+| Eye Exercise Reminder | android | 91 | pass |
 | Family Calendar | android | 93 | pass |
 | Family Contacts Card | android | 93 | pass |
 | Family Shopping List | android | 93 | pass |
@@ -128,13 +136,16 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Maid Attendance | android | 95 | pass |
 | Math Quiz | android | 93 | pass |
 | Meal Planner (mobile) | android | 92 | pass |
+| Meditation Timer | android | 93 | pass |
 | Meeting Notes | android | 93 | pass |
+| Metronome | android | 92 | pass |
 | Milk Delivery Log | android | 95 | pass |
 | Mood Diary | android | 92 | pass |
 | Multiplication Tables | android | 94 | pass |
 | Namaz Tracker | android | 94 | pass |
 | Net Worth Tracker | android | 94 | pass |
 | Newspaper Bill Log | android | 94 | pass |
+| Night Light | android | 91 | pass |
 | Notes | android | 94 | pass |
 | Offline Notes for Trips | android | 92 | pass |
 | Order Book | android | 94 | pass |
@@ -155,12 +166,16 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Places Visited Log | android | 92 | pass |
 | Plank Timer | android | 92 | pass |
 | Plant Care | android | 92 | pass |
+| Pomodoro Focus | android | 93 | pass |
 | Prayer Times | android | 94 | pass |
 | Pregnancy Week Tracker | android | 95 | pass |
 | Price List | android | 93 | pass |
 | Profit Calculator | android | 96 | pass |
-| Profit Margin (mobile) | android | 94 | pass |
+| Profit Margin (mobile) | android | 93 | pass |
 | Pros and Cons | android | 92 | pass |
+| Protractor | android | 92 | pass |
+| Push-up Counter | android | 92 | pass |
+| QR Code Maker | android | 93 | pass |
 | Qibla Finder | android | 93 | pass |
 | Quick Contacts Dial | android | 91 | pass |
 | Quiz Maker (mobile) | android | 92 | pass |
@@ -169,36 +184,39 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Quran Recitation Tracker | android | 94 | pass |
 | Ramadan Timetable | android | 94 | pass |
 | Random Number & Dice | android | 92 | pass |
-| Reading Tracker | android | 92 | pass |
+| Reading Tracker | android | 94 | pass |
 | Receipt Maker | android | 94 | pass |
 | Receipts Keeper | android | 91 | pass |
 | Recipe Book | android | 92 | pass |
-| Recurring Deposit Calculator | android | 94 | pass |
+| Recurring Deposit Calculator | android | 92 | pass |
 | Rent Tracker | android | 93 | pass |
 | Rental Tracker | android | 92 | pass |
 | Road Trip Splitter | android | 93 | pass |
-| Running Pace Calculator | android | 95 | pass |
+| Ruler | android | 92 | pass |
+| Running Pace Calculator | android | 93 | pass |
 | Sadaqah Tracker | android | 93 | pass |
-| Salary Book | android | 93 | pass |
+| Salary Book | android | 95 | pass |
 | Salary Calculator | android | 93 | pass |
 | Sales Counter | android | 93 | pass |
-| Savings Goals | android | 92 | pass |
+| Savings Goals | android | 91 | pass |
 | School Fee Tracker | android | 94 | pass |
 | Science Facts | android | 92 | pass |
 | Screen Ruler for Plots | android | 91 | pass |
 | Screen Time Notes | android | 92 | pass |
 | Service Job Tracker | android | 93 | pass |
 | Shift Calendar | android | 93 | pass |
-| Shop Khata | android | 94 | pass |
+| Shop Khata | android | 95 | pass |
 | Shopping List | android | 94 | pass |
 | Shopping Price Compare | android | 93 | pass |
 | Simple Calendar Notes | android | 93 | pass |
-| Sleep Timer & Log | android | 93 | pass |
+| Sleep Timer & Log | android | 92 | pass |
 | Spelling Bee | android | 93 | pass |
-| Split Bills | android | 93 | pass |
+| Spirit Level | android | 93 | pass |
+| Split Bills | android | 92 | pass |
 | Squat Challenge | android | 92 | pass |
 | Staff Attendance | android | 93 | pass |
 | Statistics Calculator (mobile) | android | 92 | pass |
+| Step Counter | android | 90 | pass |
 | Stock Portfolio Notes | android | 93 | pass |
 | Stopwatch & Lap Timer | android | 91 | pass |
 | Storage Cleaner Guide | android | 91 | pass |
@@ -232,6 +250,8 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Water Tanker Log | android | 93 | pass |
 | Wedding Expense Tracker | android | 93 | pass |
 | Weight Loss Goal | android | 93 | pass |
+| Whiteboard | android | 90 | pass |
+| Wi‑Fi QR Share | android | 93 | pass |
 | Workout Log | android | 93 | pass |
 | World Clock (mobile) | android | 92 | pass |
 | Zakat Calculator (mobile) | android | 95 | pass |
@@ -296,8 +316,10 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Citation Generator | web | 92 | pass |
 | Clothing Size Converter | web | 93 | pass |
 | Coin Flipper | web | 93 | pass |
+| Color Blindness Simulator | web | 93 | pass |
 | Color Converter | web | 95 | pass |
 | Color Palette Generator | web | 93 | pass |
+| Color Picker from Image | web | 93 | pass |
 | Committee (ROSCA) Planner | web | 94 | pass |
 | Compound Interest Calculator | web | 96 | pass |
 | Concrete Calculator | web | 96 | pass |
@@ -359,6 +381,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Family Expense Tracker | web | 94 | pass |
 | Family Tree Builder | web | 93 | pass |
 | Fasting Timer | web | 95 | pass |
+| Favicon Generator | web | 94 | pass |
 | File Hash Checker | web | 89 | pass |
 | Find and Replace | web | 95 | pass |
 | Fixed Deposit Calculator | web | 95 | pass |
@@ -380,6 +403,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Gold Price Calculator | web | 94 | pass |
 | Grade Calculator (Weighted) | web | 96 | pass |
 | Grade Curve Calculator | web | 95 | pass |
+| Gradient Wallpaper Maker | web | 94 | pass |
 | Gratitude Journal | web | 93 | pass |
 | Grocery List | web | 93 | pass |
 | Gross Margin Calculator | web | 95 | pass |
@@ -402,6 +426,11 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Household Gas Usage Estimator | web | 94 | pass |
 | IP Subnet Calculator | web | 97 | pass |
 | Ideal Weight Calculator | web | 95 | pass |
+| Image Compressor | web | 93 | pass |
+| Image Cropper | web | 94 | pass |
+| Image Format Converter | web | 93 | pass |
+| Image Resizer | web | 94 | pass |
+| Image to ASCII | web | 91 | pass |
 | Image to Base64 | web | 94 | pass |
 | Income Tax Estimator (Pakistan) | web | 95 | pass |
 | Inflation Impact Calculator | web | 95 | pass |
@@ -491,6 +520,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Petty Cash Book | web | 93 | pass |
 | Phishing Link Checker | web | 93 | pass |
 | Physics Formula Solver | web | 94 | pass |
+| Placeholder Image Generator | web | 94 | pass |
 | Plain Text Table Formatter | web | 91 | pass |
 | Plant Watering Schedule | web | 93 | pass |
 | Pocket Money Planner | web | 93 | pass |
@@ -507,6 +537,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Prime Number Checker | web | 94 | pass |
 | Privacy Policy Generator | web | 92 | pass |
 | Probability Calculator | web | 96 | pass |
+| Profile Picture Cropper | web | 93 | pass |
 | Profit Margin Calculator | web | 95 | pass |
 | Profit and Loss Statement | web | 93 | pass |
 | Pros and Cons List | web | 93 | pass |
@@ -603,6 +634,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Text Summarizer (extractive) | web | 92 | pass |
 | Text to Columns Splitter | web | 92 | pass |
 | Text to Speech Reader | web | 92 | pass |
+| Thumbnail Maker | web | 89 | pass |
 | Tile Calculator | web | 94 | pass |
 | Time Converter | web | 93 | pass |
 | Time Duration Calculator | web | 96 | pass |
@@ -639,6 +671,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Water Intake Calculator | web | 91 | pass |
 | Water Tank Capacity | web | 97 | pass |
 | Water Usage Calculator | web | 94 | pass |
+| Watermark Adder | web | 92 | pass |
 | Wedding Budget Planner | web | 93 | pass |
 | Week Number Finder | web | 96 | pass |
 | Weekly Review Template | web | 91 | pass |
@@ -658,6 +691,9 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | API Tester | windows | 93 | pass |
 | Archive Extractor | windows | 96 | pass |
 | Attendance Register | windows | 95 | pass |
+| Audio Normalizer | windows | 92 | pass |
+| Background Remover (simple) | windows | 92 | pass |
+| Backup Scheduler | windows | 93 | pass |
 | Bank Reconciliation Helper | windows | 94 | pass |
 | Barcode Label Maker | windows | 93 | pass |
 | Base64 File Encoder | windows | 95 | pass |
@@ -665,8 +701,10 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Batch Image Converter | windows | 96 | pass |
 | Batch Image Resizer | windows | 96 | pass |
 | Batch Watermark | windows | 94 | pass |
+| Battery Health Report | windows | 95 | pass |
 | Bill Reminder (desktop) | windows | 94 | pass |
 | Bookmark Manager (desktop) | windows | 93 | pass |
+| Broken Shortcut Cleaner | windows | 92 | pass |
 | Build Artifact Cleaner | windows | 92 | pass |
 | Bulk Document Renamer | windows | 94 | pass |
 | Bulk File Renamer | windows | 96 | pass |
@@ -691,13 +729,16 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Cron Helper | windows | 94 | pass |
 | Customer Database | windows | 93 | pass |
 | Customer Ledger (Khata) | windows | 94 | pass |
+| DNS Changer | windows | 91 | pass |
 | Database Backup Helper | windows | 91 | pass |
 | Delivery Challan Maker | windows | 93 | pass |
 | Diff Tool | windows | 93 | pass |
+| Disk Health Check | windows | 92 | pass |
 | Disk Usage Report | windows | 93 | pass |
 | Document Template Filler | windows | 94 | pass |
 | Document Word Counter | windows | 94 | pass |
 | Downloads Folder Cleaner | windows | 94 | pass |
+| Driver Lister | windows | 93 | pass |
 | Duplicate File Finder | windows | 96 | pass |
 | E-book Converter (TXT to EPUB) | windows | 91 | pass |
 | EXIF Cleaner | windows | 96 | pass |
@@ -707,6 +748,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Env Switcher | windows | 93 | pass |
 | Environment Variables Editor | windows | 94 | pass |
 | Equation Solver | windows | 95 | pass |
+| Event Log Viewer (errors) | windows | 94 | pass |
 | Event Ticket Generator | windows | 93 | pass |
 | Exam Timetable Maker | windows | 94 | pass |
 | Excel to CSV (batch) | windows | 93 | pass |
@@ -724,13 +766,16 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | File Splitter & Joiner | windows | 96 | pass |
 | File Timestamp Editor | windows | 92 | pass |
 | File Type Statistics | windows | 95 | pass |
+| File Version Keeper | windows | 92 | pass |
 | Filename Cleaner | windows | 95 | pass |
 | Find and Replace in Documents | windows | 94 | pass |
+| Firewall Rule Helper | windows | 92 | pass |
 | Flashcards (desktop) | windows | 93 | pass |
 | Folder Compare | windows | 96 | pass |
 | Folder Size Analyzer | windows | 96 | pass |
 | Folder Sync (Mirror) | windows | 93 | pass |
 | Folder Tree Exporter | windows | 95 | pass |
+| Folder Watcher | windows | 92 | pass |
 | Font Viewer | windows | 91 | pass |
 | GIF Maker | windows | 95 | pass |
 | GST/Sales Tax Report | windows | 93 | pass |
@@ -743,6 +788,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Hidden Files Viewer | windows | 92 | pass |
 | Hosts File Editor | windows | 94 | pass |
 | ID Card Generator | windows | 93 | pass |
+| IP Address Info | windows | 95 | pass |
 | Icon Converter (ICO) | windows | 93 | pass |
 | Image Border Adder | windows | 94 | pass |
 | Image Compressor | windows | 94 | pass |
@@ -753,10 +799,12 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Image Metadata Viewer | windows | 93 | pass |
 | Image Splitter (grid) | windows | 95 | pass |
 | Image to PDF | windows | 95 | pass |
+| Installed Apps Lister | windows | 94 | pass |
 | Inventory Manager (shop) | windows | 95 | pass |
 | Invoice Generator (desktop) | windows | 96 | pass |
 | JSON Viewer (desktop) | windows | 92 | pass |
 | Journal (desktop) | windows | 92 | pass |
+| Keep Awake | windows | 91 | pass |
 | Label Printer | windows | 93 | pass |
 | Large File Finder | windows | 96 | pass |
 | Library Manager | windows | 94 | pass |
@@ -764,18 +812,23 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Line Ending Converter | windows | 95 | pass |
 | Local Web Server | windows | 94 | pass |
 | Log File Viewer | windows | 93 | pass |
+| Login Event Viewer | windows | 91 | pass |
 | Long Path Finder | windows | 94 | pass |
 | Loyalty Points Tracker | windows | 92 | pass |
+| MP3 Tag Editor | windows | 94 | pass |
 | Mail Merge (Excel + Template) | windows | 92 | pass |
+| Markdown Editor | windows | 90 | pass |
 | Markdown to PDF | windows | 94 | pass |
 | Marks Sheet Calculator | windows | 94 | pass |
 | Math Worksheet Printer | windows | 96 | pass |
 | Matrix Solver | windows | 95 | pass |
 | Media Library Indexer | windows | 91 | pass |
+| Mind Map Maker | windows | 92 | pass |
 | Mock Server | windows | 94 | pass |
 | Node Modules Cleaner | windows | 94 | pass |
 | Notes to Text Exporter | windows | 91 | pass |
 | Old File Archiver | windows | 95 | pass |
+| Open Ports Viewer | windows | 92 | pass |
 | Order Tracker | windows | 93 | pass |
 | PDF Compressor | windows | 92 | pass |
 | PDF Merger | windows | 95 | pass |
@@ -790,18 +843,23 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | PDF Watermark | windows | 93 | pass |
 | Passport Photo Maker | windows | 92 | pass |
 | Password Generator (desktop) | windows | 95 | pass |
+| Password Manager (local) | windows | 94 | pass |
 | Password-protected Notes | windows | 94 | pass |
 | Path Copier | windows | 92 | pass |
 | Payroll Manager | windows | 94 | pass |
 | Periodic Table (desktop) | windows | 93 | pass |
+| Permission Auditor | windows | 90 | pass |
 | Pharmacy Stock Expiry Tracker | windows | 94 | pass |
 | Photo Collage Builder | windows | 93 | pass |
+| Photo Deduplicator (visual) | windows | 91 | pass |
 | Photo Print Layout | windows | 95 | pass |
 | Photo Renamer by EXIF Date | windows | 93 | pass |
 | Photo Rotator by EXIF | windows | 94 | pass |
 | Ping and Port Checker | windows | 93 | pass |
 | Point of Sale (POS) Lite | windows | 93 | pass |
+| Port Killer | windows | 93 | pass |
 | Power Plan Switcher | windows | 92 | pass |
+| Process Monitor | windows | 94 | pass |
 | Project Template Generator | windows | 93 | pass |
 | Question Paper Generator | windows | 95 | pass |
 | Quiz Maker (desktop) | windows | 93 | pass |
@@ -811,19 +869,26 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Random Key Generator | windows | 94 | pass |
 | Receipt Printer (thermal) | windows | 93 | pass |
 | Recent Files Finder | windows | 96 | pass |
+| Recycle Bin Reporter | windows | 91 | pass |
 | Regex Tester (desktop) | windows | 91 | pass |
 | Rent Collection Manager | windows | 95 | pass |
 | Rental Equipment Tracker | windows | 93 | pass |
 | Report Card Generator | windows | 94 | pass |
 | Requirements Checker | windows | 93 | pass |
 | Restaurant Order Taker | windows | 93 | pass |
+| Resume Formatter | windows | 93 | pass |
 | SQLite Browser (lite) | windows | 94 | pass |
 | SSH Key Generator | windows | 93 | pass |
 | Sales Register | windows | 93 | pass |
+| Scanned Page Cleaner | windows | 92 | pass |
 | School Result Processor | windows | 94 | pass |
 | Sensitive Data Finder | windows | 93 | pass |
+| Service Manager | windows | 92 | pass |
+| Shortcut Creator | windows | 91 | pass |
 | Shutdown Timer | windows | 93 | pass |
+| Slideshow Maker | windows | 92 | pass |
 | Snippet Library | windows | 93 | pass |
+| Startup Apps Manager | windows | 92 | pass |
 | Steganography Tool | windows | 93 | pass |
 | Stock Valuation | windows | 93 | pass |
 | Student Attendance (desktop) | windows | 92 | pass |
@@ -831,8 +896,12 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Subtitle Converter | windows | 94 | pass |
 | Subtitle Shifter | windows | 96 | pass |
 | Supplier Ledger | windows | 93 | pass |
+| Symlink Creator | windows | 93 | pass |
+| System Info Viewer | windows | 93 | pass |
 | TODO Comment Finder | windows | 91 | pass |
+| Table Extractor from PDF | windows | 91 | pass |
 | Tailor Order Book | windows | 92 | pass |
+| Temp Files Cleaner | windows | 94 | pass |
 | Text Encryptor (desktop) | windows | 94 | pass |
 | Text Expander | windows | 92 | pass |
 | Text File Merger | windows | 95 | pass |
@@ -842,8 +911,12 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | To-Do Desktop | windows | 93 | pass |
 | UUID and Token Generator | windows | 94 | pass |
 | Unit Converter (desktop) | windows | 94 | pass |
+| Uptime Tracker | windows | 90 | pass |
 | Video Thumbnail Extractor | windows | 94 | pass |
 | Video to Images | windows | 96 | pass |
 | Vocabulary Trainer | windows | 93 | pass |
+| Wi‑Fi Analyzer | windows | 93 | pass |
+| Wi‑Fi Device Scanner | windows | 92 | pass |
+| Wi‑Fi Password Viewer | windows | 93 | pass |
 | Workshop Job Cards | windows | 93 | pass |
 | Zip Batch Compressor | windows | 95 | pass |

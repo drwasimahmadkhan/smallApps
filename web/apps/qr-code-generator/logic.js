@@ -305,15 +305,6 @@
     return out.join('\n');
   }
 
-  // Shows the code as a real image above the results. The runtime itself can only show text,
-  // so this adds one style rule to this page (built only from the SVG made here).
-  function showPreview(svg) {
-    if (typeof document === 'undefined' || !document.head) return;
-    let s = document.getElementById('qr-preview-style');
-    if (!s) { s = document.createElement('style'); s.id = 'qr-preview-style'; document.head.appendChild(s); }
-    s.textContent = svg ? `.sa-results::before{content:url("data:image/svg+xml,${encodeURIComponent(svg)}");display:block;margin:0 0 14px;}` : '';
-  }
-
   const KINDS = { url: 'Link (web address)', text: 'Text', phone: 'Phone number', wifi: 'Wi-Fi network' };
 
   function contentFor(v) {
@@ -351,7 +342,6 @@
       { id: 'output', label: 'Text box shows', type: 'select', value: 'svg', options: [{ value: 'svg', label: 'SVG file (download to print or share)' }, { value: 'blocks', label: 'The code drawn with text blocks' }, { value: 'content', label: 'The exact text inside the code' }] }
     ],
     compute(v) {
-      showPreview('');
       const c = contentFor(v);
       const level = v.level === undefined || v.level === '' ? 'M' : v.level;
       L.choice(LEVELS, level, 'error correction level');
@@ -360,7 +350,8 @@
       const q = makeQR(c.text, level);
       const svg = toSVG(q);
       const scale = Math.max(2, Math.min(8, Math.floor(264 / (q.size + 8))));
-      showPreview(toSVG(q, scale));
+      // Shown by the runtime through an <img> (never as page HTML); the download is the unscaled SVG below.
+      const show = { svg: toSVG(q, scale), svgDownload: false, svgAlt: 'QR code' };
       const modeName = { numeric: 'numeric (digits only, most compact)', alphanumeric: 'alphanumeric (capitals, digits and $%*+-./: space)', byte: 'byte (any text, UTF-8)' }[q.mode];
       const shown = c.kind === 'wifi' ? c.text.replace(/;P:(?:\\.|[^;\\])*;/, ';P:••••••;') : c.text;
       const items = [
@@ -374,9 +365,9 @@
       if (c.added) note += 'https:// was added to the front of the link. ';
       if (c.kind === 'wifi') note += 'Anyone who scans this code can join your Wi-Fi. The password is hidden on this page but is inside the code and the SVG file. ';
       if (q.version > 10) note += 'This is a large code: shorter text (or a short link) gives bigger squares that scan more easily. ';
-      if (out === 'svg') return { items, text: svg, filename: 'qr-code.svg', mime: 'image/svg+xml', note: note + 'Download the SVG to print it sharp at any size.' };
-      if (out === 'blocks') return { items, text: toText(q), note: note + 'Text blocks are for copying into a plain-text message; use the SVG file for printing.' };
-      return { items, text: c.text, note: note + 'This is exactly what a phone reads from the code.' };
+      if (out === 'svg') return { ...show, items, text: svg, filename: 'qr-code.svg', mime: 'image/svg+xml', note: note + 'Download the SVG to print it sharp at any size.' };
+      if (out === 'blocks') return { ...show, items, text: toText(q), note: note + 'Text blocks are for copying into a plain-text message; use the SVG file for printing.' };
+      return { ...show, items, text: c.text, note: note + 'This is exactly what a phone reads from the code.' };
     }
   };
   return { meta, spec, gfMul, rsRemainder, rsDivisor, encodeData, addEcc, formatBits, versionBits, alignPositions, dataCodewords, rawModules, makeQR, wifiText, toSVG, toText, penalty, LEVELS };

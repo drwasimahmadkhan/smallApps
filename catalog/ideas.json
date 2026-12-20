@@ -1,22 +1,22 @@
 {
  "summary": {
   "total": 1000,
-  "built": 823,
+  "built": 896,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 419
+    "built": 432
    },
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 193
+    "built": 233
    },
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 211
+    "built": 231
    }
   }
  },
@@ -3648,7 +3648,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Resize images in the browser",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/image-resizer"
   },
   {
@@ -3658,7 +3658,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Shrink JPEG and PNG size locally",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/image-compressor"
   },
   {
@@ -3668,7 +3668,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Convert between PNG, JPEG and WebP",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/image-format-converter"
   },
   {
@@ -3678,7 +3678,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Crop images to common ratios",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/image-cropper"
   },
   {
@@ -3688,7 +3688,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Favicons in all sizes from one image",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/favicon-generator"
   },
   {
@@ -3698,7 +3698,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Custom size placeholder images",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/placeholder-image-generator"
   },
   {
@@ -3728,7 +3728,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Add text watermark to photos",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/watermark-adder"
   },
   {
@@ -3758,7 +3758,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Pick colours from an uploaded image",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/color-picker-from-image"
   },
   {
@@ -3768,7 +3768,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Make gradient wallpapers for any screen",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/gradient-wallpaper-maker"
   },
   {
@@ -3908,7 +3908,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Convert images to ASCII art",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/image-to-ascii"
   },
   {
@@ -3928,7 +3928,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "YouTube thumbnail layouts",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/thumbnail-maker"
   },
   {
@@ -3938,7 +3938,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Round avatars from photos",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/profile-picture-cropper"
   },
   {
@@ -3948,7 +3948,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Preview images for colour blindness",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/color-blindness-simulator"
   },
   {
@@ -4778,7 +4778,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Log when files are added or changed",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/folder-watcher"
   },
   {
@@ -4798,7 +4798,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Create links between folders easily",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/symlink-creator"
   },
   {
@@ -4818,7 +4818,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Find near-duplicate photos",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/photo-deduplicator-visual"
   },
   {
@@ -4828,7 +4828,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Keep timestamped copies of a file",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/file-version-keeper"
   },
   {
@@ -4928,7 +4928,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Create desktop shortcuts in bulk",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/shortcut-creator"
   },
   {
@@ -4948,7 +4948,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Remove shortcuts pointing nowhere",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/broken-shortcut-cleaner"
   },
   {
@@ -4958,7 +4958,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Clear temp folders safely",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/temp-files-cleaner"
   },
   {
@@ -4978,7 +4978,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Size and age of recycle bin contents",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/recycle-bin-reporter"
   },
   {
@@ -5018,7 +5018,7 @@
    "platform": "windows",
    "category": "Files & Folders",
    "tagline": "Plan and run folder backups",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/backup-scheduler"
   },
   {
@@ -5198,7 +5198,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Even out loudness of audio files",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/audio-normalizer"
   },
   {
@@ -5208,7 +5208,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Edit title, artist and album in bulk",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/mp3-tag-editor"
   },
   {
@@ -5268,7 +5268,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Make a video slideshow from photos",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/slideshow-maker"
   },
   {
@@ -5328,7 +5328,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Remove plain backgrounds",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/background-remover-simple"
   },
   {
@@ -5658,7 +5658,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Clean resume PDF from a form",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/resume-formatter"
   },
   {
@@ -5718,7 +5718,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Straighten and clean scanned pages",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/scanned-page-cleaner"
   },
   {
@@ -5748,7 +5748,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Pull tables from text PDFs to CSV",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/table-extractor-from-pdf"
   },
   {
@@ -5778,7 +5778,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "CPU, RAM, disk and OS details at a glance",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/system-info-viewer"
   },
   {
@@ -5788,7 +5788,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Enable or disable startup programs",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/startup-apps-manager"
   },
   {
@@ -5798,7 +5798,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "List installed programs to CSV",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/installed-apps-lister"
   },
   {
@@ -5808,7 +5808,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Battery capacity and wear",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/battery-health-report"
   },
   {
@@ -5818,7 +5818,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "SMART status of drives",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/disk-health-check"
   },
   {
@@ -5838,7 +5838,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Saved Wi-Fi passwords on your PC",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/wifi-password-viewer"
   },
   {
@@ -5848,7 +5848,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Nearby networks and signal strength",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/wifi-analyzer"
   },
   {
@@ -5868,7 +5868,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Local and public IP details",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/ip-address-info"
   },
   {
@@ -5888,7 +5888,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Switch DNS servers quickly",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/dns-changer"
   },
   {
@@ -5898,7 +5898,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Top processes by CPU and memory",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/process-monitor"
   },
   {
@@ -5908,7 +5908,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "How long the PC has been on",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/uptime-tracker"
   },
   {
@@ -5928,7 +5928,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Stop the PC from sleeping",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/keep-awake"
   },
   {
@@ -5988,7 +5988,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Installed drivers report",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/driver-lister"
   },
   {
@@ -6008,7 +6008,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Recent system errors",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/event-log-viewer-errors"
   },
   {
@@ -6018,7 +6018,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Start and stop services",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/service-manager"
   },
   {
@@ -6158,7 +6158,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Free a busy port by stopping its process",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/port-killer"
   },
   {
@@ -6298,7 +6298,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Edit Markdown with live preview",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/markdown-editor"
   },
   {
@@ -6818,7 +6818,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Simple mind maps saved as files",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/mind-map-maker"
   },
   {
@@ -6828,7 +6828,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Encrypted password vault on your PC",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/password-manager-local"
   },
   {
@@ -6918,7 +6918,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Block an app with one click",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/firewall-rule-helper"
   },
   {
@@ -6928,7 +6928,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Which apps listen on which ports",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/open-ports-viewer"
   },
   {
@@ -6998,7 +6998,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Devices on your network",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/wifi-device-scanner"
   },
   {
@@ -7018,7 +7018,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Recent sign-ins on this PC",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/login-event-viewer"
   },
   {
@@ -7068,7 +7068,7 @@
    "platform": "windows",
    "category": "Security & Privacy",
    "tagline": "Files shared with everyone on a folder",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/permission-auditor"
   },
   {
@@ -7538,7 +7538,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Count steps with the phone sensor",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/step-counter"
   },
   {
@@ -7658,7 +7658,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Silent timer with interval bells",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/meditation-timer"
   },
   {
@@ -7668,7 +7668,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Guided breathing patterns",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/breathing-coach"
   },
   {
@@ -7688,7 +7688,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "20-20-20 eye breaks",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/eye-exercise-reminder"
   },
   {
@@ -7798,7 +7798,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Count push-ups using proximity sensor",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/push-up-counter"
   },
   {
@@ -8268,7 +8268,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Focus timer with stats",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/pomodoro-focus"
   },
   {
@@ -8598,7 +8598,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Create QR codes to share",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/qr-code-maker"
   },
   {
@@ -8618,7 +8618,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Digital compass with heading",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/compass"
   },
   {
@@ -8628,7 +8628,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Bubble level using sensors",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/spirit-level"
   },
   {
@@ -8658,7 +8658,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "On-screen ruler in cm and inches",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/ruler"
   },
   {
@@ -8668,7 +8668,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Measure angles on screen",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/protractor"
   },
   {
@@ -8728,7 +8728,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Battery health and temperature",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/battery-info"
   },
   {
@@ -8738,7 +8738,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Phone model, OS and storage",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/device-info"
   },
   {
@@ -8758,7 +8758,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Share Wi-Fi via QR",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/wifi-qr-share"
   },
   {
@@ -8848,7 +8848,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Altitude from GPS and pressure",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/altimeter"
   },
   {
@@ -8868,7 +8868,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Beat keeper for music",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/metronome"
   },
   {
@@ -8888,7 +8888,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Tap counter for anything",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/counter-tally"
   },
   {
@@ -8908,7 +8908,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Dim screen light",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/night-light"
   },
   {
@@ -8918,7 +8918,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Draw and share notes",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/whiteboard"
   },
   {
@@ -9698,7 +9698,7 @@
    "platform": "android",
    "category": "Religion & Lifestyle",
    "tagline": "Morning and evening adhkar",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/azkar-counter"
   },
   {

@@ -24,7 +24,7 @@ function defaults(spec) {
   return v;
 }
 
-const TYPES = new Set(['number', 'text', 'textarea', 'select', 'date', 'time', 'checkbox', 'color', 'rows', 'file', 'datetime-local']);
+const TYPES = new Set(['number', 'text', 'textarea', 'select', 'date', 'time', 'checkbox', 'color', 'rows', 'file', 'datetime-local', 'image']);
 
 for (const slug of slugs) {
   test(`${slug}: contract`, async () => {

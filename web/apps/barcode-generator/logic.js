@@ -85,13 +85,6 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${L.round(H, 3)}" ${size} shape-rendering="crispEdges"><rect width="${total}" height="${L.round(H, 3)}" fill="#fff"/><path fill="#000" d="${d}"/>${label}</svg>`;
   }
 
-  function showPreview(svg) {
-    if (typeof document === 'undefined' || !document.head) return;
-    let s = document.getElementById('barcode-preview-style');
-    if (!s) { s = document.createElement('style'); s.id = 'barcode-preview-style'; document.head.appendChild(s); }
-    s.textContent = svg ? `.sa-results::before{content:url("data:image/svg+xml,${encodeURIComponent(svg)}");display:block;margin:0 0 14px;}` : '';
-  }
-
   const spec = {
     inputs: [
       { id: 'text', label: 'Text or number to encode', type: 'text', value: 'SKU-2027-00451', wide: true },
@@ -101,7 +94,6 @@
       { id: 'output', label: 'Text box shows', type: 'select', value: 'svg', options: [{ value: 'svg', label: 'SVG file (download to print)' }, { value: 'widths', label: 'Bar and space widths' }] }
     ],
     compute(v) {
-      showPreview('');
       const text = String(v.text === undefined || v.text === null ? '' : v.text);
       if (!text.trim()) L.fail('Type the text or number to put in the barcode.');
       if (text !== text.trim()) L.fail('Remove the spaces at the start or end: scanners would read them too.');
@@ -119,13 +111,15 @@
       const modules = w.reduce((a, b) => a + b, 0) + 20;
       const widthMm = modules * xmm;
       const svg = toSVG(text, w, xmm, hmm, v.showText !== false, null);
-      showPreview(toSVG(text, w, xmm, Math.min(hmm, 25), v.showText !== false, 2));
+      // Shown by the runtime through an <img> (never as page HTML); the download is the print-size SVG.
+      const preview = toSVG(text, w, xmm, Math.min(hmm, 25), v.showText !== false, 2);
       const dataSets = new Set(symbols.slice(1).filter(s => s.text !== 'Code C' && s.text !== 'Code B').map(s => s.set));
       const rows = symbols.map((s, i) => [i === 0 ? 'Start' : i, s.set, s.text, s.value, PATTERNS[s.value]])
         .concat([['Check', '', `(${values[0]} + Σ position × value) mod 103`, check, PATTERNS[check]], ['Stop', '', '', STOP, PATTERNS[STOP]]]);
       const note = 'Test-scan the printed label before printing many. Code 128 suits stock codes, shelf labels, invoices and parcels. Products sold through supermarket tills need an EAN-13 barcode with a number registered with GS1 Pakistan; this tool does not make those.' +
         (widthMm > 120 ? ' This barcode is wider than 12 cm: use a thinner bar width or shorter text if your labels are small.' : '') + (xmm < 0.25 ? ' Bars thinner than 0.25 mm need a good printer (300 dpi or better).' : '');
       return {
+        svg: preview, svgDownload: false, svgAlt: 'Barcode',
         items: [
           { label: 'Barcode', value: `Code 128, ${symbols.length + 2} symbols including start, check and stop (${modules} narrow-bar widths including the quiet zones)` },
           { label: 'Printed size', value: `${L.fmt(widthMm, 1)} mm wide × ${L.fmt(hmm + (v.showText !== false ? 8 * xmm : 0) + 2 * xmm, 1)} mm tall, white margins included` },
