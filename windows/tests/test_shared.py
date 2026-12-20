@@ -112,3 +112,44 @@ def test_image_bomb_is_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 1000)
     with pytest.raises(ValueError, match="too large"):
         open_image(p)
+
+
+def test_pdf_save_cleans_part_file_on_write_error(tmp_path):
+    from smallapps_win import pdf
+
+    out = tmp_path / "out.pdf"
+
+    class BadWriter:
+        def write(self, f):
+            f.write(b"%PDF")
+            raise OSError("disk full")
+
+    with pytest.raises(OSError, match="disk full"):
+        pdf.save(BadWriter(), out)
+    assert not out.exists()
+    assert not (tmp_path / "out.pdf.part").exists()
+
+
+def test_pdf_save_success_leaves_no_part_file(tmp_path):
+    from smallapps_win import pdf
+
+    out = tmp_path / "out.pdf"
+
+    class GoodWriter:
+        def write(self, f):
+            f.write(b"%PDF-1.4")
+
+    assert pdf.save(GoodWriter(), out) == out
+    assert out.read_bytes() == b"%PDF-1.4"
+    assert not (tmp_path / "out.pdf.part").exists()
+
+
+def test_gui_csv_cells_are_formula_safe():
+    pytest.importorskip("tkinter")
+    from smallapps_win import gui
+
+    for raw in ("=1+1", "+SUM(A1)", "-2", "@cmd"):
+        assert gui.csv_safe_cell(raw) == "'" + raw
+    assert gui.csv_safe_cell("plain") == "plain"
+    assert gui.csv_safe_cell("a=1") == "a=1"
+    assert gui.csv_safe_cell(None) == ""

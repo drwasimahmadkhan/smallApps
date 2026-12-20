@@ -50,7 +50,7 @@
   const SAMPLE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
   const spec = {
     inputs: [
-      { id: 'token', label: 'JWT', type: 'textarea', rows: 5, value: SAMPLE },
+      { id: 'token', label: 'JWT', type: 'textarea', rows: 5, value: SAMPLE, secret: true, persist: false },
       { id: 'at', label: 'Check validity at (UTC, empty = now)', type: 'datetime-local', value: '' },
       { id: 'leeway', label: 'Allowed clock skew (seconds)', type: 'number', value: '0' }
     ],

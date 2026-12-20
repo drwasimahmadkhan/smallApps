@@ -30,3 +30,10 @@ test('bad JSON, empty array and empty input', () => {
   assert.throws(() => convert('[]'), /empty/);
   assert.throws(() => convert('   '), /Paste some JSON/);
 });
+
+test('formula-like cells are prefixed in CSV output', () => {
+  const r = spec.compute({ json: '[{"a":"=1+1","b":"+2","c":"-3","d":"@cmd"}]', arrays: 'join', delimiter: ',' });
+  assert.equal(r.text, '\ufeffa,b,c,d\n\'=1+1,\'+2,\'-3,\'@cmd');
+  assert.equal(toDelimited(['h'], [['=x;y']], ';'), 'h\n"\'=x;y"');
+  assert.equal(toDelimited(['h'], [['plain']], ','), 'h\nplain');
+});

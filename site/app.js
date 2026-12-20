@@ -13,7 +13,9 @@
 
   // Restore filters from the URL hash so views are shareable: #web/Finance/built?q=loan
   function readHash() {
-    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    var raw = location.hash.replace(/^#/, '');
+    var h;
+    try { h = decodeURIComponent(raw); } catch (e) { h = raw; }
     if (!h || h === 'apps' || h === 'about') return;
     var parts = h.split('?'); var segs = parts[0].split('/');
     if (segs[0] && (segs[0] === 'all' || LABEL[segs[0]])) state.platform = segs[0];
@@ -63,14 +65,36 @@
     return c;
   }
 
+  var PLATFORMS = ['all', 'windows', 'web', 'android'];
+  function selectPlatform(p) { state.platform = p; state.category = 'all'; state.shown = PAGE; update(); }
+  function focusTab(p) { var b = document.getElementById('tab-' + p); if (b && b.focus) b.focus(); }
   function renderTabs() {
     var tabs = $('platform-tabs'); tabs.textContent = '';
-    ['all', 'windows', 'web', 'android'].forEach(function (p) {
+    PLATFORMS.forEach(function (p, i) {
+      var selected = state.platform === p;
       var b = el('button', 'tab', p === 'all' ? 'All' : LABEL[p]);
-      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(state.platform === p));
-      b.onclick = function () { state.platform = p; state.category = 'all'; state.shown = PAGE; update(); };
+      b.type = 'button'; b.id = 'tab-' + p;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(selected));
+      b.setAttribute('aria-controls', 'grid');
+      b.tabIndex = selected ? 0 : -1;
+      b.onclick = function () { selectPlatform(p); focusTab(p); };
+      b.onkeydown = function (e) {
+        var n = -1;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % PLATFORMS.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + PLATFORMS.length) % PLATFORMS.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = PLATFORMS.length - 1;
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPlatform(p); focusTab(p); return; }
+        else return;
+        e.preventDefault();
+        selectPlatform(PLATFORMS[n]);
+        focusTab(PLATFORMS[n]);
+      };
       tabs.appendChild(b);
     });
+    var grid = $('grid');
+    if (grid) grid.setAttribute('aria-labelledby', 'tab-' + state.platform);
   }
 
   function renderChips() {
@@ -111,7 +135,10 @@
     var grid = $('grid'); grid.textContent = '';
     list.slice(0, state.shown).forEach(function (i) { grid.appendChild(card(i)); });
     if (!list.length) grid.appendChild(el('p', 'empty', state.status === 'built' ? 'No built apps match yet. Try "All apps".' : 'No apps match your search.'));
-    $('count').textContent = list.length + (list.length === 1 ? ' app' : ' apps');
+    var count = $('count');
+    count.setAttribute('role', 'status');
+    count.setAttribute('aria-live', 'polite');
+    count.textContent = list.length + (list.length === 1 ? ' app' : ' apps');
     $('more').hidden = list.length <= state.shown;
     $('status').value = state.status;
     if ($('q').value !== state.q) $('q').value = state.q;
@@ -122,7 +149,7 @@
   var t;
   $('q').oninput = function (e) { clearTimeout(t); t = setTimeout(function () { state.q = e.target.value.trim(); state.shown = PAGE; update(); }, 120); };
 
-  readHash();
+  try { readHash(); } catch (e) { /* ignore malformed hash */ }
   fetch('catalog/ideas.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
     ideas = data.ideas;
     renderStats(data.summary);

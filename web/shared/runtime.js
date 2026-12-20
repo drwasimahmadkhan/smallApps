@@ -38,19 +38,52 @@
     return v;
   }
 
+  const SECRET_KEY_RE = /(?:token|secret|password|passwd|pwd|jwt|credential|api[-_]?key|authorization|cookie)/i;
+  const JWT_RE = /eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*/;
+  const BEARER_RE = /\bBearer\s+[A-Za-z0-9._~+/=-]{8,}/i;
+  function isSecretInput(inp) {
+    return !!(inp && (inp.secret === true || inp.sensitive === true || inp.persist === false ||
+      SECRET_KEY_RE.test(String(inp.id || ''))));
+  }
+  function containsSecret(value) {
+    if (typeof value === 'string') return JWT_RE.test(value) || BEARER_RE.test(value);
+    if (Array.isArray(value)) return value.some(containsSecret);
+    if (value && typeof value === 'object') {
+      return Object.keys(value).some(k => containsSecret(k) || containsSecret(value[k]));
+    }
+    return false;
+  }
+  const inputsById = new Map((spec.inputs || []).map(inp => [inp.id, inp]));
+
   function loadState() {
     const base = defaults();
     try {
       const saved = JSON.parse(localStorage.getItem(storeKey) || 'null');
       if (saved && typeof saved === 'object') {
-        for (const k of Object.keys(base)) if (k in saved && typeof saved[k] === typeof base[k]) base[k] = saved[k];
+        for (const k of Object.keys(base)) {
+          const inp = inputsById.get(k);
+          if (isSecretInput(inp)) continue;
+          if (k in saved && typeof saved[k] === typeof base[k] && !containsSecret(saved[k])) base[k] = saved[k];
+        }
       }
     } catch (e) { /* ignore broken storage */ }
     return base;
   }
 
   let values = loadState();
-  function save() { try { localStorage.setItem(storeKey, JSON.stringify(values)); } catch (e) { /* private mode */ } }
+  function save() {
+    try {
+      const persisted = {};
+      for (const inp of spec.inputs || []) {
+        if (isSecretInput(inp)) continue;
+        const v = values[inp.id];
+        if (!containsSecret(v)) persisted[inp.id] = v;
+      }
+      if (Object.keys(persisted).length) localStorage.setItem(storeKey, JSON.stringify(persisted));
+      else localStorage.removeItem(storeKey);
+    } catch (e) { /* private mode */ }
+  }
+  save();
 
   // ---------- layout ----------
   document.title = (meta.name || 'App') + ' · smallApps';
@@ -78,7 +111,7 @@
   function fieldId(id) { return 'f_' + id; }
 
   function renderRows(inp) {
-    const wrap = el('div', { class: 'sa-rows' });
+    const wrap = el('div', { class: 'sa-rows', role: 'group' });
     function redraw() {
       wrap.textContent = '';
       const table = el('table', { class: 'sa-rows-table' });
@@ -97,12 +130,19 @@
           }
           tr.appendChild(el('td', null, [control]));
         });
-        tr.appendChild(el('td', null, [el('button', { type: 'button', class: 'sa-icon-btn', title: 'Remove row', 'aria-label': 'Remove row', text: '×', onclick: () => { values[inp.id].splice(ri, 1); redraw(); changed(); } })]));
+        tr.appendChild(el('td', null, [el('button', { type: 'button', class: 'sa-icon-btn', title: 'Remove row', 'aria-label': 'Remove row', text: '×', onclick: () => {
+          values[inp.id].splice(ri, 1);
+          redraw();
+          changed();
+          const remaining = wrap.querySelectorAll('tbody .sa-icon-btn');
+          if (remaining.length) remaining[Math.min(ri, remaining.length - 1)].focus();
+          else { const add = wrap.querySelector('.sa-add-row'); if (add) add.focus(); }
+        } })]));
         body.appendChild(tr);
       });
       table.appendChild(body);
       wrap.appendChild(el('div', { class: 'sa-table-scroll' }, [table]));
-      wrap.appendChild(el('button', { type: 'button', class: 'sa-btn sa-btn-ghost', text: '+ Add ' + (inp.rowName || 'row'), onclick: () => {
+      wrap.appendChild(el('button', { type: 'button', class: 'sa-btn sa-btn-ghost sa-add-row', text: '+ Add ' + (inp.rowName || 'row'), onclick: () => {
         const r = {}; inp.columns.forEach(c => { r[c.id] = c.value !== undefined ? c.value : ''; });
         values[inp.id].push(r); redraw(); changed();
       } }));
@@ -113,6 +153,7 @@
 
   function renderInput(inp) {
     const id = fieldId(inp.id);
+    const labelId = 'l_' + inp.id;
     let control;
     const v = values[inp.id];
     const onval = e => { values[inp.id] = inp.type === 'checkbox' ? e.target.checked : e.target.value; changed(); };
@@ -149,7 +190,8 @@
         control.value = v;
       }
     }
-    const label = el('label', { for: inp.type === 'rows' ? null : id, class: 'sa-label', text: inp.label });
+    if (inp.type === 'rows') control.setAttribute('aria-labelledby', labelId);
+    const label = el('label', { for: inp.type === 'rows' ? undefined : id, id: labelId, class: 'sa-label', text: inp.label });
     const row = el('div', { class: 'sa-field sa-field-' + (inp.type || 'text') + (inp.wide ? ' sa-wide' : '') }, [
       inp.type === 'checkbox' ? el('div', { class: 'sa-check' }, [control, label]) : label,
       inp.type === 'checkbox' ? null : control,
@@ -163,7 +205,9 @@
   const actions = el('div', { class: 'sa-actions' });
   if (spec.button) actions.appendChild(el('button', { type: 'submit', class: 'sa-btn sa-btn-primary', text: spec.button }));
   actions.appendChild(el('button', { type: 'button', class: 'sa-btn sa-btn-ghost', text: 'Reset', onclick: () => {
-    values = defaults(); save(); grid.textContent = ''; (spec.inputs || []).forEach(i => grid.appendChild(renderInput(i))); run(true);
+    values = defaults();
+    try { localStorage.removeItem(storeKey); } catch (e) { /* private mode */ }
+    grid.textContent = ''; (spec.inputs || []).forEach(i => grid.appendChild(renderInput(i))); run(true);
   } }));
   form.appendChild(actions);
 

@@ -74,8 +74,12 @@ def save(writer, out: Path) -> Path:
             writer.write(f)
         tmp.replace(out)
     except PermissionError:
-        tmp.unlink(missing_ok=True)
         fail(f"Cannot write {out}. Close it if it is open in another program, or choose another folder.")
+    finally:
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
     return out
 
 

@@ -140,3 +140,28 @@ def test_every_mode_bad_interval(tmp_path, video):
     v.update(every="1", out=str(tmp_path / "afile"))
     with pytest.raises(InputError, match="is a file"):
         app.compute(v)
+
+
+def test_video_source_cleans_temp_copy_when_copy_or_open_fails(tmp_path, monkeypatch):
+    import glob
+    import os
+    import tempfile
+
+    src = tmp_path / "clip.mp4"
+    src.write_bytes(b"not a real video")
+    pattern = os.path.join(tempfile.gettempdir(), "v2i_*")
+
+    before = set(glob.glob(pattern))
+    monkeypatch.setattr(core._VideoSource, "_try", lambda self, p: False)
+    with pytest.raises(RuntimeError, match="could not be opened"):
+        core._VideoSource(str(src))
+    assert set(glob.glob(pattern)) == before
+
+    def broken_copy(a, b):
+        Path(b).write_bytes(b"partial")
+        raise OSError("disk full")
+
+    monkeypatch.setattr(core.shutil, "copyfile", broken_copy)
+    with pytest.raises(OSError, match="disk full"):
+        core._VideoSource(str(src))
+    assert set(glob.glob(pattern)) == before

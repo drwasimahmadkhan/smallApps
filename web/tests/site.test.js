@@ -48,3 +48,39 @@ test('built web apps link to a page that exists', async () => {
     assert.ok(fs.existsSync(path.join(ROOT, href, 'index.html')), href);
   }
 });
+
+test('malformed hash percent-encoding is ignored without breaking the page', async () => {
+  const w = await load('#%E0%A4%A');
+  const d = w.document;
+  assert.match(d.getElementById('stats').textContent, /1000curated app ideas/);
+  assert.ok(d.getElementById('count').textContent.includes('apps'));
+});
+
+test('tabs expose ARIA tab semantics, keyboard navigation and live count', async () => {
+  const w = await load();
+  const d = w.document;
+  const count = d.getElementById('count');
+  assert.equal(count.getAttribute('role'), 'status');
+  assert.equal(count.getAttribute('aria-live'), 'polite');
+  const grid = d.getElementById('grid');
+  assert.equal(grid.getAttribute('role'), 'tabpanel');
+  const tabs = [...d.querySelectorAll('[role="tab"]')];
+  assert.equal(tabs.length, 4);
+  assert.ok(tabs.every(t => t.getAttribute('aria-controls') === 'grid'));
+  assert.equal(d.querySelector('[role="tab"][aria-selected="true"]').tabIndex, 0);
+  assert.ok(tabs.filter(t => t.getAttribute('aria-selected') === 'false').every(t => t.tabIndex === -1));
+  const first = tabs[0];
+  first.focus();
+  first.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  const windowsTab = d.getElementById('tab-windows');
+  assert.equal(windowsTab.getAttribute('aria-selected'), 'true');
+  assert.equal(windowsTab.tabIndex, 0);
+  assert.equal(d.activeElement, windowsTab);
+  assert.equal(grid.getAttribute('aria-labelledby'), 'tab-windows');
+});
+
+test('home page sets a restrictive CSP and referrer policy', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.match(html, /http-equiv="Content-Security-Policy" content="[^"]*default-src 'self'/);
+  assert.match(html, /name="referrer" content="no-referrer"/);
+});

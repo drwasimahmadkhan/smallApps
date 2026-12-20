@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>smallApps · 1000 useful small apps for Windows, Web and Android</title>
   <meta name="description" content="A curated collection of 1000 genuinely useful small apps for everyday needs, each built and tested, free and open source.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
   <link rel="icon" href="site/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site/app.css">
 </head>
@@ -28,7 +30,7 @@
 
   <main class="wrap" id="apps">
     <div class="controls">
-      <div class="tabs" role="tablist" id="platform-tabs"></div>
+      <div class="tabs" role="tablist" id="platform-tabs" aria-label="Platform"></div>
       <label class="search"><span class="sr-only">Search apps</span>
         <input id="q" type="search" placeholder="Search 1000 apps… e.g. zakat, pdf, json" autocomplete="off">
       </label>
@@ -39,8 +41,8 @@
       </select>
     </div>
     <div class="chips" id="categories" aria-label="Categories"></div>
-    <p class="count" id="count"></p>
-    <div class="grid" id="grid"></div>
+    <p class="count" id="count" role="status" aria-live="polite"></p>
+    <div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-all" tabindex="0"></div>
     <div class="more"><button id="more" class="btn" hidden>Show more</button></div>
   </main>
 

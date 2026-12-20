@@ -31,3 +31,9 @@ test('unit converter', () => {
   assert.equal(L.convertUnits(u, 50, 'a')[1].value, 5);
   assert.throws(() => L.convertUnits(u, 1, 'zz'), /Choose/);
 });
+
+test('csv cells starting with formula characters are neutralised', () => {
+  const csv = L.toCSV(['a', 'b', 'c', 'd', 'e'], [['=1+1', '+SUM(A1)', '-2', '@cmd', '=a,b']]);
+  assert.equal(csv, "a,b,c,d,e\n'=1+1,'+SUM(A1),'-2,'@cmd,\"'=a,b\"");
+  assert.equal(L.toCSV(['plain'], [['hello']]), 'plain\nhello');
+});

@@ -140,10 +140,15 @@ class _VideoSource:
         ext = os.path.splitext(self.path)[1] or ".mp4"
         fd, tmp = tempfile.mkstemp(suffix=ext, prefix="v2i_")
         os.close(fd)
-        shutil.copyfile(self.path, tmp)
         self._tmp = tmp
-        if self._try(tmp):
-            return tmp
+        try:
+            shutil.copyfile(self.path, tmp)
+            if self._try(tmp):
+                return tmp
+        except Exception:
+            self.close()
+            raise
+        self.close()
         raise RuntimeError("This video could not be opened. Is it a normal video file "
                            "(mp4, avi, mkv, mov, wmv, webm)?")
 

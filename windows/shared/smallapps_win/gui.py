@@ -12,6 +12,12 @@ BG, CARD, INK, MUTED, BRAND, LINE, ERR = "#f6f7fb", "#ffffff", "#1d2433", "#5d66
 FONT = ("Segoe UI", 10)
 
 
+def csv_safe_cell(value) -> str:
+    """Neutralise spreadsheet formulas in text cells (CSV injection)."""
+    s = "" if value is None else str(value)
+    return "'" + s if s.startswith(("=", "+", "-", "@")) else s
+
+
 class SpecApp:
     def __init__(self, root: tk.Tk, spec: dict):
         validate_spec(spec)
@@ -221,8 +227,8 @@ class SpecApp:
         if path:
             with open(path, "w", newline="", encoding="utf-8-sig") as f:
                 w = csv.writer(f)
-                w.writerow(self.result.columns)
-                w.writerows(self.result.rows)
+                w.writerow([csv_safe_cell(c) for c in self.result.columns])
+                w.writerows([[csv_safe_cell(c) for c in row] for row in self.result.rows])
 
 
 def run(spec: dict) -> None:

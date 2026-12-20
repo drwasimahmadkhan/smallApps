@@ -33,7 +33,11 @@
   }
   /** CSV text with any separator; quotes a cell holding the separator, a quote or a line break. */
   function toDelimited(columns, rows, sep) {
-    const esc = x => { const s = x === null || x === undefined ? '' : String(x); return (s.includes(sep) || /["\n\r]/.test(s)) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const esc = x => {
+      let s = x === null || x === undefined ? '' : String(x);
+      if (/^[=+\-@]/.test(s)) s = "'" + s;
+      return (s.includes(sep) || /["\n\r]/.test(s)) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
     return [columns, ...rows].map(r => r.map(esc).join(sep)).join('\n');
   }
   const spec = {
