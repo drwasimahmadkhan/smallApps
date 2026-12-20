@@ -133,3 +133,22 @@ def test_undo_refuses_an_edited_log_that_leaves_the_folder(tmp_path):
     with pytest.raises(InputError, match="not a plain file name"):
         core.undo(folder, log)
     assert outside.read_text() == "keep" and not (folder / "stolen.txt").exists()
+
+
+def test_never_replaces_a_users_own_file_named_like_the_log_and_reports_missing_on_undo(tmp_path):
+    make(tmp_path, "a.txt", "b.txt")
+    (tmp_path / core.LOG).write_text("my own notes\n", encoding="utf-8")
+    base = {"folder": str(tmp_path), "pattern": "*.txt", "template": "{n:2}", "start": "7", "find": "",
+            "replace": "", "regex": False, "case": "keep"}
+    with pytest.raises(InputError, match="not this app's undo log"):
+        app.compute({**base, "mode": "Rename files"})
+    assert (tmp_path / "a.txt").exists() and (tmp_path / core.LOG).read_text(encoding="utf-8") == "my own notes\n"
+    (tmp_path / core.LOG).unlink()
+    app.compute({**base, "mode": "Rename files"})
+    assert sorted(p.name for p in tmp_path.glob("*.txt")) == ["07.txt", "08.txt"]    # 7 and 8, two digits
+    (tmp_path / "08.txt").unlink()                                                    # deleted since
+    r = app.compute({**base, "mode": "Undo last rename"})
+    assert dict(r.items) == {"Files restored": "1", "Not found (left as they are)": "1"}
+    assert r.rows == [["08.txt"]] and (tmp_path / "a.txt").exists()
+    with pytest.raises(InputError, match="at most"):
+        app.compute({**base, "start": "99999999999", "mode": "Preview"})

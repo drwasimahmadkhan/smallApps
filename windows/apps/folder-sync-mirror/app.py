@@ -58,7 +58,10 @@ def compute(v: dict, now: datetime | None = None) -> Result:
         notes.append("The backup now mirrors the source." if not n(core.CONFLICT) else "Done, except the conflicts listed.")
     if p["errors"]:
         notes.append(f"{p['errors']} item(s) could not be read and were left alone.")
-    notes.append("Links, junctions and skipped names are never copied or removed. The source is never changed.")
+    if p["links"]:
+        notes.append(f"{p['links']} link(s) or junction(s) were found; they are never followed, copied, replaced "
+                     "or removed.")
+    notes.append("Skipped names are never copied or removed. The source is never changed.")
     return Result(items=items, columns=["Action", "Path", "Detail", "Size"], rows=rows, note=" ".join(notes))
 
 

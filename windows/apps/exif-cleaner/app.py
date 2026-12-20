@@ -7,7 +7,9 @@ from smallapps_win.spec import Input, Result, fail
 def compute(v: dict) -> Result:
     if v["mode"] not in core.MODES:
         fail("Choose what to remove.")
-    paths, skipped = core.collect_images(v["files"], v["folder"], bool(v["recursive"]), v["out"], core.OUT_NAMES)
+    stats = core.WalkStats()
+    paths = core.collect_images(v["files"], v["folder"], bool(v["recursive"]), v["out"], core.OUT_NAMES, stats)
+    skipped = stats.links + stats.skipped
     out = output_dir(v["out"], paths[0], "cleaned")
     rows, ok, located = [], 0, 0
     for p in paths:
@@ -23,7 +25,9 @@ def compute(v: dict) -> Result:
                   columns=["Photo", "Saved as", "Removed"], rows=rows,
                   note="JPG photos keep their exact picture quality. Your original files are unchanged."
                   + (f" {skipped} subfolder(s) were not searched: links/junctions, the output folder, or 'cleaned' "
-                     "folders from earlier runs." if skipped else ""))
+                     "folders from earlier runs." if skipped else "")
+                  + (f" {stats.unreadable} folder(s) could not be read and were left out." if stats.unreadable else "")
+                  + (f" {len(paths) - ok} file(s) were skipped (see the table)." if ok < len(paths) else ""))
 
 
 SPEC = {

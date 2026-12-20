@@ -5,14 +5,12 @@ the picture data is copied byte for byte. Other formats are re-saved without met
 """
 from __future__ import annotations
 
-import os
 import re
-import stat as stat_mod
 import struct
 from pathlib import Path
 
-from smallapps_win.files import unique_path
-from smallapps_win.images import open_image, save_image
+from smallapps_win.files import WalkStats, move_no_replace, remove_partial, unique_path, write_error_message
+from smallapps_win.images import collect, open_image, save_image
 from smallapps_win.spec import fail
 
 OUT_NAMES = re.compile(r"cleaned( \(\d+\))?", re.I)  # folders earlier runs made
@@ -140,10 +138,21 @@ def clean_file(src: Path, out_dir: Path, mode: str) -> tuple[Path, list[str]]:
         fail("Choose what to remove.")
     dest = unique_path(out_dir / src.name)
     if src.suffix.lower() in (".jpg", ".jpeg"):
-        new, removed = clean_jpeg(src.read_bytes(), mode)
-        tmp = dest.with_name(dest.name + ".part")
-        tmp.write_bytes(new)
-        tmp.replace(dest)
+        try:
+            data = src.read_bytes()
+        except OSError as e:
+            raise ValueError(f"could not be read ({e.strerror or e}); close it in other programs") from e
+        new, removed = clean_jpeg(data, mode)
+        tmp = unique_path(dest.with_name(dest.name + ".part"))  # never over a user's own "x.jpg.part"
+        try:
+            tmp.write_bytes(new)
+            move_no_replace(tmp, dest)  # never replaces a file that appeared meanwhile
+        except FileExistsError:
+            remove_partial(tmp)
+            raise ValueError(f"{dest.name} appeared in the folder meanwhile; run again") from None
+        except OSError as e:
+            remove_partial(tmp)
+            fail(write_error_message(dest, e))
         return dest, removed
     from PIL import Image
 
@@ -184,50 +193,10 @@ def clean_file(src: Path, out_dir: Path, mode: str) -> tuple[Path, list[str]]:
 
 # ---------- choosing images without walking into junctions or earlier results ----------
 
-def is_link(path: str) -> bool:
-    """A symlink or a Windows junction (Path.rglob walks into junctions, which can reach files outside the folder
-    or loop for ever)."""
-    try:
-        st = os.lstat(path)
-    except OSError:
-        return True
-    return stat_mod.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == 0xA0000003
-
-
-def collect_images(files: str, folder: str, recursive: bool, out_value: str, out_names: re.Pattern) -> tuple[list[Path], int]:
-    """Images from picked files and/or a folder, like images.collect, but a recursive walk skips links/junctions,
-    the chosen output folder and folders this app made on earlier runs (named by `out_names`).
-    Returns (images, folders skipped)."""
-    from smallapps_win.images import IMAGE_EXT, collect
-
-    f = (folder or "").strip().strip('"')
-    if not recursive or not f:
-        return collect(files, folder, recursive), 0
-    d = Path(f)
-    if not d.is_dir():
-        fail(f"Folder not found: {d}")
-    picked = collect(files, "", False) if (files or "").strip() else []
-    out_key = os.path.normcase(os.path.abspath(out_value.strip().strip('"'))) if (out_value or "").strip() else None
-    found: list[Path] = []
-    skipped = 0
-    for dirpath, dirs, names in os.walk(d):
-        keep = []
-        for name in dirs:
-            full = os.path.join(dirpath, name)
-            if is_link(full) or out_names.fullmatch(name) or (out_key and os.path.normcase(os.path.abspath(full)) == out_key):
-                skipped += 1
-            else:
-                keep.append(name)
-        dirs[:] = keep
-        found += [Path(dirpath) / n for n in names if os.path.splitext(n)[1].lower() in IMAGE_EXT
-                  and not is_link(os.path.join(dirpath, n))]
-    found.sort(key=lambda p: str(p).lower())
-    seen, uniq = set(), []
-    for p in picked + found:
-        k = os.path.normcase(str(p.resolve()))
-        if k not in seen:
-            seen.add(k)
-            uniq.append(p)
-    if not uniq:
-        fail("No images found (JPG, PNG, WebP, BMP, GIF or TIFF).")
-    return uniq, skipped
+def collect_images(files: str, folder: str, recursive: bool, out_value: str, out_names: re.Pattern,
+                   stats: WalkStats | None = None) -> list[Path]:
+    """Images from picked files and/or a folder (images.collect, which never follows links or junctions).
+    A recursive walk also leaves out the chosen output folder and folders this app made on earlier runs
+    (named by `out_names`); what was left out is counted in `stats`."""
+    out = (out_value or "").strip().strip('"')
+    return collect(files, folder, recursive, skip=[out] if out else (), skip_names=[out_names], stats=stats)

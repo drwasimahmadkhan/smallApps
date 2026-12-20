@@ -133,3 +133,31 @@ def test_unknown_layout_refused(tmp_path):
         app.compute({**BASE, "folder": str(tmp_path), "layout": "By week", "apply": False})
     with pytest.raises(InputError, match="Choose a folder layout"):
         core.folder_for(datetime(2024, 1, 1), "Decade")
+
+
+def test_move_to_another_drive_never_leaves_two_copies(tmp_path, monkeypatch):
+    import errno
+    touch(tmp_path / "a.txt", 2021, 3, 9)
+    touch(tmp_path / "b.txt", 2021, 3, 9)
+    touch(tmp_path / "~$report.docx", 2021, 3, 9)                # Word's lock file: never moved
+    out = tmp_path / "Organized"
+    out.mkdir()
+    touch(out / "old.txt", 2010, 1, 1)                          # destination inside the source: not searched
+    real_unlink = core.os.unlink
+
+    def other_drive(a, b):
+        raise OSError(errno.EXDEV, "Invalid cross-device link")
+
+    def unlink(p):
+        if Path(p).name == "b.txt" and Path(p).parent == tmp_path:
+            raise PermissionError(13, "The process cannot access the file")   # b.txt is open elsewhere
+        real_unlink(p)
+
+    monkeypatch.setattr(core.os, "rename", other_drive)
+    monkeypatch.setattr(core.os, "unlink", unlink)
+    r = app.compute({**BASE, "folder": str(tmp_path), "dest": str(out), "recursive": True, "apply": True})
+    assert r.items[0] == ("Files moved", "1") and "1 file(s) could not be moved: b.txt" in r.note
+    assert [row[0] for row in r.rows] == ["a.txt", "b.txt"]
+    assert sorted(p.name for p in (out / "2021-03").iterdir()) == ["a.txt"]   # no stray copy of b.txt
+    assert (tmp_path / "b.txt").exists() and not (tmp_path / "a.txt").exists()
+    assert (tmp_path / "~$report.docx").exists() and (out / "old.txt").exists()

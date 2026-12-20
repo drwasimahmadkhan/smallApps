@@ -11,22 +11,20 @@ import shutil
 import stat
 from pathlib import Path
 
-from smallapps_win.files import unique_path
+from smallapps_win.files import WalkStats, move_no_replace, remove_partial, unique_path, walk_files
 from smallapps_win.spec import fail
 
-MOUNT_POINT = 0xA0000003
 EXISTS = ["Skip", "Keep both (add a number)", "Replace if the source is newer", "Replace"]
 TIME_SLACK = 2.0  # FAT/exFAT USB drives store times to the nearest 2 seconds
 MAX_FILES = 100000
 
 
-def is_link(path: str, st: os.stat_result | None = None) -> bool:
-    try:
-        if st is None or (getattr(st, "st_file_attributes", 0) & 0x400 and not getattr(st, "st_reparse_tag", 0)):
-            st = os.lstat(path)  # a reparse point whose tag was not filled in: look again
-    except OSError:
-        return True
-    return stat.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == MOUNT_POINT
+def long_path(p: Path | str) -> str:
+    """On Windows, add the \\\\?\\ prefix to paths of 250 characters or more so long paths still copy."""
+    s = os.path.abspath(p)
+    if os.name != "nt" or len(s) < 250 or s.startswith("\\\\?\\"):
+        return s
+    return "\\\\?\\UNC\\" + s[2:] if s.startswith("\\\\") else "\\\\?\\" + s
 
 
 def parse_patterns(text: str, label: str, default: list[str]) -> list[str]:
@@ -49,39 +47,26 @@ def _inside(child: Path, parent: Path) -> bool:
     return c == p or c.startswith(p.rstrip(os.sep) + os.sep)
 
 
-def find(source: Path, include: list[str], exclude: list[str], recursive: bool, skip: Path | None) -> tuple[list, int]:
-    """([(path, relative path, size, mtime)], unreadable) of matching regular files, links not followed."""
-    found, errors = [], 0
-    stack = [str(source)]
-    while stack:
-        here = stack.pop()
-        try:
-            with os.scandir(here) as it:
-                entries = sorted(it, key=lambda e: e.name.lower())
-        except OSError:
-            errors += 1
+def find(source: Path, include: list[str], exclude: list[str], recursive: bool,
+         skip: Path | None) -> tuple[list, WalkStats]:
+    """([(path, relative path, size, mtime)], walk stats) of matching regular files. Links and junctions are
+    never followed (counted in stats.links); unreadable folders and files are counted in stats.unreadable."""
+    found = []
+    stats = WalkStats()
+    for p in walk_files(source, recursive=recursive, skip=[skip] if skip else (), stats=stats):
+        name = p.name.lower()
+        if not any(fnmatch.fnmatchcase(name, pat) for pat in include) or any(
+                fnmatch.fnmatchcase(name, pat) for pat in exclude):
             continue
-        subdirs = []
-        for e in entries:
-            try:
-                st = e.stat(follow_symlinks=False)
-            except OSError:
-                errors += 1
-                continue
-            if stat.S_ISDIR(st.st_mode):
-                if recursive and not is_link(e.path, st) and not (skip and _inside(Path(e.path), skip)):
-                    subdirs.append(e.path)
-                continue
-            if not stat.S_ISREG(st.st_mode):
-                continue
-            name = e.name.lower()
-            if any(fnmatch.fnmatchcase(name, p) for p in include) and not any(
-                    fnmatch.fnmatchcase(name, p) for p in exclude):
-                found.append((Path(e.path), os.path.relpath(e.path, source), st.st_size, st.st_mtime))
-                if len(found) > MAX_FILES:
-                    fail(f"More than {MAX_FILES:,} files match. Use narrower patterns or a smaller folder.")
-        stack.extend(reversed(subdirs))
-    return found, errors
+        try:
+            st = os.stat(long_path(p))
+        except OSError:
+            stats.unreadable += 1
+            continue
+        found.append((p, os.path.relpath(p, source), st.st_size, st.st_mtime))
+        if len(found) > MAX_FILES:
+            fail(f"More than {MAX_FILES:,} files match. Use narrower patterns or a smaller folder.")
+    return found, stats
 
 
 def _numbered(dest: Path, taken: set[str]) -> Path:
@@ -136,7 +121,16 @@ def plan(found: list, target: Path, keep_structure: bool, exists: str) -> list[d
     return out
 
 
+def _reason(err: OSError) -> str:
+    why = err.strerror or str(err)
+    if isinstance(err, PermissionError):
+        why += " (the file may be open in another program, or the target copy may be read-only)"
+    return f"failed: {why}"
+
+
 def copy_all(entries: list[dict]) -> None:
+    """Copy each planned file through a temporary '.copying' file. A plain copy never replaces a file that
+    appeared in the target meanwhile; only the Replace options replace."""
     for e in entries:
         if e["action"] == "skip":
             continue
@@ -144,17 +138,30 @@ def copy_all(entries: list[dict]) -> None:
         tmp = None
         try:
             dest.parent.mkdir(parents=True, exist_ok=True)
-            tmp = unique_path(dest.with_name(dest.name + ".copying"))
-            if e["action"] == "copy" and dest.exists():  # appeared since the plan: never overwrite
+            if e["action"] == "copy" and os.path.lexists(long_path(dest)):  # appeared since the plan: never overwrite
                 e["status"] = "skipped: appeared in the target meanwhile"
                 continue
-            shutil.copy2(e["src"], tmp)
-            os.replace(tmp, dest)
+            tmp = unique_path(dest.with_name(dest.name + ".copying"))
+            shutil.copy2(long_path(e["src"]), long_path(tmp))
+            mode = os.stat(long_path(tmp)).st_mode
+            read_only = not mode & stat.S_IWUSR
+            if read_only:  # a read-only copy could not be tidied away or renamed over on Windows
+                os.chmod(long_path(tmp), mode | stat.S_IWUSR)
+            if e["action"] == "replace":
+                os.replace(long_path(tmp), long_path(dest))
+            else:
+                try:
+                    move_no_replace(Path(long_path(tmp)), Path(long_path(dest)))
+                except FileExistsError:
+                    remove_partial(Path(long_path(tmp)))
+                    tmp = None
+                    e["status"] = "skipped: appeared in the target meanwhile"
+                    continue
+            tmp = None
+            if read_only:
+                os.chmod(long_path(dest), mode)  # keep the source's read-only setting
             e["status"] = "replaced" if e["action"] == "replace" else "copied"
         except OSError as err:
             if tmp is not None:
-                try:
-                    tmp.unlink()
-                except OSError:
-                    pass
-            e["status"] = f"failed: {err.strerror or err}"
+                remove_partial(Path(long_path(tmp)))
+            e["status"] = _reason(err)

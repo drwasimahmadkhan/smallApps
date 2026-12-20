@@ -108,3 +108,22 @@ def test_recursive_skips_links_and_earlier_results(tmp_path):
     r = app.compute(v)                                            # second run: 'converted WebP' is not re-read
     assert r.items[0] == ("Images converted", "2 of 2") and (tmp_path / "converted WebP (2)").is_dir()
     assert "not searched" in r.note
+
+
+def test_chosen_output_inside_the_folder_is_not_reread_and_sizes_count_converted_only(tmp_path):
+    from PIL import Image
+
+    make_test_image(tmp_path / "a.png", gps=True)
+    (tmp_path / "zz.jpg").write_bytes(b"x" * 5000)                 # broken, 5,000 bytes: must not count in "before"
+    out = tmp_path / "mine"
+    out.mkdir()
+    make_test_image(out / "old.png")                               # already in the chosen output folder
+    v = base(tmp_path, recursive=True, out=str(out), format="PNG", keep=False)
+    r = app.compute(v)
+    assert r.items[0] == ("Images converted", "1 of 2")
+    a_size = (tmp_path / "a.png").stat().st_size
+    before, after = dict(r.items)["Total size before → after"].split(" → ")
+    assert before == (f"{a_size} bytes" if a_size < 1024 else f"{a_size / 1024:.1f} KB")
+    assert sorted(p.name for p in out.iterdir()) == ["a.png", "old.png"]          # old.png not converted again
+    assert not Image.open(out / "a.png").getexif()                                  # GPS gone when keep is off
+    assert (tmp_path / "a.png").stat().st_size == a_size                            # the original is untouched

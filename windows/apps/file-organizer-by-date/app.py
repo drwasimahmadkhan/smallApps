@@ -16,7 +16,8 @@ def compute(v: dict) -> Result:
     if dest.exists() and not dest.is_dir():
         fail(f"The destination is a file, not a folder: {dest}")
     stats: dict = {}
-    moves = core.plan(src, v["layout"], v["exif"], v["recursive"], stats)
+    inside = d and dest.resolve() != src.resolve() and src.resolve() in dest.resolve().parents
+    moves = core.plan(src, v["layout"], v["exif"], v["recursive"], stats, skip=dest if inside else None)
     extra = []
     if stats["links"]:
         extra.append(f"{stats['links']} link(s) or junction(s) were not followed, so files stored elsewhere stay put.")

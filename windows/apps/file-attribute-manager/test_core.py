@@ -137,3 +137,12 @@ def test_bad_inputs_are_refused(tmp_path, monkeypatch):
     monkeypatch.setenv("SystemRoot", str(win))
     with pytest.raises(InputError, match="can break Windows"):
         app.compute(base(win / "System32", hidden="Clear"))
+
+
+def test_windows_value_keeps_only_settable_bits():
+    DIRECTORY, REPARSE, COMPRESSED, PINNED = 0x10, 0x400, 0x800, 0x80000
+    assert core.win_value(DIRECTORY | H | REPARSE) == H           # 0x2: directory/reparse bits dropped
+    assert core.win_value(DIRECTORY) == core.NORMAL               # nothing settable left -> NORMAL (0x80)
+    assert core.win_value(R | A | COMPRESSED) == R | A            # 0x21
+    assert core.win_value(H | PINNED) == 0x80002                  # OneDrive pin kept
+    assert core.is_link("s", SimpleNamespace(st_mode=stat.S_IFREG, st_reparse_tag=0xA000000C))  # symlink tag

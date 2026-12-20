@@ -183,3 +183,38 @@ def test_bad_inputs_are_refused(tmp_path):
     with pytest.raises(InputError, match="Nothing to rename"):
         app.compute(base(e, action=app.ACTIONS[1]))
     assert "not a readable .docx" in app.compute(base(e)).rows[0][4]
+
+
+def test_text_decoding_never_crashes_and_keeps_urdu(tmp_path):
+    urdu = "بجلی کا بل".encode("utf-8")                       # "electricity bill" in Urdu, 2 bytes per letter
+    raw = urdu + b"\n" + "ا".encode("utf-8") * 40000         # 80,000+ bytes: the 64 KB sample cuts a letter in half
+    assert core.decode_start(raw[:65535]).splitlines()[0] == "بجلی کا بل"
+    assert core.decode_start(b"Invoice \x81\x8d total") .startswith("Invoice ")      # bytes cp1252 lacks
+    assert core.decode_start("Quote".encode("utf-16")) == "Quote"          # UTF-16 with its byte-order mark
+    d = tmp_path / "u"
+    d.mkdir()
+    (d / "x.txt").write_bytes(raw)
+    (d / "y.txt").write_bytes(b"\x81\x8d\x8f\n\x90Price list {date}\n")
+    r = app.compute(base(d))
+    got = {row[0]: row[1] for row in r.rows}
+    assert got["x.txt"] == "بجلی کا بل.txt"
+    assert got["y.txt"] == "Price list {date}.txt"            # braces in a title are not treated as tokens
+
+
+def test_own_log_never_replaces_a_users_file_and_undo_reports_missing(tmp_path):
+    d = tmp_path / "v"
+    d.mkdir()
+    (d / "a.txt").write_text("Gas bill\n")
+    (d / "b.txt").write_text("Water bill\n")
+    (d / core.LOG).write_text("my list\n")
+    with pytest.raises(InputError, match="not this app's undo log"):
+        app.compute(base(d, action=app.ACTIONS[1]))
+    assert (d / core.LOG).read_text() == "my list\n" and (d / "a.txt").exists()
+    (d / core.LOG).unlink()
+    r = app.compute(base(d, action=app.ACTIONS[1]))
+    assert dict(r.items)["Renamed"] == "2"
+    (d / "Water bill.txt").unlink()
+    r = app.compute(base(d, action=app.ACTIONS[2]))
+    assert dict(r.items)["Files given their old names back"] == "1"
+    assert dict(r.items)["Not found (left as they are)"] == "1" and r.rows == [["Water bill.txt"]]
+    assert sorted(p.name for p in d.iterdir()) == ["a.txt"]

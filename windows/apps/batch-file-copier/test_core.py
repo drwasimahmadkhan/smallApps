@@ -95,6 +95,7 @@ def test_links_not_followed(tmp_path):
         pytest.skip("this system does not allow symbolic links")
     r = app.compute(base(src, out))
     assert "link/secret.pdf" not in [row[0].replace("\\", "/") for row in r.rows]
+    assert "1 link(s) or junction(s) were not followed" in r.note
 
 
 def test_bad_inputs_are_refused(tmp_path):
@@ -113,3 +114,32 @@ def test_bad_inputs_are_refused(tmp_path):
         app.compute(base(tmp_path / "nope", out))
     with pytest.raises(InputError, match="already in the target"):
         app.compute(base(src, out, exists="Overwrite all"))
+
+
+def test_file_that_appears_meanwhile_is_never_overwritten(tmp_path):
+    src, out = tree(tmp_path)
+    found, stats = core.find(src, ["*.pdf"], [], False, None)
+    entries = core.plan(found, out, True, "Skip")
+    assert [e["status"] for e in entries] == ["will copy"]
+    put(out / "a.pdf", 7, fill=b"z")                         # someone saves a.pdf in the target now
+    core.copy_all(entries)
+    assert entries[0]["status"] == "skipped: appeared in the target meanwhile"
+    assert (out / "a.pdf").read_bytes() == b"z" * 7          # their file is untouched
+    assert not list(out.glob("*.copying"))
+
+
+def test_read_only_source_copies_cleanly(tmp_path):
+    import stat as st_
+    src, out = tree(tmp_path)
+    ro = src / "a.pdf"
+    os.chmod(ro, st_.S_IREAD)
+    try:
+        r = app.compute(base(src, out, patterns="a.pdf", recursive=False, action="Copy files"))
+        assert dict(r.items)["Copied"] == "1"
+        assert (out / "a.pdf").read_bytes() == b"x" * 100
+        assert not (out / "a.pdf").stat().st_mode & st_.S_IWUSR       # stays read-only like the source
+        assert [p.name for p in out.iterdir()] == ["a.pdf"]            # no .copying file left behind
+    finally:
+        os.chmod(ro, st_.S_IREAD | st_.S_IWRITE)
+        if (out / "a.pdf").exists():
+            os.chmod(out / "a.pdf", st_.S_IREAD | st_.S_IWRITE)

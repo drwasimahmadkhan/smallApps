@@ -146,3 +146,25 @@ def test_bad_inputs_are_refused(tmp_path):
         app.compute(base("", files=str(d / "notes.txt")))
     with pytest.raises(InputError, match="Folder not found"):
         app.compute(base(d, mode=core.MODES[1], out=str(tmp_path / "missing")))
+
+
+def test_read_only_file_is_left_alone_and_user_part_file_survives(tmp_path):
+    import stat
+    d = tmp_path / "ro"
+    d.mkdir()
+    make_docx(d / "locked.docx", [para("ABC Traders")])
+    make_docx(d / "open.docx", [para("ABC Traders and abc traders")])
+    (d / "open.docx.part").write_text("my own file")             # never overwritten or removed
+    os.chmod(d / "locked.docx", stat.S_IREAD)
+    try:
+        r = app.compute(base(d, mode=core.MODES[2]))
+        rows = {row[0]: row for row in r.rows}
+        assert rows["locked.docx"][1:] == [0, "skipped: the file is read-only, so it was left as it is"]
+        assert rows["open.docx"][1:] == [2, "replaced (backup open.docx.bak)"]       # both spellings, 2 matches
+        assert sorted(p.name for p in d.iterdir()) == ["locked.docx", "open.docx", "open.docx.bak", "open.docx.part"]
+        assert (d / "open.docx.part").read_text() == "my own file"
+        assert core.docx_text(d / "open.docx").startswith("XYZ & Sons and XYZ & Sons")
+        assert core.docx_text(d / "locked.docx").startswith("ABC Traders")
+        assert dict(r.items)["Skipped"] == "1"
+    finally:
+        os.chmod(d / "locked.docx", stat.S_IREAD | stat.S_IWRITE)

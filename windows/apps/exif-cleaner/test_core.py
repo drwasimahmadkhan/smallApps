@@ -130,3 +130,31 @@ def test_png_text_notes_reported_and_recursive_skips_output(tmp_path):
     assert r.rows[0][2] == "text notes" and b"Ali" not in (tmp_path / "sub" / "cleaned" / "n.png").read_bytes()
     r = app.compute(v)  # 'cleaned' from the first run is not cleaned again
     assert r.items[0] == ("Photos cleaned", "1 of 1") and "not searched" in r.note
+
+
+def test_never_writes_over_files_and_a_locked_photo_does_not_stop_the_batch(tmp_path, monkeypatch):
+    from PIL import Image
+
+    make_test_image(tmp_path / "a.jpg", gps=True)
+    make_test_image(tmp_path / "b.jpg", gps=True)
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "a.jpg").write_bytes(b"earlier result")              # kept: the new one becomes "a (2).jpg"
+    (out / "a (2).jpg.part").write_bytes(b"user file")           # a user's own file is never replaced either
+    real = Path.read_bytes
+
+    def locked(self):
+        if self.name == "b.jpg" and self.parent == tmp_path:
+            raise PermissionError(13, "The process cannot access the file")
+        return real(self)
+
+    monkeypatch.setattr(Path, "read_bytes", locked)
+    r = app.compute(args(tmp_path, core.MODES[1]))
+    assert r.items[0] == ("Photos cleaned", "1 of 2") and dict(r.items)["Had a location"] == "1"
+    assert r.rows[0][1:] == ["a (2).jpg", "location"]
+    assert r.rows[1][1].startswith("Skipped: could not be read")
+    monkeypatch.undo()
+    assert (out / "a.jpg").read_bytes() == b"earlier result" and (out / "a (2).jpg.part").read_bytes() == b"user file"
+    ex = Image.open(out / "a (2).jpg").getexif()
+    assert 0x8825 not in ex and ex.get(0x0110) == "TestCam"     # location gone, camera model kept
+    assert sorted(p.name for p in out.iterdir()) == ["a (2).jpg", "a (2).jpg.part", "a.jpg"]

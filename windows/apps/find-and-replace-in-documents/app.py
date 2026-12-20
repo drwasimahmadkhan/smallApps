@@ -20,7 +20,8 @@ def compute(v: dict) -> Result:
             out_dir = Path(out_text)
             if not out_dir.is_dir():
                 fail(f"Folder not found: {out_dir}")
-    paths = core.gather(v["files"], folder, bool(v["subfolders"]), out_dir)
+    stats = core.WalkStats()
+    paths = core.gather(v["files"], folder, bool(v["subfolders"]), out_dir, stats)
     common = Path(folder) if folder and not (v["files"] or "").strip() else None
     if v["mode"] == core.MODES[1] and out_dir is None:
         if common:  # beside the chosen folder, so a later run over that folder does not pick the copies up
@@ -38,7 +39,11 @@ def compute(v: dict) -> Result:
     elif v["mode"] == core.MODES[1] and changed:
         notes.append(f"Changed copies are in {out_dir}; the originals are untouched.")
     if skipped:
-        notes.append(f"{skipped} file(s) could not be read (see the table).")
+        notes.append(f"{skipped} file(s) could not be read or changed (see the table).")
+    if stats.links:
+        notes.append(f"{stats.links} link(s) or junction(s) were not followed.")
+    if stats.unreadable:
+        notes.append(f"{stats.unreadable} folder(s) could not be read and were left out.")
     return Result(items=[("Files searched", f"{len(rows):,}"), ("Files with matches", f"{changed:,}"),
                          ("Matches", f"{sum(r[1] for r in rows):,}"), ("Skipped", f"{skipped:,}")],
                   columns=["File", "Matches", "Result"], rows=rows, note=" ".join(notes))

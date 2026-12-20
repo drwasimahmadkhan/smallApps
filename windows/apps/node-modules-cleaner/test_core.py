@@ -95,3 +95,23 @@ def test_bad_input_refused_with_friendly_message(tmp_path):
         run(tmp_path / "none")
     assert "No node_modules folders found" in run(tmp_path).note
     assert "npm install" in app.confirm({"delete": True})
+
+
+def test_day_boundary_read_only_files_and_link_tags(tmp_path):
+    import stat
+    from types import SimpleNamespace
+    put(tmp_path / "p" / "package.json", age_days=30)                 # exactly 30 days: counts as unused 30 days
+    ro = tmp_path / "p" / "node_modules" / "esbuild" / "bin" / "esbuild.exe"
+    put(ro, 2048)
+    os.chmod(ro, stat.S_IREAD)                                          # npm leaves read-only files like this
+    r = run(tmp_path, days="30")
+    assert [row[5] for row in r.rows] == ["30 days"] and r.rows[0][2] == "2.0 KB"
+    assert run(tmp_path, days="31").rows == []                          # 30 < 31: left out
+    r = run(tmp_path, days="30", delete=True)
+    assert dict(r.items)["Deleted"] == "1" and not (tmp_path / "p" / "node_modules").exists()
+    assert (tmp_path / "p" / "package.json").exists()
+    jun = SimpleNamespace(st_mode=stat.S_IFDIR, st_reparse_tag=0xA0000003, st_file_attributes=0x410)
+    sym = SimpleNamespace(st_mode=stat.S_IFDIR, st_reparse_tag=0xA000000C, st_file_attributes=0x410)
+    assert core.is_link("j", jun) and core.is_link("s", sym)
+    with pytest.raises(InputError, match="at most"):
+        run(tmp_path, days="99999")

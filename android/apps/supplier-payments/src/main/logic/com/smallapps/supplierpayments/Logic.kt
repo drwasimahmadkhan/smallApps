@@ -27,6 +27,8 @@ fun parseBills(text: String?): List<Bill> {
     return out
 }
 
+fun days(n: Long) = if (n == 1L) "1 day" else "$n days"
+
 fun buildSpec() = AppSpec(
     title = "Supplier Payments",
     tagline = "Dues to suppliers",
@@ -52,7 +54,7 @@ fun buildSpec() = AppSpec(
         columns = listOf("Supplier", "Left to pay", "Due", "Status"),
         rows = open.map { b ->
             val d = ChronoUnit.DAYS.between(today, b.due)
-            listOf(b.supplier, Num.fmt(left(b), 0), b.due.toString(), when { d < 0 -> "${-d} days late"; d == 0L -> "Due today"; else -> "In $d days" })
+            listOf(b.supplier, Num.fmt(left(b), 0), b.due.toString(), when { d < 0 -> "${days(-d)} late"; d == 0L -> "Due today"; else -> "In ${days(d)}" })
         },
         note = "Fully paid bills are left out of the list.",
     )

@@ -12,7 +12,7 @@ data class Unit(val name: String, val factor: Double)
 val CATEGORIES: Map<String, List<Unit>> = linkedMapOf(
     "Length" to listOf(Unit("Metres", 1.0), Unit("Kilometres", 1000.0), Unit("Centimetres", 0.01), Unit("Millimetres", 0.001), Unit("Inches", 0.0254), Unit("Feet", 0.3048), Unit("Yards (gaz)", 0.9144), Unit("Miles", 1609.344)),
     "Weight" to listOf(Unit("Kilograms", 1000.0), Unit("Grams", 1.0), Unit("Pounds", 453.59237), Unit("Ounces", 28.349523125), Unit("Tola", 11.6638038), Unit("Seer", 933.104304), Unit("Maund", 37324.17216)),
-    "Area" to listOf(Unit("Square feet", 0.09290304), Unit("Square metres", 1.0), Unit("Square yards", 0.83612736), Unit("Marla (225 sq ft)", 20.903184), Unit("Kanal (20 marla)", 418.06368), Unit("Acres", 4046.8564224), Unit("Hectares", 10000.0)),
+    "Area" to listOf(Unit("Square feet", 0.09290304), Unit("Square metres", 1.0), Unit("Square yards", 0.83612736), Unit("Marla (225 sq ft)", 20.903184), Unit("Kanal (4,500 sq ft)", 418.06368), Unit("Marla (272.25 sq ft)", 25.29285264), Unit("Kanal (5,445 sq ft)", 505.8570528), Unit("Acres", 4046.8564224), Unit("Hectares", 10000.0)),
     "Volume" to listOf(Unit("Litres", 1.0), Unit("Millilitres", 0.001), Unit("US gallons", 3.785411784), Unit("UK gallons", 4.54609), Unit("Cups (250 ml)", 0.25), Unit("Cubic metres", 1000.0)),
     "Speed" to listOf(Unit("km/h", 1 / 3.6), Unit("mph", 0.44704), Unit("m/s", 1.0), Unit("Knots", 1852.0 / 3600)),
     "Temperature" to listOf(Unit("Celsius", 1.0), Unit("Fahrenheit", 1.0), Unit("Kelvin", 1.0)),
@@ -41,17 +41,27 @@ fun show(x: Double): String = if (x != 0.0 && (Math.abs(x) < 1e-4 || Math.abs(x)
 /** Every unit as "Category · Unit", so one list picks both and can never mismatch. */
 val CHOICES = CATEGORIES.flatMap { (c, us) -> us.map { "$c · ${it.name}" } }
 
+const val ALL = "All units of that kind"
+
 fun buildSpec() = AppSpec(
     title = "Unit Converter",
     tagline = "Length, weight, area and more",
     fields = listOf(
         Field("value", "Value", default = "1"),
         Field("from", "Convert from", FieldType.SELECT, CHOICES[0], CHOICES),
+        Field("to", "Convert to", FieldType.SELECT, ALL, listOf(ALL) + CHOICES),
     ),
 ) { v ->
-    val pick = v["from"] ?: CHOICES[0]
+    val pick = v["from"]?.takeIf { it in CHOICES } ?: fail("Pick a unit to convert from.")
     val cat = pick.substringBefore(" · ")
     val unit = pick.substringAfter(" · ")
-    val rows = convert(cat, Num.parse(v["value"], "Value", min = -1e15, max = 1e15), unit)
-    Output(items = rows.filter { it.first != unit }.map { it.first to show(it.second) }, note = "Marla is taken as 225 sq ft.")
+    val target = v["to"] ?: ALL
+    if (target != ALL && target !in CHOICES) fail("Pick a unit to convert to.")
+    if (target != ALL && target.substringBefore(" · ") != cat) fail("${unit} is a ${cat.lowercase()} unit, so convert it to another ${cat.lowercase()} unit, not ${target.substringAfter(" · ")}.")
+    val value = Num.parse(v["value"], "Value", min = -1e15, max = 1e15)
+    val rows = convert(cat, value, unit)
+    val toUnit = target.substringAfter(" · ")
+    val head = if (target == ALL) emptyList() else listOf("${Num.fmtSmart(value)} $unit" to "${show(rows.first { it.first == toUnit }.second)} $toUnit")
+    Output(items = head + rows.filter { it.first != unit && it.first != toUnit }.map { it.first to show(it.second) },
+        note = "Land units differ by area: a marla is 225 sq ft in most housing societies and 272.25 sq ft in older revenue records, so both are listed. Check which one your papers use.")
 }
