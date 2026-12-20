@@ -11,6 +11,7 @@ Trip fuel cost from distance, mileage and fuel price.
 - Mileage in km per litre or litres per 100 km
 - Round trip option
 - Cost per person and per km
+- Shows the average in the other unit too
 
 ## Run
 

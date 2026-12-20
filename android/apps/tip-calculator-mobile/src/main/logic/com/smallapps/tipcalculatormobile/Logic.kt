@@ -23,14 +23,14 @@ fun buildSpec() = AppSpec(
         Field("bill", "Bill amount", default = "4850"),
         Field("pct", "Tip (%)", default = "10"),
         Field("people", "People", default = "3"),
-        Field("round", "Round each share up to", FieldType.SELECT, "10", listOf("0", "1", "10", "50", "100")),
+        Field("round", "Round each share up to", FieldType.SELECT, "10", listOf("No rounding", "1", "10", "50", "100")),
     ),
 ) { v ->
+    val people = Num.parseInt(v["people"], "People", min = 1, max = 1000)
     val r = tip(
         Num.parse(v["bill"], "Bill", positive = true, max = 1e10), Num.parse(v["pct"], "Tip", min = 0.0, max = 100.0),
-        Num.parseInt(v["people"], "People", min = 1, max = 1000), v["round"]?.toDoubleOrNull() ?: 0.0,
+        people, v["round"]?.toDoubleOrNull() ?: 0.0,
     )
-    val people = Num.parseInt(v["people"], "People", min = 1, max = 1000)
     val collected = r.each * people; val bill = r.total - r.tip
     Output(items = listOf("Each person pays" to Num.fmt(r.each), "Tip" to Num.fmt(r.tip), "Total with tip" to Num.fmt(r.total),
         "Collected after rounding" to Num.fmt(collected), "Actual tip" to "${Num.fmt(collected - bill)} (${Num.pct((collected - bill) / bill * 100, 1)})"))

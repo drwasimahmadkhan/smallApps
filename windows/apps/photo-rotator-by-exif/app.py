@@ -3,7 +3,7 @@ import core
 from smallapps_win.images import FILETYPES, collect, output_dir
 from pathlib import Path
 
-from smallapps_win.spec import Input, Result, fail, number
+from smallapps_win.spec import Input, InputError, Result, fail, number
 
 
 def compute(v: dict) -> Result:
@@ -11,25 +11,48 @@ def compute(v: dict) -> Result:
     chosen = (v["out"] or "").strip().strip('"')
     if chosen and Path(chosen).exists() and not Path(chosen).is_dir():
         fail(f"The save folder is a file, not a folder: {chosen}")
-    paths = collect(v["files"], v["folder"], bool(v["recursive"]))
-    rows, fixed, out = [], 0, None
+    # Copies saved by earlier runs ("upright", "upright (2)"... or the chosen save folder) are left out,
+    # so a re-run with subfolders does not list them again.
+    paths = collect(v["files"], v["folder"], bool(v["recursive"]), skip=[chosen] if chosen else [],
+                    skip_names=["upright"])
+    folder = (v["folder"] or "").strip().strip('"')
+    rows, fixed, upright, skipped, unsaved, out = [], 0, 0, 0, 0, None
     for p in paths:
+        name = core.shown_name(p, Path(folder)) if folder else p.name
         try:
             o = core.orientation(p)
             if o == 1:
-                rows.append([p.name, "already upright", ""])
+                upright += 1
+                rows.append([name, "already upright", ""])
                 continue
-            out = out or output_dir(v["out"], paths[0], "upright")
+            out = out or output_dir(v["out"], Path(folder) / "x" if folder else paths[0], "upright")
             dest = core.fix(p, out, q)
             fixed += 1
-            rows.append([p.name, core.NAMES.get(o, str(o)), dest.name])
+            rows.append([name, core.NAMES.get(o, str(o)), dest.name])
         except ValueError as e:
-            rows.append([p.name, f"Skipped: {e}", ""])
-    upright = sum(1 for r in rows if r[1] == "already upright")
+            skipped += 1
+            rows.append([name, f"Skipped: {e}", ""])
+        except InputError as e:  # save_image could not write this copy (disk full, a file appeared...): go on
+            unsaved += 1
+            rows.append([name, f"Not saved: {e}", ""])
     items = [("Photos fixed", f"{fixed} of {len(paths)}"), ("Already upright", str(upright)),
+             ("Could not be read", str(skipped)), ("Could not be saved", str(unsaved)),
              ("Folder", str(out) if out else "—")]
-    note = "Every photo is already upright. Nothing was saved." if not fixed else (
-        "Fixed copies are saved in a new folder; your originals are unchanged.")
+    if unsaved:
+        note = f"{unsaved} fixed cop{'y' if unsaved == 1 else 'ies'} could not be saved (see the table). "
+    else:
+        note = ""
+    if fixed:
+        note += ("Fixed copies are saved in the folder above; your originals are unchanged. "
+                 "JPG photos are saved again at the quality you chose, so set 95 or more to keep them sharp.")
+    elif unsaved:
+        note += "Your originals are unchanged. Free some space or choose another save folder, then run again."
+    elif skipped and not upright:
+        note = "None of these files could be read as a picture. Nothing was saved."
+    elif skipped:
+        note = "The readable photos are already upright; the others could not be read. Nothing was saved."
+    else:
+        note = "Every photo is already upright. Nothing was saved."
     return Result(items=items, columns=["Photo", "Fix applied", "Saved as"], rows=rows, note=note)
 
 

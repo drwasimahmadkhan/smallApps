@@ -39,7 +39,13 @@ def test_mismatch_and_short(tmp_path):
 
 def test_strength():
     assert core.strength("abc") == "Weak"
-    assert core.strength("abcdefg1") == "Fair"
+    assert core.strength("abcdefg1") == "Fair"  # 8 characters, 2 kinds
+    # a 28-character passphrase (small letters + spaces) is strong; 20 copies of one letter is not
+    assert core.strength("correct horse battery staple") == "Strong"
+    assert core.strength("a" * 20) == "Weak"
+    assert core.strength("abcdefghijkl") == "Fair"  # 12 different small letters, 1 kind
+    # Urdu letters have no capitals; 5 words with spaces (21 characters) are not "Weak"
+    assert core.strength("میرا پاس ورڈ بہت لمبا") == "Strong"
 
 
 def test_permissions(tmp_path):

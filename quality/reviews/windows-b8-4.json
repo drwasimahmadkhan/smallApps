@@ -1,0 +1,166 @@
+{
+ "windows/text-file-merger": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: folder 'notes' with a.txt = 'one\\r\\ntwo' (CRLF, no final newline), file2.txt = Urdu 'تین' in UTF-16 with BOM, file10.txt = 'caf\\xe9' in Windows-1252 and z32.txt in UTF-32, LF output -> 'one\\ntwo\\nتین\\ncafé\\nend\\n', 5 lines, order a, file2, file10, z32 (2 before 10), saved as 'notes merged.txt' beside the folder so it is never merged into itself. Header separator + CRLF + BOM gives '\\ufeff===== jan.txt =====\\r\\n...' exactly. Date order checked with set mtimes (c, b, a). Limits: files that are not UTF-8 are read as Windows-1252 (Urdu files saved in Windows-1256 would come out wrong; use Encoding Converter first); UTF-16 without a BOM is treated as binary and skipped (reported); lone CR line breaks become new lines; 200 MB per file / 1 GB total caps.",
+  "fixed": [
+   "UTF-32 files were read as UTF-16 (same first bytes) and merged as garbage; now detected first",
+   "sub-folder scan walked into Windows junctions (os.walk only skips symlinks); junctions are now skipped",
+   "Date-modified order crashed if a file vanished; 'As listed' had no meaning for a folder and now uses name order",
+   "default output was inside the scanned folder, so a second merge swallowed the first; default is now beside the folder"
+  ],
+  "drop": false
+ },
+ "windows/csv-splitter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 5 data rows with a quoted two-line value split 2 per file -> part001 (id,note / 1,a / 2,'two\\r\\nlines'), part002, part003 (5,e), header in each. 10 rows into 4 files -> 3, 3, 2, 2 (even split, not 3,3,3,1); 10 rows into 20 files -> 10 files with a note. Split by 'city' (case-insensitive name) on a Windows-1252, semicolon file: Lahore + lahore together, Karachi, Multan\\xe9 kept in Windows-1252, blank value -> '(blank)', 'CON' -> '_CON' (reserved name). Streams the file, so big CSVs are fine; at most 64 files open at once, reopened to append without a second BOM. Limits: delimiter is guessed from the first line (comma, semicolon, tab, pipe); one file per value is capped at 1000 files; UTF-16/32 input is written back as UTF-8 with BOM.",
+  "fixed": [
+   "'Number of files' used ceiling division, so 9 rows into 4 files made only 3 files; now splits evenly",
+   "split by value kept every part open (Windows open-file limit); now keeps at most 64 open and reopens to append",
+   "a failure half-way left partial files; the new parts folder is removed on any error",
+   "UTF-32 input was not recognised"
+  ],
+  "drop": false
+ },
+ "windows/encoding-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 'caf\\xe9 au lait\\r\\n' (Windows-1252) -> UTF-8 'café au lait\\r\\n' with the original kept byte for byte as a.txt.bak, line endings unchanged; UTF-16 'hello' -> b'hello'; already-UTF-8 file untouched (no .bak); binary skipped; Urdu bytes D3 E1 C7 E3 read as Windows-1256 -> 'سلام' (U+0633 U+0644 U+0627 U+0645) written with a BOM into a copies folder keeping sub-folders; byte 0x81 (unused in Windows-1252) is refused, not guessed; a second run converts nothing and never overwrites copies. Limits (honest): a file that is not UTF-8 cannot be told apart between Windows-1252 and Windows-1256 by its bytes, so the user picks the code page and the preview shows the first line to check; UTF-16 without BOM is only detected for mostly-Latin text; 100 MB per file.",
+  "fixed": [
+   "UTF-32 files were taken for UTF-16 and would have been written as garbage; now converted correctly",
+   "in-place conversion could lose the file if the final rename failed; the original is now put back from .bak",
+   "damaged UTF-16 text crashed the preview; now reported per file",
+   "sub-folder scan followed Windows junctions out of the chosen folder; junctions are skipped"
+  ],
+  "drop": false
+ },
+ "windows/line-ending-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: unix.txt 'a\\nb\\n' (LF, 2 breaks), win.txt (CRLF), mixed.txt 'a\\r\\nb\\nc' -> 'mixed (CRLF + LF)', ANSI 'caf\\xe9\\n' -> preview says 3 would change, 1 already OK; converting to CRLF gives 'a\\r\\nb\\r\\nc' (no break added at the end) and keeps the 0xE9 byte; back to LF converts all 4. Lone CR 'a\\rb\\r\\nc\\n' is left and reported ('1 lone CR left as is') unless the option is ticked, then 'a\\r\\nb\\r\\nc\\r\\n'. UTF-16 file re-encoded with its BOM; .git and node_modules are never touched; binary and UTF-32 skipped. Writes a new file then swaps it in, keeping permissions. Limits: files over 200 MB are skipped; the file's modified date changes (on purpose, so backup tools notice).",
+  "fixed": [
+   "UTF-32 files start like UTF-16 LE and would have been corrupted; now skipped with a message",
+   "kept the old modified date after changing content (backup tools would skip it); no longer done",
+   "permissions (e.g. executable .sh) were lost by the swap; now copied",
+   "followed Windows junctions out of the folder; skipped now"
+  ],
+  "drop": false
+ },
+ "windows/file-type-statistics": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: pics/a.JPG 3000 B, pics/b.jpg 1000 B, c.png 500, notes.txt 100, README 20, .gitignore 4 -> 6 files, 4624 B = 4.5 KB, 4 types; .jpg 2 files 4000 B = 3.9 KB, 86.5% (4000/4624), average 2.0 KB, largest a.JPG; '(no extension)' = README + .gitignore = 24 B, 0.5%. Type groups: Images 3 files 4500 B = 4.4 KB; with a 1-row limit the rest line says '(2 more types)', 3 files. Without subfolders/hidden: 3 files. Rules: 'archive.tar.gz' counts as .gz, 'Mr. Khan letter' has no extension. Limits: sizes are file sizes, not size on disk; hard-linked files are counted each time; .ts is grouped as video.",
+  "fixed": [
+   "walked into Windows junctions, which can double-count a folder or loop; junctions are now skipped"
+  ],
+  "drop": false
+ },
+ "windows/downloads-folder-cleaner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with a fixed 'now': installers rule, 30 days -> setup.exe (45 days, 2.0 KB) and edge.msi (exactly 30 days) are picked, new.exe (5 days) and old.pdf (not an installer) are not. Repeat downloads: 'bill (1).pdf' and Firefox-style 'bill(2).pdf' with the same bytes as bill.pdf are picked; 'bill (3).pdf' with other bytes and 'photo (1).jpg' with no original are not. Moving puts a.zip into the review folder as 'a (2).zip' because a.zip was already there, writes cleanup-log.csv, and 'Put back' restores both zips. A .crdownload from 5 hours ago is never moved, a 10-day-old .part is. Nothing is ever deleted. Limits: age is the file's modified date, which is normally the download time but can be the server's date for some browsers; only files directly in Downloads are checked (folders are left alone).",
+  "fixed": [
+   "a repeat download was moved even when its original was also being moved by the age rule, leaving no copy in Downloads; a repeat now only counts when its original stays"
+  ],
+  "drop": false
+ },
+ "windows/old-file-archiver": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with a fixed 'now': Office/2019/tax.pdf (2000 days, 1024 B), 2019/notes.txt (400 days), edge.docx (exactly 365) are archived at 365 days, current.xlsx (10 days) and .git contents are not; 3 files, 1.0 KB, oldest tax.pdf. Move keeps '2019\\tax.pdf' in 'Office archive' beside the folder with its modified date, logs every move and 'Put back' restores all 3. Existing archive files are kept ('a (2).txt'). An archive folder inside the source is never scanned again. Refuses a drive root, the same folder, and an archive folder that contains the source. A symlinked folder pointing outside is not followed (its old files stay). Limits: uses last-modified date (Windows does not reliably record last-opened); folders left empty are not removed (Empty Folder Cleaner does that); hidden and system files are skipped unless ticked.",
+  "fixed": [
+   "os.walk walked into Windows junctions, so files outside the chosen folder could be moved; links and junctions are now skipped"
+  ],
+  "drop": false
+ },
+ "windows/zip-batch-compressor": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: clients/Ali (a.txt 500 B, sub/b.txt 1 B, an empty folder, Thumbs.db) and clients/Sara (c.txt 2 B) -> preview Ali 2 files 501 B, Sara 1 file 2 B, nothing written; creating gives Ali.zip with exactly Ali/, Ali/a.txt, Ali/empty/, Ali/sub/b.txt (testzip OK, Thumbs.db left out) and Sara.zip; loose files are not zipped. An existing Ali.zip is skipped (untouched) or, if chosen, 'Ali (2).zip' is made; without the top folder and with 'Store only' the entries are a.txt, empty/, sub/b.txt stored. An output folder inside the parent is not zipped itself; one inside a sub-folder is refused. Zips are written as .partial and renamed only when complete. Limits: unreadable files (in use) are left out and named in the Status; no password option (Python cannot write encrypted zips); originals are never deleted.",
+  "fixed": [
+   "empty folder entries were written without the folder flag; now stored as proper folder entries",
+   "a leftover .partial file from an earlier crash would have been deleted; a new unique temporary name is used instead",
+   "'saved' showed negative percentages for already-compressed files; now says 'larger (already compressed)'",
+   "junction sub-folders were walked (possible loops); skipped now"
+  ],
+  "drop": false
+ },
+ "windows/archive-extractor": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 10,
+  "note": "Checked by hand: bills.zip (jan.txt '1000', feb.txt '2000') and photos.zip (one top folder Photos/) -> preview 3 files, 10 B, nothing written; extract gives bills\\jan.txt and Photos\\a.jpg (not Photos\\Photos). Existing 'data' folder is kept and the zip goes into 'data (2)'. '../../outside.txt' (zip-slip), absolute, drive-letter, reserved (CON.txt) and '?' names are refused before anything is written; a damaged zip is reported. A classic-password zip built in the test from the PKWARE spec: no password -> 'password needed', wrong -> 'wrong password' with no folder left, right -> 'Rs. 85,000'. Entry dates restored (2024-03-15 10:30). Two scan.zip files into one folder -> 'scan' and 'scan (2)', and the preview shows the same names. Free space and a 50 GB / zip-bomb ratio cap are checked first. Limits (honest, in the help text): AES-encrypted zips from 7-Zip/WinRAR cannot be opened by Python; only .zip (no .rar/.7z); names in old DOS code pages other than UTF-8 may show wrongly.",
+  "fixed": [
+   "preview showed the same target folder for two zips of the same name that extraction then numbered differently; targets are now reserved during the run",
+   "a failed or wrong-password extraction left a half-filled folder; the new folder is removed",
+   "a case-only clash (Read.txt / read.txt) on Windows would overwrite; files are opened exclusively and the zip is reported",
+   "recursive search used glob, which walks junctions; now os.walk with links skipped"
+  ],
+  "drop": false
+ },
+ "windows/long-path-finder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: with root length n, a folder of 20 'd's is n+21 characters and its file of 30 'f's + '.txt' is n+56; with limit n+30 only the file is listed, over by 26 ('shorten by 26'); with n+20 both, longest first. 'Check as if copied into' D:\\Backup\\2024\\ for folder Project/report.docx gives 'D:\\Backup\\2024\\Project\\report.docx' = 14 + 8 + 12 = 34 characters (over a 33 limit by 1, fine at 34). Counting is in UTF-16 units like Windows: an emoji counts 2, Urdu letters 1 each. Names over 255 characters are flagged too. Reads through the \\\\?\\ prefix so already-too-long paths are found; junctions are listed but not followed. Limits: the app finds and reports; it does not rename or move anything (shortening needs the user's judgement); 248-character folder-creation limit of old programs is not checked separately.",
+  "fixed": [
+   "junction check used the reparse-point attribute, which would also have skipped OneDrive 'files on demand' folders; now only junction and symlink tags are skipped"
+  ],
+  "drop": false
+ },
+ "windows/folder-size-analyzer": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: a (3 x 100 B), b (1 x 5000 B), c (2 x 10 B) = 5320 B; sorted by file count with 2 rows -> a\\ (300 B, 5.6% = 300/5320), c\\, then '(1 more)' 4.9 KB, 94.0%, 1 file; largest item b (4.9 KB); 3 subfolders. Loose files are shown as '(files in this folder)'. Empty folder -> 0 B and a note; limit 0 refused. Limits: file sizes, not size on disk; hard links counted each time.",
+  "fixed": [
+   "walked into Windows junctions (only symlinks were skipped), so a junction to another folder was counted as if it were inside, or could loop; junctions and links are now skipped and a test covers it",
+   "the '(N more)' line looked up each row in the shown list (slow with many rows); now slices the sorted list"
+  ],
+  "drop": false
+ },
+ "windows/duplicate-file-finder": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: three 3000-byte copies and two 100-byte copies with 'ignore under 1 KB' -> one group, 2 extra copies, 6000 B = 5.9 KB to free, keep/duplicate/duplicate; 200 KB files differing only in the last byte are not grouped (full SHA-256); the same folder given twice is not double counted; moving keeps the shortest-path copy and logs where each moved file came from. Limits: the kept copy is chosen by shortest path, not by the user; empty files are never reported.",
+  "fixed": [
+   "after moving extras, a plain scan (move unticked) reported the moved copies in _duplicates as duplicates again because that folder was only skipped when moving; it is now always skipped",
+   "os.walk followed Windows junctions, so a file outside the chosen folders could be moved; links and junctions are now skipped (test with a symlink)"
+  ],
+  "drop": false
+ },
+ "windows/empty-folder-cleaner": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: a/b/c, d, full/e empty and full holding x.txt -> 5 empty folders, 3 top-level (a, d, full/e), deepest first, preview removes nothing; with remove, a/b plus x holding only desktop.ini -> 3 removed and the folder is left empty; root itself never removed; a drive root is refused for removal. Limits: Thumbs.db / desktop.ini are deleted with the folder when 'treat as empty' is ticked; some programs expect their empty folders, so preview first.",
+  "fixed": [
+   "os.walk(topdown=False) walked into Windows junctions, so empty folders outside the chosen folder could be deleted; the walk now skips junctions and links and treats a folder holding a link as not empty (test with a symlink)",
+   "top-level count checked membership in a list for every folder (slow on big trees); uses a set"
+  ],
+  "drop": false
+ }
+}

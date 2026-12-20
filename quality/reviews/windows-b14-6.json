@@ -1,0 +1,121 @@
+{
+ "windows/ssh-key-generator": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand against RFC 8709 / RFC 4253: an Ed25519 public blob is string \"ssh-ed25519\" (4+11 bytes) + string key (4+32) = 51 bytes, and an ECDSA P-256 blob is 4+19 + 4+8 + 4+65 = 104 bytes with the uncompressed point starting 0x04; the fingerprint is recomputed in the test as SHA256 of the blob, base64 without '=' padding (43 characters, as ssh-keygen -l prints). The private key reloads with cryptography and gives the same public line; an RSA key with a passphrase only opens with that passphrase. Existing private or .pub files are never replaced (O_EXCL), a half-written pair is removed, and the default goes to %USERPROFILE%\\.ssh\\id_ed25519. Limits: OpenSSH's own encrypted key format needs the bcrypt module (not allowed here), so a passphrase is written as encrypted PKCS#8 PEM for RSA/ECDSA (ssh and ssh-add read these) and Ed25519 keys cannot get a passphrase in the app (the message says how to add one with ssh-keygen -p). No PuTTY .ppk output. On Windows icacls is run on the new key so only the user can read it; that could only be checked by its argument list here.",
+  "fixed": [
+   "A comment in Urdu or with other non-ASCII letters crashed the .pub write (ASCII encoding); it is now written as UTF-8 and tested."
+  ],
+  "drop": false
+ },
+ "windows/api-tester": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against a test server on 127.0.0.1: POST {\"a\": 1} arrives with Content-Type application/json and comes back 201 Created; a 302 after POST is followed as GET with no body and a 307 keeps POST and its body (the browser rules in RFC 9110 15.4); a redirect loop stops after 5 with a message; a gzip reply is unpacked; a PNG reply is shown as a hex preview (89 50 4e 47); a UTF-16 text reply is decoded by its charset; HEAD shows no body; a 1-second timeout and a closed port give plain messages. Limits: one request at a time, no saved collections, no system proxy (said in the note), at most 5 MB of response is read and 200,000 characters shown, and cookies are not kept between requests.",
+  "fixed": [
+   "UTF-16 text responses were shown as binary because they contain zero bytes; text with a UTF-16/32 charset is now decoded and tested.",
+   "A URL typed with leading spaces and no scheme gave a wrong base for relative redirects; the URL is now trimmed first.",
+   "Added a test that the Authorization header is not passed on when a redirect goes to another host name."
+  ],
+  "drop": false
+ },
+ "windows/local-web-server": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked with real requests to the server on 127.0.0.1: / gives index.html, /js/app.js comes back as text/javascript (not the text/plain some Windows registries give, which breaks module scripts), a percent-encoded Urdu file name (/Urdu%20%D9%86%D8%A7%D9%85.txt) opens, /.env and a symlink leading out of the folder give 404, /../outside.txt never returns the outside file, a folder listing leaves out dot files, and with listings off a folder without index.html gives 403 while its files still open. A busy port, a port above 65535 and a missing folder give plain messages; Stop frees the port and the status shows the request log. Limits: it runs only while the window is open (the closest honest version within this one-button framework: Start, Stop and Status actions), one server at a time, HTTP only (no HTTPS), and sharing on the network asks first and may need a Windows firewall answer.",
+  "fixed": [
+   "The first folder-listing filter swapped os.listdir for the whole program, which is unsafe with several requests at once; the listing page is now written by the app itself.",
+   "Paths were compared case-sensitively when checking they stay inside the folder, which on Windows could refuse valid files; both sides are now normalised."
+  ],
+  "drop": false
+ },
+ "windows/mock-server": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked with real requests on 127.0.0.1 against the example routes: GET /api/products?page=2 returns the two products (query ignored) with Content-Type application/json; charset=utf-8 and CORS header *, GET /api/products/42/ returns {\"id\": \"42\", \"name\": \"Product 42\"} ({id} filled in, trailing slash ignored), POST /api/orders gives 201, DELETE /api/orders/7 gives 204 with Content-Length 0, PUT /api/products gives 405 with Allow: GET, an unknown path gives 404 listing the routes, an OPTIONS preflight echoes the requested headers, /u/me beats /u/{id}, a percent-encoded Urdu id is decoded, and a 300 ms delay is measured. Route errors (bad JSON with line and column, a route written twice even as /a and /a/, unknown method, status 700, a body on a 204) are refused. Limits: replies are fixed (no request-dependent logic beyond {name} values), it runs only while the window is open, one server at a time; changing routes needs Stop and Start.",
+  "fixed": [
+   "A POST sent with chunked transfer encoding left its body unread on a kept-alive connection, which would corrupt the next request; such connections are now closed after the reply, with a test."
+  ],
+  "drop": false
+ },
+ "windows/env-switcher": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with a project holding .env.development (3 variables) and .env.production: switching a hand-edited .env to production writes the production bytes exactly and keeps the old .env as .env.backup-20261217-093005 (fixed clock); switching on to development makes no second backup because the old content is already in .env.production; switching to the active profile changes nothing. The dotenv parser was checked line by line: export A=1, B = two words  # note -> 'two words', \"line1\\nline2\" -> a real new line, single quotes kept as typed, a double-quoted value over two lines, an empty value, and lines 9-11 reported as no = sign / bad name / set again. Compare lists DB_HOST and DB_PASS as different, DEBUG only in .env and API_URL only in the profile; hidden values show only their length (db.example.pk = 13 characters). The .gitignore check follows .env*, /.env and !.env negation. Limits: the .gitignore check reads only the top-level file with simple patterns; variables inside values (${VAR}) are not expanded; profiles live in the same folder.",
+  "fixed": [
+   "The temporary file used while switching was named .env.switching.part, which would have shown up as a profile called switching.part if a switch failed; it is now ~env-switcher.part.",
+   "A test's hand count of db.example.pk was wrong (12); recounted as 13 characters, which the app showed correctly."
+  ],
+  "drop": false
+ },
+ "windows/database-backup-helper": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked the command lines against the mysqldump and pg_dump manuals: --defaults-extra-file first (it must be), --single-transaction, --routines, --triggers, --no-tablespaces (avoids the MySQL 8 PROCESS-privilege error), utf8mb4 and --result-file for MySQL; --no-password (never waits on a hidden prompt), plain format, UTF8 and --file for PostgreSQL. With a stand-in dump program: a good run becomes shop-20261217-020009.sql only after the file ends with '-- Dump completed'; a second run in the same second gets ' (2)'; an 'Access denied' failure and a run that exits 0 but is cut short both leave no file and explain why. Rotation with keep 3 deletes exactly the two oldest shop-YYYYMMDD-HHMMSS.sql files and leaves shop-notes.sql, shop2-... and a .part file alone. The option-file and pgpass escaping (backslash, colon) was worked out by hand. The .bat doubles % for cmd and ' for PowerShell, and the schtasks line is /SC DAILY /ST 02:05. Limits: the schedule itself is Windows Task Scheduler (the app makes the script and, if ticked and confirmed, the daily task, which by default runs while the user is signed in); the real tools and schtasks could not be run here; plain .sql only (no compression); database names are limited to letters, digits, _ . - because they become file names.",
+  "fixed": [
+   "Back up now deleted older backups with the default keep of 14 without asking; it now asks first, naming how many files will go.",
+   "An empty PostgreSQL password was passed as PGPASSWORD, which could hide a pgpass file the user already has; it is now only set when a password is typed.",
+   "Show the commands only failed when the dump tool was not installed yet; it now previews with the plain tool name."
+  ],
+  "drop": false
+ },
+ "windows/character-map": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: U+0628 ARABIC LETTER BEH is 0000 0110 0010 1000, which UTF-8 packs as 110 11000 / 10 101000 = D8 A8; U+20A8 RUPEE SIGN is E2 82 A8; U+1F600 GRINNING FACE is F0 9F 98 80 and needs the long \\U0001f600 escape; Basic Latin has exactly 128 assigned characters and capital A is its 66th row; U+0660-U+0669 gives the ten Arabic-Indic digits in order; pasting ٹ gives ARABIC LETTER TTEH. Inspecting 'pass<ZWSP>word<NBSP>کتاب<ZWNJ>\\r\\n' counts 17 characters, 16 different, the zero-width space at position 5, and 4 invisible ones (ZWSP, NBSP, ZWNJ, CR). Limits: the GUI has no clickable grid of glyphs (the found characters are put in the text box to select and copy, and Copy copies the whole result); names come from the Unicode version of the Python it was built with; the block list covers 48 common blocks, not all 300+; glyphs show only if a Windows font has them.",
+  "fixed": [
+   "A code typed without U+ (0628) was searched as a word and found nothing; plain 4-6 hex digits that include a digit now count as a code, while hex-looking words such as FACE stay words. Tested both."
+  ],
+  "drop": false
+ },
+ "windows/certificate-viewer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with certificates made in the test: valid until 1 Mar 2027 00:00 UTC seen on 17 Dec 2026 12:00 UTC leaves 14.5 + 31 + 28 = 73.5 days, shown as 73 days left; seen on 11 Mar 2027 12:00 it is 'expired 10 day(s) ago'; on 15 Feb it is 14 days and 'expires soon'. Wildcards follow RFC 6125 (*.example.pk covers www.example.pk but not a.b.example.pk, *.pk covers nothing, an IP must be listed as an IP). A two-certificate PEM chain lists the site certificate and its root with the right dates. Against a real TLS server on 127.0.0.1 with a self-signed certificate, the app reports NOT trusted with OpenSSL's reason, still shows the certificate, matches the IP, and shows TLS version and cipher; with that certificate as the trusted root the same fetch is trusted. Limits: no revocation (OCSP/CRL) check; the chain is what the server sends (Python 3.12 reads it through a private call, with the leaf alone as fallback); *.com.pk-style public-suffix wildcards are not caught; real sites could not be contacted here.",
+  "fixed": [
+   "The days-ago text for an expired certificate was one day off in the first draft (it used the rounded-down negative count); it now counts whole days since expiry and is tested at 10.5 days.",
+   "A leftover expression made the SNI host name logic hard to read; it now always passes the typed host, which Python handles for both names and IP addresses."
+  ],
+  "drop": false
+ },
+ "windows/steganography-tool": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked bit by bit: hiding 'A' in an all-black 8x8 PNG (192 values = 24 bytes) writes STG1, flags 0, length 1, the standard CRC-32 of 'A' (0xD3D99E8B) and 'A' = 14 bytes = 112 values; the first eight values are 0,1,0,1,0,0,1,1 ('S' = 0x53), everything after value 112 stays 0, and the space used is 14/24 = 58.3%. A random RGBA picture keeps its alpha exactly and no colour value moves by more than 1; Urdu text with an emoji reads back exactly; a password-locked message is not in the pixels as plain text, opens only with the right password and asks for one when missing; a 16-bit scan becomes 8-bit (40000 -> about 156, not white) and a GIF palette image works; a 4x4 image is too small; saving as .jpg is refused; a second run never overwrites the first. Limits: plain LSB hiding is easy to detect with statistics (the password protects the content, not the fact something is hidden, said in the note); any re-compression, resizing or editing wipes the text; output is always PNG.",
+  "fixed": [
+   "The password's scrypt cost was not stored with the hidden text, so changing the default later would make old images unreadable; it is now saved in the lock data and a test reads an image after the default changes.",
+   "Removed an unused 'JPEG source' value from the result."
+  ],
+  "drop": false
+ },
+ "windows/encrypted-backup": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked against the documented format with an independent decryption (Python's hashlib.scrypt + AES-GCM, chunk numbers and the last-chunk flag): with 100-byte chunks the archive is exactly 43 + ZIP length + 16 per chunk, the ZIP inside lists notes.txt, Taxes 2026/رسید.txt and an empty file (node_modules skipped), and neither the Urdu file name nor 'Bijli' appears in the archive bytes. Restore puts every file back byte for byte into 'Documents 2026-12-17 0930 restored' with notes.txt's date kept to 2 seconds, and a second restore goes to '... restored (2)'. Check reads notes.txt as 420 bytes (21-byte line x 20) and OK; a wrong password, an archive cut after two chunks (the marked last chunk missing) and one flipped bit in chunk 2 are all caught. A symlinked folder is not followed; an archive saved inside the folder never contains itself. ../, absolute, drive, CON/AUX, ':' and trailing-dot names are never restored. Limits: empty folders are not stored; one password per archive with no recovery; scrypt cost is fixed at 2^17 (about 128 MB of memory for a moment); files locked by Windows are listed as not read rather than copied with shadow copies; no incremental backups.",
+  "fixed": [
+   "The test's first size assertion was trivially true; it now checks the exact archive length from the format (header + ZIP + 16 bytes per chunk).",
+   "The chunk size was fixed when the module loaded, so it could not be lowered to test many chunks; it is now read when each archive is made."
+  ],
+  "drop": false
+ }
+}

@@ -24,6 +24,8 @@
     compute(v) {
       const cost = L.num(v.cost, 'Cost', { min: 0, max: 1e15 });
       if (v.kind !== 'markup' && v.kind !== 'margin') L.fail('Choose markup or margin.');
+      if (v.mode !== 'pct' && v.mode !== 'price') L.fail('Choose what you know: a percentage or the selling price.');
+      if (v.mode === 'pct' && cost === 0) L.fail('Cost must be greater than 0 to work out a price from a markup or margin.');
       const price = v.mode === 'price' ? L.num(v.price, 'Selling price', { positive: true, max: 1e15 }) : fromCost(cost, L.num(v.pct, 'Percentage', { min: 0, max: 10000 }), v.kind);
       const r = analyse(cost, price);
       return { items: [{ label: 'Selling price', value: L.fmt(price) }, { label: r.profit >= 0 ? 'Profit' : 'Loss', value: L.fmt(Math.abs(r.profit)) },

@@ -18,12 +18,12 @@
   }
   const spec = {
     inputs: [
-      { id: 'a', label: 'Start date', type: 'date', value: L.todayISO() },
-      { id: 'b', label: 'End date', type: 'date', value: L.formatDate(L.addMonths(L.parseDate(L.todayISO()), 3)) },
+      { id: 'a', label: 'Start date', type: 'date', value: () => L.todayISO() },
+      { id: 'b', label: 'End date', type: 'date', value: () => L.formatDate(L.addMonths(L.parseDate(L.todayISO()), 3)) },
       { id: 'inc', label: 'Include the end date (count both days)', type: 'checkbox', value: false }
     ],
     compute(v) {
-      const r = diff(v.a, v.b, v.inc), y = r.ymd;
+      const r = diff(v.a, v.b, v.inc === true || v.inc === 'true' || v.inc === 'on'), y = r.ymd;
       const parts = [y.years && y.years + ' year' + (y.years > 1 ? 's' : ''), y.months && y.months + ' month' + (y.months > 1 ? 's' : ''), (y.days || (!y.years && !y.months)) && y.days + ' day' + (y.days === 1 ? '' : 's')].filter(Boolean);
       return { items: [{ label: 'Difference', value: parts.join(', ') }, { label: 'Total days', value: L.fmt(r.days, 0) },
         { label: 'Weeks', value: Math.floor(r.days / 7) + ' week' + (Math.floor(r.days / 7) === 1 ? '' : 's') + ' ' + (r.days % 7) + ' day' + (r.days % 7 === 1 ? '' : 's') }, { label: 'Weekdays (Mon–Fri)', value: L.fmt(r.weekdays, 0) },

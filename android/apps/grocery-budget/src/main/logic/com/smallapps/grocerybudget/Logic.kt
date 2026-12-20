@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -21,11 +22,16 @@ fun buildSpec() = AppSpec(
     ),
 ) { v ->
     val budget = Num.parse(v["budget"], "Budget", positive = true, max = 1e12)
-    val ym = try { YearMonth.parse(v["month"]?.trim() ?: "") } catch (e: Exception) { fail("Enter the month as YYYY-MM.") }
+    val mt = v["month"]?.trim() ?: ""
+    if (!Regex("""^\d{4}-\d{2}$""").matches(mt)) fail("Enter the month as YYYY-MM, like 2026-12.")
+    if (mt.substring(5).toInt() !in 1..12) fail("The month must be from 01 to 12.")
+    val ym = YearMonth.from(Dates.parse("$mt-01", "the month"))
     val day = Num.parseInt(v["today"], "Day of the month", min = 1, max = ym.lengthOfMonth())
     val items = v["spent"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val k = line.lastIndexOf(',').takeIf { it > 0 } ?: fail("Line ${i + 1}: put a comma before the amount, like \"Vegetables, 1800\".")
-        line.substring(0, k).trim() to Num.parse(line.substring(k + 1), "Amount on line ${i + 1}", min = 0.0, max = 1e12)
+        // Rows.fields keeps grouped amounts whole: "Ration, 24,500" is Ration | 24,500, not "Ration, 24" | 500.
+        val p = Rows.fields(line)
+        if (p.size < 2 || p.last().isEmpty()) fail("Line ${i + 1}: put a comma before the amount, like \"Vegetables, 1800\".")
+        p.dropLast(1).joinToString(", ").ifEmpty { "Item ${i + 1}" } to Num.parse(p.last(), "Amount on line ${i + 1}", min = 0.0, max = 1e12)
     }
     val spent = items.sumOf { it.second }
     val left = budget - spent
@@ -34,7 +40,7 @@ fun buildSpec() = AppSpec(
     Output(
         items = listOf("Spent" to "${Num.fmt(spent, 0)} of ${Num.fmt(budget, 0)} (${Num.pct(spent / budget * 100, 0)})",
             (if (left >= 0) "Left" else "Over budget by") to Num.fmt(Math.abs(left), 0),
-            "Per day for the rest of the month" to if (left > 0) Num.fmt(left / daysLeft, 0) else "Over budget",
+            "Per day for the rest of the month (today included)" to when { left > 0 -> Num.fmt(left / daysLeft, 0); left == 0.0 -> "0 (budget used up)"; else -> "Over budget" },
             "At this pace the month ends at" to Num.fmt(pace, 0),
             "Even spending by today would be" to Num.fmt(budget * day / ym.lengthOfMonth(), 0),
             "Biggest spend" to (items.maxByOrNull { it.second }?.let { "${it.first} (${Num.fmt(it.second, 0)})" } ?: "—")),

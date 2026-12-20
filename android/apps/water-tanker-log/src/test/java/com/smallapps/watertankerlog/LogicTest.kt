@@ -37,4 +37,9 @@ class LogicTest {
         val e = assertThrows(InputError::class.java) { s.compute(d + ("use" to "-5")) }
         assertEquals("Water used per day must be greater than 0.", e.message)
     }
+
+    @Test fun groupedNumbersAreRead() {
+        val t = parseTankers("2026-12-01, 3,000, 5,500")[0]
+        assertEquals(3000.0, t.gallons, 0.0); assertEquals(5500.0, t.price, 0.0)
+    }
 }

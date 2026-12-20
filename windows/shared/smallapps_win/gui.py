@@ -3,19 +3,16 @@ from __future__ import annotations
 
 import csv
 import threading
+from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from .spec import InputError, Result, defaults, validate_spec
+from .files import csv_safe_cell, write_error_message
+from .spec import (MAX_TABLE_ROWS, InputError, Result, browse_dialog, clipboard_text, defaults, validate_spec,
+                   with_rows_note)
 
 BG, CARD, INK, MUTED, BRAND, LINE, ERR = "#f6f7fb", "#ffffff", "#1d2433", "#5d6679", "#3554d1", "#e3e7ef", "#b42318"
 FONT = ("Segoe UI", 10)
-
-
-def csv_safe_cell(value) -> str:
-    """Neutralise spreadsheet formulas in text cells (CSV injection)."""
-    s = "" if value is None else str(value)
-    return "'" + s if s.startswith(("=", "+", "-", "@")) else s
 
 
 class SpecApp:
@@ -72,6 +69,8 @@ class SpecApp:
         self.run_btn = ttk.Button(btns, text=sp.get("button", "Run"), style="Accent.TButton", command=self.run)
         self.run_btn.pack(side="left")
         ttk.Button(btns, text="Reset", command=self.reset).pack(side="left", padx=6)
+        if sp.get("live"):  # apps with a live window (clocks, timers, notes): see live.py
+            ttk.Button(btns, text=sp.get("live_button", "Open live window"), command=self.open_live).pack(side="left")
         self.progress = ttk.Progressbar(btns, mode="indeterminate", length=120)
 
         self.error = ttk.Label(out, text="", style="Error.TLabel", wraplength=360)
@@ -117,17 +116,16 @@ class SpecApp:
         if inp.help:
             ttk.Label(box, text=inp.help, style="Muted.TLabel", wraplength=340).pack(anchor="w")
 
+    def open_live(self) -> None:
+        from .live import open_live
+        self.error.configure(text="")
+        open_live(self.root, self.spec, self.values(), self.show_error)
+
     def _browse(self, inp, var: tk.StringVar) -> None:
-        ft = inp.filetypes or [("All files", "*.*")]
-        if inp.type == "folder":
-            p = filedialog.askdirectory()
-        elif inp.type == "file":
-            p = filedialog.askopenfilename(filetypes=ft)
-        elif inp.type == "files":
-            ps = filedialog.askopenfilenames(filetypes=ft)
-            p = ";".join(ps)
-        else:
-            p = filedialog.asksaveasfilename(filetypes=ft, defaultextension=ft[0][1].replace("*", ""))
+        name, kw = browse_dialog(inp)
+        p = getattr(filedialog, name)(**kw)
+        if name == "askopenfilenames":
+            p = ";".join(p)
         if p:
             var.set(p)
 
@@ -201,23 +199,17 @@ class SpecApp:
             for c in res.columns:
                 self.tree.heading(c, text=c)
                 self.tree.column(c, width=120, stretch=True)
-            for r in res.rows[:5000]:
+            for r in res.rows[:MAX_TABLE_ROWS]:
                 self.tree.insert("", "end", values=[str(x) for x in r])
             self.tree.pack(fill="both", expand=True, pady=(8, 0))
-        self.note.configure(text=res.note)
+        # say how many rows did not fit in the table instead of dropping them silently
+        self.note.configure(text=with_rows_note(res.note, len(res.rows)) if res.columns else res.note)
 
     def copy(self) -> None:
         if not self.result:
             return
-        r = self.result
-        parts = [f"{a}: {b}" for a, b in r.items]
-        if r.text:
-            parts.append(r.text)
-        if r.columns:
-            parts.append("\t".join(r.columns))
-            parts += ["\t".join(map(str, row)) for row in r.rows]
         self.root.clipboard_clear()
-        self.root.clipboard_append("\n".join(parts))
+        self.root.clipboard_append(clipboard_text(self.result))
 
     def export(self) -> None:
         if not self.result or not self.result.columns:
@@ -225,10 +217,13 @@ class SpecApp:
             return
         path = filedialog.asksaveasfilename(defaultextension=".csv", filetypes=[("CSV", "*.csv")])
         if path:
-            with open(path, "w", newline="", encoding="utf-8-sig") as f:
-                w = csv.writer(f)
-                w.writerow([csv_safe_cell(c) for c in self.result.columns])
-                w.writerows([[csv_safe_cell(c) for c in row] for row in self.result.rows])
+            try:
+                with open(path, "w", newline="", encoding="utf-8-sig") as f:
+                    w = csv.writer(f)
+                    w.writerow([csv_safe_cell(c) for c in self.result.columns])
+                    w.writerows([[csv_safe_cell(c) for c in row] for row in self.result.rows])
+            except OSError as e:  # open in Excel, read-only, disk full...
+                messagebox.showerror(self.spec["name"], write_error_message(Path(path), e))
 
 
 def run(spec: dict) -> None:
@@ -238,5 +233,10 @@ def run(spec: dict) -> None:
     except Exception:
         pass
     root = tk.Tk()
-    SpecApp(root, spec)
+    started = False
+    if spec.get("live") and spec.get("start") == "live":  # the live window is the main window
+        from .live import start_live
+        started = start_live(root, spec)
+    if not started:
+        SpecApp(root, spec)
     root.mainloop()

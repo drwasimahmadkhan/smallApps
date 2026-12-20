@@ -18,8 +18,17 @@ class LogicTest {
     @Test fun fewerReps() {
         val o = spec.compute(mapOf("today" to "Squat, 4x6, 80", "last" to "squat, 4x8, 80"))
         assertEquals("−2 reps", o.rows[0][4]); assertEquals("−640 kg", o.items[3].second)
-        assertEquals("+1 sets", spec.compute(mapOf("today" to "Dips, 4x10", "last" to "Dips, 3x10")).rows[0][4])
+        assertEquals("+1 set", spec.compute(mapOf("today" to "Dips, 4x10", "last" to "Dips, 3x10")).rows[0][4])
+        assertEquals("−1 rep", spec.compute(mapOf("today" to "Dips, 3x9", "last" to "Dips, 3x10")).rows[0][4])
     }
+    @Test fun rampingSetsLineUp() {
+        // Warm-up 1x5x60 then 3x5x100 today; last time 1x5x60 then 3x5x95. The working set is +5 kg, not +40 kg against the warm-up.
+        // Volume 300 + 1,500 = 1,800 vs 300 + 1,425 = 1,725: +75 kg.
+        val o = spec.compute(mapOf("today" to "Squat, 1x5, 60\nSquat, 3x5, 100", "last" to "Squat, 1x5, 60\nSquat, 3x5, 95"))
+        assertEquals(listOf("Same", "+5 kg"), o.rows.map { it[4] }); assertEquals("+75 kg", o.items[3].second)
+        assertEquals("New", spec.compute(mapOf("today" to "Squat, 1x5, 60\nSquat, 3x5, 100", "last" to "Squat, 1x5, 60")).rows[1][4])
+    }
+
     @Test fun noLast() { assertEquals(3, spec.compute(mapOf("today" to "Plank, 3x1, 0", "last" to "")).items.size) }
     @Test fun tinyChangeIsNotMinusZero() {
         // 1x1x80.25 vs 1x1x80.3: the 0.05 kg drop rounds to nothing, which used to show as "-0 kg".

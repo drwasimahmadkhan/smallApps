@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const L = require('../../shared/lib.js');
-const { generate, bits, crackTime, pools, spec } = require('./logic.js');
+const { generate, bits, crackTime, pools, spec, pickIndex } = require('./logic.js');
 const all = { lower: true, upper: true, digits: true, symbols: true };
 
 test('length and every set included', () => {
@@ -42,4 +42,15 @@ test('errors', () => {
   assert.throws(() => generate(8, { digits: true, exclude: '0123456789' }, Math.random), /numbers is excluded/);
   assert.throws(() => spec.compute({ length: '3', count: '1', ...all }), /at least 4/);
   assert.throws(() => spec.compute({ length: '12', count: 'many', ...all }), /valid number/);
+});
+test('re-audit: characters are picked without bias, every digit within 5% of its fair share', () => {
+  const rand = L.rng(5);
+  const counts = {};
+  for (let i = 0; i < 400; i++) for (const c of generate(100, { digits: true }, rand)) counts[c] = (counts[c] || 0) + 1;
+  assert.equal(Object.keys(counts).length, 10);
+  for (const d of '0123456789') assert.ok(Math.abs(counts[d] - 4000) < 200, d + ': ' + counts[d]);
+  // the top of the random range is redrawn instead of wrapping onto the first characters
+  let calls = 0; const edge = () => (calls++ === 0 ? 0.9999999999 : 0.5);
+  assert.equal(pickIndex(3, edge), 2); // redrawn 0.5 -> 2^31, and 2^31 mod 3 = 2 (2 = -1 mod 3, odd power)
+  assert.equal(calls, 2);
 });

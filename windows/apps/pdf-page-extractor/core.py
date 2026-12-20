@@ -1,6 +1,7 @@
 """Save chosen pages (in the chosen order) as a new PDF, or a copy without them."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from smallapps_win.files import page_ranges
@@ -17,6 +18,12 @@ def extract(src: Path, out: Path, pages: str, mode: str = MODES[0]) -> tuple[lis
     if mode not in MODES:
         fail("Choose whether to keep or remove the pages.")
     if not (pages or "").strip():
+        fail("Enter the pages, e.g. 1-3, 7.")
+    # "1-3, 7," or "1,,3" (a stray comma or ';') is what people type; it is not an error
+    # 1–3 typed or copied from Word or a PDF uses an en dash (or a minus sign); it means the same as 1-3
+    pages = re.sub("[\u2010-\u2015\u2212]", "-", pages)
+    pages = ",".join(part for part in re.split(r"[,;]", pages) if part.strip())
+    if not pages:
         fail("Enter the pages, e.g. 1-3, 7.")
     r = open_pdf(src)
     total = len(r.pages)

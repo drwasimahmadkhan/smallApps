@@ -45,4 +45,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseCards("Visa, 0, 10, 5") }
         assertThrows(InputError::class.java) { parseCards("") }
     }
+
+    @Test fun groupedAmountsAreRead() {
+        val c = parseCards("Visa, 1,50,000, 42,500, 20")[0]
+        assertEquals(150000.0, c.limit, 0.0); assertEquals(42500.0, c.used, 0.0); assertEquals(20, c.dueDay)
+    }
 }

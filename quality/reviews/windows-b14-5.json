@@ -1,0 +1,119 @@
+{
+ "windows/csv-to-excel": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 16-12-2026 (day first) is Excel day 46372 (1 Jan 2025 = 45658, +365 = 46023 for 1 Jan 2026, +349 days); 2026-01-01 09:30 = 46023 + 9.5/24 = 46023.3958333; '1,500.50' becomes the number 1500.50 while 03001234567, 35202-1234567-1, a 16-digit account number, 1E5, 007 and =SUM(A1:A9) stay text exactly as typed; 31-02-2026 and 12/16/2026 (day-first mode) are kept as text and counted. Opened the result in openpyxl and LibreOffice: types, frozen header, filter and date format as expected. Limits: dates need a 4-digit year (16-12-26 stays text), percentages and 'Rs 500' stay text by design, and a damaged CSV in 'one workbook' mode stops that workbook (in per-file mode the batch goes on). Files up to 100 MB.",
+  "fixed": [
+   "Rows read ahead to size the columns were lost when a CSV ran past the sheet row limit; the rest now continues on the next sheet with the header repeated (test with a 4-row limit: 7 rows -> 3 sheets)",
+   "'Saved in' named the first file's folder even when CSVs came from different folders; it now says 'next to each CSV'"
+  ],
+  "drop": false
+ },
+ "windows/excel-to-csv-batch": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on a workbook built cell by cell: 46372 with date style 14 -> 16-12-2026; 45658.75 with dd/mm/yyyy hh:mm -> 01-01-2025 18:00; 0.5 as h:mm -> 12:00; 1.5 as [h]:mm:ss -> 36:00:00; 0.30000000000000004 -> 0.3 (Excel's 15 digits); 1E-7 -> 0.0000001; 1904-system day 44910 -> 16-12-2026 (46372 - 1462); 1900-system days 59 and 61 -> 28-02-1900 and 01-03-1900 around Excel's fake 29 Feb. Blank row 2 is kept, rows are padded to the sheet width, text =1+2 is written '=1+2 with the guard on. Also exported a workbook saved by openpyxl and one by LibreOffice. Limits: numbers are written as stored, not as displayed (15% is 0.15, no thousands commas, AM/PM times come out 24-hour); formulas need a saved result (counted and reported when missing); .xls/.xlsb/.ods are reported, not read.",
+  "fixed": [
+   "A formula saved with an empty value (as openpyxl writes it) came out blank with no warning; it is now counted as 'no saved result' (test added)",
+   "Rows already written stayed in memory while a sheet streamed; finished rows are now dropped so million-row sheets stay small"
+  ],
+  "drop": false
+ },
+ "windows/pdf-compressor": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: a 2400x3000 px scan on an 8x10 in page (300 dpi) at the 100 dpi setting becomes 800x1000 px (10 in x 100 dpi = 1000 on the long side, scale 1/3) and the file shrinks to under a third; custom 50 dpi + grey gives 400x500 DeviceGray. On a Letter page (11 in) at 150 dpi a 1600 px picture is not scaled (1650 px allowed) but re-encoded, and its soft mask (transparency) is kept; a picture with a colour-key mask is left untouched. A PDF holding the same picture twice shrinks by about half in lossless mode. Password-protected (even owner-only) and signed PDFs are refused so protection and signatures are never silently removed. Limits: the dpi cap assumes a picture is at most page-sized (a picture shown zoomed-in and cropped may lose detail), 1-bit scans, CMYK, JPEG 2000 and JBIG2 pictures are left as they are, and fonts are not subset.",
+  "fixed": [
+   "Running it on an already compressed file saved a new copy for a 62-byte gain; a copy is now saved only when it is at least 1% smaller (test runs the result through again)",
+   "Help text said 72 dpi was the lowest custom setting while 36 was accepted; the label now matches the check"
+  ],
+  "drop": false
+ },
+ "windows/barcode-label-maker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: EAN-13 400638133393 -> check digit 1 (4+0+0+18+3+24+1+9+3+9+9+9 = 89), EAN-8 9638507 -> 4; Code 128 PJJ123C -> Start B, values 48 42 42 17 18 19 35, check (104+48+84+126+68+90+114+245) mod 103 = 55; 12345678 -> Start C with check 47; SKU-1042 switches to Code C for the last 4 digits, check 65; Start B and Stop bar patterns match the standard (11010010000, 1100011101011). Rendered EAN-13 and EAN-8 labels were decoded back by OpenCV's barcode reader. The 65-up A4 sheet grid starts at 4.67 mm / 10.7 mm (Avery L7651 margins). On rolls the module width is a whole number of 203-dpi dots. Limits: OpenCV cannot read Code 128, so Code 128 is checked against hand-worked values, not by scanning; names must use English letters (built-in PDF font); no UPC-E or QR on labels.",
+  "fixed": [
+   "My own example default had a wrong EAN-13 check digit and the app refused it; the default is now a valid code (8964000123454)",
+   "A typed price like 1,250 was split into price 1 and 250 copies; unquoted grouped numbers are now refused with a message asking for 1250 or \"1,250\" (test)",
+   "A 13-digit code whose leading 0 Excel dropped (123456789012) would silently get a new check digit and print the wrong barcode; such list rows are now refused with an explanation (test)"
+  ],
+  "drop": false
+ },
+ "windows/event-ticket-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 12 tickets from 1 with prefix QN26- are QN26-001 to QN26-012 on 2 A4 pages (10 a page, 11 and 12 on page 2); numbers 999 and 1000 become 0999/1000 so they sort; 5 stub tickets at 4 a page need 2 pages. The QR printed on a ticket (rendered at 200 dpi) reads back as 'QN26-001|<its code>'. At the door: the real code is admitted once and logged, the same code typed in lower case with a space 20 minutes later is 'ALREADY USED' with the first time, a made-up code and a QR whose number was altered are NOT VALID, and typing only a ticket number is refused (numbers are guessable, codes are not). Adding tickets that reuse numbers is refused with the next free number (13). Limits: one ticket type and price per run (run again with another type and the next numbers); English letters only (built-in PDF font); the door check is one computer reading one list file (no syncing between gates).",
+  "fixed": [
+   "A second scan of a used ticket was not written to the door log, so attempts to reuse tickets left no record; it is now logged as ALREADY USED (test)"
+  ],
+  "drop": false
+ },
+ "windows/receipt-printer-thermal": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: milk 2 x 180 = 360, bread 150, sugar 1.5 kg x 160 = 240, subtotal 750; 5% discount 37.50 -> 712.50, rounded to 713 (+0.50), cash 1,000 -> change 287; without rounding 712.50 and 287.50. Shirt 2 x 500 = 1,000 less 100 = 900, 18% tax 162, total 1,062. Every line fits 32 (58 mm) or 48 (80 mm) characters; the ESC/POS bytes start with ESC @, print the shop name centred in double size, the total in bold, then feed, cut and the drawer pulse. Limits: English letters only (printer fonts have no Urdu); 80 mm is laid out for 48 characters (Font A) - printers set to 42 need the 58 mm style or wrap; printing uses the Windows spooler in RAW mode (a USB/serial printer must be installed as a Windows printer, or the saved .bin copied to its port), so it was tested with a stand-in printer here, not real hardware.",
+  "fixed": [
+   "Change like Rs 287.50 cannot be given in Pakistan (no paisa coins); added 'Round the total to the nearest rupee' (on by default) with a Rounding line on the receipt (test)"
+  ],
+  "drop": false
+ },
+ "windows/point-of-sale-pos-lite": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: price list milk 200, bread 150, sugar 160/kg, eggs 330. Bill 'M01 2, S03 x 1.5, bread, M01' = milk 3 x 200 = 600 + sugar 1.5 x 160 = 240 + bread 150 = 990; 5% off 49.50 -> 940.50, rounded to 941; cash 1,000 -> change 59. Saved as bill 1 (5 rows incl. DISCOUNT -49.50 and ROUNDING 0.50, which add up to 941); bill 2 eggs 330; day summary: money taken 1,271, goods 1,320, discounts 49.50, 2 bills, items sorted milk 600, eggs 330, sugar 240, bread 150. Cancelling bill 2 adds reversing rows: money taken 941, 1 bill, 1 cancelled; cancelling again is refused. Price lists from .xlsx work. Limits: no stock counts (the price list is prices only), one counter at a time on a book file, bills are shown as text to copy or print (the separate Receipt Printer app does thermal printing).",
+  "fixed": [
+   "A product whose code or name ends in x2 or a number (BOX2, Pepsi 500) was read as a quantity; the whole line is now matched against the price list first (test)"
+  ],
+  "drop": false
+ },
+ "windows/restaurant-order-taker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: menu karahi 1,450 (Kitchen), tikka 520 and naan 40 (Tandoor), drink 250 (Drinks). Table 5 sends 'K01 1, naan 4, D01' (KOT 1, grouped Kitchen/Tandoor/Drinks), then 'T01 2 (no onion), T02 -1' (KOT 2 with the note and CANCEL 1 x Naan). Food 1,450 + 3 x 40 + 250 + 2 x 520 = 2,860; 10% off 286 -> 2,574; service 5% = 128.70; sales tax 16% of 2,702.70 = 432.43; 3,135.13 rounded to 3,135; cash 3,200 -> change 65. Closing adds DISCOUNT/SERVICE/TAX/ROUNDING/PAID rows whose Amounts with the food add to exactly 3,135; the table then starts order 2 with KOT 3. Open tables list shows time open (1h 30m) and food so far; day summary splits cash and card and lists dishes sold. Taking back more than was ordered, an unknown code (with a suggestion), closing a table with no order, short cash, and a hand-broken book row are all refused with the book left byte-for-byte unchanged. An .xlsx menu with a number code works. Sales tax % and service % are inputs (16% is only a labelled example; provinces set their own rates). Limits: slips are text to copy or print (no direct kitchen printer), no moving or splitting a table's bill, one PC at a time on a book file.",
+  "fixed": [
+   "Taking an item back on a table with no order first gave a confusing 'order has 0' message; it now says the table has no open order (test)"
+  ],
+  "drop": false
+ },
+ "windows/mail-merge-excel-plus-template": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Differs from Document Template Filler: it reads Word's own mail-merge fields (both <w:fldSimple> and begin/instrText/separate/end fields), so a template made with Mailings > Insert Merge Field works as it is, with Word's switches (\\# number pictures, \\@ date pictures, \\* Upper/Lower/Caps/FirstCap, \\b/\\f text only when not empty, MERGEREC), a row filter (City = Lahore, Fee Due > 0, Status != Paid) and one combined document with each letter in its own section, like Word's 'Edit individual documents'. Checked by hand: 15000 with \"Rs #,##0\" -> Rs 15,000; 7250.5 -> Rs 7,251 (half up) and with #,##0.00 -> 7,250.50; 05-01-2027 with \"d MMMM yyyy\" -> 5 January 2027, with dddd -> Tuesday; 03/04/2027 read day first; 'ali KHAN' \\* Caps -> Ali Khan. The filter Fee Due > 0 leaves out the 0 row; a line break inside an address cell becomes a Word line break. In the combined file bookmarks of copies 2+ are dropped and picture ids renumbered (duplicate ids make Word report damage), and Word's link to the old data source is removed from settings so the file opens without the SQL prompt; a python-docx template with a picture, table and header merged to 2 pages and opened in LibreOffice. Refused clearly: a field with no column, IF/NEXT/ASK fields, old .doc, fields in a header/footer or footnotes in one combined document (each row gets its own file instead), a filter on a missing column. Nothing is overwritten. Limits: IF/NEXT/SKIPIF rules are not done (finish those in Word), no PDF output and no e-mailing; not tested in Microsoft Word itself (here only LibreOffice and hand-built files).",
+  "fixed": [
+   "Fields in the combined document were not filled because a body piece has no namespace declaration; the prefix is now passed in (test)",
+   "A switch's argument such as \\* Caps was read as empty; placeholder names with spaces ({{Fee Due \\# ...}}) were cut at the first space (tests)"
+  ],
+  "drop": false
+ },
+ "windows/notes-to-text-exporter": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Reads what note apps can export: OneNote pages saved as Word .docx or Single File Web Page .mht (the MIME/quoted-printable part is decoded), .htm/.html (charset from the meta tag, else UTF-8, else cp1252), Evernote .enex (many notes per file, ENML to-dos as [x]/[ ], attachments marked, tags) and Google Keep .json from Takeout (checklists, labels, notes in the bin skipped unless ticked; the .html twin of each .json is not read twice). Checked: an MHT with 'Atta 10 kg =E2=80=93 Rs 1,850', a list, a ticked checkbox and a table gives 'Atta 10 kg – Rs 1,850', '- Daal', '[x] Paid bill', 'Milk<TAB>200'; two Evernote notes with the same title give 'Meeting Q4 plan.txt' and '... (2).txt'; a Keep note gets its edit time as the file date; subfolders are mirrored; a python-docx file with List Bullet paragraphs and a table, and LibreOffice's HTML of it, both come out as bullets and tab-separated rows. Output is UTF-8 with BOM and CRLF by default (Notepad-safe), or UTF-8 / Windows-1252 with LF; characters ANSI cannot hold are written as ? and counted. Never overwrites (new 'Notes as text (2)' folder, the earlier output folder is not read back as notes). Files it cannot read are listed with the reason; OneNote's own .one/.onepkg gets the exact File > Export steps. An .enex that declares its own XML entities is refused. Limits: OneNote's binary .one format and PDFs are not read, pictures become [picture]/[attachment] markers, and formatting (bold, colours) is dropped by design.",
+  "fixed": [
+   "Lists and tables written as <li><p>...</p></li> and <td><p>...</p></td> (LibreOffice/Word HTML) put each bullet's text on its own line; the text now follows the bullet and cell paragraphs stay on the row (test)",
+   "Word paragraphs bulleted through the List Bullet style (not direct numbering) lost their bullets; they now get '- '"
+  ],
+  "drop": false
+ }
+}

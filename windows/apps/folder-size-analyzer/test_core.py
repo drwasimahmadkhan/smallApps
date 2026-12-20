@@ -56,3 +56,20 @@ def test_empty_folder_and_bad_limit(tmp_path):
         app.compute({"folder": str(tmp_path), "sort": "Size", "limit": "0"})
     with pytest.raises(InputError, match="Choose a folder"):
         app.compute({"folder": "", "sort": "Size", "limit": "5"})
+
+
+def test_linked_folder_not_counted(tmp_path):
+    outside = tmp_path / "elsewhere"
+    outside.mkdir()
+    (outside / "big.bin").write_bytes(b"x" * 9000)
+    root = tmp_path / "root"
+    (root / "real").mkdir(parents=True)
+    (root / "real" / "f").write_bytes(b"x" * 1000)
+    try:
+        (root / "link").symlink_to(outside, target_is_directory=True)
+        (root / "real" / "inner-link").symlink_to(outside, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("this system does not allow symbolic links")
+    rows, skipped = core.analyze(root)
+    assert [(r[0], r[1], r[2]) for r in rows] == [("real", 1000, 1)]   # the 9000 bytes live elsewhere
+    assert core.is_link(root / "link") and not core.is_link(root / "real")

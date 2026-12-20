@@ -41,7 +41,13 @@ class LogicTest {
         assertEquals("Clash", o.rows[1][4]); assertEquals("Sir Imran", o.rows[1][3])
     }
 
-    @Test fun dayRanges() { assertEquals(listOf(0, 1, 2, 3, 4), days("Mon-Fri", 1)); assertEquals(listOf(5), days("saturday", 1)) }
+    @Test fun dayRanges() {
+        assertEquals(listOf(0, 1, 2, 3, 4), days("Mon-Fri", 1)); assertEquals(listOf(5), days("saturday", 1))
+        // En dashes as typed on phones, and a room note that has its own comma.
+        val p = parseTimetable("Sat–Sun, 10:00–11:30, Quran class, Masjid hall, upstairs")
+        assertEquals(listOf(5, 6), p.map { it.day }); assertEquals(600, p[0].start); assertEquals(690, p[0].end)
+        assertEquals("Masjid hall, upstairs", p[1].place)
+    }
 
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseTimetable("") }

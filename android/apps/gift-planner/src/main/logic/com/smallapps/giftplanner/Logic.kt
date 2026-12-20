@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Gift(val person: String, val idea: String, val price: Double, val bought: Boolean)
@@ -12,7 +13,7 @@ data class Gift(val person: String, val idea: String, val price: Double, val bou
 /** Lines like "Ammi, shawl, 4500, yes" (person, idea, price, bought yes/no). */
 fun parseGifts(text: String?): List<Gift> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3..4)
         if (p.size !in 3..4 || p[0].isEmpty()) fail("Line ${i + 1}: write person, idea, price, bought, like \"Ammi, shawl, 4500, yes\" (no commas inside the price).")
         val b = p.getOrNull(3)?.lowercase() ?: "no"
         if (b !in setOf("yes", "no", "y", "n", "")) fail("Line ${i + 1}: write yes or no for bought.")

@@ -1,0 +1,116 @@
+{
+ "windows/system-info-viewer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 16,577,440 KB usable with 4,144,360 KB free = 12,433,080 KB used = exactly 75%; 2 x 8 GiB = 16.0 GB (17.2 GB in 1000-units); C: 25 of 500 GiB = 5% free is warned at 10%; boot 10 Dec 08:00 to 17 Dec 10:30 = 7 days 2 h 30 min; /Date(1700000000000)/ = 14 Nov 2023 22:13:20 UTC; 2419 MHz = 2.42 GHz. Read only, one PowerShell CIM query. Limits: RAM slot count is what the BIOS reports (sometimes wrong); GPU memory is not shown because Win32_VideoController caps it at 4 GB; the parsing is tested on Linux with sample output, the PowerShell call itself only runs on Windows.",
+  "fixed": [
+   "older PowerShell /Date(...)/ values far out of range crashed the uptime (found by fuzzing)",
+   "a non-text OS architecture value crashed the Windows line",
+   "the 'not restarted' warning now says Shut down does not count when Fast Startup is on"
+  ],
+  "drop": false
+ },
+ "windows/installed-apps-lister": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 7-Zip listed in both the 64-bit and 32-bit Uninstall lists shows once with the date 2023-09-15 taken from the second copy; EstimatedSize 5632 KB = 5.5 MB and 1,048,576 KB = 1.0 GB; KB5034441 security update and SystemComponent=1 entries hidden unless asked; sort by date gives Zoom (2025-01-20), Acrobat (2024-11-02), 7-Zip; Store publisher 'CN=Microsoft Corporation, O=Microsoft Corporation, ...' reads as Microsoft Corporation; a formula-like program name is written to CSV with a leading apostrophe; a second save to the same name makes 'programs (2).csv' and the first file is untouched. Limits: sizes and dates are whatever each installer wrote (often blank); Store apps show their package name (no friendly display name); registry reading is only exercised on Windows.",
+  "fixed": [
+   "subkeys are now opened in the same 32/64-bit registry view as their parent key",
+   "test CSV files are read and closed so Windows CI can clean up"
+  ],
+  "drop": false
+ },
+ "windows/battery-health-report": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 48,450 / 57,000 mWh = 85% health, 15% wear, Good at an 80% mark; 6 h when new x 0.85 = about 5.1 h now; history 56,000/57,000 = 98% (Jan 2024) to 85% (Dec 2026); a seller's HTML report with German grouping 50.000 / 32.000 mWh = 64% = Worn (Weak when the mark is 90%); 58,710/57,000 = 103% with a note that above 100% is normal for a new battery; relative-capacity batteries show 70% without mWh. Reads a fresh powercfg /batteryreport /xml (in a temporary folder) or a saved .xml/.html report, which helps check a second-hand laptop. Limits: the HTML capacity-history table is not read (only the XML history); powercfg itself only runs on Windows.",
+  "fixed": [
+   "XML declarations naming another encoding no longer break parsing",
+   "saved reports in UTF-16 are decoded only when they carry a byte-order mark (no garbage decoding)",
+   "numbers are checked before powercfg runs"
+  ],
+  "drop": false
+ },
+ "windows/disk-health-check": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: a SATA disk whose Win32_DiskDrive status is 'Pred Fail', with OperationalStatus 5 (Predictive Failure) and 12 uncorrected read errors is 'Back up now' with each reason listed; an NVMe SSD at 41 C, 3% wear, 8,766 power-on hours (= 1.0 year) is Healthy; at 71 C and 85% wear with marks 70 C / 80% it is 'Keep an eye on it' and Healthy at 72 C / 90%; codes are read as numbers (HealthStatus 0 = Healthy, MediaType 4 = SSD, BusType 17 = NVMe) or names; a PC where Get-PhysicalDisk lists nothing still gets the SMART status. Honest limits, stated in the app: Windows exposes the overall SMART verdict and a few counters, not raw attributes like reallocated sectors; temperature, wear and errors need administrator rights; tested with sample output on Linux.",
+  "fixed": [
+   "OperationalStatus written as a single number instead of a list is handled"
+  ],
+  "drop": false
+ },
+ "windows/ip-address-info": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 192.168.1.105/24 -> mask 255.255.255.0, network 192.168.1.0/24, usable 192.168.1.1 - 192.168.1.254 (254); 172.16.5.4/20 -> 255.255.240.0, 172.16.0.1 - 172.16.15.254 (4094); /30, /31 (2, RFC 3021) and /32 (1); 169.254.x.x flagged as APIPA with what to do; 100.64/10 shown as carrier-grade NAT; main adapter picked by the lowest default-route metric. Public IP is looked up only when ticked and only at the address the user types (help suggests https://api.ipify.org); tested against a server on 127.0.0.1 started in the test (plain text, JSON, too-big page, non-IP reply, HTTP 500). Limits: cannot see the router's WAN address, so CGNAT is explained rather than detected.",
+  "fixed": [
+   "a one-item DNS server list written as a plain string crashed (found by fuzzing)",
+   "an unreadable IP address from Windows is skipped instead of crashing the subnet maths",
+   "an impossible prefix length no longer stops the whole report"
+  ],
+  "drop": false
+ },
+ "windows/wifi-password-viewer": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand with English and German netsh output: the password line is found without reading its translated label (the one line key=clear adds), so 'Schlüsselinhalt : sehrGeheim2024!' is read on German Windows; WPA2 with password 03001234567 is flagged as phone-number-like; Open/None as no password; WPA2-Enterprise as username sign-in (no shared password); WEP and WPA/TKIP flagged; 'Lahore@2024' (11 chars) flagged as short; a hidden key (not administrator) says to run as administrator. Passwords are masked unless 'Show passwords' is ticked and go into a file only when the user picks one (new file, never replacing). Limits: Wi-Fi names with characters outside the console code page may not be readable through netsh; Group Policy profiles may not be listed.",
+  "fixed": [
+   "capitalising advice lower-cased 'WPA2-AES' to 'wpa2-aes'",
+   "Open networks are recognised in any language (no WPA/WEP/802.1X and no key) instead of being told to run as administrator",
+   "enterprise (username) networks no longer claim a hidden password",
+   "the save folder is checked before netsh runs"
+  ],
+  "drop": false
+ },
+ "windows/wifi-analyzer": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: signal % to dBm uses Microsoft's linear scale (0% = -100, 100% = -50), so 88% = -56 dBm and 76% = -62 dBm; channel advice with other networks on ch1 60%, ch3 40%, ch11 30%: ch1 = 0.6 + 0.4 x 3/5 = 0.84, ch6 = 0.4 x 2/5 = 0.16, ch11 = 0.30 -> 6; with the user's own 88% network on ch6 counted it becomes 1.04 so 11 wins; 5 GHz picks 40 when 36 is taken; German netsh ('Kanal : 100', no Band line) gives 5 GHz from the channel. Handles hidden SSIDs and the Windows 11 location-permission message with steps. Limits: Windows rescans about once a minute and netsh cannot force a scan; 5 GHz advice counts the same 20 MHz channel only (wide channels overlap more); 6 GHz has no channel advice.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/process-monitor": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 4 logical CPUs sampled 2.0 s apart = 8 CPU-seconds; chrome 101.6 - 100.0 = 1.6 s = 20%, 0.8 s = 10%, Code 2.0 s = 25%, a process started during the sample 0.08 s = 1%, total 56%; 500 MiB of 16 GiB = 3.1% of RAM; grouping adds chrome to 30% and 800 MB. Ending a process: dry run is on by default; otherwise the app asks first, showing the process name and the exact taskkill command; Windows-critical processes (csrss, lsass, svchost...), PID 4 and the app itself are refused; Access denied explains administrator rights; a program that keeps running after a polite close is reported with the Force hint. tasklist CSV lookups tested with a German 'no tasks' message.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/driver-lister": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand against 17 Dec 2026: Realtek LAN 2023-08-15 = 1220 days = 3.3 years (OK); Intel HD 520 2016-10-28 (WMI date form) = 3702 days = 10.1 years (old); an unsigned Realtek Bluetooth driver 2019-03-01 = 7.8 years with Code 43 matched although the device ID case differs; a device with no driver shows Code 28; Code 45 (unplugged) and 22 (disabled) are shown but not counted as faults; Microsoft's 2006-06-21 placeholder date is never called old. Filters for problems, old, unsigned, search and hiding Microsoft drivers each checked. Limits: it reports, it does not update drivers; Win32_PnPSignedDriver can take tens of seconds.",
+  "fixed": [
+   "out-of-range /Date(...)/ values crashed (found by fuzzing)"
+  ],
+  "drop": false
+ },
+ "windows/event-log-viewer-errors": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: in the 7 days before 17 Dec 06:00 UTC, 7 of 9 sample events count (a warning and a 1 Dec event left out): 1 critical, 6 errors; Kernel-Power 41 + EventLog 6008 = 2 unexpected shutdowns (explained with load-shedding/UPS advice); 05:30:05 UTC shows as 10:30 Pakistan time and '29 min ago'; DistributedCOM 10016 groups to 2 with Microsoft's 'safe to ignore'; 7-decimal timestamps read; events with no message text are labelled. The PowerShell query is built only from fixed log names and checked numbers, never from typed text (search is applied afterwards). Limits: the Security log is not read (needs administrator); explanations cover common event IDs only, other events show Windows' own message.",
+  "fixed": [],
+  "drop": false
+ }
+}

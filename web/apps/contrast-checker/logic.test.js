@@ -30,6 +30,15 @@ test('suggestions can go either way; mid-grey backgrounds may have no AAA option
 test('invalid colours and sizes are refused', () => {
   assert.throws(() => rgb('red', 'Text colour'), /hex colour/);
   assert.throws(() => run('#12345', '#fff'), /Text colour must be/);
-  assert.throws(() => run('#000', '', 'normal'), /Background colour must be/);
+  assert.throws(() => run('#000', '', 'normal'), /Background colour is empty/);
   assert.throws(() => run('#000', '#fff', 'huge'), /normal or large/);
+  assert.throws(() => run('#000', '#fff', 'constructor'), /normal or large/);
+  assert.throws(() => run('#00000080', '#fff'), /hex colour/); // alpha is not supported
+});
+test('short and #-less hex are read the same; equal colours give 1:1 and a suggestion', () => {
+  assert.deepEqual(rgb('abc', 'a'), [0xaa, 0xbb, 0xcc]);
+  assert.deepEqual(rgb(' #FFF ', 'a'), [255, 255, 255]);
+  const same = run('#808080', '#808080');
+  assert.equal(same.items[0].value, '1.00 : 1');
+  assert.match(same.items[6].value, /^#[0-9a-f]{6}$/);
 });

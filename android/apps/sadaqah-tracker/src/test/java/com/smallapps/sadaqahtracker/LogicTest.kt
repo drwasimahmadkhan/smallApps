@@ -36,4 +36,11 @@ class LogicTest {
         assertThrows(InputError::class.java) { s.compute(d + ("month" to "12-2026")) }
         assertThrows(InputError::class.java) { monthlyTarget("150%", 1000.0) }
     }
+
+    @Test fun groupedAmountIsRead() {
+        // With split(",", limit = 3) "3,000" became 3 and the note "000, Masjid box".
+        val g = parseGifts("2026-12-04, 3,000, Masjid box, for Ali, Ahmed")[0]
+        assertEquals(3000.0, g.amount, 0.0); assertEquals("Masjid box, for Ali, Ahmed", g.to)
+        assertEquals(125000.0, parseGifts("2026-12-04, 1,25,000")[0].amount, 0.0)
+    }
 }

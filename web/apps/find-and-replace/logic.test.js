@@ -17,3 +17,14 @@ test('defaults: Customer and two order numbers replaced', () => {
   assert.deepEqual(r.items.map(i => i.value).slice(0, 2), ['3', '2']);
   assert.throws(() => spec.compute({ text: 'x', pairs: '  ' }), /at least one pair/);
 });
+test('re-audit: errors name the real line, counting blank lines', () => {
+  assert.throws(() => parsePairs('a => b\n\nnope'), /Line 3:/);
+});
+test('re-audit: $10 with only one group is group 1 then "0", as String.replace does', () => {
+  assert.equal(replaceAll('a7', [['a(\\d)', '<$10>']], { regex: true, matchCase: true }).text, 'a7'.replace(/a(\d)/g, '<$10>'));
+  assert.equal(replaceAll('a7', [['a(\\d)', '<$10>']], { regex: true, matchCase: true }).text, '<70>');
+});
+test('re-audit: empty text is refused with a friendly message', () => {
+  const { spec } = require('./logic.js');
+  assert.throws(() => spec.compute({ text: '', pairs: 'a => b' }), /Paste the text/);
+});

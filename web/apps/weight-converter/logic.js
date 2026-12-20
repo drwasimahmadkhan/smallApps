@@ -3,13 +3,14 @@
   else root.SmallApp = factory(root.SmallLib);
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
-  const meta = { slug: 'weight-converter', name: 'Weight Converter', tagline: 'Kilograms, pounds, tolas and more', features: ['Metric and imperial units', 'Tola, masha, ratti, seer and maund', 'All units at once'] };
+  const meta = { slug: 'weight-converter', name: 'Weight Converter', tagline: 'Kilograms, pounds, tolas and more', features: ['Metric and imperial units, including stone', 'Tola, masha, ratti and seer', 'Both maunds: the 40 kg market maund used for crop prices and the old 40-seer maund', 'Pounds and ounces, and tola-masha-ratti breakdowns', 'All units at once'] };
   const TOLA = 11.6638038;
   const UNITS = [
     { id: 'kg', label: 'Kilograms', factor: 1000 }, { id: 'g', label: 'Grams', factor: 1 }, { id: 'mg', label: 'Milligrams', factor: 0.001 },
     { id: 'lb', label: 'Pounds', factor: 453.59237 }, { id: 'oz', label: 'Ounces', factor: 28.349523125 }, { id: 't', label: 'Tonnes', factor: 1e6 },
     { id: 'tola', label: 'Tola', factor: TOLA }, { id: 'masha', label: 'Masha (1/12 tola)', factor: TOLA / 12 }, { id: 'ratti', label: 'Ratti (1/8 masha)', factor: TOLA / 96 },
-    { id: 'seer', label: 'Seer (80 tola)', factor: TOLA * 80 }, { id: 'maund', label: 'Maund (40 seer)', factor: TOLA * 3200 }, { id: 'ct', label: 'Carats', factor: 0.2 }];
+    { id: 'seer', label: 'Seer (80 tola)', factor: TOLA * 80 }, { id: 'maund40', label: 'Maund, market (40 kg)', factor: 40000 },
+    { id: 'maund', label: 'Maund, old (40 seer = 37.32 kg)', factor: TOLA * 3200 }, { id: 'ct', label: 'Carats', factor: 0.2 }, { id: 'st', label: 'Stone (14 lb)', factor: 453.59237 * 14 }];
   const OPTIONS = UNITS.map(u => ({ value: u.id, label: u.label }));
   /** Grams as pounds and ounces, ounces to one decimal. */
   function poundsOunces(g) {
@@ -64,7 +65,7 @@
       const c = convertAll(UNITS, x, v.from, v.to || 'lb');
       const g = c.rows.find(r => r.id === 'g').value;
       const extra = g < 1e12 ? [{ label: 'Pounds and ounces', value: poundsOunces(g) }, { label: 'Tola, masha, ratti', value: tolaMashaRatti(g) }] : [];
-      return result(c, v.from, extra, '1 tola = 11.6638 g (the standard used for gold in Pakistan and India); 1 lb = 453.59237 g exactly.');
+      return result(c, v.from, extra, '1 tola = 11.6638 g (the standard used for gold in Pakistan and India); 1 lb = 453.59237 g exactly. Wheat and other crop prices in Pakistan are quoted per 40 kg maund; the old maund of 40 seer is 37.32 kg.');
     }
   };
   return { meta, spec, UNITS, show, poundsOunces, tolaMashaRatti };

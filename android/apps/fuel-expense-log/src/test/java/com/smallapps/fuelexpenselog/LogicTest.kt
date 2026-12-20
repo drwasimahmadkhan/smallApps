@@ -41,4 +41,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseFills("2026-01-01, 100, 10") }
         assertThrows(InputError::class.java) { parseFills("2026-01-01, 100, 0\n2026-01-02, 200, 5") }
     }
+
+    @Test fun groupedOdometerIsRead() {
+        val f = parseFills("2026-11-01, 45,200, 30\n2026-11-15, 45,650, 32, 265")
+        assertEquals(45200.0, f[0].odo, 0.0); assertEquals(45650.0, f[1].odo, 0.0); assertEquals(265.0, f[1].price!!, 0.0)
+    }
 }

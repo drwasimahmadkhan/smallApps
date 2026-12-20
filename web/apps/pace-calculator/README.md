@@ -11,6 +11,7 @@ Running pace, time and distance.
 - Find pace, finish time or distance from the other two
 - Per km and per mile
 - Race predictions for 5K to marathon
+- Speed in km/h and mph
 
 ## Run
 

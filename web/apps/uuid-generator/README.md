@@ -9,9 +9,10 @@ Generate v4 UUIDs in bulk.
 ## Features
 
 - Cryptographically random v4 UUIDs
-- Time-ordered v7 UUIDs for database keys
+- Time-ordered v7 UUIDs for database keys (all share the real time, with a counter so they sort in order)
 - Up to 1000 at once
 - Upper case or no hyphens options
+- Check a UUID: its version, variant and, for v1 and v7, the time inside it
 
 ## Run
 

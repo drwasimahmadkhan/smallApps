@@ -9,7 +9,7 @@ Joules, calories, kWh and BTU.
 ## Features
 
 - Electricity units (kWh) and food calories
-- BTU for air conditioners
+- BTU, and MMBtu for gas prices
 - All units at once
 
 ## Run

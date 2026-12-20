@@ -14,11 +14,13 @@
     return new TextDecoder().decode(bytes);
   }
   function decode(token) {
-    const parts = String(token).trim().split('.');
+    const parts = String(token).trim().replace(/^bearer\s+/i, '').replace(/\s+/g, '').split('.');
+    if (parts.length === 5) L.fail('This looks like an encrypted token (JWE, five parts). Its payload cannot be read without the key.');
     if (parts.length !== 3) L.fail('A JWT has three parts separated by dots.');
     let header, payload;
     try { header = JSON.parse(b64urlDecode(parts[0])); payload = JSON.parse(b64urlDecode(parts[1])); }
     catch (e) { L.fail('The header or payload is not valid Base64url JSON.'); }
+    if (!header || typeof header !== 'object' || Array.isArray(header)) L.fail('The header is not a JSON object, so this is not a JWT.');
     return { header, payload, signature: parts[2] };
   }
   /** "2 days 3 h", "5 min" etc. for a span in seconds. */
@@ -50,7 +52,7 @@
   const SAMPLE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
   const spec = {
     inputs: [
-      { id: 'token', label: 'JWT', type: 'textarea', rows: 5, value: SAMPLE, secret: true, persist: false },
+      { id: 'token', label: 'JWT', type: 'textarea', rows: 5, value: SAMPLE, noSave: true },
       { id: 'at', label: 'Check validity at (UTC, empty = now)', type: 'datetime-local', value: '' },
       { id: 'leeway', label: 'Allowed clock skew (seconds)', type: 'number', value: '0' }
     ],
@@ -62,6 +64,8 @@
       if (String(v.at || '').trim()) {
         const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(String(v.at).trim());
         if (!m) L.fail('Enter the check time as YYYY-MM-DDTHH:MM.');
+        L.parseDate(`${m[1]}-${m[2]}-${m[3]}`, 'The check date', { minYear: 1970, maxYear: 9999 });
+        if (+m[4] > 23 || +m[5] > 59 || +(m[6] || 0) > 59) L.fail('The check time is not a real time of day.');
         now = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) / 1000;
       }
       const leeway = String(v.leeway === undefined ? '' : v.leeway).trim() === '' ? 0 : L.num(v.leeway, 'Clock skew', { min: 0, max: 86400 });

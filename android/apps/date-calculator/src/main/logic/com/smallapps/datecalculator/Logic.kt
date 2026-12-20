@@ -24,6 +24,8 @@ fun span(a0: LocalDate, b0: LocalDate, includeEnd: Boolean): Span {
     return Span(days, weekdays, p.years, p.months, p.days)
 }
 
+private fun plural(n: Long, word: String) = if (n == 1L) "1 $word" else "${Num.fmtSmart(n.toDouble())} ${word}s"
+
 fun buildSpec() = AppSpec(
     title = "Date Calculator",
     tagline = "Days between dates",
@@ -34,16 +36,18 @@ fun buildSpec() = AppSpec(
         Field("add", "Or: add days to the start date", default = "0"),
     ),
 ) { v ->
-    val a = Dates.parse(v["a"], "Start date")
-    val s = span(a, Dates.parse(v["b"], "End date"), v["inc"] == "true")
+    val a = Dates.parse(v["a"], "the start date")
+    val b = Dates.parse(v["b"], "the end date")
+    val s = span(a, b, v["inc"] == "true")
     val items = mutableListOf(
         "Days between" to Num.fmtSmart(s.days.toDouble()),
         "Years, months, days" to "${s.years} y, ${s.months} m, ${s.restDays} d",
         "Weekdays (Mon–Fri)" to Num.fmtSmart(s.weekdays.toDouble()),
-        "Weeks" to "${s.days / 7} weeks ${s.days % 7} days",
+        "Weeks" to "${plural(s.days / 7, "week")} ${plural(s.days % 7, "day")}",
     )
     items += "Weekend days" to Num.fmtSmart((s.days - s.weekdays).toDouble())
-    val add = Num.parseInt(v["add"]?.ifBlank { "0" }, "Days to add", min = -100000, max = 100000)
-    if (add != 0) items += "Start date ${if (add > 0) "+" else "−"} ${Math.abs(add)} days" to Dates.long(a.plusDays(add.toLong()))
-    Output(items = items)
+    val add = Num.parseInt(v["add"]?.ifBlank { "0" }, "the days to add", min = -100000, max = 100000)
+    if (add != 0) items += "Start date ${if (add > 0) "+" else "−"} ${plural(Math.abs(add).toLong(), "day")}" to Dates.long(a.plusDays(add.toLong()))
+    Output(items = items, note = (if (b.isBefore(a)) "The end date is before the start date, so the days are counted from ${b} to ${a}. " else "") +
+        "Weekdays count Monday to Friday and ignore public holidays.")
 }

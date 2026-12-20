@@ -1,0 +1,172 @@
+{
+ "windows/file-timestamp-editor": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: shift '-1d 3h' = -(86,400 + 10,800) = -97,200 s, so a file at 2020-03-01 12:00 moves to 2020-02-29 09:00; '-1:30' = -5,400 s; '+1 week, 2 days' = 777,600 s; '06/05/2024 2:30 pm' is read day-first as 6 May 2024 14:30; -15,000 days lands in 1979 and is refused per file (outside 1980-2099). Preview is the default and changes nothing; Apply asks first. Limits: the created date can only be changed on Windows (refused elsewhere with a clear message); dates are local time.",
+  "fixed": [
+   "The folder walk now uses files.walk_files (junction-safe) and reports links/junctions not followed and folders that could not be read (before, unreadable folders were skipped silently)",
+   "A link picked by hand is skipped instead of changing its target's dates",
+   "Folder scans stop as soon as they pass 20,000 matching files instead of walking everything first",
+   "Long paths get the \\\\?\\ prefix for the modified-date change too, and a partly applied file (modified changed, created failed) says so",
+   "Added a test that symlinked folders/files are never followed and their targets keep their dates"
+  ],
+  "drop": false
+ },
+ "windows/file-attribute-manager": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with the USB shortcut-virus case: docs (H S A) -> clear Hidden and System -> A only (-HSA -> ---A), photos (H S) -> ----, a.txt (R A) untouched; 7 items match, 3 change; files are changed before folders. SetFileAttributesW value checked bit by bit: directory|hidden|reparse (0x412) -> 0x2; directory only -> NORMAL 0x80; read-only|archive|compressed -> 0x21; hidden + OneDrive pinned -> 0x80002. Preview by default, refuses Windows/Program Files/system drive root. Limits: off Windows only read-only can be changed (other flags are reported as failed per item).",
+  "fixed": [
+   "OneDrive pinned/unpinned marks are now passed back when flags change, so clearing Hidden no longer unpins a cloud file",
+   "Link detection uses the shared is_link_stat (also catches the Windows symlink reparse tag)",
+   "Added a test of the exact SetFileAttributesW value (settable bits only)"
+  ],
+  "drop": false
+ },
+ "windows/batch-file-copier": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: *.pdf; *.DOCX with ~$* excluded picks a.pdf 100 B, b.docx 200 B, sub/d.pdf 300 B, sub/deeper/a.pdf 400 B = 1,000 B; a flat copy makes a.pdf and a (2).pdf; 'Replace if newer' replaces a source saved an hour later but not one 1 s newer (2 s FAT slack). Preview is the default; copies keep modified dates; the target inside the source is not searched.",
+  "fixed": [
+   "A plain copy now finishes with move_no_replace, so a file that appears in the target during the copy is never overwritten (before, os.replace would overwrite it)",
+   "A read-only source no longer leaves a stray '.copying' file on Windows and its copy stays read-only",
+   "Folder walk uses files.walk_files; links/junctions not followed and unreadable folders/files are now counted in the note",
+   "Long paths (250+ characters) get the \\\\?\\ prefix; access-denied failures explain the likely cause",
+   "Tests added: file appearing meanwhile is kept, read-only source copies cleanly, link count reported"
+  ],
+  "drop": false
+ },
+ "windows/folder-sync-mirror": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: a.txt 3 B + sub/e.txt 5 B new, b.txt 2->4 B and d.txt saved an hour later changed, so 'To copy' = 3+5+4+4 = 16 B; c.txt same; old.txt and gone/f.txt only in the backup go to '_removed by mirror/2026-12-16 103000'. An empty source refuses to empty the backup, a drive root is refused when removing, an unreadable source folder never empties its backup copy. Limits: one-way only; a FAT drive that shifts times by exactly an hour after a DST change would recopy files (Pakistan has no DST now).",
+  "fixed": [
+   "A junction or symlink in the BACKUP at a source path was written through (files landed outside the backup) and a file symlink was replaced; both are now conflicts left alone",
+   "Names that differ only in case (case-sensitive folders) collapsed into one and a file was silently never copied; they are now listed as conflicts and neither is copied or removed",
+   "New files finish with move_no_replace (never replace a file that appeared meanwhile); read-only sources no longer leave '.mirror-part' files",
+   "Long paths get the \\\\?\\ prefix; links found are counted in the note; a top-level '_removed by mirror' folder in the source is not mirrored into the backup's own bin",
+   "Tests added for the backup junction case and the case-only names"
+  ],
+  "drop": false
+ },
+ "windows/bulk-file-renamer": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: template '{n:2}' from 7 gives 07.txt, 08.txt; swap 1.txt <-> 2.txt works through temporary names; 'photo.JPG' -> lower is a case-only rename; reserved names (CON, NUL), forbidden characters and duplicate new names are flagged before anything is renamed; a failure part-way puts every file back. Preview is the default; undo log saved.",
+  "fixed": [
+   "A user's own file named rename-log.csv is no longer overwritten by the undo log (refused with a message unless it is this app's log)",
+   "Undo now reports the files in the log that are no longer in the folder instead of skipping them silently",
+   "The counter start is capped at 1,000,000,000",
+   "Test added for both"
+  ],
+  "drop": false
+ },
+ "windows/bulk-document-renamer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 'Annual Budget 2025: Draft' -> 'Annual Budget 2025 - Draft.docx' (':' not allowed); Heading 1 beats the first line; PDF title 'Microsoft Word - rent agreement.docx' -> 'rent agreement.pdf'; an Urdu text file 'بجلی کا بل' keeps its name even when the 64 KB sample cuts a letter; same titles get ' (2)'; swaps work; undo restores. Preview by default. Limits: scanned PDFs have no text and are skipped; .doc is not read.",
+  "fixed": [
+   "A text file with bytes Windows-1252 lacks (0x81, 0x8D...) crashed the whole run (UnboundLocalError); decoding now never fails",
+   "A UTF-8 file whose 64 KB sample cut a multi-byte letter (common with Urdu) fell back to Windows-1252 and produced garbage names; an incremental decoder now keeps the text",
+   "A title containing '{date}' or '{name}' had it replaced; tokens are now filled in one pass",
+   "Names over 255 characters are skipped with a reason; a user's own document-rename-log.csv is never overwritten; undo reports missing files; a failed log save gives a friendly message",
+   "Folder walk uses files.walk_files and reports links and unreadable folders; leftover '.~renaming~' files are not renamed"
+  ],
+  "drop": false
+ },
+ "windows/find-and-replace-in-documents": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 'ABC Traders' -> 'XYZ & Sons' matches across Word runs ('Cli'+'ent'), 'abc traders' too (case off), not 'ABCD Traders' (whole words); 'Rs.' matches in 'Rs. 500' and 'Rs.500' but not 'MRs.'; A=>B with B=>C does not chain. Preview by default; copies go to a new folder; in place keeps a .bak. Limits: tracked deletions, comments, charts and embedded objects are not changed; .doc must be saved as .docx first.",
+  "fixed": [
+   "Replacing in place on a read-only file left a useless .bak and then failed; it is now skipped with a clear reason and no backup is made, and a failed write removes the backup it just made",
+   "The temporary '.part' file had a fixed name, so a user's own 'x.docx.part' was overwritten and deleted; it now gets a unique name",
+   "Saved copies never replace a file that appeared meanwhile (move_no_replace)",
+   "A UTF-16 document part is written back as UTF-16 (before UTF-8 with a UTF-16 declaration would corrupt it)",
+   "Folder walk uses files.walk_files; links and unreadable folders are reported; scan capped at 5,000 files while walking"
+  ],
+  "drop": false
+ },
+ "windows/build-artifact-cleaner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: net/bin 1,000 + net/obj 10 + __pycache__ 100 + build 8 + egg-info 2 + rust/target 50 = 1,170 B = 1.1 KB; docs/build without a project file and web/dist holding its own package.json are left alone; a dist next to pyproject.toml holding a read-only .whl (40 B + 60 B = 100 B, 2 files) is deleted; a junction inside a deleted folder is removed as a link only. Listing is the default; delete asks first. Limit: deletion is permanent (not the Recycle Bin), as the confirm says.",
+  "fixed": [
+   "Link detection now uses the shared is_link_stat (also the Windows symlink reparse tag) and looks again when the cached data lacks the tag",
+   "Test added for read-only files inside an artifact and for the link tags"
+  ],
+  "drop": false
+ },
+ "windows/node-modules-cleaner": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: a project whose newest own file is exactly 30 days old is 'unused for 30 days' and is listed with days=30 but not days=31; npm's own dates inside node_modules do not count; a node_modules without package.json (global npm folder) is only listed; a read-only esbuild.exe (2,048 B = 2.0 KB) is deleted. Listing is the default; delete asks first. Limit: deletion is permanent; npm install brings it back.",
+  "fixed": [
+   "Link detection now uses the shared is_link_stat and looks again when the cached data lacks the reparse tag",
+   "Test added for the 30-day boundary, read-only files and link tags (fifth test)"
+  ],
+  "drop": false
+ },
+ "windows/batch-image-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 16-bit gray 0, 32896, 65535, 16448 -> 8-bit 0, 128, 255, 64 (v*255/65535); a big-endian 16-bit TIFF stays 16-bit in PNG; an EXIF orientation 6 photo comes out upright 40x60 with orientation 1; with 'Keep camera details' off the GPS block is gone from JPG/PNG/WebP/TIFF output. Never overwrites (name (2)), originals untouched.",
+  "fixed": [
+   "Uses the shared junction-safe images.collect with the output folder and earlier 'converted ...' folders skipped, and reports unreadable folders",
+   "Uses the shared 16/32-bit scaling (rounds instead of truncating, handles negative 32-bit data)",
+   "'Total size before -> after' counted the sizes of images that failed to convert; it now counts only converted ones",
+   "Test added: chosen output folder inside the source is not re-read, sizes, GPS removal"
+  ],
+  "drop": false
+ },
+ "windows/exif-cleaner": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: a JPG with GPS and camera model in 'Remove everything' keeps only orientation 6 and identical pixel data; 'Remove location only' drops the GPS block, keeps the camera model 'TestCam', drops XMP/IPTC; MPF extra pictures after the main image are cut. Output goes to a new folder; originals untouched. Limits: non-JPG formats are re-saved (WebP re-compressed at quality 95); HEIC is not read.",
+  "fixed": [
+   "A photo that could not be read (locked by another program) crashed the whole batch with a raw error; it is now skipped with a reason and the others are cleaned",
+   "The JPG temporary '.part' had a fixed name and the result used replace, so a user's own file could be overwritten; unique temp name and move_no_replace now, with friendly write-error messages",
+   "Uses the shared junction-safe images.collect and reports unreadable folders and skipped files",
+   "Test added for both"
+  ],
+  "drop": false
+ },
+ "windows/file-organizer-by-date": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: a.txt dated 2022-05-01 and sub/a.txt dated 2022-05-02 go to 2022-05 as a.txt and a (2).txt; running again moves nothing; a photo's DateTimeOriginal beats the modified date; a copy re-run adds no duplicates (content compared). Preview by default; links not followed. Limits: HEIC dates come from the modified date (Pillow cannot read HEIC).",
+  "fixed": [
+   "Moving to another drive whose original could not be deleted (open or read-only) left the file in two places while reporting failure; the copy is now removed again",
+   "A move re-checks that the target is still free just before renaming (no silent overwrite on Linux)",
+   "A destination folder inside the source is no longer searched again when subfolders are included",
+   "Office lock files (~$...) are never moved",
+   "Folder walk uses the shared files.walk_files",
+   "Test added for the cross-drive failure, the inner destination and lock files"
+  ],
+  "drop": false
+ }
+}

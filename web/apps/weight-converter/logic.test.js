@@ -26,3 +26,13 @@ test('rejects negative, text, overflow and unknown units', () => {
   assert.throws(() => run('1e306', 't', 'mg'), /too large/);
   assert.throws(() => run('1', 'kg', 'stone'), /convert to/);
 });
+test('re-audit: the 40 kg market maund (crop prices) differs from the old 40-seer maund (40 × 80 × 11.6638038 g = 37.324 kg); 1 stone = 14 lb', () => {
+  assert.equal(run('1', 'maund40', 'kg').items[0].value, '40');
+  assert.equal(run('1', 'maund', 'kg').items[0].value, '37.324172'); // 3200 tola
+  assert.equal(run('1000', 'kg', 'maund40').items[0].value, '25');
+  assert.equal(run('1', 'st', 'lb').items[0].value, '14');
+  assert.equal(run('1', 'st', 'kg').items[0].value, '6.3502932'); // 14 × 0.45359237
+  assert.equal(run('0', 'kg', 'lb').items[1].value, '0 lb 0 oz');
+  assert.equal(poundsOunces(28.349523125 * 15.97), '1 lb 0 oz'); // 15.97 oz rounds to 16.0 and carries into a pound
+  assert.throws(() => run('1', 'pao', 'kg'), /convert from/);
+});

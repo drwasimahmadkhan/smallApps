@@ -1,13 +1,14 @@
 """Batch Image Converter — convert images between JPG, PNG and WebP."""
 import core
-from smallapps_win.images import FILETYPES, FORMATS, collect, output_dir, run_batch
+from smallapps_win.images import FILETYPES, FORMATS, output_dir, run_batch
 from smallapps_win.spec import Input, Result, fail, number
 
 
 def compute(v: dict) -> Result:
     if v["format"] not in FORMATS:
         fail(f"Choose a format to convert to: {', '.join(FORMATS)}.")
-    paths = collect(v["files"], v["folder"], bool(v["recursive"]))
+    stats = core.WalkStats()
+    paths = core.collect_images(v["files"], v["folder"], bool(v["recursive"]), v["out"], core.OUT_NAMES, stats)
     q = int(number(v["quality"], "JPG/WebP quality", integer=True, minimum=10, maximum=100))
     suffix = FORMATS[v["format"]]
     out = output_dir(v["out"], paths[0], f"converted {v['format']}")
@@ -17,13 +18,22 @@ def compute(v: dict) -> Result:
         return img, suffix, q, exif
 
     rows, ok = run_batch(paths, out, work)
-    before = sum(p.stat().st_size for p in paths if p.exists())
-    after = sum((out / r[1]).stat().st_size for r in rows if not r[1].startswith("Skipped") and (out / r[1]).exists())
+    done = [(p, r) for p, r in zip(paths, rows) if not r[1].startswith("Skipped")]  # rows follow `paths`
+    before = sum(p.stat().st_size for p, _ in done if p.exists())
+    after = sum((out / r[1]).stat().st_size for _, r in done if (out / r[1]).exists())
     notes = []
     if v["format"] in ("JPG", "BMP"):
         notes.append("Transparent areas become white in JPG and BMP.")
     if any(p.suffix.lower() == ".gif" for p in paths):
         notes.append("Animated GIFs keep their first frame only.")
+    if stats.links or stats.skipped:
+        notes.append(f"{stats.links + stats.skipped} subfolder(s) or link(s) were not searched: links/junctions, "
+                     "the output folder, or 'converted …' folders from earlier runs.")
+    if stats.unreadable:
+        notes.append(f"{stats.unreadable} folder(s) could not be read and were left out.")
+    if ok < len(paths):
+        notes.append(f"{len(paths) - ok} image(s) could not be converted (see the table); the sizes count only "
+                     "the converted ones.")
     return Result(items=[("Images converted", f"{ok} of {len(paths)}"), ("Folder", str(out)),
                          ("Total size before → after", f"{_size(before)} → {_size(after)}")],
                   columns=["Image", "Saved as", "Size", "File size"], rows=rows, note=" ".join(notes))

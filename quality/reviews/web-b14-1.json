@@ -1,0 +1,202 @@
+{
+ "web/pomodoro-timer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 4 × 25 min focus + 3 × 5 min breaks = 115 min = 1:55:00; 8 sessions add one 15 min long break after the 4th, 200 + 30 + 15 = 245 min = 4:05:00, long break starting at +1:55:00; from 09:00 the 4th focus starts at 10:30 and the plan ends 10:55; live clock at 1,500 s is the first short break with 25:00 focused. Log of 6, 8, 4 (15-17 Dec) and 6 (10 Dec) on 17 Dec: 18 in the last 7 days, average 6, best day 8 on 16 Dec, streak 3. Limits: the page beeps only while open (browsers cannot ring a closed tab); reloading stops the timer; the daily log is typed by you, the timer does not write it.",
+  "fixed": [
+   "No cap on the plan: 24 sessions of 3 hours made a 118-hour plan; plans over 16 hours are now refused with a clear message (test added)"
+  ],
+  "drop": false
+ },
+ "web/kanban-board": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on 17 Dec 2026: the example board has one card in each of the 4 columns, 1 of 3 allowed in Doing, 2 still to start, 1 of 4 done (25%); moving the invoice to Doing on 21 Dec shows it first (high priority) and OVERDUE, while the done bill due 15 Dec is not counted overdue; 4 cards in Doing with a limit of 3 warns 'over the limit by 1'. Honest limit: the framework has no drag and drop, so a card moves by picking its column in the list (said in the features and the note); it is stored in this browser only. Limit: four fixed columns.",
+  "fixed": [
+   "The Markdown copy/download held only the cards matching the search, so a filtered export silently lost cards; it now always holds the whole board (test added)"
+  ],
+  "drop": false
+ },
+ "web/daily-planner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: the example 06:00-22:00 day has 60 + 240 + 60 + 180 + 90 = 630 min = 10 h 30 min planned, 5 h 30 min free, gaps of 2 h (07-09), 2 h 30 min (17:00-19:30) and 1 h, so the longest is 17:00-19:30; work 7 h. Adding a 12:30-13:30 call names both clashes and the planned time stays 10 h 30 min (overlap counted once). At 10:15 'right now' is office work until 13:00; at 07:30 free until 09:00. Limits: it does not notify you (the page cannot ring when closed); one day per plan; a block past midnight must be split. Browsers' time pickers cannot show 24:00, so a day ending at midnight is typed as 23:59 in the picker (24:00 is accepted where typed).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/stopwatch-with-laps": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with a test clock: start at 1.000 s, lap at 63.450 s = 1:02.45, lap at 125.000 s = 2:04.00 total, lap 2 = 124.00 - 62.45 = 1:01.55 (fastest), average 1:02.00; pausing at 130 s holds 2:09.00 while paused; a lap press when paused is ignored; reset while running restarts from zero. Laps are stamped at the click (captured before the page's redraw delay) from the steady performance clock. Limits: the framework has only checkboxes, so Lap and Reset are toggles (each tick or untick counts once), not buttons; reloading clears the stopwatch. The page's own Reset button only unticks Running (pausing), it does not clear laps; the app's own 'Reset to zero' toggle does that.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/world-clock": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand at 10:00:05 UTC on Thu 17 Dec 2026: Karachi (UTC+5) 15:00:05, Dubai 14:00:05 (1 h behind), Riyadh 13:00 (2 h), London 10:00 (5 h), New York 05:00 (10 h, Night); on 1 Jul 2026 daylight saving makes London 4 h and New York 9 h behind. Kathmandu is 45 min ahead (3:45 pm), Tehran 1 h 30 min behind, Auckland (NZDT, UTC+13) 8 h ahead and at 12:00 UTC already Fri 18 Dec (tomorrow); Adelaide in December is UTC+10:30. Limits: as right as the device's clock and the browser's time-zone data; about 40 places in the list, not every city.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/notes-pad": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand on the example pad: 3 notes, words 8 + 10 + 9 = 27, 182 characters counted line by line; search 'the' finds 2 notes (the plumber, The Reluctant), 'the atta' none (every word must match); title order gives notes 3, 2, 1; opening note 2 puts only that note in the copy box; dashed lines of any length split notes and Urdu titles work. Limits: saved unencrypted in this browser (the note says anyone with this browser can read it); restoring a backup means pasting the file back; one pad, no folders.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/bookmark-organizer": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: the 4 example links have tags pakistan (2), dev, news, shopping, tax (1 each); 'daraz.pk' becomes https://daraz.pk/; tag filter 'Pakistan' shows 2 of 4; site sort gives daraz.pk, dawn.com, developer.mozilla.org, iris.fbr.gov.pk; http://dawn.com#top is flagged as repeating https://www.dawn.com/. The export opens with the Netscape bookmark header browsers import, escapes & and < and puts each link in the folder of its first tag. Limits: the page cannot show clickable links (the runtime prints text only), so you copy a link or import the file; javascript: and other schemes are refused.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/weekly-review-template": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: Thu 17 Dec 2026 falls in Mon 14 to Sun 20 Dec, ISO week 51 (350 days after Mon 29 Dec 2025, which starts ISO week 1 of 2026); 3 Jan 2021 is week 53 of 2020 and 30 Dec 2024 is week 1 of 2025, as in ISO calendars. Ratings 7, 5, 8, 6 average 26 / 4 = 6.5 with Health lowest; the Markdown has each question as a heading, bullets cleaned of '-', '2.' and '*', and next week's priorities numbered. Limits: one review at a time (keep history by downloading each week); fixed question set.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/simple-calendar": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 1 Dec 2026 is a Tuesday (1 Jan 2026 is a Thursday, 334 days earlier), so a Monday-first grid starts with one blank and has 5 rows ending 28-31; Sunday-first starts with two blanks; February 2026 starts on Sunday and fills exactly 4 Sunday-first weeks; February 2028 has 29 days and starts on Tuesday. Two notes on 25 Dec show as '25 ••', today as [17], and the next note from 17 Dec is 8 days away. Limits: dots only in the grid (the note text is in the list below it), no reminders, no holiday list (Islamic holidays depend on the moon, so none are guessed).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/daily-journal": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: three entries (15-17 Dec 2026) of 6, 6 and 4 words = 16 words, about 5 a day; streak 3, still 3 on the 18th before writing, 0 on the 19th; dates 1, 2, 5 Dec give a longest run of 2; a date written twice is joined and listed; searching 'chai' finds 1 of 3. Limits: plain text with date lines (no rich text); stored unencrypted in the browser, which the note says plainly; future-dated entries are refused.",
+  "fixed": [
+   "A body line beginning with a short date such as '2024-5-10 was our wedding day' was refused as a badly written date heading; only a line holding nothing but a malformed date is refused now (test added)"
+  ],
+  "drop": false
+ },
+ "web/gratitude-journal": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand on 17 Dec 2026: today has 2 of 3, 16 and 17 Dec make a streak of 2 (still 2 on the 18th, 0 on the 19th), 8 good things on 3 days with 2 full days, and 10 Dec is shown as 'a week ago today'; 'chai' and 'walk' each come up on 2 days. Limits: words that come up most are simple word counts (a small stop-word list, English); one row per day must be added by you.",
+  "fixed": [
+   "The default row for today (date filled, nothing written yet) was refused as an error, so the app opened with an error; an unwritten day is now simply skipped (test added)"
+  ],
+  "drop": false
+ },
+ "web/typing-speed-test": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with 'the cat sat on the mat' (6 words, 22 characters): typed perfectly in 6 s is 22 / 5 / 0.1 min = 44 WPM at 100%; with 'sta' for 'sat' the speed is (22 - 4) / 5 / 0.1 = 36 WPM, raw 44 WPM, accuracy 15 of 17 letters = 88.2%, and only word 3 is listed; live clock from the first key at 1 s, 'the cat s' at 4 s is 8 / 5 / 0.05 = 32 WPM with the half-typed word not judged; finishing at 7 s freezes the time at 0:06. The Roman Urdu passage is 36 words, 186 characters, counted by hand. Limits: the passage is shown in the result panel beside the box rather than highlighted letter by letter (the runtime prints plain text); timing is to the browser's event, so pasting the passage is possible and not prevented.",
+  "fixed": [
+   "The space after the last finished word was not counted while the next word was still being typed, so the live speed read low (8 characters became 7 for 'the cat s'); fixed and tested"
+  ],
+  "drop": false
+ },
+ "web/emoji-picker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked against Unicode's CLDR short names and code charts: thumbs up is U+1F44D and with a medium tone U+1F44D U+1F3FD; victory hand U+270C U+FE0F becomes U+270C U+1F3FF (the selector replaced); health worker with a light tone is U+1F9D1 U+1F3FB U+200D U+2695 U+FE0F, the fully-qualified sequence; red heart is U+2764 U+FE0F and takes no tone. 'chai' finds hot beverage and teacup without handle, 'flag pak' finds only Pakistan's flag, no emoji is listed twice. Limits: a hand-picked list of about 390 everyday emoji, not all 3,700; one result at a time or all go in the copy box (the runtime has one Copy button).",
+  "fixed": [
+   "Skin tones stripped every variation selector, so toned professions such as health worker lost their final U+FE0F and were not the fully-qualified sequence; only the selector right after the first character is replaced now (test added)",
+   "The features said about 230 emoji while the list holds 393; corrected to about 390"
+  ],
+  "drop": false
+ },
+ "web/snippet-manager": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand on the example library: 3 snippets (bash, js, python) with 1, 1 and 4 lines and tags #csv #files #format #git #money; '#git' finds 1, '#gi' none (tags match exactly), 'reader print' finds the Python one; opening snippet 3 copies its four lines with the 4- and 8-space indents intact. VS Code export: 'echo $HOME' becomes body 'echo \\$HOME' and '${PWD}' becomes '\\${PWD}', which VS Code reads as literal text; a second 'Home dir' becomes 'Home dir (2)'. 'C# basics' keeps its # (only a # after a space is a tag). Limits: one plain-text library (no syntax colouring); stored unencrypted, so the note warns against keeping keys there.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/password-free-quick-links": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: the example makes a page with 4 links in 3 groups in the order typed (Daily, Bills and tax, Work), each link normalised (https://www.dawn.com/), no <script> anywhere and a Content-Security-Policy that forbids scripts; new-tab links carry rel=\"noopener noreferrer\"; a name '<b>Me & \"you\"</b>' is written as &lt;b&gt;Me &amp; &quot;you&quot;&lt;/b&gt;; example.com and http://www.example.com/ are flagged as the same link; javascript: and ftp: links are refused. Honest scope: 'password-free' means no account is needed; the page holds links only and does not store or fill passwords. The runtime cannot show clickable links, so the result is the page file to download and open (set it as the home page).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/savings-goal-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited by hand: 450,000 short over 24 months at 0% is 18,750 a month; at 6% (0.5% a month) 50,000 grows to 50,000 × 1.005^24 = 56,357.99, the gap 443,642.01 ÷ ((1.005^24 − 1) / 0.005 = 25.4320) = 17,444.27 a month, 418,662.59 deposited and 31,337.41 return; 600,000 already saved at 6% reaches 676,295.87 with nothing to deposit. Deposits are at the end of each whole month before the target date. Limit: assumes a steady return.",
+  "fixed": [
+   "A part month was rounded up, so 15 Jan to 16 Jul gave 7 deposits with the 7th (15 Aug) after the target date, understating the monthly amount; only whole months count now (tests changed by hand)",
+   "When savings already exceeded the goal the plan's balance was capped at the goal, showing 500,000 instead of the real 676,295.87; only rounding noise is hidden now, and a 'Balance on the target date' line was added",
+   "'Return earned' was worked out as goal − saved − deposits, wrong whenever the balance passes the goal; it now uses the real final balance",
+   "'Already saved' had no upper limit; capped at 10 trillion like the goal"
+  ],
+  "drop": false
+ },
+ "web/sip-investment-planner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited by hand: 10,000 a month at 12% (1% a month, invested at the start of each month) for 10 years = 10,000 × ((1.01^120 − 1) / 0.01) × 1.01 = 10,000 × 230.0387 × 1.01 = 2,323,390.76, invested 1,200,000; 1,000 a month at −12% for a year = 1,000 × (1 − 0.99^12) / 0.01 × 0.99 = 11,247.90, a loss of 752.10; a 10% step-up gives 1,100 a month in year 2 and 28,524.13. Limits: one steady return; no inflation adjustment; tax on gains not counted.",
+  "fixed": [
+   "A monthly amount of 1e300 overflowed to Infinity and showed '—' as the value; the monthly amount is now capped at 10,000,000,000 (worst case at 100% for 60 years with a 100% step-up stays finite)",
+   "The note did not say how a yearly return is applied; it now says 12% a year is taken as 1% a month, invested at the start of each month"
+  ],
+  "drop": false
+ },
+ "web/sort-lines": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited by hand: 'item10, item2, Banana, apple, item1' sorts to apple, Banana, item1, item2, item10; by number 'Item 1,2,3' (1), 'Room B-3' (3), 'Room A-12' (12), 'Rs 99,000', 'Rs 1,25,000' (125,000); descending by length keeps 'ab' before 'cd'; lines without a number stay last both ways.",
+  "fixed": [
+   "Descending order was made by reversing the sorted list, so equal lines came out in reverse of their original order; the comparison itself is reversed now and ties keep their order",
+   "With 'Number in the line' and Descending, lines without any number jumped to the top (they counted as infinity); they now stay at the end",
+   "A hyphen between words was read as a minus ('Room A-12' sorted as −12) and any comma run was glued together ('1,2,3' read as 123); only real minus signs and thousands/lakh grouping count now",
+   "An unknown sort order such as 'constructor' matched a built-in object property and silently left the lines unsorted; it is refused with a friendly message"
+  ],
+  "drop": false
+ },
+ "web/speed-converter": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited by hand: 100 km/h = 100 ÷ 1.609344 = 62.137119 mph and covers 100 km in 1 h (36 s per km); 36 km/h = 10 m/s; 1 knot = 1.852 km/h; 0.0001 km/h needs 3.6e9 s = 1,000,000 h, about 114 years; 1e-7 m/s needs 1e12 s = 277,777,777 h 47 min, about 31,688 years. Limit: speeds are not capped at the speed of light (values convert correctly; absurd inputs past the number range are refused).",
+  "fixed": [
+   "Any trip over 3.6e9 seconds (about 114 years) was reported as 'More than 100,000 years'; the cut-off is now really 100,000 years and long times show their years",
+   "A duration rounding up to a whole hour lost its thousands comma ('2000 h 0 min' beside '1,999 h 59 min'); fixed"
+  ],
+  "drop": false
+ }
+}

@@ -25,3 +25,16 @@ test('rejects negative, text, overflow and unknown units', () => {
   assert.throws(() => run('1e306', 'yr', 'ms'), /too large/);
   assert.throws(() => run('1', 'h', 'fortnight'), /convert to/);
 });
+test('hand-worked small and calendar-average values', () => {
+  // 1 ms = 0.001 s / 31,556,952 s per year = 3.16887 x 10^-11 years
+  assert.equal(run('1', 'ms', 'yr').items[0].value, '3.16887 × 10⁻¹¹');
+  // average month = 365.2425 / 12 = 30.436875 days = 2,629,746 s
+  assert.equal(run('1', 'mo', 's').items[0].value, '2,629,746');
+  assert.equal(run('1', 'mo', 'd').items[0].value, '30.436875');
+  // under a minute there is no days/hours breakdown that would round 1 nanosecond to "0 s"
+  const tiny = run('1e-9', 's', 'ms');
+  assert.equal(tiny.items[0].value, '0.000001');
+  assert.equal(tiny.items.find(i => i.label === 'Days, hours, minutes, seconds'), undefined);
+  assert.throws(() => run('1', 'fortnight', 'min'), /convert from/);
+  assert.throws(() => run('', 'h', 'min'), /valid number/);
+});

@@ -69,3 +69,20 @@ def test_bad_inputs(tmp_path):
     (tmp_path / "x.png").write_bytes(b"no")
     with pytest.raises(InputError, match="x.png"):
         app.compute({"file": str(tmp_path / "x.png"), "count": "3"})
+
+
+def test_three_colours_by_hand_and_16_bit_grey(tmp_path):
+    from PIL import Image
+
+    img = Image.new("RGB", (10, 10), (0x33, 0x66, 0x99))      # 50 pixels stay blue-grey
+    img.paste((0xff, 0xcc, 0x00), (0, 0, 10, 3))               # 30 pixels yellow
+    img.paste((0, 0, 0), (0, 3, 10, 5))                         # 20 pixels black
+    img.save(tmp_path / "three.png")
+    r = app.compute({"file": str(tmp_path / "three.png"), "count": "3"})
+    assert [(row[0], row[2]) for row in r.rows] == [("#336699", "50.0%"), ("#ffcc00", "30.0%"), ("#000000", "20.0%")]
+    r = app.compute({"file": str(tmp_path / "three.png"), "count": "3", "ignore_bw": True})
+    assert [(row[0], row[2]) for row in r.rows] == [("#336699", "62.5%"), ("#ffcc00", "37.5%")]  # 50/80, 30/80
+    # a 16-bit grey PNG at 30000 of 65535 is 30000 * 255 / 65535 = 116.7 -> about #747474, not white
+    Image.new("I;16", (20, 20), 30000).save(tmp_path / "grey16.png")
+    r = app.compute({"file": str(tmp_path / "grey16.png"), "count": "2"})
+    assert r.rows[0][0] in ("#747474", "#757575")

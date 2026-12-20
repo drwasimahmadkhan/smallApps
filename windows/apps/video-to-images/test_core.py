@@ -142,26 +142,35 @@ def test_every_mode_bad_interval(tmp_path, video):
         app.compute(v)
 
 
-def test_video_source_cleans_temp_copy_when_copy_or_open_fails(tmp_path, monkeypatch):
-    import glob
-    import os
-    import tempfile
-
-    src = tmp_path / "clip.mp4"
-    src.write_bytes(b"not a real video")
-    pattern = os.path.join(tempfile.gettempdir(), "v2i_*")
-
-    before = set(glob.glob(pattern))
-    monkeypatch.setattr(core._VideoSource, "_try", lambda self, p: False)
+def test_unreadable_video_leaves_no_temporary_copy(tmp_path, monkeypatch):
+    temp = tmp_path / "temp"
+    temp.mkdir()
+    monkeypatch.setattr(core.tempfile, "tempdir", str(temp))
+    (tmp_path / "notes.mp4").write_bytes(b"this is not a video" * 100)
     with pytest.raises(RuntimeError, match="could not be opened"):
-        core._VideoSource(str(src))
-    assert set(glob.glob(pattern)) == before
+        core.extract_images(str(tmp_path / "notes.mp4"), str(tmp_path / "out"))
+    assert list(temp.iterdir()) == []  # the copy made for the last try is removed again
+    assert not (tmp_path / "out").exists()
 
-    def broken_copy(a, b):
-        Path(b).write_bytes(b"partial")
-        raise OSError("disk full")
 
-    monkeypatch.setattr(core.shutil, "copyfile", broken_copy)
-    with pytest.raises(OSError, match="disk full"):
-        core._VideoSource(str(src))
-    assert set(glob.glob(pattern)) == before
+def test_clock_rounding_and_blank_only_video(tmp_path):
+    assert core.clock(0) == "00:00.00"
+    assert core.clock(1.5) == "00:01.50"
+    assert core.clock(59.996) == "01:00.00"  # used to show 00:60.00
+    assert core.clock(3725.25) == "62:05.25"
+    black = np.zeros((H, W, 3), np.uint8)
+    vid = make_video(tmp_path / "black.avi", [(black, 2.0, 0)])
+    v = {i.id: i.value for i in app.SPEC["inputs"]}
+    v["video"] = str(vid)
+    r = app.compute(v)
+    assert r.items[0] == ("Images saved", "0") and r.note.startswith("No images found")
+    assert r.items[3] == ("Skipped", "blank: 1")
+    assert not (tmp_path / "black images").exists()  # no empty folder left behind
+
+
+def test_folder_that_cannot_be_made_gives_plain_message(video, tmp_path):
+    (tmp_path / "afile").write_text("x")
+    v = {i.id: i.value for i in app.SPEC["inputs"]}
+    v.update(video=str(video), out=str(tmp_path / "afile" / "sub"))
+    with pytest.raises(InputError, match="Cannot write"):
+        app.compute(v)

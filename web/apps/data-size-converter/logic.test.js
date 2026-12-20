@@ -26,3 +26,13 @@ test('rejects negative, text, zero speed, overflow and unknown units', () => {
   assert.throws(() => run('1e300', 'PiB', 'b'), /too large/);
   assert.throws(() => run('1', 'GB', 'EB'), /convert to/);
 });
+test('1 GiB = 1.073741824 GB; 1 PB at 1 Mbps takes more than 100 years; 0 bytes is instant', () => {
+  assert.equal(run('1', 'GiB', 'GB').items[0].value, '1.0737418');
+  assert.equal(run('1', 'PB', 'B', '1').items[1].value, 'More than 100 years'); // 8e15 s
+  assert.equal(run('0', 'GB', 'MB').items[1].value, 'Under 1 second');
+});
+test('kilobits: 1 Mb = 1,000 kb; 1 KiB = 8,192 bits = 8.192 kb', () => {
+  assert.equal(run('1', 'Mb', 'kb').items[0].value, '1,000');
+  assert.equal(run('1', 'KiB', 'kb').items[0].value, '8.192');
+  assert.throws(() => run('1,5', 'kb', 'B'), /Commas/);
+});

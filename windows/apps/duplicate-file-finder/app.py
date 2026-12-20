@@ -10,9 +10,9 @@ def compute(v: dict) -> Result:
     if not folders:
         fail("Choose at least one folder.")
     min_kb = number(v["min_kb"], "Ignore files smaller than (KB)", minimum=0, maximum=100 * 1024 * 1024)
-    target = None
-    if v["move"]:
-        target = Path((v["target"] or "").strip().strip('"') or str(folders[0] / "_duplicates"))
+    # The duplicates folder is always left out of the scan, so copies moved there earlier are not
+    # reported again as duplicates of the files they were taken from.
+    target = Path((v["target"] or "").strip().strip('"') or str(folders[0] / "_duplicates"))
     groups = core.find_duplicates(folders, max(1, int(min_kb * 1024)), skip=target)
     sizes = [_size(g[0]) for g in groups]
     wasted = sum(s * (len(g) - 1) for s, g in zip(sizes, groups))
@@ -23,7 +23,7 @@ def compute(v: dict) -> Result:
     items = [("Space you can free", human_size(wasted)), ("Duplicate groups", str(len(groups))),
              ("Extra copies", str(sum(len(g) - 1 for g in groups)))]
     note = "Nothing was changed." if groups else "No duplicate files found."
-    if target and groups:
+    if v["move"] and groups:
         n, bad = core.move_extras(groups, target)
         note = (f"Moved {n} extra copies to {target} (see {core.LOG} there for where each came from). "
                 "Review them, then delete if you are sure.")

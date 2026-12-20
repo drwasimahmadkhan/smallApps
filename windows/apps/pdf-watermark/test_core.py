@@ -85,3 +85,30 @@ def test_more_bad_input(tmp_path):
         app.compute(base(src, size="2"))
     with pytest.raises(InputError, match="outside 1 to 1"):
         app.compute(base(src, pages="2"))
+
+
+def test_small_page_keeps_text_inside():
+    # A 144 x 72 pt ticket: 60 pt text is shrunk to fit and the top/bottom margins shrink with the page.
+    for pos in ("Top", "Bottom", "Centre"):
+        it = core.items("PAID", pos, 60, 0.3)(144, 72)[0]
+        assert 0 <= it["y"] and it["y"] + it["size"] * 0.7 <= 72 + 1e-9
+        assert 0 <= it["x"] and it["x"] + core.text_width("PAID", it["size"]) <= 144 + 1e-9
+    # Letter size keeps the 36 pt margin: Top baseline = 792 - 36 - 0.7 x 60 = 714.
+    assert abs(core.items("PAID", "Top", 60, 0.3)(612, 792)[0]["y"] - 714) < 1e-9
+
+
+def test_says_when_permission_limits_are_not_kept(tmp_path):
+    from pypdf import PdfReader, PdfWriter
+
+    src = make_pdf(tmp_path / "a.pdf", ["Body"])
+    w = PdfWriter(clone_from=PdfReader(str(src)))
+    w.encrypt(user_password="", owner_password="owner-only", algorithm="AES-256", permissions_flag=0)
+    limited = tmp_path / "limited.pdf"
+    with open(limited, "wb") as f:
+        w.write(f)
+    r = app.compute(base(limited))
+    out = Path(r.items[1][1])
+    assert "DRAFT COPY" in pdf_texts(out)[0] and not PdfReader(str(out)).is_encrypted
+    assert "does not keep them" in r.note
+    plain = app.compute(base(src))
+    assert "does not keep them" not in plain.note

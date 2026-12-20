@@ -1,0 +1,218 @@
+{
+ "web/checklist-maker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: the default 7-item list with ticks 1, 2, 5 gives 3 of 7 (42.9% shown as 43%), 4 left, next item 3, sections 2/4 and 1/3; 'all' ticks 7 of 7; '2-4, 4 7' expands to 2, 3, 4, 7. Limits: the framework cannot draw clickable tick boxes that a reset button clears, so items are ticked by typing their numbers and reset means clearing that one box (the list itself stays saved). Pasted [x] marks are reported rather than silently counted.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/goal-planner-okr": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand on 17 Dec 2026 for the 1 Oct - 31 Dec quarter: run time 35 -> 28 now 31 is 4/7 = 57%, workouts 36/48 = 75%, fund 120,000/300,000 = 40%; objective Get fit (57.1+75)/2 = 66%, overall (66.07+40)/2 = 53% (score 0.5); time passed day 78 of 92 = 85% with 14 days left; per week still needed -1.5 min, 6 workouts, Rs 180,000/2 = 90,000. Weighted 3:1 example gives 75%. Limits: expected progress is a straight line through the period; scores cap each key result at 100%.",
+  "fixed": [
+   "Column renamed to 'Change still needed per week' because falling targets (faster run time, lower spend) give negative values"
+  ],
+  "drop": false
+ },
+ "web/time-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: website 09:00-12:30 (3:30) + 10:15-13:00 (2:45) = 6:15 = 6.25 h x 2,500 = 15,625; calls 0:45 x 2,000 = 1,500; accounts 1:30 with no rate; total 8:30 = 8.50 h, shares 73.5/17.6/8.8%. 23:15-01:00 counts 1:45 past midnight; 170 min rounds up to 180 with 15-minute steps. Limits: no live start/stop stopwatch (the framework has no running timer), so you type start and end times; one currency for all rates.",
+  "fixed": [
+   "CSV cells starting with = + - @ could run as spreadsheet formulas; they now get a leading apostrophe",
+   "CSV clock times now padded to 09:00 for clean sorting"
+  ],
+  "drop": false
+ },
+ "web/reading-list-tracker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand on 17 Dec 2026 at 25 pages a day: 320+200+0 = 520 of 1,213 pages (42.9%), 693 left = 28 days, done Wed 13 Jan 2027 (17 Dec is day 1). Aangan's 250 pages take 10 days (26 Dec); finishing it by 31 Dec (15 days including today) needs ceil(250/15) = 17 a day; at 10 a day it ends 10 Jan, flagged later than the target. Limits: finish dates assume reading every day, one book at a time, in-progress books first.",
+  "fixed": [
+   "My first hand-worked date for 25 reading days was off by one (counted 17 Dec as day 0); the test now states that today is day 1, matching the app"
+  ],
+  "drop": false
+ },
+ "web/packing-list-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 9,
+  "note": "Checked by hand: 3-day mild city trip for 1 = 28 lines, 37 pieces (underwear 4, shirts 3, trousers 2, sweater 1); 10-day hot beach trip for 2 with washing counts clothes for 5 days: underwear (5+1)x2 = 12, socks ceil(5/2)x2 = 6, swimwear 4, ORS 10/2 = 5, paracetamol ceil(10/7) = 2; cold 7-day trek has 3 thermal sets and 2 sweaters; a 4-day trip with a baby adds 24 diapers. Limits: quantities are sensible rules of thumb, not a standard; clothes are capped at 14 days without washing (said in the note).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/grocery-list": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on the default list: atta 2 x 120 = 240, pyaz 200, tomatoes 1 kg + 500 g merged to 1.5 kg x 160 = 240, eggs 1 dozen 360, milk 2 l x 220 = 440, chicken 0.5 kg x 700 = 350, dahi 240, surf 450: total Rs 2,520 with haldi and bread unpriced. 'eggs 1 dozen @ 30/pc' = 360; '500 g chicken @ 700 per kg' = 350. Limits: categories come from a keyword list (English and common Roman Urdu); unknown words go to Other unless you add your own 'Section:' heading; the same item in different kinds of unit (2 tomatoes and 1 kg tomatoes) stays on two lines.",
+  "fixed": [
+   "'box 2' was read as item 'bo' times 2 because 'x 2' matched the times sign; 'x' now needs a space before it",
+   "'2 l' alone became an item called 'l'; a bare amount is now refused",
+   "'@ 30/pc' on a dozen was charged per dozen; a /unit after the price is now honoured and a mismatched one is refused",
+   "A price basis like '/constructor' looked up a built-in object; lookups now use own keys only",
+   "A bought [x] line merged with an unbought line of the same item and showed the whole amount still to buy; bought lines now stay separate",
+   "'Orange juice' was filed under Fruits; drinks are now checked before fruit and vegetables"
+  ],
+  "drop": false
+ },
+ "web/meal-planner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand for 4 people: karahi twice = 2 x 1 kg chicken, tomato 2 x 500 g + 250 g = 1.25 kg, ginger garlic paste 2 x 2 tbsp = 4 tbsp, eggs 4 + 2 x 4 (2-serving omelette doubled) = 12, onions 2 + 1 = 3, atta 2 x 200 g = 400 g; salt and oil left off as pantry items; Nihari flagged with no recipe. For 6 people daal chawal needs 375 g daal, 750 g rice, 1.5 tsp haldi and 1.5 onions rounded up to 2. Limits: recipes are typed by you (none built in), pantry items match by exact name only, and different kinds of unit for one ingredient (cups vs grams) are listed separately.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/chore-chart": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: Ali, Sara, Bilal with Dishes 3, Laundry 2, Trash 1, Bathroom 3 from Mon 21 Dec: week 1 Ali gets Dishes and Bathroom (chores 1 and 4), Sara Laundry, Bilal Trash; each later week every chore moves one person along. Over 3 weeks each person has 9 of 27 points; over 2 weeks it is 7, 8 and 3 and the note says to use a multiple of 3. 29 Dec falls in week 2; 11 Jan is week 4, the same as week 1. Limits: a plain rotation, so single weeks can be uneven when chores outnumber people; it evens out over a multiple of the number of people.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/passphrase-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: the built-in list has exactly 1,024 different words (2^10), so 6 words = 60 bits and a word is picked without bias (floor of a 32-bit random number times 1,024 is a plain bit shift); a digit after one of 4 words adds log2(40) = 5.32 bits. Average offline guess time at 10^10 a second: 2^59 / 10^10 = 5.8e7 s = about 1.8 years, shown as 2 years. 102,400 seeded picks hit all 1,024 words 55-150 times each. Limits: the list is our own (not the EFF diceware list), English only; strength assumes the attacker knows the list and never credits capitals or separators.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/random-pin-generator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand for 4 digits: same digit 10, runs 20 (0123..9012 and their reverses), repeats aaaa/abab 100, pairs aabb 100, years 1900-2099 plus DDMM and MMDD dates 200 + 366 + 366 - 144 - 24 = 764, common list 22; union worked out by hand removes 958, leaving 9,042 (13.1 bits), which the app counts exactly. 140899 is a date (14 Aug 99), 123123 is a repeat and also 12/31/23. Limits: counts above 6 digits are estimated from a 50,000-PIN sample; the common-PIN list is the published DataGenetics top 20 plus a few keypad and 6-digit favourites, not exhaustive.",
+  "fixed": [
+   "Counting all 1,000,000 six-digit PINs took about a second on every press; the count is now remembered per length and rule set",
+   "My hand-worked expectation missed that 123123 also reads as the date 12/31/23; the test now says so"
+  ],
+  "drop": false
+ },
+ "web/2fa-backup-code-formatter": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: ten numbered Google codes '1. 4829 1735' ... are cleaned to 8 characters, grouped 4+4, numbered 01-10 and laid out 01-05 beside 06-10; used '2, 4-5, 0642-4417' ticks codes 2, 4, 5 and 10 leaving 6 of 10; GitHub-style 'a1b2c-3d4e5' becomes 'a1b2c 3d4e5' (groups of 5); a duplicate is removed and a 16-character line flagged as two codes run together. Limits: codes on one line separated by a single space are joined (flagged as an odd length rather than split); the codes are kept in this browser's storage until Reset, which the note warns about.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/file-hash-checker": {
+  "useful": 6,
+  "complete": 6,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: certutil output for smallapps-setup-1.4.2.exe against a two-line SHA256SUMS list picks the setup line and matches; changing character 10 gives '1 of 64 characters differ, first at character 10'; the portable file's hash is reported as belonging to the other file; a 40-character SHA-1 against a SHA-256 is called a different kind of hash. Reads PowerShell Get-FileHash tables, shasum/sha256sum lines, BSD 'SHA256 (name) = hash', certutil's spaced bytes and upper case. Honest limit: the framework's file input reads files as text, so the page cannot hash a downloaded program itself; it gives the exact command for Windows, macOS or Linux and compares that command's output. The file input is used for loading a SHA256SUMS list.",
+  "fixed": [
+   "Names in PowerShell output lost the colon in C:\\ (every : was replaced); only leading and trailing separators are now trimmed",
+   "A match was described as 'safe to open'; it now says only that the file was not damaged or swapped, since a hash cannot vouch for the publisher's file",
+   "Hashes written in groups of four or with colons between bytes were not found; such lines are now joined"
+  ],
+  "drop": false
+ },
+ "web/hotel-cost-comparator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand for 24-27 Dec (3 nights), 2 guests, breakfast Rs 1,000 each per day: Hill View 3 x 12,000 = 36,000 + 16% 5,760 = 41,760 (breakfast included); Mall Road 26,400 + 4,224 tax + (3 x 500 + 1,000) fees + 6,000 breakfast = 39,124; Pine 27,000 + 2,000 + 6,000 = 35,000, cheapest, 11,667 a night, 5,833 per person a night. Mall Road has the lowest advertised rate but costs 4,124 more, which the app points out. Two rooms double the room charge and nightly fee but not the one-time fee. Limits: tax is applied to the room rate only (fees are typed as charged); tax rates are user inputs with 16% as an example.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/travel-packing-weight": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: checked bag 6 + 2 x 1.2 + 6 + 1.5 + 4 x 0.8 + 0.7 = 19.8 kg + 4 kg suitcase = 23.8 kg, 0.8 over 23; cabin 2 + 0.9 + 1 + 2 kg bag = 5.9 kg, 1.1 spare; total 29.7 kg = 65.5 lb; suggestion moves 1 book (0.8 kg) to the cabin bag, after which the checked bag is exactly 23.0. 33 lb = 14.97 kg; two checked bags 19.0 + 14.0 = 33.0 kg against a 30 kg combined limit is 3.0 over. Limits: suggestions move whole pieces of one item to one bag; airline rules (liquids, batteries) are only mentioned, not checked.",
+  "fixed": [
+   "With a combined allowance a single bag could be any weight; the note now mentions the usual 32 kg per-bag handling limit"
+  ],
+  "drop": false
+ },
+ "web/flight-time-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: Karachi 10:00 (UTC+5) = 05:00 UTC to London 14:45 (UTC+0 in December) = 9 h 45 min, London 5 h behind; Lahore 03:30 on 1 Jul + 14:30 = 13:00 UTC = 09:00 in Toronto (EDT, UTC-4), 08:00 in December (EST); Auckland 19:30 NZDT (UTC+13) + 12 h = 18:30 UTC = 10:30 in Los Angeles the same date; Kathmandu (+5:45) to Kolkata (+5:30) is 15 min behind. New York 02:30 on 8 Mar 2026 does not exist (refused) and 01:30 on 1 Nov 2026 happens twice (earlier, EDT, used and noted). Limits: a fixed list of 42 zones covering common routes from Pakistan; uses the browser's built-in time zone rules.",
+  "fixed": [
+   "A 15-minute zone difference read 'Destination is 0 h 15 min behind'; now '15 min behind'",
+   "Landing at an earlier local clock time than take-off (across the date line) is now explained in the note"
+  ],
+  "drop": false
+ },
+ "web/line-numberer": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited by hand: default list numbers 1., 2., blank kept, 3.; start 7 step 2 with a tab gives '7<tab>x' and '9<tab>y'; a blank line is numbered when 'skip blank' is off ('2 | '); -2..1 pads to two characters (' 0. c'); 5 down to -10 pads to three ('-10 d').",
+  "fixed": [
+   "Padding ignored the minus sign, so -2, -1, 0, 1 did not line up; width now uses the printed length of the first and last numbers",
+   "An unknown separator value fell back silently to '. ', and 'constructor' printed JavaScript source into the text; the separator is now checked with L.choice",
+   "Added a 200,000-line cap with a clear message"
+  ],
+  "drop": false
+ },
+ "web/loan-emi-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited by hand: 1,000,000 at 12% for 60 months, EMI = 10,000 x 1.01^60 / (1.01^60 - 1) = 22,244.45; first month interest 10,000.00, principal 12,244.45; worked to the paisa with exact decimal arithmetic, 59 x 22,244.45 + a last 22,244.25 = 1,334,666.80, interest 334,666.80. 500,000 at 12% for 12 months = 44,424.39. Flat 12% for 5 years: 600,000 interest, 26,666.67 a month, last 26,666.47. 1,000 at 0% over 3 months = 333.33, 333.33, 333.34.",
+  "fixed": [
+   "Schedule rows were unrounded, so the displayed rows did not add up to the totals; it now works in paisa like a bank statement with the last installment settling rounding (total interest 334,666.80 instead of 334,666.86)",
+   "Fractional tenures were silently rounded (1.33 years became 16 months, 12.5 months became 13); they are now refused with the month count shown",
+   "Tenure unit was not checked (any value meant years); now L.choice",
+   "Added a flat-rate option, common in Pakistani car and appliance quotes, with a note explaining it costs more than the same reducing rate",
+   "Loan amount capped at 100 billion so paisa sums stay exact"
+  ],
+  "drop": false
+ },
+ "web/marks-percentage-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited by hand: 935 / 1100 = 85% and 990 needed for 90% (55 more); 78/100 + 45/50 + 60/75 = 183/225 = 81.33%; 30/100 + 90/100 + 16.5/50 = 136.5/250 = 54.60% (C) with Maths at 30% flagged below the 33% pass mark and 16.5/50 exactly 33% = E. Checked every integer mark up to 1,200 against the grade boundaries: no floating-point misgrades.",
+  "fixed": [
+   "The tagline promised the Pakistani board scale but grades used 90/80/70/60/50/40 with a 40% pass; the default is now the classic BISE scale (A+ 80%+, A 70%+, B 60%+, C 50%+, D 40%+, E 33%+, F below 33%), with the old 10-point scale as an option and a note that boards can change scales",
+   "Subject-wise results did not flag a failed subject when the overall percentage passed; subjects below the pass mark are now listed",
+   "Grade boundaries now use a tiny tolerance so decimal marks such as 16.5/50 cannot fall to 32.999..."
+  ],
+  "drop": false
+ },
+ "web/net-worth-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited by hand: defaults 450,000 + 12,000,000 + 2,800,000 + 900,000 = 16,150,000 assets, 4,500,000 + 85,000 = 4,585,000 debts, net worth 11,565,000, debt to assets 28.4%; Gold 300 + Cash 100 against a 50 loan: net 350, shares 75% / 25% / 100%, ratio 12.5%. Limits: no split between liquid and fixed assets; values are what you type.",
+  "fixed": [
+   "Debts were drawn as positive bars identical to assets; they are now negative (red) bars",
+   "Added each item's share of total assets or total debts",
+   "All-zero amounts said 'Add at least one asset or debt' although rows existed; the message now says every amount is 0",
+   "Per-item cap lowered from 10^15 to 10^13 so two-decimal totals stay exact"
+  ],
+  "drop": false
+ }
+}

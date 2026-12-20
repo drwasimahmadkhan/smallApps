@@ -1,0 +1,206 @@
+{
+ "web/yaml-json-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked against YAML 1.2 spec examples 2.1-2.4 by hand: '- Mark McGwire' list and 'hr: 65' map give the same JSON as the spec shows; '|' keeps the final newline, '|-' strips it, '>' folds lines into spaces; '<<: *base' merges with own keys winning; 'big: 12345678901234567890' stays exact (not 12345678901234567000). JSON to YAML quotes 'yes', '0123' and ': ' text so YAML 1.1 readers do not change them. Limits: own parser, not a full YAML implementation; YAML 1.2 rules so yes/no stay text; custom tags other than !!str and .inf/.nan are refused with a message.",
+  "fixed": [
+   "Literal line separator characters inside a regex broke the file; escaped",
+   "Very deep nesting now gives a friendly message instead of a stack overflow"
+  ],
+  "drop": false
+ },
+ "web/sql-formatter": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Hand-laid: SELECT a, CASE WHEN a > 0 THEN 'pos' ELSE 'neg' END AS s FROM t WHERE id IN (SELECT id FROM u WHERE v = -1) gives each clause on its own line, list items two spaces in, CASE branches four in, the subquery indented two more and -1 kept attached; BETWEEN 1 AND 5 stays on one line. A test checks only spacing and keyword case change (tokens identical). Limits: standard SQL string rules (a MySQL backslash escape inside quotes is not understood), CREATE TABLE column lists stay on one line, no dialect choice.",
+  "fixed": [
+   "Postgres $tag$ bodies were split up; now kept exactly"
+  ],
+  "drop": false
+ },
+ "web/markdown-previewer": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked against CommonMark spec examples: '# Hi' -> <h1>Hi</h1>, setext '===' heading, fenced code escaped, '*a* **b** `c`' -> <em>/<strong>/<code>, two trailing spaces -> <br />, loose vs tight lists, GFM table with :---: -> style=\"text-align:center\". Raw <script> is shown as text and javascript:/data: links become '#'. Honest limit: the runtime shows text only, so 'see the rendered HTML' is delivered as the generated HTML code plus a plain-text reading view and outline, not a visual render; HTML blocks and footnotes are not supported.",
+  "fixed": [
+   "Reading view had stray blank lines; fixed"
+  ],
+  "drop": false
+ },
+ "web/http-status-code-reference": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against the IANA registry and RFC 9110: 63 official codes (1xx 4, 2xx 10, 3xx 9 counting the unused 306, 4xx 29 incl. 418, 5xx 11); 404 'Not Found' client error, 308 Permanent Redirect keeps the method, 'timeout' finds 408, 504 and Cloudflare 522. Unknown but valid 299 explains the 2xx class; 600 and 99 are refused. Unofficial nginx/Cloudflare codes (444, 499, 520-524) only appear when switched on and are labelled as such.",
+  "fixed": [
+   "Test expected 62 codes; real registry count is 63",
+   "'timeout' did not find 'Timed Out'; alias added"
+  ],
+  "drop": false
+ },
+ "web/gitignore-builder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Hand check of node + python + macOS/Windows/Linux + VS Code: build/, dist/ and .env appear in more than one template and are written once (3 repeats removed); a repeat that comes after a '!' rule that could re-include it is kept so the result is unchanged. Android template does not ignore google-services.json (it is normally committed). 21 templates with aliases (py, js, cs, golang). Limits: templates are a curated summary of the github/gitignore files, not full copies; no fetching of the latest versions offline.",
+  "fixed": [
+   "Dedupe kept every repeat after any ! rule; now checks whether the patterns can overlap"
+  ],
+  "drop": false
+ },
+ "web/mock-data-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Seed 42 gives the same 25 records every time; every email is unique and on example.com/.org/.net (RFC 2606 reserved), US phones are (XXX) 555-01XX which are reserved for fiction, zip/postcodes kept as text so leading zeros survive, CSV quotes '12 Mall Road, Lahore' and parses back to the same rows. Count 1-1000; hex counts like 0x10 refused. Limits: Pakistani mobile numbers follow the real +92 3XX pattern so a generated one could belong to someone; the note warns not to call or text them.",
+  "fixed": [
+   "0x10 was read as 16 records; refused now"
+  ],
+  "drop": false
+ },
+ "web/css-gradient-generator": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand check: red to blue 'to right' has the 50% colour (255+0)/2 = 127.5 -> #800080; stops 'red, yellow, blue' with no positions spread to 0/50/100% per CSS Images 3; a fade to transparent is interpolated premultiplied so red->transparent at 50% is rgba(255,0,0,0.5), not grey. 45deg, 0.25turn, 'to top left' accepted; positions going backwards refused. Honest limit: the page cannot draw the gradient itself, so it shows the CSS, the colour at a chosen point as a swatch, and a solid fallback colour.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/box-shadow-generator": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand check of the Tailwind md preset 0 4px 6px -1px and 0 2px 4px -2px: layer 1 reaches blur+spread = 5px, so top 5-4 = 1, bottom 5+4 = 9, sides 5; layer 2 reaches 2 so top 0, bottom 4; combined top 1, right 5, bottom 9, left 5. Opacity 50% of #000 gives rgba(0,0,0,0.5); 0 is written without a unit; inset layers are not counted in reach. Blur below 0 refused; px capped at 1000, rem/em at 50. Honest limit: 'visually' is limited by the runtime: it cannot draw the shadow, so it shows the CSS, reach numbers and a colour swatch.",
+  "fixed": [
+   "em values were not capped; capped at 50"
+  ],
+  "drop": false
+ },
+ "web/meta-tag-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand count for the default page: title, description, canonical, og:type, og:title, og:description, og:url, og:image, og:site_name, twitter:card = 10 tags; with an image the card is summary_large_image. Title of 60 characters gets 'fine', 61 gets 'may be cut' (Google ~60 guidance); description 70-160. Quotes and < are escaped as &quot;/&lt;; robots tag only written when not index,follow. URLs must be absolute, Twitter handle 1-15 of A-Z 0-9 _, locale like en_US.",
+  "fixed": [
+   "Test expected 9 tags; hand recount is 10"
+  ],
+  "drop": false
+ },
+ "web/robots-txt-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against RFC 9309 and Google's documentation: for Googlebot, /admin/public/prices matches Allow /admin/public/ (14 chars) and Disallow /admin/ (7) so the longer Allow wins; equal length goes to Allow; '/*.pdf$' blocks /a/b.pdf but not /b.pdf?x; a crawler with its own group (GPTBot) ignores the * group; Googlebot-Image falls back to Googlebot; /robots.txt is always allowed. Urdu path characters are percent-encoded. Crawl-delay is written but the note says Google ignores it.",
+  "fixed": [
+   "Googlebot-Image did not follow the Googlebot group",
+   "Crawl delay accepted 0x10"
+  ],
+  "drop": false
+ },
+ "web/sitemap-xml-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand check: three lines with one repeat give 3 <url> entries and 1 duplicate dropped; '/about#team' resolves against the base to https://example.pk/about; an Urdu path becomes %D8%A7%D8%B1%D8%AF%D9%88 (UTF-8 bytes) and '&' becomes &amp; per the sitemaps.org protocol; 'URL 2026-12-01' sets lastmod. Other hosts are refused (a sitemap covers one site), limit 50,000 URLs and 2,048 characters each, priority 0.0-1.0 with hex refused.",
+  "fixed": [
+   "Priority 0x1 was read as 1; refused now"
+  ],
+  "drop": false
+ },
+ "web/xml-formatter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand check: the default invoice is re-indented with 2 spaces, text-only elements stay on one line and mixed content ('Deliver <b>after</b> 5 pm') is kept exactly; minify removes only whitespace between tags; CDATA and xml:space=\"preserve\" untouched. Errors give line and column, e.g. '<a><b></a>' reports the mismatched </a> at line 1, column 7; undeclared entities, two roots, '--' in a comment are refused. Limits: no DTD or schema validation (well-formedness only); entities declared in a DOCTYPE are accepted but not expanded.",
+  "fixed": [
+   "Root element was also added to the trailing part, giving a double blank line at the end"
+  ],
+  "drop": false
+ },
+ "web/slug-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Hand check: 'Hello, World!' -> hello-world; 'Café Déjà Vu' -> cafe-deja-vu; 'Rock & Roll' -> rock-and-roll; \"Don't Stop\" -> dont-stop; '1,000 Ways' -> 1000-ways; 'Straße' -> strasse; max 20 cuts at a word boundary; a repeated title gets -2, -3. Unicode mode keeps Urdu letters, ASCII mode reports that nothing is left rather than giving an empty slug. Limits: no transliteration of Urdu/Arabic/CJK into Latin in ASCII mode.",
+  "fixed": [
+   "'1,000' became 1-000; thousands commas now joined",
+   "Max length 0x20 was accepted"
+  ],
+  "drop": false
+ },
+ "web/unicode-inspector": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Names checked against Python unicodedata (Unicode 15.1): all 116,187 names the app can produce match, e.g. U+00E9 LATIN SMALL LETTER E WITH ACUTE, U+20A8 RUPEE SIGN, U+06D2 ARABIC LETTER YEH BARREE; CJK U+4E2D -> CJK UNIFIED IDEOGRAPH-4E2D and Hangul U+D55C -> HANGUL SYLLABLE HAN worked out by rule. Encodings by hand: é = UTF-8 C3 A9, 😀 = F0 9F 98 80 and UTF-16 D83D DE00. Warns about the zero-width space in the default text and about bidi controls. Limits: names cover the common blocks (about 85 KB of data); rarer ones show only the code point, category and script.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/markdown-table-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand check: a 'Name' column centred over 'Al' pads to | Name | / | :--: | / |  Al  |; left/right alignment gives :--- and ---:; a pipe in a cell becomes \\| and a line break <br>; ragged rows are padded with empty cells; Urdu or emoji count as two columns wide so pipes line up in a monospace editor. Paste accepts Excel tabs, CSV, semicolon CSV and an existing Markdown table to tidy. Honest limit: the 'grid editor' is the framework's fixed rows input with 6 columns (A-F); more columns go through the paste box.",
+  "fixed": [
+   "Semicolon CSV from European Excel was read as one column"
+  ],
+  "drop": false
+ },
+ "web/html-entity-encoder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audited 16 Dec 2026. Hand check: '<a href=\"x\">Tom & Jerry's</a>' -> &lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&#39;s&lt;/a&gt;; é and 😀 in all-mode -> &#233;&#128512;; decode &#150; -> – (en dash), &#x80; -> € and &#153; -> ™ as the HTML standard's Windows-1252 rule says; &eacute; &rsquo; &alpha; &hearts; now decode. Unknown or wrong-case names (&AMP;, &toString;) are left as typed. Limit: the full HTML5 list of 2,231 names is not included, only the 252 classic ones plus &apos; and &check;.",
+  "fixed": [
+   "Only about 40 named entities decoded; now all 252 HTML 4 names",
+   "&#128;-&#159; decoded to invisible control codes instead of the Windows-1252 characters browsers show",
+   "A broken lone surrogate was written as an invalid reference; now &#65533;"
+  ],
+  "drop": false
+ },
+ "web/hash-generator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audited 16 Dec 2026. Checked against FIPS 180 and RFC 1321 vectors: SHA-1('abc') a9993e36..., SHA-256('abc') ba7816bf..., MD5('') d41d8cd9..., MD5 of the 80-digit string 57edf4a2...; SHA-256('') in Base64 47DEQpj8...uFU=. The expected-hash check now ignores spaces (sha256sum output in groups), accepts hex or Base64 whatever the output setting, and on a miss says whether the length fits an algorithm (32 hex = 128 bits = MD5) or fits none. A table shows algorithm, bits, hash and whether it is fit for security. Limit: text only, no file hashing; MD5 is shown though the tagline names SHA only (labelled as weak).",
+  "fixed": [
+   "Expected hash in Base64 was only matched when the output was Base64",
+   "Spaces in a pasted hash caused a false 'no match'",
+   "Added a table with bit sizes and a length hint on a miss"
+  ],
+  "drop": false
+ },
+ "web/water-intake-calculator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Re-audited 16 Dec 2026. Hand check: 70 kg x 33 ml = 2.31 l + 30 min / 30 x 0.35 = 0.35 l -> 2.66 l, shown 2.7 l; 2660 / 250 = 10.64 -> 11 glasses; 960 min / 11 = 87 minutes; 2.66 l / 16 h = 166 ml an hour. 120 kg, 300 min, hot over 6 h = 3.96 + 3.5 + 0.5 = 7.96 l = 1.33 l an hour, which now gets a warning (healthy kidneys clear about 0.8-1 l an hour). Limits: a general rule of thumb for healthy adults, stated in the note; not for children, pregnancy, or kidney/heart conditions.",
+  "fixed": [
+   "0x46 was read as 70 kg; hex and binary now refused",
+   "No warning when the target needs more than 1 litre an hour",
+   "Note now says it is for healthy adults"
+  ],
+  "drop": false
+ }
+}

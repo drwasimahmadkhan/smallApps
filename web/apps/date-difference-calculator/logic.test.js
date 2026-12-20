@@ -18,3 +18,14 @@ test('rejects impossible dates', () => {
   assert.throws(() => diff('2026-02-30', '2026-03-01'), /real calendar date/);
   assert.throws(() => diff('tomorrow', '2026-03-01'), /YYYY-MM-DD/);
 });
+test('"Include the end date" only counts when ticked: a saved "false" string does not add a day', () => {
+  const { spec } = require('./logic.js');
+  assert.equal(spec.compute({ a: '2026-03-01', b: '2026-03-08', inc: 'false' }).items[1].value, '7');
+  assert.equal(spec.compute({ a: '2026-03-01', b: '2026-03-08', inc: true }).items[1].value, '8');
+  assert.equal(spec.compute({ a: '2026-03-01', b: '2026-03-01', inc: false }).items[0].value, '0 days');
+});
+test('defaults are worked out fresh (start today, end three months on)', () => {
+  const { spec } = require('./logic.js');
+  assert.equal(typeof spec.inputs[0].value, 'function');
+  assert.equal(typeof spec.inputs[1].value, 'function');
+});

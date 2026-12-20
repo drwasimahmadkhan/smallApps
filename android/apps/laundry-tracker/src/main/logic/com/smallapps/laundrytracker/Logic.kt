@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -14,7 +15,7 @@ import java.time.temporal.ChronoUnit
 fun parseRates(text: String?): LinkedHashMap<String, Pair<String, Double>> {
     val m = LinkedHashMap<String, Pair<String, Double>>()
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2)
         if (p.size != 2 || p[0].isEmpty()) fail("Rate line ${i + 1}: write item, rate, like \"suit, 150\".")
         if (p[0].lowercase() in m) fail("Rate line ${i + 1}: ${p[0]} is listed twice.")
         m[p[0].lowercase()] = p[0] to Num.parse(p[1], "Rate on rate line ${i + 1}", min = 0.0, max = 1e6)

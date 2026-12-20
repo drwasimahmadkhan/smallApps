@@ -1,0 +1,159 @@
+{
+ "android/family-contacts-card": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 0300-1234567, +92 300 1234567, 0092 300 1234567, 923001234567 and +92 0300 1234567 all read as 0300-1234567 / +92 300 1234567; 021-34567890 is a Karachi landline (+92 21 34567890), 0544-123456 a 3-digit-code town line; defaults give 3 mobiles and 2 landlines, call order kept, helplines Rescue 1122, Police 15, Edhi 115, Fire 16. Limits: numbers are checked for shape and length only, not that they are in service; landline area-code grouping uses a short list of 2-digit codes, so a rare code may be grouped oddly (the digits are still right). A name containing a comma splits the line.",
+  "fixed": [
+   "People often type +92 0300 ...: the extra 0 after the country code made a valid mobile fail; it is now dropped (test added)",
+   "'Only one mobile' counted the same number twice as a backup; it now counts different mobile numbers (test added)"
+  ],
+  "drop": false
+ },
+ "android/wardrobe-organizer": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults on 16 Dec 2026: 7 items in 6 categories (Western 2); not worn in 12 months = party suit (Aug 2025), khussa (never), sweater (Jan 2025); value 3,600 + 12,000 + 6,000 + 4,000 + 2,500 + 2,400 = 30,500 with the joggers unpriced; cost per wear jeans 4,000/40 = 100 (best), party suit 12,000/2 = 6,000 (costliest); winter-ready = 6 (winter + all-season). Boundary: worn exactly 12 months ago counts as idle, a day later does not. Limits: no photos; names with commas split the line.",
+  "fixed": [
+   "Removed a meaningless test assertion and replaced it with a real 36-month boundary check"
+  ],
+  "drop": false
+ },
+ "android/home-inventory-mobile": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on 16 Dec 2026 at 10% a year (reducing balance, whole months): TV 145,000 x 0.9^2 = 117,450; fridge 36 months 120,000 x 0.729 = 87,480; gold at 0% = 900,000; laptop 1 year at 25% = 135,000; AC 18 months 165,000 x 0.9^1.5 = 140,879; motorcycle 2 years at 15% = 166,175; total 1,546,984 vs cover 1,200,000 = short by 346,984; bedroom 1,040,879. Limits: worth-now is a rough straight rate, not a market or insurer's valuation; no photos (the note tells users to keep receipts and photos).",
+  "fixed": [],
+  "drop": false
+ },
+ "android/hotel-booking-notes": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults on 16 Dec 2026: nights 2 + 3 + 2 + 2 = 9 (7 ahead); still to pay 42,000 - 10,000 = 32,000 plus 18,000 = 50,000; total 191,000, paid 141,000; next check-in PC Lahore 24 Dec in 8 days; free cancellation for PC ends 18 Dec (in 2 days); 1 night (26 Dec) with no room between Lahore and Skardu; back-to-back stays are neither a clash nor a gap; overlapping stays are flagged as a double booking. On 28 Dec it shows the current stay and Hotel One's cancel deadline as 'today'. Limits: one currency for the whole list; no reminders (the framework has no notifications), deadlines show when the app is opened.",
+  "fixed": [
+   "'in 0 days' wording for a deadline falling today now reads 'today' / 'tomorrow'",
+   "'Paid: 5000' and 'Free cancellation until DATE' forms were not understood; now accepted (test added)"
+  ],
+  "drop": false
+ },
+ "android/life-goals-board": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: board started 1 Jan 2026, today 16 Dec 2026 = 349 days. Umrah by 31 Mar 2027: 349/454 = 76.9% expected vs 40% -> behind; savings by 31 Dec 2027: 349/729 = 47.9% vs 45% -> on track (within 10 points); ACCA from 1 Sep 2025: 471/1033 = 45.6% vs 30% -> behind; 10K target 31 Oct passed 46 days ago -> overdue; average (40+45+80+30+100+10)/6 = 50.8%; Umrah needs 60 points over 105 days = 17.4% a month. Limits: progress is self-reported and assumed to grow evenly; it is a text board grouped by area, not pictures (the framework shows text only).",
+  "fixed": [
+   "Default goal 'Save Rs 500,000 ...' contained a comma that split the line; changed the example and added a help note"
+  ],
+  "drop": false
+ },
+ "android/formula-book": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "17 formulas checked against textbook answers: x^2 - 5x + 6 -> 3 and 2; x^2 + 2x + 5 -> -1 +/- 2i; x^2 - 4x + 4 -> 2 repeated; 3-4-5 hypotenuse 5 and Heron area 6; circle r = 7 -> 153.938; SI 50,000 x 12% x 3 = 18,000; CI 100,000 at 10% for 2 years = 121,000; 100 m in 9.58 s = 10.4384 m/s = 37.5783 km/h; s = 1/2 x 9.8 x 3^2 = 44.1 m; KE 1/2 x 1000 x 20^2 = 200,000 J; PE 10 x 9.8 x 5 = 490 J; V = 2 x 110 = 220 V. Tiny answers use x 10^ form instead of rounding to 0. Limits: inputs are labelled a, b, c and the result says what each means (the framework cannot rename fields per formula); g is fixed at 9.8; Num.parse reads '1,5' as 15.",
+  "fixed": [
+   "Error labels read 'b (time t (s))'; now 'Value b (time t) must be greater than 0'"
+  ],
+  "drop": false
+ },
+ "android/quiz-maker-mobile": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked the default 5-question Pakistan quiz (key 1b 2c 3a 4b 5a: Islamabad, Hafeez Jalandhari, four provinces, K2, water boils at 100 C): answers 1b 2a 3a 4b 5a score 4/5 = 80%, pass at 50%, Q2 wrong; 'b, c' scores 2/5 = 40% with Q3-Q5 unanswered. Share view hides the * answers. Honest limit: there is no share intent; 'share' is the Copy result button, and the note says to paste into WhatsApp. No shuffling or timer.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/world-clock-mobile": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against tz rules: 3:30 PM Karachi (UTC+5) on 16 Dec 2026 = Dubai 2:30 PM, London 10:30 AM (GMT), New York/Toronto 5:30 AM (EST), Riyadh 1:30 PM, Sydney 9:30 PM (AEDT +11); 11:30 PM Karachi = 5:30 AM Thursday Sydney (Tomorrow); 8 AM Karachi = 7 PM previous day in LA; 1 July: London -4:00 (BST), New York -9:00 (EDT), Kathmandu +0:45, Oslo 9:00 AM. Honest limit: not a ticking clock; the framework has no live timer, so times are worked out on opening or on a field change (said in the note). Differs from Time Zone Helper by letting you name your own list of people and places.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/income-tax-calculator-pk": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against the FBR fixed-plus-% form of the tax year 2026 salaried slabs: 150,000 a month = 1,800,000 a year -> 6,000 + 11% x 600,000 = 72,000 (6,000 a month, 4.00%); 12,000,000 a year -> 616,000 + 35% x 7,900,000 = 3,381,000 + 9% surcharge 304,290 = 3,685,290; 600,000 -> 0; 1,200,000 -> 6,000; with 30,000 already deducted and 6 months left -> 7,000 a month. Slabs, surcharge rate and threshold are editable inputs labelled as examples, not claimed to be current. Limits: salaried only; user must enter taxable salary (after exempt allowances); no tax credits or bonus handling.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/electricity-bill-calculator-pk": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked 250 units (12,700 - 12,450) on the example slabs: 100 x 22.44 + 100 x 28.91 + 50 x 33.10 = 6,790; duty 1.5% = 101.85; sales tax 18% = 1,222.20; TV fee 35 -> 8,149.05 (32.60 a unit all in); all units at the reached slab: 250 x 33.10 = 8,275 -> 9,923.63; FPA 2.50 adds 625 and 112.50 tax -> 8,886.55; 800 units on slabs alone = 29,471. Honest limits: rates are example NEPRA residential base rates (labelled as examples to replace from the bill); real bills may add fixed charges, QTA, income tax on large bills and slightly different tax bases, so this is an estimate. Two charging methods are offered because DISCO bills differ by consumer category.",
+  "fixed": [
+   "'Next slab' wording was the same for both charging methods; it now says what changes under each (test added)"
+  ],
+  "drop": false
+ },
+ "android/meeting-notes": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults (meeting 14 Dec, today 16 Dec 2026): 5 actions, 4 open, 1 done; Sana's 15 Dec call is 1 day overdue; Ali's 18 Dec quotation is due within 7 days; open per person Ali 1, Hina 1, Sana 1, Unassigned 1; 2 decisions; minutes text starts 'Weekly sales meeting, Monday, 14 December 2026'. Parsing: 'Call at 10:30 sharp' is not read as an owner; more than 3 words before a colon is not a name; 'by Friday' is kept in the task text, only YYYY-MM-DD dates become due dates; an owner who did not attend is flagged (first-name match). Limits: no reminders (no notifications in the framework); one meeting per screen.",
+  "fixed": [
+   "Notes starting with '-5%' lost their minus sign when bullets were stripped; only '- ', '* ', '• ' bullets are removed now",
+   "'Decisions:' was not recognised as a decision line"
+  ],
+  "drop": false
+ },
+ "android/squat-challenge": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit. Checked 30 days, rest every 4th from 1 Dec: 23 training days, 23 x 20 + 5 x (0+...+22) = 460 + 1,265 = 1,725 squats, final target 130; on 5 Dec (day 5) target 35, planned before today 20 + 25 + 30 = 75. With days 1-2 and 5 logged: 20 + 25 + 35 = 80 squats done, day 3 missed, streak 1; with 1-3 logged and today pending, streak 3. Limit: no reminders or timer (framework).",
+  "fixed": [
+   "The 'tracker' only showed the plan: added a 'Days completed' log with squats done, missed training days, a streak and a Done column (tests added)",
+   "'Starts in 1 days' grammar",
+   "'Last day' showed the last training day's target under a misleading label; now 'final target'",
+   "'Done before today' assumed every day was done; renamed 'Planned before today'",
+   "Logging a rest day, a future day or a backwards range is refused with a friendly message"
+  ],
+  "drop": false
+ },
+ "android/pros-and-cons": {
+  "useful": 6,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Checked defaults: pros 4 + 3 + 1 = 8 vs cons 2 + 3 = 5 -> leaning yes (8 < 2 x 5), 8/13 = 62%; biggest reasons Higher salary (4) and Leave good team (3); 3 vs 4 -> leaning no; 1 vs 2 -> strong no. Limit: a simple weighted tally, not a decision method beyond that.",
+  "fixed": [
+   "A weight with many digits ('Thing 99999999999999') crashed into the generic error (Int overflow); now a friendly 'weights go from 1 to 5' (test added)",
+   "A minus weight in the pros list was silently counted as a pro; now refused with a hint to move it (test added)",
+   "Added 'Biggest reason for / against' lines; a 100-line cap per list"
+  ],
+  "drop": false
+ },
+ "android/random-number-and-dice": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit. Seeded checks: 500 dice in 1-6 hit every face, 1,000 coins near half heads, 10 unique draws from 1-10 give each once, 5-5 gives 5 with a 1 in 1 chance, 1-100 a 1 in 100 chance; the dice total equals the sum of the faces shown. Limit: rolls happen when a field changes (framework recomputes then); not for lotteries or security.",
+  "fixed": [
+   "The note said 'Press the button again to roll again' but there is no such button; added a 'Roll number' field as the roll-again control and an honest note",
+   "A blank or wrong 'Lowest/Highest' blocked dice and coin rolls although the range is unused there; the range is now read only for numbers (test added)",
+   "Added a faces count for dice and the chance of each number for ranges"
+  ],
+  "drop": false
+ }
+}

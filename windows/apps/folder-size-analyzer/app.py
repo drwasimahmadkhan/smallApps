@@ -13,12 +13,12 @@ def compute(v: dict) -> Result:
     rows, skipped = core.analyze(Path(folder))
     total_bytes = sum(r[1] for r in rows)
     total = total_bytes or 1
-    shown = core.order(rows, v.get("sort", "Size"))[:limit]
+    ordered = core.order(rows, v.get("sort", "Size"))
+    shown, others = ordered[:limit], ordered[limit:]
     table = [[name + ("\\" if is_dir else ""), human_size(size), f"{size / total * 100:.1f}%", files]
              for name, size, files, is_dir in shown]
-    rest = rows and len(rows) - len(shown)
+    rest = len(others)
     if rest:
-        others = [r for r in rows if r not in shown]
         table.append([f"({rest} more)", human_size(sum(r[1] for r in others)),
                       f"{sum(r[1] for r in others) / total * 100:.1f}%", sum(r[2] for r in others)])
     biggest = rows[0] if rows else None

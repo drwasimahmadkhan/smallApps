@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -16,7 +17,7 @@ data class Service(val name: String, val lastKm: Double, val everyKm: Double?, v
 /** Lines like "Engine oil, 48200, 5000, 2026-09-10, 6": service, km when last done, every km, date last done, every months. Use - to skip a limit. */
 fun parseServices(text: String?): List<Service> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 5)
         if (p.size != 5 || p[0].isEmpty()) fail("Line ${i + 1}: write service, last km, every km, last date, every months, like \"Engine oil, 48200, 5000, 2026-09-10, 6\".")
         val ek = if (p[2] == "-" || p[2].isEmpty()) null else Num.parse(p[2], "Every km on line ${i + 1}", positive = true, max = 1e6)
         val em = if (p[4] == "-" || p[4].isEmpty()) null else Num.parseInt(p[4], "Every months on line ${i + 1}", min = 1, max = 240)
@@ -39,10 +40,11 @@ fun buildSpec() = AppSpec(
         Field("soon", "Remind when within (km)", default = "500"),
     ),
 ) { v ->
-    val km = Num.parse(v["km"], "Odometer", min = 0.0, max = 5e6); val per = Num.parse(v["perMonth"], "Km a month", positive = true, max = 50_000.0)
-    val today = Dates.parse(v["today"], "today"); val soonKm = Num.parse(v["soon"], "Remind distance", min = 0.0)
+    val km = Num.parse(v["km"], "Odometer", min = 0.0, max = 5e6); val per = Num.parse(v["perMonth"], "Km a month", min = 10.0, max = 50_000.0)
+    val today = Dates.parse(v["today"], "today"); val soonKm = Num.parse(v["soon"], "Remind distance", min = 0.0, max = 100_000.0)
     val rows = parseServices(v["list"]).map { s ->
         if (s.lastKm > km) fail("${s.name}: last done at ${Num.fmt(s.lastKm, 0)} km, more than the odometer now.")
+        if (s.lastDate.isAfter(today)) fail("${s.name}: the date last done, ${s.lastDate}, is after today.")
         val kmLeft = s.everyKm?.let { s.lastKm + it - km }
         val byDate = s.everyMonths?.let { s.lastDate.plusMonths(it.toLong()) }
         val byKmDate = kmLeft?.let { today.plusDays(Math.round(it / per * 30.4375)) }
@@ -56,6 +58,7 @@ fun buildSpec() = AppSpec(
             "Due soon" to rows.filter { it[3] == "Due soon" }.joinToString(", ") { it[0] }.ifEmpty { "None" },
             "Next up" to (rows.firstOrNull { it[3] == "OK" }?.let { "${it[0]} by ${it[2]}" } ?: "—")),
         columns = listOf("Service", "Distance", "Due by", "Status"), rows = rows,
-        note = "The due date is whichever comes first: the time limit or when you'll reach the km limit at your usual driving. Check your car's manual for intervals.",
+        note = "The due date is whichever comes first: the time limit or when you'll reach the km limit at your usual driving. " +
+            "Due soon means within your reminder distance or 30 days. Check your car's manual for intervals.",
     )
 }

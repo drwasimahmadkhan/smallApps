@@ -15,7 +15,14 @@ def compute(v: dict) -> Result:
     dest = Path(d) if d else src
     if dest.exists() and not dest.is_dir():
         fail(f"The destination is a file, not a folder: {dest}")
-    moves = core.plan(src, v["layout"], v["exif"], v["recursive"])
+    stats: dict = {}
+    inside = d and dest.resolve() != src.resolve() and src.resolve() in dest.resolve().parents
+    moves = core.plan(src, v["layout"], v["exif"], v["recursive"], stats, skip=dest if inside else None)
+    extra = []
+    if stats["links"]:
+        extra.append(f"{stats['links']} link(s) or junction(s) were not followed, so files stored elsewhere stay put.")
+    if stats["unreadable"]:
+        extra.append(f"{stats['unreadable']} file(s) or folder(s) could not be read and were left where they are.")
     counts = Counter(m[1] for m in moves)
     from_exif = sum(1 for m in moves if m[3] == "date taken")
     rows = [[str(p.relative_to(src)), dt.strftime("%Y-%m-%d"), source, sub] for p, sub, dt, source in moves]
@@ -23,12 +30,14 @@ def compute(v: dict) -> Result:
     dates = sorted(m[2] for m in moves)
     span = f"{dates[0]:%Y-%m-%d} to {dates[-1]:%Y-%m-%d}" if dates else "—"
     if v["apply"] and moves:
-        n, bad = core.apply(dest, moves, v["copy"])
-        note = f"{bad} file(s) could not be {'copied' if v['copy'] else 'moved'} (in use or no permission)." if bad else ""
+        failures: list = []
+        n, bad = core.apply(dest, moves, v["copy"], failures)
+        note = " ".join(([f"{bad} file(s) could not be {'copied' if v['copy'] else 'moved'}: "
+                          + "; ".join(failures[:5]) + (" …" if bad > 5 else "")] if bad else []) + extra)
         return Result(items=[("Files " + ("copied" if v["copy"] else "moved"), str(n)), ("Folders", str(len(counts))),
                              ("Dates from photo 'date taken'", str(from_exif)), ("Date range", span)],
                       columns=cols, rows=rows, note=note)
-    note = "Preview only. Tick 'Organize now' to apply." if moves else "No files found in this folder."
+    note = " ".join(["Preview only. Tick 'Organize now' to apply." if moves else "No files found in this folder."] + extra)
     return Result(items=[("Files found", str(len(moves))), ("Folders to create", str(len(counts))),
                          ("Dates from photo 'date taken'", str(from_exif)), ("Date range", span)],
                   columns=cols, rows=rows, note=note)
@@ -48,7 +57,7 @@ SPEC = {
     "inputs": [
         Input("folder", "Source folder", "folder"),
         Input("dest", "Destination folder (optional)", "folder", help="Default: the source folder"),
-        Input("layout", "Folder layout", "select", "Year / Month", ["Year / Month", "Year-Month (one level)", "Year"]),
+        Input("layout", "Folder layout", "select", "Year / Month", core.LAYOUTS),
         Input("exif", "Use photo 'date taken' when available", "check", True),
         Input("recursive", "Include subfolders", "check", False),
         Input("copy", "Copy instead of move", "check", False),

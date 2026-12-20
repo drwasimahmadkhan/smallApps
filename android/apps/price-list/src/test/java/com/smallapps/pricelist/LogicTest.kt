@@ -38,4 +38,11 @@ class LogicTest {
         val e = assertThrows(InputError::class.java) { s.compute(d + ("change" to "-95")) }
         assertEquals("Change must be at least -90.", e.message)
     }
+
+    @Test fun lakhGroupedPriceIsRead() {
+        // Thousands grouping worked before; lakh grouping (1,25,000) was refused by the app's own check.
+        val l = parseList("Rice bag, 1,25,000, bag\nAtta,1,850,10 kg")
+        assertEquals(125000.0, l[0].price!!, 0.0); assertEquals("bag", l[0].unit)
+        assertEquals(1850.0, l[1].price!!, 0.0); assertEquals("10 kg", l[1].unit)
+    }
 }

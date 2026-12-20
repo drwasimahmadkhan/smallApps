@@ -11,7 +11,7 @@ Combine images into one PDF.
 - **Images (in page order)**
 - **Or a folder of images**
 - **Page order** — By file name puts page2 before page10
-- **Page size**
+- **Page size** — Same as each image: a scan keeps its own size (its saved dpi); otherwise the Quality dpi
 - **Orientation**
 - **Margin (mm)**
 - **Quality**

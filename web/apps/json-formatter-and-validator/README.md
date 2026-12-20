@@ -12,6 +12,7 @@ Pretty-print, minify and find errors in JSON.
 - Minify
 - Sort keys
 - Exact line and column of syntax errors
+- Warns about repeated keys and numbers that would lose digits
 
 ## Run
 

@@ -1,6 +1,6 @@
 """Batch Image Resizer — resize many images at once."""
 import core
-from smallapps_win.images import FILETYPES, FORMATS, collect, open_image, output_dir, run_batch
+from smallapps_win.images import FILETYPES, FORMATS, open_image, output_dir, run_batch
 from smallapps_win.spec import Input, Result, fail, number
 
 
@@ -8,7 +8,9 @@ def compute(v: dict) -> Result:
     mode = v["mode"]
     if mode not in core.MODES:
         fail("Choose how to resize.")
-    paths = collect(v["files"], v["folder"], bool(v["recursive"]))
+    if v["format"] not in ("Same as original", *FORMATS):
+        fail("Choose the format to save as.")
+    paths, skipped = core.collect_images(v["files"], v["folder"], bool(v["recursive"]), v["out"], core.OUT_NAMES)
     tw = int(number(v["width"], "Width", integer=True, minimum=1, maximum=20000)) if "width" in mode else 0
     th = int(number(v["height"], "Height", integer=True, minimum=1, maximum=20000)) if "height" in mode else 0
     pct = number(v["percent"], "Percent", minimum=1, maximum=1000) if mode == core.MODES[4] else 100
@@ -25,15 +27,17 @@ def compute(v: dict) -> Result:
                 or mode == core.MODES[1] and (src.width < tw or src.height < th)):
             small.append(p.name)
         suffix = FORMATS.get(v["format"], p.suffix.lower())
-        if suffix in (".jpg", ".jpeg", ".webp", ".bmp", ".gif"):
-            img = core.to_8bit(img)
-        return img, suffix, q
+        return core.fit_depth(img, suffix), suffix, q
 
     rows, ok = run_batch(paths, out, work)
-    note = ""
+    notes = []
     if small:
-        note = (f"{len(small)} image(s) were smaller than the target and were not enlarged "
-                "(tick 'Allow making small images bigger' to enlarge them).")
+        notes.append(f"{len(small)} image(s) were smaller than the target and were not enlarged "
+                     "(tick 'Allow making small images bigger' to enlarge them).")
+    if skipped:
+        notes.append(f"{skipped} subfolder(s) were not searched: links/junctions, the output folder, or "
+                     "'resized' folders from earlier runs.")
+    note = " ".join(notes)
     return Result(items=[("Images resized", f"{ok} of {len(paths)}"), ("Skipped", str(len(paths) - ok)),
                          ("Folder", str(out))],
                   columns=["Image", "Saved as", "New size", "File size"], rows=rows, note=note)

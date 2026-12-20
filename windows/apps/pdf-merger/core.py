@@ -27,13 +27,23 @@ def merge(paths: list[Path], out: Path, bookmarks: bool = True) -> list[int]:
         if not len(r.pages):
             fail(f"{p.name} has no pages.")
         counts.append(len(r.pages))
+        start = len(w.pages)
         try:
             w.append(r, outline_item=p.stem if bookmarks else None, import_outline=True)
         except Exception:  # noqa: BLE001 - a damaged outline: add the pages without it
-            start = len(w.pages)
+            # append() may have added some or all pages before it failed: take them out again,
+            # or this file's pages would appear twice.
+            while len(w.pages) > start:
+                w.remove_page(len(w.pages) - 1)
             for page in r.pages:
                 w.add_page(page)
             if bookmarks:
                 w.add_outline_item(title=p.stem, page_number=start)
-    save(w, out)
+        if len(w.pages) != start + counts[-1]:
+            fail(f"{p.name} could not be added in full. Try saving it again with a PDF viewer first.")
+    try:
+        save(w, out)
+    except OSError as e:
+        out.with_name(out.name + ".part").unlink(missing_ok=True)
+        fail(f"Could not save {out.name} ({e.strerror or e}). Choose another folder or free some disk space.")
     return counts

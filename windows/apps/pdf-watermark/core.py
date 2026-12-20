@@ -27,7 +27,11 @@ def items(text: str, position: str, size: float, opacity: float):
             return [{"text": text, "x": x, "y": y, "size": s, "angle": angle, "opacity": opacity, "gray": 0.5}]
         s = min(size, 0.9 * w * size / tw) if tw else size
         tw = text_width(text, s)
-        y = {"Centre": h / 2 - s * 0.35, "Top": h - 36 - s * 0.7, "Bottom": 36}[position]
+        s = min(s, h * 0.8)   # a small page (a label or ticket) gets smaller text so it stays inside
+        tw = text_width(text, s)
+        margin = min(36.0, h * 0.05)
+        y = {"Centre": h / 2 - s * 0.35, "Top": h - margin - s * 0.7, "Bottom": margin}[position]
+        y = min(max(y, 0.0), h - s * 0.7)
         return [{"text": text, "x": (w - tw) / 2, "y": y, "size": s, "angle": 0, "opacity": opacity, "gray": 0.5}]
 
     return build

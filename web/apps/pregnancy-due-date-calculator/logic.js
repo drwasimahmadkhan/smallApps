@@ -21,10 +21,10 @@
   const spec = {
     inputs: [
       { id: 'method', label: 'Calculate from', type: 'select', value: 'lmp', options: [{ value: 'lmp', label: 'First day of last period' }, { value: 'conception', label: 'Conception date' }, { value: 'ivf', label: 'IVF transfer date' }] },
-      { id: 'date', label: 'Date', type: 'date', value: L.formatDate(L.addDays(L.parseDate(L.todayISO()), -70)) },
+      { id: 'date', label: 'Date', type: 'date', value: () => L.formatDate(L.addDays(L.parseDate(L.todayISO()), -70)) },
       { id: 'cycle', label: 'Usual cycle length (days, for last period)', type: 'number', value: '28' },
       { id: 'embryo', label: 'Embryo age at transfer (IVF)', type: 'select', value: '5', options: [{ value: '3', label: 'Day 3' }, { value: '5', label: 'Day 5' }] },
-      { id: 'today', label: 'Today', type: 'date', value: L.todayISO() }
+      { id: 'today', label: 'Today', type: 'date', value: () => L.todayISO() }
     ],
     compute(v) {
       const lmp = lmpFrom(v), today = L.parseDate(v.today, 'Today'), p = plan(lmp, today);

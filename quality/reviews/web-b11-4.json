@@ -1,0 +1,197 @@
+{
+ "web/scientific-notation-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 0.000045 = 4.5 × 10⁻⁵ (E: 4.5e-5, engineering 45 × 10⁻⁶, 2 s.f.), 6.022 × 10^23 written out in full, 9.996 to 3 s.f. = 1.00 × 10¹ (carry), 1200 = 1.2 × 10³ with trailing zeros as placeholders and 1200. = 1.200 × 10³. Works on the digits as text, so no floating-point noise. Limits: powers of ten from -1000 to 1000; standard form is not written out beyond 100 zeros.",
+  "fixed": [
+   "'2x105' was silently read as 2 × 10^5; a power after ×10 now needs ^, ** or superscript digits, and the ambiguous form gets a friendly message (test added)"
+  ],
+  "drop": false
+ },
+ "web/grade-curve-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: marks 45, 62, 38, 71, 55 average 54.2; +5.8 each to reach 60, rounded to 51, 68, 44, 77, 61 = average 60.2; pass count 3 before, 4 after. Scale factor 60/54.2 = 1.107; close-the-gap factor 40/45.8. Capping at full marks is solved exactly (90 and 50 to 85 needs +20, not +17.5). Limits: a 'Name, 45, 50' line takes the last number as the mark; at most 1,000 students.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/attendance-percentage-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 26 of 40 = 65%; to reach 75% needs 16 in a row (42/56 = 75%); 75.5% needs 18 (43/57 = 75.44% is short). 36 of 40 can miss 8 (36/48 = 75%), not 9. With 20 classes left, 75% of 60 = 45 so attend 19. All comparisons in hundredths of a percent, so no rounding errors at the boundary. 100% after a missed class is reported as impossible.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/geometry-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked rectangle 12 × 8 ft = 96 ft², perimeter 40, diagonal √208 = 14.4222, 8.9187 m²; 3-4-5 triangle by Heron = 6 with a 90.00° angle; circle r 7 = 153.938 / 43.982; trapezium 10/6/h3 = 24 with legs √13; regular hexagon side 2 = 6√3. Honest limits: the trapezium assumes equal legs and says so; ellipse perimeter uses Ramanujan's approximation and says so.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/volume-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked a water tank: cylinder r 0.5 m, h 1.2 m = 0.3π = 0.9425 m³ = 942.48 L = 207.32 imperial or 248.98 US gallons, surface 1.7π = 5.3407 m²; diameter 1 m gives the same; cone r 3 h 4 = 12π, slant 5; 1 ft cube = 28.32 L. Limits: capacity is of the measured inside size; no tilted or partly filled tanks.",
+  "fixed": [
+   "small volumes showed as '0.04 litres' for a 37.7 cm³ cone; capacity under 1 litre now shows 4 significant decimals and millilitres (test updated)"
+  ],
+  "drop": false
+ },
+ "web/pythagoras-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 3, 4 -> 5 with angles 36.87° and 53.13°, area 6, height to hypotenuse 2.4; 5 and 13 -> 12 with working 169 − 25 = 144; 8, 17 -> 15; 1, 1 -> √2 = 1.4142. Missing leg uses (c − a)(c + a) so tiny differences stay accurate. Three sides: 6-8-10 right, 6-8-11 obtuse, 1-2-5 not a triangle. Re-checked on a later pass: 20, 21 -> 29 (400 + 441 = 841) and 99 with hypotenuse 4901 -> 4900 (4802 × 5000 = 4900²).",
+  "fixed": [
+   "the 'Pythagorean triple' line called 1,000,000,000 and 1 a triple because the float hypotenuse rounds to a whole number; it is now checked exactly with BigInt on the typed sides (test added: 20-21-29 and leg 4900 from 99 and 4901 are triples, 1e9 and 1 is not)"
+  ],
+  "drop": false
+ },
+ "web/hijri-date-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the epoch 1 Muharram 1 AH = JDN 1948440 = Friday 19 July 622 (Gregorian), 2000-01-01 = 24 Ramadan 1420, 1 Muharram 1446 = Monday 8 July 2024, 1 Ramadan 1447 = Wednesday 18 February 2026, and compared every third day from 1900 to 2099 with ICU's islamic-civil calendar: no differences. Honest limit: this is the tabular (civil) calendar; real month starts in Pakistan (Ruet-e-Hilal) or Saudi Arabia (Umm al-Qura) can differ by a day or two, which the note says and the ±2 day adjustment covers.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/multiplication-table-generator": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked table of 7 from 1 to 10 (7 ... 70, lined up on =), 2-4 and 9 up to 12 (12 × 9 = 108), decimals exact (0.1 × 3 = 0.3, 2.125 × 8 = 17), 125,000 × 20 = 2,500,000 and -3 × 2 = -6. Practice-sheet mode leaves blanks.",
+  "fixed": [
+   "'1,500' was silently split into the tables of 1 and 500; a thousands-grouped number is now refused with a message asking for 1500 or '1, 500' (test added)",
+   "the 'Last line' result showed the answer even on a practice sheet with blanks; it now shows a blank too (test added)"
+  ],
+  "drop": false
+ },
+ "web/math-practice-generator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Every answer is re-checked in the test by redoing the sum from the question text (all four operations and the mix, 50 questions each); 3 + 3 = 6 with smallest = largest = 3; subtraction never negative unless allowed; division always whole with a non-zero divisor; the same worksheet number gives the same sheet. Limit: in division the number being divided can be larger than the 'largest number' (the note says so).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/bmr-and-calorie-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked Mifflin-St Jeor for a man 30, 70 kg, 175 cm: 700 + 1093.75 − 150 + 5 = 1,648.75; × 1.55 = 2,556 kcal; minus 3,850/7 = 550 for 0.5 kg a week = 2,006. Woman 25, 60 kg, 165 cm: 1,345.25 × 1.2 = 1,614; losing 1 kg a week (514 kcal) is flagged below 1,200. Katch-McArdle at 20% fat: 370 + 21.6 × 56 = 1,579.6. 5'9\" = 175.26 cm. Limits: adults 18+, estimates within about 10%, not for pregnancy (the note says so).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/body-fat-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the US Navy formula for a man 178/38/86 cm: log10 48 = 1.681241, log10 178 = 2.250420, 495 / 1.059495 − 450 = 17.2% (Fitness on the ACE chart), and a woman 165/34/76/100 cm = 29.4% (Average), fat mass 18.2 kg of 62 kg. ACE band edges (men 6, 14, 18, 25; women 14, 21, 25, 32) checked. Limits: tape method is about ±3-4 points; inches are converted to cm and the metric formula used (the note says the inch formula differs by about 0.1 point).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/waist-to-hip-ratio": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked a man 94/100 cm: ratio 0.94 ≥ WHO 0.90 = substantially increased risk; waist 94 ≥ South Asian 90 cm = increased risk; waist-to-height 94/172 = 0.55; waist under 90 cm brings the ratio under 0.90. Woman 78/100 = 0.78, low risk. Inches 37/39.4 give the same. Limits: screening signs for adults only, not a diagnosis; the apple/pear label simply follows the WHO cut-off.",
+  "fixed": [
+   "a ratio of 0.896 was shown as '0.90' next to 'Low risk (WHO cut-off 0.90)'; a ratio just under the cut-off now shows 3 decimals (test added)"
+  ],
+  "drop": false
+ },
+ "web/steps-to-distance-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 10,000 steps at 170 cm: step 0.414 × 170 = 70.38 cm, 7.038 km = 4.37 miles, 1,421 steps per km; at 4.8 km/h 1.466 h = 1 h 28 min; 3.5 MET × 70 kg × 1.46625 h = 359 kcal (257 above rest). A measured 75 cm step: 8,000 steps = 6 km, brisk 5.6 km/h = 1 h 4 min, 4.3 × 80 × 1.0714 = 369 kcal. MET values from the Compendium of Physical Activities. Honest limits: for walking only (running needs different step length and METs, so it is not offered); the 0.414 × height step is an average estimate, so a measured step length can be typed in.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/protein-intake-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 8,
+  "edges": 9,
+  "note": "Checked 70 kg building muscle: 1.6 to 2.2 g/kg = 112 to 154 g, target the middle 133 g, 44 g a meal over 3 meals, 532 kcal; 60 kg sedentary: 0.8 to 1.0 g/kg = 48 to 60 g, target 54 g; 110 kg with an 80 kg goal weight, losing fat: 128 to 192 g, 160 g, 32% of 2,000 kcal; pregnancy 1.1 g/kg (RDA), breastfeeding 1.3 g/kg (RDA). Honest limits: ranges are common guidance (RDA, sports-nutrition reviews), not a prescription; food protein values are rounded USDA figures; not for kidney disease (the note says so).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/sleep-debt-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked a week of 6, 6.5, 7, 5:30, 7, 9 and 8.5 hours against an 8-hour need: 49.5 h of 56 h = 6 h 30 min of debt, average 7 h 04 min, 5 of 7 nights short; running debt 2, 3.5, 4.5, 7, 8, 7, 6.5 h; catching up over 7 days = 390/7 = 56 min extra a night, over 2 days = 3 h 15 min (flagged as more than 2 hours). Honest limits: longer nights later in the week are netted against short ones, and the note says recovery is not exact.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/data-size-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Checked 1 TB = 1e12 / 1024³ = 931.32257 GiB and 8e12 bits at 100 Mbps = 80,000 s = 22 h 13 min 20 s; 1 KiB = 1,024 B = 8,192 bits = 8.192 kb; 1 Gb = 125 MB; 1 Mb = 1,000 kb; 1 GiB = 1.0737418 GB; 700 MB at 8 Mbps = 11 min 40 s. No wrong results found. Limit: units stop at PB/PiB; no input cap, but anything that overflows is refused with a message.",
+  "fixed": [
+   "added a test for GiB to GB, a 100-year download and 0 bytes",
+   "kilobits were missing although the app talks about connection speeds; added Kilobits (125 bytes) with a test (1 Mb = 1,000 kb, 1 KiB = 8.192 kb)"
+  ],
+  "drop": false
+ },
+ "web/date-difference-calculator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Checked 2024-01-01 to 2025-01-01 = 366 days, 1 year; 2026-01-31 to 2026-03-01 = 1 month 1 day; 2026-01-01 to 2026-12-25 = 358 days = 51 weeks 1 day, 256 weekdays (51 × 5 + Thursday 24 Dec); swapped dates are put in order with a note. Re-checked on a later pass: weekend count uses whole weeks (2 each) plus the leftover days, so long spans stay fast. Month-end convention checked: 2024-02-29 to 2025-02-28 = 1 year (365 days), to 2025-03-01 = 1 year 1 day; 2024-01-31 to 2024-02-29 = 1 month. Limit: a month counted from the 31st to a shorter month's last day is a whole month, the usual convention.",
+  "fixed": [
+   "the default start and end dates were worked out once when the script loaded, so a page left open overnight kept yesterday's dates; they are now functions the runtime evaluates fresh (test added)",
+   "'Include the end date' treated any value, even the text 'false', as ticked and added a day; it now counts only a real tick (test added)"
+  ],
+  "drop": false
+ },
+ "web/discount-calculator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Checked 5,000 less 20% then 10% = 3,600 (28% combined, not 30%); less a 200 coupon = 3,400; plus 17% tax = 3,978; 100 with '20 10' = 72; a coupon bigger than the price gives 0, not a negative price. Re-checked on a later pass: '20%, 10%' and '20 % 10' both read as two discounts; '-10' is refused.",
+  "fixed": [
+   "discounts written as '20% + 10%' or '20 10' were refused as not a number; they now split on commas, plus signs, semicolons and spaces (test added)",
+   "added a step-by-step table (price after each discount, coupon and tax) and a note on why stacked discounts are not additive",
+   "the flat coupon had no upper limit; capped at 1e15 like the price, and at most 10 discounts (test added)"
+  ],
+  "drop": false
+ },
+ "web/energy-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Checked 1 kWh = 3.6e6 J / 4,184 = 860.42065 kcal and 3,412.1416 BTU (IT BTU 1,055.05585262 J); 1 kcal = 4.184 kJ; 1 eV = 4.45049 × 10⁻²⁶ kWh; 2,000 kcal = 8,368 kJ = 2.3244444 kWh = a 100 W bulb for 23.24 hours; 1 MMBtu = 1.05505585262e9 J / 3.6e6 = 293.07107 kWh. No wrong results found. Limit: no therms or foot-pounds; the bulb line is only an illustration.",
+  "fixed": [
+   "added the food-energy test",
+   "added MMBtu (million BTU), the unit Pakistani gas prices are set in, with a test (1 MMBtu = 293.07107 kWh)"
+  ],
+  "drop": false
+ }
+}

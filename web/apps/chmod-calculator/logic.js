@@ -14,7 +14,11 @@
   }
   function fromSymbolic(text) {
     let s = String(text).trim();
-    if (s.length === 10) s = s.slice(1); // drop file type like "-" or "d"
+    if (s.length === 10) {
+      // ls -l shows the file type first: - file, d folder, l link, b/c device, p pipe, s socket
+      if (!/^[-dlbcps]/.test(s)) L.fail('The first of 10 characters is the file type, like - for a file or d for a folder (as in drwxr-xr-x).');
+      s = s.slice(1);
+    }
     if (!/^([r-][w-][xsS-]){2}[r-][w-][xtT-]$/.test(s)) L.fail('Symbolic permissions look like rwxr-xr-x (9 characters).');
     let special = 0;
     const perms = [0, 1, 2].map(i => {
@@ -44,9 +48,15 @@
     if (n & 1) a.push(folder ? 'enter the folder' : 'run it');
     return a.length ? a.join(', ') : 'nothing';
   }
-  /** chmod's own symbolic form, e.g. u=rwx,g=rx,o=rx */
+  /** chmod's own symbolic form, e.g. u=rwx,g=rx,o=rx; special bits as u=rwxs, g=rxs, o=rxt. */
   function ugo(p) {
-    return ['u', 'g', 'o'].map((who, i) => who + '=' + (p.perms[i] & 4 ? 'r' : '') + (p.perms[i] & 2 ? 'w' : '') + (p.perms[i] & 1 ? 'x' : '')).join(',');
+    const extra = ['s', 's', 't'], bit = [4, 2, 1];
+    return ['u', 'g', 'o'].map((who, i) => who + '=' + (p.perms[i] & 4 ? 'r' : '') + (p.perms[i] & 2 ? 'w' : '') + (p.perms[i] & 1 ? 'x' : '') + (p.special & bit[i] ? extra[i] : '')).join(',');
+  }
+  /** Quote a name for the shell when it has anything beyond plain letters, digits and . _ / + - : @ % , = */
+  function shellName(name) {
+    const q = /^[\w./+:@%,=-]+$/.test(name) ? name : "'" + name.replace(/'/g, "'\\''") + "'";
+    return name.startsWith('-') ? '-- ' + q : q;
   }
   const spec = {
     inputs: [
@@ -57,21 +67,23 @@
     compute(v) {
       const s = String(v.value || '').trim();
       if (!s) L.fail('Enter permissions.');
+      const folder = L.choice({ file: false, folder: true }, v.kind === undefined || v.kind === '' ? 'file' : v.kind, 'file or folder');
       const p = /^[0-7]+$/.test(s) ? fromOctal(s) : fromSymbolic(s);
       const notes = [];
       if (p.special & 4) notes.push('setuid: runs as the file owner');
       if (p.special & 2) notes.push('setgid: runs as the group / new files inherit the group');
       if (p.special & 1) notes.push('sticky: only owners can delete files in this folder');
-      if (p.perms[2] & 2) notes.push(v.kind === 'folder' ? 'Warning: everyone can add or delete files here.' : 'Warning: everyone can change this file.');
+      if (p.perms[2] & 2) notes.push(!folder ? 'Warning: everyone can change this file.'
+        : p.special & 1 ? 'Everyone can add files here, but the sticky bit stops them deleting other people\'s files (like /tmp).' : 'Warning: everyone can add or delete files here.');
       const name = String(v.file || '').trim() || 'FILE';
       return {
         items: [{ label: 'Octal', value: toOctal(p), highlight: true }, { label: 'Symbolic', value: toSymbolic(p) },
-          { label: 'Command', value: `chmod ${toOctal(p)} ${/[\s'"$]/.test(name) ? "'" + name.replace(/'/g, "'\\''") + "'" : name}` },
+          { label: 'Command', value: `chmod ${toOctal(p)} ${shellName(name)}` },
           { label: 'Same, in letters', value: ugo(p) }],
-        table: { columns: ['Who', 'Can'], rows: p.perms.map((n, i) => [WHO[i], describe(n, v.kind === 'folder')]) },
+        table: { columns: ['Who', 'Can'], rows: p.perms.map((n, i) => [WHO[i], describe(n, folder)]) },
         note: notes.join(' ')
       };
     }
   };
-  return { meta, spec, fromOctal, fromSymbolic, toSymbolic, toOctal, ugo };
+  return { meta, spec, fromOctal, fromSymbolic, toSymbolic, toOctal, ugo, shellName };
 });

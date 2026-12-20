@@ -45,10 +45,10 @@ def measure(idea):
     logic, test, readme = files(idea)
     p = idea["platform"]
     if p == "web":
-        tests = len(re.findall(r"\btest\(", test))
+        tests = len(re.findall(r"(?<![.\w])test\(", test))  # not regex .test( calls
         asserts = len(re.findall(r"\bassert\.\w+\(", test))
         errors = len(re.findall(r"assert\.(throws|rejects)\(", test))
-        validate = len(re.findall(r"\bL\.(fail|num|parseDate|optionalNum)\(|\bfail\(|throw new", logic))
+        validate = len(re.findall(r"\bL\.(fail|num|parseDate|choice)\(|\bfail\(|throw new", logic))
         inputs = len(re.findall(r"\{\s*id:\s*'", logic))
         outputs = len(re.findall(r"\{\s*label:", logic)) + (3 if re.search(r"\btable\s*:|\brows\s*:|\btext\s*:|\bbars\s*:|\bconvert", logic) else 0)
     elif p == "windows":
@@ -81,7 +81,7 @@ def measure(idea):
 def main():
     ideas = [i for i in json.loads(read(R / "catalog/ideas.json"))["ideas"] if i["status"] == "built"]
     reviews = {}
-    for f in sorted((R / "quality/reviews").glob("*.json"), key=lambda f: ("-" in f.stem, f.name)):  # base files first, later batches and re-audits override
+    for f in sorted((R / "quality/reviews").glob("*.json"), key=lambda f: ("-" in f.stem, [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", f.name)])):  # base files first, then batches in number order (b9 before b10), so later re-audits override
         reviews.update(json.loads(read(f)))
     out, bad = [], []
     for i in ideas:

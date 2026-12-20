@@ -21,6 +21,9 @@ class LogicTest {
         assertEquals(listOf("Chore", "This week", "2026-12-21", "2026-12-28"), o.columns)
         assertEquals(listOf("Wash dishes", "Sara", "Hamza", "Ali"), o.rows[0])
         assertEquals(listOf("Water the plants", "Sara", "Hamza", "Ali"), o.rows[3])
+        // Each chore passes to the next person: dishes go Sara -> Hamza -> Ali, rubbish Ali -> Sara -> Hamza.
+        assertEquals(listOf("Take out rubbish", "Ali", "Sara", "Hamza"), o.rows[2])
+        assertEquals("This week", o.items[0].first)
         assertTrue(o.note.endsWith("one chore more than others."))
     }
 
@@ -29,8 +32,10 @@ class LogicTest {
         val o = run(mapOf("every" to "Day", "people" to "Asif, Bano", "chores" to "Dishes\nSweep", "ahead" to "2"))
         assertEquals("2026-12-16", o.items[0].second)
         assertEquals(listOf("Dishes", "Bano", "Asif"), o.rows[0])
-        assertEquals(listOf("Chore", "This day", "2026-12-17"), o.columns)
+        assertEquals(listOf("Chore", "Today", "2026-12-17"), o.columns)
+        assertEquals("Today" to "2026-12-16", o.items[0]); assertEquals("Free today", o.items[3].first)
         assertTrue(o.note.endsWith("evens out."))
+        assertTrue(o.note.startsWith("Each day, every chore passes to the next person on the list"))
     }
 
     @Test fun morePeopleThanChores() {
@@ -43,6 +48,7 @@ class LogicTest {
     @Test fun bad() {
         assertThrows(InputError::class.java) { parsePeople(" , ") }
         assertThrows(InputError::class.java) { parsePeople("Ali, ali") }
+        assertThrows(InputError::class.java) { parsePeople("A".repeat(41)) }
         assertThrows(InputError::class.java) { parseChores("") }
         assertThrows(InputError::class.java) { run(mapOf("ahead" to "9")) }
         val e = assertThrows(InputError::class.java) { run(mapOf("start" to "2026-12-20")) }
