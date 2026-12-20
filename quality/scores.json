@@ -8579,6 +8579,38 @@
    "problems": []
   },
   {
+   "key": "web/dosage-by-weight-calculator",
+   "name": "Dosage by Weight Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 9,
+    "asserts": 53,
+    "errors": 18,
+    "validate": 17,
+    "inputs": 10,
+    "outputs": 14,
+    "readme": 1246
+   },
+   "note": "Checked by hand: 15 mg/kg x 12 kg = 180 mg; 120 mg/5 mL = 24 mg/mL so 7.5 mL exact, 7.4 mL on 0.2 mL marks (37 whole marks), 177.6 mg given, 720 mg a day in 4 doses. 33 lb x 0.45359237 = 14.9685 kg -> 224.53 mg -> 9.355 mL -> 9.3 mL on 0.1 marks. 40 mg/kg/day x 10 kg in 3 doses = 133.33 mg = 2.667 mL of 250 mg/5 mL -> 2.6 mL. Over-maximum cases (300 mg vs 250 mg single; 1,200 mg vs 1,000 mg daily) show only the red warning with no volume; exactly at the maximum is allowed. All figures in tests are made-up arithmetic examples, not doses for any medicine. Limits: no medicine names or doses are built in by design, so the app cannot catch a wrong mg/kg typed from a prescription; the red warning is the framework's error box (the only red display), so other numbers are hidden while it shows; liquids only (no tablets or splitting); inputs are remembered in the browser, so a caregiver must update the weight each time; mg/kg is capped at 100 per dose and 400 per day, doses a day at 12, one dose at 100 mL, weight at 150 kg.",
+   "problems": []
+  },
+  {
    "key": "web/period-tracker",
    "name": "Period Tracker",
    "platform": "web",
@@ -19299,6 +19331,38 @@
    "problems": []
   },
   {
+   "key": "windows/restore-point-creator",
+   "name": "Restore Point Creator",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 9,
+    "asserts": 49,
+    "errors": 6,
+    "validate": 13,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 796
+   },
+   "note": "Checked by hand: WMI time 20261218093005.123456-000 (UTC) is 14:30 on a Pakistan PC (UTC+5); /Date(1797586205000)/ = 20,805 days after 1 Jan 1970 + 9:30:05 = 18 Dec 2026 09:30:05 UTC; '18.12.2026 14:30:05' (German), '12/18/2026 2:30 PM' (US) and Urdu digits read as 18 Dec 2026 14:30; '04/03/2026' is read day first and flagged as unclear. With the newest point at 14:30 and the PC clock at 20:30, Windows' 1440-minute rule means the next point is allowed after 2026-12-19 14:30, which the app warns about before asking and explains afterwards when the before/after list shows no new sequence number. The description is single-quoted for PowerShell (', curly single quotes doubled; $, backticks and double quotes stay literal) and the script goes in -EncodedCommand as an argument list. Limits: admin and System Protection are detected from IsUserAnAdmin and the registry (RPSessionInterval, DisableSR policy), which says whether protection is on for any drive, not specifically C:; Windows' error text then covers the rest. It does not turn System Protection on or change the creation frequency for you (it says where to); it never deletes restore points. WMI times are assumed to carry their own UTC offset; restore-point type numbers above 13 show as 'Other (type N)'.",
+   "problems": []
+  },
+  {
    "key": "windows/display-resolution-switcher",
    "name": "Display Resolution Switcher",
    "platform": "windows",
@@ -26435,6 +26499,38 @@
    "problems": []
   },
   {
+   "key": "android/reminder-by-location",
+   "name": "Reminder by Location",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 46,
+    "errors": 1,
+    "validate": 25,
+    "inputs": 6,
+    "outputs": 9,
+    "readme": 969
+   },
+   "note": "Checked by hand: from 31.5210, 74.3600 to the Office at 31.5204, 74.3587 the flat-Earth formula gives north 66.72 m and east 123.22 m, so 140.1 m at a bearing of 241.6 degrees (SW), inside its 200 m radius; one degree on the equator is 111,195.1 m and half the globe is pi x 6,371,008.8 = 20,015,114.4 m; the edge rule was traced step by step (inside, edge jitter, out, back after 30 min inside a 60 min gap, back after 65 min). Honest limits: with the app closed it relies on Android's own LocationManager proximity alerts (no Play services), which need location set to Allow all the time on Android 10+, are checked only every few minutes, so a reminder can come a few minutes late or be missed on a very short visit, and Android may fire once at start if you already stand inside a place before the app has a fix. Without that permission it watches only while its screen is open, and says so. Not tried on a real phone here (no emulator).",
+   "problems": []
+  },
+  {
    "key": "android/event-countdown",
    "name": "Event Countdown",
    "platform": "android",
@@ -27040,6 +27136,38 @@
     "readme": 608
    },
    "note": "Checked by hand: parked 14:20, now 16:25 = 2 h 05 min, 3 started hours at Rs 50 + 2 x 30 = Rs 110; a 3-hour ticket runs to 17:20 (55 min left). 23:30 to 00:45 = 1 h 15 min (Rs 80) with a 1-hour ticket out at 00:30. Walk back from 31.4720, 74.2700 to 31.4697, 74.2728: 0.0023 deg = 255.8 m south, 0.0028 deg x cos 31.47 = 265.6 m east, about 368.7 m (shown 370 m) south-east, 5 min at 5 km/h; one degree of latitude = 111.2 km due north. Limits: no GPS, camera or alarm in this framework, so the user pastes coordinates from a maps app and sets their own alarm; stays over 24 hours are not handled; fee model is first hour + each started hour with an optional daily cap.",
+   "problems": []
+  },
+  {
+   "key": "android/do-not-disturb-scheduler",
+   "name": "Do Not Disturb Scheduler",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 42,
+    "errors": 1,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 920
+   },
+   "note": "Checked by hand for the week from Sunday 20 Dec 2026 with Night (every day 23:00-07:00, priority only), Work (Mon-Fri 09:00-17:00, alarms only) and Jummah (Fri 13:00-14:30, total silence): priority 7 h + 6 x 8 h + 1 h = 56 h, alarms 40 h less the 1 h 30 min overlap = 38 h 30 min, total silence 1 h 30 min, 96 h in all; at Fri 13:30 total silence holds and the next change is 14:30 to alarms only, quiet until 17:00; a Friday 22:00-02:00 rule holds at Saturday 01:59 but not Friday 01:00. Switch steps traced: off -> priority (normal remembered) -> total (overlap) -> priority -> normal put back; the user turning Do Not Disturb off during quiet hours is respected until they end; End quiet hours now puts the found mode back. Honest limits: switching uses an inexact alarm, so it can be a few minutes late; it needs the Do Not Disturb access settings page (explained and opened by the app; without it you get start and end notifications instead); from Android 15 the switch is an app-owned Do Not Disturb rule, so the app can turn off only its own. Not tried on a real phone here.",
    "problems": []
   },
   {
@@ -27840,6 +27968,102 @@
     "readme": 578
    },
    "note": "Checked by hand: 'WIFI:T:WPA;S:Home WiFi;P:khan2026!;;' is 36 bytes -> version 3-M (2-M holds 26, 3-M 42), 29 x 29; ; , : \\ and \" are escaped with a backslash; open network 'WIFI:T:nopass;S:Cafe;H:true;;'; WPA needs 8-63 printable ASCII or 64 hex digits, WEP 5/13 characters or 10/26 hex; SSID at most 32 bytes (12 Urdu letters = 24 bytes OK, 17 = 34 refused). The password is hidden in the result text and Copy result. Same QR encoder and reference tests as QR Code Maker. Limits: WPA3-only uses T:SAE, which some older scanners do not know (the note says to pick WPA/WPA2 on mixed routers); the password is saved on the phone like any form value.",
+   "problems": []
+  },
+  {
+   "key": "android/text-scanner-ocr",
+   "name": "Text Scanner (OCR)",
+   "platform": "android",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 7
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 62,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 13,
+    "readme": 649
+   },
+   "note": "Pure-Kotlin OCR (Sauvola threshold, projection-profile deskew, blob lines, split-by-recognition for touching letters, nearest-example classifier over 2,656 stored examples from 8 free typefaces). Measured in the JVM test on 36 rendered lines in each of 4 typefaces (Liberation Sans 22 px, Liberation Serif 30 px, DejaVu Sans 20 px, and Carlito 26 px which is not among the stored examples), turned 1.2 to 3 degrees, with blur, uneven light and grain: digits 100% (760 of 760), letters 99.3 to 99.8%. In development, unseen Caladea (serif) 26 px at 3.5 degrees read 98.9% digits / 95.9% letters and unseen Inter 100%. Hand-checked: tidy-up of a 6-line scan gives 19 words, 113 characters (100 without spaces), 20471 + 12,450 + 3 = 32,924, phone/date/time kept out of the sum; Otsu of a 40/200 picture is (40 + 199) / 2 = 119; dashes drawn at tan 3 degrees read as 3.0 degrees. Limits, said in the app: printed English letters, digits and common signs only (no handwriting, Urdu, italics or decorative fonts); small blurred serif print (capitals under about 12 px) reads badly, so the app asks for capitals of about 16 px; two-column pages come out line by line across both columns; the camera mode reads a 1280 x 720 preview frame, so whole pages go through Pick photo. The form below is a tidy-up tool (hyphen joins, paragraphs, O/0 and l/1 fixes inside numbers, phone/CNIC/date/amount finder) and its sum note warns that quantities are added too.",
+   "problems": []
+  },
+  {
+   "key": "android/document-scanner",
+   "name": "Document Scanner",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 15,
+    "asserts": 95,
+    "errors": 13,
+    "validate": 18,
+    "inputs": 7,
+    "outputs": 7,
+    "readme": 644
+   },
+   "note": "Checked by hand: A4 at 200 dpi needs 1,654 x 2,339 px (3.9 MP), 5.5 MP at 70% fill; a 12 MP camera gives sqrt(8.4e6 / 96.67 sq in) = 295 dpi, the app keeps 2,480 px = 212 dpi. Homography of the unit square onto (0,0),(0.5,0),(0.5,0.5),(0,1) gives bottom row (1,0,1); shoelace area 5,150; pentagon's largest quad 100; Bradley threshold on a 5x5 patch; PDF xref offsets each point at 'N 0 obj', 20-byte entries, /Count 2, placement 718.11 x 538.58 at (61.89, 28.35). Live part: old Camera API preview + full-size takePicture (own small DocCamera, since the shared OldCamera has no takePicture), EXIF-aware turning, automatic edges (Otsu on a blurred grey copy, largest light region, convex hull, largest quadrilateral) with draggable corners and a magnifier, region-decoded full-size perspective warp, colour/grey/B&W, reorder/turn/delete, PDF written in pure Kotlin. Saves to Documents/Scans via MediaStore on Android 10+, to the app's own folder on 8-9 (said on screen) plus Save a copy to... (system picker) on all. Honest limits: edge finding needs a light page on a darker surface (otherwise the user drags the corners); pages are capped at 2,480 px (about 212 dpi on A4) and 60 pages per PDF for memory; no OCR; not tested on a device here.",
+   "problems": []
+  },
+  {
+   "key": "android/pdf-viewer-lite",
+   "name": "PDF Viewer (lite)",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 65,
+    "errors": 14,
+    "validate": 17,
+    "inputs": 8,
+    "outputs": 11,
+    "readme": 588
+   },
+   "note": "Checked by hand: 240 pages with 60 read leaves 180 (25%), 180 x 2 min = 6 h 0 min, at 30 min a day 12 days from Sun 20 Dec 2026 = Thu 31 Dec; by 3 Jan (15 days counting today) 180/15 = 12 pages = 24 min a day; ranges 1-5, 8, 10-12 = 9 pages = 5 sheets double-sided. Hand-built PDFs: version 1.7, /Root -> /Pages /Count 3, incremental update counts 4, titles from escaped literal, octal \\351 = e-acute, UTF-16 hex (Urdu), /Encrypt detected; render size 100x200 pt at 3x capped to 2,000 x 4,000 (8 MP). Live part: ACTION_OPEN_DOCUMENT with persistable read permission, PdfRenderer by reflection rendering one page at a time on a worker thread (bitmap capped at 4,096 px a side and 8 MP), back/next, tap sides to turn, pinch and -/+ zoom to 400%, go to page, last page remembered per document URI, 8 recent documents, file closed in onPause and reopened on return. Friendly messages for password-protected (PdfRenderer cannot open them; said plainly), damaged, cut-short and moved/deleted files. Honest limits: no text search or selection (PdfRenderer draws pictures only); the app cannot appear in other apps' 'Open with' lists because the shared manifest has no PDF intent filter, so PDFs are opened from inside the app; page count from bytes is unknown when everything is packed in compressed object streams (PdfRenderer's count is used once open); not tested on a device here.",
    "problems": []
   },
   {
@@ -28896,6 +29120,70 @@
     "readme": 636
    },
    "note": "Checked by hand: pages 1-162 of the 604-page Madani mushaf = 26.8%; page 163 is in Juz 9 (Juz n starts at page 20(n-1)+2, Juz 30 at 582); read today so 17 Dec to 15 Jan = 30 days for 442 pages = 15 a day; last 7 days 72 pages = 10.3 a day -> about 43 days (28 Jan 2027); a 30-page booklet read 1-20, 21-30 then 1-5 counts one khatam and 16.7%. Other mushaf sizes give approximate Juz, labelled 'about'.",
+   "problems": []
+  },
+  {
+   "key": "android/islamic-duas-collection",
+   "name": "Islamic Duas Collection",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 42,
+    "errors": 8,
+    "validate": 8,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 627
+   },
+   "note": "Checked by hand: search 2:201 -> no. 42; 20:26 -> 40 (range 20:25-28); Arabic '\u0631\u0628\u0646\u0627 \u0622\u062a\u0646\u0627' typed without marks -> 42 and 44 only (phrase match); Food -> 4 duas, 0 Qur'an / 4 hadith; dua of the day 2026-01-01 = epoch day 20,454 mod 47 = 9 -> no. 10. 47 duas. QUR'AN (Sahih International English, simple script, no pause marks; 'and say' verses shown as recited alone): Az-Zukhruf 43:13-14, Al-Baqarah 2:127, Al-Anbiya 21:87, Aal-Imran 3:173, At-Tawbah 9:129, Al-Baqarah 2:156, Al-Qasas 28:24, Al-Mu'minun 23:97-98, Al-A'raf 7:23, Al-Mu'minun 23:118, Al-Baqarah 2:286, Al-Hashr 59:10, Al-Isra 17:24, Al-Furqan 25:74, Ibrahim 14:40-41, Ta-Ha 20:114, Ta-Ha 20:25-28, Al-Baqarah 2:201 (note: Bukhari 6389), Aal-Imran 3:8, Al-Kahf 18:10. HADITH (Hisn al-Muslim wording, sunnah.com numbers): Abu Dawud 5088 + Tirmidhi 3388; Muslim 2692; Bukhari 5376 + Muslim 2022; Abu Dawud 3767; Muslim 2734; Abu Dawud 2357; Abu Dawud 5095 + Tirmidhi 3426; Muslim 2018; Bukhari 142 + Muslim 375; Abu Dawud 30 + Tirmidhi 7; Muslim 1342; Muslim 2708; Bukhari 6324 (sleep and waking); Muslim 234; Muslim 713 (entering and leaving masjid); Abu Dawud 1522; Bukhari 6346 + Muslim 2730; Bukhari 6369; Bukhari 3616; Bukhari 6306; Bukhari 834 + Muslim 2705; Ibn Majah 925; Tirmidhi 2140; Bukhari 6224; Bukhari 1032. Limits: written from memory with no source text in the repo to check against (no app holds Qur'an data); narrations of a dua differ by a word (e.g. Sayyid al-Istighfar 'wa abu'u [laka] bidhanbi' \u2014 Hisn form used), so a scholar should proofread every Arabic line against a Mushaf and sunnah.com before release. Favourites are a typed/starred number list, not a separate database. Hadith items include a few hasan-graded Sunan narrations (Abu Dawud/Tirmidhi/Ibn Majah), labelled by collection.",
+   "problems": []
+  },
+  {
+   "key": "android/hadith-of-the-day",
+   "name": "Hadith of the Day",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 37,
+    "errors": 7,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 597
+   },
+   "note": "Checked by hand: 1970-01-01 -> hadith 1; 1969-12-31 -> 45 (floorMod -1); 2026-01-01 = day 20,454 = 45x454+24 -> no. 25 (Muslim 2588), previous day Wed 31 Dec = 24, next Fri 2 Jan = 26; 2026-01-07 -> 31. 45 hadith, sunnah.com numbering (Bukhari Fath al-Bari, Muslim Abdul Baqi), English plain translations, Arabic only on 7 short sayings (Bukhari 13, 10, 6116, 6416, 5027, 69; Muslim 55). List: Bukhari 1 + Muslim 1907; Bukhari 8 + Muslim 16; Muslim 8; Bukhari 13 + Muslim 45; Bukhari 10; Bukhari 6018 + Muslim 47; Bukhari 6116; Muslim 55; Muslim 49; Muslim 2564; Muslim 2699; Bukhari 52 + Muslim 1599; Muslim 1015; Muslim 2577; Muslim 1955; Bukhari 2989 + Muslim 1009; Muslim 2553; Muslim 38; Muslim 223; Bukhari 6502; Bukhari 6416; Bukhari 6094 + Muslim 2607; Bukhari 5027; Bukhari 6114 + Muslim 2609; Muslim 2588; Muslim 1631; Muslim 2664; Muslim 2999; Bukhari 6407; Bukhari 7563 + Muslim 2694; Bukhari 6011 + Muslim 2586; Bukhari 2442 + Muslim 2580; Muslim 54; Bukhari 7288 + Muslim 1337; Bukhari 2697 + Muslim 1718; Bukhari 1903; Bukhari 38 + Muslim 760; Bukhari 39; Bukhari 69; Muslim 2626; Bukhari 5376 + Muslim 2022; Bukhari 2320 + Muslim 1553; Bukhari 5971 + Muslim 2548; Bukhari 7376 + Muslim 2319; Bukhari 6405 + Muslim 2691. Where Bukhari and Muslim word a hadith differently the an-Nawawi Forty wording is used and labelled; long hadith are shortened and marked (\u2026). Limits: English and numbers written from memory without the source text in the repo, so a scholar should check each against sunnah.com before release; Share uses the Android share sheet, Copy result copies the same text.",
    "problems": []
   },
   {

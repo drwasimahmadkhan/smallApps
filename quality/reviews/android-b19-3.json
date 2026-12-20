@@ -1,0 +1,20 @@
+{
+ "android/text-scanner-ocr": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 8,
+  "edges": 7,
+  "note": "Pure-Kotlin OCR (Sauvola threshold, projection-profile deskew, blob lines, split-by-recognition for touching letters, nearest-example classifier over 2,656 stored examples from 8 free typefaces). Measured in the JVM test on 36 rendered lines in each of 4 typefaces (Liberation Sans 22 px, Liberation Serif 30 px, DejaVu Sans 20 px, and Carlito 26 px which is not among the stored examples), turned 1.2 to 3 degrees, with blur, uneven light and grain: digits 100% (760 of 760), letters 99.3 to 99.8%. In development, unseen Caladea (serif) 26 px at 3.5 degrees read 98.9% digits / 95.9% letters and unseen Inter 100%. Hand-checked: tidy-up of a 6-line scan gives 19 words, 113 characters (100 without spaces), 20471 + 12,450 + 3 = 32,924, phone/date/time kept out of the sum; Otsu of a 40/200 picture is (40 + 199) / 2 = 119; dashes drawn at tan 3 degrees read as 3.0 degrees. Limits, said in the app: printed English letters, digits and common signs only (no handwriting, Urdu, italics or decorative fonts); small blurred serif print (capitals under about 12 px) reads badly, so the app asks for capitals of about 16 px; two-column pages come out line by line across both columns; the camera mode reads a 1280 x 720 preview frame, so whole pages go through Pick photo. The form below is a tidy-up tool (hyphen joins, paragraphs, O/0 and l/1 fixes inside numbers, phone/CNIC/date/amount finder) and its sum note warns that quantities are added too.",
+  "fixed": [
+   "i-dots lost by blur made i read as l: added dotless-i and dotless-j examples labelled i and j",
+   "touching letters (rn, ra, 00) read as one: cut at thin columns and at dips of the top or bottom edge, choosing the cheapest reading of the pieces",
+   "deskew filled new corners with white, drawing false edges and streaks on shaded paper: now filled with the border's mean grey",
+   "a row of commas under capitals became a line of its own: bands made only of short blobs are no longer lines",
+   "small print read poorly: pictures of small letters are doubled in size first (within an 8-megapixel limit)",
+   "Otsu returned the bottom of an empty gap (40 for a 40/200 picture): now the middle of the gap",
+   "a 12-megapixel photo was decoded at full size: the decode step now halves it to at most 1.5 x 2,600 px",
+   "nearly every character was flagged unsure: the unsure distance was raised so only poor matches count, and many unsure ones ask for a better photo"
+  ],
+  "drop": false
+ }
+}

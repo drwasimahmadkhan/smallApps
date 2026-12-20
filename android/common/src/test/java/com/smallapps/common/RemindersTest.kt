@@ -160,4 +160,56 @@ class RemindersTest {
         assertTrue(Reminders.maySend(d("2026-12-18"), 47, d("2026-12-18")))
         assertFalse(Reminders.maySend(d("2026-12-18"), 48, d("2026-12-18")))
     }
+
+    // ----- Arrival reminders at places -----
+
+    @Test fun placeGeometryAndArrivalRule() {
+        // One degree of latitude along a meridian is πR/180 = 111,195.1 m; due north is 0°, north-east rounds to NE.
+        assertEquals(111_195.1, PlaceAlerts.distanceM(10.0, 20.0, 11.0, 20.0), 0.2)
+        assertEquals(0.0, PlaceAlerts.bearingDeg(10.0, 20.0, 11.0, 20.0), 1e-9)
+        assertEquals("NE", PlaceAlerts.compassPoint(44.0))
+        assertEquals("N", PlaceAlerts.compassPoint(350.0))
+        assertEquals(0.0, PlaceAlerts.distanceM(31.5, 74.3, 31.5, 74.3), 0.0)
+        assertTrue(PlaceAlerts.usableFix(80.0, 50.0))
+        assertFalse(PlaceAlerts.usableFix(300.0, 200.0))
+        assertTrue(PlaceAlerts.initial(null).armed)
+        assertFalse(PlaceAlerts.initial(PlaceZone.EDGE).armed)
+        // A clock moved back does not block the next arrival for ever.
+        assertTrue(PlaceAlerts.step(PlaceState(true, 5_000_000L), PlaceZone.INSIDE, 1_000L, 3_600_000L).second)
+    }
+
+    @Test fun placesAndArrivalLogAreKept() {
+        val places = listOf(SavedPlace("Home", 31.4697, 74.2728, 150.0, "Geyser off"), SavedPlace("Bank", -33.5, 151.2, 300.0, ""))
+        assertEquals(places, PlaceAlerts.decode(PlaceAlerts.encode(places)))
+        assertEquals(emptyList<SavedPlace>(), PlaceAlerts.decode("damaged"))
+        assertEquals(emptyList<SavedPlace>(), PlaceAlerts.decode(PlaceAlerts.encode(listOf(SavedPlace("Far", 95.0, 0.0, 150.0)))))
+        val line = PlaceAlerts.logLine(at("2026-12-18T08:05"), "Home")
+        assertEquals("2026-12-18 08:05, Home", line)
+        assertEquals("a\nb\n$line", PlaceAlerts.addToLog("a\n\nb", line))
+        assertEquals("b\n$line", PlaceAlerts.addToLog("a\nb", line, max = 2))
+        assertTrue(PlaceAlerts.key(places[0]) != PlaceAlerts.key(places[0].copy(radiusM = 200.0)))
+    }
+
+    // ----- Quiet hours -----
+
+    @Test fun quietRulesAreCheckedAndKept() {
+        val rules = listOf(QuietHours.rule(ALL_WEEKDAYS, 1380, 420, QuietHours.PRIORITY, "Night"),
+            QuietHours.rule(setOf(DayOfWeek.FRIDAY), 780, 870, QuietHours.TOTAL, "Jummah"))
+        assertEquals(rules, QuietHours.decode(QuietHours.encode(rules)))
+        assertEquals(emptyList<QuietRule>(), QuietHours.decode("x"))
+        assertEquals(480, QuietHours.lengthMinutes(rules[0]))
+        assertThrows(InputError::class.java) { QuietHours.rule(ALL_WEEKDAYS, 600, 600, QuietHours.ALARMS) }
+        assertThrows(InputError::class.java) { QuietHours.rule(emptySet(), 600, 700, QuietHours.ALARMS) }
+        assertEquals(QuietHours.ALARMS, QuietHours.parseLevel("Alarms  Only", "the mode"))
+        val state = QuietState(QuietHours.FILTER_ALL, QuietHours.FILTER_PRIORITY, at("2026-12-21T07:00"))
+        assertEquals(state, QuietHours.decodeState(QuietHours.encodeState(state)))
+        assertEquals(QuietState(), QuietHours.decodeState(null))
+        // Rules covering every minute of the week never change, so there is no next change and no end.
+        val always = listOf(QuietHours.rule(ALL_WEEKDAYS, 0, 1439, QuietHours.TOTAL), QuietHours.rule(ALL_WEEKDAYS, 1439, 1, QuietHours.TOTAL))
+        assertNull(QuietHours.nextChange(always, at("2026-12-18T12:00")))
+        assertNull(QuietHours.quietUntil(always, at("2026-12-18T12:00")))
+        assertEquals("Quiet hours are over: Do Not Disturb is back to how it was before.", QuietHours.changeMessage(0, null, switched = true))
+    }
+
+    private val ALL_WEEKDAYS = Reminders.ALL_DAYS
 }

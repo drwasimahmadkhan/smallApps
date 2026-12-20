@@ -1,0 +1,2 @@
+# Shared reminder notifications (adds the notification and restart permissions); also the alarm and receivers this app uses
+reminders

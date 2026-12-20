@@ -1,0 +1,2 @@
+# Camera for photographing pages, only while the screen is open (asked when the app opens; pictures stay on the phone until you save a PDF)
+android.permission.CAMERA

@@ -1,0 +1,2 @@
+# Camera for reading text straight from the camera, only while the screen is open (asked when you press Camera; pictures stay on the phone)
+android.permission.CAMERA

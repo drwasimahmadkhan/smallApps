@@ -1,0 +1,6 @@
+# Your position, to see when you reach a saved place (asked when you press Start watching or Use my position)
+android.permission.ACCESS_FINE_LOCATION
+# Android 12+ needs the approximate one asked for together with the precise one
+android.permission.ACCESS_COARSE_LOCATION
+# Only if you choose "Allow all the time" after the in-app explanation: Android's proximity alerts then remind you with the app closed
+android.permission.ACCESS_BACKGROUND_LOCATION

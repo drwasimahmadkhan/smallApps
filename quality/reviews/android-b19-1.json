@@ -1,0 +1,21 @@
+{
+ "android/reminder-by-location": {
+  "useful": 8, "complete": 7, "correct": 9, "edges": 8,
+  "note": "Checked by hand: from 31.5210, 74.3600 to the Office at 31.5204, 74.3587 the flat-Earth formula gives north 66.72 m and east 123.22 m, so 140.1 m at a bearing of 241.6 degrees (SW), inside its 200 m radius; one degree on the equator is 111,195.1 m and half the globe is pi x 6,371,008.8 = 20,015,114.4 m; the edge rule was traced step by step (inside, edge jitter, out, back after 30 min inside a 60 min gap, back after 65 min). Honest limits: with the app closed it relies on Android's own LocationManager proximity alerts (no Play services), which need location set to Allow all the time on Android 10+, are checked only every few minutes, so a reminder can come a few minutes late or be missed on a very short visit, and Android may fire once at start if you already stand inside a place before the app has a fix. Without that permission it watches only while its screen is open, and says so. Not tried on a real phone here (no emulator).",
+  "fixed": ["My first hand figure for half the globe was wrong (20,015,086.8); recomputed as 20,015,114.4 m and the test corrected",
+            "Arrivals column now names its window (last N days)",
+            "A rough network fix no longer replaces a better GPS fix from the last 15 seconds, so arrivals are not judged on a 1 km cell fix",
+            "Use my position waits for a fix within 50 m, or the best after 20 s, and gives up with a message after 90 s",
+            "Places you already stand at when watching starts do not remind you until you have left them"],
+  "drop": false
+ },
+ "android/do-not-disturb-scheduler": {
+  "useful": 8, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand for the week from Sunday 20 Dec 2026 with Night (every day 23:00-07:00, priority only), Work (Mon-Fri 09:00-17:00, alarms only) and Jummah (Fri 13:00-14:30, total silence): priority 7 h + 6 x 8 h + 1 h = 56 h, alarms 40 h less the 1 h 30 min overlap = 38 h 30 min, total silence 1 h 30 min, 96 h in all; at Fri 13:30 total silence holds and the next change is 14:30 to alarms only, quiet until 17:00; a Friday 22:00-02:00 rule holds at Saturday 01:59 but not Friday 01:00. Switch steps traced: off -> priority (normal remembered) -> total (overlap) -> priority -> normal put back; the user turning Do Not Disturb off during quiet hours is respected until they end; End quiet hours now puts the found mode back. Honest limits: switching uses an inexact alarm, so it can be a few minutes late; it needs the Do Not Disturb access settings page (explained and opened by the app; without it you get start and end notifications instead); from Android 15 the switch is an app-owned Do Not Disturb rule, so the app can turn off only its own. Not tried on a real phone here.",
+  "fixed": ["Android 15+: putting back now switches the app's own rule off instead of re-setting the old mode as a new app rule (which could have left the phone silenced)",
+            "Typed rules are applied only on Turn on or Apply changes, so a half-typed rule never switches Do Not Disturb",
+            "Turn Do Not Disturb off is hidden where Android would not let the app switch the user's own mode off",
+            "Status line no longer doubles its brackets"],
+  "drop": false
+ }
+}
