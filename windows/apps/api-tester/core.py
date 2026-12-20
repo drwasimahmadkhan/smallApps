@@ -7,7 +7,6 @@ MAX_REDIRECTS times, and the Authorization and Cookie headers are dropped when a
 from __future__ import annotations
 
 import codecs
-import gzip
 import http.client
 import json
 import re
@@ -133,7 +132,8 @@ def _one(method, scheme, host, port, path, headers, data, timeout, verify, max_b
     else:
         conn = http.client.HTTPConnection(host, port, timeout=timeout)
     try:
-        conn.putrequest(method, path, skip_accept_encoding=any(k.lower() == "accept-encoding" for k, _ in headers))
+        conn.putrequest(method, path, skip_host=any(k.lower() == "host" for k, _ in headers),  # one Host only
+                        skip_accept_encoding=any(k.lower() == "accept-encoding" for k, _ in headers))
         for k, v in headers:
             conn.putheader(k, v)
         if data is not None and not any(k.lower() == "content-length" for k, _ in headers):
@@ -191,24 +191,33 @@ def send(method: str, url: str, headers: list[tuple[str, str]], data: bytes | No
     elapsed = (time.perf_counter() - start) * 1000
     truncated = len(body) > max_bytes
     resp = Response(status, reason, version, rheaders, body[:max_bytes], elapsed, current, redirects, truncated)
-    resp.body = decode_transfer(resp)
+    resp.body, cut = decode_transfer(resp, max_bytes)
+    resp.truncated = resp.truncated or cut
     return resp
 
 
-def decode_transfer(resp: Response) -> bytes:
-    """Undo gzip/deflate Content-Encoding (the request asks for none, but some servers send it anyway)."""
+def _inflate(data: bytes, wbits: int, limit: int) -> tuple[bytes, bool]:
+    """Decompress at most `limit` bytes (a few MB of gzip can unpack to gigabytes: never unpack it all)."""
+    d = zlib.decompressobj(wbits)
+    out = d.decompress(data, limit + 1)
+    return out[:limit], len(out) > limit
+
+
+def decode_transfer(resp: Response, limit: int = MAX_RESPONSE) -> tuple[bytes, bool]:
+    """Undo gzip/deflate Content-Encoding (the request asks for none, but some servers send it anyway).
+    Returns (body, cut) where cut says the unpacked body was longer than `limit` and was cut there."""
     enc = resp.header("Content-Encoding").lower().strip()
     if not resp.body or resp.truncated or enc not in ("gzip", "x-gzip", "deflate"):
-        return resp.body
+        return resp.body, False
     try:
         if enc in ("gzip", "x-gzip"):
-            return gzip.decompress(resp.body)[:MAX_RESPONSE]
+            return _inflate(resp.body, 16 + zlib.MAX_WBITS, limit)
         try:
-            return zlib.decompress(resp.body)[:MAX_RESPONSE]
+            return _inflate(resp.body, zlib.MAX_WBITS, limit)
         except zlib.error:
-            return zlib.decompress(resp.body, -zlib.MAX_WBITS)[:MAX_RESPONSE]
-    except (OSError, zlib.error, EOFError):
-        return resp.body
+            return _inflate(resp.body, -zlib.MAX_WBITS, limit)
+    except zlib.error:
+        return resp.body, False
 
 
 def charset(content_type: str) -> str:

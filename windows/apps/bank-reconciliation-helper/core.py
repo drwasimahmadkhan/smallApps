@@ -29,6 +29,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from smallapps_win.spec import InputError, fail, number
+from smallapps_win.files import csv_safe_cell
 
 MAX_AMOUNT = 10 ** 12          # rupees; far above any shop's single entry
 MAX_FILE = 50 * 1024 * 1024    # bytes; a book this big is not a shop's book
@@ -58,6 +59,20 @@ def text(value, label: str, *, required: bool = True, max_len: int = MAX_TEXT) -
     if t[:1] in ("=", "+", "@"):
         fail(f"{label} cannot start with =, + or @ (Excel would treat it as a formula).")
     return t
+
+
+def cell_out(value) -> str:
+    """A cell as written into the CSV book. Text that Excel would run as a formula (it starts with = + - @, a tab
+    or a return) gets a leading ' (files.csv_safe_cell); plain numbers like -1,250 stay numbers. Text that
+    already starts with ' gets one more, so cell_in gives back exactly what was typed."""
+    s = "" if value is None else str(value)
+    return "'" + s if s[:1] == "'" else csv_safe_cell(s)
+
+
+def cell_in(t: str) -> str:
+    """Undo cell_out when the book is read back: '-5 kg comes back as -5 kg."""
+    t = t.replace("\r\n", "\n").replace("\r", "\n")
+    return t[1:] if t[:1] == "'" and t[1:2] in ("=", "+", "-", "@", "'", "\t", "\n") else t
 
 
 def money(value, label: str, *, allow_zero: bool = False, required: bool = True) -> int:
@@ -193,8 +208,9 @@ def _table(path: Path, columns: list[str]):
     where = {}
     for col in columns:
         if key(col) not in header:
-            fail(f"{path.name} is not this kind of book: it has no \"{col}\" column. "
-                 f"The first row should be: {', '.join(columns)}.")
+            fail(f"{path.name} does not look like a book made by this app: its first row has no \"{col}\" "
+                 f"column. Choose the right book file, or type a new file name to start a new book. "
+                 f"A book's first row is: {', '.join(columns)}.")
         where[col] = header.index(key(col))
     return raw, enc, delim, rows, where, h
 
@@ -209,7 +225,7 @@ def read_book(path: Path, columns: list[str]) -> list[tuple[int, dict]]:
         r = rows[i]
         if not any(c.strip() for c in r):
             continue
-        out.append((i + 1, {col: clean(r[j]) if j < len(r) else "" for col, j in where.items()}))
+        out.append((i + 1, {col: cell_in(clean(r[j])) if j < len(r) else "" for col, j in where.items()}))
     return out
 
 
@@ -239,7 +255,7 @@ def at_row(n: int, fn, *args, **kw):
 def append_row(path: Path, columns: list[str], values: dict, *, refuse_duplicate: bool = True) -> int:
     """Add one row at the end of the book (created with a header if new). Never rewrites old rows.
     Returns the spreadsheet row number of the new row."""
-    new = [values.get(c, "") for c in columns]
+    new = [cell_out(values.get(c, "")) for c in columns]
     try:
         if not path.exists():
             buf = io.StringIO()
@@ -255,7 +271,7 @@ def append_row(path: Path, columns: list[str], values: dict, *, refuse_duplicate
         width = max([len(rows[h])] + [j + 1 for j in where.values()]) if h is not None else len(columns)
         line = [""] * width
         for col, j in where.items():
-            line[j] = values.get(col, "")
+            line[j] = cell_out(values.get(col, ""))
         if h is None:
             line = new
         last = next((r for r in reversed(rows) if any(c.strip() for c in r)), None)
@@ -415,7 +431,7 @@ def read_side(path: Path, side: str) -> dict:
         fail(f"{path.name} has more than {MAX_ROWS:,} rows, which is more than this app handles.")
     mf = month_first_file([(n, {"Date": r[c["date"]] if c["date"] < len(r) else ""}) for n, r in body_rows], "Date")
     minus = "dr" if side == "bank" else "cr"
-    out, balance = [], None
+    out, balances = [], []
 
     def cell(r, k):
         j = c[k]
@@ -428,7 +444,7 @@ def read_side(path: Path, side: str) -> dict:
             fail(f"Row {n} of {path.name}: {e}")
     for n, r in body_rows:
         if cell(r, "bal"):
-            balance = at(n, signed, cell(r, "bal"), "Balance", minus)
+            balances.append((n, at(n, signed, cell(r, "bal"), "Balance", minus)))
         if c["in"] is not None and c["out"] is not None:
             a_in = at(n, money, cell(r, "in"), "Money in", allow_zero=True, required=False)
             a_out = at(n, money, cell(r, "out"), "Money out", allow_zero=True, required=False)
@@ -443,7 +459,12 @@ def read_side(path: Path, side: str) -> dict:
         day = at(n, parse_date, cell(r, "date"), "Date", month_first=mf)
         chq = re.sub(r"\D", "", cell(r, "chq")).lstrip("0")
         out.append({"row": n, "date": day, "dir": d, "amount": amt, "desc": cell(r, "desc")[:80], "chq": chq})
-    return {"rows": out, "balance": balance, "has_balance": c["bal"] is not None}
+    # The closing balance is on the newest row. Many downloads list the oldest first (the last Balance is the
+    # newest), but some list the newest first: then the FIRST Balance is the closing one, not the last.
+    newest_first = len(out) > 1 and out[0]["date"] > out[-1]["date"]
+    row, balance = (balances[0] if newest_first else balances[-1]) if balances else (None, None)
+    return {"rows": out, "balance": balance, "balance_row": row, "newest_first": newest_first,
+            "has_balance": c["bal"] is not None}
 
 
 def match(book: list[dict], bank: list[dict], days: int) -> list[tuple[dict, dict]]:
@@ -539,5 +560,12 @@ def run(v: dict) -> Result:
                 for e, b in sorted(pairs, key=lambda p: (p[0]["date"], p[0]["row"]))]
         cols = ["Book date", "Book description", "Bank date", "Bank description", "Cheque no", "Amount", "Days to clear"]
         note = "Each bank entry is matched to one book entry at most."
+    taken = [f"the {what} balance is from row {side['balance_row']} of {p.name}"
+             + (" (the file lists the newest entries first)" if side["newest_first"] else "")
+             for what, side, p, typed in (("bank", bank, bank_p, v.get("bank_balance")),
+                                          ("book", book, book_p, v.get("book_balance")))
+             if not clean(typed) and side["balance_row"] is not None]
+    if taken:
+        note += " As typed balances were empty, " + " and ".join(taken) + "."
     return Result(items=items, columns=cols, rows=rows,
                   note=note + " Both files should cover the same period, ending on the statement date.")

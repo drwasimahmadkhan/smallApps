@@ -18,6 +18,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from smallapps_win.spec import InputError, fail, number
+from smallapps_win.files import csv_safe_cell
 
 MAX_FILE = 50 * 1024 * 1024    # bytes; a book this big is not a personal book
 MAX_TEXT = 120
@@ -48,6 +49,20 @@ def text(value, label: str, *, required: bool = True, max_len: int = MAX_TEXT) -
     return t
 
 
+def cell_out(value) -> str:
+    """A cell as written into the CSV book. Text that Excel would run as a formula (it starts with = + - @, a tab
+    or a return) gets a leading ' (files.csv_safe_cell); plain numbers like -1,250 stay numbers. Text that
+    already starts with ' gets one more, so cell_in gives back exactly what was typed."""
+    s = "" if value is None else str(value)
+    return "'" + s if s[:1] == "'" else csv_safe_cell(s)
+
+
+def cell_in(t: str) -> str:
+    """Undo cell_out when the book is read back: '-5 kg comes back as -5 kg."""
+    t = t.replace("\r\n", "\n").replace("\r", "\n")
+    return t[1:] if t[:1] == "'" and t[1:2] in ("=", "+", "-", "@", "'", "\t", "\n") else t
+
+
 def long_text(value, label: str, *, required: bool = True, max_len: int = 20000) -> str:
     """Text that keeps its line breaks and indents (only blank lines at the ends are trimmed)."""
     t = str(value if value is not None else "").replace("\r\n", "\n").replace("\r", "\n")
@@ -59,17 +74,6 @@ def long_text(value, label: str, *, required: bool = True, max_len: int = 20000)
     if "\x00" in t:
         fail(f"{label} has a hidden NUL character in it; paste it as plain text.")
     return t
-
-
-def cell_out(t: str) -> str:
-    """A long text as stored in the CSV. Text that starts like a formula (=, +, -, @) gets a leading ' so
-    Excel shows it as text; cell_in takes it off again, so the text comes back exactly as typed."""
-    return "'" + t if t[:1] in ("=", "+", "-", "@", "'", "\t") else t
-
-
-def cell_in(t: str) -> str:
-    t = t.replace("\r\n", "\n").replace("\r", "\n")
-    return t[1:] if t[:1] == "'" and t[1:2] in ("=", "+", "-", "@", "'", "\t") else t
 
 
 def _date_parts(t: str, month_first: bool = False):
@@ -197,8 +201,9 @@ def _table(path: Path, columns: list[str]):
     where = {}
     for col in columns:
         if key(col) not in header:
-            fail(f"{path.name} is not this kind of book: it has no \"{col}\" column. "
-                 f"The first row should be: {', '.join(columns)}.")
+            fail(f"{path.name} does not look like a book made by this app: its first row has no \"{col}\" "
+                 f"column. Choose the right book file, or type a new file name to start a new book. "
+                 f"A book's first row is: {', '.join(columns)}.")
         where[col] = header.index(key(col))
     return raw, enc, delim, rows, where, h
 
@@ -214,7 +219,7 @@ def read_book(path: Path, columns: list[str], keep: tuple[str, ...] = ()) -> lis
         r = rows[i]
         if not any(c.strip() for c in r):
             continue
-        out.append((i + 1, {col: (cell_in(r[j]) if col in keep else clean(r[j])) if j < len(r) else ""
+        out.append((i + 1, {col: (cell_in(r[j]) if col in keep else cell_in(clean(r[j]))) if j < len(r) else ""
                             for col, j in where.items()}))
     return out
 
@@ -236,7 +241,7 @@ def append_rows(path: Path, columns: list[str], new_rows: list[dict], *, refuse_
             w = csv.writer(buf, lineterminator="\r\n")
             w.writerow(columns)
             for values in new_rows:
-                w.writerow([values.get(c, "") for c in columns])
+                w.writerow([cell_out(values.get(c, "")) for c in columns])
             with open(path, "x", encoding="utf-8-sig", newline="") as f:  # BOM: Excel shows Urdu letters
                 f.write(buf.getvalue())
             return 2
@@ -247,11 +252,11 @@ def append_rows(path: Path, columns: list[str], new_rows: list[dict], *, refuse_
         lines = []
         for values in new_rows:
             if h is None:
-                lines.append([values.get(c, "") for c in columns])
+                lines.append([cell_out(values.get(c, "")) for c in columns])
                 continue
             line = [""] * width
             for col, j in where.items():
-                line[j] = values.get(col, "")
+                line[j] = cell_out(values.get(col, ""))
             lines.append(line)
         last = next((r for r in reversed(rows) if any(c.strip() for c in r)), None)
 

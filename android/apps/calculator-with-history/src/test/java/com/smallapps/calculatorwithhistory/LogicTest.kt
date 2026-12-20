@@ -42,6 +42,12 @@ class LogicTest {
         assertEquals("1, in 2 lines", o.items[2].second)
         assertEquals("3.3333", o.rows[0][2])
         assertEquals("-0.5", run(mapOf("tape" to "1 - 1.5")).items[0].second)
+        // Whole answers at the limit keep all their zeros with 0 decimals: 999,999,999,999,999.6 rounds to 1,000,000,000,000,000.
+        assertEquals("1,000,000,000,000,000", run(mapOf("tape" to "1,000,000,000,000,000", "decimals" to "0")).items[0].second)
+        assertEquals("1000000000000000", run(mapOf("tape" to "999999999999999.6", "decimals" to "0", "commas" to "false")).items[0].second)
+        assertEquals("3", run(mapOf("tape" to "10 / 4", "decimals" to "0")).items[0].second) // 2.5 rounds half up to 3
+        // Lakh grouping in a tape line: 1,25,000 - 8,400 = 1,16,600 (shown with thousands commas).
+        assertEquals("116,600", run(mapOf("tape" to "1,25,000 - 8,400")).items[0].second)
     }
 
     @Test fun bad() {

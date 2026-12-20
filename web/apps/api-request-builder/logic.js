@@ -12,7 +12,8 @@
   const TOKEN = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
 
   function quote(s, shell) {
-    return shell === 'ps' ? "'" + String(s).replace(/'/g, "''") + "'" : "'" + String(s).replace(/'/g, "'\\''") + "'";
+    // PowerShell also treats the curly quotes ‘ ’ ‚ ‛ as single quotes, so each is doubled too.
+    return shell === 'ps' ? "'" + String(s).replace(/['\u2018\u2019\u201A\u201B]/g, q => q + q) + "'" : "'" + String(s).replace(/'/g, "'\\''") + "'";
   }
 
   function parseHeaders(text) {
@@ -67,7 +68,9 @@
       if (!has('Content-Type')) headers.push(['Content-Type', 'application/json']);
       dataArgs.push(['--data-raw', body]);
     } else if (sendBody && type === 'form') {
-      for (const [k, v] of parsePairs(body, 'Form field')) dataArgs.push(['--data-urlencode', `${k}=${v}`]);
+      // curl encodes only the value of name=value and reads a file for name@file, so the name is
+      // encoded here: "e-mail@work" becomes e-mail%40work instead of a file name.
+      for (const [k, v] of parsePairs(body, 'Form field')) dataArgs.push(['--data-urlencode', `${encodeURIComponent(k)}=${v}`]);
     } else if (sendBody && type === 'text') {
       if (!has('Content-Type')) headers.push(['Content-Type', 'text/plain']);
       dataArgs.push(['--data-raw', body]);
@@ -93,7 +96,7 @@
       { id: 'url', label: 'URL', type: 'text', value: 'https://api.example.com/v1/orders', wide: true },
       { id: 'params', label: 'Query parameters (key=value, one per line)', type: 'textarea', rows: 3, value: 'notify=true' },
       { id: 'headers', label: 'Headers (Name: value, one per line)', type: 'textarea', rows: 4, value: 'Accept: application/json' },
-      { id: 'token', label: 'Bearer token (optional)', type: 'text', value: '' },
+      { id: 'token', label: 'Bearer token (optional, never saved)', type: 'text', value: '', noSave: true },
       { id: 'bodyType', label: 'Body', type: 'select', value: 'json', options: [{ value: 'none', label: 'No body' }, { value: 'json', label: 'JSON' }, { value: 'form', label: 'Form fields (key=value lines)' }, { value: 'text', label: 'Plain text' }] },
       { id: 'body', label: 'Body content', type: 'textarea', rows: 6, value: '{\n  "item": "Chai",\n  "qty": 2\n}' },
       { id: 'shell', label: 'Command for', type: 'select', value: 'bash', options: [{ value: 'bash', label: 'bash / zsh (Linux, macOS, Git Bash, WSL)' }, { value: 'ps', label: 'PowerShell 7.3+ (curl.exe)' }] },

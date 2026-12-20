@@ -630,12 +630,173 @@
     return out;
   }
 
+  // ---- Drawings (the value of a type: 'draw' input) ----
+  // Freehand: { width, height, strokes: [{ color: '#rrggbb', size, erase, points: [[x, y], ...] }] }
+  // in canvas pixels (x right, y down, 0, 0 at the top-left corner of the pad).
+  // Grid (pixel art): { cols, rows, cells: ['' (empty) or '#rrggbb', ...] } row by row from the top left.
+  const DRAW_MAX_SIDE = 4000, DRAW_MAX_STROKES = 5000, DRAW_MAX_POINTS = 200000, DRAW_MAX_PEN = 400, GRID_MAX = 128;
+  const HEX6 = /^#[0-9a-f]{6}$/i;
+
+  /**
+   * The drawing from a draw input, checked and copied, or null when there is none yet.
+   * Anything that is not a drawing this runtime makes is refused with a friendly message.
+   */
+  function drawingInput(v, label) {
+    if (v === undefined || v === null || v === '') return null;
+    const bad = () => fail(`Could not read ${label || 'the drawing'}. Press Clear and draw it again.`);
+    if (typeof v !== 'object') bad();
+    const whole = (n, max) => Number.isInteger(n) && n >= 1 && n <= max;
+    if (v.cells !== undefined) {
+      if (!whole(v.cols, GRID_MAX) || !whole(v.rows, GRID_MAX) || !Array.isArray(v.cells) || v.cells.length !== v.cols * v.rows) bad();
+      const cells = v.cells.map(c => { if (c === '' || c === null || c === undefined) return ''; if (typeof c !== 'string' || !HEX6.test(c)) bad(); return c.toLowerCase(); });
+      return { grid: true, cols: v.cols, rows: v.rows, width: v.cols, height: v.rows, cells };
+    }
+    if (!whole(v.width, DRAW_MAX_SIDE) || !whole(v.height, DRAW_MAX_SIDE)) bad();
+    const list = v.strokes === undefined ? [] : v.strokes;
+    if (!Array.isArray(list)) bad();
+    if (list.length > DRAW_MAX_STROKES) fail(`${sentence(label || 'the drawing')} has ${fmt(list.length, 0)} strokes. The limit is ${fmt(DRAW_MAX_STROKES, 0)}: press Clear and draw it again.`);
+    const far = 10 * Math.max(v.width, v.height);
+    let total = 0;
+    const strokes = list.map(st => {
+      if (!st || typeof st !== 'object' || typeof st.color !== 'string' || !HEX6.test(st.color) || !Array.isArray(st.points) || !st.points.length) bad();
+      if (typeof st.size !== 'number' || !Number.isFinite(st.size) || st.size < 0.5 || st.size > DRAW_MAX_PEN) bad();
+      total += st.points.length;
+      if (total > DRAW_MAX_POINTS) fail(`${sentence(label || 'the drawing')} is too detailed (over ${fmt(DRAW_MAX_POINTS, 0)} points). Press Clear and draw it again.`);
+      const points = st.points.map(p => {
+        if (!Array.isArray(p) || p.length < 2 || typeof p[0] !== 'number' || typeof p[1] !== 'number' || !Number.isFinite(p[0]) || !Number.isFinite(p[1]) || Math.abs(p[0]) > far || Math.abs(p[1]) > far) bad();
+        return [p[0], p[1]];
+      });
+      return { color: st.color.toLowerCase(), size: st.size, erase: !!st.erase, points };
+    });
+    return { grid: false, width: v.width, height: v.height, strokes };
+  }
+
+  /**
+   * Paints strokes onto img as a canvas does with round caps and joins: every pixel
+   * whose centre is within size / 2 of the stroke's path is covered, with a one-pixel
+   * soft edge (coverage = size / 2 + 0.5 - distance, clamped to 0..1). Overlaps
+   * within one stroke never darken it. An erase stroke removes paint (alpha) instead.
+   * opts: scale (default 1) and dx, dy, so a point x, y lands at x × scale + dx, y × scale + dy.
+   */
+  function drawStrokes(img, strokes, opts) {
+    const o = opts || {}, s = o.scale === undefined ? 1 : o.scale, ox = o.dx || 0, oy = o.dy || 0;
+    const W = img.width, H = img.height, d = img.data;
+    for (const st of strokes) {
+      const r = st.size * s / 2, pts = st.points.map(p => [p[0] * s + ox, p[1] * s + oy]);
+      let mx0 = Infinity, my0 = Infinity, mx1 = -Infinity, my1 = -Infinity;
+      for (const p of pts) { mx0 = Math.min(mx0, p[0]); my0 = Math.min(my0, p[1]); mx1 = Math.max(mx1, p[0]); my1 = Math.max(my1, p[1]); }
+      const bx0 = Math.max(0, Math.floor(mx0 - r - 1)), by0 = Math.max(0, Math.floor(my0 - r - 1));
+      const bx1 = Math.min(W, Math.ceil(mx1 + r + 1)), by1 = Math.min(H, Math.ceil(my1 + r + 1));
+      if (bx0 >= bx1 || by0 >= by1) continue;
+      const bw = bx1 - bx0, cov = new Float32Array(bw * (by1 - by0));
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[Math.min(i + 1, pts.length - 1)];
+        if (i > 0 && i === pts.length - 1) break; // the last point is the end of the previous segment
+        const vx = b[0] - a[0], vy = b[1] - a[1], len2 = vx * vx + vy * vy;
+        const x0 = Math.max(bx0, Math.floor(Math.min(a[0], b[0]) - r - 1)), x1 = Math.min(bx1, Math.ceil(Math.max(a[0], b[0]) + r + 1));
+        const y0 = Math.max(by0, Math.floor(Math.min(a[1], b[1]) - r - 1)), y1 = Math.min(by1, Math.ceil(Math.max(a[1], b[1]) + r + 1));
+        for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+          const px = x + 0.5 - a[0], py = y + 0.5 - a[1];
+          const t = len2 > 0 ? Math.max(0, Math.min(1, (px * vx + py * vy) / len2)) : 0;
+          const ex = px - t * vx, ey = py - t * vy;
+          const c = Math.min(1, r + 0.5 - Math.sqrt(ex * ex + ey * ey));
+          const k = (y - by0) * bw + (x - bx0);
+          if (c > cov[k]) cov[k] = c;
+        }
+      }
+      const rgb = parseHexColor(st.color), col = [rgb[0], rgb[1], rgb[2], 0];
+      for (let y = by0; y < by1; y++) for (let x = bx0; x < bx1; x++) {
+        const c = cov[(y - by0) * bw + (x - bx0)];
+        if (c <= 0) continue;
+        const i = (y * W + x) * 4;
+        if (st.erase) d[i + 3] = Math.round(d[i + 3] * (1 - c));
+        else { col[3] = c * 255; blendPixel(d, i, col); }
+      }
+    }
+    return img;
+  }
+
+  /** A new width × height image with the strokes painted on it: transparent, or over opts.background [r, g, b]. */
+  function rasterStrokes(width, height, strokes, opts) {
+    const img = drawStrokes(imageNew(width, height), strokes, opts);
+    return opts && opts.background ? imageFlatten(img, opts.background) : img;
+  }
+
+  /** The box the ink of the strokes covers (erase strokes left out), pen width included, or null when there is none. */
+  function strokeBounds(strokes) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const st of strokes) {
+      if (st.erase) continue;
+      const r = st.size / 2;
+      for (const p of st.points) { x0 = Math.min(x0, p[0] - r); y0 = Math.min(y0, p[1] - r); x1 = Math.max(x1, p[0] + r); y1 = Math.max(y1, p[1] + r); }
+    }
+    return x0 === Infinity ? null : { x0, y0, x1, y1, width: x1 - x0, height: y1 - y0 };
+  }
+
+  /**
+   * Scale and offset that draw the ink box `b` (from strokeBounds) into an image
+   * `width` pixels wide with `pad` pixels of margin on every side; the height follows the shape.
+   * Returns { scale, dx, dy, width, height } for drawStrokes / rasterStrokes.
+   */
+  function fitStrokes(b, width, pad) {
+    const p = pad || 0, inner = width - 2 * p;
+    if (inner < 1) fail(`The width must be more than twice the margin (${fmt(2 * p, 0)} pixels).`);
+    const scale = inner / Math.max(b.width, 1e-9);
+    const height = Math.max(1, Math.round(b.height * scale)) + 2 * p;
+    checkSize(width, height, 'The image');
+    return { scale, dx: p - b.x0 * scale, dy: p + (height - 2 * p - b.height * scale) / 2 - b.y0 * scale, width, height };
+  }
+
+  /** The smallest box holding every pixel that is not fully transparent, or null when the image is empty. */
+  function inkBounds(img) {
+    const W = img.width, d = img.data;
+    let x0 = W, y0 = img.height, x1 = -1, y1 = -1;
+    for (let y = 0; y < img.height; y++) for (let x = 0; x < W; x++) {
+      if (d[(y * W + x) * 4 + 3] === 0) continue;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+    return x1 < 0 ? null : { x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 };
+  }
+
+  /** img cut down to its ink (inkBounds) with `pad` transparent pixels around it; null when there is no ink. */
+  function imageTrim(img, pad) {
+    const b = inkBounds(img), p = pad || 0;
+    if (!b) return null;
+    if (!Number.isInteger(p) || p < 0) fail('The margin must be a whole number of pixels, 0 or more.');
+    const out = imageNew(b.width + 2 * p, b.height + 2 * p);
+    return imageDraw(out, imageCrop(img, b.x, b.y, b.width, b.height), p, p);
+  }
+
+  /** img enlarged k times with nearest-neighbour sampling: every pixel becomes a k × k block, edges stay sharp. */
+  function scaleNearest(img, k) {
+    if (!Number.isInteger(k) || k < 1) fail('The scale must be a whole number, 1 or more.');
+    const W = img.width * k, H = img.height * k;
+    checkSize(W, H, 'The enlarged image');
+    const out = new Uint8ClampedArray(W * H * 4), d = img.data;
+    for (let y = 0; y < H; y++) {
+      const sy = Math.floor(y / k);
+      for (let x = 0; x < W; x++) {
+        const i = (sy * img.width + Math.floor(x / k)) * 4, j = (y * W + x) * 4;
+        out[j] = d[i]; out[j + 1] = d[i + 1]; out[j + 2] = d[i + 2]; out[j + 3] = d[i + 3];
+      }
+    }
+    return { width: W, height: H, data: out };
+  }
+
+  /** One pixel per cell of a grid drawing: its colour, or transparent for an empty cell. */
+  function cellsImage(cols, rows, cells) {
+    const img = imageNew(cols, rows);
+    cells.forEach((c, i) => { if (c) { const rgb = parseHexColor(c); img.data.set([rgb[0], rgb[1], rgb[2], 255], i * 4); } });
+    return img;
+  }
+
   return {
     convertUnits, unitConverterSpec,
     InputError, fail, toNumber, readNumber, num, optionalNum, hasOwn, own, choice, sentence, round, fmt, fmtLakh, fmtSmart, money, pct, sum, pmt,
     parseDate, formatDate, longDate, daysBetween, addDays, addMonths, ymdDiff, isLeapYear, daysInMonth, utcDate, todayISO,
     WEEKDAYS, MONTHS, csvEscape, csvSafeCell, toCSV, csvFile, CSV_BOM, parseCSV, lines, rng, randInt, shuffle, DAY_MS,
     MAX_IMAGE_PIXELS, IMAGE_FORMATS, imageNew, imageInput, imagePixel, setPixel, imageCrop, imageResize, resampleWeights, blendPixel, imageFillRect, imageDraw,
-    parseHexColor, toHex, fitRatio, coverCrop, imageFlatten, imageSeeThrough, fileSize, imageFilename, icoFromPngs
+    parseHexColor, toHex, fitRatio, coverCrop, imageFlatten, imageSeeThrough, fileSize, imageFilename, icoFromPngs,
+    drawingInput, drawStrokes, rasterStrokes, strokeBounds, fitStrokes, inkBounds, imageTrim, scaleNearest, cellsImage, DRAW_MAX_SIDE, GRID_MAX
   };
 });

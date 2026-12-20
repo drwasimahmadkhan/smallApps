@@ -9,11 +9,11 @@ from __future__ import annotations
 
 import os
 import shutil
-import stat
 import time
 import zipfile
 from pathlib import Path, PurePosixPath
 
+from smallapps_win.files import WalkStats, walk_files
 from smallapps_win.spec import fail
 
 MAX_TOTAL = 50 * 1024 ** 3        # 50 GB unpacked per zip
@@ -24,21 +24,12 @@ RESERVED = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"
 
 
 
-def is_link(path) -> bool:
-    """A symlink or a Windows junction (never followed, so the search cannot leave the folder or loop)."""
-    try:
-        st = os.lstat(path)
-    except OSError:
-        return True
-    return stat.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT
-
-def find_zips(folder: Path, recursive: bool) -> list[Path]:
+def find_zips(folder: Path, recursive: bool, stats: WalkStats | None = None) -> list[Path]:
+    """Zip files in the folder (and subfolders). files.walk_files never follows links or Windows junctions,
+    so the search cannot leave the folder or loop, and a linked .zip file is not picked up either."""
     if not folder.is_dir():
         fail(f"Folder not found: {folder}")
-    found = []
-    for dirpath, dirs, files in os.walk(folder):
-        dirs[:] = [d for d in dirs if recursive and not is_link(Path(dirpath) / d)]
-        found += [Path(dirpath) / f for f in files if f.lower().endswith(".zip") and (Path(dirpath) / f).is_file()]
+    found = [p for p in walk_files(folder, recursive, stats=stats) if p.suffix.lower() == ".zip"]
     return sorted(found, key=lambda p: str(p).lower())
 
 
@@ -65,7 +56,7 @@ def safe_parts(name: str) -> list[str] | None:
     if any(p == ".." for p in parts):
         return None
     for p in parts:
-        if set(p) & BAD_CHARS or p.rstrip(". ") != p or p.split(".")[0].upper() in RESERVED:
+        if set(p) & BAD_CHARS or p.rstrip(". ") != p or p.split(".")[0].rstrip(" ").upper() in RESERVED:
             return None
     return parts
 
@@ -138,7 +129,12 @@ def extract(info: dict, target: Path, password: str = "", flatten: bool = True) 
     if free is not None and info["bytes"] > free:
         fail(f"it needs {info['bytes'] / 1024 ** 3:.1f} GB but the drive has only {free / 1024 ** 3:.1f} GB free")
     strip = single_top(info) if flatten else None
-    target.mkdir(parents=True)
+    try:
+        target.mkdir(parents=True)
+    except FileExistsError:
+        fail(f"the folder {target.name} appeared meanwhile; run again to use a new name")
+    except OSError as err:
+        fail(f"could not make the folder {target} ({getattr(err, 'strerror', None) or err})")
     written = 0
     try:
         with zipfile.ZipFile(info["path"]) as z:

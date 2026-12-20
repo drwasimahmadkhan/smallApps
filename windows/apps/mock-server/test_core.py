@@ -112,3 +112,21 @@ def test_bad_routes_are_refused_with_the_reason():
         run(delay="-5")
     with pytest.raises(InputError, match="not running"):
         app.compute({"action": core.ACTIONS[1]})
+
+
+def test_stuck_client_is_cut_off_after_the_timeout(monkeypatch):
+    import socket
+
+    assert core.Handler.timeout == core.REQUEST_TIMEOUT == 10
+    monkeypatch.setattr(core.Handler, "timeout", 0.5)
+    port = core.start(core.parse_routes('{"GET /a": {"ok": true}}'), 0)["port"]
+    try:
+        s = socket.create_connection(("127.0.0.1", port), timeout=5)
+        s.sendall(b"GET /a HTTP/1.1\r\nHost: x\r\n")  # headers never finished: a stuck client
+        t = time.perf_counter()
+        assert s.recv(100) == b""  # the server closed the connection
+        assert time.perf_counter() - t < 4
+        s.close()
+        assert call(port, "GET", "/a")[:3:2] == (200, {"ok": True})  # the server still answers others
+    finally:
+        core.stop()

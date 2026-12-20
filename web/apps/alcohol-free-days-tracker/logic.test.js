@@ -49,3 +49,10 @@ test('refuses bad dates and settings with a friendly message', () => {
   assert.throws(() => run({ goal: '8' }), /at most 7/);
   assert.throws(() => run({ start: '2000-01-01' }), /at most 10 years/);
 });
+
+test('a comma or tab between the date and the count works too; a lone comma or missing date is refused', () => {
+  const m = readDays('2026-12-01, 3\n2026-12-02\t2\n2026-12-03,', L.parseDate('2026-12-01'), L.parseDate('2026-12-31'));
+  assert.deepEqual([...m], [['2026-12-01', 3], ['2026-12-02', 2], ['2026-12-03', null]]);
+  assert.throws(() => run({ days: ', 3' }), /valid date for the date on line 1/);
+  assert.throws(() => run({ days: '2026-12-05 1,5' }), /Commas in the drinks on line 1 may only group thousands/);
+});

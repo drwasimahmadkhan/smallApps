@@ -2758,7 +2758,7 @@
    "key": "web/api-request-builder",
    "name": "API Request Builder",
    "platform": "web",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -2772,18 +2772,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 18,
+    "tests": 6,
+    "asserts": 22,
     "errors": 7,
     "validate": 15,
     "inputs": 10,
     "outputs": 6,
     "readme": 834
    },
-   "note": "Hand-checked output: default POST gives curl 'https://api.example.com/v1/orders?notify=true' with Accept and an added Content-Type: application/json and --data-raw of the 32-byte body, no needless -X POST; HEAD uses -I (curl -X HEAD waits for a body); q=chai & biscuits encodes to chai%20%26%20biscuits and joins an existing ?page=2 with &; it's quotes as 'it'\\''s' in bash and 'it''s' in PowerShell. Limits: bash/zsh and PowerShell 7.3+ only (Windows PowerShell 5.1 drops embedded double quotes, which the note says); no file uploads (-F) or cookies.",
+   "note": "Re-audit FIXED. Checked by hand: default POST builds curl 'https://api.example.com/v1/orders?notify=true' with Accept and Content-Type headers and a 32-byte JSON body and no needless -X POST; 'q=chai & biscuits' encodes to q=chai%20%26%20biscuits; bash escapes it's as 'it'\\''s', PowerShell as 'it''s'; HEAD uses -I, DELETE uses -X DELETE. Limit: it builds the command only; it cannot send requests (no network by design).",
    "problems": []
   },
   {
@@ -4191,7 +4191,7 @@
     "outputs": 7,
     "readme": 768
    },
-   "note": "Checked by hand: Pakistan International Airlines -> PIA; Federal Board of Revenue -> FBR (FBOR counting 'of'); state-of-the-art -> SOTA with small words, SA without; Water and Power Development Authority at 2 letters -> WAPODEAU; dots -> P.I.A.; a phrase of only small words still gets an acronym (TOA); Urdu first letters work. Limits: real acronyms often pick letters by ear (WAPDA, NADRA); this tool applies a fixed rule and shows the words it used so the user can adjust.",
+   "note": "Re-audit PASS. Checked by hand: Federal Board of Revenue gives FBR (FBOR counting 'of'), state-of-the-art gives SOTA / SA, Water and Power Development Authority with 2 letters gives WAPODEAU, Urdu letters work. Letter count limited to whole 1-3, symbols-only lines refused naming the line. Limit: purely mechanical, it does not invent pronounceable names.",
    "problems": []
   },
   {
@@ -4223,7 +4223,7 @@
     "outputs": 7,
     "readme": 779
    },
-   "note": "Checked by hand: Listen/Silent yes (sorted letters eilnst); Dormitory/'Dirty room!' yes ignoring spaces and punctuation, no when spaces count (extra: space); apple/pale -> missing p; stressed/desert -> missing s \u00d72; Caf\u00e9/face no unless accents are ignored; Urdu \u0633\u0644\u0627\u0645/\u0645\u0627\u0644\u0633 yes; Listen/Listen reported as the same word, not an anagram. Defaults: 3 of 4 (Listens has an extra s). Limits: checks given words, it does not search a dictionary for anagrams.",
+   "note": "Re-audit PASS. Checked by hand: Listen vs Silent/Enlist/Tinsel are anagrams (letters eilnst), Listens has an extra s; apple vs pale is missing one p; stressed vs desert is missing s x2; Dormitory = Dirty room only when spaces are ignored; Caf\u00e9 = face only with accents ignored; Urdu letters compared correctly.",
    "problems": []
   },
   {
@@ -7287,15 +7287,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 22,
-    "errors": 8,
+    "tests": 6,
+    "asserts": 25,
+    "errors": 9,
     "validate": 8,
     "inputs": 7,
     "outputs": 9,
     "readme": 746
    },
-   "note": "Weighted by hand: (80x20 + 90x30 + 70x50)/100 = 78, simple 240/3 = 80. Needed next value: weighted (80 x 125 - 7800)/25 = 88; simple 85 x 4 - 240 = 100. Credit-hour weights (3.0 x 3 + 4.0 x 1)/4 = 3.25 show weights need not add to 100.",
+   "note": "Re-audit FIXED. Checked by hand: (80 x 20 + 90 x 30 + 70 x 50) / 100 = 78, simple (80 + 90 + 70) / 3 = 80; next item of weight 25 for an average of 80 needs (80 x 125 - 7,800) / 25 = 88; credit hours (3.0 x 3 + 4.0 x 1) / 4 = 3.25; (1,25,000 + 75,000) / 2 = 100,000.",
    "problems": []
   },
   {
@@ -7359,7 +7359,7 @@
     "outputs": 12,
     "readme": 800
    },
-   "note": "Checked 26 of 40 = 65%; to reach 75% needs 16 in a row (42/56 = 75%); 75.5% needs 18 (43/57 = 75.44% is short). 36 of 40 can miss 8 (36/48 = 75%), not 9. With 20 classes left, 75% of 60 = 45 so attend 19. All comparisons in hundredths of a percent, so no rounding errors at the boundary. 100% after a missed class is reported as impossible.",
+   "note": "Re-audit PASS. Checked by hand: 26 of 40 = 65%; 16 more in a row gives 42/56 = 75%; at 75.5% 18 are needed (43/57 = 75.44% is short); 20 left: 75% of 60 = 45 so 19 of the 20, best 46/60 = 76.67%; 36 of 40 can miss 8 (36/48 = 75%) but not 9. Percentages handled in hundredths so 75% boundaries are exact.",
    "problems": []
   },
   {
@@ -8119,15 +8119,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 18,
+    "tests": 5,
+    "asserts": 21,
     "errors": 8,
     "validate": 10,
     "inputs": 8,
     "outputs": 11,
     "readme": 771
    },
-   "note": "Checked one day by hand: breastfeed 20 min, bottles 90 + 120 ml, sleep 90 min, wet, dirty, and a wet-and-dirty diaper -> 3 feeds, 210 ml, 20 min nursing, 1 h 30 min sleep, 2 wet, 2 dirty; last feed 12:00 with a 3-hour gap -> next around 15:00. A 23:00 feed with a 2.5 h gap rolls to 01:30 the next day. 3 + 4 + 3 fl oz over two days averages 5.0 fl oz. Limits: sleep is counted on the day it started; the log lives in this browser only.",
+   "note": "Re-audit PASS. Checked by hand: one day with a 20 min breastfeed, bottles of 90 and 120 ml, 90 min sleep and wet/dirty/both diapers gives 3 feeds, 210 ml, 1 h 30 min sleep, 2 wet and 2 dirty; last feed 12:00 + 3 h = 15:00; 23:00 + 2.5 h = 01:30 next day; 3 + 4 + 3 fl oz over 2 days averages 5.0 fl oz. Limits: sleep counts on the day it started; a half-logged day looks low (said in the note).",
    "problems": []
   },
   {
@@ -8471,15 +8471,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 23,
-    "errors": 9,
+    "tests": 6,
+    "asserts": 26,
+    "errors": 11,
     "validate": 13,
     "inputs": 4,
     "outputs": 9,
     "readme": 853
    },
-   "note": "Checked by hand for Fri 20 Nov to Thu 17 Dec 2026 (28 days) with drinks on 21, 23, 27, 28 Nov and 4, 11 Dec: 22 of 28 days free (78.6%); current streak 12-17 Dec = 6 days counting today; longest 5-10 Dec = 6 days; Monday weeks: 23 Nov has 4 free days (goal 5 not met), 30 Nov and 7 Dec have 6 (met) -> 2 of 3 full weeks; 11 drinks over 6 days = 1.8 average. Drinking on 15-17 Dec leaves the current week 1 free + 3 to come = 4 < 5, so 'No'. Limits: you list drinking days (everything else counts as free), so a day you forgot to log counts as alcohol-free; drinks are whatever unit you use; the health note is general advice, not a treatment plan.",
+   "note": "Re-audit FIXED. Checked by hand: Fri 20 Nov to Thu 17 Dec 2026 is 28 days; 6 drinking days leaves 22 free (78.6%), current streak 12-17 Dec = 6 days, longest 5-10 Dec = 6 days, 11 drinks on 6 days = average 1.8; Monday-to-Sunday weeks of 23 Nov (4 free), 30 Nov (6), 7 Dec (6) meet a goal of 5 in 2 of 3. Dates are strict, future dates and duplicates refused. Limit: whole days only, no time of day.",
    "problems": []
   },
   {
@@ -9207,15 +9207,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 24,
+    "tests": 6,
+    "asserts": 28,
     "errors": 5,
     "validate": 7,
     "inputs": 7,
     "outputs": 10,
     "readme": 692
    },
-   "note": "Checked Facebook 200,000 / 50,000 = 4x, CPA 1,250, profit 40% x 200,000 - 50,000 = 30,000, ROI 60%; totals 260,000 / 80,000 = 3.25x, CPA 80,000 / 55 = 1,454.55, profit 24,000; break-even ROAS 100 / 40 = 2.5x so Google at 2x loses 6,000; 30,000 fees give 2.36x and a 6,000 loss.",
+   "note": "Re-audit FIXED. Checked by hand: Facebook 50,000 spend / 200,000 revenue / 40 orders gives ROAS 4x, CPA 1,250, profit 200,000 x 40% - 50,000 = 30,000, ROI 60%; totals 260,000 / 80,000 = 3.25x, break-even ROAS 100 / 40 = 2.5x. Grouped amounts (50,000) are read through L.num. Limit: fees are not split across campaigns in the per-campaign table.",
    "problems": []
   },
   {
@@ -9311,7 +9311,7 @@
     "outputs": 7,
     "readme": 990
    },
-   "note": "Checked by hand: PJJ123C in set B = 104 + 48 + 84 + 126 + 68 + 90 + 114 + 245 = 879, 879 mod 103 = 55; 1234 = Start C, 12, 34, check (105 + 12 + 68) mod 103 = 82, giving bars 211232 112232 131123 121241 2331112 from the Code 128 table; AB12345678 switches to set C after AB (check 57). The symbol table was checked for 11 modules per symbol, an even bar total and 107 distinct patterns. At 0.5 mm per bar, 1234 is 77 modules = 38.5 mm wide. Limits: sets B and C only (no control characters or GS1-128 FNC1); the tagline says 'for products', but supermarket retail codes need EAN-13 with a GS1 Pakistan number, which the note says plainly. The on-screen picture is drawn with an added style rule because the runtime cannot show images; the SVG file is the print copy. An independent decoder for Code 128 was not available offline.",
+   "note": "Re-audit PASS. Checked by hand: PJJ123C in set B gives 104 + 48 + 84 + 126 + 68 + 90 + 114 + 245 = 879, 879 mod 103 = check 55; 1234 is Start C, 12, 34, check 185 mod 103 = 82; AB12345678 switches to set C after AB (check 57). All 107 bar patterns compared with the Code 128 symbol table (11 modules each, stop 13). 1234 at 0.5 mm is 77 modules = 38.5 mm. Limit: Code 128 only; EAN-13 retail codes are honestly left out.",
    "problems": []
   },
   {
@@ -10726,7 +10726,7 @@
    "key": "web/air-conditioner-size-calculator",
    "name": "Air Conditioner Size Calculator",
    "platform": "web",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -10739,19 +10739,19 @@
    "review": {
     "useful": 9,
     "complete": 8,
-    "correct": 7,
+    "correct": 8,
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 18,
+    "tests": 6,
+    "asserts": 21,
     "errors": 6,
     "validate": 7,
     "inputs": 7,
     "outputs": 15,
     "readme": 739
    },
-   "note": "Checked 14 x 12 ft room in a very hot city: 168 x 60 = 10,080 BTU/h = 0.84 ton -> 1 ton; top floor x 1.25 = 12,600 -> 1.5 ton; 12 ft ceiling, 4 people and kitchen = 12,096 + 1,200 + 4,000 = 17,296. Limits: a rule of thumb (60/45/30 BTU per sq ft by climate, matching common dealer guidance of 1 ton per 150-200 sq ft in Pakistani summers), not a full heat-load survey; the note says so.",
+   "note": "Re-audit FIXED. Checked by hand: 14 x 12 ft = 168 sq ft x 60 BTU = 10,080 BTU/h = 0.84 ton, buy 1 ton; roof in sun x 1.25 = 12,600 = 1.05 ton, buy 1.5 ton; 12 ft ceiling + 4 people + kitchen = 12,096 + 1,200 + 4,000 = 17,296. A rough heat balance for a 168 sq ft Lahore room (walls, window, air leaks, 2 people, lights) also comes to about 0.8-0.9 ton, so the 60 BTU/sq ft figure is reasonable. Limits: a rule of thumb; dealers often size larger, and an uninsulated top-floor roof may add more than 25%.",
    "problems": []
   },
   {
@@ -11223,15 +11223,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 23,
+    "tests": 6,
+    "asserts": 29,
     "errors": 5,
     "validate": 5,
     "inputs": 5,
     "outputs": 19,
     "readme": 863
    },
-   "note": "Checked by hand: 1920 x 1080 = 16:9 (gcd 120), new width 1280 gives 720; 1366 x 768 = 683:384, 0.05% wider than 16:9; fitting 4000 x 3000 into 1920 x 1080 gives 1440 x 1080 with 480 px of side bars, filling gives 1920 x 1440 cutting 360 from the height; 1000 x 750 to width 854 is 640.5, shown as 640 (even, for video) or 641 (whole). Decimal sizes (8.5 x 11 in) give a decimal ratio rather than a fake fraction.",
+   "note": "Re-audit FIXED. Checked by hand: 1920 x 1080 = 16:9, width 1280 gives 720 (66.67%); 1366 x 768 = 683:384, 0.05% wider than 16:9; 4000 x 3000 fitted into 1920 x 1080 is 1440 x 1080 with 480 of side bars, filling is 1920 x 1440 cutting 360; 854 wide from 1000 x 750 is 640.5, 640 even or 641 whole; US Letter 8.5 x 11 in = 17:22; A4 210 x 297 = 70:99.",
    "problems": []
   },
   {
@@ -12035,6 +12035,102 @@
    "problems": []
   },
   {
+   "key": "web/signature-pad",
+   "name": "Signature Pad",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 34,
+    "errors": 9,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 926
+   },
+   "note": "Checked by hand: a 200-pixel line with pen 4 (ink box 204 \u00d7 4) at PNG width 224 and margin 10 gives scale 1, a 224 \u00d7 24 PNG with the line at y = 12 from x 12 to 212; pixel rows 11-13 are inked (centres within 2 px), row 14 is not; at width 418 / margin 5 the scale is 2 and the SVG path is M9 9L409 9 with stroke-width 8. Drawing works with mouse, finger and stylus through the new shared draw input (pointer events, touch-action none, Undo, Clear). Limits: keyboard-only users cannot draw; a drawn signature is only a picture, and the app says so plainly.",
+   "problems": []
+  },
+  {
+   "key": "web/drawing-pad",
+   "name": "Drawing Pad",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 5,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 923
+   },
+   "note": "Checked by hand on a 40 \u00d7 20 pad: red pen 2 from (10,10) to (30,10), eraser pen 4 at (20,10): pixel (15,9) red, (20,9) rubbed back to white, (21,9) keeps alpha 255 \u00d7 (1 \u2212 (2.5 \u2212 1.581)) = 21 so over white it is (255, 234, 234), (23,9) untouched; at 2\u00d7 pixel (30,19) is red and (30,17) white. Limits: no layers, shapes or fill bucket; nothing is saved between visits (by design, said on the page).",
+   "problems": []
+  },
+  {
+   "key": "web/pixel-art-editor",
+   "name": "Pixel Art Editor",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 32,
+    "errors": 8,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 1048
+   },
+   "note": "Checked by hand: 8 \u00d7 8 grid with red at squares 0 and 63 and blue at row 1 column 1, exported at 2 px per square: a 16 \u00d7 16 PNG with red at (0,0)-(1,1), blue at (2,2)-(3,3), transparent at (2,0), red at (15,15); text copy 'A.......', '.B......', '.......A' with legend A = #ff0000, B = #0000ff; 64 \u00d7 64 at 64 px per square is exactly 4,096 wide. Tap, drag (no gaps between squares), flood fill, eraser, undo and grid sizes 8 to 64 in the shared grid draw input. Limit: the text copy cannot be loaded back in.",
+   "problems": []
+  },
+  {
    "key": "web/ascii-art-generator",
    "name": "ASCII Art Generator",
    "platform": "web",
@@ -12055,15 +12151,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 21,
+    "tests": 5,
+    "asserts": 24,
     "errors": 6,
     "validate": 8,
     "inputs": 5,
     "outputs": 6,
     "readme": 834
    },
-   "note": "Hand-checked: 'HI' with spacing 1 is H (5 columns) + 1 gap + I (3 columns) = 9 characters wide and 5 lines, matching the drawn glyphs row by row; a 300-character cap, a 40-line cap and word wrapping at the chosen width (20 to 400) keep output pasteable; box border adds 2 columns and 2 lines. Limits: one built-in 5-line block font (A to Z, 0 to 9 and printable ASCII symbols); lower case is drawn as capitals and letters outside ASCII such as Urdu are refused with a message, not FIGlet fonts.",
+   "note": "Re-audit PASS. Checked by hand from the font: HI is '#   # ###' over 5 rows, 9 wide; a box border adds 2 characters each side; HELLO is 29 wide so 'HELLO WORLD' wraps at width 30; every glyph has 5 equal-width rows. Drawing '$' with itself stays literal. Limit: English letters, digits and keyboard symbols only (refused clearly otherwise).",
    "problems": []
   },
   {
@@ -12227,6 +12323,38 @@
    "problems": []
   },
   {
+   "key": "web/svg-to-png-converter",
+   "name": "SVG to PNG Converter",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 39,
+    "errors": 20,
+    "validate": 22,
+    "inputs": 6,
+    "outputs": 9,
+    "readme": 987
+   },
+   "note": "Checked by hand: width 2in \u00d7 height 1in is 192 \u00d7 96 px (96 px per inch) and gets viewBox 0 0 192 96; A4 210 \u00d7 297 mm is 793.70 \u00d7 1,122.52 px, so a height of 200 gives width 141; viewBox 0 0 300 150 at width 1000 gives 500; 12pt = 16 px. Scripts, on* handlers, javascript: links, foreignObject, outside hrefs and url() and entity DOCTYPEs are refused by name. Honest limit, said on the page: the PNG is drawn by the browser itself (an <img> from a data URL onto a canvas), so it looks as the SVG does in that browser and system fonts are used; outside fonts and images are never loaded.",
+   "problems": []
+  },
+  {
    "key": "web/mockup-frame-generator",
    "name": "Mockup Frame Generator",
    "platform": "web",
@@ -12343,15 +12471,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 24,
+    "tests": 5,
+    "asserts": 29,
     "errors": 6,
     "validate": 5,
     "inputs": 4,
     "outputs": 9,
     "readme": 874
    },
-   "note": "Checked by hand against the list: 'light' finds Ayla, Kiran, Mahnoor, Noor; 'lion' finds Abbas, Arslan, Asad, Haider; 'flowers' finds Gul, Gulalai, Nargis, Yasmin; 'aisha' finds Ayesha by its other spelling; girls + Persian + M = Mahnoor, Mehwish; boys + Z = Zaid, Zain, Zakariya, Zeeshan, Zubair. 144 unique names. Limits: a curated list, not every name; names whose meaning I could not state reliably were left out, and where meanings are debated (Zainab, Maryam) both views or 'uncertain' are given, with a note to check with family or a scholar.",
+   "note": "Re-audit FIXED. Checked by hand against the list: 'light' finds Ayla, Kiran, Mahnoor, Noor; 'lion' finds Abbas, Arslan, Asad, Haider; 'aisha' finds Ayesha first; girls of Persian origin starting with M are Mahnoor and Mehwish. Meanings are the commonly given ones; the note says scholars differ on some. Limit: 144 names, English spellings only.",
    "problems": []
   },
   {
@@ -13727,7 +13855,7 @@
     "outputs": 7,
     "readme": 899
    },
-   "note": "Checked by hand: ten numbered Google codes '1. 4829 1735' ... are cleaned to 8 characters, grouped 4+4, numbered 01-10 and laid out 01-05 beside 06-10; used '2, 4-5, 0642-4417' ticks codes 2, 4, 5 and 10 leaving 6 of 10; GitHub-style 'a1b2c-3d4e5' becomes 'a1b2c 3d4e5' (groups of 5); a duplicate is removed and a 16-character line flagged as two codes run together. Limits: codes on one line separated by a single space are joined (flagged as an odd length rather than split); the codes are kept in this browser's storage until Reset, which the note warns about.",
+   "note": "Re-audit PASS. Checked by hand: the ten default Google codes ('1. 4829 1735' ...) clean to 8-character codes, group in 4s, and lay out as two columns of five ('[ ] 01  4829 1735    [ ] 06  6191 8832'); used '2, 4-5, 0642-4417' ticks codes 2, 4, 5 and 10, leaving 6 of 10. Number-or-code lookup, duplicate removal and odd-length warnings checked. Limit: two codes on one line separated by a single space merge into one; the odd-length warning flags it but cannot split it.",
    "problems": []
   },
   {
@@ -13952,6 +14080,38 @@
     "readme": 958
    },
    "note": "Checked by hand: certutil output for smallapps-setup-1.4.2.exe against a two-line SHA256SUMS list picks the setup line and matches; changing character 10 gives '1 of 64 characters differ, first at character 10'; the portable file's hash is reported as belonging to the other file; a 40-character SHA-1 against a SHA-256 is called a different kind of hash. Reads PowerShell Get-FileHash tables, shasum/sha256sum lines, BSD 'SHA256 (name) = hash', certutil's spaced bytes and upper case. Honest limit: the framework's file input reads files as text, so the page cannot hash a downloaded program itself; it gives the exact command for Windows, macOS or Linux and compares that command's output. The file input is used for loading a SHA256SUMS list.",
+   "problems": []
+  },
+  {
+   "key": "web/qr-code-reader",
+   "name": "QR Code Reader",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 46,
+    "errors": 5,
+    "validate": 14,
+    "inputs": 3,
+    "outputs": 27,
+    "readme": 1117
+   },
+   "note": "Checked against references: the published HELLO WORLD 1-M codewords with 5 corrupted bytes are repaired (6 are refused, never mis-repaired); every version 1 to 10 at every level L/M/Q/H with text sized from the standard's byte-capacity table decodes to the exact text and version; all 8 masks; version 40-L full (2,953 bytes) and 25-L turned 10\u00b0; the standard's kanji example (0x0D9F, 0x1AAA = \u70b9\u8317); CRC-16/CCITT-FALSE check value 0x29B1; a Raast-style EMVCo code's checksum computed independently with Python binascii.crc_hqx. Test pictures are drawn from the repo's QR generator: turned 20\u00b0 and 90\u00b0, perspective tilt, mirrored, low contrast, light-on-dark and 18 flipped modules. Limits: one code per picture (crop if several); real camera photos with heavy blur, strong curvature or large tilt on big versions may fail; Micro QR is not supported.",
    "problems": []
   },
   {
@@ -14374,7 +14534,7 @@
    "key": "windows/archive-extractor",
    "name": "Archive Extractor",
    "platform": "windows",
-   "score": 96,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -14388,18 +14548,18 @@
     "useful": 9,
     "complete": 8,
     "correct": 9,
-    "edges": 10
+    "edges": 9
    },
    "measured": {
-    "tests": 9,
-    "asserts": 37,
+    "tests": 10,
+    "asserts": 43,
     "errors": 5,
-    "validate": 12,
+    "validate": 14,
     "inputs": 7,
     "outputs": 3,
     "readme": 1026
    },
-   "note": "Checked by hand: bills.zip (jan.txt '1000', feb.txt '2000') and photos.zip (one top folder Photos/) -> preview 3 files, 10 B, nothing written; extract gives bills\\jan.txt and Photos\\a.jpg (not Photos\\Photos). Existing 'data' folder is kept and the zip goes into 'data (2)'. '../../outside.txt' (zip-slip), absolute, drive-letter, reserved (CON.txt) and '?' names are refused before anything is written; a damaged zip is reported. A classic-password zip built in the test from the PKWARE spec: no password -> 'password needed', wrong -> 'wrong password' with no folder left, right -> 'Rs. 85,000'. Entry dates restored (2024-03-15 10:30). Two scan.zip files into one folder -> 'scan' and 'scan (2)', and the preview shows the same names. Free space and a 50 GB / zip-bomb ratio cap are checked first. Limits (honest, in the help text): AES-encrypted zips from 7-Zip/WinRAR cannot be opened by Python; only .zip (no .rar/.7z); names in old DOS code pages other than UTF-8 may show wrongly.",
+   "note": "Re-audit: preview then extract of zips next to each zip and into a chosen folder, one new folder per zip, single top folder not nested twice, zip-slip ('../', 'C:/', absolute) refused, case clash cleaned up, classic ZipCrypto password (hand-built per PKWARE APPNOTE), dates kept, UTF-8 names fixed. Checked the folder search with a symlinked folder and a symlinked zip: only the 2 real zips are listed and the note says 2 links were not followed. Limits: .zip only (no RAR/7z), AES zips need 7-Zip, declared sizes are trusted for the bomb check (Python stops at the declared size).",
    "problems": []
   },
   {
@@ -14979,6 +15139,38 @@
    "problems": []
   },
   {
+   "key": "windows/folder-lock-password",
+   "name": "Folder Lock (password)",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 42,
+    "errors": 12,
+    "validate": 23,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1107
+   },
+   "note": "Checked by hand: a folder with a.txt = 'hello' (mtime 1 s) and one empty folder gives a 46-byte plain stream (D record 8 + F record 29 + end 9), one sealed chunk, so a 45 + 46 + 16 = 107-byte vault; the test decrypts it with Python's own hashlib.scrypt + AESGCM following the documented layout and gets the exact bytes. scrypt N=2^17, r=8, p=1 (OWASP), AES-256-GCM with numbered chunks and a last-chunk flag; wrong password, a flipped byte, a cut-off vault and a non-vault are all refused and leave nothing behind (unlock goes to a temporary folder first). The vault is written to .part and moved without replacing anything. Originals are deleted only when ticked and after the whole vault was read back and every file's SHA-256 matched, and a file changed since it was read is kept. Honest limits: it is encryption, not hiding (said in the app); originals are deleted the normal way, not shredded; a damaged vault cannot be partly recovered; folder dates are not restored; names Windows cannot make (or two names differing only in case, possible on Linux) are reported and not stored.",
+   "problems": []
+  },
+  {
    "key": "windows/text-file-merger",
    "name": "Text File Merger",
    "platform": "windows",
@@ -15136,6 +15328,38 @@
     "readme": 918
    },
    "note": "Checked by hand: unix.txt 'a\\nb\\n' (LF, 2 breaks), win.txt (CRLF), mixed.txt 'a\\r\\nb\\nc' -> 'mixed (CRLF + LF)', ANSI 'caf\\xe9\\n' -> preview says 3 would change, 1 already OK; converting to CRLF gives 'a\\r\\nb\\r\\nc' (no break added at the end) and keeps the 0xE9 byte; back to LF converts all 4. Lone CR 'a\\rb\\r\\nc\\n' is left and reported ('1 lone CR left as is') unless the option is ticked, then 'a\\r\\nb\\r\\nc\\r\\n'. UTF-16 file re-encoded with its BOM; .git and node_modules are never touched; binary and UTF-32 skipped. Writes a new file then swaps it in, keeping permissions. Limits: files over 200 MB are skipped; the file's modified date changes (on purpose, so backup tools notice).",
+   "problems": []
+  },
+  {
+   "key": "windows/file-shredder",
+   "name": "File Shredder",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 30,
+    "errors": 8,
+    "validate": 9,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 907
+   },
+   "note": "Checked by hand: 3 passes = zeros, 0xFF, random (the last pass is always random; 1 pass = random, the NIST SP 800-88 'Clear' level for hard disks). A 6,900-byte file was snapshot after every fsync: all zeros, all 0xFF, random data without the old text, then 0 bytes; the file is then renamed to random letters and deleted, leaving no renamed leftovers. The confirmation lists every file with its size (at most 100 files so the list stays readable). Folders, links/shortcuts, files in Windows / Program Files / ProgramData, files with other hard-link names (checked on the open file, as Windows' lstat may not give the link count) and read-only files are refused or skipped with a reason. Honest limits, said in the app: SSDs, USB sticks and memory cards may keep old blocks; cloud-synced copies and their online history, File History, System Restore and backups are not touched (cloud folders are warned about); NTFS alternate data streams, compressed and EFS files may keep data elsewhere.",
    "problems": []
   },
   {
@@ -15494,7 +15718,7 @@
    "key": "windows/backup-scheduler",
    "name": "Backup Scheduler",
    "platform": "windows",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -15508,18 +15732,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 7,
-    "asserts": 26,
+    "tests": 9,
+    "asserts": 34,
     "errors": 8,
     "validate": 23,
     "inputs": 10,
     "outputs": 3,
     "readme": 1054
    },
-   "note": "Checked: backing up Docs (a.txt 5 B, sub/b.txt 6 B) at 2026-12-17 21:05 makes 'Docs 2026-12-17 2105' with both files (11 B) and the log row '2026-12-17 21:05, <src>, Docs 2026-12-17 2105, 2, 11'; a zip holds exactly a.txt and sub/b.txt and a second zip in the same minute becomes '(2)'; keep 2 + delete deletes only the oldest of three own backups, never 'Docs old' or 'Photos ...'. Schedule command for Weekly Friday 9.30 is /SC WEEKLY /D FRI /ST 09:30; the .cmd line doubles % ('D:\\100%% Docs'); 'Create' runs schtasks /Create without /F so an existing task is never replaced; the --run command line backs up with exit code 0. Limits: full copies only (no incremental), empty folders are not copied, the task runs only while the user is signed in, and a scheduled run that fails (drive unplugged) only shows in Task Scheduler's last result.",
+   "note": "Re-audit: folder and zip backups named '<folder> YYYY-MM-DD HHMM', written under .part first, same minute gets ' (2)'; log CSV formula-guarded; schtasks command checked by hand (/SC WEEKLY /D FRI /ST 09:30, /TR limited to 261 characters, no /F so an existing task is never replaced, a confirmation question before creating it); .cmd runner doubles % for cmd.exe. Keep-newest checked by hand: Docs backups 19, 20, 21 Dec plus a new 22 Dec with keep 2 deletes 19 and 20 only, and two backups of another folder also called Docs (17, 18 Dec) are left alone. Limits: the task runs only while the user is signed in; no incremental backups.",
    "problems": []
   },
   {
@@ -16038,7 +16262,7 @@
    "key": "windows/audio-normalizer",
    "name": "Audio Normalizer",
    "platform": "windows",
-   "score": 92,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -16052,18 +16276,18 @@
     "useful": 7,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 21,
+    "tests": 5,
+    "asserts": 26,
     "errors": 3,
     "validate": 8,
     "inputs": 8,
     "outputs": 3,
     "readme": 1087
    },
-   "note": "Checked against ITU-R BS.1770-4: a 0 dBFS 1 kHz sine reads -3.01 LUFS in one channel and 0.0 in two; half amplitude reads -9.03 at 48 and 44.1 kHz; an independent sample-by-sample run of the standard 48 kHz K-weighting biquads agrees within 0.05 LU. Normalizing the -9.03 LUFS sine to -16 gives peak 0.5*10^(-6.97/20)*32767 = 7335; peak mode to -1 dBFS gives 0.8913 of full scale. Limits: WAV (8/16/24/32-bit PCM) only, MP3 cannot be decoded (said in the tagline note and the file picker); sample peaks, not true peaks; no limiter, so the gain is reduced when the target would clip.",
+   "note": "Re-audit against ITU-R BS.1770-4 / EBU Tech 3341: a stereo 1 kHz sine at -23 dBFS reads -23.0 LUFS (within 0.1 LU, the Tech 3341 tolerance); a full-scale 1 kHz sine in one channel reads -3.01 LUFS; frequency-domain K-weighting agrees with time-domain biquad filtering to 0.05 LU. Gain by hand: -23 LUFS to a -20 LUFS target = +3.0 dB. Peak mode sets the loudest sample to the ceiling (-1 dBFS = 0.8913 of full scale). Limits: WAV integer PCM only (no MP3/float; WAVE_FORMAT_EXTENSIBLE needs Python 3.12+ when run from source), sample peaks not true peaks, no limiter (gain is reduced instead), LIST tags are not copied.",
    "problems": []
   },
   {
@@ -16358,7 +16582,7 @@
    "key": "windows/background-remover-simple",
    "name": "Background Remover (simple)",
    "platform": "windows",
-   "score": 92,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -16372,18 +16596,18 @@
     "useful": 7,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 19,
+    "tests": 5,
+    "asserts": 24,
     "errors": 5,
     "validate": 6,
     "inputs": 10,
     "outputs": 3,
     "readme": 1252
    },
-   "note": "Checked by hand: a 100x80 off-white picture with a 40x40 red square removes (8000-1600)/8000 = 80% with the white hole inside the square kept; without 'only touching the edges' the hole goes too (81.25%); a 16-bit picture keeps its dark object dark (10000/65535*255 = 39), not white; a half-black/half-white border is flagged as not plain. Limits: colour keying, not AI, so it needs a plain, even background (it says so and flags busy borders).",
+   "note": "Re-audit by hand: a 100 x 80 off-white product shot with a 40 x 40 red square holding a 10 x 10 white hole; with 'only background touching the edges' 8000 - 1600 = 6400 pixels (80.0%) are removed and the white hole stays; tolerance 100 = 64 levels in every channel (64 x sqrt 3 in RGB distance); busy borders and 16-bit scans are flagged/kept dark. Junction-safe folder walk (images.collect). Limits: colour keying of plain, even backgrounds only, not AI; hair and soft shadows are not separated.",
    "problems": []
   },
   {
@@ -17795,6 +18019,38 @@
    "problems": []
   },
   {
+   "key": "windows/network-speed-test",
+   "name": "Network Speed Test",
+   "platform": "windows",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 7,
+    "validate": 15,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1122
+   },
+   "note": "Checked by hand: 12,500,000 bytes in 2 s = 100 megabits / 2 = 50.0 Mbps; 20 Mbps = 2.50 MB/s and a 1 GB file takes 8,000 / 20 = 400 s = 6.7 minutes; 15 of a 20 Mbps plan = 75%. With a clock ticking 0.5 s per reading, a 131,072-byte download read as 65,536 + 65,536 + end is timed at 2.0 s (0.524288 Mbps) and the upload of exactly 2,000,000 bytes arrives whole at a local 127.0.0.1 test server (16 megabits in 0.5 s = 32 Mbps). Only addresses the user types are contacted (no default server); ftp://, file://, addresses without http(s), passwords in the address and redirects to non-web addresses are refused; timeouts on every request; loopback addresses bypass the proxy. Limits: one connection, so a fast line to a far server reads low (said in the app); the user needs a server with a large file (and one that accepts POST for upload), which is less convenient than commercial speed tests but is what the brief allows.",
+   "problems": []
+  },
+  {
    "key": "windows/wifi-password-viewer",
    "name": "Wi\u2011Fi Password Viewer",
    "platform": "windows",
@@ -18531,6 +18787,38 @@
    "problems": []
   },
   {
+   "key": "windows/temperature-monitor",
+   "name": "Temperature Monitor",
+   "platform": "windows",
+   "score": 89,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 3,
+    "validate": 9,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 810
+   },
+   "note": "Checked by hand: 3010 tenths of a kelvin = 301.0 - 273.15 = 27.85 C (the classic fixed firmware value), 3732 = 100.05 C shutdown point, 55.05 C = 131.1 F; readings 3282/3332/3232 give lowest 50.0, average 55.0, highest 60.0 C. Reads MSAcpi_ThermalZoneTemperature (needs admin) and the Thermal Zone Information counter (no admin), merges the same zone (THM0_0 and \\_TZ.THM0), flags a zone that never changes over 3+ readings as possibly fixed, refuses impossible values (65535 tenths, 0 K), warns at a user threshold and within 5 C of the shutdown point. Honest about the tagline: Windows does not expose per-core CPU sensors without a driver, so this shows the ACPI thermal zones (one of which follows the CPU on many laptops) and says plainly 'not reported by this PC' (with 'run as administrator' only when access was denied). The PowerShell reading runs only on Windows; the Linux tests use realistic sample JSON.",
+   "problems": []
+  },
+  {
    "key": "windows/internet-usage-monitor",
    "name": "Internet Usage Monitor",
    "platform": "windows",
@@ -18726,7 +19014,7 @@
    "key": "windows/api-tester",
    "name": "API Tester",
    "platform": "windows",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -18740,18 +19028,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 26,
+    "tests": 6,
+    "asserts": 31,
     "errors": 11,
     "validate": 24,
     "inputs": 8,
     "outputs": 3,
     "readme": 1042
    },
-   "note": "Checked against a test server on 127.0.0.1: POST {\"a\": 1} arrives with Content-Type application/json and comes back 201 Created; a 302 after POST is followed as GET with no body and a 307 keeps POST and its body (the browser rules in RFC 9110 15.4); a redirect loop stops after 5 with a message; a gzip reply is unpacked; a PNG reply is shown as a hex preview (89 50 4e 47); a UTF-16 text reply is decoded by its charset; HEAD shows no body; a 1-second timeout and a closed port give plain messages. Limits: one request at a time, no saved collections, no system proxy (said in the note), at most 5 MB of response is read and 200,000 characters shown, and cookies are not kept between requests.",
+   "note": "Re-audit against a test server on 127.0.0.1: POST JSON gets Content-Type application/json; 302 after POST becomes GET without a body, 307 keeps POST and the body (RFC 9110 15.4); Authorization dropped when a redirect changes host; 5-redirect loop refused; gzip body unpacked. Gzip bomb checked by hand: 20 MB of zeros packed is cut at 5 * 1024 * 1024 = 5,242,880 bytes, 200,000 shown and 5,042,880 reported as not shown. Default URL is localhost; timeouts 1-300 s. Limits: no system proxy, no multipart/form upload helper, one request at a time.",
    "problems": []
   },
   {
@@ -19543,8 +19831,8 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 31,
+    "tests": 6,
+    "asserts": 35,
     "errors": 10,
     "validate": 25,
     "inputs": 7,
@@ -19651,6 +19939,38 @@
    "problems": []
   },
   {
+   "key": "windows/sticky-notes",
+   "name": "Sticky Notes",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 851
+   },
+   "note": "Checked by hand: three notes, search 'SHOP milk' finds only the shopping note (37 characters: 16 + newline + 20), 'plumber bill' finds none (every word must be in one note), sorting by last edit / creation / A-Z; export to .txt writes the note with its date, a second export goes to 'out (2).txt' and never replaces the first; CSV export shows '=HYPERLINK(...)' as text. The note window saves as you type (within about a second, atomically, to %APPDATA%\\smallApps\\sticky-notes\\notes.json), opens on the last edited note, drops an empty note when you move away, asks before deleting, and keeps a file it cannot read as notes.broken.json instead of overwriting it; searching never changes the file. Limits: one note window showing one note at a time (Previous/Next), always on top if you like, not several separate notes stuck on the desktop; plain text only; nothing shows while the app is closed.",
+   "problems": []
+  },
+  {
    "key": "windows/to-do-desktop",
    "name": "To-Do Desktop",
    "platform": "windows",
@@ -19712,6 +20032,38 @@
     "readme": 1188
    },
    "note": "Checked by hand for the week Mon 14 to Sun 20 Dec 2026 at 16 Dec 17:00: Website 09:00-11:30 (2:30) + 1:45 logged = 4:15; Bug fix 23:15-00:45 = 1:30 split 0:45/0:45 across midnight; Accounts running since 14:00 = 3:00; total 8:45 = 8.75 h, at Rs 1,500/h = Rs 13,125; Website share 255/525 = 48.6% and Rs 6,375; the 2 h logged on Sun 13 Dec are outside the week. Starting Client B at 10:20 stops Client A started 09:05 at 1:15. Limits: one timer at a time (starting another stops the first); a timer over 24 hours must be stopped at a typed date and time; times are kept to the minute.",
+   "problems": []
+  },
+  {
+   "key": "windows/break-reminder",
+   "name": "Break Reminder",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 28,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 862
+   },
+   "note": "Checked by hand: 09:00-17:00 with 50-min work, 5-min breaks and a 30-min break after every 4th block: 09:00-09:50 work, 09:50-09:55 break, ... 12:35-13:05 long break, last work 15:50-16:40 (the next 30-min break would pass 17:00 so it is not planned): 8 blocks = 6 h 40 min of work, 6 short + 1 long = 1 h of breaks. 09:00-10:00 with 45/10 gives a final 5-minute work block and says so; 22:00-02:00 is a night shift ending the next day. Live: 5/1/2-min cycle shows 03:20 at 100 s and the next break's clock time, amber in the last minute, green 'time to stand up and stretch' with a chime and a tip at each break, Skip jumps to the next block, Pause holds. Tips are general everyday advice (20-20-20 rule as described by the American Academy of Ophthalmology), not medical advice. Limits: runs only while its window is open; it does not notice that you are away from the PC, so use Pause.",
    "problems": []
   },
   {
@@ -19811,6 +20163,102 @@
    "problems": []
   },
   {
+   "key": "windows/world-clock-desktop",
+   "name": "World Clock (desktop)",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 36,
+    "errors": 8,
+    "validate": 9,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 1004
+   },
+   "note": "Checked by hand: 12:00 in New York on 1 Jul 2026 (EDT, UTC-4) = 16:00 UTC = 21:00 Karachi, 17:00 London (BST), 20:00 Dubai, 02:00 next day Sydney (AEST). US clocks change on 8 Mar 2026 (1 Mar is a Sunday): 10:00 Karachi = 00:00 EST, 13:00 Karachi = 04:00 EDT; 02:30 New York that night is refused as nonexistent, 01:30 on 1 Nov is flagged as happening twice. Half-hour zones: 12:00 Karachi = 12:30 Delhi, 12:45 Kathmandu, 10:30 Tehran, 11:30 Kabul. Every city's rule is also cross-checked hour by hour around every clock change 2025-2032 against the IANA database where it is installed (Linux CI; skipped on Windows). Limits: no tzdata allowed, so 62 cities carry built-in 2026 rules (EU, US, AU, NZ summer time); places whose rules change yearly (Egypt, Morocco, Chile, Israel, Lebanon) are left out with a message; dates before 2025 are refused because rules differed (Kazakhstan moved to UTC+5 in 2024). Working hours are judged by time of day only, not weekends. The live clocks run only while the window is open.",
+   "problems": []
+  },
+  {
+   "key": "windows/countdown-widget",
+   "name": "Countdown Widget",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 6,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 879
+   },
+   "note": "Checked by hand: Thu 17 Dec 2026 10:00 to Fri 25 Dec 18:30 = 8 days 8 h 30 min = 200.5 h, 8 nights, working days strictly in between Fri 18-Thu 24 = 5 with Sat/Sun off and 6 with Sunday off; milestones 7/3/1 days = Fri 18, Tue 22, Thu 24 Dec. 364 days in between = 52 weeks = 260 working days; Feb 2027 to 1 Mar = 28 days. The live window rounds time left up (0.4 s left shows 00:00:01), turns amber in the last hour, green with one chime when the time comes (no chime if opened after). Limits: 'on the desktop' is a small always-on-top window, not a gadget pinned to the wallpaper; nothing runs while it is closed; public holidays are not known (only the chosen weekend days are skipped); wall-clock times, so a summer-time change elsewhere can shift an hour (Pakistan has none).",
+   "problems": []
+  },
+  {
+   "key": "windows/alarm-clock",
+   "name": "Alarm Clock",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 34,
+    "errors": 7,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 868
+   },
+   "note": "Checked by hand from Thu 17 Dec 2026 08:00: Mon-Fri 13:30 rings today in 5 h 30 min, once 16:45 in 8 h 45 min, weekdays 07:00 Fri in 23 h, Sat,Sun 09:00 on Sat 19, a dated 06:00 alarm on Sun 20, and a 1 Dec one-off is reported as past. Live: two 07:00 alarms ring together ('+1 more'), chime every 4 s, Snooze moves one to 07:05, Stop ends the other; the snoozed one rings at 07:05; an unanswered ring stops itself after 10 minutes and is listed; after the PC sleeps from 07:16 to 09:00 next day, that day's 07:00 alarm is listed as missed, not rung two hours late. Repeats: Daily, Weekdays, Weekends, Mon,Wed,Fri, ranges like Fri-Mon, a date, Once. The alarm list and snooze are saved atomically in %APPDATA%\\smallApps\\alarm-clock. Limits stated in the app: rings only while the window is open (it may be minimised; it comes to the front when ringing); does not wake a sleeping PC; no tray icon or start with Windows.",
+   "problems": []
+  },
+  {
    "key": "windows/habit-tracker-desktop",
    "name": "Habit Tracker (desktop)",
    "platform": "windows",
@@ -19895,15 +20343,79 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 29,
-    "errors": 13,
-    "validate": 39,
+    "tests": 6,
+    "asserts": 36,
+    "errors": 14,
+    "validate": 40,
     "inputs": 10,
     "outputs": 3,
     "readme": 1119
    },
    "note": "Checked: after saving two notes the file on disk holds no readable note text (JSON header + AES-256-GCM sealed data, 12-byte nonce, scrypt N=2^17 r=8 p=1); read back gives the exact text with its line break and emoji; list is newest-change first with word counts counted by hand (Locker no. 214 / Key with Ammi = 6 words); search 'PTCL home' finds 1 of 2; a wrong password, a changed header field (log_n) and a non-notes file are each refused with a plain message. Delete needs the tick plus a yes/no question; replacing needs a tick. Saves go through a .part file that is reopened before os.replace, and the previous file is kept as .bak. Limits: one .bak generation; after a password change the .bak still opens with the old password (the app says so); notes are plain text (no formatting or attachments).",
+   "problems": []
+  },
+  {
+   "key": "windows/meeting-timer",
+   "name": "Meeting Timer",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 32,
+    "errors": 8,
+    "validate": 8,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 858
+   },
+   "note": "Checked by hand: agenda 5+10+15+10+5 = 45 min from 10:30 ends 11:15; 6 people at Rs 1,000/h = Rs 100 a minute, so Rs 4,500 in all, Rs 500 for the 5-minute welcome and Rs 1,500 for the 15-minute item; a Rs 176,000 monthly salary over the stated 176 working hours gives the same Rs 1,000/h. Live run (2 people at Rs 1,800/h = Rs 1 a second): 2-minute item shows 00:40 at 80 s, amber at 25 s left (warning at a quarter of the item, at most 1 minute), red '+00:01' with one chime when it runs over; after Next at 130 s cost so far is Rs 130; finishing at 170 s shows 'Took 02:50 (-00:10 vs. plan) \u00b7 cost Rs 170'. Agenda lines take 'Item | 5', 'Item - 10 min' or 'Item 7.5'. Limits: cost counts only attendees' time; a name ending in a number needs the '|' form; the live timer runs only while its window is open.",
+   "problems": []
+  },
+  {
+   "key": "windows/presentation-timer",
+   "name": "Presentation Timer",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 27,
+    "errors": 6,
+    "validate": 8,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 900
+   },
+   "note": "Checked by hand: 20 min slot - 5 min questions = 15 min talk over 15 slides = 1 min each, slide 15 from 14:00 to 15:00, warnings at 10:00 (5 min left) and 14:00 (1 min left). Uneven split: 600 s over 7 slides ends slides at 86, 171, 257, 343, 429, 514, 600 s (cumulative rounding, so they add up exactly). Live: 2-minute talk with 1-minute questions shows 01:50 at 10 s, amber with a chime at 1 min left, red with a chime at 30 s, green 'Time for questions' with a chime at the end of the talk, '+00:05 Over the time slot' with a chime after it, and which slide you should be on. Refuses questions that fill the slot, warnings after the end, a final warning before the first, fractional slide counts. Limits: no remote clicker or link to PowerPoint, so the slide shown is where you should be by time, not where you are; runs only while the window is open.",
    "problems": []
   },
   {
@@ -20038,7 +20550,7 @@
    "key": "windows/attendance-register",
    "name": "Attendance Register",
    "platform": "windows",
-   "score": 95,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -20052,18 +20564,18 @@
     "useful": 9,
     "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 34,
-    "errors": 12,
+    "tests": 7,
+    "asserts": 39,
+    "errors": 13,
     "validate": 48,
     "inputs": 14,
     "outputs": 3,
     "readme": 1601
    },
-   "note": "Checked by hand: 3 days, 5 pupils (Ali P,P,A; Sara Late,P,P; Bilal A,A,A; Hina P,Leave,P; Zain joins day 3) gives 8 attended of 13 person-days = 61.538% -> 61.5%, Hina 2/3 = 66.7%, Bilal 0.0%, and 'below 70%' lists Bilal, Ali, Hina. A correction row for 11 Dec turns Bilal's day to Present: 1 of 3 = 33.3%. Class list carries over from the last marked day, removed names stop, a missed day can be filled in later. Limits: leave counts as a day not attended (stated in the note, as most school registers do); correcting a person who was not marked on the last day adds them back to the class from then on (shown as 'Was: not marked'); one register file per class.",
+   "note": "Re-audit, worked by hand: three days for 5 people; Ali P,P,A = 2/3 = 66.7%, Sara Late,P,P = 100%, Bilal 0%, Hina P,Leave,P = 66.7%, Zain 1/1; average 8 of 13 person-days = 61.5%. Correction rows: later row for a day counts. CSV register is append-only and is put back exactly on a bad write. Limits: leave counts as a day not attended (stated in the note); one note per marked day.",
    "problems": []
   },
   {
@@ -20451,6 +20963,102 @@
    "problems": []
   },
   {
+   "key": "windows/secure-file-shredder",
+   "name": "Secure File Shredder",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 40,
+    "errors": 12,
+    "validate": 16,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1175
+   },
+   "note": "Genuinely different from File Shredder: it takes a whole folder, is a dry run by default, needs the number of files the dry run found typed back (a changed folder refuses the shred), reads the last pass back and compares SHA-256 with what was written, removes and renames emptied folders, and writes a CSV report (formula-safe cells, never replacing a file). Checked by hand: 1,024 + 3,072 + 2,048 + 10 = 6,154 bytes = 6.0 KB, x 3 passes = 18,462 bytes = 18.0 KB; order of the list is folder by folder; a file named =cmd.pdf is written to the report as '=cmd.pdf. A meddled last pass is caught by the read-back. Refuses drives, Windows/program/app-data folders, folders holding them or a whole user folder, links/junctions (never followed: a linked folder's photos stay intact) and hard-linked files. Honest limits: SSD wear levelling, cloud version history, shadow copies; the read-back may be answered from Windows' cache, which the app says.",
+   "problems": []
+  },
+  {
+   "key": "windows/browser-history-cleaner",
+   "name": "Browser History Cleaner",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 34,
+    "errors": 4,
+    "validate": 4,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 876
+   },
+   "note": "Checked by hand on a fake profile tree: Chrome Default + Profile 1 history 1,000 + 24 + 1,000, Edge 500 + 100, Chrome cache 2,048 + 48, Firefox cache2 4,096 = 8,816 bytes = 8.6 KB in 7 items; System Profile, Bookmarks, Preferences and Login Data are not listed. Dry run by default; whole files and folders the browser recreates are removed (History, Visited Links, Top Sites, Shortcuts, Favicons, Network Action Predictor...), so no browser database is edited. A running browser (from tasklist /fo csv, German 'INFO' line ignored) is skipped; if the running programs cannot be listed nothing is cleared. Cookies and saved passwords only when ticked, passwords with a warning in the confirmation. Only paths really inside the user's own folder (short names, links and junctions resolved) are touched; links in caches are not followed. Firefox history is left out because places.sqlite also holds bookmarks; the app says so and points to Ctrl+Shift+Delete (Firefox cache and cookies are cleared). Limits: Chromium 'Sessions' (tabs to restore) are kept; synced history in a Google/Microsoft account may come back (said); Opera GX and other less common browsers are not listed.",
+   "problems": []
+  },
+  {
+   "key": "windows/privacy-cleaner",
+   "name": "Privacy Cleaner",
+   "platform": "windows",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 30,
+    "errors": 5,
+    "validate": 4,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1014
+   },
+   "note": "Checked by hand: dry run on a fake profile = Recent 500 + 500 + Office 300, temp older than 1 day 4,096 + 1,024, error report 700 = 7,120 bytes = 7.0 KB, plus RunMRU 3 entries and RecentDocs 3 entries (MRUList/MRUListEx left out of the count) = 12 items; desktop.ini, a fresh temp file, thumbnails (unticked) and jump lists (unticked) are not listed. Clearing deletes exactly those, removes the emptied temp subfolder, keeps Documents untouched, and runs 'reg delete <fixed HKCU key> /f' only for the history keys found (a typed or HKLM key is refused). Jump lists are off by default because pinned items go too (said in the confirmation). A %TEMP% outside the user folder, one not named like temp, or one that is a link elsewhere is left alone. Limits: thumbnails and some jump lists are in use by Explorer and are cleared only after a restart (reported as skipped); reg.exe output is read in the console code page, so non-Latin typed entries may show as '?' in the list (only counts depend on it); cloud services' own recent lists are not reached (said).",
+   "problems": []
+  },
+  {
    "key": "windows/usb-autorun-guard",
    "name": "USB Autorun Guard",
    "platform": "windows",
@@ -20579,6 +21187,38 @@
    "problems": []
   },
   {
+   "key": "windows/startup-malware-checker",
+   "name": "Startup Malware Checker",
+   "platform": "windows",
+   "score": 89,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 7,
+    "edges": 7
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 33,
+    "errors": 4,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 850
+   },
+   "note": "Checked by hand on a realistic sample (Run keys, a Startup shortcut with an Urdu name, scheduled tasks, services): powershell -nop -w hidden -enc scores 3 + 2 = 5 High; a1b2c3d4.exe in AppData\\Local\\Temp, unsigned, scores 3 + 2 + 2 = 7 High; Downloads\\<name>.pdf.exe unsigned 1 + 2 + 2 = 5 High; mshta http://... 2 + 2 = 4 High; ProgramData\\WinHlp\\svchost.exe with a broken signature 1 + 3 + 3 = 7 High; signed OneDrive in AppData, Google Update, svchost/spoolsv in System32 stay OK; a missing file is reported but not scored. Command lines are split the way Windows does (quoted, unquoted with spaces, %windir%, \\SystemRoot\\, \\??\\). Every heuristic is explained in the row. It never changes or deletes anything and says it is not an antivirus. Limits: the PowerShell collection (Get-Item on the Run keys, WScript.Shell for shortcuts, Get-ScheduledTask, Win32_Service, Get-AuthenticodeSignature) can only run on Windows and is not exercised by the Linux tests (the parsing and scoring are); it does not cover other persistence places (Winlogon, IFEO, WMI subscriptions, drivers, browser extensions); heuristics can flag honest unsigned tools as Medium.",
+   "problems": []
+  },
+  {
    "key": "windows/webcam-usage-monitor",
    "name": "Webcam Usage Monitor",
    "platform": "windows",
@@ -20614,7 +21254,7 @@
    "key": "windows/2fa-code-generator-totp",
    "name": "2FA Code Generator (TOTP)",
    "platform": "windows",
-   "score": 95,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -20628,18 +21268,18 @@
     "useful": 8,
     "complete": 9,
     "correct": 10,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 30,
-    "errors": 11,
-    "validate": 47,
+    "tests": 6,
+    "asserts": 36,
+    "errors": 15,
+    "validate": 49,
     "inputs": 10,
     "outputs": 3,
     "readme": 1262
    },
-   "note": "Checked against RFC 4226 Appendix D (755224, 287082, 359152, 520489) and every RFC 6238 Appendix B SHA1/SHA256/SHA512 vector (94287082 at t=59 ... 65353130 at t=20000000000); a Google Authenticator export payload built by hand and a generated QR picture read back the same codes. The vault stores keys AES-GCM encrypted (the key text is not in the file) and keeps a .bak. Limits: the window does not tick live, so the user presses Generate again and the codes are only as right as the PC clock (the note says so); HOTP counter codes are refused, not made.",
+   "note": "Re-audit. Checked against RFC 4226 Appendix D (counter 0,1,2,9 -> 755224, 287082, 359152, 520489) and RFC 6238 Appendix B for SHA1/SHA256/SHA512 (t=59 -> 94287082, 46119246, 90693936); seconds left by hand: t=1111111111, 1111111111 mod 30 = 1, so 29 s left; with 60 s periods and t=59, 1 s left. Google Authenticator export field numbers (algorithm 1-4, digits 1-2, type 1 HOTP / 2 TOTP) match the published migration format. Limits: time-based codes only (HOTP refused with a message); codes are only right when the PC clock is right; the vault has no change-password action.",
    "problems": []
   },
   {
@@ -21047,9 +21687,9 @@
     "edges": 8
    },
    "measured": {
-    "tests": 7,
-    "asserts": 38,
-    "errors": 15,
+    "tests": 9,
+    "asserts": 45,
+    "errors": 16,
     "validate": 37,
     "inputs": 8,
     "outputs": 3,
@@ -21414,7 +22054,7 @@
    "key": "windows/bank-reconciliation-helper",
    "name": "Bank Reconciliation Helper",
    "platform": "windows",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -21428,18 +22068,18 @@
     "useful": 9,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 25,
-    "errors": 8,
+    "tests": 5,
+    "asserts": 31,
+    "errors": 9,
     "validate": 47,
     "inputs": 6,
     "outputs": 3,
     "readme": 1298
    },
-   "note": "Checked by hand: statement closing 47,850, book closing 44,000. Deposit 20,000 (2 Dec book / 3 Dec bank) and cheques 1001 (statement writes 001001) and 1002 (5 days to clear) match; left over are cheque 1003 for 12,000 not presented, 9,000 deposit not credited, 350 charges and 1,200 profit not in the book. 47,850 + 9,000 - 12,000 = 44,850 = 44,000 + 1,200 - 350, so reconciled. With 3 days allowed, cheque 1002 stays on both sides with a hint naming the other date. An overdraft balance written 5000 Dr reads as -5,000; a cheque of 2,500 in the book but 2,000 in the bank is left unmatched and a wrong book balance shows the 500 not explained. Limits: matches on exact amount only (one cheque split into two bank lines is not matched); PDF statements must first be downloaded as CSV/Excel; both files should cover the same period.",
+   "note": "Re-audit worked by hand: bank closing 47,850 + deposit in transit 9,000 - unpresented cheque 1003 of 12,000 = 44,850; book 44,000 + profit 1,200 - charges 350 = 44,850, so reconciled; cheque 001001 matches book 1001 (leading zeros), shop rent cleared 5 days later. Grouped amounts like \"8,000.00\" are read whole by the csv module (no split(',')); a misplaced comma names the row. Limits: matching is by exact amount within N days (greedy, nearest date first); a bank Reference column holding non-cheque numbers can stop a match (it is then listed with a 'same amount' hint, never silently wrong); CSV only, no PDF statements.",
    "problems": []
   },
   {
@@ -21847,8 +22487,8 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 34,
+    "tests": 6,
+    "asserts": 37,
     "errors": 11,
     "validate": 42,
     "inputs": 13,
@@ -22391,15 +23031,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 31,
-    "errors": 7,
-    "validate": 10,
+    "tests": 6,
+    "asserts": 37,
+    "errors": 8,
+    "validate": 11,
     "inputs": 4,
     "outputs": 11,
     "readme": 623
    },
-   "note": "Checked: 5'7 = 170.18 cm, h2 = 2.8961; 79.4 kg = BMI 27.4 (Asian obese from 25, international overweight); healthy 53.6-66.3 kg (Asian) or 53.6-72.1 (international); -4.6 kg over 105 days = -0.31 kg/week; goal 72 kg reached 169 days after 15 Dec = 2 Jun 2027. Category uses the BMI rounded as shown, so 22.96 shows 23.0 Overweight (Asian). Limits: kg only; BMI not for children or pregnancy (noted).",
+   "note": "Re-audit. 5'7 = 170.18 cm, 2.8961 m2; 79.4 kg is BMI 27.4 (obese on the Asian scale, overweight on WHO's); healthy 53.6 to 66.3 kg (Asian), 53.6 to 72.1 kg (WHO). Goal 72 kg at -4.6 kg per 105 days is 169 days after 15 Dec, 2 June 2027. Sources now named: WHO adult classes; Asian cut-offs from WHO Western Pacific Region's Asia-Pacific guidance (2000), consistent with WHO's 2004 expert consultation on Asians. Limit: adults only, as the note says.",
    "problems": []
   },
   {
@@ -22647,15 +23287,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 24,
+    "tests": 5,
+    "asserts": 28,
     "errors": 6,
     "validate": 12,
     "inputs": 4,
     "outputs": 11,
     "readme": 590
    },
-   "note": "Checked the default day: bottles 90+100+110 = 300 ml, breastfeeds 20+15+20+15 = 70 min, 7 feeds; sleep 150+75+45+120 = 6 h 30 min, longest 2 h 30; 4 wet (3 + one 'both') and 2 dirty in 5 changes; last feed 20:30, at 21:30 next due 23:30; across midnight 23:00 -> 00:40 = 1 h 40 min. Formula guide 150 ml/kg/day for 4.5 kg = 675 ml. Limits: one day per log; it is a log, not a timer.",
+   "note": "Re-audit. Defaults by hand: bottles 90+100+110 = 300 ml, breastfeeds 70 min, sleep 150+75+45+120 = 390 min = 6 h 30 min; last feed 20:30, next at 23:30 with 3-hour spacing; 4.5 kg x 150 ml/kg/day = 675 ml (the usual guide for formula-fed babies under 6 months); 6+ wet nappies a day after the first week is the usual sign of enough milk. Limit: entries must be typed in order; one day per log.",
    "problems": []
   },
   {
@@ -22751,7 +23391,7 @@
     "outputs": 7,
     "readme": 602
    },
-   "note": "Checked by hand: box 4-4-4-4 = 16 s, 3.75 -> 3.8 breaths a minute, 3 minutes = 11 breaths = 2 min 56 s; 4-7-8 = 19 s, 9 breaths in 3 min = 2 min 51 s with 36 s in, 63 s holding, 72 s out; 5.5-5.5 = 16 breaths. momentAt checked at several times (e.g. 15 s into 4-7-8 is breathing out, 4 s left, circle half full). Live part: a growing and shrinking circle drawn on a Canvas, step and seconds, breath count, optional soft beep. Limits: no medical claims; a safety line says to stop if dizzy. The circle runs only while the app is open.",
+   "note": "PASS on re-audit. Box 4-4-4-4: 16 s a breath, 3.75 a minute, 3 minutes = 11 breaths = 2 min 56 s (44 s in, 88 s holding, 44 s out). 4-7-8: 19 s, 9 breaths in 3 minutes = 2 min 51 s. Step timing at 15 s into 4-7-8 is breathing out with 4 s left, lungs half full. Limit: the live coach only runs while the app is open (said in the note); no health claims made.",
    "problems": []
   },
   {
@@ -23270,7 +23910,7 @@
    "key": "android/allergy-card",
    "name": "Allergy Card",
    "platform": "android",
-   "score": 92,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -23283,19 +23923,19 @@
    "review": {
     "useful": 8,
     "complete": 8,
-    "correct": 8,
+    "correct": 9,
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 25,
-    "errors": 6,
-    "validate": 11,
+    "tests": 5,
+    "asserts": 32,
+    "errors": 8,
+    "validate": 13,
     "inputs": 6,
     "outputs": 8,
     "readme": 595
    },
-   "note": "Checked: allergies sorted anaphylaxis > severe > mild (peanuts, penicillin, dust); severe ones marked '!' in capitals on the card; 0300 1234567 tidied to 0300-1234567 and +92 321 7654321 kept; penicillin note names amoxicillin, ampicillin, co-amoxiclav (Augmentin). Limit: no PDF or image in the framework, so the card is plain text to copy (note says how to keep it); drug-family notes cover only four well-known groups and tell the person to ask.",
+   "note": "Re-audit. Default card checked by hand: Peanuts (anaphylaxis) first, 3 allergies (1 anaphylaxis, 1 severe, 1 mild), penicillin family warning names amoxicillin, ampicillin and co-amoxiclav (all penicillins); aspirin/NSAID and sulfa (co-trimoxazole, Septran) notes are standard cross-reactivity cautions; Rescue 1122 and Edhi 115 are the real numbers. Limit: drug-family notes cover only common families and say 'ask before', not a medical judgement.",
    "problems": []
   },
   {
@@ -24575,7 +25215,7 @@
     "outputs": 6,
     "readme": 568
    },
-   "note": "Checked the default 'Before leaving home' list: 8 items in 3 sections, ticks 1-2 and 4 give 3 of 8 = 37.5%, shown as 38%; Doors is the only complete section; next item 3. Switch off geyser. Reuse works by clearing the ticked numbers while the items stay saved. Ticks out of range, reversed ranges and words are refused with the item named.",
+   "note": "PASS on re-audit. Defaults: 8 items in 3 sections, ticks 1-2 and 4 = 3 of 8 = 37.5%, shown 38%; Doors complete; next item 3. Ranges, duplicates and out-of-range ticks checked. Tick numbers are small item numbers, so splitting them on commas is right.",
    "problems": []
   },
   {
@@ -25464,14 +26104,14 @@
    },
    "measured": {
     "tests": 5,
-    "asserts": 23,
-    "errors": 5,
-    "validate": 9,
+    "asserts": 29,
+    "errors": 6,
+    "validate": 10,
     "inputs": 6,
-    "outputs": 8,
+    "outputs": 7,
     "readme": 593
    },
-   "note": "Checked weekly rotation from Mon 7 Dec for Ali, Sara, Hamza and 4 chores: 16 Dec is turn 1 (14-20 Dec), chore i goes to person (i+1) mod 3 -> dishes Sara, sweep Hamza, rubbish Ali, plants Sara; turn 2 Hamza, Ali, Sara, Hamza; change on Monday 21 Dec. Daily rotation, more people than chores and duplicate names checked.",
+   "note": "Re-audit. Start Mon 7 Dec, 16 Dec is turn 1 (14 to 20 Dec): chore i goes to person (i + 1) mod 3, so dishes Sara, sweep Hamza, rubbish Ali, plants Sara; rubbish then goes Sara, Hamza. Over 3 weeks each person does each chore once. Daily from 7 Dec: 16 Dec is turn 9, 9 mod 2 = 1.",
    "problems": []
   },
   {
@@ -25504,6 +26144,38 @@
     "readme": 601
    },
    "note": "Checked the default week by hand: Mon 09:00-18:15 less 60 = 495 min, Tue 595, Wed 455, Thu 610, Fri 240 = 2,395 min = 39 h 55; overtime above 8 h a day 15 + 115 + 130 = 4 h 20; 10 h at Rs 500 with 1.5x overtime = 4,000 + 1,500 = 5,500. Night shift 22:00-07:00 less 60 = 8 h. Limits: overtime is counted per day, not per week (the note says so); times are 24-hour only.",
+   "problems": []
+  },
+  {
+   "key": "android/flashlight-with-sos",
+   "name": "Flashlight with SOS",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 33,
+    "errors": 7,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 614
+   },
+   "note": "Checked by hand: SOS sent as one ITU distress signal (no letter gaps): 15 units on + 8 gaps + 7-unit pause = 30 units, so a 250 ms unit gives 7.5 s, 80 signals in 10 minutes, light on 50%, 4.8 WPM by PARIS (1200/250); strobe 2 a second at 50% = 250/250 ms, 3 a second rounds to 167/166 ms. Player position at 650 ms of a 100 ms-unit SOS is 50 ms into the first dash. Limits: torch through CameraManager.setTorchMode (Android 6+, no camera permission); phones without a flash get a white full-brightness screen panel instead; very short strobe flashes (10 ms) may not show on every flash; photosensitive-epilepsy warning shown above 3 flashes a second.",
    "problems": []
   },
   {
@@ -25635,6 +26307,38 @@
    "problems": []
   },
   {
+   "key": "android/sound-meter",
+   "name": "Sound Meter",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 47,
+    "errors": 9,
+    "validate": 10,
+    "inputs": 5,
+    "outputs": 9,
+    "readme": 631
+   },
+   "note": "Checked by hand: a half-scale sine (peak 16384) has RMS 16384/sqrt2 = -9.03 dBFS; Android CDD reference 2,500 RMS = -22.35 dBFS reads 94 dB with the default 116.4 offset. NIOSH log 120 min at 88 dB + 30 min at 94 dB + 300 min at 60 dB = 50% + 50% + 0 = 100%, TWA 85.0, Leq 85.3 dB over 7 h 30 min; OSHA same log 18.95% + 10.88% = 30%, TWA 81.3. Honest limits: phone microphones are not calibrated (the CDD allows several dB either way), readings are unweighted, not dB(A), and the meter only runs while the screen is open.",
+   "problems": []
+  },
+  {
    "key": "android/ruler",
    "name": "Ruler",
    "platform": "android",
@@ -25720,14 +26424,14 @@
    },
    "measured": {
     "tests": 4,
-    "asserts": 38,
+    "asserts": 42,
     "errors": 11,
     "validate": 18,
     "inputs": 4,
     "outputs": 8,
     "readme": 639
    },
-   "note": "Checked by hand: 1,250 + 340 = 1,590, x 3 = 4,770, - 500 = 4,270; 12,500 / 4 = 3,125, + 17% = 3,656.25; 45 x 120 = 5,400, - 10% = 4,860; M (280) x 3 = 840; GT 4,270 + 3,656.25 + 4,860 + 840 = 13,626.25. Also 2 + 3 x 4 = 14, -2^2 = -4, 2^3^2 = 512, 2,000 + 10% = 2,200 like a pocket calculator, 1,25,000 read as 125,000. Division by zero, square roots of negatives and results over 1e15 are refused.",
+   "note": "Re-audit. Default tape by hand: 1,590 x 3 = 4,770 - 500 = 4,270; 12,500 / 4 = 3,125 + 17% = 3,656.25; 5,400 - 10% = 4,860; M x 3 = 840; GT 13,626.25. 1,25,000 - 8,400 = 116,600 (lakh and thousands grouping read whole). Operator precedence, right-associative powers and shop-calculator percent checked.",
    "problems": []
   },
   {
@@ -25887,7 +26591,7 @@
     "outputs": 10,
     "readme": 585
    },
-   "note": "Checked by hand: readings 08:00 100, 10:30 86, 13:15 70, 16:40 52 -> 48% in 8 h 40 min = 5.5% an hour; to 20%: 32/5.538 = 5 h 47 min; to empty 9 h 23 min; a full charge 18 h 3 min; 5.538% of 5000 mAh = 277 mA. Per stretch 5.6, 5.8, 5.3% an hour. Charging 30 -> 75% in 1.5 h = 30% an hour, and 01:00 after 23:30 is read as the next day. Android codes: health 2 Good, 3 Overheating; status 2 Charging, 5 Full; plugged 2 USB. Limits: Android gives apps no battery capacity or wear figure, so 'health' is the status Android reports (Good/Overheating/Dead...), plus temperature and voltage; the live card polls the sticky battery broadcast every 5 s only while open; the current is an estimate from percent and typed capacity; temperature bands are rough guidance (cells are usually charged between 0 and 45 \u00b0C).",
+   "note": "PASS on re-audit. Default log by hand: 100 to 52% over 8 h 40 min = 5.54% an hour; to 20%: 32 / 5.54 = 5 h 47 min; empty in 9 h 23 min; 5.54% of 5000 mAh = 277 mA. Past midnight and charging stretches checked. Lithium-ion 0 to 45 C charging range is the usual datasheet figure. Limit: Android gives apps no capacity-health percent; the app says 'health' is Android's status code only.",
    "problems": []
   },
   {
@@ -26083,6 +26787,70 @@
    "problems": []
   },
   {
+   "key": "android/morse-flashlight",
+   "name": "Morse Flashlight",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 33,
+    "errors": 8,
+    "validate": 10,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 600
+   },
+   "note": "Checked by hand: PARIS plus its word gap = 50 units; 6 WPM = 200 ms a unit; 'Help at camp 3' = HELP 37 + AT 11 + CAMP 43 + 3 13 + 3 word gaps of 7 = 125 units = 25 s, 3 sends with two 7-unit pauses = 77.8 s, light on 61/125 = 49%; '... --- ...' reads back as SOS and takes 27 units (with letter gaps, unlike the SOS prosign). Table from ITU-R M.1677-1 (letters, figures and its punctuation); '!' and other signs without an ITU code are refused with their position. Limits: sending only (no camera decoding of received light); speed capped at 25 WPM because a phone flash cannot switch reliably much faster.",
+   "problems": []
+  },
+  {
+   "key": "android/speedometer-gps",
+   "name": "Speedometer (GPS)",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 42,
+    "errors": 8,
+    "validate": 9,
+    "inputs": 6,
+    "outputs": 5,
+    "readme": 679
+   },
+   "note": "Checked by hand: 1 degree of great circle = 2 pi x 6,371,008.8 / 360 = 111,195.08 m; ten fixes 5 s apart, 0.001 deg apart on the equator = 22.24 m/s = 80.06 km/h and 1,000.76 m; 375 km in 4:30 = 83.3 km/h (51.8 mph), 3 h 8 min at 120 km/h; speedometer 100 vs GPS 95 = 5.3% high, so an indicated 120 is really 114. Standing-still GPS wander (2 m with 8 m accuracy) adds no distance or moving time, an 11 km jump is skipped, vague (>50 m) or impossible (>360 km/h) fixes are refused. Limits: GPS only while the screen is open (trip pauses when the app is left), first fix can take a minute, nothing is saved as a route or sent.",
+   "problems": []
+  },
+  {
    "key": "android/altimeter",
    "name": "Altimeter",
    "platform": "android",
@@ -26111,7 +26879,7 @@
     "outputs": 5,
     "readme": 571
    },
-   "note": "Checked by hand with the ISA formula h = 44330.8 (1 - (p/p0)^0.190263): 950 hPa at 1013.25 is 540 m (1,773 ft); 900 hPa is 989 m; 950 -> 940 hPa is up 88 m; known 540 m at 950 hPa gives QNH 1013.2 hPa. Boiling point (Antoine, water): 100.0 \u00b0C at 1013.25 hPa, 98.2 \u00b0C at 950, about 71.9 \u00b0C at Everest's 337 hPa. Honest limits: the tagline says GPS, but the shared manifest has no location permission, so there is no GPS; the live part uses the pressure sensor (many budget phones have none, and then only the calculator works), and a GPS or map altitude can be typed in to work out today's sea-level pressure instead. Weather moves pressure altitude by tens of metres, as the note says.",
+   "note": "PASS on re-audit. 950 hPa at 1013.25: 44,330.8 x (1 - 0.937577^0.190263) = 540.3 m (1,773 ft), the ISA barometric formula. Antoine water constants give 100.0 C at 1013.25 hPa and 71.9 C at 337 hPa (Everest summit, about 71 C). QNH back-solve for 540 m gives 1,013.2 hPa. Limit: tagline says GPS, but the app asks for no location permission; it uses the pressure sensor and says so in the note.",
    "problems": []
   },
   {
@@ -26176,6 +26944,38 @@
     "readme": 562
    },
    "note": "Checked by hand: 120 BPM -> 500 ms a beat, 4/4 bar 2 s, 32 bars 1:04; delay table quarter 500 / dotted 750 / triplet 333.3, 32nd dotted 93.75 -> 93.8; 6/8 counted in eighths makes a quarter 1000 ms; 100 BPM x 128 beats = 76.8 s -> 1:17. Tap tempo: taps 500 ms apart = 120 BPM, a pause over 2 s starts again, only the last 8 taps count. Live part: BPM -5/-1/+1/+5, beats a bar, tap tempo, accented first beat, beat dots; clicks are scheduled from a fixed anchor so they do not drift, and a tempo change keeps the beat. Limits: clicks come from ToneGenerator and can wobble by a few ms; the live metronome plays beats only (the subdivision choice is for the spacing table); tempo names are rough ranges.",
+   "problems": []
+  },
+  {
+   "key": "android/guitar-tuner",
+   "name": "Guitar Tuner",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 45,
+    "errors": 7,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 635
+   },
+   "note": "Checked by hand: E2 = 440 x 2^(-29/12) = 82.41 Hz, middle C 261.63 Hz, A2 at A4=432 is 108 Hz; 146 Hz vs D3 146.83 Hz = -9.8 cents; capo 2 makes string 6 F#2 92.50 Hz. YIN tested on synthetic sines (110, 329.63, 41.2 Hz) and a low E whose 2nd and 3rd harmonics are louder than the fundamental (reads 82.41, not 164.8); silence, a -56 dBFS tone and Gaussian noise give no pitch. Limits: needs a quiet room and one string at a time; chords are not analysed.",
    "problems": []
   },
   {
@@ -26680,14 +27480,14 @@
    },
    "measured": {
     "tests": 5,
-    "asserts": 28,
+    "asserts": 32,
     "errors": 6,
-    "validate": 11,
+    "validate": 12,
     "inputs": 4,
     "outputs": 8,
     "readme": 591
    },
-   "note": "Checked Wednesday 16 Dec 2026 at 09:10: Chemistry (09:00-09:45, Lab 1) now, Computer at 09:45 next, 4 classes 08:00-10:30. Week: 5 assemblies x 15 + 14 periods x 45 = 705 min = 11 h 45 min in 19 periods; Maths 4 x 45 = 3 h. Day ranges like Mon-Fri, full day names and clashes (10:00-11:00 vs 10:30-11:15) checked.",
+   "note": "Re-audit. Wed 16 Dec 2026 at 09:10: Chemistry until 09:45, Computer next; week = 5 x 15 + 14 x 45 = 705 min = 11 h 45 min in 19 periods; Maths 4 x 45 = 3 h. Clash Maths 10:00-11:00 with Tuition 10:30-11:15 found.",
    "problems": []
   },
   {
@@ -27384,14 +28184,14 @@
    },
    "measured": {
     "tests": 5,
-    "asserts": 35,
-    "errors": 7,
-    "validate": 13,
+    "asserts": 39,
+    "errors": 8,
+    "validate": 16,
     "inputs": 4,
     "outputs": 7,
     "readme": 622
    },
-   "note": "LMS values are WHO Child Growth Standards (2006) birth to 12 months; checked against WHO's published SD tables: boys' weight at birth -2/+2 SD 2.5/4.4 kg, girls' weight at 6 months 5.7/9.3 kg, boys' length at 12 months 71.0/80.5 cm, girls' 68.9/79.2 cm. Default girl: 3.2 kg at birth is z -0.07 (47th percentile), 7.3 kg at 183 days is the median; gain 1.5 kg in 91 days = 16 g a day. WHO restricted rule beyond +/-3 SD: a 1.9 kg newborn boy is z -3.48. Corrected age for preterm babies. Limits: only the first 12 months (later months not included because I could not verify their L and S values from memory); between months the LMS values are interpolated in straight lines (WHO publishes daily tables), which moves results by well under a percentile point; not a diagnosis.",
+   "note": "Re-audit. Reference: WHO Child Growth Standards (2006), weight-for-age and length-for-age LMS tables, birth to 12 months; I checked every monthly L, M, S value against the WHO tables, and the tests check WHO's published -2/+2 SD values (boys' birth weight 2.5 and 4.4 kg; girls' 12-month length 68.9 and 79.2 cm). Percentiles come from the z-score and the normal curve, not invented figures. Girl 7.3 kg at 183 days (6.01 months): z = 0.00, percentile 50. Limit: straight-line steps between WHO monthly values (WHO also publishes daily tables); first year only.",
    "problems": []
   },
   {
@@ -28678,7 +29478,7 @@
    "key": "android/azkar-counter",
    "name": "Azkar Counter",
    "platform": "android",
-   "score": 92,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -28691,7 +29491,7 @@
    "review": {
     "useful": 9,
     "complete": 7,
-    "correct": 8,
+    "correct": 9,
     "edges": 8
    },
    "measured": {
@@ -28703,7 +29503,7 @@
     "outputs": 8,
     "readme": 597
    },
-   "note": "Checked the list against Hisn al-Muslim (morning and evening chapter): Ayat al-Kursi 1, Ikhlas/Falaq/Nas 3 each, Sayyid al-Istighfar 1, Bismillahil-ladhi 3, Raditu billahi 3, Hasbiyallahu 7, Tahlil 10, Tasbih 100, Salawat 10, plus 'adada khalqihi' 3 (morning) and 'A'udhu bi-kalimatillahit-tammati' 3 (evening): 147 recitations per set, worked by hand. Streaks checked by hand on the sample log (both 2 days, morning 5, evening 2; last 7 days 5 and 4). Limits: a selection of the chapter only, transliteration only (no Arabic script), long adhkar show opening words to be read in full from the book; the live counter uses the built-in list (it cannot be edited).",
+   "note": "PASS on re-audit. Checked each dhikr and count against Hisn al-Muslim (Sa'id al-Qahtani), chapter on morning and evening remembrance: Ayat al-Kursi x1; Ikhlas, Falaq, Nas x3; Sayyid al-Istighfar x1; Bismillahil-ladhi la yadurru x3; Raditu billahi rabban x3; Hasbiyallahu x7; Subhanallahi wa bihamdihi 'adada khalqihi x3 in the morning; A'udhu bi-kalimatillahit-tammati x3 in the evening; La ilaha illallahu wahdahu x10; Subhanallahi wa bihamdihi x100; salawat x10. Each set is 147 recitations (24 + 10 + 100 + 10 + 3). Streaks checked by hand from the log. Limit: a selection, not the whole chapter; long adhkar show opening words only, as the note says.",
    "problems": []
   },
   {
@@ -28728,14 +29528,14 @@
    },
    "measured": {
     "tests": 5,
-    "asserts": 32,
-    "errors": 5,
+    "asserts": 36,
+    "errors": 6,
     "validate": 8,
     "inputs": 5,
     "outputs": 7,
     "readme": 609
    },
-   "note": "Checked the 99 against the al-Tirmidhi narration (hadith 3507): order, Arabic and transliteration of all 99 (e.g. 1 Ar-Rahman, 2 Ar-Rahim, 67 Al-Ahad, 84 Malik-ul-Mulk, 85 Dhul-Jalali wal-Ikram, 99 As-Sabur); 48 Al-Majeed and 65 Al-Maajid spelt apart so they are distinct. Arabic written without vowel marks to avoid errors. Search works by number, transliteration with or without Al-, meaning word or Arabic ('forgiving' finds 14 Al-Ghaffar and 34 Al-Ghafur). Name of the day: 20,803 days since 1970 on 16 Dec 2026, mod 99 = 13, so the 14th name. Memorisation counter shows next name to learn. Limits: meanings are common English renderings and the note says translations vary.",
+   "note": "Re-audit. Checked all 99 Arabic names, transliterations and order against the widely recited list based on Jami' at-Tirmidhi 3507 (1 Ar-Rahman ... 67 Al-Ahad ... 84 Malik-ul-Mulk, 85 Dhul-Jalali wal-Ikram ... 99 As-Sabur); meanings are standard English renderings. Name of the day by hand: 2026-12-16 is epoch day 20803, 20803 mod 99 = 13, so name 14 Al-Ghaffar. Search 'Malik' gives 3 and 84. Limit: copies of the Tirmidhi narration differ slightly (some count 'Allah' and have no separate Al-Ahad); the app now says so instead of claiming the exact narrated order.",
    "problems": []
   },
   {
@@ -29623,15 +30423,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 32,
-    "errors": 8,
-    "validate": 12,
+    "tests": 6,
+    "asserts": 37,
+    "errors": 9,
+    "validate": 13,
     "inputs": 5,
-    "outputs": 10,
+    "outputs": 11,
     "readme": 610
    },
-   "note": "Checked 16 Dec, 10:00-20:00, 1 chair: Sara 10:00-10:45 and Hina 10:30-11:30 overlap 10:30-10:45; busy 90 + 90 + 30 + 120 = 330 min = 5 h 30 of 10 h; free 11:30-12:00, 13:30-15:00, 15:30-16:00, 18:00-20:00 (330 + 270 = 600). With 2 chairs there is no clash. Cancelling Hina frees 10:45-12:00 (75 min). Limit: no reminders or alarms; bookings must end by midnight.",
+   "note": "Re-audit. 16 Dec defaults by hand: Sara 10:00-10:45 and Hina 10:30-11:30 overlap 10:30-10:45 with 1 chair; busy 90+90+30+120 = 330 min = 5 h 30 min of 10 h; free gaps 11:30-12:00, 13:30-15:00, 15:30-16:00, 18:00-20:00. New example: Nida cancelled 11:00, Iqra 11:30-12:00 in 09:00 to 13:00 gives free 09:00-11:30 and 12:00-13:00, 30 min busy of 4 h. Limit: no reminders are sent (said in the note).",
    "problems": []
   },
   {

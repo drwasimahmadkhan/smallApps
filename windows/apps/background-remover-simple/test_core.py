@@ -87,3 +87,30 @@ def test_bad_input_is_refused(tmp_path):
     (tmp_path / "broken.png").write_bytes(b"not an image")
     r = app.compute(form(files=f"{src};{tmp_path / 'broken.png'}"))
     assert r.rows[1][5].startswith("Skipped: not a readable image")
+
+
+def test_one_failed_save_does_not_stop_the_batch_and_results_are_not_redone(tmp_path, monkeypatch):
+    from smallapps_win.spec import fail
+
+    src = tmp_path / "shots"
+    src.mkdir()
+    product(src / "a.png")
+    product(src / "b.png")
+    real_save = app.save_image
+
+    def disk_full_for_a(img, path, *a, **kw):
+        if path.stem == "a":
+            fail(f"Cannot write {path}: the disk is full. Free some space or choose another drive.")
+        return real_save(img, path, *a, **kw)
+
+    monkeypatch.setattr(app, "save_image", disk_full_for_a)
+    out = src / "cut"                                   # save folder chosen inside the source folder
+    r = app.compute(form(folder=str(src), subfolders=True, out=str(out)))
+    assert r.rows[0][5].startswith("Skipped: Cannot write") and "disk is full" in r.rows[0][5]
+    assert r.rows[1][:2] == ["b.png", "b.png"] and dict(r.items)["Pictures done"] == "1 of 2"
+    # 100 x 80 = 8000 pixels; the red square 40 x 40 = 1600 (with its white hole kept) stays: 6400 removed = 80.0%
+    assert r.rows[1][3] == "80.0%"
+    monkeypatch.undo()
+    r = app.compute(form(folder=str(src), subfolders=True, out=str(out)))
+    assert [row[0] for row in r.rows] == ["a.png", "b.png"]      # cut/b.png was not picked up as a new picture
+    assert sorted(p.name for p in out.iterdir()) == ["a.png", "b (2).png", "b.png"]

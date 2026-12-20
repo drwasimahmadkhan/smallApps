@@ -78,7 +78,31 @@ def test_change_password(tmp_path):
         core.run(form(p), NOW)
     r = core.run(form(p, password=new), NOW)
     assert dict(r.items)["Notes"] == "2"
-    core.open_notes((tmp_path / "my notes.snotes.bak").read_bytes(), PW)   # the backup keeps the old password
+    bak = (tmp_path / "my notes.snotes.bak").read_bytes()
+    with pytest.raises(InputError, match="Wrong password"):
+        core.open_notes(bak, PW)                     # the backup no longer opens with the old password
+    notes, _, _ = core.open_notes(bak, new)          # ...but with the new one, and holds every note
+    assert [n["title"] for n in notes] == ["Bank locker", "Wi-Fi"]
+    assert sorted(f.name for f in tmp_path.iterdir()) == ["my notes.snotes", "my notes.snotes.bak"]
+
+
+def test_password_change_removes_old_backup_if_it_cannot_be_rewritten(tmp_path, monkeypatch):
+    p = notes_file(tmp_path)
+    bak = tmp_path / "my notes.snotes.bak"
+    assert bak.exists()
+    real_write = Path.write_bytes
+
+    def refuse_bak(self, data):
+        if self.name.endswith(".bak"):
+            raise PermissionError(13, "Access is denied")
+        return real_write(self, data)
+
+    monkeypatch.setattr(Path, "write_bytes", refuse_bak)
+    new = "another long secret"
+    r = core.run(form(p, action=core.NEWPW, confirm=new, confirm2=new), NOW)
+    assert "was removed" in r.note
+    assert not bak.exists()                          # no copy with the old password is left
+    assert dict(core.run(form(p, password=new), NOW).items)["Notes"] == "2"
 
 
 def test_bad_input_and_tampering_are_refused(tmp_path):

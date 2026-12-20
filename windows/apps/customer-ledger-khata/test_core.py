@@ -133,3 +133,27 @@ def test_excel_us_dates_semicolons_and_double_entries(tmp_path):
 def test_spec_matches_inputs():
     ids = {i.id for i in app.SPEC["inputs"]}
     assert {"book", "action", "customer", "kind", "amount", "date", "note", "older_than"} == ids
+
+
+def test_formula_like_notes_are_guarded_in_the_csv_and_read_back(tmp_path):
+    import csv
+
+    p = tmp_path / "new.csv"
+    core.run(form(p, action=core.ADD, customer="Ali Raza", amount="1,200", date="15-12-2026",
+                  note="-2 kg sugar returned"), TODAY)
+    core.run(form(p, action=core.ADD, customer="Ali Raza", kind=core.PAYMENT, amount="200", date="16-12-2026",
+                  note="- paid by JazzCash"), TODAY)
+    cells = list(csv.reader(p.read_text(encoding="utf-8-sig").splitlines()))
+    assert cells[1] == ["15-Dec-2026", "Ali Raza", core.CREDIT, "1200", "'-2 kg sugar returned"]
+    assert cells[2][4] == "'- paid by JazzCash"            # Excel shows it as text, never runs it
+    r = core.run(form(p, customer="Ali Raza"), TODAY)
+    assert [row[2] for row in r.rows] == ["-2 kg sugar returned", "- paid by JazzCash"]  # read back as typed
+    assert dict(r.items)["Ali Raza"] == "Rs 1,000 owed"     # 1,200 - 200 by hand
+
+
+def test_an_unrelated_csv_is_refused_in_plain_words(tmp_path):
+    p = book(tmp_path, "Txn ID,Narration,Debit,Credit\n1,ATM,500,\n", name="statement.csv")
+    with pytest.raises(InputError, match="does not look like a book made by this app") as e:
+        core.run(form(p), TODAY)
+    assert "type a new file name to start a new book" in str(e.value)
+    assert "Date, Customer, Entry, Amount, Note" in str(e.value)

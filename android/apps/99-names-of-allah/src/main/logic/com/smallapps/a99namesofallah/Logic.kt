@@ -10,7 +10,10 @@ import com.smallapps.common.fail
 
 data class Name(val no: Int, val arabic: String, val name: String, val meaning: String)
 
-/** The 99 Names in the order narrated by al-Tirmidhi (Jami' at-Tirmidhi, hadith 3507), with common English meanings. */
+/**
+ * The 99 Names as in the widely recited list based on al-Tirmidhi (Jami' at-Tirmidhi, hadith 3507), with common English
+ * meanings. Some copies of that hadith count "Allah" as the first name and have no separate Al-Ahad; the popular list below has Al-Ahad as 67.
+ */
 val NAMES = listOf(
     Name(1, "الرحمن", "Ar-Rahman", "The Most Gracious"),
     Name(2, "الرحيم", "Ar-Rahim", "The Most Merciful"),
@@ -163,7 +166,8 @@ fun buildSpec() = AppSpec(
         ),
         columns = listOf("#", "Arabic", "Name", "Meaning", "Learned"),
         rows = found.map { listOf("${it.no}", it.arabic, it.name, it.meaning, if (it.no <= learned) "Yes" else "") },
-        note = "Order and names as narrated by al-Tirmidhi (hadith 3507), the list most widely recited. Meanings are common English renderings; " +
-            "translators word them differently, and scholars note that Allah's names are not limited to these 99.",
+        note = "Names and order follow the widely recited list based on the narration of al-Tirmidhi (Jami' at-Tirmidhi, hadith 3507). " +
+            "Copies of that narration differ slightly: some count the name Allah itself and do not list Al-Ahad (67) separately. " +
+            "Meanings are common English renderings; translators word them differently, and scholars note that Allah's names are not limited to these 99.",
     )
 }

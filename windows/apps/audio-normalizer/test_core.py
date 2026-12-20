@@ -134,3 +134,29 @@ def test_24_bit_measure_only_and_bad_input(tmp_path):
         core.run(form(files=str(tmp_path / "song.mp3")))
     res = app.compute(form(files=str(p24), measure_only=True))
     assert dict(res.items)["Written"] == "nothing (measure only)"
+
+
+def test_ebu_reference_locked_file_and_own_output_folder(tmp_path, monkeypatch):
+    # EBU Tech 3341 test 1: a 1 kHz sine at -23 dBFS in both stereo channels must read -23.0 LUFS (+-0.1)
+    a = 10 ** (-23 / 20)
+    src = tmp_path / "talks"
+    src.mkdir()
+    ref = write_wav(src / "ref.wav", np.column_stack([sine(amp=a, seconds=4.0)] * 2))
+    _, m = core.measure(ref)
+    assert abs(m.lufs - (-23.0)) < 0.1 and abs(core.db(m.peak) - (-23.0)) < 0.01
+    write_wav(src / "locked.wav", sine(amp=0.25, seconds=1.0))
+    real_open = core.wave.open
+
+    def locked(f, mode=None):
+        if str(f).endswith("locked.wav"):
+            raise PermissionError(13, "Permission denied")
+        return real_open(f, mode)
+
+    monkeypatch.setattr(core.wave, "open", locked)
+    out = src / "loud"                                      # a save folder chosen inside the source folder
+    r = core.run(form(folder=str(src), subfolders=True, target=-20, out=str(out)))
+    assert r["done"] == 1 and r["failed"] == 1               # one locked file is skipped, not a crash
+    assert r["rows"][0][0] == "locked.wav" and "could not be opened" in r["rows"][0][6]
+    assert r["rows"][1][3] == "+3.0 dB"                      # -23 LUFS to -20 LUFS
+    r = core.run(form(folder=str(src), subfolders=True, target=-20, out=str(out), measure_only=True))
+    assert [row[0] for row in r["rows"]] == ["locked.wav", "ref.wav"]   # loud/ref.wav is not picked up again

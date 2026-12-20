@@ -2,7 +2,7 @@
 import core
 from smallapps_win.files import WalkStats, unique_path
 from smallapps_win.images import FILETYPES, collect, open_image, output_dir, save_image, size_text
-from smallapps_win.spec import Input, Result, fail
+from smallapps_win.spec import Input, InputError, Result, fail
 
 
 def compute(v: dict) -> Result:
@@ -13,8 +13,9 @@ def compute(v: dict) -> Result:
     if fmt == "JPG" and opt["colour"] is None:
         fail("JPG cannot be transparent. Choose PNG, or pick a colour to put in place of the background.")
     st = WalkStats()
-    paths = collect(v.get("files", ""), v.get("folder", ""), bool(v.get("subfolders")), skip_names=[core.OUT_NAME],
-                    stats=st)
+    chosen_out = str(v.get("out") or "").strip().strip('"')
+    paths = collect(v.get("files", ""), v.get("folder", ""), bool(v.get("subfolders")), skip=[chosen_out],
+                    skip_names=[core.OUT_NAME], stats=st)  # earlier results are not processed again
     out = output_dir(v.get("out", ""), paths[0], core.OUT_NAME)
     rows, ok, warned = [], 0, 0
     for p in paths:
@@ -26,7 +27,7 @@ def compute(v: dict) -> Result:
             warned += bool(warn)
             rows.append([p.name, dest.name, "#%02X%02X%02X" % bg, f"{share * 100:.1f}%",
                          size_text(dest.stat().st_size), warn or "OK"])
-        except ValueError as e:
+        except (ValueError, InputError) as e:  # InputError: this picture could not be saved; go on with the rest
             rows.append([p.name, "", "", "", "", f"Skipped: {e}"])
     note = ("Works on plain, even backgrounds (a wall, a sheet, a table top). It is colour keying, not AI, so it "
             "cannot cut a person out of a busy scene. Originals are never changed.")

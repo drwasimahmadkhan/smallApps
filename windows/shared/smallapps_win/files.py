@@ -255,9 +255,21 @@ def move_no_replace(tmp: Path, out: Path) -> None:
 
 
 def remove_partial(tmp: Path) -> None:
-    """Delete a half-written temporary file, ignoring a failure (it may still be locked on Windows)."""
+    """Delete a half-written temporary file, ignoring a failure (it may still be locked on Windows).
+
+    A read-only temporary file (shutil.copy2 copies the source's read-only attribute) cannot be deleted on
+    Windows, so on a PermissionError the read-only bit is cleared and the delete is tried once more."""
+    p = Path(tmp)
     try:
-        Path(tmp).unlink(missing_ok=True)
+        p.unlink(missing_ok=True)
+        return
+    except PermissionError:
+        pass
+    except OSError:
+        return
+    try:
+        os.chmod(p, stat.S_IWRITE | stat.S_IREAD)
+        p.unlink(missing_ok=True)
     except OSError:
         pass
 

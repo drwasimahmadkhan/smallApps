@@ -8,7 +8,9 @@ random nonce; a new password also gets a new salt.
 
 Saving writes a temporary file next to the notes file, opens it again with the password to prove it is good,
 copies the previous file to "<name>.bak" and only then puts the new file in place (os.replace), so a crash or
-a full disk never leaves a half-written notes file. Notes are only ever decrypted in memory.
+a full disk never leaves a half-written notes file. After a password change the .bak is replaced by a copy of
+the NEW file, so no backup that opens with the old password is left behind. Notes are only ever decrypted in
+memory.
 """
 from __future__ import annotations
 
@@ -154,12 +156,17 @@ def read_file(path: Path, password: str) -> tuple[list[dict], bytes, int]:
 
 
 def write_file(path: Path, notes: list[dict], password: str, salt: bytes | None = None,
-               log_n: int | None = None) -> bool:
-    """Save safely (see the top of this file). Returns True when a .bak copy of the old file was made."""
+               log_n: int | None = None, backup_new: bool = False) -> bool:
+    """Save safely (see the top of this file). Returns True when a .bak copy of the old file was made.
+
+    backup_new=True (after a password change) writes the .bak from the NEW file instead, so no copy that opens
+    with the old password is left under the backup name. Returns False if that copy could not be written; the
+    old .bak is then removed (or, if even that fails, an error says to delete it)."""
     data = seal(notes, password, salt, log_n)
     if len(data) > MAX_FILE:
         fail("The notes would make the file larger than 30 MB. Move some notes to a second file.")
     tmp = path.with_name(path.name + ".part")
+    bak = path.with_name(path.name + ".bak")
     made_bak = False
     try:
         with open(tmp, "wb") as f:
@@ -167,10 +174,12 @@ def write_file(path: Path, notes: list[dict], password: str, salt: bytes | None 
             f.flush()
             os.fsync(f.fileno())
         open_notes(tmp.read_bytes(), password)   # prove the new file opens before it replaces the old one
-        if path.exists():
-            path.with_name(path.name + ".bak").write_bytes(path.read_bytes())
+        if path.exists() and not backup_new:
+            bak.write_bytes(path.read_bytes())
             made_bak = True
         os.replace(tmp, path)
+        if backup_new:
+            made_bak = _reseal_backup(bak, data)
     except PermissionError:
         fail(f"{path.name} is open in another program or is read-only. Close it and try again.")
     except OSError as e:
@@ -182,6 +191,22 @@ def write_file(path: Path, notes: list[dict], password: str, salt: bytes | None 
         except OSError:
             pass
     return made_bak
+
+
+def _reseal_backup(bak: Path, data: bytes) -> bool:
+    """Put the new file's bytes in the .bak (after a password change). If that cannot be written, remove the
+    old .bak so it cannot be opened with the old password; if even that fails, say so plainly."""
+    try:
+        bak.write_bytes(data)
+        return True
+    except OSError:
+        pass
+    try:
+        bak.unlink(missing_ok=True)
+    except OSError:
+        fail(f"The password is changed, but {bak.name} could not be replaced and still opens with the OLD "
+             "password. Delete it yourself.")
+    return False
 
 
 def title_of(value) -> str:
@@ -311,9 +336,11 @@ def run(v: dict, now: datetime) -> Result:
         fail("The new password is the same as the old one.")
     if new != str(v.get("confirm2") or ""):
         fail("Type the new password twice: the two new passwords do not match.")
-    write_file(path, notes, new)
-    return summary(path, notes, f"The password is changed. Note: {path.name}.bak is the previous file and still "
-                                "opens with the OLD password; delete it if the old password was the reason.")
+    if write_file(path, notes, new, backup_new=True):
+        return summary(path, notes, f"The password is changed. {path.name}.bak now opens with the NEW password too; "
+                                    "no copy that opens with the old password is left.")
+    return summary(path, notes, f"The password is changed. {path.name}.bak could not be refreshed, so it was "
+                                "removed; it will be made again at the next save.")
 
 
 def confirm(v: dict) -> str | None:

@@ -46,14 +46,20 @@
         const revenue = L.num(r.revenue, `${name} revenue`, { min: 0, max: 1e13 });
         const orders = blank(r.orders) ? 0 : L.num(r.orders, `${name} orders`, { min: 0, max: 1e10, integer: true });
         if (revenue > 0 && orders === 0 && !blank(r.orders)) L.fail(`${name}: revenue is entered but orders are 0.`);
-        list.push({ name, spend, revenue, orders, ...campaign(spend, revenue, orders, margin) });
+        list.push({ name, spend, revenue, orders, ordersKnown: !blank(r.orders), ...campaign(spend, revenue, orders, margin) });
       });
       if (!list.length) L.fail('Add at least one campaign with its spend and revenue.');
       const spend = L.sum(list.map(c => c.spend)), revenue = L.sum(list.map(c => c.revenue)), orders = L.sum(list.map(c => c.orders));
       const tot = campaign(spend + fees, revenue, orders, margin);
+      // A campaign whose orders are left blank has unknown orders: its spend must not be
+      // divided by other campaigns' orders, so CPA then covers only campaigns with orders.
+      const known = list.filter(c => c.ordersKnown), allKnown = known.length === list.length;
+      const cpaSpend = allKnown ? spend + fees : L.sum(known.map(c => c.spend));
+      const cpaOrders = L.sum(known.map(c => c.orders));
+      const cpa = cpaOrders > 0 ? cpaSpend / cpaOrders : null;
       const items = [
         { label: 'ROAS (revenue ÷ ad cost)', value: x(tot.roas) },
-        { label: 'Cost per acquisition', value: orDash(tot.cpa, L.fmt) },
+        { label: allKnown ? 'Cost per acquisition' : 'Cost per acquisition (only campaigns with orders, before fees)', value: orDash(cpa, L.fmt) },
         { label: tot.profit >= 0 ? 'Profit after ads' : 'Loss after ads', value: L.fmt(Math.abs(tot.profit)) },
         { label: 'ROI on ad cost', value: orDash(tot.roi, n => L.pct(n * 100)) },
         { label: 'Break-even ROAS at this margin', value: margin > 0 ? L.fmt(100 / margin, 2) + 'x' : 'never (no margin)' },

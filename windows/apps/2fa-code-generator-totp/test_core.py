@@ -113,3 +113,36 @@ def test_bad_input_refused_with_friendly_message(tmp_path):
     (tmp_path / "pic.png").write_bytes(b"not a picture")
     with pytest.raises(InputError, match="could not be opened as a picture"):
         run(qr=str(tmp_path / "pic.png"))
+
+
+def test_damaged_exports_odd_settings_and_wrong_qr_codes(tmp_path):
+    import cv2
+    import numpy as np
+    from PIL import Image
+
+    # field 1 (the secret) written as a number instead of bytes must not become a key of zero bytes
+    inner = b"\x08\x14" + b"\x12\x05alice"
+    payload = b"\x0a" + bytes([len(inner)]) + inner
+    with pytest.raises(InputError, match="could not be read"):
+        run(accounts="otpauth-migration://offline?data=" + quote(base64.b64encode(payload).decode()))
+    with pytest.raises(InputError, match="Seconds per code"):
+        run(accounts=K1_B32, period="3_0")          # int() would read this as 30
+    with pytest.raises(InputError, match="whole number"):
+        run(accounts=f"otpauth://totp/x?secret={K1_B32}&period=30.5")
+    assert run(accounts=K1_B32, period="60", time="59").rows[0][2] == 1   # 60 - 59 % 60 = 1 second left
+    url_qr = cv2.resize(cv2.QRCodeEncoder.create().encode("https://example.pk/menu"), None, fx=8, fy=8,
+                        interpolation=cv2.INTER_NEAREST)
+    pic = tmp_path / "menu.png"
+    pic.write_bytes(cv2.imencode(".png", url_qr)[1].tobytes())
+    with pytest.raises(InputError, match="not a 2FA setup code"):
+        run(qr=str(pic))
+    # a screenshot with a see-through background: dark modules on transparent pixels must still read
+    code = cv2.resize(cv2.QRCodeEncoder.create().encode(f"otpauth://totp/Shop?secret={K1_B32}"), None, fx=8, fy=8,
+                      interpolation=cv2.INTER_NEAREST)
+    code = cv2.copyMakeBorder(code, 32, 32, 32, 32, cv2.BORDER_CONSTANT, value=255)
+    rgba = np.zeros(code.shape + (4,), np.uint8)
+    rgba[..., 3] = np.where(code < 128, 255, 0)       # black modules opaque, white parts fully transparent
+    see_through = tmp_path / "transparent.png"
+    Image.fromarray(rgba, "RGBA").save(see_through)
+    r = run(qr=str(see_through))
+    assert r.rows[0][0] == "Shop" and r.rows[0][1] == "287082"   # RFC 4226 vector for counter 1, cut to 6 digits

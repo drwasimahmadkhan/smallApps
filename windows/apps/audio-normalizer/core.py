@@ -79,6 +79,8 @@ def wav_info(path: Path) -> Info:
         raise ValueError(f"not a readable WAV file ({msg})") from e
     except EOFError as e:
         raise ValueError("the WAV file is cut short") from e
+    except OSError as e:  # locked by another program, no permission, removed meanwhile: skip this one file
+        raise ValueError(f"could not be opened ({e.strerror or e})") from e
     if info.width not in (1, 2, 3, 4):
         raise ValueError(f"{info.width * 8}-bit samples are not supported")
     if not 1 <= info.channels <= 8:
@@ -229,22 +231,23 @@ def write_gain(src: Path, info: Info, gain_db: float, out: Path) -> Path:
     return dest
 
 
-def collect(files: str, folder: str, subfolders: bool) -> tuple[list[Path], WalkStats]:
+def collect(files: str, folder: str, subfolders: bool, out: str = "") -> tuple[list[Path], WalkStats]:
     st = WalkStats()
-    out: list[Path] = []
+    found: list[Path] = []
     if (files or "").strip():
-        out += split_paths(files, "WAV files", suffixes=(".wav", ".wave"))
+        found += split_paths(files, "WAV files", suffixes=(".wav", ".wave"))
     f = (folder or "").strip().strip('"')
     if f:
         d = Path(f)
         if not d.is_dir():
             fail(f"Folder not found: {d}")
-        out += sorted((p for p in walk_files(d, subfolders, skip_names=[OUT_NAME], stats=st)
+        # results of earlier runs ("Normalized", or the chosen save folder) are not normalized again
+        found += sorted((p for p in walk_files(d, subfolders, skip=[out], skip_names=[OUT_NAME], stats=st)
                        if p.suffix.lower() in (".wav", ".wave")), key=lambda p: str(p).lower())
     if not (files or "").strip() and not f:
         fail("Choose some WAV files or a folder of WAV files.")
     seen, uniq = set(), []
-    for p in out:
+    for p in found:
         k = os.path.normcase(os.path.abspath(p))
         if k not in seen:
             seen.add(k)
@@ -267,7 +270,8 @@ def run(v: dict) -> dict:
     target = number(v.get("target"), "Target loudness", minimum=-40, maximum=-5)
     ceiling = number(v.get("ceiling"), "Highest peak", minimum=-20, maximum=0)
     only_measure = bool(v.get("measure_only"))
-    paths, st = collect(v.get("files", ""), v.get("folder", ""), bool(v.get("subfolders")))
+    paths, st = collect(v.get("files", ""), v.get("folder", ""), bool(v.get("subfolders")),
+                        str(v.get("out") or "").strip().strip('"'))
     out_dir = None
     rows, done, failed, lufs_after = [], 0, 0, []
     for p in paths:

@@ -47,3 +47,14 @@ test('refuses bad input with friendly messages', () => {
   assert.throws(() => spec.compute({ ...form, ads: [{ name: 'X', spend: '10', revenue: '100', orders: '0' }] }), /orders are 0/);
   assert.throws(() => spec.compute({ ...form, ads: [] }), /at least one campaign/);
 });
+
+test('total CPA never divides a campaign\'s spend by other campaigns\' orders', () => {
+  // Google's orders unknown: CPA covers Facebook only, 50,000 / 40 = 1,250 (not 80,000 / 40 = 2,000).
+  const r = spec.compute({ ...form, ads: [ads[0], { name: 'Google', spend: '30,000', revenue: '60,000', orders: '' }] });
+  assert.equal(r.items[1].label, 'Cost per acquisition (only campaigns with orders, before fees)');
+  assert.equal(r.items[1].value, '1,250.00');
+  // All orders known: fees count too, (80,000 + 10,000) / 55 = 1,636.36.
+  const f = spec.compute({ ...form, fees: '10,000' });
+  assert.equal(f.items[1].label, 'Cost per acquisition');
+  assert.equal(f.items[1].value, '1,636.36');
+});

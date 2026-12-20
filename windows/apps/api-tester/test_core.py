@@ -44,6 +44,11 @@ class Handler(BaseHTTPRequestHandler):
             time.sleep(1.5)
         if self.path == "/gzip":
             return self.reply(200, gzip.compress(b'{"city": "Lahore"}'), extra=[("Content-Encoding", "gzip")])
+        if self.path == "/bomb":  # 20 MB of zeros packed into about 20 KB
+            return self.reply(200, gzip.compress(b"0" * (20 * 1024 * 1024)), "text/plain",
+                              extra=[("Content-Encoding", "gzip")])
+        if self.path == "/host":
+            return self.reply(200, json.dumps(self.headers.get_all("Host")).encode())
         if self.path == "/bin":
             return self.reply(200, b"\x89PNG\r\n\x1a\n\x00\x00", "image/png")
         if self.path == "/urdu":
@@ -146,3 +151,13 @@ def test_bad_input_is_refused():
         run(url="http://127.0.0.1:1/", timeout=1000)
     assert core.parse_url("localhost:3000/api?q=1") == ("http", "localhost", 3000, "/api?q=1")
     assert core.parse_url("https://example.com") == ("https", "example.com", 443, "/")
+
+
+def test_packed_replies_are_cut_and_host_header_is_sent_once(base):
+    r = run(url=base + "/bomb")
+    assert dict(r.items)["Size"].startswith("5.0 MB (5,242,880 bytes")  # 20 MB packed: cut at 5 * 1024 * 1024
+    assert "larger than 5 MB" in r.note
+    assert r.text.endswith("(5,042,880 more characters not shown)")  # 5,242,880 kept - 200,000 shown
+    port = base.rsplit(":", 1)[1]
+    assert json.loads(run(url=base + "/host").text) == [f"127.0.0.1:{port}"]
+    assert json.loads(run(url=base + "/host", headers="Host: shop.test").text) == ["shop.test"]  # not two Hosts

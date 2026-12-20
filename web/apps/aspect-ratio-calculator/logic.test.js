@@ -38,7 +38,10 @@ test('even rounding for video and decimals for prints', () => {
   // a 6 × 4 inch print to 10 inches wide = 6.67 high; a decimal size has a decimal ratio
   const p = run({ w: '6', h: '4', nw: '10', round: 'dec' });
   assert.equal(p.items[1].value, '6.67 (exactly 6.6667)');
-  assert.equal(item(run({ w: '8.5', h: '11' }), 'Aspect ratio'), '0.7727:1');
+  // 8.5 × 11 inches = 85:110 = 17:22 (US Letter); A4 210 × 297 mm = 70:99
+  assert.equal(item(run({ w: '8.5', h: '11' }), 'Aspect ratio'), '17:22');
+  assert.equal(ratioText(210, 297), '70:99');
+  assert.equal(ratioText(Math.PI, 1), '3.1416:1'); // too many decimals to scale
 });
 
 test('refuses zero, negative and unreadable sizes with a friendly message', () => {
@@ -47,4 +50,12 @@ test('refuses zero, negative and unreadable sizes with a friendly message', () =
   assert.throws(() => run({ nw: 'abc' }), /valid number for New width/);
   assert.throws(() => run({ w: '2000000' }), /at most 1000000/);
   assert.throws(() => run({ round: 'x' }), /Choose a valid rounding/);
+});
+
+test('a very thin picture never rounds a side down to 0', () => {
+  // 1000 × 1 to width 100: height 0.1 shows as 1 px (2 for video), not 0
+  assert.equal(run({ w: '1000', h: '1', nw: '100' }).items[0].value, '100 × 1');
+  assert.equal(run({ w: '1000', h: '1', nw: '100', round: 'even' }).items[0].value, '100 × 2');
+  assert.equal(run({ w: '1000', h: '1', nw: '100' }).items[1].value, '1 (exactly 0.1)');
+  assert.deepEqual(run({ w: '1000', h: '1' }).table.rows[0], ['640', '1', 'rounded from 0.64']);
 });

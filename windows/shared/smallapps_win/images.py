@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Callable, Iterable
 
 from .files import WalkStats, is_write_error, move_no_replace, remove_partial, split_paths, unique_path, walk_files, write_error_message
-from .spec import fail
+from .spec import InputError, fail
 
 IMAGE_EXT = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".tif", ".tiff")
 FORMATS = {"JPG": ".jpg", "PNG": ".png", "WebP": ".webp", "BMP": ".bmp", "TIFF": ".tif"}
@@ -244,7 +244,7 @@ def run_batch(paths: list[Path], out_dir: Path, work: Callable[[Path], tuple], )
             dest = save_image(img, unique_path(out_dir / (p.stem + suffix)), quality, exif)
             rows.append([p.name, dest.name, f"{img.width}×{img.height}", size_text(dest.stat().st_size)])
             ok += 1
-        except ValueError as e:
+        except (ValueError, InputError) as e:  # InputError is not a ValueError: a failed save (fail()) skips one image
             rows.append([p.name, f"Skipped: {e}", "", ""])
     return rows, ok
 

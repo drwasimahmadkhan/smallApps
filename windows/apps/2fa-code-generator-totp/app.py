@@ -20,7 +20,7 @@ def compute(v: dict) -> Result:
     if qr and action != ACTIONS[2]:
         if not Path(qr).is_file():
             fail(f"File not found: {qr}")
-        pasted += core.parse_lines(core.read_qr(Path(qr)), digits, period, algo)
+        pasted += core.parse_lines(core.qr_account_text(core.read_qr(Path(qr)), Path(qr).name), digits, period, algo)
     vault_value = (v["vault"] or "").strip().strip('"')
     vault = Path(vault_value) if vault_value else None
     notes, shown = [], list(pasted)

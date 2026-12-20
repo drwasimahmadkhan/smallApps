@@ -109,3 +109,20 @@ def test_bad_input_is_refused(tmp_path):
     with pytest.raises(InputError, match="has no Balance column"):
         core.run(form(nobal, b))
     assert app.SPEC["tagline"] == "Match bank statement to book"
+
+
+def test_newest_first_statement_takes_the_closing_balance(tmp_path):
+    # the same statement as BANK, as some banks' apps export it: newest row on top
+    lines = BANK.strip().splitlines()
+    newest_first = "\n".join([lines[0]] + lines[:0:-1]) + "\n"
+    a, b = files(tmp_path, bank=newest_first)
+    r = core.run(form(a, b))
+    items = dict(r.items)
+    assert items["Balance as per bank statement"] == "Rs 47,850"      # 28 Dec row, not the 50,000 opening line
+    assert items["Result"] == "Reconciled: the adjusted balances agree"
+    assert "bank balance is from row 2 of statement.csv (the file lists the newest entries first)" in r.note
+    assert "book balance is from row 7 of book.csv." in r.note
+    r = core.run(form(a, b, bank_balance="47,850.00 Cr"))        # a typed balance wins and is not explained
+    assert "bank balance is from" not in r.note and dict(r.items)["= Adjusted bank balance"] == "Rs 44,850"
+    with pytest.raises(InputError, match="Row 2 of statement.csv: Commas in Money in may only group"):
+        core.run(form(*files(tmp_path, bank=newest_first.replace('"1,200.00"', '"1,2,00"'))))

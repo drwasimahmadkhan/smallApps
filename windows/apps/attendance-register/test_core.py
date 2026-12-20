@@ -116,3 +116,18 @@ def test_spec_matches_inputs():
     ids = {i.id for i in app.SPEC["inputs"]}
     assert {"book", "action", "date", "absent", "leave", "late", "add_names", "remove_names", "name", "status",
             "note", "start", "end", "below"} == ids
+
+
+def test_below_limit_uses_the_shown_percentage_and_notes_stay_text(tmp_path):
+    p = three_days(tmp_path)
+    # Ali and Hina attended 2 of 3 days = 66.666...%, shown as 66.7%: not "below 66.7", but below 66.8
+    r = core.run(form(p, action=core.REPORT, below="66.7"), TODAY)
+    assert [row[0] for row in r.rows] == ["Bilal"]
+    r = core.run(form(p, action=core.REPORT, below="66.8"), TODAY)
+    assert [row[0] for row in r.rows] == ["Bilal", "Ali", "Hina"]
+    core.run(form(p, date="14-12-2026", absent="Zain", note="-2 for rain"), TODAY)
+    assert p.read_text(encoding="utf-8-sig").splitlines()[-1] == "14-Dec-2026,Zain,Absent,'-2 for rain"
+    day = core.run(form(p, action=core.DAY, date="14-12-2026"), TODAY)
+    assert {row[2] for row in day.rows} == {"-2 for rain"}       # read back exactly as typed
+    with pytest.raises(InputError, match="between 0|at most 100"):
+        core.run(form(p, action=core.REPORT, below="101"), TODAY)

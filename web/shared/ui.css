@@ -97,3 +97,17 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .sa-image-actions .sa-note { margin: 0; }
 .sa-btn[disabled] { opacity: .6; cursor: progress; }
 @media print { .sa-image-actions { display: none !important; } }
+/* Drawing pads (type: 'draw'): a canvas that takes mouse, finger and pen; touch-action none so drawing never scrolls the page. */
+.sa-field-draw { grid-column: 1 / -1; }
+.sa-draw { display: flex; flex-direction: column; gap: 8px; }
+.sa-draw-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sa-draw-tools select { width: auto; padding: 6px 8px; }
+.sa-draw-tools .sa-btn { padding: 6px 12px; }
+.sa-draw-swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+.sa-draw-swatch[aria-pressed=true], .sa-draw-mode[aria-pressed=true] { outline: 3px solid var(--brand); outline-offset: 2px; }
+.sa-draw-custom { width: 44px; height: 34px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.sa-draw-frame { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; line-height: 0; }
+.sa-draw-checker { background: repeating-conic-gradient(#e9ecf2 0% 25%, #ffffff 0% 50%) 50% / 16px 16px; }
+.sa-draw-canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; }
+.sa-draw-grid .sa-draw-frame { max-width: 512px; image-rendering: pixelated; }
+.sa-btn[disabled].sa-draw-undo, .sa-btn[disabled].sa-draw-clear { cursor: default; }

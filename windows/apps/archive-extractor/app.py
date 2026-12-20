@@ -2,7 +2,7 @@
 from pathlib import Path
 
 import core
-from smallapps_win.files import split_paths
+from smallapps_win.files import WalkStats, split_paths
 from smallapps_win.spec import Input, Result, InputError, fail, human_size
 
 
@@ -12,11 +12,16 @@ def compute(v: dict) -> Result:
     if files_value:
         zips = split_paths(files_value, "zip files", suffixes=(".zip",))
     elif folder_value:
-        zips = core.find_zips(Path(folder_value), bool(v.get("subfolders")))
+        walk = WalkStats()
+        zips = core.find_zips(Path(folder_value), bool(v.get("subfolders")), walk)
         if not zips:
             fail("There are no .zip files in that folder.")
     else:
         fail("Choose the zip files, or a folder that holds them.")
+    skipped = ""
+    if not files_value and (walk.links or walk.unreadable):
+        skipped = (f" Not searched: {walk.links} link(s) or junction(s), {walk.unreadable} unreadable place(s)."
+                   if walk.unreadable else f" {walk.links} link(s) or junction(s) were not followed.")
     dest_raw = (v.get("dest") or "").strip().strip('"')
     dest = Path(dest_raw) if dest_raw else None
     if dest is not None and not dest.is_dir():
@@ -56,7 +61,8 @@ def compute(v: dict) -> Result:
         items = [("Zips found", str(len(zips))), ("Files inside", f"{sum(r[1] for r in rows):,}"),
                  ("Unpacked size", human_size(preview_bytes)), ("Problems", str(problems))]
         note = "Preview only. Tick 'Extract them' to unpack."
-    return Result(items=items, columns=["Zip", "Files", "Unpacked size", "Extract to", "Status"], rows=rows, note=note)
+    return Result(items=items, columns=["Zip", "Files", "Unpacked size", "Extract to", "Status"], rows=rows,
+                  note=note + skipped)
 
 
 SPEC = {

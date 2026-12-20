@@ -42,3 +42,13 @@ test('refuses bad input with a friendly message', () => {
   assert.throws(() => run({ q: '123' }), /English letters/);
   assert.throws(() => run({ q: 'a'.repeat(41) }), /under 40 characters/);
 });
+
+test('Yusuf and Joseph agree on origin and meaning; searching either finds both, the exact name first', () => {
+  const y = run({ q: 'yousaf' });
+  assert.equal(names(y)[0], 'Yusuf');
+  assert.equal(y.items[1].value, 'God will increase; the Prophet Joseph');
+  assert.equal(y.items[2].value, 'Hebrew, boy');
+  assert.deepEqual(names(run({ q: 'joseph' })), ['Joseph', 'Yusuf']);
+  // every entry has a gender code and a meaning
+  assert.ok(NAMES.every(n => ['b', 'g', 'u'].includes(n.g) && n.meaning && n.origin));
+});

@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 
@@ -27,11 +28,11 @@ fun dur(m: Int) = when { m < 60 -> "$m min"; m % 60 == 0 -> "${m / 60} h"; else 
 
 /** Lines like "2026-12-16, 10:30, 60, Hina, Facial" and optionally done, cancelled or no-show at the end. */
 fun parseBookings(text: String?): List<Booking> =
-    text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+    text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.also { if (it.size > 3000) fail("Keep the book to 3,000 bookings or fewer; remove old ones.") }.mapIndexed { i, line ->
+        val p = Rows.fields(line, 5..6)
         val n = i + 1
         if (p.size !in 5..6 || p[3].isEmpty()) fail("Line $n: write date, time, minutes, client, service, like \"2026-12-16, 10:30, 60, Hina, Facial\".")
-        val status = p.getOrNull(5)?.lowercase()?.replace(" ", "-")?.ifEmpty { null } ?: "booked"
+        val status = p.getOrNull(5)?.lowercase()?.replace(" ", "-")?.ifEmpty { null }?.let { if (it == "canceled") "cancelled" else if (it == "noshow") "no-show" else it } ?: "booked"
         if (status !in setOf("booked", "done", "cancelled", "no-show")) fail("Line $n: at the end write only done, cancelled or no-show.")
         val start = clock(p[1], "Line $n")
         val minutes = Num.parseInt(p[2], "Minutes on line $n", min = 5, max = 720)
@@ -66,7 +67,7 @@ fun buildSpec() = AppSpec(
 ) { v ->
     val all = parseBookings(v["bookings"])
     val day = Dates.parse(v["day"], "the day")
-    val h = v["hours"]?.trim().orEmpty().split("-").map { it.trim() }
+    val h = v["hours"]?.trim().orEmpty().split("-", "–", " to ").map { it.trim() }
     if (h.size != 2) fail("Write open hours like 10:00-20:00.")
     val open = clock(h[0], "Open hours"); val close = clock(h[1], "Open hours")
     if (close <= open) fail("Open hours: the closing time must be after the opening time.")

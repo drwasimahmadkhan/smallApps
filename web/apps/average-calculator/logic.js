@@ -7,7 +7,8 @@
     features: ['Simple average (mean) or weighted average', 'Weights as percentages, credit hours, quantities or anything else', 'Each item\'s share of the weight and what it adds to the average', 'The value you need next to reach a target average'] };
 
   const blank = x => x === undefined || x === null || String(x).trim() === '';
-  const DEC = /^[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d*)?$/;
+  // Plain decimals only (no 1e5 forms); L.num then checks that commas group thousands or lakhs (1,25,000).
+  const DEC = /^[+-]?[\d,]*(?:\.\d*)?$/;
   function num(value, label, opts) {
     const s = String(value === undefined || value === null ? '' : value).trim().replace(/%$/, '').trim();
     if (s === '') L.fail(`Enter a number for ${label}.`);

@@ -123,3 +123,58 @@ def test_bad_input_is_refused(tmp_path):
         app.compute(v(src, dest, action=core.SHOW_TASK, task="Daily: docs"), T)
     with pytest.raises(InputError, match="Choose the folder to back up"):
         app.compute(v("", dest), T)
+
+
+def test_same_named_sources_never_delete_each_others_backups(tmp_path):
+    src, dest = setup(tmp_path)                       # tmp/Docs
+    other = tmp_path / "laptop" / "Docs"              # another folder that is also called Docs
+    other.mkdir(parents=True)
+    (other / "c.txt").write_text("charlie")
+    for d in range(2):
+        app.compute(v(other, dest), T + timedelta(days=d))          # 17 and 18 Dec, from laptop/Docs
+    for d in range(2, 5):
+        app.compute(v(src, dest), T + timedelta(days=d))            # 19, 20, 21 Dec, from Docs
+    plan = app.compute(v(src, dest, action=core.PREVIEW, keep="2", delete_old=True), T)
+    assert "1 backup(s) are older than the newest 2" in plan.note and "2 backup(s) with this folder's name" in plan.note
+    r = app.compute(v(src, dest, keep="2", delete_old=True), T + timedelta(days=5))
+    assert "Deleted 2 older backup(s)" in r.note       # 19 and 20 Dec of Docs; 21 and 22 Dec are kept
+    assert sorted(p.name for p in dest.iterdir() if p.is_dir()) == [
+        "Docs 2026-12-17 2105", "Docs 2026-12-18 2105", "Docs 2026-12-21 2105", "Docs 2026-12-22 2105"]
+    assert (dest / "Docs 2026-12-17 2105" / "c.txt").read_text() == "charlie"   # laptop/Docs backups untouched
+
+
+def test_read_only_files_are_deleted_and_half_copies_are_not_kept(tmp_path, monkeypatch):
+    import errno
+    import os
+    import stat
+
+    src, dest = setup(tmp_path)
+    os.chmod(src / "a.txt", stat.S_IREAD)              # copy2 copies the read-only flag into the backup
+    for d in range(2):
+        app.compute(v(src, dest), T + timedelta(days=d))
+    real_unlink = os.unlink
+
+    def windows_unlink(path, *, dir_fd=None):           # Windows refuses to delete a read-only file
+        if not os.stat(path, dir_fd=dir_fd, follow_symlinks=False).st_mode & stat.S_IWRITE:
+            raise PermissionError(errno.EACCES, "Access is denied", str(path))
+        return real_unlink(path, dir_fd=dir_fd)
+
+    monkeypatch.setattr(os, "unlink", windows_unlink)
+    r = app.compute(v(src, dest, keep="1", delete_old=True), T + timedelta(days=2))
+    assert "Deleted 2 older backup(s)" in r.note and "could not be deleted" not in r.note
+    assert sorted(p.name for p in dest.iterdir()) == ["Docs 2026-12-19 2105", "backup log.csv"]
+    monkeypatch.undo()
+    os.chmod(src / "a.txt", stat.S_IREAD | stat.S_IWRITE)
+    real_copy = core.shutil.copy2
+
+    def fails_halfway(a, b, *args, **kw):
+        if Path(a).name == "b.txt":
+            Path(b).write_text("bra")                    # part of the file is written, then the read fails
+            raise OSError(errno.EIO, "I/O error")
+        return real_copy(a, b, *args, **kw)
+
+    monkeypatch.setattr(core.shutil, "copy2", fails_halfway)
+    r = app.compute(v(src, dest), T + timedelta(days=3))
+    b = dest / "Docs 2026-12-20 2105"
+    assert r.rows == [[str(Path("sub") / "b.txt"), "I/O error"]] and dict(r.items)["Files copied"] == "1"
+    assert (b / "a.txt").read_text() == "alpha" and not (b / "sub" / "b.txt").exists()

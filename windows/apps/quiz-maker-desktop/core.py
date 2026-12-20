@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
+from smallapps_win.files import csv_safe_cell
 from smallapps_win.spec import fail, number
 
 MAX_FILE = 20 * 1024 * 1024
@@ -49,6 +50,17 @@ def text(value, label: str, *, required: bool = True, max_len: int = MAX_TEXT) -
 
 
 # ---------- CSV files ----------
+
+def cell_out(value) -> str:
+    """A cell as written to the CSV: text Excel would run as a formula (= + - @ ...) gets a leading '
+    (files.csv_safe_cell; plain numbers like -5 stay numbers); text that starts with ' gets one more."""
+    s = "" if value is None else str(value)
+    return "'" + s if s[:1] == "'" else csv_safe_cell(s)
+
+
+def cell_in(t: str) -> str:
+    """Undo cell_out when a quiz is read back: '-x comes back as -x."""
+    return t[1:] if t[:1] == "'" and t[1:2] in ("=", "+", "-", "@", "'", "\t", "\r", "\n") else t
 
 def read_text(path: Path) -> tuple[bytes, str, str]:
     try:
@@ -86,7 +98,7 @@ def append(path: Path, header: list[str], values: list[str]) -> None:
             buf = io.StringIO()
             w = csv.writer(buf, lineterminator="\r\n")
             w.writerow(header)
-            w.writerow(values)
+            w.writerow([cell_out(x) for x in values])
             with open(path, "x", encoding="utf-8-sig", newline="") as f:
                 f.write(buf.getvalue())
             return
@@ -95,7 +107,7 @@ def append(path: Path, header: list[str], values: list[str]) -> None:
             fail(f"{path.name} is saved as Unicode text. In Excel use Save As, CSV UTF-8, then try again.")
         nl = "\r\n" if b"\r\n" in raw or not raw else "\n"
         buf = io.StringIO()
-        csv.writer(buf, delimiter=delim, lineterminator=nl).writerow(values)
+        csv.writer(buf, delimiter=delim, lineterminator=nl).writerow([cell_out(x) for x in values])
         data = ("" if not raw or raw.endswith((b"\n", b"\r")) else nl) + buf.getvalue()
         try:
             encoded = data.encode(enc)
@@ -195,7 +207,7 @@ def load_quiz(path: Path) -> list[Question]:
         r = rows[i]
         if not any(c.strip() for c in r):
             continue
-        get = lambda j: r[j] if j is not None and j < len(r) else ""
+        get = lambda j: cell_in(r[j]) if j is not None and j < len(r) else ""
         try:
             out.append(make_question(get(qi), [get(j) for j in opt], get(ai), get(mi), get(ei), i + 1))
         except Exception as e:

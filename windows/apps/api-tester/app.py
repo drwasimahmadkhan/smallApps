@@ -13,7 +13,8 @@ def compute(v: dict) -> Result:
     text, kind = core.body_text(resp, bool(v["pretty"]))
     notes = []
     if resp.truncated:
-        notes.append(f"Only the first {core.MAX_RESPONSE // 1024 // 1024} MB of the response were read.")
+        notes.append(f"The response is larger than {core.MAX_RESPONSE // 1024 // 1024} MB; only the first "
+                     f"{core.MAX_RESPONSE // 1024 // 1024} MB were kept.")
     if not v["verify"] and resp.url.startswith("https"):
         notes.append("The HTTPS certificate was NOT checked.")
     notes.append("The request goes straight to the server (no system proxy). The table lists the response headers.")

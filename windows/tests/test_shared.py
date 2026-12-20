@@ -1,4 +1,5 @@
 import pytest
+from pathlib import Path
 
 from smallapps_win.spec import InputError, Input, human_size, number
 
@@ -698,3 +699,122 @@ def test_save_image_replaces_a_file_the_caller_chose(tmp_path):
     with Image.open(out) as im:
         assert im.size == (3, 3) and im.getpixel((0, 0)) == (0, 0, 255)
     assert [p.name for p in tmp_path.iterdir()] == ["photo.png"]
+
+
+def test_remove_partial_clears_read_only_bit_and_retries(tmp_path, monkeypatch):
+    import os
+    import stat
+    from pathlib import Path
+
+    from smallapps_win import files
+
+    part = tmp_path / "a.pdf.part"
+    part.write_bytes(b"half")
+    os.chmod(part, stat.S_IREAD)  # what shutil.copy2 does with a read-only source
+    real_unlink, calls = Path.unlink, []
+
+    def windows_unlink(self, missing_ok=False):
+        calls.append(self.name)
+        if self.exists() and not os.stat(self).st_mode & stat.S_IWRITE:
+            raise PermissionError(13, "Access is denied")  # Windows refuses to delete a read-only file
+        return real_unlink(self, missing_ok=missing_ok)
+
+    monkeypatch.setattr(Path, "unlink", windows_unlink)
+    files.remove_partial(part)
+    assert not part.exists()
+    assert calls == ["a.pdf.part", "a.pdf.part"]  # refused once, then deleted after the chmod
+    files.remove_partial(part)  # already gone: no error
+    assert not part.exists()
+
+
+def test_move_no_replace_removes_read_only_temp_file(tmp_path, monkeypatch):
+    import os
+    import stat
+    from pathlib import Path
+
+    from smallapps_win import files
+
+    real_unlink = Path.unlink
+
+    def windows_unlink(self, missing_ok=False):
+        if self.exists() and not os.stat(self).st_mode & stat.S_IWRITE:
+            raise PermissionError(13, "Access is denied")
+        return real_unlink(self, missing_ok=missing_ok)
+
+    monkeypatch.setattr(Path, "unlink", windows_unlink)
+    tmp, out = tmp_path / "b.copying", tmp_path / "b.txt"
+    tmp.write_bytes(b"data")
+    os.chmod(tmp, stat.S_IREAD)
+    files.move_no_replace(tmp, out)
+    assert out.read_bytes() == b"data"
+    assert not tmp.exists()  # no hard-linked leftover next to the result
+
+
+def test_run_batch_skips_one_failed_save_and_keeps_the_table(tmp_path, monkeypatch):
+    from PIL import Image
+    from smallapps_win import images
+    from smallapps_win.spec import InputError, fail
+
+    assert not issubclass(InputError, ValueError)  # why run_batch must name it
+    a, b = tmp_path / "a.png", tmp_path / "b.png"
+    for p in (a, b):
+        Image.new("RGB", (4, 3)).save(p)
+    out = tmp_path / "out"
+    out.mkdir()
+    real_save = images.save_image
+
+    def save(img, path, *args, **kw):
+        if path.stem == "a":
+            fail(f"Cannot write {path}: the disk is full. Free some space or choose another drive.")
+        return real_save(img, path, *args, **kw)
+
+    monkeypatch.setattr(images, "save_image", save)
+    rows, ok = images.run_batch([a, b], out, lambda p: (images.open_image(p), ".png"))
+    assert ok == 1
+    assert rows[0][0] == "a.png" and rows[0][1].startswith("Skipped: Cannot write") and "disk is full" in rows[0][1]
+    assert rows[1][:3] == ["b.png", "b.png", "4×3"]
+    assert [p.name for p in out.iterdir()] == ["b.png"]
+
+
+# ---------- CSV books: every app that keeps its records in a CSV guards formula-like cells ----------
+
+_APPS_DIR = Path(__file__).resolve().parents[1] / "apps"
+_BOOK_APPS = sorted(p.parent.name for p in _APPS_DIR.glob("*/core.py")
+                    if "def cell_out(value)" in p.read_text(encoding="utf-8")
+                    and ("def append_row(" in p.read_text(encoding="utf-8")
+                         or "def append_rows(" in p.read_text(encoding="utf-8")))
+
+
+def test_book_apps_are_found():
+    assert len(_BOOK_APPS) >= 40 and "customer-ledger-khata" in _BOOK_APPS and "to-do-desktop" in _BOOK_APPS
+
+
+@pytest.mark.parametrize("slug", _BOOK_APPS)
+def test_book_csv_cells_are_formula_safe_and_read_back(slug, tmp_path):
+    import csv
+
+    from smallapps_win import loader
+    from smallapps_win.spec import InputError
+
+    core = loader.load(_APPS_DIR / slug / "core.py")
+    cols = ["Date", "Item", "Note"]
+    typed = [{"Date": "16-Dec-2026", "Item": "-5 kg flour", "Note": "=HYPERLINK(\"x\")"},
+             {"Date": "17-Dec-2026", "Item": "@home", "Note": "'quoted"},
+             {"Date": "18-Dec-2026", "Item": "-1,250", "Note": "+5%"}]
+    book = tmp_path / "book.csv"
+    if hasattr(core, "append_row"):
+        for row in typed:
+            core.append_row(book, cols, row)
+    else:
+        core.append_rows(book, cols, typed)
+    cells = list(csv.reader(book.read_text(encoding="utf-8-sig").splitlines()))
+    assert cells[0] == cols
+    assert cells[1][1:] == ["'-5 kg flour", "'=HYPERLINK(\"x\")"]   # Excel shows these as text
+    assert cells[2][1:] == ["'@home", "''quoted"]
+    assert cells[3][1:] == ["-1,250", "+5%"]                          # plain numbers stay numbers
+    back = [e for _, e in core.read_book(book, cols)]
+    assert back == typed                                              # and everything reads back as typed
+    other = tmp_path / "statement.csv"
+    other.write_text("Txn ID,Amount\n1,500\n", encoding="utf-8")
+    with pytest.raises(InputError, match="does not look like a book made by this app"):
+        core.read_book(other, cols)

@@ -1,0 +1,59 @@
+{
+ "windows/folder-lock-password": {
+  "useful": 8, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand: a folder with a.txt = 'hello' (mtime 1 s) and one empty folder gives a 46-byte plain stream (D record 8 + F record 29 + end 9), one sealed chunk, so a 45 + 46 + 16 = 107-byte vault; the test decrypts it with Python's own hashlib.scrypt + AESGCM following the documented layout and gets the exact bytes. scrypt N=2^17, r=8, p=1 (OWASP), AES-256-GCM with numbered chunks and a last-chunk flag; wrong password, a flipped byte, a cut-off vault and a non-vault are all refused and leave nothing behind (unlock goes to a temporary folder first). The vault is written to .part and moved without replacing anything. Originals are deleted only when ticked and after the whole vault was read back and every file's SHA-256 matched, and a file changed since it was read is kept. Honest limits: it is encryption, not hiding (said in the app); originals are deleted the normal way, not shredded; a damaged vault cannot be partly recovered; folder dates are not restored; names Windows cannot make (or two names differing only in case, possible on Linux) are reported and not stored.",
+  "fixed": ["A folder that holds a user folder or Windows folder (e.g. C:\\Users) could be locked and, with the delete box, emptied: now refused",
+            "Two names differing only in case (possible on Linux) made a vault that could never be unlocked: now reported as not locked",
+            "A read error half way through a file was reported as a vault write error: now says which file could not be read and that nothing was locked"],
+  "drop": false
+ },
+ "windows/file-shredder": {
+  "useful": 7, "complete": 8, "correct": 8, "edges": 8,
+  "note": "Checked by hand: 3 passes = zeros, 0xFF, random (the last pass is always random; 1 pass = random, the NIST SP 800-88 'Clear' level for hard disks). A 6,900-byte file was snapshot after every fsync: all zeros, all 0xFF, random data without the old text, then 0 bytes; the file is then renamed to random letters and deleted, leaving no renamed leftovers. The confirmation lists every file with its size (at most 100 files so the list stays readable). Folders, links/shortcuts, files in Windows / Program Files / ProgramData, files with other hard-link names (checked on the open file, as Windows' lstat may not give the link count) and read-only files are refused or skipped with a reason. Honest limits, said in the app: SSDs, USB sticks and memory cards may keep old blocks; cloud-synced copies and their online history, File History, System Restore and backups are not touched (cloud folders are warned about); NTFS alternate data streams, compressed and EFS files may keep data elsewhere.",
+  "fixed": ["Hard-link check moved to the open file (os.fstat), because os.lstat on newer Python for Windows may report 1 link and the other name would have been wiped",
+            "Removed a dead drive-root check that could never run"],
+  "drop": false
+ },
+ "windows/secure-file-shredder": {
+  "useful": 7, "complete": 8, "correct": 8, "edges": 8,
+  "note": "Genuinely different from File Shredder: it takes a whole folder, is a dry run by default, needs the number of files the dry run found typed back (a changed folder refuses the shred), reads the last pass back and compares SHA-256 with what was written, removes and renames emptied folders, and writes a CSV report (formula-safe cells, never replacing a file). Checked by hand: 1,024 + 3,072 + 2,048 + 10 = 6,154 bytes = 6.0 KB, x 3 passes = 18,462 bytes = 18.0 KB; order of the list is folder by folder; a file named =cmd.pdf is written to the report as '=cmd.pdf. A meddled last pass is caught by the read-back. Refuses drives, Windows/program/app-data folders, folders holding them or a whole user folder, links/junctions (never followed: a linked folder's photos stay intact) and hard-linked files. Honest limits: SSD wear levelling, cloud version history, shadow copies; the read-back may be answered from Windows' cache, which the app says.",
+  "fixed": ["With 'Include subfolders' unticked, empty subfolders that were there before were still removed: now only the chosen folder itself, and only if it is empty",
+            "Hard-link check moved to the open file (os.fstat) so it also works where Windows' lstat gives no link count"],
+  "drop": false
+ },
+ "windows/startup-malware-checker": {
+  "useful": 8, "complete": 7, "correct": 7, "edges": 7,
+  "note": "Checked by hand on a realistic sample (Run keys, a Startup shortcut with an Urdu name, scheduled tasks, services): powershell -nop -w hidden -enc scores 3 + 2 = 5 High; a1b2c3d4.exe in AppData\\Local\\Temp, unsigned, scores 3 + 2 + 2 = 7 High; Downloads\\<name>.pdf.exe unsigned 1 + 2 + 2 = 5 High; mshta http://... 2 + 2 = 4 High; ProgramData\\WinHlp\\svchost.exe with a broken signature 1 + 3 + 3 = 7 High; signed OneDrive in AppData, Google Update, svchost/spoolsv in System32 stay OK; a missing file is reported but not scored. Command lines are split the way Windows does (quoted, unquoted with spaces, %windir%, \\SystemRoot\\, \\??\\). Every heuristic is explained in the row. It never changes or deletes anything and says it is not an antivirus. Limits: the PowerShell collection (Get-Item on the Run keys, WScript.Shell for shortcuts, Get-ScheduledTask, Win32_Service, Get-AuthenticodeSignature) can only run on Windows and is not exercised by the Linux tests (the parsing and scoring are); it does not cover other persistence places (Winlogon, IFEO, WMI subscriptions, drivers, browser extensions); heuristics can flag honest unsigned tools as Medium.",
+  "fixed": ["%windir% was not expanded when only SystemRoot was set, so the signature lookup missed the file",
+            "A bare 'powershell' or 'rundll32.exe' in a command line was not recognised as a script host / was flagged as a Windows name outside the Windows folder",
+            "Raw signature states such as HashMismatch are shown in plain words"],
+  "drop": false
+ },
+ "windows/network-speed-test": {
+  "useful": 7, "complete": 7, "correct": 8, "edges": 8,
+  "note": "Checked by hand: 12,500,000 bytes in 2 s = 100 megabits / 2 = 50.0 Mbps; 20 Mbps = 2.50 MB/s and a 1 GB file takes 8,000 / 20 = 400 s = 6.7 minutes; 15 of a 20 Mbps plan = 75%. With a clock ticking 0.5 s per reading, a 131,072-byte download read as 65,536 + 65,536 + end is timed at 2.0 s (0.524288 Mbps) and the upload of exactly 2,000,000 bytes arrives whole at a local 127.0.0.1 test server (16 megabits in 0.5 s = 32 Mbps). Only addresses the user types are contacted (no default server); ftp://, file://, addresses without http(s), passwords in the address and redirects to non-web addresses are refused; timeouts on every request; loopback addresses bypass the proxy. Limits: one connection, so a fast line to a far server reads low (said in the app); the user needs a server with a large file (and one that accepts POST for upload), which is less convenient than commercial speed tests but is what the brief allows.",
+  "fixed": ["urllib would follow a redirect to ftp://: now only http/https redirects are followed",
+            "The test server printed a broken-pipe trace when the size limit stopped a download early"],
+  "drop": false
+ },
+ "windows/temperature-monitor": {
+  "useful": 6, "complete": 7, "correct": 8, "edges": 8,
+  "note": "Checked by hand: 3010 tenths of a kelvin = 301.0 - 273.15 = 27.85 C (the classic fixed firmware value), 3732 = 100.05 C shutdown point, 55.05 C = 131.1 F; readings 3282/3332/3232 give lowest 50.0, average 55.0, highest 60.0 C. Reads MSAcpi_ThermalZoneTemperature (needs admin) and the Thermal Zone Information counter (no admin), merges the same zone (THM0_0 and \\_TZ.THM0), flags a zone that never changes over 3+ readings as possibly fixed, refuses impossible values (65535 tenths, 0 K), warns at a user threshold and within 5 C of the shutdown point. Honest about the tagline: Windows does not expose per-core CPU sensors without a driver, so this shows the ACPI thermal zones (one of which follows the CPU on many laptops) and says plainly 'not reported by this PC' (with 'run as administrator' only when access was denied). The PowerShell reading runs only on Windows; the Linux tests use realistic sample JSON.",
+  "fixed": ["The 'run as administrator' advice was given even when the ACPI class simply does not exist: now only when access was denied"],
+  "drop": false
+ },
+ "windows/browser-history-cleaner": {
+  "useful": 8, "complete": 7, "correct": 8, "edges": 8,
+  "note": "Checked by hand on a fake profile tree: Chrome Default + Profile 1 history 1,000 + 24 + 1,000, Edge 500 + 100, Chrome cache 2,048 + 48, Firefox cache2 4,096 = 8,816 bytes = 8.6 KB in 7 items; System Profile, Bookmarks, Preferences and Login Data are not listed. Dry run by default; whole files and folders the browser recreates are removed (History, Visited Links, Top Sites, Shortcuts, Favicons, Network Action Predictor...), so no browser database is edited. A running browser (from tasklist /fo csv, German 'INFO' line ignored) is skipped; if the running programs cannot be listed nothing is cleared. Cookies and saved passwords only when ticked, passwords with a warning in the confirmation. Only paths really inside the user's own folder (short names, links and junctions resolved) are touched; links in caches are not followed. Firefox history is left out because places.sqlite also holds bookmarks; the app says so and points to Ctrl+Shift+Delete (Firefox cache and cookies are cleared). Limits: Chromium 'Sessions' (tabs to restore) are kept; synced history in a Google/Microsoft account may come back (said); Opera GX and other less common browsers are not listed.",
+  "fixed": ["If tasklist could not be read, compute() could not tell 'no browsers running' from 'unknown': now an explicit sentinel, and clearing is refused when unknown",
+            "The 'inside the user folder' check compared plain paths; it now resolves short 8.3 names, links and junctions"],
+  "drop": false
+ },
+ "windows/privacy-cleaner": {
+  "useful": 7, "complete": 7, "correct": 8, "edges": 8,
+  "note": "Checked by hand: dry run on a fake profile = Recent 500 + 500 + Office 300, temp older than 1 day 4,096 + 1,024, error report 700 = 7,120 bytes = 7.0 KB, plus RunMRU 3 entries and RecentDocs 3 entries (MRUList/MRUListEx left out of the count) = 12 items; desktop.ini, a fresh temp file, thumbnails (unticked) and jump lists (unticked) are not listed. Clearing deletes exactly those, removes the emptied temp subfolder, keeps Documents untouched, and runs 'reg delete <fixed HKCU key> /f' only for the history keys found (a typed or HKLM key is refused). Jump lists are off by default because pinned items go too (said in the confirmation). A %TEMP% outside the user folder, one not named like temp, or one that is a link elsewhere is left alone. Limits: thumbnails and some jump lists are in use by Explorer and are cleared only after a restart (reported as skipped); reg.exe output is read in the console code page, so non-Latin typed entries may show as '?' in the list (only counts depend on it); cloud services' own recent lists are not reached (said).",
+  "fixed": ["%TEMP% is often a short 8.3 path (C:\\Users\\ALIKHA~1\\...), which a plain path compare called 'outside your user folder': the check now resolves the real path",
+            "Tests used a fixed 'now' in 2027, which would start failing on Windows once real file creation times passed it: moved to 2096"],
+  "drop": false
+ }
+}
