@@ -3,7 +3,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from smallapps_win.images import open_image
+from smallapps_win.files import is_write_error, remove_partial, write_error_message
+from smallapps_win.images import open_image, to_8bit
 from smallapps_win.spec import fail
 
 ALL_SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
@@ -27,7 +28,7 @@ def square(img, pad: bool):
     """Square RGBA canvas: centre the picture with transparent padding, or crop the middle."""
     from PIL import Image, ImageOps
 
-    img = img.convert("RGBA")
+    img = to_8bit(img).convert("RGBA")  # 16-bit greyscale (I;16, I) would turn white with a plain convert
     if img.width == img.height:
         return img
     if not pad:
@@ -52,7 +53,9 @@ def make_ico(src: Path, dest: Path, sizes: list[int], pad: bool) -> tuple[Path, 
     try:
         img.save(tmp, "ICO", sizes=[(s, s) for s in sizes])
         tmp.replace(dest)
-    except OSError as e:
-        tmp.unlink(missing_ok=True)
-        fail(f"Cannot write {dest} ({e.strerror or e}).")
+    except BaseException as e:
+        remove_partial(tmp)
+        if is_write_error(e):  # no permission, disk full, path too long: plain words
+            fail(write_error_message(dest, e))
+        raise
     return dest, side

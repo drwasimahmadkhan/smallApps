@@ -12,3 +12,9 @@ test('defaults by hand: 24 words, "solar panels" 3 times = 6/24 = 25%', () => {
   assert.deepEqual(r.table.rows[0], ['panels', 3, '12.5%']);
   assert.throws(() => spec.compute({ text: 'one two three four five', keyword: '', size: '4', stop: true }), /phrases/);
 });
+test('re-audit: vowel signs and diacritics stay inside words (Hindi, Urdu with aerab)', () => {
+  assert.deepEqual(tokens('हिन्दी भाषा मُلک'), ['हिन्दी', 'भाषा', 'मُلک']);
+  const r = spec.compute({ text: 'हिन्दी भाषा हिन्दी शब्द हिन्दी गीत', keyword: 'हिन्दी', size: '1', stop: true });
+  assert.equal(r.items[0].value, '3 times · 50.0%'); // 3 of 6 words
+  assert.deepEqual(r.table.rows[0], ['हिन्दी', 3, '50.0%']);
+});

@@ -16,9 +16,12 @@ fun discount(price: Double, discounts: List<Double>): Discount {
 }
 
 fun parseDiscounts(text: String): List<Double> {
+    // "12,5" could be a decimal comma (12.5%) or two discounts; refuse it rather than guess.
+    if (Regex("""\d,\d""").containsMatchIn(text)) fail("Use a point for decimals, like 12.5, and + or a space between discounts, like 20 + 10.")
     val parts = text.split(Regex("""[,+\s]+""")).map { it.trim().removeSuffix("%") }.filter { it.isNotEmpty() }
     if (parts.isEmpty()) fail("Enter at least one discount.")
-    return parts.mapIndexed { i, s -> Num.parse(s, "Discount ${i + 1}", min = 0.0, max = 100.0) }
+    if (parts.size > 10) fail("Enter at most 10 discounts.")
+    return parts.mapIndexed { i, s -> Num.parse(s, "discount ${i + 1}", min = 0.0, max = 100.0) }
 }
 
 fun buildSpec() = AppSpec(
@@ -30,9 +33,14 @@ fun buildSpec() = AppSpec(
         Field("tax", "Sales tax % added after discount", default = "0"),
     ),
 ) { v ->
-    val d = discount(Num.parse(v["price"], "Price", min = 0.0, max = 1e12), parseDiscounts(v["discounts"] ?: ""))
-    val tax = Num.parse(v["tax"]?.ifBlank { "0" }, "Sales tax", min = 0.0, max = 100.0)
+    val price = Num.parse(v["price"], "the original price", min = 0.0, max = 1e12)
+    val list = parseDiscounts(v["discounts"] ?: "")
+    val d = discount(price, list)
+    val tax = Num.parse(v["tax"]?.ifBlank { "0" }?.trim()?.removeSuffix("%"), "the sales tax", min = 0.0, max = 100.0)
+    var p = price
     Output(items = listOf("Final price" to Num.fmt(d.finalPrice), "You save" to Num.fmt(d.saved), "Combined discount" to Num.pct(d.effectivePct)) +
         (if (tax > 0) listOf("Sales tax" to Num.fmt(d.finalPrice * tax / 100), "You pay with tax" to Num.fmt(d.finalPrice * (1 + tax / 100))) else emptyList()),
+        columns = listOf("Step", "Discount", "Amount off", "Price after"),
+        rows = list.mapIndexed { i, pc -> val off = p * pc / 100; p -= off; listOf("${i + 1}", Num.fmtSmart(pc) + "%", Num.fmt(off), Num.fmt(p)) },
         note = "Stacked discounts multiply: 20% then 10% is 28% off, not 30%.")
 }

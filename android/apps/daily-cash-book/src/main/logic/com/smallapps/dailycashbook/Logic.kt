@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 fun buildSpec() = AppSpec(
@@ -17,21 +18,21 @@ fun buildSpec() = AppSpec(
         Field("counted", "Cash counted in the drawer (optional)", default = "32900"),
     ),
 ) { v ->
-    val opening = Num.parse(v["opening"], "Opening cash", min = 0.0, max = 1e12)
+    val opening = Num.parse(v["opening"]?.ifBlank { "0" }, "the opening cash", min = 0.0, max = 1e12)
     var cin = 0.0; var cout = 0.0
     var biggestOut = "" to 0.0; var firstNegative: Int? = null
     val rows = ArrayList<List<String>>(); var run = opening
     v["list"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line)
         val kind = p[0].lowercase()
-        if (p.size < 2 || kind !in setOf("in", "out")) fail("Line ${i + 1}: start with in or out, like \"in, 8400, sales\".")
-        val n = Num.parse(p[1], "Amount on line ${i + 1}", positive = true, max = 1e12)
+        if (p.size < 2 || kind !in setOf("in", "out")) fail("Line ${i + 1}: write in or out, the amount and a note, with commas between them, like \"in, 8400, sales\".")
+        val n = Num.parse(p[1], "the amount on line ${i + 1}", positive = true, max = 1e12)
         if (kind == "in") { cin += n; run += n } else { cout += n; run -= n; if (n > biggestOut.second) biggestOut = p.drop(2).joinToString(", ").ifEmpty { "Line ${i + 1}" } to n }
         if (run < -0.005 && firstNegative == null) firstNegative = i + 1
         rows += listOf(p.drop(2).joinToString(", ").ifEmpty { "—" }, if (kind == "in") Num.fmt(n, 0) else "", if (kind == "out") Num.fmt(n, 0) else "", Num.fmt(run, 0))
     }
     val closing = opening + cin - cout
-    val counted = v["counted"]?.takeIf { it.isNotBlank() }?.let { Num.parse(it, "Counted cash", min = 0.0, max = 1e12) }
+    val counted = v["counted"]?.takeIf { it.isNotBlank() }?.let { Num.parse(it, "the counted cash", min = 0.0, max = 1e12) }
     Output(
         items = listOf("Closing cash (book)" to Num.fmt(closing, 0), "Cash in" to Num.fmt(cin, 0), "Cash out" to Num.fmt(cout, 0),
             "Net for the day" to (if (cin >= cout) "+" else "−") + Num.fmt(Math.abs(cin - cout), 0),

@@ -53,15 +53,18 @@ def number_pages(src: Path, out: Path, fmt: str, position: str, start: int = 1, 
     if prefix:
         prefix = check_stamp_text(prefix, "Prefix") + " "
     r = open_pdf(src)
-    chosen = page_ranges(pages or "all", len(r.pages))
+    chosen = sorted(set(page_ranges(pages or "all", len(r.pages))))  # "1-3, 2" numbers page 2 once
     if skip_first:
         chosen = [i for i in chosen if i != 0]
     if not chosen:
         fail("No pages left to number.")
     w = PdfWriter(clone_from=r)
     total = start + len(chosen) - 1
-    for k, i in enumerate(sorted(chosen)):
+    for k, i in enumerate(chosen):
         text = prefix + label(fmt, start + k, total)
+        pw = float(w.pages[i].cropbox.width if w.pages[i].rotation % 180 == 0 else w.pages[i].cropbox.height)
+        if text_width(text, size) > pw - 2 * 28:
+            fail(f'"{text}" is too wide for page {i + 1}. Use a shorter prefix or a smaller text size.')
         where = side(position, i + 1)  # odd/even follows the real page, as in a printed book
 
         def build(pw: float, ph: float, text=text, where=where):
@@ -73,4 +76,4 @@ def number_pages(src: Path, out: Path, fmt: str, position: str, start: int = 1, 
 
         stamp(w.pages[i], build)
     save(w, out)
-    return len(chosen)
+    return len(chosen), prefix + label(fmt, start, total), prefix + label(fmt, total, total)

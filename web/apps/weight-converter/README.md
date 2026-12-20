@@ -8,8 +8,10 @@ Kilograms, pounds, tolas and more.
 
 ## Features
 
-- Metric and imperial units
-- Tola, masha, ratti, seer and maund
+- Metric and imperial units, including stone
+- Tola, masha, ratti and seer
+- Both maunds: the 40 kg market maund used for crop prices and the old 40-seer maund
+- Pounds and ounces, and tola-masha-ratti breakdowns
 - All units at once
 
 ## Run

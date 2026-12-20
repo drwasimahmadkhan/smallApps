@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -33,8 +34,10 @@ data class Weigh(val date: LocalDate, val kg: Double)
 
 /** Lines like "2026-09-01, 84". */
 fun parseLog(text: String?): List<Weigh> {
-    val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+    val lines = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }
+    if (lines.size > 3000) fail("Keep the log to 3,000 weights or fewer.")
+    val out = lines.mapIndexed { i, line ->
+        val p = Rows.fields(line, 2)
         if (p.size != 2) fail("Line ${i + 1}: write date, weight in kg, like \"2026-09-01, 84\".")
         Weigh(Dates.parse(p[0], "the date on line ${i + 1}"), Num.parse(p[1].removeSuffix("kg").trim(), "Weight on line ${i + 1}", min = 20.0, max = 350.0))
     }.sortedBy { it.date }
@@ -42,7 +45,11 @@ fun parseLog(text: String?): List<Weigh> {
     return out
 }
 
-/** Upper limits of underweight, healthy and overweight. The Asian cut-offs are the ones WHO suggests for South Asians. */
+/**
+ * Upper limits of underweight, healthy and overweight. International: WHO adult BMI classes (18.5, 25, 30).
+ * Asian: the Asia-Pacific cut-offs of WHO's Western Pacific Region (2000) (overweight from 23, obese from 25), also used in
+ * South Asian guidelines; WHO's 2004 expert consultation (Lancet 363:157) likewise marks 23 as a point of raised risk for Asians.
+ */
 fun cutoffs(asian: Boolean) = if (asian) listOf(18.5, 23.0, 25.0) else listOf(18.5, 25.0, 30.0)
 
 fun category(bmi: Double, asian: Boolean): String {
@@ -82,7 +89,7 @@ fun buildSpec() = AppSpec(
         val head = "${Num.fmtSmart(g)} kg (BMI ${Num.fmt(gb, 1)})"
         when {
             Num.round(gb, 1) < 18.5 -> "$head is below a healthy BMI; please choose a goal of at least ${Num.fmt(low, 1)} kg"
-            Math.abs(last.kg - g) < 0.05 -> "$head reached"
+            Math.abs(last.kg - g) < 0.05 || (log.size > 1 && (first.kg - g) * (last.kg - g) < 0) -> "$head reached (now ${Num.fmtSmart(last.kg)} kg)"
             perDay == null -> "$head; add weights on two different dates to estimate when"
             perDay == 0.0 || (g - last.kg) / perDay < 0 -> "$head; not getting closer at the current trend"
             Math.ceil((g - last.kg) / perDay) > 3 * 365 -> "$head; more than 3 years away at the current trend"
@@ -108,7 +115,8 @@ fun buildSpec() = AppSpec(
             listOf(w.date.toString(), Num.fmtSmart(w.kg) + " kg", Num.fmt(w.kg / m2, 1), if (i == 0) "" else signed(w.kg - log[i - 1].kg, 1), category(w.kg / m2, asian))
         },
         note = "BMI does not tell fat from muscle and is not meant for children, pregnancy or bodybuilders. " +
-            "Asian scale: healthy 18.5 to 22.9, overweight 23 to 24.9, obese 25 and above. International: healthy 18.5 to 24.9, overweight 25 to 29.9, obese 30 and above." +
+            "Asian scale (WHO Western Pacific Region's Asia-Pacific cut-offs, 2000): healthy 18.5 to 22.9, overweight 23 to 24.9, obese 25 and above. " +
+            "International (WHO): healthy 18.5 to 24.9, overweight 25 to 29.9, obese 30 and above." +
             if (perDay != null && perDay * 7 < -1) " Losing more than 1 kg a week is faster than usually advised." else "",
     )
 }

@@ -1,0 +1,192 @@
+{
+ "android/prayer-times": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against a separate implementation of the NOAA solar calculator (Meeus) formulas, not this code: Lahore 31.550 N 74.343 E, UTC+5, 16 Dec 2026, Karachi method 18/18, Hanafi Asr gives Fajr 5:28, Sunrise 6:55, Dhuhr 11:58, Asr 3:24 pm, Maghrib 5:01 pm, Isha 6:28 pm; Karachi 21 Jun 2026 standard Asr matches to the minute (Fajr 4:14, Isha 8:53 pm); equator equinox Dhuhr 12:07; Umm al-Qura Isha is exactly 90 min after Maghrib. Methods and angles are the praytimes.org set (Karachi, MWL, Umm al-Qura, Egypt, ISNA, Jafari). Limits: Dhuhr shown at solar noon (zawal) and times rounded to the nearest minute with no extra caution minutes; elevation ignored; Umm al-Qura's 120-minute Ramadan Isha not applied; high-latitude (angle-based) rule estimates Fajr/Isha when twilight does not end; latitudes beyond 65 refused; time zone with daylight saving must be typed for 'Other place'.",
+  "fixed": [
+   "Iterated each event three times so the sun's position is taken at the event itself (matches NOAA to under a minute)",
+   "No NaN at high latitudes: angle-based rule fills Fajr/Isha and is flagged; polar day/night refused with a message",
+   "Time zone checked against the longitude so a wrong sign or typo is refused"
+  ],
+  "drop": false
+ },
+ "android/ramadan-timetable": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Start dates from Java's Umm al-Qura calendar: 1 Ramadan 1447 = 18 Feb 2026 (30 days), 1448 = 8 Feb 2027 (29 days, Eid 9 Mar 2027), matching the published Umm al-Qura table. Lahore times checked against a separate NOAA-formula calculation: 8 Feb 2027 sehri ends 5:28 am, iftar 5:43 pm (12 h 15 min); 8 Mar 2027 5:01 am / 6:05 pm (13 h 04 min); starting one day later with 10 min sehri caution and 2 min iftar caution gives 5:18 am / 5:46 pm on 9 Feb. Limits: the real start and Eid depend on the moon sighting, so the user sets days after Saudi Arabia (Pakistan is often +1); a 30th row is shown marked 'if no moon'; sehri end = Fajr start of the chosen method, iftar = sunset (Jafari: Maghrib at 4 deg).",
+  "fixed": [
+   "Moon-sighting shift and caution minutes added as inputs instead of guessing local announcements",
+   "Day 30 shown but labelled when Umm al-Qura gives 29 days; high-latitude estimates flagged"
+  ],
+  "drop": false
+ },
+ "android/qibla-finder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Bearings match published values: New York 58.5 deg, London 119.0 deg, Jakarta 295.2 deg; London to Makkah about 4,794 km. Lahore: 260.3 deg (9.7 deg south of west), 3,598 km; with 3 deg east declination the compass reads 257.3. Sun over the Kaaba computed as 28 May 09:18 UTC and 15 July 09:27 UTC in 2026 (the well-known 27/28 May and 15/16 July dates), shown as 2:18 pm / 2:27 pm Pakistan time. London 21 June: sun in the Qibla direction at 10:29 and shadow pointing to Qibla at 20:18, checked against a separate NOAA scan. Honest limit: the framework has no compass sensor, so the app gives the number to set on any compass app (with the user's magnetic declination as an input, not guessed) plus the no-compass sun and shadow method; Karachi in December correctly reports that the sun never stands in the Qibla direction.",
+  "fixed": [
+   "Magnetic declination made an input (default 0 with a warning) rather than a guessed table",
+   "Comma-decimal declination like 2,5 is refused instead of read as 25",
+   "Sun-direction times only when the sun is at least 5 deg up; very high sun flagged"
+  ],
+  "drop": false
+ },
+ "android/islamic-inheritance-mobile": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand-checked Hanafi cases: wife + son + daughter + father + mother on Rs 2,400,000 gives wife 1/8 = 300,000, each parent 1/6 = 400,000, son 13/36 = 866,667, daughter 13/72 = 433,333; husband + mother + 2 full sisters is the classic 'awl 6 to 8 (3/8, 1/8, 1/2); 'Umariyyah: wife/father/mother 1/4, 1/4, 1/2 and husband/father/mother 1/2, 1/6, 1/3; radd: mother + daughter 1/4 and 3/4, husband + daughter 1/4 and 3/4 (no radd to spouse); daughter + full sister 1/2 each; father blocks brothers; wife + 2 brothers + 1 sister: 1/4, 3/5, 3/20; mother + 2 maternal siblings after radd 1/3, 2/3. Exact fractions, debts first and bequest capped at one third. Limits (stated in the app): only spouse, children, parents, full siblings and maternal half-siblings; no grandparents, grandchildren, paternal half-siblings or dhawil arham; when only a spouse survives, the rest is reported as not settled rather than guessed; MFLO 1961 s.4 (orphaned grandchildren) only mentioned. A guide, not a fatwa.",
+  "fixed": [
+   "Father with daughters shown once (1/6 plus residue) instead of twice",
+   "Amounts like 1,5 refused, while 24,00,000 (lakh grouping) is accepted"
+  ],
+  "drop": false
+ },
+ "android/99-names-of-allah": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked the 99 against the al-Tirmidhi narration (hadith 3507): order, Arabic and transliteration of all 99 (e.g. 1 Ar-Rahman, 2 Ar-Rahim, 67 Al-Ahad, 84 Malik-ul-Mulk, 85 Dhul-Jalali wal-Ikram, 99 As-Sabur); 48 Al-Majeed and 65 Al-Maajid spelt apart so they are distinct. Arabic written without vowel marks to avoid errors. Search works by number, transliteration with or without Al-, meaning word or Arabic ('forgiving' finds 14 Al-Ghaffar and 34 Al-Ghafur). Name of the day: 20,803 days since 1970 on 16 Dec 2026, mod 99 = 13, so the 14th name. Memorisation counter shows next name to learn. Limits: meanings are common English renderings and the note says translations vary.",
+  "fixed": [
+   "Article-aware search so 'Alim' no longer matches half the list by its 'Al' prefix"
+  ],
+  "drop": false
+ },
+ "android/baby-growth-tracker": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "LMS values are WHO Child Growth Standards (2006) birth to 12 months; checked against WHO's published SD tables: boys' weight at birth -2/+2 SD 2.5/4.4 kg, girls' weight at 6 months 5.7/9.3 kg, boys' length at 12 months 71.0/80.5 cm, girls' 68.9/79.2 cm. Default girl: 3.2 kg at birth is z -0.07 (47th percentile), 7.3 kg at 183 days is the median; gain 1.5 kg in 91 days = 16 g a day. WHO restricted rule beyond +/-3 SD: a 1.9 kg newborn boy is z -3.48. Corrected age for preterm babies. Limits: only the first 12 months (later months not included because I could not verify their L and S values from memory); between months the LMS values are interpolated in straight lines (WHO publishes daily tables), which moves results by well under a percentile point; not a diagnosis.",
+  "fixed": [
+   "Percentiles near the WHO cut-offs shown with one decimal (2.3, 97.7) instead of rounding 2.3 to 2",
+   "'-0.00' z-scores shown as 0.00; measurements before the due date of a preterm baby refused with an explanation"
+  ],
+  "drop": false
+ },
+ "android/screen-ruler-for-plots": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Default: scale bar 80 px = 20 m, so the 72 x 180 px rectangle is 18 x 45 m = 810 sq m = 8,719 sq ft = 38.75 marla (225 sq ft) = 1.94 kanal = 969 sq yd = 0.200 acre, perimeter 126 m = 413 ft. Four sides and a diagonal: a 30 x 60 ft plot with diagonal 67.08 gives 1,800 sq ft = 8 marla (225) or 6.61 marla (272.25), 200 sq yd. L-shape by shoelace = 300. Honest limit: the framework cannot draw on top of a map, so the closest version is: measure the map's scale bar and the plot's corners (pixel positions from a screenshot, or mm with a ruler) and the app converts; crossing edges, collinear corners and impossible triangles are refused. An estimate, not a survey.",
+  "fixed": [
+   "Corner lists that cross themselves are refused instead of giving a too-small area",
+   "Marla size selectable (225 / 250 / 272.25) since it differs between societies and revenue records"
+  ],
+  "drop": false
+ },
+ "android/first-aid-guide-offline": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked each topic against the source guidance named in the app: CPR depths adult 5-6 cm, child about 5 cm, baby about 4 cm with two fingers, 100-120 a minute, 30:2 or hands-only (AHA / Resuscitation Council UK); choking 5 back blows then 5 abdominal thrusts, babies chest thrusts and never abdominal thrusts; burns 20 minutes under cool running water, cling film, no ice/butter/toothpaste (IFRC 2020); snakebite immobilise, no cutting, sucking or tourniquet (WHO); dog bite wash 15 minutes with soap and water and same-day rabies vaccine, immunoglobulin for bites that break the skin (WHO category III); ORS home mix 6 level tsp sugar + 1/2 tsp salt per litre (WHO). 16 topics, keyword search including Urdu words (nakseer, mirgi, saanp, loo), age-dependent CPR and choking, emergency number substituted into steps (1122 default). Limits: a guide for the first minutes, not a course; content fixed in the app, not updated online.",
+  "fixed": [
+   "Rabies immunoglobulin line reworded to WHO's category III definition"
+  ],
+  "drop": false
+ },
+ "android/visa-checklist": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Defaults on 16 Dec 2026: tourist checklist has 17 documents; travel Mon 15 Mar 2027 with 15 working days of processing means apply by Mon 22 Feb 2027 (counted back weekday by weekday from Fri 12 Mar), 68 days away; return 29 Mar + 6 months = 29 Sep 2027 but the passport ends 10 Aug 2027, so it is flagged too short; bank statement window 16 Jun to 16 Dec 2026. Schengen list includes EUR 30,000 insurance, Umrah list the meningitis ACWY certificate, all lists the polio certificate needed to leave Pakistan. Honest limit stated in the app: embassy lists vary and change, so these are common documents, the passport rule (months) is an input, and extra embassy items can be added.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/packing-list": {
+  "useful": 6,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Overlaps the existing Packing Checklist (template lists), so this one is built around your own reusable master list instead: item, tags, bag, quantity (fixed or per day), with ! for last-minute things. Default 'cold flight' for 4 days: 6 always items + jacket + cap + neck pillow = 9 items, grouped Handbag 3, Suitcase 11 pieces (4 kameez, 4 socks), Backpack 1; last-minute 'Phone and charger, Medicines'; packed 1, 4-9 gives 7 of 9 (78%). Per-day quantities capped at 99; unknown trip tags listed. Limit: ticks are by number, so changing the tags renumbers the table (said in the note).",
+  "fixed": [],
+  "drop": false
+ },
+ "android/parking-timer": {
+  "useful": 6,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Default: parked 14:05, paid 1 h then Rs 50 at Rs 50/h at 15:00, so paid to 16:05 (top-up counts from the old expiry); at 15:20 45 min left, alarm 15:55 with a 10-minute walk, 3-hour limit at 17:05; leaving 16:45 needs 40 more min = Rs 34. A 30-minute ticket then paying at 15:00 shows the unpaid gap 2:35 to 3:00 pm; parking 23:30 with 2 h runs to 1:30 am next day; free-after-16:00 removes the alarm. Honest limit: the framework has no alarms or live countdown, so it tells you what time to set your phone's alarm for. Overlaps Parking Spot Saver's fee estimate, but this one handles meter top-ups, unpaid gaps, longest-stay and free hours.",
+  "fixed": [
+   "A payment or 'now' slightly before the parking time used to be read as the next day (an expiry 24 hours off); now refused with an explanation",
+   "Comma-decimal rate like 1,5 refused"
+  ],
+  "drop": false
+ },
+ "android/receipts-keeper": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Defaults on 16 Dec 2026: 5 receipts total Rs 342,850, December Rs 99,350; under warranty phone (to 9 Dec 2027), fridge (to 19 Jan 2027, 34 days, inside the 60-day warning) and washer (to 4 Mar 2027, 78 days) worth Rs 322,000; the phone can still be returned by 17 Dec (tomorrow), the jacket's 14 days closed on 12 Dec. A 1-month warranty from 31 Jan ends 27 Feb. Honest limit: the framework has no camera or file storage, so you photograph the receipt with the phone camera and note the photo's name; the app keeps the details, totals, warranty and return deadlines and search.",
+  "fixed": [
+   "'85,000' typed with a comma used to split into amount 85 and warranty 0 silently; now refused with a message to write 85000"
+  ],
+  "drop": false
+ },
+ "android/age-calculator-mobile": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit: 15 Jun 1990 to 16 Dec 2026 = 36 years, 6 months, 1 day, 13,333 days, 1,904 weeks, 438 months, born on a Friday. Leap-day baby 29 Feb 2000 to 16 Dec 2026 = 26 y 9 m 17 d, 9,787 days, born on a Tuesday; next birthday kept on Sunday 28 Feb 2027 (74 days, turning 27) since 2027 has no 29 Feb. Birthday today shows the greeting; the day before shows 'in 1 day'. Limit: leap-day birthdays use 28 Feb in common years (some people prefer 1 Mar).",
+  "fixed": [
+   "Singular forms: '1 days' now reads '1 day' in the age and next-birthday lines",
+   "Next birthday says which age is turning",
+   "Ages over 150 years (a mistyped year) refused instead of shown"
+  ],
+  "drop": false
+ },
+ "android/area-measure-marla": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit: 30 x 60 ft = 1,800 sq ft = 8 marla (225) = 0.4 kanal = 200 sq yd; 1 kanal of a 250 sq ft marla = 5,000 sq ft = 464.5152 sq m; revenue 8 kanal x 20 x 272.25 = 43,560 sq ft = 1 acre; with a 225 sq ft marla 8 kanal is only 36,000 sq ft = 0.8264 acre; 1 hectare = 2.4711 acres; 1,00,000 sq ft (lakh grouping) = 444.444 marla.",
+  "fixed": [
+   "Removed the 'Acre (8 kanal)' unit, which with a 225 or 250 sq ft marla gave 36,000 or 40,000 sq ft and called it an acre; the acre is now always 43,560 sq ft",
+   "'30,5' typed with a comma was read as 305 ft; now refused (1,800 and 1,00,000 still accepted)",
+   "Shows what the result was worked out from; an empty length/width now gets a clear message"
+  ],
+  "drop": false
+ },
+ "android/attendance-calculator-mobile": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit: 42 of 60 = 70%; 12 classes in a row reach 54/72 = 75%; 45 of 50 can miss 10 (45/60 = 75%); 3 of 4 at 75% is exactly on target. With 40 classes left: best 82/100 = 82%, attend at least 33 (75 - 42), so 7 can be missed; with 10 left, 53 of 70 are needed (11 more) so not possible. Nothing held yet with 20 to come: attend 15, miss 5.",
+  "fixed": [
+   "With classes left given, the app now also says how many of them can be missed",
+   "No classes held shows 'No classes held yet' instead of 0.00%",
+   "Absurd targets (99.99% from 0 of 100,000) say 'not realistic' instead of a nine-digit count; 'Any number' instead of a huge integer"
+  ],
+  "drop": false
+ },
+ "android/bill-reminders": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit on 16 Dec 2026: unpaid 8,500 + 2,400 + 900 + 1,500 = Rs 13,300; mobile postpaid due 14 Dec is 2 days late (Rs 1,500); gas 18 Dec and electricity 22 Dec make Rs 10,900 due within 7 days; next due gas, Friday 18 Dec. 15/16/17 Dec show '1 day late', 'Due today', 'Due tomorrow'. The paid internet bill (10 Dec) hints the next one about 10 Jan 2027. Limit: no notifications in the framework (said in the note); monthly bills are added line by line.",
+  "fixed": [
+   "'1 days late' / 'in 1 days' grammar; 'Due tomorrow'",
+   "Amounts shown as Rs without .00 paisa",
+   "Error message now explains that an amount typed with a comma (8,500) splits the line",
+   "Due dates more than 10 years away (typos) refused"
+  ],
+  "drop": false
+ }
+}

@@ -39,4 +39,14 @@ class LogicTest {
         val e = assertThrows(InputError::class.java) { s.compute(d + ("dueDay" to "31")) }
         assertEquals("Due day must be at most 28.", e.message)
     }
+
+    @Test fun groupedAmountsAreRead() {
+        val t = parseTenants("Flat 1, Asif Khan, 35,000, 70,000, 2026-06-01, 2027-05-31")[0]
+        assertEquals(35000.0, t.rent, 0.0); assertEquals(70000.0, t.deposit, 0.0)
+        // The default payments written with grouping commas give the same result as without.
+        val grouped = "2026-06-01, Asif Khan, 1,05,000\n2026-09-05, Asif Khan, 70,000\n2026-11-06, Asif Khan, 35,000\n2026-09-10, Nadia, 28,000\n" +
+            "2026-10-05, Nadia, 28,000\n2026-11-04, Nadia, 28,000\n2026-12-03, Nadia, 28,000\n2026-06-30, Bilal Traders, 3,00,000\n2026-12-10, Bilal Traders, 300,000"
+        val o = s.compute(d + ("payments" to grouped))
+        assertEquals("35,000", o.items[0].second); assertEquals(s.compute(d).items, o.items); assertEquals(s.compute(d).rows, o.rows)
+    }
 }

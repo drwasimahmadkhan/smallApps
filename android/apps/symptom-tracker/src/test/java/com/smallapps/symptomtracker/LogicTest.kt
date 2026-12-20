@@ -19,7 +19,7 @@ class LogicTest {
         assertEquals("3 of 14", o.items[2].second)
         assertEquals("2", o.items[3].second)
         assertEquals("Headache trend" to "Getting better: average 7.0 in the first 7 days, 3.0 in the last 7", o.items[4])
-        assertEquals("5.0 over 6 days", o.items[5].second)
+        assertEquals("5.0 over 6 entries", o.items[5].second)
     }
 
     @Test fun table() {
@@ -37,6 +37,13 @@ class LogicTest {
         val none = run(mapOf("focus" to "fever"))
         assertEquals("Fever trend" to "No entries in this period", none.items[4]); assertNull(none.text)
         assertEquals("Same", trend(listOf(4, 5), listOf(4)))
+    }
+
+    @Test fun zeroMeansGone() {
+        // Headache 6 on 14 Dec, then logged as 0 on 15 and 16 Dec: 1 day with a headache, 13 symptom-free days, average (6 + 0 + 0) / 3 = 2.0.
+        val o = run(mapOf("log" to "2026-12-14, Headache, 6\n2026-12-15, Headache, 0\n2026-12-16, headache, 0"))
+        assertEquals("Headache, 1 of 14 days", o.items[0].second); assertEquals("13 of 14", o.items[2].second)
+        assertEquals("2.0 over 3 entries", o.items[5].second); assertEquals(listOf("Headache", "1", "2.0", "6"), o.rows[0].subList(0, 4))
     }
 
     @Test fun emptyPeriod() {

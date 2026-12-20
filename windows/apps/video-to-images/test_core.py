@@ -140,3 +140,37 @@ def test_every_mode_bad_interval(tmp_path, video):
     v.update(every="1", out=str(tmp_path / "afile"))
     with pytest.raises(InputError, match="is a file"):
         app.compute(v)
+
+
+def test_unreadable_video_leaves_no_temporary_copy(tmp_path, monkeypatch):
+    temp = tmp_path / "temp"
+    temp.mkdir()
+    monkeypatch.setattr(core.tempfile, "tempdir", str(temp))
+    (tmp_path / "notes.mp4").write_bytes(b"this is not a video" * 100)
+    with pytest.raises(RuntimeError, match="could not be opened"):
+        core.extract_images(str(tmp_path / "notes.mp4"), str(tmp_path / "out"))
+    assert list(temp.iterdir()) == []  # the copy made for the last try is removed again
+    assert not (tmp_path / "out").exists()
+
+
+def test_clock_rounding_and_blank_only_video(tmp_path):
+    assert core.clock(0) == "00:00.00"
+    assert core.clock(1.5) == "00:01.50"
+    assert core.clock(59.996) == "01:00.00"  # used to show 00:60.00
+    assert core.clock(3725.25) == "62:05.25"
+    black = np.zeros((H, W, 3), np.uint8)
+    vid = make_video(tmp_path / "black.avi", [(black, 2.0, 0)])
+    v = {i.id: i.value for i in app.SPEC["inputs"]}
+    v["video"] = str(vid)
+    r = app.compute(v)
+    assert r.items[0] == ("Images saved", "0") and r.note.startswith("No images found")
+    assert r.items[3] == ("Skipped", "blank: 1")
+    assert not (tmp_path / "black images").exists()  # no empty folder left behind
+
+
+def test_folder_that_cannot_be_made_gives_plain_message(video, tmp_path):
+    (tmp_path / "afile").write_text("x")
+    v = {i.id: i.value for i in app.SPEC["inputs"]}
+    v.update(video=str(video), out=str(tmp_path / "afile" / "sub"))
+    with pytest.raises(InputError, match="Cannot write"):
+        app.compute(v)

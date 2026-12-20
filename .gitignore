@@ -13,3 +13,4 @@ android/local.properties
 _site/
 .DS_Store
 Thumbs.db
+.kotlin/

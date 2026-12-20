@@ -1,0 +1,219 @@
+{
+ "web/scientific-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: -2^2 = -4, 2^3^2 = 2^9 = 512, 6/2(1+2) = 9 (left to right, implicit product binds like *), sin 30 = cos 60 = 0.5, tan 45 = 1, sin 180 = 0 exactly, log 1000 + ln e^2 = 5, log(8,2) = 3, root(-8,3) = -2, 5!/(5C2 x 2) = 120/20 = 6, 10P3 = 720, pi x 2.5^2 = 19.63495408, nCr(1000,500) = 2.703e299 (matches published value 2.7029e299). Limits: an expression calculator (type a line) rather than an on-screen keypad; no complex numbers, no memory beyond saved names within the box; tiny trig results below 1e-15 from a non-tiny angle are treated as 0 (sin pi).",
+  "fixed": [
+   "sin(pi) showed 1.22 x 10^-16 floating-point noise; trig results below 1e-15 from a non-tiny angle now show 0",
+   "1,000 gave a confusing 'wrong place' error; commas outside functions now get a clear message",
+   "nCr past 2^53 or overflowing now refused or shown in powers of ten instead of Infinity"
+  ],
+  "drop": false
+ },
+ "web/physics-formula-solver": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 120 km in 1.5 h = 120,000/5,400 = 22.22 m/s = 80 km/h = 49.71 mph; 1,200 kg at 72 km/h (20 m/s): KE = 0.5 x 1200 x 400 = 240,000 J, and back to 20 m/s and 1,200 kg; PE = 50 x 9.81 x 10 = 4,905 J (810 J with g = 1.62); 0 to 100 km/h in 8 s = 27.78/8 = 3.472 m/s2; 1 kWh in 30 min = 2,000 W; 100 hp at 120 km/h = 74,570/33.33 = 2,237 N; 0.16 kg at 40 m/s = 6.4 kg m/s. Limits: nine single-step school formulas only (no chained problems or vectors); g is not solved for; speeds from kinetic energy are magnitudes.",
+  "fixed": [
+   "Momentum p was labelled 'P (power)'; each formula now names its own variables",
+   "A small m before a unit (mN, mJ) could have been read as mega; such units are now refused instead of guessed",
+   "A deceleration typed with a positive a gave a negative time; now refused with a hint to check signs"
+  ],
+  "drop": false
+ },
+ "web/equation-balancer-chemistry": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked against textbook answers: Fe + O2 -> Fe2O3 = 4,3,2 (Fe 4/4, O 6/6); C3H8 combustion 1,5,3,4; KMnO4 + HCl = 2,16,2,2,8,5; Cu + HNO3 = 3,8,3,2,4; MnO4^- + Fe^2+ + H^+ = 1,5,8,1,5,4 with charge 17 = 17; the hard K4[Fe(CN)6] redox = 10,122,299,162,5,122,60,60,188. Ca(OH)2 counted as Ca1 O2 H2, CuSO4.5H2O as O9 H10. Exact BigInt fractions, so no rounding. Limits: atoms and charge only (says nothing about whether a reaction happens); no states like (aq) or (s); equations that mix two independent reactions are refused rather than given one arbitrary answer.",
+  "fixed": [
+   "Hydrates typed with a full stop (CuSO4.5H2O) were refused; '.' now works as the hydrate dot and is shown as · in subscript mode"
+  ],
+  "drop": false
+ },
+ "web/exam-countdown-planner": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand from Thu 17 Dec 2026, 3 h a day, Sundays off: Maths on 5 Jan is 19 days away with 16 study days (19 minus Sundays 20 Dec, 27 Dec, 3 Jan), 20 h / 16 = 1.25 h a day; Physics 22 days / 19 study days; English 26 days / 22 study days; 22 x 3 = 66 h available for 45 h needed. Tight case: A 2 h before 20 Dec and B 2 h before 21 Dec at 1 h a day fills exactly 4 study days. Shortfall: 5 h needed in 2 x 2 h is reported as 1 h short before A. Limits: the plan fills each day fully from the start, so study finishes early and the remaining days are shown as spare for revision; the exam day itself is never used for study; half-hour steps.",
+  "fixed": [
+   "Counting study days was recomputed for every half-hour slot (slow for a year of 20 subjects); now precomputed, a full year plans in under 0.1 s",
+   "Default exam dates were fixed dates that would all pass and show nothing; they are now set relative to today and all-past exams give a friendly message",
+   "An exam today with hours still needed said 'study more hours a day'; it now says no study days are left"
+  ],
+  "drop": false
+ },
+ "web/study-timetable-maker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with the defaults (2, 2, 2, 2, 1.5, 3, 0 hours; 45-min sessions; 10-min breaks): 120 min fits 2 sessions (45+10+45 = 100), 90 min fits 1, 180 min fits 3, so 12 sessions = 9 h; priorities 5:4:4:3:2 give exact shares 3.33, 2.67, 2.67, 2, 1.33, largest remainder -> 3, 3, 3, 2, 1; leftover 20 min on Mon-Thu, 45 on Fri, 25 on Sat. Every subject lands on different days; Monday reads 16:00-16:45 Maths, 16:55-17:40 Physics. Limits: one start time for every day; a fixed weekly pattern (for exam-date plans use the Exam Countdown Planner); shares follow priority only, not how hard a subject is.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/quiz-maker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with the sample (capital of Pakistan, photosynthesis gas, 7 x 8): answer key b) Islamabad, c) Carbon dioxide, b) 56; the share code decodes back to the same title, questions and answers; answering 'b - b' and finishing scores 2/3 = 66.7% with Q2 (skipped) to review; 'bcb' scores 3/3 = 100%. Urdu text survives the code (UTF-8). Limits: the framework has no per-question screens, so the taker types all answers as letters in one box; answers in the code are scrambled, not encrypted (the note says so: practice quizzes, not exams that count); one right answer per question.",
+  "fixed": [
+   "A code pasted with words after it (or the whole Copy text) was rejected as damaged because the checksum ran into the next word; the checksum is now fixed-length and spaces/line breaks inside a wrapped code are ignored",
+   "A cut-short code said 'paste a code that starts with QZ1-'; it now says the code is damaged or cut short",
+   "A * written after an option (Book *) is now accepted as marking the right answer"
+  ],
+  "drop": false
+ },
+ "web/vocabulary-builder": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: the 10-word sample gives a round of 10 distinct words in a fixed order for round 1 and a different order for round 2; typing 3 right (one in capitals, one with spaces) and 1 wrong scores 3/4 = 75% and lists the wrong word to revise; 'tedius' and 'tedoius' are one edit from 'tedious' (deletion, swap) and flagged as one letter off; 'frugle' vs 'frugal' is two edits, plain wrong; pick mode gives 4 different choices with exactly one right meaning; list mode counts 10 words, 4 with examples, longest 'meticulous'. Limits: the list box is on the same page (placed last, 4 rows high) so a learner can scroll and peek; no long-term memory of which words you know (use Flashcards for spaced repetition).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/times-table-quiz": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with a test clock: tables 2-9, 20 questions, 2:00 limit; 3 right and 1 wrong after 10 s shows '0:10 gone, 1:50 left', 3/20 so far, 10 s / 4 = 2.5 s per question; at 3:30 the run shows time's up with 3 counted (15%), and a fix to Q4 made after the limit is listed as 'after time'. Untimed table of 6: 5 right in 20 s = 100%, 4.0 s per question. Table 7 up to 10 asks 7x1 ... 7x10 each once. Limits: the timer lives in the open page (reloading restarts it) and the child types answers line by line in one box rather than on separate cards; no sound.",
+  "fixed": [
+   "Correcting a wrong answer after the time was up still counted, because only the first time a line was filled was kept; each line now keeps the time of its last change, so late fixes are marked 'after time'"
+  ],
+  "drop": false
+ },
+ "web/flashcards": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on 17 Dec 2026 with the log 14 Dec: 1y 2y 3n 4y / 15 Dec: 1y 3n / 16 Dec: 3y 5y 6n: card 1 is box 2 due 17 Dec (14 -> box 1, due 15; 15 -> box 2, +2 days); card 3 forgot twice then knew: box 2, due 18 Dec, 2 lapses; cards 2 and 4 due 15 Dec are 2 days overdue; 5 reviews + 2 new (limit 5) = 7 due; 6 of 9 reviews known = 67%. A longer run 1, 2, 4, 8 Dec all y reaches box 4 due 16 Dec. After logging today's line nothing is due and the next review is Friday 18 Dec. Limits: sessions are recorded by typing one log line (the app writes the line with ? for you) because the framework cannot save button presses; cards are identified by their number, so inserting a card in the middle of the deck shifts the log (the help says to add new cards at the end).",
+  "fixed": [
+   "The deck help said cards are numbered 'by line', but blank and # lines are skipped; it now says so and points to the table's numbers"
+  ],
+  "drop": false
+ },
+ "web/calories-burned-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with kcal = MET x 3.5 x kg / 200 x min: 70 kg brisk walk (MET 4.3) 30 min = 158.0; cricket (4.8) 60 min = 352.8; total 511, above resting (MET - 1) 121.3 + 279.3 = 401; 5 days = 2,554 / 2,003; 2,003 / 7,700 = 0.26 kg. 154 lb = 69.85 kg jogging (7.0) 20 min = 171 kcal; custom MET 5.5 for 45 min = 303 kcal. MET values match the 2011 Compendium for the listed activities. Limits: MET averages ignore fitness and effort, so real burn varies 10-20% (the note says so); the 7,700 kcal per kg figure is a rough rule; no heart-rate based estimate.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/symptom-diary": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with the sample (1-12 Dec 2026): 6 entries on 6 of 12 days; headache (also typed 'headache') 4 times, average (6+5+3+2)/4 = 4.0, worst 6; halves split at midday 6 Dec: headache 5.5 -> 2.5 'better', acidity 4 -> 6 'worse'; 5-9 Dec holds 1 entry. Two fever entries on 2 Dec (8 at 08:00, 7 at 20:00) count as one day and the bar shows that day's worst, 8; the doctor list is in date and time order. Limits: kept only in this browser; trend is a simple first-half vs second-half comparison, not statistics; it does not diagnose (the note points to a doctor and 1122 for emergencies).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/alcohol-free-days-tracker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand for Fri 20 Nov to Thu 17 Dec 2026 (28 days) with drinks on 21, 23, 27, 28 Nov and 4, 11 Dec: 22 of 28 days free (78.6%); current streak 12-17 Dec = 6 days counting today; longest 5-10 Dec = 6 days; Monday weeks: 23 Nov has 4 free days (goal 5 not met), 30 Nov and 7 Dec have 6 (met) -> 2 of 3 full weeks; 11 drinks over 6 days = 1.8 average. Drinking on 15-17 Dec leaves the current week 1 free + 3 to come = 4 < 5, so 'No'. Limits: you list drinking days (everything else counts as free), so a day you forgot to log counts as alcohol-free; drinks are whatever unit you use; the health note is general advice, not a treatment plan.",
+  "fixed": [
+   "The first, partial week before tracking began was shown as 'Still possible'; only the current week can still reach the goal now, and the first part week is labelled 'Part week'",
+   "A date listed twice with and without a count silently dropped drinks; duplicate dates are now refused with a message to put the day's total on one line"
+  ],
+  "drop": false
+ },
+ "web/workout-timer-hiit": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: defaults 10 s ready + 8 x 40 s work + 7 x 20 s rest (no rest after the last round) = 470 s = 7:50, work 5:20, rest 2:20, 16 intervals, exercises rotate so round 8 is Mountain climbers again at 7:10; 2 sets with 60 s between = 10 + 2 x 460 + 60 = 990 s = 16:30. With a test clock: at 9.5 s 'GET READY 0:01', at 10 s 'WORK round 1 of 8, 0:40 Jumping jacks', at 55 s 'REST 0:15', at 470 s complete; rest begins exactly at the 20 s boundary. Limits: runs only while the page is open and in front (background tabs slow timers; reloading stops it); no pause button (untick resets); beeps depend on the browser allowing sound.",
+  "fixed": [
+   "The running display repeated the interval name ('GET READY: 0:10 Get ready'); only work intervals now show the exercise name"
+  ],
+  "drop": false
+ },
+ "web/spelling-practice": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: every one of the 48 built-in words appears in its own sentence; the clue for Wednesday is 'We have sports on _________.' and 'again' is blanked without touching 'Against'; test 1 picks 10 different early-class words in a fixed order (test 2 differs); typing 8 right (one in capitals) and 2 wrong gives 8/10 = 80% with the right spellings listed only at the end. Limits: speech uses the browser's built-in voice (en-GB requested) and only after the first click on the page, so the first word is heard after ticking 'Say it again'; where the browser has no voice the app says so and offers written clues; built-in lists are 12 words each; your own list is visible on the page, so it suits a parent reading along.",
+  "fixed": [
+   "The written clue blanked the word inside longer words (again in Against); it now blanks whole words only, Urdu included",
+   "Browsers block speech before the first click, which would have silently skipped the first word forever; the app now waits for a click and says 'Tick Say it again to hear the first word'"
+  ],
+  "drop": false
+ },
+ "web/unit-circle-reference": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked against the standard unit circle: 210 deg = 7pi/6, quadrant III, reference 30, sin -1/2, cos -sqrt3/2 (-0.866), tan sqrt3/3 (0.5774), csc -2, sec -2sqrt3/3 (-1.1547), cot sqrt3; 90 deg tan and sec undefined; 2pi same as 0; -45 = 315; 405 = 45; pi/12 = 15 deg with sin (sqrt6 - sqrt2)/4 = 0.2588, cos 0.9659, tan 2 - sqrt3 = 0.2679; 100 deg sin 0.9848, cos -0.1736, tan -5.6713; all 16 standard angles in the printable table match the textbook. Limits: exact square-root forms only for multiples of 15 degrees; a decimal number of radians is never treated as a standard angle (shown in decimals, the note says why); no drawing of the circle (the framework shows text, tables and bars).",
+  "fixed": [
+   "Decimals used a hyphen minus while exact forms used the true minus sign; both now use the same sign"
+  ],
+  "drop": false
+ },
+ "web/pressure-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit: checked by hand 220 kPa = 220,000 / 6,894.757 = 31.908 psi (car tyre), 1 atm = 101,325 / 3,386.389 = 29.921 inHg, 1 bar of water column = 100,000 / (1,000 × 9.80665) = 10.197 m, 1 Pa = 0.000001 MPa and 0 converts to 0; all match. Blank and unknown units are refused. Limit: negative values (gauge vacuum) are refused rather than converted.",
+  "fixed": [
+   "Added a re-audit test with hand-worked tyre, weather and water-column values plus blank and unknown-unit refusals"
+  ],
+  "drop": false
+ },
+ "web/prime-number-checker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: 97 is prime, 91 = 7 × 13, primes up to 1,000,000 number 78,498 and the last is 999,983 (known values). Fixed: the list text and the primes.txt download were silently cut at 20,000 primes, so a 1-to-1,000,000 download held only a quarter of the list; 0 and 1 now say they are not prime because primes are whole numbers above 1; an empty range says 'No primes from a to b.' instead of a blank box.",
+  "fixed": [
+   "List text and primes.txt download no longer cut at 20,000 primes",
+   "0 and 1 explained as not prime (primes are whole numbers above 1)",
+   "Empty range shows 'No primes from a to b.'",
+   "Added re-audit test: 78,498 primes to 1e6 ending 999,983, empty range, n = 1, next prime after 2, negative refused"
+  ],
+  "drop": false
+ },
+ "web/profit-margin-calculator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: checked by hand 40% markup on Rs 1,200 = 1,680, profit 480, margin 480 / 1,680 = 28.57%, with 17% GST 1,965.60; 25% margin on 800 = 800 / 0.75 = 1,066.67 (markup 33.33%); selling 1,000-cost stock at 800 shows a loss and -25% margin. Zero cost gives 100% margin and markup n/a, break-even gives 0%. Margins of 100% or more and prices of zero are refused with clear messages. No bugs found.",
+  "fixed": [
+   "Added a re-audit test: markup plus GST by hand, zero-cost and break-even cases, 100% margin, zero price and unknown mode refused"
+  ],
+  "drop": false
+ },
+ "web/quadratic-equation-solver": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: x² − 3x + 2 gives D = 1, roots 1 and 2, vertex (1.5, −0.25); −2x² + 4x − 10 gives D = 16 − 80 = −64, roots 1 ± 2i, vertex (1, −8), opens downward; x² − 10⁸x + 1 keeps the tiny root 1e-8 (stable formula). Fixed: the repeated-root test used a fixed 1e-12 on D, so small-scale equations such as 1e-6x² − 1e-14 = 0 (roots ±0.0001) were shown as one root at 0; it is now relative to b² and 4ac, while rounding noise like x² + 0.2x + 0.01 still reads as a repeated root. The working wrote '-3² − 4×1×2', which reads as −9; negatives are now bracketed, and the linear step no longer shows '2x + -4'.",
+  "fixed": [
+   "Repeated-root test made relative so tiny coefficients keep their two roots",
+   "Negative numbers bracketed in the discriminant working ((-3)², not -3²)",
+   "Linear step shows '2x − 4 = 0' instead of '2x + -4 = 0'",
+   "Added two re-audit tests with hand-worked values"
+  ],
+  "drop": false
+ }
+}

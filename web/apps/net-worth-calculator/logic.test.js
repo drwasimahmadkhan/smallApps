@@ -26,3 +26,16 @@ test('rejects empty lists, negative and non-numeric amounts', () => {
   assert.throws(() => spec.compute({ assets: [{ name: 'x', amount: '-3' }], debts: [] }), /at least 0/);
   assert.throws(() => spec.compute({ assets: [{ name: 'Car', amount: 'lots' }], debts: [] }), /valid number for Car/);
 });
+
+test('re-audit: debts are drawn as negative (red) bars and each item shows its share of its side', () => {
+  const r = spec.compute({ assets: [{ name: 'Gold', amount: '300' }, { name: 'Cash', amount: '100' }], debts: [{ name: 'Loan', amount: '50' }] });
+  assert.deepEqual(r.bars.map(b => b.value), [300, 100, -50]);
+  assert.equal(r.bars[2].display, '-50');
+  assert.deepEqual(r.table.rows.map(x => x[3]), ['75.0%', '25.0%', '100.0%']);
+  assert.equal(r.items[0].value, '350.00');
+  assert.equal(r.items[3].value, '12.5%'); // 50 / 400
+});
+test('re-audit: all-zero amounts get a clear message instead of "add an item"', () => {
+  assert.throws(() => spec.compute({ assets: [{ name: 'x', amount: '0' }], debts: [] }), /Every amount is 0/);
+  assert.throws(() => spec.compute({ assets: [{ name: 'x', amount: '1e14' }], debts: [] }), /at most 10000000000000/);
+});

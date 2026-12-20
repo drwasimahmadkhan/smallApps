@@ -23,6 +23,13 @@ class LogicTest {
         val o = spec.compute(mapOf("unit" to "cm", "sex" to "Man", "log" to "2026-01-01, 104, 110"))
         assertEquals("0.95 (at or above 0.90)", o.items[2].second); assertTrue(o.items[3].second.contains("high risk"))
     }
+    @Test fun tinyChangeAndGain() {
+        // 80.02 -> 80.06 is +0.04, which rounds to 0 (no "+0"); hips 100 -> 101.5 is +1.5.
+        val o = spec.compute(mapOf("unit" to "cm", "sex" to "Woman", "log" to "2026-01-01, 80.02, 100\n2026-02-01, 80.06, 101.5"))
+        assertEquals("0 cm", o.items[0].second); assertEquals("+1.5 cm", o.items[1].second)
+        // 80.06 / 101.5 = 0.789; 80.06 cm is above 80, so increased risk.
+        assertEquals("0.79 (below 0.85)", o.items[2].second); assertTrue(o.items[3].second.contains("increased risk"))
+    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("log" to "2026-01-01, 80")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("log" to "2026-01-01, 80, 0")) }

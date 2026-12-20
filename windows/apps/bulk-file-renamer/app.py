@@ -17,10 +17,14 @@ def compute(v: dict) -> Result:
         log = folder / LOG
         if not log.exists():
             fail("No rename log found in this folder.")
-        n = core.undo(folder, log)
+        n, missing = core.undo(folder, log)
         log.unlink()
-        return Result(items=[("Files restored", str(n))])
-    start = number(v["start"], "Start number", integer=True, minimum=0)
+        return Result(items=[("Files restored", str(n)), ("Not found (left as they are)", str(len(missing)))],
+                      columns=["Name in the log not found in the folder"] if missing else [],
+                      rows=[[m] for m in missing],
+                      note="Files that were moved, renamed again or deleted since the rename could not be restored."
+                      if missing else "")
+    start = number(v["start"], "Start number", integer=True, minimum=0, maximum=1_000_000_000)
     rows = core.plan(folder, v["pattern"], v["template"], start, v["find"], v["replace"], v["case"], v["regex"])
     if not rows:
         fail("No files match in this folder.")
@@ -28,6 +32,9 @@ def compute(v: dict) -> Result:
     changes = sum(1 for p, nn, _ in rows if p.name != nn)
     table = [[p.name, nn, prob or ("unchanged" if p.name == nn else "ok")] for p, nn, prob in rows]
     if v["mode"] == "Rename files" and not problems:
+        if (folder / LOG).exists() and not core.is_own_log(folder / LOG):
+            fail(f"A file named {LOG} is already in the folder and is not this app's undo log. "
+                 "Rename or move it first, so it is not replaced.")
         n = core.apply(rows, folder / LOG)
         return Result(items=[("Files renamed", str(n))], columns=["Old name", "New name", "Status"], rows=table,
                       note=f"An undo log was saved as {LOG} in the folder.")

@@ -29,3 +29,20 @@ test('too short or bad audience', () => {
   assert.throws(() => analyse('Hi'), /sentence/);
   assert.throws(() => spec.compute({ text: 'The cat sat on the mat.', audience: 'x' }), /valid number/);
 });
+test('re-audit: -ed, -es and silent e endings', () => {
+  // wan-ted, nee-ded, jumped, played, a-greed, box-es, pa-ges, makes, u-ses
+  assert.equal(syllables('wanted'), 2); assert.equal(syllables('needed'), 2); assert.equal(syllables('jumped'), 1);
+  assert.equal(syllables('played'), 1); assert.equal(syllables('agreed'), 2); assert.equal(syllables('boxes'), 2);
+  assert.equal(syllables('pages'), 2); assert.equal(syllables('makes'), 1); assert.equal(syllables('uses'), 2);
+});
+test('re-audit: a heading on its own paragraph is its own sentence; wrapped lines are not split', () => {
+  assert.deepEqual(sentences('Introduction\n\nThe cat sat on the mat. It was\nhappy today.'), ['Introduction', 'The cat sat on the mat.', 'It was happy today.']);
+});
+test('re-audit: very easy text is clamped to ease 100 and grade 0', () => {
+  // 5 words, 2 sentences, 6 syllables (quick-ly): ease = 206.835 - 1.015 x 2.5 - 84.6 x 1.2 = 102.78; grade = -0.46
+  const r = analyse('Dogs bark. Cats run quickly.');
+  assert.ok(Math.abs(r.ease - 102.7775) < 1e-9);
+  const c = spec.compute({ text: 'Dogs bark. Cats run quickly.', audience: '60' });
+  assert.match(c.items[0].value, /^100 · Very easy/);
+  assert.equal(c.items[1].value, '0.0');
+});

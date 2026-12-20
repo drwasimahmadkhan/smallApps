@@ -1,0 +1,103 @@
+{
+ "windows/2fa-code-generator-totp": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit. Checked against RFC 4226 Appendix D (counter 0,1,2,9 -> 755224, 287082, 359152, 520489) and RFC 6238 Appendix B for SHA1/SHA256/SHA512 (t=59 -> 94287082, 46119246, 90693936); seconds left by hand: t=1111111111, 1111111111 mod 30 = 1, so 29 s left; with 60 s periods and t=59, 1 s left. Google Authenticator export field numbers (algorithm 1-4, digits 1-2, type 1 HOTP / 2 TOTP) match the published migration format. Limits: time-based codes only (HOTP refused with a message); codes are only right when the PC clock is right; the vault has no change-password action.",
+  "fixed": [
+   "Seconds per code and digits used int(), which silently read 3_0 as 30; now number() refuses it",
+   "A damaged export with the secret written as a number made bytes(n) = a key of n zero bytes (a silent wrong code); wrong field types are now refused",
+   "QR screenshots with a transparent background turned black and could not be read; they are now flattened on white",
+   "A QR code that is not a 2FA code (a web link) gave a confusing setup-key error; it now says the QR is not a 2FA setup code"
+  ],
+  "drop": false
+ },
+ "windows/api-tester": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit against a test server on 127.0.0.1: POST JSON gets Content-Type application/json; 302 after POST becomes GET without a body, 307 keeps POST and the body (RFC 9110 15.4); Authorization dropped when a redirect changes host; 5-redirect loop refused; gzip body unpacked. Gzip bomb checked by hand: 20 MB of zeros packed is cut at 5 * 1024 * 1024 = 5,242,880 bytes, 200,000 shown and 5,042,880 reported as not shown. Default URL is localhost; timeouts 1-300 s. Limits: no system proxy, no multipart/form upload helper, one request at a time.",
+  "fixed": [
+   "A gzip or deflate reply was fully unpacked before being cut to 5 MB, so a small packed reply could unpack to gigabytes in memory; it is now unpacked at most 5 MB and the note says it was cut",
+   "A Host header typed by the user was sent in addition to the automatic one (two Host headers, which servers reject with 400); the automatic one is now left out"
+  ],
+  "drop": false
+ },
+ "windows/archive-extractor": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: preview then extract of zips next to each zip and into a chosen folder, one new folder per zip, single top folder not nested twice, zip-slip ('../', 'C:/', absolute) refused, case clash cleaned up, classic ZipCrypto password (hand-built per PKWARE APPNOTE), dates kept, UTF-8 names fixed. Checked the folder search with a symlinked folder and a symlinked zip: only the 2 real zips are listed and the note says 2 links were not followed. Limits: .zip only (no RAR/7z), AES zips need 7-Zip, declared sizes are trusted for the bomb check (Python stops at the declared size).",
+  "fixed": [
+   "The folder search used its own os.walk link check (junctions only by one tag, and linked .zip files were still picked up); it now uses the shared junction-safe files.walk_files and reports links not followed",
+   "A folder that could not be made (read-only destination, or a folder appearing meanwhile) raised an unexpected error and stopped the whole batch; it is now a per-zip 'not extracted' line",
+   "Device names with a trailing space before the dot ('con .txt') slipped past the reserved-name check"
+  ],
+  "drop": false
+ },
+ "windows/attendance-register": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, worked by hand: three days for 5 people; Ali P,P,A = 2/3 = 66.7%, Sara Late,P,P = 100%, Bilal 0%, Hina P,Leave,P = 66.7%, Zain 1/1; average 8 of 13 person-days = 61.5%. Correction rows: later row for a day counts. CSV register is append-only and is put back exactly on a bad write. Limits: leave counts as a day not attended (stated in the note); one note per marked day.",
+  "fixed": [
+   "The 'below attendance' filter compared the unrounded share, so 2 of 3 days (66.666...%, shown as 66.7%) was listed as below 66.7%; it now compares the percentage as shown",
+   "Notes and names starting with - were written raw to the CSV where Excel could run them as formulas; every cell now goes through files.csv_safe_cell and reads back exactly (shared fix 5)",
+   "An unrelated CSV picked as the register now gets a plain message instead of 'is not this kind of book'"
+  ],
+  "drop": false
+ },
+ "windows/audio-normalizer": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit against ITU-R BS.1770-4 / EBU Tech 3341: a stereo 1 kHz sine at -23 dBFS reads -23.0 LUFS (within 0.1 LU, the Tech 3341 tolerance); a full-scale 1 kHz sine in one channel reads -3.01 LUFS; frequency-domain K-weighting agrees with time-domain biquad filtering to 0.05 LU. Gain by hand: -23 LUFS to a -20 LUFS target = +3.0 dB. Peak mode sets the loudest sample to the ceiling (-1 dBFS = 0.8913 of full scale). Limits: WAV integer PCM only (no MP3/float; WAVE_FORMAT_EXTENSIBLE needs Python 3.12+ when run from source), sample peaks not true peaks, no limiter (gain is reduced instead), LIST tags are not copied.",
+  "fixed": [
+   "A WAV that could not be opened (locked by another program, no permission) raised an unexpected error and stopped the whole batch; it is now one skipped row",
+   "A save folder chosen inside the source folder was searched again on the next run with subfolders, so normalized copies were normalized again; the chosen folder is now skipped like the default 'Normalized' folder"
+  ],
+  "drop": false
+ },
+ "windows/background-remover-simple": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit by hand: a 100 x 80 off-white product shot with a 40 x 40 red square holding a 10 x 10 white hole; with 'only background touching the edges' 8000 - 1600 = 6400 pixels (80.0%) are removed and the white hole stays; tolerance 100 = 64 levels in every channel (64 x sqrt 3 in RGB distance); busy borders and 16-bit scans are flagged/kept dark. Junction-safe folder walk (images.collect). Limits: colour keying of plain, even backgrounds only, not AI; hair and soft shadows are not separated.",
+  "fixed": [
+   "A picture that could not be saved (disk full, locked file) raised InputError, which the per-picture loop did not catch, so the whole batch stopped and the table was lost; it is now one skipped row",
+   "A save folder chosen inside the source folder was picked up again on the next run with subfolders (cut-outs of cut-outs); it is now skipped"
+  ],
+  "drop": false
+ },
+ "windows/backup-scheduler": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: folder and zip backups named '<folder> YYYY-MM-DD HHMM', written under .part first, same minute gets ' (2)'; log CSV formula-guarded; schtasks command checked by hand (/SC WEEKLY /D FRI /ST 09:30, /TR limited to 261 characters, no /F so an existing task is never replaced, a confirmation question before creating it); .cmd runner doubles % for cmd.exe. Keep-newest checked by hand: Docs backups 19, 20, 21 Dec plus a new 22 Dec with keep 2 deletes 19 and 20 only, and two backups of another folder also called Docs (17, 18 Dec) are left alone. Limits: the task runs only while the user is signed in; no incremental backups.",
+  "fixed": [
+   "Two different source folders with the same name (D:\\Docs and E:\\Docs) backed up to one drive deleted each other's backups when 'keep newest N' was on; only backups the log lists as made from this very folder are now deleted, and the others are reported",
+   "Backups of read-only files could never be deleted on Windows (copy2 keeps the read-only flag and rmtree then fails); deleting now clears the flag and retries, also when an unfinished backup is cleaned up",
+   "A file whose copy failed halfway was left half-written inside the backup, looking like a good copy; it is now removed and listed as not copied",
+   "Links named like a backup in the backup folder are no longer counted or deleted"
+  ],
+  "drop": false
+ },
+ "windows/bank-reconciliation-helper": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit worked by hand: bank closing 47,850 + deposit in transit 9,000 - unpresented cheque 1003 of 12,000 = 44,850; book 44,000 + profit 1,200 - charges 350 = 44,850, so reconciled; cheque 001001 matches book 1001 (leading zeros), shop rent cleared 5 days later. Grouped amounts like \"8,000.00\" are read whole by the csv module (no split(',')); a misplaced comma names the row. Limits: matching is by exact amount within N days (greedy, nearest date first); a bank Reference column holding non-cheque numbers can stop a match (it is then listed with a 'same amount' hint, never silently wrong); CSV only, no PDF statements.",
+  "fixed": [
+   "When a bank download listed the newest entries first, the 'last Balance' read was the opening balance, so the reconciliation was silently wrong; the closing balance is now taken from the newest row and the note says which row was used"
+  ],
+  "drop": false
+ }
+}

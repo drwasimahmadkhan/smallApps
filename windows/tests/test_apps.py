@@ -54,3 +54,15 @@ def test_window_builds(app_dir):
         root.update_idletasks()
     finally:
         root.destroy()
+
+
+def test_book_files_that_start_new_books_take_a_new_name():
+    """A book whose help says a new name starts a new book gets a Browse… dialog that accepts a new name."""
+    switched = []
+    for app_dir in APPS:
+        for inp in loader.load(app_dir / "app.py").SPEC["inputs"]:
+            h = inp.help.lower()
+            if inp.type == "file" and ("type a new name to start" in h or "start a new book" in h):
+                assert inp.new_ok, f"{app_dir.name}: {inp.id} should use new_ok=True"
+                switched.append(app_dir.name)
+    assert len(switched) >= 20

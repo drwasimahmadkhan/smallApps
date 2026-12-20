@@ -29,4 +29,14 @@ class LogicTest {
         assertThrows(InputError::class.java) { s.compute(s.defaults() + ("cost" to "0")) }
         assertThrows(InputError::class.java) { s.compute(s.defaults() + ("qty" to "-1")) }
     }
+
+    @Test fun handWorkedSuit() {
+        // A suit bought at 1,250 and sold at 1,500: profit 250, margin 250/1,500 = 16.67%, markup 250/1,250 = 20%.
+        // 12 sold: sales 18,000, cost 15,000, profit 3,000. A 40% margin on 1,250 needs 1,250 / 0.6 = 2,083.33.
+        val o = s.compute(mapOf("mode" to "Cost and selling price", "cost" to "1,250", "price" to "1,500", "pct" to "", "qty" to "12"))
+        assertEquals("250.00", o.items[1].second); assertEquals("16.67%", o.items[2].second); assertEquals("20.00%", o.items[3].second)
+        assertEquals("16.67% (250.00 off)", o.items[4].second); assertEquals("18,000.00", o.items[5].second); assertEquals("3,000.00", o.items[7].second)
+        assertEquals("2,083.33", s.compute(mapOf("mode" to "Cost and margin I want", "cost" to "1250", "price" to "", "pct" to "40", "qty" to "")).items[0].second)
+        assertEquals("Enter a valid number for Selling price.", assertThrows(InputError::class.java) { s.compute(s.defaults() + ("price" to "Rs fifteen hundred")) }.message)
+    }
 }

@@ -9,6 +9,25 @@
   function words(t) { return String(t).replace(/([a-z0-9])([A-Z])/g, '$1 $2').split(/[^\p{L}\p{N}]+/u).filter(Boolean); }
   const cap = w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
   const isAcronym = w => w.length > 1 && /^[\p{Lu}\p{N}]+$/u.test(w) && /\p{Lu}/u.test(w);
+  const WORD = () => /[\p{L}\p{N}][\p{L}\p{N}'’]*/gu;
+  const allCaps = w => /\p{Lu}/u.test(w) && !/\p{Ll}/u.test(w);
+  /**
+   * Offsets of words to keep as written (NASA, PDF). Text with no lower-case
+   * letters at all, or a run of 3 or more all-capital words, is shouting rather
+   * than acronyms, so those words are converted like any other.
+   */
+  function acronymOffsets(t, all, keep) {
+    const set = new Set();
+    if (!keep || !/\p{Ll}/u.test(t)) return set;
+    for (let i = 0; i < all.length;) {
+      if (!allCaps(all[i][0])) { i++; continue; }
+      let j = i, long = 0;
+      while (j < all.length && allCaps(all[j][0])) { if (all[j][0].length > 1) long++; j++; }
+      if (long < 3) for (let k = i; k < j; k++) if (isAcronym(all[k][0])) set.add(all[k].index);
+      i = j;
+    }
+    return set;
+  }
   function convert(text, mode, keepAcronyms) {
     const t = String(text || '');
     if (t.length > 5000000) L.fail('The text is too long (over 5,000,000 characters).');
@@ -16,20 +35,23 @@
       case 'upper': return t.toUpperCase();
       case 'lower': return t.toLowerCase();
       case 'title': {
-        const re = /[\p{L}\p{N}][\p{L}\p{N}'’]*/gu;
-        const all = [...t.matchAll(re)];
-        const lastIdx = all.length ? all[all.length - 1].index : -1;
-        let i = 0;
-        return t.replace(re, (orig, off) => {
-          const w = orig.toLowerCase();
-          if (keepAcronyms && isAcronym(orig)) { i++; return orig; }
-          const edge = i++ === 0 || off === lastIdx || /[.:!?]\s*$/.test(t.slice(0, off));
-          return !edge && SMALL.has(w) ? w : cap(w);
+        const all = [...t.matchAll(WORD())];
+        const keep = acronymOffsets(t, all, keepAcronyms);
+        let out = '', prev = 0;
+        all.forEach((m, i) => {
+          const orig = m[0], off = m.index, gap = t.slice(prev, off), w = orig.toLowerCase();
+          // only the gap since the previous word is checked, so long texts stay fast
+          const edge = i === 0 || i === all.length - 1 || /[.:!?]\s*$/.test(gap);
+          out += gap + (keep.has(off) ? orig : !edge && SMALL.has(w) ? w : cap(w));
+          prev = off + orig.length;
         });
+        return out + t.slice(prev);
       }
       case 'sentence': {
-        const out = t.replace(/[\p{L}\p{N}][\p{L}\p{N}'’]*/gu, w => (keepAcronyms && isAcronym(w) ? w : w.toLowerCase()));
-        return out.replace(/(^\s*|[.!?]\s+|\n\s*)(\p{L})/gu, (m, p, c) => p + c.toUpperCase()).replace(/\bi\b/g, 'I');
+        const keep = acronymOffsets(t, [...t.matchAll(WORD())], keepAcronyms);
+        const out = t.replace(WORD(), (w, off) => (keep.has(off) ? w : w.toLowerCase()));
+        return out.replace(/(^\s*|[.!?]\s+|\n\s*)(\p{L})/gu, (m, p, c) => p + c.toUpperCase())
+          .replace(/(?<![\p{L}\p{N}_])i(?![\p{L}\p{N}_]|\.\p{L})/gu, 'I');
       }
       case 'camel': return words(t).map((w, i) => i ? cap(w) : w.toLowerCase()).join('');
       case 'pascal': return words(t).map(cap).join('');

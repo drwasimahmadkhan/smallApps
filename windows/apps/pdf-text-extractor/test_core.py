@@ -68,3 +68,35 @@ def test_out_is_a_file(tmp_path):
     (tmp_path / "f").write_text("x")
     with pytest.raises(InputError, match="is a file"):
         app.compute({"files": str(a), "markers": True, "out": str(tmp_path / "f")})
+
+
+def test_unreadable_page_and_odd_characters(tmp_path, monkeypatch):
+    """Page 2's text cannot be read: it is counted as unreadable, not as a scan; a lone surrogate from a broken
+    font map (page 1) is saved as '?' instead of crashing the save."""
+    from pypdf import PageObject
+
+    src = make_pdf(tmp_path / "d.pdf", ["One", "Two", ""])
+    real = PageObject.extract_text
+
+    def fake(self, *a, **kw):
+        text = real(self, *a, **kw)
+        if text.strip() == "Two":
+            raise KeyError("/Font")
+        return "A\ud800B" if text.strip() == "One" else text
+
+    monkeypatch.setattr(PageObject, "extract_text", fake)
+    r = app.compute({"files": str(src), "markers": True, "out": ""})
+    body = (tmp_path / "d.txt").read_text(encoding="utf-8")
+    assert body == "--- Page 1 ---\nA?B\n\n--- Page 2 ---\n\n\n--- Page 3 ---\n"
+    assert r.rows[0][2:] == [3, 1]  # 3 pages, only page 3 is blank (a likely scan)
+    assert "1 page(s) had no text" in r.note and "text of 1 page(s) could not be read" in r.note
+    assert not list(tmp_path.glob("*.part"))
+
+
+def test_save_folder_that_cannot_be_made(tmp_path):
+    a = make_pdf(tmp_path / "a.pdf", ["x"])
+    (tmp_path / "f").write_text("x")
+    with pytest.raises(InputError, match="Cannot"):
+        app.compute({"files": str(a), "markers": True, "out": str(tmp_path / "f" / "sub")})
+    with pytest.raises(InputError, match="full path"):
+        app.compute({"files": str(a), "markers": True, "out": "relative-folder"})

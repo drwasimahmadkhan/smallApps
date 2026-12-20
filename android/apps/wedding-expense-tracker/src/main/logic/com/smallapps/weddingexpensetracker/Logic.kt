@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Cost(val name: String, val total: Double, val paid: Double)
@@ -25,7 +26,7 @@ fun buildSpec() = AppSpec(
     val wedding = v["date"]?.takeIf { it.isNotBlank() }?.let { Dates.parse(it, "Wedding date") }
     val today = Dates.parse(v["today"], "Today")
     val costs = v["costs"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2..3)
         if (p.size !in 2..3) fail("Line ${i + 1}: write item, total cost, paid so far.")
         val total = Num.parse(p[1], "Cost on line ${i + 1}", min = 0.0, max = 1e11)
         val paid = p.getOrNull(2)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it, "Paid on line ${i + 1}", min = 0.0, max = 1e11) } ?: 0.0

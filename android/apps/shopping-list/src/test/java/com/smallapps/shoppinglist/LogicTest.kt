@@ -54,4 +54,9 @@ class LogicTest {
         val e = assertThrows(InputError::class.java) { run(mapOf("budget" to "abc")) }
         assertTrue(e.message!!.contains("Budget"))
     }
+
+    @Test fun groupedPriceIsRead() {
+        val i = parseList("Atta 20 kg, 1, Grocery, 2,450, got")[0]
+        assertEquals(2450.0, i.price!!, 0.0); assertEquals("Grocery", i.category); assertTrue(i.got)
+    }
 }

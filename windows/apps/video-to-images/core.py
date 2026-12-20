@@ -93,6 +93,14 @@ class Cancelled(Exception):
     pass
 
 
+class WriteError(Exception):
+    """An image could not be saved (disk full, folder gone, no permission...)."""
+
+    def __init__(self, path: str, error: OSError):
+        super().__init__(str(error))
+        self.path, self.error = path, error
+
+
 # --------------------------------------------------------------------------- #
 # Video opening helpers (Windows paths with Urdu/Unicode characters etc.)
 # --------------------------------------------------------------------------- #
@@ -140,10 +148,15 @@ class _VideoSource:
         ext = os.path.splitext(self.path)[1] or ".mp4"
         fd, tmp = tempfile.mkstemp(suffix=ext, prefix="v2i_")
         os.close(fd)
-        shutil.copyfile(self.path, tmp)
         self._tmp = tmp
-        if self._try(tmp):
-            return tmp
+        try:
+            shutil.copyfile(self.path, tmp)
+            if self._try(tmp):
+                return tmp
+        except BaseException:
+            self.close()  # the caller never gets this object, so the temporary copy must go now
+            raise
+        self.close()
         raise RuntimeError("This video could not be opened. Is it a normal video file "
                            "(mp4, avi, mkv, mov, wmv, webm)?")
 
@@ -166,8 +179,32 @@ def _imwrite_unicode(path: str, img: np.ndarray, fmt: str, quality: int) -> None
         ok, buf = cv2.imencode(".png", img, [cv2.IMWRITE_PNG_COMPRESSION, 3])
     if not ok:
         raise RuntimeError("Could not encode image")
-    with open(path, "wb") as f:
-        f.write(buf.tobytes())
+    # Written through a .part file, so a full disk never leaves a half image behind.
+    tmp = path + ".part"
+    try:
+        with open(tmp, "wb") as f:
+            f.write(buf.tobytes())
+        os.replace(tmp, path)
+    except OSError as e:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise WriteError(path, e) from e
+
+
+def _make_folder(out_dir: str) -> None:
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+    except OSError as e:
+        raise WriteError(out_dir, e) from e
+
+
+def clock(seconds: float) -> str:
+    """mm:ss.ss for the table, rounded first so 59.996 s shows as 01:00.00 (not 00:60.00)."""
+    cs = int(round(max(0.0, seconds) * 100))
+    m, rest = divmod(cs, 6000)
+    return f"{m:02d}:{rest // 100:02d}.{rest % 100:02d}"
 
 
 # --------------------------------------------------------------------------- #
@@ -375,11 +412,11 @@ def extract_images(video_path: str,
         check_cancel()
 
         # ---------------- pass 2: export ----------------
-        os.makedirs(out_dir, exist_ok=True)
         wanted = {c.frame_index: n for n, c in enumerate(final, 1)}
-        if not wanted:
+        if not wanted:  # no empty folder is left behind
             progress(1.0, "No images found. Try a higher sensitivity or a smaller minimum time.")
             return result
+        _make_folder(out_dir)
 
         digits = max(3, len(str(len(final))))
         ext = "jpg" if settings.image_format.lower() in ("jpg", "jpeg") else "png"
@@ -443,7 +480,6 @@ def extract_every(video_path: str, out_dir: str, every_s: float, image_format: s
         if total and total / fps / every_s > MAX_FRAMES:
             raise ValueError(f"that would save about {int(total / fps / every_s):,} images; "
                              f"choose a longer interval (at most {MAX_FRAMES:,} images)")
-        os.makedirs(out_dir, exist_ok=True)
         ext = "jpg" if image_format.lower() in ("jpg", "jpeg") else "png"
         n, idx, next_t = 0, -1, 0.0
         while True:
@@ -459,6 +495,8 @@ def extract_every(video_path: str, out_dir: str, every_s: float, image_format: s
             n += 1
             if n > MAX_FRAMES:
                 break
+            if n == 1:
+                _make_folder(out_dir)
             while next_t <= t_s + 1e-6:
                 next_t += every_s
             m, sec = divmod(int(t_s), 60)

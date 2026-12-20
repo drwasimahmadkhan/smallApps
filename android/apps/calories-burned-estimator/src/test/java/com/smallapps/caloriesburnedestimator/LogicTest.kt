@@ -19,10 +19,18 @@ class LogicTest {
         // 9.8 * 80 * 0.75 = 588; above resting 8.8 * 80 * 0.75 = 528.
         val o = spec.compute(mapOf("act" to "Running (10 km/h)", "kg" to "80", "min" to "45"))
         assertEquals("588 kcal", o.items[0].second); assertEquals("528 kcal", o.items[3].second)
+        // 100 kcal at 9.8 x 80 / 60 = 13.07 kcal a minute takes 7.65 minutes, shown as 8.
+        assertEquals("8 min", o.items[4].second)
+        // Compendium 2011 values: fast stair climbing 8.8 MET, general dancing 7.8: 7.8 x 50 kg x 1 h = 390 kcal.
+        assertEquals("390 kcal", spec.compute(mapOf("act" to "Dancing, general (folk, disco)", "kg" to "50", "min" to "60")).items[0].second)
+        assertEquals(8.8, ACTIVITIES["Climbing stairs, fast"]!!, 0.0)
     }
     @Test fun bad() {
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("min" to "0")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("kg" to "5")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("act" to "Flying")) }
+        assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("min" to "601")) } // over 10 hours
+        val e = assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("kg" to "seventy")) }
+        assertTrue(e.message!!.contains("Weight"))
     }
 }

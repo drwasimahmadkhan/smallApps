@@ -17,11 +17,13 @@
     if (t === '') return null;
     return s;
   }
+  /** Set an own property, so a header such as "__proto__" or "constructor" is kept as a plain key and never reaches Object.prototype. */
+  function put(o, k, val) { Object.defineProperty(o, k, { value: val, enumerable: true, writable: true, configurable: true }); }
   function setPath(obj, path, val) {
     const keys = path.split('.');
     let o = obj;
-    keys.slice(0, -1).forEach(k => { if (typeof o[k] !== 'object' || o[k] === null) o[k] = {}; o = o[k]; });
-    o[keys[keys.length - 1]] = val;
+    keys.slice(0, -1).forEach(k => { if (!L.hasOwn(o, k) || typeof o[k] !== 'object' || o[k] === null) put(o, k, {}); o = o[k]; });
+    put(o, keys[keys.length - 1], val);
   }
   function delimOf(text, o) { return o.delimiter && o.delimiter !== 'auto' ? (o.delimiter === 'tab' ? '\t' : o.delimiter) : detect(text); }
   /** Rows with more cells than the header (those cells are dropped). */
@@ -33,14 +35,21 @@
     const o = opts || {};
     const delim = o.delimiter && o.delimiter !== 'auto' ? (o.delimiter === 'tab' ? '\t' : o.delimiter) : detect(text);
     const rows = L.parseCSV(text, delim).filter(r => r.some(c => String(c).trim() !== ''));
+    if (!String(text === undefined || text === null ? '' : text).trim()) L.fail('Paste some CSV to convert.');
     if (rows.length < 2) L.fail('Paste CSV with a header row and at least one data row.');
-    if (!String(text || '').trim()) L.fail('Paste some CSV to convert.');
     const head = rows[0].map((h, i) => String(h).trim() || `column${i + 1}`);
     const dup = head.find((h, i) => head.indexOf(h) !== i);
     if (dup) L.fail(`The column name "${dup}" appears twice.`);
+    if (o.nested) {
+      const gap = head.find(h => h.split('.').some(k => k === ''));
+      if (gap) L.fail(`The column name "${gap}" has an empty part between dots, so it cannot be nested.`);
+      // "address" and "address.city" cannot both be kept: one would overwrite the other.
+      const clash = head.find(h => head.some(g => g !== h && g.startsWith(h + '.')));
+      if (clash) L.fail(`The column "${clash}" clashes with "${head.find(g => g.startsWith(clash + '.'))}" when nesting. Rename one of them or turn nesting off.`);
+    }
     return rows.slice(1).map(r => {
       const obj = {};
-      head.forEach((h, i) => { const raw = r[i] === undefined ? '' : String(r[i]); const val = o.types ? typed(raw) : raw; if (o.nested) setPath(obj, h, val); else obj[h] = val; });
+      head.forEach((h, i) => { const raw = r[i] === undefined ? '' : String(r[i]); const val = o.types ? typed(raw) : raw; if (o.nested) setPath(obj, h, val); else put(obj, h, val); });
       return obj;
     });
   }
@@ -52,6 +61,7 @@
       { id: 'nested', label: 'Make nested objects from headers like address.city', type: 'checkbox', value: false }
     ],
     compute(v) {
+      L.choice({ auto: 1, ',': 1, ';': 1, tab: 1 }, v.delimiter === undefined || v.delimiter === '' ? 'auto' : v.delimiter, 'separator');
       const data = convert(v.csv, v);
       const extra = extraCells(v.csv, v);
       return { items: [{ label: 'Objects', value: String(data.length) }, { label: 'Fields per object', value: String(Object.keys(data[0]).length) }],

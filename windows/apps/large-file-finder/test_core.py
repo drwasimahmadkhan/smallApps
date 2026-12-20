@@ -66,3 +66,25 @@ def test_bad_inputs(tmp_path):
         app.compute({**base, "types": "mp4, ../x"})
     with pytest.raises(InputError, match="not found"):
         app.compute({**base, "folder": str(tmp_path / "nope")})
+
+
+def test_links_and_junctions_not_followed(tmp_path):
+    import stat
+    from types import SimpleNamespace
+    assert core.is_link("j", SimpleNamespace(st_mode=stat.S_IFDIR, st_reparse_tag=0xA0000003))   # a junction
+    assert not core.is_link("d", SimpleNamespace(st_mode=stat.S_IFDIR, st_reparse_tag=0))
+    root = tmp_path / "root"
+    (root / "sub").mkdir(parents=True)
+    (root / "sub" / "big.bin").write_bytes(b"x" * 3000)
+    try:
+        (root / "loop").symlink_to(root, target_is_directory=True)       # points back up: a loop
+    except (OSError, NotImplementedError):
+        pytest.skip("this system does not allow symbolic links")
+    r = app.compute({"folder": str(root), "top": "10", "min_mb": "0", "types": ""})
+    assert r.items[1] == ("Files listed", "1") and r.items[0] == ("Total of these files", "2.9 KB")
+    assert "1 link(s) or junction(s)" in r.note
+
+
+def test_future_dates_are_not_called_today():
+    assert core.age_text(10 * 86400, 0) == "in the future (clock was wrong)"
+    assert core.age_text(0, 59 * 86400) == "59 days ago" and core.age_text(0, 60 * 86400) == "2 months ago"

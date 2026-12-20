@@ -1,0 +1,244 @@
+{
+ "web/clothing-size-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 9,
+  "note": "Checked by hand against the usual retail chart (UK 10 = US 6 = DE 36 = FR 38 = IT 42): UK 12 gives US 8, EU 38, FR 40, IT 44, AU 12, JP 13, letter M. Men: collar 15.5 in = 39 cm (15.5 x 2.54 = 39.37), chest 40 = EU 50, waist 32 = EU 48; a 39 cm neck (15.35 in) rounds up to collar 15.5. Limits: one typical chart, not brand-specific (the note says so); women's sizes from a bust measurement are refused honestly because brand charts differ; no children's sizes.",
+  "fixed": [
+   "Letter sizes cover two number sizes, so the result shows a range and the table marks both rows instead of picking one",
+   "A measurement typed for women's clothes was going to be ignored; it is now refused with an explanation",
+   "2XL, Small, 15½ and lower-case letters are read",
+   "Options picked from a menu that a category lacks (Japan for men's shirts) give a clear message"
+  ],
+  "drop": false
+ },
+ "web/random-number-generator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked: drawing all 7 numbers from -3 to 3 sorted gives -3..3 exactly once with sum 0; 101 numbers from 1..100 without repeats is refused (only 100 exist); 60,000 seeded draws of 1..6 each land within 3% of 10,000. Uses rejection sampling so there is no modulo bias, and 53-bit draws for ranges above 2^32 (a 0..999,999,999,999 range reaches both halves). Range capped at +-1e12 and 10,000 numbers.",
+  "fixed": [
+   "L.randInt on a 32-bit random value cannot reach every number in a range above 4.29 billion; replaced with an unbiased 53-bit rejection draw",
+   "Seed is shown after every draw so a draw can be repeated for checking"
+  ],
+  "drop": false
+ },
+ "web/dice-roller": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 2d6 averages 7, a 7 and a total of 10+ each have 6/36 = 16.67%; d20+5 averages 15.5 and 20+ is 6/20; 3d6 = 18 is 1/216; 4d6kh3 averages 15869/1296 = 12.24 and an 18 needs three or four sixes = 21/1296 = 1.62%; d20-2d4kh1 averages 10.5 - 50/16 = 7.38. Limits: at most 100 dice and 1000 sides; keep-highest odds are worked out only up to 300,000 combinations (7d6kh3), beyond that the roll still works and the odds say so.",
+  "fixed": [
+   "Subtracted dice (50d1000-50d1000) were convolved as whole blocks and gave up; plain dice now go straight onto the running total so the odds always come out",
+   "Average showed floating-point noise (5.7 x 10^-10) for symmetric rolls; rounded to 6 places",
+   "Each die uses rejection sampling, so a d7 or d100 has no modulo bias"
+  ],
+  "drop": false
+ },
+ "web/coin-flipper": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked: 8 heads in 10 flips is 2 x (1+10+45)/1024 = 10.94% for a fair coin (fairness check), streak of [H,T,T,T,H,H] is 3 tails; 100,000 seeded flips land within 1% of half. History is kept in memory for the open page (up to 10,000 flips) and cleared when the page closes or the box is unticked; the framework has no way to write it to storage from the logic, so the label says so rather than promising a saved history.",
+  "fixed": [
+   "Unticking 'keep a history' now clears it instead of quietly carrying old flips",
+   "Custom side names (for a cricket toss) are checked for being two different names"
+  ],
+  "drop": false
+ },
+ "web/leap-year-checker": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 1900 and 2100 are not leap (divisible by 100 not 400), 2000 and 2400 are; 2000-2050 has 13 leap years, 1901-2000 has 25, 2001-2100 has 24; 29 Feb 2000 was a Tuesday and 29 Feb 2024 a Thursday; the leap year after 2096 is 2104. Years 1 to 9999, Gregorian rules throughout with a Julian-calendar note for years before 1583.",
+  "fixed": [
+   "Year 1 to 3 had no previous leap year and would loop below zero; now says 'none before year 4'",
+   "The default year is today's year, worked out fresh each visit"
+  ],
+  "drop": false
+ },
+ "web/aspect-ratio-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 1920 x 1080 = 16:9 (gcd 120), new width 1280 gives 720; 1366 x 768 = 683:384, 0.05% wider than 16:9; fitting 4000 x 3000 into 1920 x 1080 gives 1440 x 1080 with 480 px of side bars, filling gives 1920 x 1440 cutting 360 from the height; 1000 x 750 to width 854 is 640.5, shown as 640 (even, for video) or 641 (whole). Decimal sizes (8.5 x 11 in) give a decimal ratio rather than a fake fraction.",
+  "fixed": [
+   "Giving both a new width and height used to be ambiguous; it now fits inside the box and also shows the fill-and-crop option",
+   "Rounded results show the exact value when rounding changed it"
+  ],
+  "drop": false
+ },
+ "web/screen-size-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 32 in 4:3 is 25.6 x 19.2 in (a 3-4-5 triangle); 55 in 16:9 is 55 x 16/sqrt(337) = 47.94 by 26.96 in; 55 in has (55/43)^2 - 1 = 63.6% more area than 43 in; 32 in 4:3 has 12/25 / (144/337) - 1 = 12.3% more area than 32 in 16:9; 81.28 cm = 32 in. Ratio accepts 16:9, 16/9, 16x9, 2.35:1 or 2.35. Note reminds that the bezel adds to the body size.",
+  "fixed": [
+   "Ratios outside 1:10 to 10:1 and three-part ratios are refused instead of producing odd sizes"
+  ],
+  "drop": false
+ },
+ "web/ppi-calculator": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 1920 x 1080 at 24 in = sqrt(4,852,800)/24 = 91.79 PPI, dot pitch 25.4/91.79 = 0.2767 mm; 1080p at 5.5 in = 401 PPI and 2532 x 1170 at 6.1 in = 457 PPI (makers quote 401 and 460 because their diagonal is rounded, which the note explains); pixels blend at 1/(91.79 x tan 1 arc-minute) = 37.45 in = 95 cm. 81.28 cm = 32 in for a 4K TV gives 137.68 PPI.",
+  "fixed": [
+   "Diagonals under half an inch (usually a unit mistake) are refused",
+   "Viewing distance is optional and only adds the pixels-per-degree line when given"
+  ],
+  "drop": false
+ },
+ "web/mileage-log-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: full tanks at 10,000 / 10,360 km and a part fill of 15 L before the full fill of 25 L at 10,900 give stretches of 360/30 = 12.00 and 540/40 = 13.50 km/L, overall 900/70 = 12.86 km/L = 7.78 L/100 km; cost per km (8,700 + 4,500 + 7,250)/900 = Rs 22.72; spend per 30 days 20,450/27 x 30 = Rs 22,722.22. 300 mi on 12 US gal = 25 mpg = 235.215/25 = 9.41 L/100 km. Rows may be typed out of order (sorted by odometer); a higher odometer with an earlier date is refused.",
+  "fixed": [
+   "A part fill used to be divided into its own short distance (wildly wrong); part fills are now added to the next full tank (the standard full-to-full method)",
+   "Fuel at the first full tank is excluded (it is the starting point)",
+   "Cost per km is shown only when every counted fill has an amount, instead of silently treating blanks as free"
+  ],
+  "drop": false
+ },
+ "web/household-gas-usage-estimator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 0.3 m³/h x 3 h + 1 x 1 + 0.25 x 4, over 30 days = 87 m³ = 0.87 hm³ x 3.5 = 3.045 MMBtu at the 0.5-1 hm³ slab rate 600 = Rs 1,827; + Rs 40 fixed + 18% tax 336.06 = Rs 2,203.06. Stepped instead: 0.25 x 3.5 x 200 + 0.25 x 3.5 x 300 + 0.37 x 3.5 x 600 = 175 + 262.5 + 777 = Rs 1,214.50. Meter 12,210 to 12,345 = 135 m³ = 1.35 hm³ x Rs 1,200 per hm³ = Rs 1,620. Limits: tariff slabs, heat value and tax are clearly labelled example inputs, not current OGRA rates; whether a bill charges the whole volume at one slab's rate or steps through slabs is a choice the user sets; LPG cylinders are not covered.",
+  "fixed": [
+   "Slab rates could be per MMBtu or per hm³ on different bills; both are supported and the heat value is used only for MMBtu",
+   "Usage above the last slab is refused unless an 'above' line is given, instead of quietly using the top rate",
+   "One meter reading alone is refused instead of being ignored",
+   "Lakh grouping for large bills"
+  ],
+  "drop": false
+ },
+ "web/event-planner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with today 17 Dec 2026: 10 Jan 2027 (a Sunday) is 14 + 10 = 24 days away; RSVPs 5 coming, 4 maybe, 3 no reply give food for 9 to 12; paid amounts replace estimates so the plan is 28,000 + 5,500 + 8,000 + 4,000 = 45,500, leaving 4,500 of 50,000, Rs 5,056 per expected guest; 'Send invitations' due 15 Dec shows overdue by 2 days and a task due after the event is flagged. Limits: one budget currency (Rs); no reminders (a web page cannot alert) - the plan text can be copied or printed.",
+  "fixed": [
+   "A task dated after the event day is flagged instead of shown as simply upcoming",
+   "Blank budget hides the left/over line rather than showing a budget of zero",
+   "Tasks without dates sort last instead of breaking the order"
+  ],
+  "drop": false
+ },
+ "web/birthday-reminder-list": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand with today Thursday 17 Dec 2026: Bilal (1985-12-17) is today and turns 41; Ali (1990-12-25) is Friday in 8 days, turns 36, remind 18 Dec; Sara (2000-02-29) is on Sunday 28 Feb 2027 (14 + 31 + 28 = 73 days) turning 27, or Monday 1 Mar (74 days) with the other setting, and on 29 Feb in 2028; a 1 Jan birthday seen from 31 Dec is 1 day away. Birthdays without a year (03-08) work and show no age. Limits: the page cannot send notifications, so 'remind on' is a date to note and the 'start planning now' line lists who is inside the reminder window.",
+  "fixed": [
+   "29 Feb birthdays had no date in common years; now 28 Feb or 1 Mar by choice",
+   "A birth date after today is refused (usually a typo in the year)",
+   "Birthday today is counted as 0 days, not next year"
+  ],
+  "drop": false
+ },
+ "web/gift-ideas-tracker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: ideas 4,500 + 6,000 + 1,500 + 2,000 = Rs 14,000 still to buy, a bought shawl Rs 3,000, so 17,000 of a 20,000 budget leaves 3,000 (and a 15,000 budget is 2,000 over); 'book' for Ali is flagged because 'Book' was given before (case ignored); 'sara' and 'Sara' count as one person. Given gifts are history and are not counted against the budget.",
+  "fixed": [
+   "Names and ideas are compared ignoring capitals and extra spaces, so repeats are caught",
+   "Ideas without a price are counted and flagged instead of silently adding nothing",
+   "A one-person filter that matches nobody now says so instead of showing an empty list"
+  ],
+  "drop": false
+ },
+ "web/maintenance-log": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with today 17 Dec 2026: oil change on 1 Aug at 40,000 km, every 4 months or 5,000 km, is due 1 Dec or 45,000 km - with the car at 46,500 it is 16 days late and 1,500 km over; AC serviced 10 Apr every 6 months was due 10 Oct = 68 days late; generator 20 Nov + 3 months = 20 Feb, 65 days; tyres at 20,000 + 40,000 km leave 13,500 km. Spending 78,000 in all, 30,000 in the last 12 months (the Nov 2025 tyres drop out). Only the latest record of each item + job sets the next due date.",
+  "fixed": [
+   "A km-based repeat whose latest record has no odometer is refused with the row named, instead of producing a blank due",
+   "Today's odometer lower than a logged reading is refused",
+   "Due soon by km uses 10% of the interval (at least 500 km) so a 40,000 km tyre interval warns early enough"
+  ],
+  "drop": false
+ },
+ "web/pet-care-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with today 17 Dec 2026: 100 g x 2 meals = 200 g a day, a 3 kg bag lasts 15 days, opened 10 Dec it runs out 25 Dec (8 days), Rs 4,500/15 = Rs 300 a day = Rs 9,000 per 30 days; two pets at 80 g x 3 meals = 480 g, 10 kg lasts 20 whole days. Deworming 1 Sep + 3 months = 1 Dec is 16 days overdue, rabies 20 Dec 2025 + 12 months is in 3 days, FVRCP 10 Jun 2027 is 175 days away; care spending 9,300. Limits: one food bag for the pets listed, repeat intervals in whole months (weekly puppy boosters are logged as they happen, as the note says).",
+  "fixed": [
+   "Bag days are whole days (rounded down) so the run-out date is never late",
+   "An empty-bag date in the past says the bag should already be empty instead of a negative countdown",
+   "A newer record of the same pet + care + details replaces the older one when working out the next due date"
+  ],
+  "drop": false
+ },
+ "web/password-generator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit by hand: pool sizes 26 + 26 + 10 + 24 = 86, or 25 + 24 + 8 + 24 = 81 without look-alikes (0 O 1 l I removed); 16 characters from 81 = 16 x log2(81) = 101.4 bits; guess time at 1e10 a second is 2^39/1e10 = 55 s for 40 bits and 2^49/1e10 = 15.6 hours for 50 bits; 2^31 mod 3 = 2 for the redraw test. 400 seeded 100-digit passwords give every digit within 5% of 4,000. Every chosen set appears at least once; excluded characters never appear. The bits figure is an upper bound (forcing one of each set removes a little), as the code comment says.",
+  "fixed": [
+   "Index picking used floor(rand x n), leaving a tiny modulo bias toward the first characters; now rejection-sampled and the final shuffle uses the same unbiased picker",
+   "Added a fairness test and a test that the top of the random range is redrawn"
+  ],
+  "drop": false
+ },
+ "web/percentage-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit by hand: 15% of 2,400 = 360 (2,040 left); 2,400 + 18% GST = 2,832 (432 added) and 2,832 including 18% was 2,400; 900 after a 10% cut was 900/0.9 = 1,000; 80 to 100 is +25%, 100 to 80 is -20%, -50 to -25 is +50% (change divides by the size of the start); 50 to 50 is 0% with 'No change'; 45 of -180 is -25%.",
+  "fixed": [
+   "Choosing calculation 'toString' or 'constructor' crashed with a TypeError (plain object lookup); now refused with L.choice",
+   "Reversing a negative percentage was labelled '+-10%'; now '−10%'",
+   "A change of zero was labelled 'Increase 0'; now 'No change'",
+   "Inputs capped at 10^15 so every difference stays finite (1e300 used to slip through to a dash)"
+  ],
+  "drop": false
+ },
+ "web/power-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit by hand: 1 AC ton = 12,000 BTU/h exactly = 12,000 x 1055.05585262 J / 3600 s = 3,516.8528 W, so 1.5 ton = 18,000 BTU/h = 5.2752793 kW; 1 hp = 745.69987 W, 1 PS = 735.49875 W, 100 kW = 134.10221 hp; a pump motor's 1 HP plate (746 W) = 0.746 kW; 1 kW = 3600/4.184 = 860.42 kcal/h.",
+  "fixed": [
+   "BTU per hour used a rounded 0.29307107 W and the ton its own separate constant, so 1 ton was not exactly 12,000 BTU/h; both now come from the IT BTU (1055.05585262 J)",
+   "Added electric horsepower (746 W), used on Pakistani pump and motor plates, and kilocalories per hour",
+   "The AC-ton note now shows only when tons or BTU/h are involved",
+   "Unknown 'from' unit names like toString are refused with a clear message"
+  ],
+  "drop": false
+ },
+ "web/pregnancy-due-date-calculator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit by hand: LMP 1 Jan 2026 + 280 days = Thursday 8 Oct 2026; on 12 Mar that is 70 days = 10 weeks 0 days with 210 days to go and a 37-42 week window of 17 Sep to 22 Oct; a 32-day cycle moves the LMP 4 days later; conception 15 Jan and a day-5 IVF transfer on 20 Jan both give LMP 1 Jan (transfer - 19 days; day 3 = - 17). 12w6d is first trimester, 13w0d second, 27w0d third (NHS convention); 12 Oct is 4 days past due.",
+  "fixed": [
+   "'Today' and the start date were plain strings worked out when the script loaded, so the page saved them and showed yesterday's 'today' (and wrong weeks) on the next visit; both are now function defaults, which the runtime keeps fresh until the user edits them",
+   "Added tests for trimester edges, past-due wording and the fresh defaults"
+  ],
+  "drop": false
+ }
+}

@@ -22,7 +22,8 @@ fun parsePeople(text: String?): List<Person> {
         val full = Regex("""^\d{4}-\d{2}-\d{2}$""").matches(d)
         val born = if (full) Dates.parse(d, "the date on line ${i + 1}") else null
         val md = born?.let { MonthDay.from(it) } ?: try { MonthDay.parse("--$d") } catch (e: java.time.DateTimeException) { fail("Line ${i + 1}: write the date as YYYY-MM-DD or MM-DD.") }
-        Person(line.substring(0, k).trim(), md, born?.year, born)
+        val name = line.substring(0, k).trim()
+        Person(name, md, born?.year, born)
     }
     if (out.isEmpty()) fail("Add at least one birthday.")
     return out
@@ -46,6 +47,8 @@ fun buildSpec() = AppSpec(
 ) { v ->
     val today = Dates.parse(v["today"], "today"); val ahead = Num.parseInt(v["ahead"], "Days before", min = 0, max = 60)
     val people = parsePeople(v["list"])
+    if (people.size > 500) fail("Keep 500 birthdays or fewer.")
+    // A full birth date must not be in the future (this also catches a date later this year).
     people.firstOrNull { it.born != null && it.born.isAfter(today) }?.let { fail("${it.name}'s birth date ${it.born} is after today.") }
     val list = people.map { it to next(it, today) }.sortedBy { it.second }
     val rows = list.map { (p, d) ->
@@ -58,5 +61,6 @@ fun buildSpec() = AppSpec(
             "Within $ahead days" to near.filter { it.second != today }.joinToString(", ") { it.first.name }.ifEmpty { "None" },
             "Next" to (list.firstOrNull { it.second != today }?.let { "${it.first.name}, ${rows[list.indexOf(it)][2].lowercase()}" } ?: "—")),
         columns = listOf("Name", "Next birthday", "When", "Turns"), rows = rows,
+        note = "This app cannot send notifications: open it to see who is coming up, or add the dates to your phone's calendar with a yearly reminder. Birthdays on 29 February are shown on 28 February in other years.",
     )
 }

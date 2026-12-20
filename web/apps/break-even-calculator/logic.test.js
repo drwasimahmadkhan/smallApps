@@ -29,3 +29,13 @@ test('rejects no margin, negative and bad input', () => {
   assert.throws(() => spec.compute({ ...form, expected: 'many' }), /valid number/);
   assert.throws(() => spec.compute({ ...form, price: '0' }), /greater than 0/);
 });
+
+test('re-audit: lakh commas, hex and stray commas, margin of safety by hand', () => {
+  // 3,50,000 is 350,000 written the South Asian way
+  assert.equal(spec.compute({ ...form, fixed: '3,50,000' }).items[0].value, '700');
+  assert.throws(() => spec.compute({ ...form, price: '0x4B0' }), /valid number for Price/);
+  assert.throws(() => spec.compute({ ...form, variable: '7,0' }), /valid number for Cost per unit/);
+  // expected 800, break-even 700: safety margin 100 units = 100 / 800 = 12.5%
+  assert.equal(spec.compute(form).items[5].value, '100 units (12.5% of expected sales)');
+  assert.equal(spec.compute({ ...form, expected: '650' }).items[5].value, 'none: 50 more units needed to break even');
+});

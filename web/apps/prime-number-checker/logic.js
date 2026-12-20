@@ -84,7 +84,7 @@
       const a = L.num(v.from || '0', 'From', { integer: true, min: 0, max: Number.MAX_SAFE_INTEGER }), b = L.num(v.to || '0', 'To', { integer: true, min: 0, max: Number.MAX_SAFE_INTEGER });
       if (b < a) L.fail('"to" must be at least "from".');
       const p = isPrime(n), list = primesIn(a, b);
-      const items = [{ label: L.fmt(n, 0), value: p ? 'is prime' : 'is not prime' }];
+      const items = [{ label: L.fmt(n, 0), value: p ? 'is prime' : n < 2 ? 'is not prime (primes are whole numbers above 1)' : 'is not prime' }];
       if (!p && n > 1) {
         const fz = factorize(BigInt(n));
         const f = Number([...fz.factors.keys()][0]);
@@ -93,7 +93,8 @@
       if (n >= 3) { let q = n - 1; while (q >= 2 && !isPrime(q)) q--; if (q >= 2) items.push({ label: 'Previous prime', value: L.fmt(q, 0) }); }
       if (n < Number.MAX_SAFE_INTEGER - 1000) { let q = n + 1; while (!isPrime(q)) q++; items.push({ label: 'Next prime', value: L.fmt(q, 0) }); }
       items.push({ label: `Primes from ${L.fmt(a, 0)} to ${L.fmt(b, 0)}`, value: L.fmt(list.length, 0) });
-      return { items, text: list.slice(0, 20000).join(', ') + (list.length > 20000 ? ' …' : ''), filename: 'primes.txt' };
+      // The whole list (at most 78,498 primes in a 1,000,000-wide range) so the download is complete.
+      return { items, text: list.length ? list.join(', ') : `No primes from ${L.fmt(a, 0)} to ${L.fmt(b, 0)}.`, filename: 'primes.txt' };
     }
   };
   return { meta, spec, isPrime, primesIn, smallestFactor, factorize, factorText };

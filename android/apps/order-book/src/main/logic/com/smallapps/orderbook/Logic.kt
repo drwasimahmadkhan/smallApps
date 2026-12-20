@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -19,7 +20,7 @@ data class Order(val customer: String, val item: String, val amount: Double, val
 /** Lines like "Sana, Birthday cake 2 kg, 6500, 2000, 2026-12-18" then optional words: delivered, paid, cancelled. */
 fun parseOrders(text: String?): List<Order> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line)
         if (p.size < 5 || p[0].isEmpty()) fail("Line ${i + 1}: write customer, item, amount, advance, delivery date, like \"Sana, Cake 2 kg, 6500, 2000, 2026-12-18\".")
         val words = p.drop(5).filter { it.isNotEmpty() }.map { it.lowercase() }
         words.firstOrNull { it !in setOf("delivered", "paid", "cancelled") }?.let { fail("Line ${i + 1}: \"$it\" is not understood. After the date use only delivered, paid or cancelled.") }

@@ -3,6 +3,7 @@ package com.smallapps.bmiandbodytracker
 import com.smallapps.common.InputError
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LogicTest {
@@ -42,18 +43,24 @@ class LogicTest {
         assertEquals(6, o.items.size)
     }
 
-    @Test fun healthyWeightJustOverCutoff() {
-        // 170 cm (2.89 m2), 66.2 kg is BMI 22.9 and Healthy on the Asian scale; copy says in range, not "Lose 0.0 kg".
-        val o = run(mapOf("height" to "170", "log" to "2026-12-01, 66.2", "goal" to ""))
-        assertEquals("22.9, Healthy (Asian scale)", o.items[0].second)
-        assertEquals("You are in it", o.items[4].second)
-    }
-
     @Test fun unsafeGoal() {
         // 50 / 2.8961 = 17.3, below 18.5, so no date is promised.
         // 0.1 kg in 334 days: 19.9 kg more would take about 66,000 days.
         assertEquals("60 kg (BMI 20.7); more than 3 years away at the current trend", run(mapOf("goal" to "60", "log" to "2026-01-01, 80\n2026-12-01, 79.9")).items[5].second)
         assertEquals("50 kg (BMI 17.3) is below a healthy BMI; please choose a goal of at least 53.6 kg", run(mapOf("goal" to "50")).items[5].second)
+    }
+
+    @Test fun boundaryAndPassedGoal() {
+        // 170 cm: 2.89 m2. 66.3 kg is BMI 22.94, shown as 22.9 and Healthy on the Asian scale, so nothing to lose,
+        // even though 66.3 is a little over 22.9 x 2.89 = 66.2 kg.
+        val o = run(mapOf("height" to "170", "log" to "2026-12-01, 66.3", "goal" to ""))
+        assertEquals("22.9, Healthy (Asian scale)", o.items[0].second); assertEquals("You are in it", o.items[4].second)
+        // From 84 down to 79.4 the goal of 80 has been passed: 80 / 2.8961 = BMI 27.6.
+        assertEquals("80 kg (BMI 27.6) reached (now 79.4 kg)", run(mapOf("goal" to "80")).items[5].second)
+        // A weight written with a grouping comma is one number (refused as too heavy), not split into two fields.
+        val e = assertThrows(InputError::class.java) { parseLog("2026-09-01, 1,200") }
+        assertEquals("Weight on line 1 must be at most 350.", e.message)
+        assertTrue(run().note.contains("Western Pacific Region"))
     }
 
     @Test fun badInput() {

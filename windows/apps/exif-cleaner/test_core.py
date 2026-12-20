@@ -86,3 +86,75 @@ def test_bad_mode_and_not_a_jpg(tmp_path):
         core.clean_jpeg(b"PNG....", core.MODES[0])
     with pytest.raises(InputError, match="Choose some images"):
         app.compute({**args(tmp_path, core.MODES[0]), "folder": ""})
+
+
+def test_tiff_location_only_also_drops_xmp_and_iptc(tmp_path):
+    from PIL import Image, TiffImagePlugin
+
+    info = TiffImagePlugin.ImageFileDirectory_v2()
+    info[core.XMP_TAG] = b"<x:xmpmeta><exif:GPSLatitude>31,30N</exif:GPSLatitude></x:xmpmeta>"
+    info[core.IPTC_TAG] = b"\x1c\x02\x5a\x00\x06Lahore"   # IPTC city = Lahore
+    info[0x0110] = "TestCam"
+    Image.new("RGB", (20, 10)).save(tmp_path / "t.tif", tiffinfo=info)
+    (tmp_path / "o").mkdir()
+    dest, removed = core.clean_file(tmp_path / "t.tif", tmp_path / "o", core.MODES[1])
+    data = dest.read_bytes()
+    assert b"GPSLatitude" not in data and b"Lahore" not in data   # before: both kept in 'location only'
+    assert removed == ["XMP", "IPTC"] and Image.open(dest).getexif().get(0x0110) == "TestCam"
+
+
+def test_jpg_extra_pictures_after_the_photo_are_dropped(tmp_path):
+    from PIL import Image
+
+    main = make_test_image(tmp_path / "main.jpg", (32, 24), gps=True).read_bytes()
+    extra = make_test_image(tmp_path / "depth.jpg", (8, 8), gps=True).read_bytes()  # like a phone's depth map
+    (tmp_path / "phone.jpg").write_bytes(main + extra)
+    for mode in core.MODES:
+        new, removed = core.clean_jpeg(main + extra, mode)
+        assert new.count(b"\xff\xd8") == 1 and new.endswith(b"\xff\xd9")   # one picture: the GPS-tagged extra is gone
+        assert "extra pictures inside the file" in removed
+    new, _ = core.clean_jpeg(main + extra, core.MODES[0])
+    assert Image.open(__import__("io").BytesIO(new)).tobytes() == Image.open(tmp_path / "main.jpg").tobytes()
+    assert core.image_end(b"\xff\xda\x00\x02\x12\xff\x00\x34\xff\xd0\x56\xff\xd9junk") == 13  # stuffed 00 and RST skipped
+
+
+def test_png_text_notes_reported_and_recursive_skips_output(tmp_path):
+    from PIL import Image, PngImagePlugin
+
+    pi = PngImagePlugin.PngInfo()
+    pi.add_text("Comment", "Ali's home, 31.5 N 74.3 E")
+    (tmp_path / "sub").mkdir()
+    Image.new("RGB", (10, 10)).save(tmp_path / "sub" / "n.png", pnginfo=pi)
+    v = {"files": "", "folder": str(tmp_path), "recursive": True, "mode": core.MODES[0], "out": ""}
+    r = app.compute(v)
+    assert r.rows[0][2] == "text notes" and b"Ali" not in (tmp_path / "sub" / "cleaned" / "n.png").read_bytes()
+    r = app.compute(v)  # 'cleaned' from the first run is not cleaned again
+    assert r.items[0] == ("Photos cleaned", "1 of 1") and "not searched" in r.note
+
+
+def test_never_writes_over_files_and_a_locked_photo_does_not_stop_the_batch(tmp_path, monkeypatch):
+    from PIL import Image
+
+    make_test_image(tmp_path / "a.jpg", gps=True)
+    make_test_image(tmp_path / "b.jpg", gps=True)
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "a.jpg").write_bytes(b"earlier result")              # kept: the new one becomes "a (2).jpg"
+    (out / "a (2).jpg.part").write_bytes(b"user file")           # a user's own file is never replaced either
+    real = Path.read_bytes
+
+    def locked(self):
+        if self.name == "b.jpg" and self.parent == tmp_path:
+            raise PermissionError(13, "The process cannot access the file")
+        return real(self)
+
+    monkeypatch.setattr(Path, "read_bytes", locked)
+    r = app.compute(args(tmp_path, core.MODES[1]))
+    assert r.items[0] == ("Photos cleaned", "1 of 2") and dict(r.items)["Had a location"] == "1"
+    assert r.rows[0][1:] == ["a (2).jpg", "location"]
+    assert r.rows[1][1].startswith("Skipped: could not be read")
+    monkeypatch.undo()
+    assert (out / "a.jpg").read_bytes() == b"earlier result" and (out / "a (2).jpg.part").read_bytes() == b"user file"
+    ex = Image.open(out / "a (2).jpg").getexif()
+    assert 0x8825 not in ex and ex.get(0x0110) == "TestCam"     # location gone, camera model kept
+    assert sorted(p.name for p in out.iterdir()) == ["a (2).jpg", "a (2).jpg.part", "a.jpg"]

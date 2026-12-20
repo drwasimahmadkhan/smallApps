@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -34,7 +35,7 @@ data class Job(val name: String, val last: LocalDate, val every: Every, val cost
 /** Lines like "AC service, 2026-04-10, 6 months, 3500": job, last done, how often, cost in rupees (optional). */
 fun parseJobs(text: String?, today: LocalDate): List<Job> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3..4)
         if (p.size !in 3..4 || p[0].isEmpty()) fail("Line ${i + 1}: write job, date last done, how often, cost, like \"AC service, 2026-04-10, 6 months, 3500\".")
         val last = Dates.parse(p[1], "the date on line ${i + 1}")
         if (last.isAfter(today)) fail("Line ${i + 1}: the last done date is after today.")

@@ -23,4 +23,17 @@ class LogicTest {
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("rate" to "60")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("monthly" to "-100")) }
     }
+
+    @Test fun handWorkedYear() {
+        // 5,000 a month at 8% (2% a quarter) for 12 months: 5,000 x (1.02^(1/3) + 1.02^(2/3) + ... + 1.02^4)
+        // = 5,000 x 12.529326 = 62,646.63; deposited 60,000; interest 2,646.63 = 4.2% of the maturity value.
+        val o = spec.compute(mapOf("monthly" to "5,000", "rate" to "8", "months" to "12"))
+        assertEquals("62,646.63", o.items[0].second); assertEquals("60,000.00", o.items[1].second); assertEquals("2,646.63", o.items[2].second); assertEquals("4.2%", o.items[3].second)
+        assertEquals(listOf(listOf("12", "60,000.00", "62,646.63")), o.rows)
+    }
+    @Test fun friendlyMessages() {
+        assertEquals("Enter a valid number for Monthly deposit.", assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("monthly" to "ten thousand")) }.message)
+        assertEquals("Months must be a whole number.", assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("months" to "12.5")) }.message)
+        assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("monthly" to "1e300")) }
+    }
 }

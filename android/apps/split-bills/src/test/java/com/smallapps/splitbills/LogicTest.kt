@@ -21,4 +21,17 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseExpenses("A paid 0", listOf("A", "B")) }
         val s = buildSpec(); assertThrows(InputError::class.java) { s.compute(s.defaults() + ("people" to "Ali")) }
     }
+
+    @Test fun rupeesAndSettled() {
+        // Hira paid 2,400 for 4 (600 each), Omar paid 600 for Hira and Omar (300 each).
+        // Hira +2,400 - 600 - 300 = +1,500; Omar +600 - 600 - 300 = -300; Zain -600; Bina -600. Total 3,000.
+        val p = listOf("Hira", "Omar", "Zain", "Bina")
+        val (net, mv) = settle(p, parseExpenses("Hira paid Rs. 2,400 for lunch\n\nomar paid 600 rupees for chai: Hira, Omar", p))
+        assertEquals(1500.0, net["Hira"]!!, 1e-9); assertEquals(-300.0, net["Omar"]!!, 1e-9)
+        assertEquals(1500.0, mv.filter { it.second == "Hira" }.sumOf { it.third }, 1e-9); assertEquals(3, mv.size)
+        // Someone who paid exactly their share shows as settled, not "gets back 0.00".
+        val s = buildSpec(); val o = s.compute(mapOf("people" to "A, B", "exp" to "A paid 100: A\nB paid 100: B"))
+        assertEquals("A: settled\nB: settled", o.text); assertEquals("0", o.items[1].second)
+        assertEquals("Line 3: \"Zed\" is not in the people list.", assertThrows(InputError::class.java) { parseExpenses("A paid 5\n\nZed paid 10", listOf("A", "B")) }.message)
+    }
 }

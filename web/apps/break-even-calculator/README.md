@@ -11,7 +11,8 @@ Units and revenue needed to cover fixed costs.
 - Break-even units and sales value
 - Units needed for a target profit
 - Contribution margin per unit
-- Profit at your expected sales
+- Profit and margin of safety at your expected sales
+- Accepts 3,50,000 or 350,000 style amounts
 
 ## Run
 

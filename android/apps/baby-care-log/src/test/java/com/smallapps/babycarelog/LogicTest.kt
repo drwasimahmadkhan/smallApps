@@ -37,11 +37,15 @@ class LogicTest {
         assertEquals("No feeds logged yet", o.items[0].second); assertEquals("None logged", o.items[3].second); assertEquals(6, o.items.size)
     }
 
-    @Test fun bothSidesClearsStaleSide() {
-        // Last breastfeed used both sides, so do not keep showing the side from the older left-only feed.
+    @Test fun sidesAndWetCheck() {
+        // Last breastfeed used both sides, so no side is suggested over an older one-side feed.
         val o = run(mapOf("log" to "06:00 breast 10 L\n09:00 breast L 10 R 10"))
         assertEquals("Either (last feed used both sides)", o.items[2].second)
         assertEquals(listOf("09:00", "Breastfeed (both sides)", "20 min"), o.rows[1])
+        // 6 wet (4 wet + 2 both) is the usual sign of enough milk; 3 dirty (1 dirty + 2 both), 7 changes.
+        val w = run(mapOf("log" to "01:00 wet\n04:00 wet\n07:00 both\n10:00 wet\n13:00 dirty\n16:00 both\n19:00 pee"))
+        assertEquals("6 wet, 3 dirty (7 changes)", w.items[4].second)
+        assertEquals("6 wet: a good sign of enough milk", w.items[5].second)
     }
 
     @Test fun badInput() {

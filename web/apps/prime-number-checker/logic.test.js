@@ -21,3 +21,14 @@ test('compute: 91 = 7 × 13, nearest primes 89 and 97', () => {
   assert.throws(() => spec.compute({ n: '7.5', from: '1', to: '10' }), /whole number/);
   assert.throws(() => spec.compute({ n: '7', from: '2000000000000', to: '2000000000010' }), /up to 1,000,000,000,000/);
 });
+test('re-audit: the listed (and downloaded) primes are complete, not cut at 20,000; empty ranges and 0/1 say why', () => {
+  const { spec } = require('./logic.js');
+  const r = spec.compute({ n: '97', from: '1', to: '1000000' });
+  assert.equal(r.items.at(-1).value, '78,498'); // π(10⁶) = 78,498
+  assert.equal(r.text.split(', ').length, 78498);
+  assert.ok(r.text.endsWith('999983')); // the largest prime below one million
+  assert.equal(spec.compute({ n: '5', from: '24', to: '28' }).text, 'No primes from 24 to 28.');
+  assert.equal(spec.compute({ n: '1', from: '1', to: '10' }).items[0].value, 'is not prime (primes are whole numbers above 1)');
+  assert.equal(spec.compute({ n: '2', from: '1', to: '10' }).items[1].value, '3'); // next prime after 2, no previous
+  assert.throws(() => spec.compute({ n: '-3', from: '1', to: '10' }), /at least 0/);
+});

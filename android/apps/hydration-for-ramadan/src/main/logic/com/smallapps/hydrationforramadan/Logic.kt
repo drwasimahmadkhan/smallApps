@@ -28,12 +28,11 @@ fun windows(iftar: Int, sehri: Int, sleep: Int, wake: Int): List<Pair<Int, Int>>
     val end = after(sehri).let { if (it == 0) fail("Iftar and sehri can't be the same time.") else it }
     val s = after(sleep); val w = after(wake)
     if (s in 1 until end && w in 1 until s) fail("You wake for sehri (${hhmm(wake)}) before you go to sleep (${hhmm(sleep)}). Check the two times.")
-    if (s == 0 && w >= end) return emptyList()
+    if (s == 0 && w >= end) return emptyList()   // asleep from iftar until after sehri
     return when {
-        s == 0 && w in 1 until end -> listOf(w to end)
-        s < w && w <= end -> listOf(0 to s, w to end).filter { it.second > it.first }   // sleep, then wake for sehri
-        s in 1 until end && w > end -> listOf(0 to s)                                   // sleeps through sehri
-        else -> listOf(0 to end)                                                        // no sleep in the night
+        s < w && w <= end -> listOf(0 to s, w to end)   // sleep, then wake for sehri
+        s in 1 until end && w > end -> listOf(0 to s)   // sleeps through sehri
+        else -> listOf(0 to end)                        // no sleep in the night
     }
 }
 
@@ -65,10 +64,16 @@ fun buildSpec() = AppSpec(
     val goal = Num.parse(v["goal"], "Water goal", positive = true, max = 8.0)
     val glass = Num.parse(v["glass"], "Glass size", min = 50.0, max = 2000.0)
     val n = ceil(goal * 1000 / glass - 1e-9).toInt()
-    val times = plan(clock(v["iftar"], "Iftar time"), clock(v["sehri"], "Sehri time"), clock(v["sleep"], "Sleep time"), clock(v["wake"], "Wake time"), n)
+    val iftar = clock(v["iftar"], "Iftar time"); val sehri = clock(v["sehri"], "Sehri time")
+    val sleep = clock(v["sleep"], "Sleep time"); val wake = clock(v["wake"], "Wake time")
+    val times = plan(iftar, sehri, sleep, wake, n)
+    val awake = awakeMinutes(iftar, sehri, sleep, wake)
+    val gap = awake.toDouble() / n
     Output(
-        items = listOf("Glasses" to "$n", "First glass" to hhmm(times.first()), "Last glass" to hhmm(times.last())),
+        items = listOf("Glasses" to "$n", "First glass" to hhmm(times.first()), "Last glass" to hhmm(times.last()),
+            "Water in total" to "${Num.fmtSmart(n * glass / 1000.0, 3)} L", "Awake time to drink" to "${awake / 60} h ${awake % 60} min",
+            "One glass about every" to "${Math.round(gap)} min"),
         columns = listOf("Glass", "Time"), rows = times.mapIndexed { i, t -> listOf("${i + 1}", hhmm(t)) },
-        note = "Sip rather than gulp, and drink less with heavy fried food. If you have kidney or heart problems, ask your doctor how much to drink.",
+        note = (if (gap < 10) "That is a glass less than every 10 minutes; a smaller goal or bigger glass is easier to manage. " else "") + "Sip rather than gulp, and drink less with heavy fried food. If you have kidney or heart problems, ask your doctor how much to drink.",
     )
 }

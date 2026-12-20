@@ -18,3 +18,21 @@ test('day-3 IVF transfer: LMP = transfer - 17 days', () => {
   assert.throws(() => spec.compute({ method: 'lmp', date: '2025-01-01', cycle: '28', today: '2026-04-01' }), /44 weeks/);
   assert.throws(() => spec.compute({ method: 'lmp', date: '2026-01-01', cycle: '60', today: '2026-04-01' }), /at most 45/);
 });
+test('re-audit: "Today" and the start date are fresh function defaults, so a saved old date never comes back', () => {
+  const today = spec.inputs.find(i => i.id === 'today'), date = spec.inputs.find(i => i.id === 'date');
+  assert.equal(typeof today.value, 'function');
+  assert.equal(today.value(), L.todayISO());
+  const r = spec.compute({ method: 'lmp', date: date.value(), cycle: '28', embryo: '5', today: today.value() });
+  assert.equal(r.items[1].value, '10 weeks 0 days (First trimester)'); // the default start date is 70 days back
+});
+test('re-audit by hand: trimester edges and past the due date (LMP 1 Jan 2026, due 8 Oct)', () => {
+  const at = t => spec.compute({ method: 'lmp', date: '2026-01-01', cycle: '28', embryo: '5', today: t });
+  assert.equal(at('2026-04-01').items[1].value, '12 weeks 6 days (First trimester)');   // 90 days
+  assert.equal(at('2026-04-02').items[1].value, '13 weeks 0 days (Second trimester)');  // 91 days
+  assert.equal(at('2026-07-09').items[1].value, '27 weeks 0 days (Third trimester)');   // 189 days
+  const late = at('2026-10-12');
+  assert.equal(late.items[2].label, 'Days past due date');
+  assert.equal(late.items[2].value, '4');
+  assert.equal(late.bars[0].value, 100);
+  assert.throws(() => at('2026-13-01'), /valid date|not a real/);
+});

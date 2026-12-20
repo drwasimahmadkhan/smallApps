@@ -1,0 +1,223 @@
+{
+ "web/fuel-economy-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 15 km/l by hand: 100/15 = 6.67 l/100km, 15 x 3.7854/1.6093 = 35.28 mpg US, 15 x 4.5461/1.6093 = 42.37 mpg UK; 370 km trip = 24.67 L x Rs 265 = Rs 6,537. Also 30 mpg US = 7.84 l/100km against the 235.215/x reference. Fuel price is an editable example, not a current rate.",
+  "fixed": [
+   "A blank trip distance or fuel price was refused although the labels say 0 skips them; blank now skips, text is still refused (tests added)"
+  ],
+  "drop": false
+ },
+ "web/cooking-measurement-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 8,
+  "edges": 9,
+  "note": "Checked 2 US cups of plain flour = 2 x 120 g = 240 g (King Arthur chart), 100 g sugar = 0.5 cup, 1 tbsp butter = 227/16 = 14.19 g, metric cup flour = 250 x 120/236.6 = 126.8 g. Limit: cup weights are averages for spooned, levelled measures; the note says packing changes them.",
+  "fixed": [
+   "Checked fractions (1 1/2, 3/4, ½) and x/0 refusal; no further bugs found"
+  ],
+  "drop": false
+ },
+ "web/shoe-size-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 9,
+  "note": "Checked men UK 8 = US 9 = EU 1.27 x 33 = 41.9 -> 42 and women EU 38 = UK 4.92 -> 5 = US 7 against standard retail charts. Limits: brands differ by up to half a size; foot length from the barleycorn/Paris point formulas (UK 8 = 26.2 cm) runs a little shorter than some brand charts; PK size is shown as UK numbering (men) or UK/EU (women), which is how local shops label them.",
+  "fixed": [
+   "Reviewed the adult-range bounds and the men/women US offsets; no changes needed"
+  ],
+  "drop": false
+ },
+ "web/frequency-converter": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 100 MHz = 0.1 GHz, period 1/1e8 = 10 ns, wavelength 299,792,458/1e8 = 2.998 m, quarter wave 74.95 cm; sound at 1 kHz = 343/1000 = 34.3 cm; 3,000 rpm = 50 Hz; 20 ms = 50 Hz.",
+  "fixed": [
+   "Checked overflow (1e400) and out-of-range results are refused; no changes needed"
+  ],
+  "drop": false
+ },
+ "web/construction-material-estimator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 8,
+  "edges": 9,
+  "note": "Worked a 10 x 10 ft 9 in wall by hand: 144/(9.375 x 3.375) = 4.551 bricks per sq ft per leaf -> 910.2, +5% = 956; wall 78.125 cft less 64.0 cft of brick = 14.125 cft wet mortar, x 1.33 x 1.05 = 19.73 cft dry, 1:6 -> 2.30 bags and 16.9 cft sand; cost Rs 21,616 at the example prices. Limits: assumes 9 x 4.5 x 3 in bricks with 3/8 in joints (local thumb rules that use thinner joints give a few percent more bricks); prices are labelled examples; plaster and foundations are not included.",
+  "fixed": [
+   "Reviewed thickness, openings and mix handling; no changes needed"
+  ],
+  "drop": false
+ },
+ "web/concrete-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 10 x 10 ft x 4 in slab = 33.33 cft (0.944 m3); dry x 1.54 x 1.05 = 53.9 cft; 1:2:4 -> cement 7.7 cft / 1.226 = 6.28 bags (buy 7), sand 15.4 cft, crush 30.8 cft. Round column 12 in x 10 ft = pi x 0.5^2 x 10 = 7.85 cft. Limit: nominal volume mixes only; the note says to follow an engineer's design mix for structural work.",
+  "fixed": [
+   "Reviewed unit switching (ft/in and m/cm) and caps; no changes needed"
+  ],
+  "drop": false
+ },
+ "web/air-conditioner-size-calculator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 7,
+  "edges": 9,
+  "note": "Checked 14 x 12 ft room in a very hot city: 168 x 60 = 10,080 BTU/h = 0.84 ton -> 1 ton; top floor x 1.25 = 12,600 -> 1.5 ton; 12 ft ceiling, 4 people and kitchen = 12,096 + 1,200 + 4,000 = 17,296. Limits: a rule of thumb (60/45/30 BTU per sq ft by climate, matching common dealer guidance of 1 ton per 150-200 sq ft in Pakistani summers), not a full heat-load survey; the note says so.",
+  "fixed": [
+   "Reviewed the standard-size pick (exactly 2 tons stays 2 tons) and splitting of large halls; no changes needed"
+  ],
+  "drop": false
+ },
+ "web/solar-panel-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 8,
+  "edges": 9,
+  "note": "Worked the default home by hand: day 3,335 Wh, night 3,492 Wh; lithium panels (3,335 + 3,492/0.95)/0.8 = 8,763 Wh / 5.5 h / 550 W = 2.9 -> 3 panels; battery 3,492/(0.9 x 0.92) = 4.22 kWh = 176 Ah at 24 V; inverter 1,232 W x 1.25 = 1.54 kW. Lead-acid gives 4 panels and 4 x 12 V 200 Ah. Limits: sun hours and losses are user inputs with example defaults; inverter size assumes everything on at once and the note warns about motor surge.",
+  "fixed": [
+   "Reviewed blank-row skipping and the 24-hour check; no changes needed"
+  ],
+  "drop": false
+ },
+ "web/ups-backup-calculator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 8,
+  "edges": 9,
+  "note": "Checked 300 W on one 12 V 100 Ah tubular battery: 300/(0.85 x 12) = 29.41 A; Peukert factor (100/(29.41 x 20))^0.25 = 0.642; 0.8 x 100/29.41 x 0.642 = 1.75 h = 1 h 45 min (2 h 43 min without the drain factor). Limits: Peukert exponents (1.25 tubular, 1.15 AGM, 1.05 lithium) are typical values, not a specific battery's datasheet; ageing and heat are mentioned in the note.",
+  "fixed": [
+   "Reviewed the cap so light loads never get more than the rated capacity; no changes needed"
+  ],
+  "drop": false
+ },
+ "web/wire-size-calculator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked against BS 7671 Tables 4D1A/4D1B/4B1: 20 A, 20 m, 40 C, in conduit -> 1.5 mm2 is 17.5 x 0.87 = 15.2 A (too small), 2.5 mm2 is 24 x 0.87 = 20.9 A, drop 18 mV/A/m x 20 x 20 = 7.2 V = 3.13%; at 40 m the drop is 6.26% so 4 mm2 (3.83%). 7/29 = 7 x pi x 0.3683^2 = 2.98 mm2. Limits: single-phase copper PVC only, 1 to 35 mm2; watts converted at power factor 1 (note says to use label current for motors).",
+  "fixed": [
+   "Reviewed table values and derating; no changes needed"
+  ],
+  "drop": false
+ },
+ "web/ohm-s-law-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 12 V across 4.7 kOhm: I = 2.553 mA, P = 144/4,700 = 30.64 mW (1/8 W resistor with 2x margin); 1,000 W heater on 230 V: I = 4.348 A, R = 52.9 Ohm; every one of the six input pairs gives 10 V, 2 A, 5 Ohm, 20 W.",
+  "fixed": [
+   "Reviewed prefix and resistor-code parsing (4k7, 2M2, 100R, 20mA); no changes needed"
+  ],
+  "drop": false
+ },
+ "web/resistor-color-code": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked yellow-violet-red-gold = 47 x 100 = 4.7 kOhm +/-5% (4,465 to 4,935 Ohm), brown-black-black-brown-brown = 1 kOhm +/-1%, 6-band orange-orange-black-silver-brown-red = 3.3 Ohm +/-1% 50 ppm/C, all per IEC 60062; reverse lookup 220 Ohm = red-red-brown, 0.22 Ohm uses silver. E12/E24/E96 membership checked by hand for 4.7k, 5.1k, 4.75k and 4.8k.",
+  "fixed": [
+   "Reviewed gold/silver as digits (refused) and values needing too many figures; no changes needed"
+  ],
+  "drop": false
+ },
+ "web/electricity-cost-of-appliance": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Worked the default list: 2,880 + 8,800 + 2,400 + 432 + 500 = 15,012 Wh a day; x 30 = 450.4 kWh x Rs 60 = Rs 27,022 a month; AC is 8.8/15.012 = 59%. One 100 W bulb 10 h x 31 days at Rs 45 = 31 units = Rs 1,395. Limit: one flat rate per unit; the rate is a labelled example and the note says slab tariffs, taxes and fixed charges change the real rate.",
+  "fixed": [
+   "Reviewed blank rows and the 24-hour cap; no changes needed"
+  ],
+  "drop": false
+ },
+ "web/water-tank-capacity": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 5 x 4 x 4 ft = 80 cft x 28.317 = 2,265 L = 498 UK gal; half depth = 1,133 L; upright 4 ft x 5 ft = 62.83 cft = 1,779 L; lying tank 1 m x 2 m = 1,571 L, with 0.25 m of water a circular segment 0.25 acos(0.5) - 0.25 sqrt(0.1875) = 0.1536 m2 x 2 = 307 L.",
+  "fixed": [
+   "Reviewed water deeper than the tank (refused) and fill time; no changes needed"
+  ],
+  "drop": false
+ },
+ "web/percentage-change-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked 250 -> 320 = +70/250 = +28%, back -70/320 = -21.88%, percentage difference 70/285 = 24.56%; 200 -> 160 = -20% needs +25%; 100 -> 200 over 5 years = 2^(1/5) - 1 = 14.87% a year; series 1,200/1,350/1,280/1,500 = +12.50%, -5.19%, +17.19%, total +25%, steady 1.25^(1/3) - 1 = 7.72% a step.",
+  "fixed": [
+   "The test file was missing: wrote 5 tests with hand-worked values",
+   "A change from a value very close to 0 overflowed to Infinity; it now says 'Too large to show'",
+   "Equal old and new values were labelled 'Increase'; now 'No change'"
+  ],
+  "drop": false
+ },
+ "web/compound-interest-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: checked 1,000 at 10% yearly for 2 years = 1,210; 10,000 at 8% quarterly for 5 years = 1.02^20 x 10,000 = 14,859.47; 100/month at 12% for a year = 1,268.25 (ordinary annuity); defaults 100,000 x 1.008333^120 = 270,704 plus 10,000 x 204.84 = 2,048,450, total 2,319,153.94. Limit: non-monthly compounding with monthly deposits uses the equivalent monthly rate (now stated in the note).",
+  "fixed": [
+   "Starting amount and deposit had no upper cap (1e300 gave a meaningless figure); capped with a friendly message",
+   "Compounding was read with a plain object lookup; now L.choice so 'toString' is refused",
+   "Blank deposit now means 0 explicitly and text in it is refused; tests added",
+   "Note now explains how deposits earn interest with non-monthly compounding"
+  ],
+  "drop": false
+ },
+ "web/contrast-checker": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit: checked #7a7a7a on white by the WCAG 2.x formula: channel 122/255 -> linear 0.1946, ratio 1.05/0.2446 = 4.29:1 (fails AA normal); #777 on white = 4.478 shown rounded down as 4.47; black on white 21:1; red on white 3.998:1. Suggested #767676 reaches 4.54:1.",
+  "fixed": [
+   "Text size used a hand-written check; now L.choice",
+   "Added tests for 3-digit and #-less hex, alpha hex refusal and equal colours (1:1 with a suggestion)",
+   "A blank colour now says which colour is empty instead of a format error"
+  ],
+  "drop": false
+ },
+ "web/credit-card-payoff-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: 150,000 at 36% APR (3% a month) paying 10,000: n = -ln(1 - 0.03 x 150,000/10,000)/ln(1.03) = 20.2, so 21 months, last payment 2,279.33, interest 52,279.33; payment to clear in 12 months = annuity 15,069.31; in 1 month = 150,000 x 1.03 = 154,500.",
+  "fixed": [
+   "A blank target silently became 12 months; blank now leaves the set-time line out",
+   "Monthly payment had no cap; capped at 1e13",
+   "The 'never pays off' result now also shows the starting monthly interest",
+   "Added a note on how interest is charged; tests added"
+  ],
+  "drop": false
+ },
+ "web/csv-to-json-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: checked 'name,age,ok / \"Khan, Sara\",29,true / Ali,007,' -> Khan, Sara with age 29 and ok true; 007 stays text; 20-digit ids stay text; doubled quotes and line breaks inside quotes per RFC 4180.",
+  "fixed": [
+   "Prototype pollution: with nesting on, a header like __proto__.x wrote to Object.prototype, and without nesting a __proto__ column was silently dropped; keys are now set as own properties (test added)",
+   "Nested headers like 'address' and 'address.city' silently overwrote each other; now refused with a clear message, and empty parts like 'a..b' too",
+   "Blank input now says 'Paste some CSV' (the check was unreachable); unknown separators are refused"
+  ],
+  "drop": false
+ }
+}

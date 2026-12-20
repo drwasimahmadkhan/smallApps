@@ -1,0 +1,239 @@
+{
+ "web/invoice-generator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 2 x 1,500 + 3 x 250.50 = 3,751.50; 10% discount 375.15 leaves 3,376.35; 18% tax = 607.743 -> 607.74; total 3,984.09, in words 'Rupees Three Thousand Nine Hundred Eighty Four and Nine Paisa Only'; due 17 Dec 2026 + 15 days = 1 Jan 2027. Money is kept in whole paisa so lines and totals always add up; tax is charged after the discount; delivery is added untaxed (labelled). Limits: 'print to PDF' is the browser's print dialog (Save as PDF), and the printout also shows the app heading and the summary lines above the invoice; one tax rate for the whole invoice (no per-line tax or withholding); 18% is a labelled example, not a claim about the current rate.",
+  "fixed": [
+   "Long item names now wrap under the description column instead of pushing the numbers out of line",
+   "Rates with more than 2 decimals and quantities with more than 3 are refused instead of being silently rounded",
+   "Amount-in-words line wraps to the page width"
+  ],
+  "drop": false
+ },
+ "web/quotation-maker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 10 chairs x 4,500 less 5% = 42,750, table 18,000, extra discount 750 -> 60,000 (discount 3,000 of 63,000 = 4.8%); with 17% tax 10,200 -> 70,200; valid 15 days from 20 Dec 2026 = 4 Jan 2027; 3 x 33.33 less 10% = 99.99 - 10.00 = 89.99. Per-line discounts are rounded to the paisa per line. Limits: valid-until is quote date + days (stated on the quote so the reader sees the rule); one tax rate for all items; printing is the browser's print dialog.",
+  "fixed": [
+   "Extra discount larger than the items' value is refused instead of giving a negative total",
+   "Line discounts over 100% are refused"
+  ],
+  "drop": false
+ },
+ "web/receipt-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 1,25,000 -> 'Rupees One Lakh Twenty Five Thousand Only'; bill 45,000 with 20,000 paid before and 20,000.50 now leaves 4,999.50 due; 50,000 against a 45,000 bill shows 5,000 paid in advance. Cheque, bank and wallet payments must carry a reference number. Limits: amounts are shown with thousands grouping (125,000.00) even when typed in lakh grouping; the words use lakh/crore only for rupees (other currencies get '50/100' style).",
+  "fixed": [
+   "A trailing full stop in the purpose no longer gives '..' in the sentence",
+   "Paid-before without a bill total, or more than the bill, is refused with a clear message"
+  ],
+  "drop": false
+ },
+ "web/purchase-order-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 500 x 95 = 47,500 and 48 x 180 = 8,640, subtotal 56,140; 18% = 10,105.20; plus 1,500 freight = 67,745.20; 12.5 kg x 333.33 = 4,166.625 -> 4,166.63; PO 17 Dec, deliver 24 Dec = 7 days. Deliver-to falls back to the buyer's address. Limits: freight is added untaxed; payment terms are a fixed list; 18% is a labelled example rate.",
+  "fixed": [
+   "Delivery date before the PO date, or more than two years after, is refused",
+   "Unit defaults to pcs and is length-limited so the printed columns stay aligned"
+  ],
+  "drop": false
+ },
+ "web/salary-slip-generator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: earnings 60,000 + 27,000 + 6,000 + 5,000 = 98,000; February 2026 has 28 days, 2 unpaid days cut 98,000 x 2 / 28 = 7,000; with tax 1,500 and EOBI 370 the deductions are 8,870 and net 89,130 ('Rupees Eighty Nine Thousand One Hundred Thirty Only'); on a 30-day basis the cut is 6,533.33; 31,000 in December with half a day unpaid cuts 500. Leap-year February 2028 uses 29 days. Limits: tax and EOBI are typed in, not worked out (rates change; defaults are labelled examples); unpaid leave is cut from all earnings, which is the common practice but some employers cut from basic only.",
+  "fixed": [
+   "Deductions larger than earnings are refused instead of printing a negative net pay",
+   "Unpaid days are limited to the days in the month and to whole or half days",
+   "Component names are limited so the two-column slip stays aligned"
+  ],
+  "drop": false
+ },
+ "web/profit-and-loss-statement": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: sales 500,000 less returns 10,000 = 490,000; less cost of goods 300,000 = gross profit 190,000 (38.8%); less rent, salaries and electricity 115,000 (23.5%) = operating profit 75,000; plus other income 5,000 less bank charges 2,000 = 78,000 before tax; 10% tax 7,800; net 70,200 (14.3%). A loss (100,000 sales, 130,000 rent) shows net loss 30,000, margin -30.0%, and no tax. Limits: single-step cash-style statement for a small business, not a full IFRS statement (no depreciation schedule, opening/closing stock adjustment must be folded into cost of goods sold by the user); tax is a flat optional percentage because slabs change.",
+  "fixed": [
+   "Tax is no longer charged when there is no profit before tax",
+   "Returns larger than sales and a statement with no sales are refused",
+   "Margins show a dash instead of NaN when net sales are zero"
+  ],
+  "drop": false
+ },
+ "web/inventory-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: rice 4 in stock with reorder at 5 and order-up-to 20 -> reorder 16 x 7,500 = 120,000, 8 days left at 0.5 a day; oil 0 in stock -> out of stock, order 12 x 2,900 = 34,800; sugar 40 > 20 is OK, 10 days left; order total 154,800, stock value 30,000 + 6,000 = 36,000. Stock exactly at the reorder level is flagged. 2.3 kg against an order-up-to of 10.1 suggests 7.8 kg with no floating noise. Limits: a snapshot tracker (you update the 'in stock' numbers; it does not log each sale or delivery); the list is saved in this browser only.",
+  "fixed": [
+   "Duplicate item names are refused so totals are not double counted",
+   "'Order up to' below the reorder level is refused",
+   "Daily use of 0 or blank shows a dash for days left instead of Infinity"
+  ],
+  "drop": false
+ },
+ "web/customer-list-mini-crm": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on 17 Dec 2026: follow-up 14 Dec is 3 days overdue, 17 Dec is today, 22 Dec is in 5 days (inside the 7-day window), 15 Jan 2027 is in 29 days (outside it); last contact 20 Nov was 27 days ago. Search 'lahore' finds the two Lahore contacts; searching 03337654321 finds '0333 7654321' by digits; 0300-1234567 and +92 300 1234567 are reported as the same number. Limits: a list kept in this browser's storage (no sync or reminders by phone); the follow-up history is one last-contact and one next date per contact, not a full log.",
+  "fixed": [
+   "Last-contact dates after today are refused",
+   "Phone numbers are checked for 7 to 15 digits and duplicates written differently are pointed out",
+   "Search compares phone digits so dashes and spaces do not hide a match"
+  ],
+  "drop": false
+ },
+ "web/employee-leave-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand against a 2026 calendar: Thu 19 to Wed 25 March with Mon 23 March (Pakistan Day) a holiday is 4 working days Mon-Fri, 5 Mon-Sat, 6 counting every day; Mon 1 to Fri 19 June is 15 days, so Sara with 14 annual days is 1 over; sick leave 30 Dec 2026 to 2 Jan 2027 counts only 30 and 31 Dec in the 2026 leave year; Ali's 14 + 2 carried forward less 4 leaves 12. Two half days on one date make one day; a third record on that date is refused. Limits: the leave year is the calendar year; the holiday list is an editable example (Eid dates must be added as announced); no accrual month by month.",
+  "fixed": [
+   "Overlapping leave records on the same date are refused instead of being counted twice",
+   "Days outside the leave year, weekends and listed holidays are not counted",
+   "Half-day records spanning several dates are refused"
+  ],
+  "drop": false
+ },
+ "web/shipping-cost-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 40 x 30 x 25 cm / 5000 = 6 kg, more than the 4.2 kg actual, so 6 kg is charged; first 0.5 kg Rs 200 plus 11 extra half-kilos at Rs 100 = Rs 1,300 a parcel; two parcels 2,600; 10% fuel 260; 16% tax on 2,860 = 457.60; total 3,317.60. A 2.1 kg parcel rounds up to 2.5 kg (Rs 600) or, with a 1 kg first price of 250 and 150 per extra kg, to 3 kg (Rs 550); exactly 1.5 kg is not rounded up again. Limits: the rate card is typed in (labelled example), with one first-weight price and one per-step price; zone tables and per-courier minimums are not built in.",
+  "fixed": [
+   "Weights that already sit on a step (1.5 kg) are no longer rounded up a step by floating-point noise",
+   "Unknown divisor or step choices are refused instead of giving NaN"
+  ],
+  "drop": false
+ },
+ "web/volumetric-weight-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 50 x 40 x 30 cm = 60,000 cm³ / 5000 = 12 kg, more than 8 kg actual, two boxes = 24 kg; 30 x 20 x 15 = 9,000 / 5000 = 1.8 kg, less than 3 kg actual, so 3 kg; chargeable 27 kg = 59.52 lb; volume 0.12 + 0.009 = 0.129 m³. Whole-shipment comparison: max(25.8, 19) = 25.8 -> 26 kg. 20 x 16 x 12 in = 3,840 in³ x 16.387064 = 62,926 cm³ -> 12.585 kg. Limits: the divisor list covers the common 5000/6000/4000; couriers differ on per-piece versus per-shipment comparison, so both are offered and the user must pick theirs.",
+  "fixed": [
+   "Exact half-kilo values are not rounded up an extra step",
+   "Blank quantity counts as one box; fractional box counts are refused"
+  ],
+  "drop": false
+ },
+ "web/delivery-note-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: cement 200 ordered, 100 sent before, 60 now -> 40 bags pending; steel 1.5 ton ordered and sent -> nothing pending; with 20 more bags of another cement the challan total is 80 bags, 1.5 ton, 1 truck (added up per unit, never across units). Sending more than ordered (5 + 6 against 10) is refused. Limits: no prices (a challan normally has none); 'sent before' is typed in, the app does not remember earlier challans; printing is the browser's print dialog.",
+  "fixed": [
+   "Totals are added per unit instead of mixing bags and tons into one number",
+   "Deliveries that exceed the ordered quantity are refused",
+   "A 'sent before' quantity without an ordered quantity is refused"
+  ],
+  "drop": false
+ },
+ "web/expense-claim-form": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 2,100 + 1,250 + 3,400 + 4,000 = 10,750 claimed; less 5,000 advance = 5,750 payable; with a 12,000 advance the employee returns 1,250; travel 3,350 / 10,750 = 31.2%, meals 31.6%, fuel 37.2%; the petrol line without a receipt is counted (1, worth 4,000) and marked on the form. Lines are listed by date. Limits: no per-kilometre mileage rate or per-category limits (company policies differ); dates after the claim date are refused, very old expenses are not.",
+  "fixed": [
+   "Default expense rows no longer come from a function, so rows the user typed are kept when the page reloads (the runtime re-creates function defaults on every load)",
+   "Zero-amount lines and expense dates after the claim date are refused"
+  ],
+  "drop": false
+ },
+ "web/petty-cash-book": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: opening 10,000; out 850, 1,200, 2,345.50 and 1,500; in 5,000 -> balances 9,150, 7,950, 12,950, 10,604.50, 9,104.50 in date order even though the rows were typed out of order; top-up to a 15,000 float = 5,895.50 (equal to what was spent, as an imprest system should give); spent by head largest first. Paying 150 from a box holding 100 is refused with the date and the 50 shortfall. Limits: one cash box per list; the book is saved in this browser only (Download CSV for a copy); same-day entries keep the order typed.",
+  "fixed": [
+   "Entries are sorted by date before the running balance is worked out",
+   "A balance below zero is refused, naming the entry and the shortfall, instead of showing a negative cash box",
+   "A box above its float shows 'none needed' instead of a negative top-up"
+  ],
+  "drop": false
+ },
+ "web/price-list-maker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: cost 320 + 20% = 384 -> 385 when rounding up to 5; 145 -> 174 -> 175; 260 -> 312 -> 315; a typed price (2,950, or 420.50 with paisa) is kept as typed. 100 + 10% rounded up to 10 gives 110 (money is in whole paisa, so no 110.00000000000001 -> 120 bug). The printed list groups by category with dotted leaders, sorted by name or price. Limits: one markup for the whole list (type a price for exceptions); the printed page also carries three short summary lines (item count, how many prices came from cost, cheapest and dearest) above the list.",
+  "fixed": [
+   "Prices are worked out in whole paisa so cost + markup that lands exactly on a rounding step is not pushed up a step",
+   "Average margin and markup were removed from the result because everything in the result is printed, and the list is meant for customers",
+   "Duplicate items in the same category, and items with neither price nor cost, are refused"
+  ],
+  "drop": false
+ },
+ "web/bulk-text-prefix-suffix": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit, checked by hand: 'a', \"O'Brien\" and a blank line give 'a', 'O''Brien' (SQL doubles the quote); default codes give 'PK-1001', 'PK-1002', 'PK-1003'; a\\r\\nb\\r\\n with trimming off now gives 'a','b' (before the fix the last value kept a stray carriage return); C:\\temp \"x\" in double quotes becomes \"C:\\\\temp \\\"x\\\"\". Limits: a literal backslash-n cannot be used as the join text (\\n always means a line break).",
+  "fixed": [
+   "Text pasted with Windows line endings left a stray carriage return on the last line when trimming was off",
+   "Double-quote wrapping now escapes backslashes too, so the result is a valid JS/JSON/C string",
+   "The 'Output' line now counts the real lines (a typed \\n separator gives several lines, not 'one line')"
+  ],
+  "drop": false
+ },
+ "web/expense-splitter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit, checked by hand: defaults 9,000 + 3,000 = 12,000, 4,000 each, Bilal pays Ali 4,000 and Sara pays Ali 1,000. New case: 1,000.50 paid by Ali for Ali and Bilal (500.25 each) and 299.99 by Sara for all three (99.99 each, the 2 leftover cents to Ali and Sara): Ali gets back 400.25, Sara 199.99, Bilal owes 600.24 and the two payments settle everything exactly. Work is in whole paisa so balances sum to zero. No bug found. Limits: amounts with more than 2 decimals are rounded to the paisa; a row with no amount is skipped while typing; greedy settling is minimal in practice but not proven minimal in every case.",
+  "fixed": [
+   "Added a hand-worked test for a part-group expense with uneven paisa"
+  ],
+  "drop": false
+ },
+ "web/find-and-replace": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit, checked by hand: defaults turn 'Customer' into 'Ayesha' and ORD-1042 / ORD-1043 into #1042 / #1043 (3 replacements, 2 lines changed). Compared with String.replace: '<$10>' on 'a7' with pattern a(\\d) gives '<70>' in both now (before, the app kept '$10' as typed). Pairs are applied in order, so a later pair sees earlier replacements. Limits: a find text cannot contain '=>'; a regular expression with catastrophic backtracking can freeze the tab; $` and $' and named groups are not supported.",
+  "fixed": [
+   "Error messages for a bad pair named the wrong line when blank lines came before it",
+   "'$10' with fewer than ten groups now means group 1 followed by 0, as in JavaScript's own replace",
+   "Empty text is refused with 'Paste the text to change.' instead of reporting 0 replacements"
+  ],
+  "drop": false
+ },
+ "web/heart-rate-zone-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: age 50 -> Tanaka 208 - 0.7 x 50 = 173; with resting 70 the reserve is 103, so zone 2 (60-70%) = 70 + 61.8 .. 70 + 72.1 = 132-142 and zone 4 (80-90%) = 152-163; age 35 without a resting pulse -> 184 and zone 2 110-129. Resting pulse at or above the maximum, ages under 10 and maximums outside 100-230 are refused. No bug found. Limits: formulas are population averages (stated in the note); zone edges are shared between neighbouring zones, as is usual.",
+  "fixed": [
+   "Bad-input tests now check the message, and a hand-worked Karvonen example was added"
+  ],
+  "drop": false
+ }
+}

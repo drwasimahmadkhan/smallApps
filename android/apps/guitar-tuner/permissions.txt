@@ -1,0 +1,2 @@
+# Microphone for the live tuner (asked when the app opens; nothing is recorded or sent)
+android.permission.RECORD_AUDIO

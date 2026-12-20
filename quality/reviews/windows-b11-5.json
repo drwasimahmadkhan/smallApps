@@ -1,0 +1,162 @@
+{
+ "windows/attendance-register": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 3 days, 5 pupils (Ali P,P,A; Sara Late,P,P; Bilal A,A,A; Hina P,Leave,P; Zain joins day 3) gives 8 attended of 13 person-days = 61.538% -> 61.5%, Hina 2/3 = 66.7%, Bilal 0.0%, and 'below 70%' lists Bilal, Ali, Hina. A correction row for 11 Dec turns Bilal's day to Present: 1 of 3 = 33.3%. Class list carries over from the last marked day, removed names stop, a missed day can be filled in later. Limits: leave counts as a day not attended (stated in the note, as most school registers do); correcting a person who was not marked on the last day adds them back to the class from then on (shown as 'Was: not marked'); one register file per class.",
+  "fixed": [
+   "Checked the resumed build: all checks pass; no change needed beyond the review."
+  ],
+  "drop": false
+ },
+ "windows/library-manager": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: URD-5 #1 issued 20 Nov for 14 days is due 4 Dec; returned 6 Dec = 2 days late x Rs 5 = Rs 10 written into the book. Math 8 issued 1 Dec is due 15 Dec, 1 day late on 16 Dec = Rs 5 if returned today. Sci-7 issued 25 Nov, renewed 8 Dec for 14 days -> due 22 Dec. Re-issuing a book that is out, returning one that is not, renewing an overdue book (fine first) and back-dated returns are refused; rows edited in Excel are replayed and a bad row is named. Limits: each copy needs its own code; fines use the rate typed at return time.",
+  "fixed": [
+   "An f-string used nested double quotes, which only parses on Python 3.12+; rewritten so it runs on older Python too.",
+   "The same borrower typed in another case (ayesha khan / Ayesha Khan) was written with the new spelling; now the spelling already in the book is kept, and tests were updated."
+  ],
+  "drop": false
+ },
+ "windows/gym-member-manager": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: one month from 16 Dec 2026 is valid till 15 Jan 2027; 31 Jan + 1 month ends 28 Feb (29 Feb in 2028); 30 Nov + 3 months ends 28 Feb. Ali paid 1 Oct and early on 25 Oct (so 1-30 Nov), then lapsed and paid 3 months on 10 Dec -> till 9 Mar 2027 = 83 days left on 16 Dec. Fees collected 3000x4 + 8000 + 2500 = Rs 22,500. Bilal paying 2 months on 16 Dec while active till 19 Dec runs 20 Dec to 19 Feb. The same phone under another name and a near-duplicate new name are refused. Limits: a month that starts on the 29th-31st ends on the last day of the shorter month (one or two extra days), which is the usual gym practice.",
+  "fixed": [
+   "A payment typed for an existing member in another case (bilal) was written as typed; it now keeps the book's spelling (Bilal), and the test checks the written row."
+  ],
+  "drop": false
+ },
+ "windows/clinic-appointment-book": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: clinic 5-7 PM with 20-minute slots has 5:00, 5:20, 5:40, 6:00, 6:20, 6:40; with Ali 5:00, Bilal 6:00, Hina 6:40 booked and Sara's 5:20 cancelled, the free slots are 5:20, 5:40, 6:20 (3). 5:10 PM clashes with 5:00 and suggests 5:20; 6:50 does not fit before 7:00. Times read as 6:30 PM, 6.30pm, 18:30, 0930, 12 am. Patient found by +92 333 1112223 matches 0333 1112223. Limits: clinics open past midnight must close at 23:59; a booking can be made for a time already past today (for walk-ins).",
+  "fixed": [
+   "Checked the resumed build: all checks pass; no change needed beyond the review."
+  ],
+  "drop": false
+ },
+ "windows/fee-collection-register": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: payments clear the oldest month first, so a student charged Rs 3,000 for Oct, Nov and Dec who paid Rs 4,500 still owes Rs 4,500 with Nov (part) and Dec unpaid; a concession lowers dues like a payment and is refused above the dues; receipts number 1, 2, 3 and a reused number is refused; the amount in words follows the Pakistani style (125,000 -> One Lakh Twenty Five Thousand Rupees only). Charging a whole class uses each student's last fee and skips those marked as left; a month more than one ahead is refused. Limits: one register per school; fee rates are whatever the school types (no built-in fee table).",
+  "fixed": [
+   "Checked the resumed build: all checks pass; no change needed beyond the review."
+  ],
+  "drop": false
+ },
+ "windows/rent-collection-manager": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: Imran moved in 31 Aug at Rs 25,000 (rent due 31 Aug, 30 Sep, 31 Oct, 30 Nov; 31 Dec not yet), rent raised to Rs 27,500 from 1 Nov, paid Rs 75,000 -> 25,000x3 + 27,500 - 75,000 = Rs 27,500 due for Nov. Shazia moved in 10 Dec at Rs 15,000 plus a Rs 2,000 bill = Rs 17,000. Total due Rs 44,500. Moving Imran out on 15 Dec with a Rs 50,000 deposit: return Rs 22,500. Receipt in words: Thirty Thousand Rupees only. Limits: rent is paid in advance and a started month is owed in full (no part months); a returning tenant needs a new name for a new tenancy.",
+  "fixed": [
+   "A test was failing: letting a shop that is still let gave a message with the newly typed spelling and the rollback wording; the app now checks before writing and names the property as already in the book (Shop 3 is still let to Shazia)."
+  ],
+  "drop": false
+ },
+ "windows/inventory-manager-shop": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: Sugar 50 kg @ 150 + 50 @ 160 = 15,500 / 100 = Rs 155 a kg; sold 30 (cost 4,650), 2 kg damaged (310), counted 65 when the book said 68 (3 short = 465), sold 25.5 (3,952.50) -> 39.5 kg worth Rs 6,122.50, at or below its reorder level of 40 (short by 0.5). Days of stock left = 39.5 x 30 / 55.5 kg sold in 30 days = 21. Sales 10,720 - cost 9,182.50 = profit 1,537.50 = 14.3% of sales. Adding 60 kg @ 170 gives (6,122.50 + 10,200) / 99.5 = Rs 164.05. Selling more than is in stock (also a back-dated sale) is refused with the row number. Limits: units are part of the item name (no unit conversion); stock is valued at moving average cost; a stock count at zero stock values found goods at the last cost.",
+  "fixed": [
+   "The gross-profit percentage crashed (Fraction to Decimal) and would have rounded half-even; now exact and rounded half up.",
+   "My own hand value for the new average was wrong (164.04); 16,322.50 / 99.5 = 164.045... rounds to 164.05, test corrected after re-working it.",
+   "Goods found at a stock count when the book showed none were valued at zero; they now take the last cost."
+  ],
+  "drop": false
+ },
+ "windows/expense-tracker-desktop": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: December to the 16th = 13,500 + 5,500 + 9,000 + 1,250.50 = Rs 29,250.50; November to the same day = 12,000 + 5,000 + 8,500 = 25,500, so up 3,750.50 / 25,500 = 14.7% (a fair compare, not against the whole of November). Average a day 29,250.50 / 16 = 1,828.16. Budget 60,000 leaves 30,749.50 for 16 days (16-31 Dec) = Rs 1,921.84 a day. Groceries share 13,500 / 29,250.50 = 46.2%. Year 2026: 73,750.50 over Oct-Dec (3 months) = 24,583.50 a month. Limits: one currency (rupees); the yearly average counts the running month as a whole month (said in the note); no recurring expenses.",
+  "fixed": [
+   "Review found no wrong result; tidied the Change column code (a leftover no-op replace). The fair same-day comparison and the near-spelling category check were checked by tests."
+  ],
+  "drop": false
+ },
+ "windows/contacts-book": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: +92 300 1234567, 923001234567 and 03001234567 are all kept as 0300-1234567 and match each other; +44 20 7946 0000 is kept as 0044 20 7946 0000 so Excel does not read it as a formula, and exported as +442079460000. Birthdays on 16 Dec 2026: Ahmed (16-Dec-1990) today, turns 36; Bilal (1 Jan) in 16 days; Sana (29 Feb 2000) falls on 28 Feb 2027 = 15 + 31 + 28 = 74 days, turns 27; Tariq's 15 Dec has passed. Change keeps untyped fields and '-' empties one; rename and delete add rows (the last row counts); one number cannot belong to two contacts. vCard 3.0 lines are CRLF and folded at 75 bytes. Limits: no vCard import from a phone; Excel may re-save birthdays as 16-Dec-90, which is read back as 1990; a deleted contact's old rows stay in the file (by design, append only).",
+  "fixed": [
+   "A rename first wrote a Deleted row and then cut the file by hand if the new row failed; now both rows are added and checked together and the file is put back exactly on any problem.",
+   "Excel writes 16-Dec-1990 back as 16-Dec-90, which the book then refused; two-digit birth years are now read (after this year means the 1900s)."
+  ],
+  "drop": false
+ },
+ "windows/quotation-generator-desktop": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 4 x 8,500 = 34,000; 25 x 349.99 = 8,749.75; 1.5 x 12,400 = 18,600; subtotal 61,349.75; 5% discount = 3,067.4875 -> 3,067.49; 58,282.26 x 18% = 10,490.8068 -> 10,490.81; total Rs 68,773.07, in words Sixty Eight Thousand Seven Hundred Seventy Three Rupees and 7 Paisa only. Rs 1,22,500 -> One Lakh Twenty Two Thousand Five Hundred. The PDF was rendered and looked at (one page, and 80 wrapped items over several pages with the header repeated and page x of y). Register numbers Q-1, Q-2, keeps a prefix and zeros (Q-0012 -> Q-0013); an existing PDF is never overwritten; a failed PDF takes the register row out again. Limits: the built-in PDF font has no Urdu script (refused with a message); no logo image; the sales tax rate is whatever is typed (0 by default, 18 shown only as an example).",
+  "fixed": [
+   "A long business name could run into the QUOTATION heading; it now gets a smaller font to fit.",
+   "With no register and no Documents folder the default save place failed; it now falls back to the home folder."
+  ],
+  "drop": false
+ },
+ "windows/icon-converter-ico": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit. Junctions first: the folder is read with images.collect (walk_files, not recursive), so links and junctions are skipped; a new test puts a linked picture and a linked folder in the chosen folder and only the real picture is made into an icon. Checked by hand: a 300 x 150 PNG padded to 300 x 300 holds exactly 16, 32 and 256; a 90 x 30 strip cropped to its middle keeps the red middle third; a 16-bit grey PNG at 32768 of 65535 becomes about 128 of 255, not white; a 30 px source enlarged to 64 px is reported as soft. Limits: sizes 8 to 256 px (the ICO limit); sources smaller than the largest size are enlarged.",
+  "fixed": [
+   "No wrong result found; added a test that links and junctions in the chosen folder are not followed."
+  ],
+  "drop": false
+ },
+ "windows/image-metadata-viewer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit. Single files only, so no folder walk (junctions do not apply). Checked by hand: GPS 33 deg 52' 4.8\" S, 70 deg 30' W = -33.868000, -70.500000; 31 deg 30' N, 74 deg 20' E = 31.500000, 74.333333; 100 x 50 px = 0.005 MP, not 0.0; a 400 MP header is read without tripping Pillow's bomb guard, which is put back afterwards; text from the photo starting with = is written to CSV with a leading ' so Excel does not run it. Limits: HEIC is not read; MakerNote is shown only as its size unless asked.",
+  "fixed": [
+   "EXIF orientation was shown only as a bare number (6), and Pixels gave the stored size of a turned photo; it now says what the number means and the upright size, e.g. 6: rotate 90 degrees clockwise to view (upright 30 x 40).",
+   "Taken / Date in file were shown in EXIF's own 2024:05:06 form next to Modified's 2024-05-06; both now use 2024-05-06 07:08:09."
+  ],
+  "drop": false
+ },
+ "windows/image-to-pdf": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit. The folder is read with images.collect (walk_files), so junctions and links are not followed. Checked by hand: A4 at 150 dpi = 210/25.4 x 150 = 1240 x 1754 px, written as 595 x 842 pt; Letter at 300 dpi = 2550 x 3300 px = 612 x 792 pt; a 100 x 50 picture is centred, never enlarged (5,000 red pixels); a 600 x 300 picture saved at 200 dpi with Same as each image is 3 x 1.5 in = 216 x 108 pt, and one with no saved dpi uses the Quality dpi (150): 288 x 144 pt. Unreadable pictures are listed as skipped; nothing half-written is left. Limits: pages are images (JPEG-compressed by Pillow), so text in them is not searchable.",
+  "fixed": [
+   "Same as each image ignored the picture's own resolution, so a 300 dpi scan of an A4 page came out twice A4 size at the 150 dpi default; it now uses the saved dpi (50 to 2400) and falls back to the Quality dpi, with a test."
+  ],
+  "drop": false
+ },
+ "windows/pdf-page-extractor": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit. One PDF file, no folder walk (junctions do not apply). Checked by hand: pages 3, 1-2 of A-B-C-D give C, A, B (order kept); removing 2, 4- from A-E leaves A, C; 2-4 typed with an en dash (as Word writes it) gives B, C, D, and a page asked for twice is written twice; 0 and 3-1 are refused as outside 1 to 3; removing every page is refused; an existing file is never overwritten. Limits: a PDF with a real open password must be unlocked first (PDF Unlocker); links between pages and bookmarks are not carried over.",
+  "fixed": [
+   "Page ranges with an en dash or minus sign (2–4, copied from Word or a PDF) were refused as not a page; they now mean 2-4, with a test."
+  ],
+  "drop": false
+ }
+}

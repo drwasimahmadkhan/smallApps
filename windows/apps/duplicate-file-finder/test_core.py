@@ -79,3 +79,28 @@ def test_bad_inputs(tmp_path):
         app.compute({"folders": str(tmp_path), "min_kb": "abc", "move": False, "target": ""})
     with pytest.raises(InputError, match="at least 0"):
         app.compute({"folders": str(tmp_path), "min_kb": "-5", "move": False, "target": ""})
+
+
+def test_scan_after_move_does_not_report_moved_copies(tmp_path):
+    for n in ("a.txt", "b.txt"):
+        (tmp_path / n).write_text("same text")
+    app.compute({"folders": str(tmp_path), "min_kb": "0", "move": True, "target": ""})
+    r = app.compute({"folders": str(tmp_path), "min_kb": "0", "move": False, "target": ""})
+    assert r.items[1] == ("Duplicate groups", "0")          # b.txt in _duplicates is not listed again
+    assert (tmp_path / "_duplicates" / "b.txt").exists() and (tmp_path / "a.txt").exists()
+
+
+def test_linked_folders_not_followed(tmp_path):
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "x.txt").write_text("twin")
+    scan = tmp_path / "scan"
+    scan.mkdir()
+    (scan / "y.txt").write_text("twin")
+    try:
+        (scan / "link").symlink_to(outside, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("this system does not allow symbolic links")
+    r = app.compute({"folders": str(scan), "min_kb": "0", "move": True, "target": ""})
+    assert r.items[1] == ("Duplicate groups", "0")
+    assert (outside / "x.txt").exists()                     # a file outside the folder is never moved

@@ -27,3 +27,16 @@ test('rejects garbage, bad length, padding in the middle and empty input', () =>
   assert.throws(() => app.decode('QQ==QQ=='), /only appear at the end/);
   assert.throws(() => app.spec.compute({ mode: 'decode', input: '  ' }), /Paste some Base64/);
 });
+
+test('re-audit: wrong padding is refused, data: URLs are accepted, binary size is reported in bytes', () => {
+  assert.throws(() => app.decode('Zm9v='), /padding does not match/); // 'foo' needs no padding
+  assert.throws(() => app.decode('Zg==='), /padding does not match/);
+  assert.equal(app.decode('Zg=='), 'f');
+  assert.equal(app.decode('Zg'), 'f'); // unpadded (URL-safe style) is fine
+  const r = app.spec.compute({ mode: 'decode', urlsafe: false, input: 'data:text/plain;base64,SGVsbG8=' });
+  assert.equal(r.text, 'Hello');
+  assert.match(r.note, /data: URL prefix was removed/);
+  const b = app.spec.compute({ mode: 'decode', urlsafe: false, input: 'AAH/' }); // bytes 00 01 ff
+  assert.equal(b.text, '00 01 ff');
+  assert.deepEqual(b.items[2], { label: 'Hex shown', value: '3 bytes' });
+});

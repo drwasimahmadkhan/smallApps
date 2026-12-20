@@ -4,6 +4,15 @@ from __future__ import annotations
 from smallapps_win.images import flatten, open_image
 
 
+def to_8bit(img):
+    """16/32-bit grayscale (scanners, medical and astro PNG/TIFF) scaled to 8-bit.
+
+    A plain convert('RGB') clips every value above 255 to white, so a mid-grey 16-bit image came out white."""
+    if img.mode in ("I;16", "I;16L", "I;16B", "I;16N", "I"):
+        return img.convert("I").point(lambda v: v * (255 / 65535)).convert("L")
+    return img
+
+
 def _pixels(img, ignore_bw: bool) -> list[tuple[int, int, int]]:
     rgba = img.convert("RGBA")
     rgba.thumbnail((300, 300))
@@ -24,7 +33,7 @@ def palette(path, count: int, ignore_bw: bool = False) -> list[tuple[str, tuple[
     Colours are grouped with Pillow's median-cut quantizer; each colour is the average of its group."""
     from PIL import Image
 
-    img = open_image(path)
+    img = to_8bit(open_image(path))
     if "A" in img.getbands() or (img.mode == "P" and "transparency" in img.info) or ignore_bw:
         px = _pixels(img, ignore_bw)
         if not px:

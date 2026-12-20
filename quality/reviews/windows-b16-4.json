@@ -1,0 +1,111 @@
+{
+ "windows/webhook-receiver": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: HMAC-SHA256 against RFC 4231 test case 2 (key 'Jefe') in hex, base64 and 'sha256=' forms, and one changed byte reads as wrong; a POST to a server started on 127.0.0.1 inside the test is captured with headers, body and signature state; in strict mode an unsigned POST gets 401; a 2 KB body with a 1 KB limit gets 413; a chunked body is joined; a sender that goes silent is dropped after the timeout. Limits: listens on 127.0.0.1 unless the LAN tick is set, so a sender on the internet needs a tunnel the user sets up; captures live in memory until saved (500 kept, 200 MB cap, oldest bodies dropped first); no HTTPS.",
+  "fixed": [
+   "kept bodies had no total memory cap (now 200 MB, oldest dropped first)",
+   "added a read timeout so a stuck client cannot hold a thread",
+   "saving never replaces an existing file"
+  ],
+  "drop": false
+ },
+ "windows/python-venv-manager": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: a fake venv with pyvenv.cfg (version 3.12.1) and three packages is found as OK with 3 packages, 6 files and a size added up file by file; a venv whose base Python is gone shows as broken; a real venv made with -m venv --without-pip in tmp_path reports the running Python's version and 0 packages; a folder that already has files, the name 'con', a non-Python program and --upgrade-deps on Python 3.8 are refused with the reason. Limits: packages are read from metadata, not by running pip; creating needs a real Python (the py launcher when the app is frozen); installing requirements needs the internet and the app asks first; conda environments are not listed.",
+  "fixed": [
+   "a venv whose base Python was a broken link counted as healthy (now lexists)",
+   "any program could be named as the Python (now checked by name and --version)",
+   "without-pip together with upgrade-deps was accepted",
+   "asks before creating, and says when pip will use the internet",
+   "searching no longer enters venvs, links or junctions"
+  ],
+  "drop": false
+ },
+ "windows/dependency-graph-viewer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: a sample project of 8 modules (shop.billing, shop.stock, shop.tax, tools.run and others) gives 7 links, 3 third-party packages (numpy, PIL shown as Pillow, requests) and one cycle shop.billing -> shop.stock -> shop.billing; imports inside functions are marked lazy and under TYPE_CHECKING typing; a file that cannot be parsed and a relative import above the project are reported; DOT and Mermaid lines match the hand-written text, and saving never replaces a file. On this repo it finds 1,774 links, 6 third-party packages and no cycles. Limits: dynamic imports (importlib, __import__) are not seen; the standard-library list is the running Python's; packages reached through sys.path folders are matched only when exactly one folder fits.",
+  "fixed": [
+   "a relative import reaching exactly above the top package was accepted",
+   "a root folder that is itself a package lost its prefix",
+   "packages in sys.path folders such as shared/ were shown as third-party",
+   "removed a global recursion limit change (Tarjan is iterative)"
+  ],
+  "drop": false
+ },
+ "windows/real-estate-listings-manager": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 7,
+  "note": "Checked by hand: '1 crore 20 lakh' = Rs 12,000,000 and '2.5 crore' = Rs 25,000,000; L-001, a 10 marla house dropped to 2 crore 40 lakh, is Rs 2,400,000 per marla; listed 1 Nov and sold 10 Dec = 39 days, the rental 10 Nov to 5 Dec = 25 days, average 32; Rs 85,000 over 1,200 sq ft = Rs 71 per sq ft; an update row holds only what changed; a listing for sale cannot be set to Rented. Records stay in a CSV the user chooses, append only, with a bad row rolled back. Limits: an update cannot clear a field back to empty; the max-price filter compares rent and sale prices on the same number when both kinds are shown; no photos or maps.",
+  "fixed": [
+   "a contact starting with + would be read as a formula by Excel (refused)",
+   "an update dated before its listing or in the future was accepted",
+   "a duplicate active title in the same city was accepted"
+  ],
+  "drop": false
+ },
+ "windows/barcode-scanner-billing": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: GS1 check digits for 4006381333931 (EAN-13), 036000291452 (UPC-A) and 96385074 (EAN-8); a bill of pencil 1 x 25, tissue 1 x 180 (a 13-digit scan of a 12-digit code), water 3 x 95 and bread 150 = Rs 640, 5% off = Rs 32, total Rs 608, change from 1,000 = Rs 392; 17% sales tax = Rs 108.80, 748.80 rounds to Rs 749; bills saved to the sales CSV are numbered 1, 2. Sales tax is an input with example default 0. Limits: models a keyboard-wedge scanner (one code per line typed into the box), not a camera; prices are per piece, so no weighed items; the sales book has one row per bill and does not track stock.",
+  "fixed": [
+   "codes that lost leading zeros in Excel did not match (now GTIN-14 matching)",
+   "the product index was rebuilt for every scan",
+   "no cap on the bill total",
+   "receipt said '1 pieces'",
+   "codes in Excel's scientific notation are refused with the reason"
+  ],
+  "drop": false
+ },
+ "windows/lecture-notes-organizer": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: notes are listed by subject and date with word counts (Newton's laws: part 1 has 7 words); the Chemistry note 'One mole of carbon-12 is 12 g' has 8 words (carbon-12 counts as two); Physics has 4 notes from 2 to 16 Dec = 1.3 a week; English, last note 27 days ago, is the most behind; a search finds text inside a Word file; adding never overwrites (adds ' (2)'); a revision sheet goes into 'Revision sheets' and is not listed as a note. Limits: only .md, .txt and .docx text is read and searched; PDFs, slides and photos are counted but not read; no tags beyond subject and date.",
+  "fixed": [
+   "subject typed in a different case made a second folder",
+   "default folder (Documents/Lecture notes) was not created when missing",
+   "Office lock files (~$) were listed as notes"
+  ],
+  "drop": false
+ },
+ "windows/unit-circle-trainer": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand against the standard unit-circle table: all 48 sin/cos/tan values for the 16 angles (e.g. sin 210 = -1/2, tan 120 = -sqrt3, tan 90 undefined); reciprocals sec 120 = -2, csc 225 = -sqrt2, sec 30 = 2sqrt3/3; answers such as '1/√3', '2/sqrt3', '−½', '3. -1/2', 'UNDEFINED' and '0.87' are marked right, while '0.8', '__import__(...)' and '1/0' are not; the same quiz number gives the same quiz. Limits: exact values only for multiples of 30 and 45 degrees; other angles are explained with decimals only; no diagram is drawn.",
+  "fixed": [
+   "'sqrt' followed by hundreds of digits overflowed (now refused as unreadable)",
+   "angles shown as '1e+06°' or 179.9998 shown as 180",
+   "'-0' shown for zero values"
+  ],
+  "drop": false
+ },
+ "windows/secure-notes-vault": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: the vault file holds none of the note titles, text, tags or the master password; it uses scrypt with a 16-byte salt and a 12-byte nonce; a wrong master password and one changed character in the sealed data are both refused with a friendly message, and no .part file is left; history keeps the last 10 versions; restoring version 1 brings back the three lines and keeps the newer text in history; after a password change the .bak opens only with the new password. It follows password-manager-local (scrypt N=2^17, AES-GCM, atomic writes with a backup). Limits: overlaps the existing password-protected-notes app but adds notebooks, tags, pins, history and import; a forgotten master password cannot be recovered; imported .txt/.md originals stay on disk (the app says so).",
+  "fixed": [
+   "restore could create a duplicate title (now checked first)",
+   "import accepted binary or very large files",
+   "the backup kept after a password change opened with the old password"
+  ],
+  "drop": false
+ }
+}

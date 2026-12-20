@@ -8,8 +8,10 @@ Percent-encode or decode URLs and query strings.
 
 ## Features
 
-- Component or full-URL encoding
+- Encode a query value or path part, a whole URL, or form data (spaces as +)
 - Decodes + as space for form data
+- Lists the parameters of a query string, decoded
+- Warns when text looks encoded twice
 
 ## Run
 

@@ -24,3 +24,12 @@ test('rejects negative, text, overflow and unknown units', () => {
   assert.throws(() => run('1e305', 'mpa', 'pa'), /too large/);
   assert.throws(() => run('1', 'psi', 'torrr'), /convert to/);
 });
+test('re-audit: tyre and weather checks by hand: 220 kPa = 31.908302 psi; 1 atm = 29.921256 inHg; 1 bar is a 10.197162 m water column', () => {
+  assert.equal(run('220', 'kpa', 'psi').items[0].value, '31.908302'); // 220,000 / 6,894.757
+  assert.equal(run('1', 'atm', 'inhg').items[0].value, '29.921256'); // 101,325 / 3,386.3886
+  assert.equal(run('1', 'bar', 'pa').items[1].value, '10.197162 m'); // 100,000 / 9,806.65
+  assert.equal(run('1', 'pa', 'mpa').items[0].value, '0.000001');
+  assert.equal(run('0', 'psi', 'bar').items[0].value, '0');
+  assert.throws(() => run('', 'psi', 'bar'), /valid number/);
+  assert.throws(() => run('1', 'stone', 'bar'), /convert from/);
+});

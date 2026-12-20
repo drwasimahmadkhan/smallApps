@@ -10,7 +10,11 @@ import com.smallapps.common.fail
 import com.smallapps.common.Dates
 import java.time.YearMonth
 
-fun month(s: String?): YearMonth = try { YearMonth.parse(s?.trim() ?: "") } catch (e: Exception) { fail("Enter the month as YYYY-MM, for example 2026-12.") }
+fun month(s: String?): YearMonth {
+    val ym = try { YearMonth.parse(s?.trim() ?: "") } catch (e: Exception) { fail("Enter the month as YYYY-MM, for example 2026-12.") }
+    if (ym.year !in 1900..2200) fail("The month must be between the years 1900 and 2200.")
+    return ym
+}
 
 /** Lines like "5: 0" or "12 2.5": the day of the month and the litres that day, when it differs from the usual. */
 fun dayChanges(text: String?, ym: YearMonth, label: String): Map<Int, Double> {
@@ -40,14 +44,19 @@ fun buildSpec() = AppSpec(
     val usual = Num.parse(v["usual"], "Usual litres", min = 0.0, max = 1000.0)
     val rate = Num.parse(v["rate"], "Price per litre", min = 0.0, max = 1e6)
     val ch = dayChanges(v["changes"], ym, "Changes")
-    val litres = (1..ym.lengthOfMonth()).sumOf { ch[it] ?: usual }
+    val n = ym.lengthOfMonth()
+    val litres = (1..n).sumOf { ch[it] ?: usual }
+    val usualDays = n - ch.size
+    val delivered = (1..n).count { (ch[it] ?: usual) > 0.0 }
     val bill = litres * rate; val paid = Num.parse(v["paid"], "Already paid", min = 0.0, max = 1e12)
     Output(
         items = listOf("Total milk" to "${Num.fmtSmart(litres, 2)} L", "Bill" to Num.fmt(bill), (if (bill >= paid) "Still to pay" else "Paid in advance") to Num.fmt(Math.abs(bill - paid)),
-            "Delivery days" to "${(1..ym.lengthOfMonth()).count { (ch[it] ?: usual) > 0.0 }} of ${ym.lengthOfMonth()}",
-            "Average per delivery day" to (litres / maxOf(1, (1..ym.lengthOfMonth()).count { (ch[it] ?: usual) > 0.0 })).let { "${Num.fmtSmart(it, 2)} L" },
-            "Days with no milk" to "${(1..ym.lengthOfMonth()).count { (ch[it] ?: usual) == 0.0 }}"),
+            "Delivery days" to "$delivered of $n",
+            "Average per delivery day" to "${Num.fmtSmart(if (delivered == 0) 0.0 else litres / delivered, 2)} L",
+            "Days with no milk" to "${n - delivered}"),
         columns = listOf("Date", "Litres", "Amount"),
-        rows = ch.map { (d, l) -> listOf(ym.atDay(d).toString(), Num.fmtSmart(l, 2), Num.fmt(l * rate)) },
+        rows = ch.map { (d, l) -> listOf(ym.atDay(d).toString(), Num.fmtSmart(l, 2), Num.fmt(l * rate)) } +
+            listOf(listOf("Other $usualDays days at ${Num.fmtSmart(usual, 2)} L", Num.fmtSmart(usualDays * usual, 2), Num.fmt(usualDays * usual * rate)),
+                listOf("Month total", Num.fmtSmart(litres, 2), Num.fmt(bill))),
     )
 }
