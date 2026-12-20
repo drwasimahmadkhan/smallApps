@@ -17,3 +17,14 @@ test('rejects empty text and unknown wrapping', () => {
   assert.throws(() => spec.compute({ text: '  ', quote: 'none' }), /Paste some lines/);
   assert.throws(() => spec.compute({ text: 'a', quote: 'backtick' }), /wrap/);
 });
+test('re-audit: Windows line endings leave no stray \\r, backslashes are escaped inside double quotes', () => {
+  assert.equal(apply('a\r\nb\r\n', { prefix: '', suffix: '', quote: 'single', join: true, joinWith: ',', trim: false, skipBlank: false }), "'a','b'");
+  assert.equal(apply('C:\\temp "x"', { prefix: '', suffix: '', quote: 'double', join: false }), '"C:\\\\temp \\"x\\""');
+});
+test('re-audit: output line count follows the real result', () => {
+  const o = { text: 'a\nb\nc', prefix: '', suffix: '', quote: 'none', trim: true, skipBlank: true };
+  assert.equal(spec.compute({ ...o, join: true, joinWith: ', ' }).items[2].value, 'one line');
+  assert.equal(spec.compute({ ...o, join: true, joinWith: ',\\n' }).items[2].value, '3 lines');
+  assert.equal(spec.compute({ ...o, join: false, joinWith: '' }).items[2].value, '3 lines');
+  assert.equal(spec.compute({ ...o, join: false, joinWith: '' }).items[1].value, '5');
+});

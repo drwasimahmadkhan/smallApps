@@ -66,3 +66,44 @@ def test_bad_tag_and_format(tmp_path):
         app.compute(base(tmp_path, size="abc"))
     with pytest.raises(InputError, match="format"):
         app.compute(base(tmp_path, format="GIF"))
+
+
+def test_16bit_grey_and_sideways_photo(tmp_path):
+    """A 16-bit grey scan used to be skipped with 'image has wrong mode'; a sideways photo is turned upright."""
+    import numpy as np
+    from PIL import Image
+
+    ramp = (np.arange(400 * 200).reshape(200, 400) % 400 * 160).astype(np.uint16)  # 0 .. 63840 across
+    Image.fromarray(ramp).save(tmp_path / "scan.png")
+    assert Image.open(tmp_path / "scan.png").mode == "I;16"
+    make_test_image(tmp_path / "side.jpg", (120, 80), exif_orientation=6, gps=True)
+    r = app.compute(base(tmp_path, recursive=False))
+    assert r.items[0] == ("Thumbnails", "2 of 2")
+    scan = Image.open(tmp_path / "thumbnails" / "scan_thumb.jpg")
+    assert scan.size == (100, 50) and scan.mode == "L"
+    # 8-bit grey: the left edge stays dark, the right edge light (not clipped to white everywhere)
+    assert scan.getpixel((1, 25)) < 30 and scan.getpixel((98, 25)) > 220
+    side = Image.open(tmp_path / "thumbnails" / "side_thumb.jpg")
+    assert side.size == (67, 100)  # 80x120 upright, 80*100/120 = 66.7 -> 67
+    assert 0x8825 not in side.getexif()  # no GPS copied into the thumbnail
+    png = app.compute(base(tmp_path, recursive=False, format="PNG", out=str(tmp_path / "p")))
+    assert png.items[0][1] == "2 of 2" and Image.open(tmp_path / "p" / "scan_thumb.png").mode == "I;16"
+
+
+def test_chosen_folder_inside_source_is_not_rescanned(tmp_path):
+    from PIL import Image
+
+    for d in ("a", "b"):
+        (tmp_path / d).mkdir()
+        make_test_image(tmp_path / d / "same.jpg", (200, 100))
+    v = base(tmp_path, out=str(tmp_path / "mine"))
+    r = app.compute(v)
+    assert [row[0] for row in r.rows] == [str(Path("a") / "same.jpg"), str(Path("b") / "same.jpg")]
+    assert [row[1] for row in r.rows] == ["same_thumb.jpg", "same_thumb (2).jpg"]  # nothing overwritten
+    again = app.compute(v)
+    assert again.items[0] == ("Thumbnails", "2 of 2")  # the two thumbnails in "mine" were not picked up
+    assert len(list((tmp_path / "mine").iterdir())) == 4
+    assert Image.open(tmp_path / "mine" / "same_thumb (2).jpg").size == (100, 50)
+    (tmp_path / "f.txt").write_text("x")
+    with pytest.raises(InputError, match="is a file"):
+        app.compute(base(tmp_path, out=str(tmp_path / "f.txt")))

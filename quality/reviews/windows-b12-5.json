@@ -1,0 +1,151 @@
+{
+ "windows/delivery-challan-maker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 120 Bags + 30 bags + 2.5 tons + Tiles 40 (no unit) gives 150 Bags, 2.5 tons, 40 pcs; 80 lines of 1..80 cartons total 80x81/2 = 3,240 cartons; register DC-0009 gives DC-0010 and a repeat dc-0010 is refused. PDF text read back with pypdf shows both copies (Customer copy / Office copy) with vehicle and PO no. Limits: the built-in PDF font has no Urdu script, so Urdu names are refused with a message; no prices by design (a challan is not a bill).",
+  "fixed": [
+   "A unit up to 20 characters could run into the Remarks column of the PDF: units are now limited to 12 characters"
+  ],
+  "drop": false
+ },
+ "windows/payroll-manager": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand for December 2026 on a 30-day basis: Ali 40,000 + 5,000 = 45,000, day rate 1,500, 2 absent = 3,000, 10 h overtime at double = 1,500/8 x 2 x 10 = 3,750, net 45,750 - 3,000 advance = 42,750; Kamran half-day absent 616.67 -> 617 and 4 h overtime 1,233.33 -> 1,233, net 37,616; total net 110,866 = One Lakh Ten Thousand Eight Hundred Sixty Six Rupees. On the days-in-month basis December (31 days) gives 2,903 and 3,629, February 2026 (28 days) 3,214; 26-day basis 3,462 and 4,327. Slips PDF read back: two slips a page with words. Limits: income tax and EOBI are typed amounts, not worked out from slabs (they change every budget); overtime is on full monthly pay, not basic only; Urdu names cannot go on the PDF slips (built-in font) but work in the table.",
+  "fixed": [
+   "Error messages for an unknown or bad column showed the column name in lower case; they now show it as typed",
+   "Unused helper code left from drafting was removed"
+  ],
+  "drop": false
+ },
+ "windows/gst-sales-tax-report": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with six sales at 18% including tax: 1,180 = 1,000 + 180; 590 = 500 + 90 with 4% further tax 20 (no NTN); 2,360 = 2,000 + 360; 1,000 exempt; a return of -1,180 takes off 1,000 + 180; 1,170 at 17% = 1,000 + 170 with further tax 40. Totals: value 4,500, output tax 620, further tax 60, less 300 input tax = 380 payable; November 1,500/270/20 and December 3,000/350/40. Before-tax 99.99 at 18% gives 18.00; 99.99 including 17% gives value 85.46 and tax 14.53. A file with its own tax column is used as is and a row 10 rupees away from its rate is flagged. Limits: rates (18% standard, further tax) are example inputs, not kept current; it summarises sales, it does not fill or file the FBR return, and Excel files must be saved as CSV first.",
+  "fixed": [
+   "Row errors said \"Row 3 of the book\" for a sales file the app does not keep: they now name the file (Row 3 of sales.csv)"
+  ],
+  "drop": false
+ },
+ "windows/bank-reconciliation-helper": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: statement closing 47,850, book closing 44,000. Deposit 20,000 (2 Dec book / 3 Dec bank) and cheques 1001 (statement writes 001001) and 1002 (5 days to clear) match; left over are cheque 1003 for 12,000 not presented, 9,000 deposit not credited, 350 charges and 1,200 profit not in the book. 47,850 + 9,000 - 12,000 = 44,850 = 44,000 + 1,200 - 350, so reconciled. With 3 days allowed, cheque 1002 stays on both sides with a hint naming the other date. An overdraft balance written 5000 Dr reads as -5,000; a cheque of 2,500 in the book but 2,000 in the bank is left unmatched and a wrong book balance shows the 500 not explained. Limits: matches on exact amount only (one cheque split into two bank lines is not matched); PDF statements must first be downloaded as CSV/Excel; both files should cover the same period.",
+  "fixed": [
+   "A test case rewrote the cash book file and hid a later check; the test was reordered so each refusal is really reached",
+   "Cheque numbers with leading zeros in bank downloads (001001) did not match the book (1001): zeros are now dropped before comparing"
+  ],
+  "drop": false
+ },
+ "windows/customer-database": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on a 4-row file where C-0002 is changed on 10 Dec: the last row counts (Clifton, new email) and Customer since stays 02-Dec-2026; search +923001234567 finds 0300-1234567; lahore + Wholesale gives C-0001 and C-0003; adding a customer with 03001234567 is refused as Al-Noor Builders number. Add, change (- empties a box), mark inactive and re-use the number all append rows (5 lines in the file, none rewritten). Export of 2 Lahore customers to CSV and Sara to vCard 3.0 read back; a second export goes to lahore (2).csv. Limits: one phone number per customer; overlaps with Contacts Book for people, but adds codes, type, NTN/CNIC and credit limit for a business; no import from other software.",
+  "fixed": [
+   "Customer codes typed as C-9 or c-0001 were not found (only the exact C-0009 matched): codes are now read the same however they are typed"
+  ],
+  "drop": false
+ },
+ "windows/rental-equipment-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on 17 Dec 2026: R-1 100 chairs at 20 for 2 days = 4,000; 6 of 10 tables back after 4 days at 150 = 3,600; 4 tables still out 16 days = 9,600; damage 800; less 5,000 deposit = 13,000 to collect, 14 days late. R-2 generator 3,000 x 7 days = 21,000 less 10,000 deposit = 11,000; returning it today with an empty qty returns all; a 12,000 payment leaves 1,000 to refund. Same-day rent counts 1 day. Over-returns, returns of items not out, due dates before the date out and future dates are refused; a hand-edited row that returns 101 of 100 chairs is reported by row. Limits: rent is by day only (no hourly or weekly rates, no late-fee rate separate from the daily rate); it does not know how many of an item you own, so it cannot stop renting out more than you have.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/workshop-job-cards": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: job J-1 parts 6,500 + 950 + 4 x 850 = 10,850, labour 1.5 h x 2,000 = 3,000, bill 13,850 against an estimate of 15,000, paid 5,000, 8,850 due, Ready, 16 days open on 17 Dec; J-2 300 + 1,200 - 100 discount = 1,400 fully paid and delivered, so only J-1 is open; totals parts 12,050 and labour 3,300. A new job with AC gas 3,500 and labour 1,000 is 4,500 due, the written CSV row is checked, and the PDF job card read back shows the lines and Four Thousand Five Hundred Rupees only. A hand-edited row whose Amount is not Qty x Rate is refused by row, parts after delivery and entries before the job was opened are refused. Limits: no stock of parts (use Inventory Manager), no sales tax line on the bill, PDF text must be English letters.",
+  "fixed": [
+   "Next-job-number code used a backslash inside an f-string, which is a syntax error before Python 3.12: moved out of the f-string"
+  ],
+  "drop": false
+ },
+ "windows/pharmacy-stock-expiry-tracker": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on 17 Dec 2026: Augmentin expiry Nov-2026 means 30 Nov, so expired 17 days ago, 20 x 450 = 9,000; 30 Panadol sold without a batch come out of B123 first (it expires first) leaving 20 to 31 Jan 2027 = 45 days, worth 600; Brufen counted at 8, expiring 15 Mar 2027 = 14 + 31 + 28 + 15 = 88 days, worth 960; B200 to 31 Dec 2027 = 379 days is OK; total stock 13,760. Feb-28 expires 29 Feb 2028 (leap year). A second stock-in of B200 at 35 gives a weighted average cost of 33. Selling more than is in stock, a batch re-entered with another expiry, month 13 and part units are refused and the book is rolled back (still 7 lines). Limits: whole units only (no loose tablets), no sale prices or profit (see Inventory Manager), and no reminder pop-ups: the report must be opened.",
+  "fixed": [
+   "Expiry written the ISO way (2026-11) was refused as not a date: it is now read as the end of November 2026"
+  ],
+  "drop": false
+ },
+ "windows/school-result-processor": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand for class 8-A with English and Urdu out of 100 and Maths out of 75: Sara 90 + 85 + 70 = 245/275 = 89.09% A1 1st; Ali and Hina 210/275 = 76.36% A share 2nd; Bilal fails English (30 < 33) and is 4th; Usman absent in Urdu fails, while his Maths 25 passes because 33% of 75 is 24.75; Zara has no Maths and is Incomplete with no position. Class average (89.09 + 76.36 + 43.64 + 76.36 + 27.27) / 5 = 62.54%. Subject analysis: English average 390/6 = 65, highest 90 Sara, lowest 30 Bilal, 5 of 6 passed = 83.33%; Maths average 51 = 68.00%. Entering Zara 06 | 50 completes her at 170/275 = 61.82% B, 4th. Re-entering a mark is refused unless Replace is ticked; a wrong name for a roll no, marks above the total and a changed total are refused and nothing is added. Limits: no printed report cards (Report Card Generator does those from a sheet), positions are for the whole class, not per section, and the scale is one for all subjects.",
+  "fixed": [
+   "Roll numbers with letters (8a-12) were not put in capitals because of operator precedence, so 8a-12 and 8A-12 could count as two students: fixed"
+  ],
+  "drop": false
+ },
+ "windows/business-dashboard-csv": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with 7 rows (one a return of 450): net 300 + 700 + 750 + 900 + 700 + 1,500 - 450 = 4,400; 6 sales of 4,850 average 808.33; Oct 1,000, Nov 2,350 (+135.00%), Dec 1,050 ((1,050 - 2,350)/2,350 = -55.32%); top item Sugar 2,550; Cash 2,800 with cash/Cash taken as one; Saturday 2,200 and Thursday 1,000 (weekdays checked on a calendar). Weekly totals from Qty x Rate (3 x 20.50 = 61.50) show an empty week as 0 and -100.00%, and a change from 0 as n/a. The four SVG charts in the saved page parse as XML, item names are HTML-escaped, a second run saves dashboard (2).html. Limits: the window itself cannot draw charts, so the charts are only in the saved web page (said in the note); no profit (no cost column), one file at a time.",
+  "fixed": [
+   "The period change percentage was first formatted from a float; it is now worked out exactly and rounded half up to 2 decimals",
+   "Test expectations were corrected to the paisa (average sale 808.33, not 808): the app was right to show paisa"
+  ],
+  "drop": false
+ },
+ "windows/photo-renamer-by-exif-date": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audited. Junctions: the folder is read with images.collect, which uses the junction-safe walk_files; a test with a linked folder inside the chosen folder confirms the photo behind the link is not renamed. Checked by hand: 2023:12:31 23:59:58 with prefix Murree trip and the 20240506_070809 pattern gives Murree trip 20231231_235958.jpg; two photos taken the same second get (2); a photo with only DateTimeDigitized 2022:01:02 03:04:05 becomes 2022-01-02 03.04.05.jpg and is labelled date digitised; a clockless camera date 0000:00:00 00:00:00 counts as no date. If a file with the planned name appears after the preview it is not replaced and that photo is reported. Limits: HEIC/RAW photos are not read (Pillow cannot), and the undo list is a text file, not an undo button.",
+  "fixed": [
+   "Photos that could not be renamed were only counted, not named: each now shows NOT RENAMED with the reason (target already exists, file in use)",
+   "The undo log was written only after the whole batch, so a run that stopped half way left renamed photos with no log: each line is now written as soon as that photo is renamed",
+   "The EXIF DateTime fallback (which editing software changes) was labelled date taken; the source is now named (date taken, date digitised, or EXIF date that may be an edit date) and a clockless 0000:00:00 DateTimeOriginal falls through to the next field",
+   "A failed second step of a case-only rename could leave the photo under a temporary .~case name: it is now put back"
+  ],
+  "drop": false
+ },
+ "windows/pdf-unlocker-own-files": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audited. No folder walk, so the junction issue does not apply. Checked by hand: a 2-page AES-256 PDF with open password pw123 and owner password boss-pw unlocks to an unencrypted copy whose pages still read Hello / World; pw123 reports open password and boss-pw owner password; with copying not allowed the removed limit listed is copying text; a limits-only PDF opens with no password. A Unicode password (pässwörd ۱۲۳) works; a second run saves locked unlocked (2).pdf, a name without .pdf gets it, and the original stays encrypted. Wrong passwords, a text file renamed .pdf, a .txt and a missing file get plain messages. Limits: it never guesses or cracks passwords (by design), one file at a time.",
+  "fixed": [
+   "A password pasted with a stray space or line break (common when copied from an email) was rejected as not correct: the app now tries it once more without the outer spaces",
+   "Added tests for Unicode passwords, never replacing an earlier output, the added .pdf extension, and damaged or non-PDF files"
+  ],
+  "drop": false
+ },
+ "windows/pdf-watermark": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audited. No folder walk, so the junction issue does not apply. Checked by hand: DRAFT in Helvetica is 722 + 722 + 667 + 611 + 611 = 3,333/1000 em = 199.98 pt at 60 pt, and on a 612 x 792 page the diagonal (52.3 degrees, corner to corner) puts the middle of the text at the page centre (306, 396); 40 W at 60 pt (2,265.6 pt) shrinks to 90% of the width = 550.8 pt; Top baseline on Letter is 792 - 36 - 0.7 x 60 = 714. Page ranges stamp only the chosen pages, rotated pages are handled, Urdu text and 0% opacity are refused. Limits: built-in Helvetica only (no Urdu script), text watermarks only (no image/logo), one file at a time.",
+  "fixed": [
+   "On a small page (a 144 x 72 pt ticket or label) Top and Bottom text could fall off the page, because the 36 pt margin and the text height did not shrink: text height is capped to the page and the margin scales with it",
+   "A PDF with print/copy limits but no open password was watermarked into a copy without those limits, silently: the result now says the limits are not kept and how to add protection again"
+  ],
+  "drop": false
+ }
+}

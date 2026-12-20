@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from smallapps_win.images import open_image
+from smallapps_win.images import DEEP_MODES, open_image
 from smallapps_win.spec import fail
 
 OWN_FOLDER = re.compile(r"thumbnails( \(\d+\))?", re.I)
@@ -19,7 +19,10 @@ def thumbnail(path, size: int, square: bool):
     if square:
         side = min(size, img.width, img.height)  # a small picture is cropped, not blown up
         return ImageOps.fit(img, (side, side), Image.Resampling.LANCZOS)
-    img.thumbnail((size, size), Image.Resampling.LANCZOS)
+    # Pillow's fast pre-shrink (reduce) refuses 16/32-bit grey pictures ("image has wrong mode"),
+    # so those are shrunk in one Lanczos step instead.
+    gap = None if img.mode in DEEP_MODES else 2.0
+    img.thumbnail((size, size), Image.Resampling.LANCZOS, reducing_gap=gap)
     return img
 
 
@@ -32,14 +35,9 @@ def check_tag(tag: str) -> str:
     return tag
 
 
-def skip_own_output(paths, root) -> list:
-    """Drop images inside earlier 'thumbnails' folders, so a re-run does not thumbnail the thumbnails."""
-    out = []
-    for p in paths:
-        try:
-            parts = p.relative_to(root).parts[:-1]
-        except ValueError:
-            parts = ()
-        if not any(OWN_FOLDER.fullmatch(x) for x in parts):
-            out.append(p)
-    return out
+def shown_name(path, root) -> str:
+    """The picture's name as shown in the table: with its subfolder when it came from one."""
+    try:
+        return str(path.relative_to(root))
+    except ValueError:
+        return path.name

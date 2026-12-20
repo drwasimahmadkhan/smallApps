@@ -30,3 +30,10 @@ test('rejects negative, text, overflow and unknown units', () => {
   assert.throws(() => run('1', 'm', 'furlong'), /convert to/);
   assert.throws(() => run('1', 'cubit', 'm'), /convert from/);
 });
+test('re-audit: 6 ft = 1.8288 m = 182.88 cm; 100 gaz = 91.44 m; a value too small to show is refused, not shown as 0', () => {
+  assert.equal(run('6', 'ft', 'm').items[0].value, '1.8288');
+  assert.equal(run('6', 'ft', 'cm').items[0].value, '182.88');
+  assert.equal(run('100', 'yd', 'm').items[0].value, '91.44');
+  assert.equal(run('0', 'm', 'ft').items[0].value, '0');
+  assert.throws(() => run('1e-320', 'um', 'km'), /too small/);
+});

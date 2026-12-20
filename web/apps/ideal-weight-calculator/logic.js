@@ -6,11 +6,15 @@
   const meta = { slug: 'ideal-weight-calculator', name: 'Ideal Weight Calculator', tagline: 'Healthy weight range for your height',
     features: ['Healthy range from BMI 18.5 to 24.9', 'Asian cut-off option (18.5 to 22.9)', 'Height in cm or feet and inches', 'Shows the common formulas side by side'] };
   function heightCm(v) {
-    if (v.unit === 'ftin') {
+    const unit = L.choice({ cm: 'cm', ftin: 'ftin' }, String(v.unit || 'cm'), 'height unit');
+    if (unit === 'ftin') {
       const ft = L.num(v.feet, 'Feet', { min: 2, max: 8 });
       const inch = String(v.inches === undefined ? '' : v.inches).trim() === '' ? 0 : L.num(v.inches, 'Inches', { min: 0 });
       if (inch >= 12) L.fail('Inches must be from 0 to 11.');
-      return (ft * 12 + inch) * 2.54;
+      if (inch > 0 && !Number.isInteger(ft)) L.fail('Enter whole feet when you also give inches, for example 5 feet 7 inches.');
+      const cm = (ft * 12 + inch) * 2.54;
+      if (cm > 250) L.fail('Height must be at most 250 cm (8 feet 2 inches).');
+      return cm;
     }
     return L.num(v.cm, 'Height', { min: 60, max: 250 });
   }

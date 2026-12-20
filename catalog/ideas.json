@@ -1,17 +1,17 @@
 {
  "summary": {
   "total": 1000,
-  "built": 578,
+  "built": 658,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 244
+    "built": 304
    },
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 123
+    "built": 143
    },
    "android": {
     "label": "Android",
@@ -1748,7 +1748,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Reusable checklists you can tick and reset",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/checklist-maker"
   },
   {
@@ -1758,7 +1758,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Objectives with key results and progress",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/goal-planner-okr"
   },
   {
@@ -1788,7 +1788,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Track time per project and export CSV",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/time-tracker"
   },
   {
@@ -1808,7 +1808,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Books to read with progress",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/reading-list-tracker"
   },
   {
@@ -1928,7 +1928,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Packing list by trip type and length",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/packing-list-generator"
   },
   {
@@ -1938,7 +1938,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Shared-format grocery list with categories",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/grocery-list"
   },
   {
@@ -1948,7 +1948,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Weekly meals with an auto grocery list",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/meal-planner"
   },
   {
@@ -1958,7 +1958,7 @@
    "platform": "web",
    "category": "Productivity",
    "tagline": "Assign rotating household chores",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/chore-chart"
   },
   {
@@ -2438,7 +2438,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Fertile window from cycle length",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/ovulation-calculator"
   },
   {
@@ -2478,7 +2478,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Protein, carbs and fat targets",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/macro-calculator"
   },
   {
@@ -2498,7 +2498,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Record readings and see the category",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/blood-pressure-log"
   },
   {
@@ -2508,7 +2508,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Track glucose readings with averages",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/blood-sugar-log"
   },
   {
@@ -2518,7 +2518,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Doses and times as a printable chart",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/medicine-schedule-planner"
   },
   {
@@ -2568,7 +2568,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Feeds, sleep and diapers tracker",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/baby-feeding-log"
   },
   {
@@ -2598,7 +2598,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Water plan between iftar and sehri",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/ramadan-hydration-planner"
   },
   {
@@ -2658,7 +2658,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Log foods and calories per day",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/calorie-counter"
   },
   {
@@ -2688,7 +2688,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Rate your mood daily and see trends",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/mood-tracker"
   },
   {
@@ -2718,7 +2718,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Cycle dates and predictions stored privately",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/period-tracker"
   },
   {
@@ -2728,7 +2728,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Professional invoices with tax and print to PDF",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/invoice-generator"
   },
   {
@@ -2738,7 +2738,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Price quotes with items, discount and validity",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/quotation-maker"
   },
   {
@@ -2748,7 +2748,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Simple payment receipts to print",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/receipt-generator"
   },
   {
@@ -2758,7 +2758,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "POs with supplier and items",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/purchase-order-generator"
   },
   {
@@ -2768,7 +2768,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Monthly payslips for staff",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/salary-slip-generator"
   },
   {
@@ -2788,7 +2788,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Simple P&L from income and expenses",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/profit-and-loss-statement"
   },
   {
@@ -2808,7 +2808,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Stock levels with reorder alerts",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/inventory-tracker"
   },
   {
@@ -2818,7 +2818,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Contacts, notes and follow-up dates",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/customer-list-mini-crm"
   },
   {
@@ -2868,7 +2868,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Leave balance per employee",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/employee-leave-tracker"
   },
   {
@@ -3038,7 +3038,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Cost by weight and dimensions",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/shipping-cost-calculator"
   },
   {
@@ -3048,7 +3048,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Courier dimensional weight",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/volumetric-weight-calculator"
   },
   {
@@ -3078,7 +3078,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Shop price lists to print",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/price-list-maker"
   },
   {
@@ -3088,7 +3088,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Delivery challans with items",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/delivery-note-generator"
   },
   {
@@ -3098,7 +3098,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Staff expense claim with totals",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/expense-claim-form"
   },
   {
@@ -3108,7 +3108,7 @@
    "platform": "web",
    "category": "Business",
    "tagline": "Track petty cash in and out",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/petty-cash-book"
   },
   {
@@ -3518,7 +3518,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Duration between two times",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/time-duration-calculator"
   },
   {
@@ -3528,7 +3528,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Weekday of any date",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/date-to-day-finder"
   },
   {
@@ -3578,7 +3578,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Final grade from weighted parts",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/grade-calculator-weighted"
   },
   {
@@ -3588,7 +3588,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Solve any of the three",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/speed-distance-time"
   },
   {
@@ -3618,7 +3618,7 @@
    "platform": "web",
    "category": "Converters & Calculators",
    "tagline": "Scale recipe quantities for servings",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/recipe-scaler"
   },
   {
@@ -3978,7 +3978,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Shared household spending log",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/family-expense-tracker"
   },
   {
@@ -3988,7 +3988,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Stars and rewards for good habits",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/kids-reward-chart"
   },
   {
@@ -4008,7 +4008,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Save and search family recipes",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/recipe-box"
   },
   {
@@ -4018,7 +4018,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "List valuables for insurance",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/home-inventory"
   },
   {
@@ -4028,7 +4028,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Watering reminders by plant",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/plant-watering-schedule"
   },
   {
@@ -4038,7 +4038,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Track electricity and gas readings",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/utility-meter-log"
   },
   {
@@ -4048,7 +4048,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Monthly rent receipts",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/rent-receipt-generator"
   },
   {
@@ -4058,7 +4058,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Rent paid and due per tenant",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/tenant-rent-tracker"
   },
   {
@@ -4168,7 +4168,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Fees per child per term",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/school-fee-planner"
   },
   {
@@ -4178,7 +4178,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Track tutor payments",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/tuition-fee-tracker"
   },
   {
@@ -4188,7 +4188,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Plan appliance use within a load limit",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/electricity-load-planner"
   },
   {
@@ -4198,7 +4198,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Daily household water use",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/water-usage-calculator"
   },
   {
@@ -4208,7 +4208,7 @@
    "platform": "web",
    "category": "Home & Family",
    "tagline": "Guests with headcount and dietary needs",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/guest-list-manager"
   },
   {
@@ -4228,7 +4228,7 @@
    "platform": "web",
    "category": "Travel",
    "tagline": "Plan costs per day of a trip",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/trip-budget-planner"
   },
   {
@@ -4278,7 +4278,7 @@
    "platform": "web",
    "category": "Travel",
    "tagline": "Check luggage within limits",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/travel-packing-weight"
   },
   {
@@ -4298,7 +4298,7 @@
    "platform": "web",
    "category": "Travel",
    "tagline": "Share fuel cost among riders",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/road-trip-fuel-splitter"
   },
   {
@@ -4308,7 +4308,7 @@
    "platform": "web",
    "category": "Travel",
    "tagline": "Duration across time zones",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/flight-time-calculator"
   },
   {
@@ -4318,7 +4318,7 @@
    "platform": "web",
    "category": "Travel",
    "tagline": "Compare nightly cost with taxes",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/hotel-cost-comparator"
   },
   {
@@ -4388,7 +4388,7 @@
    "platform": "web",
    "category": "Security & Privacy",
    "tagline": "Memorable word passphrases",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/passphrase-generator"
   },
   {
@@ -4428,7 +4428,7 @@
    "platform": "web",
    "category": "Security & Privacy",
    "tagline": "Organise backup codes to print",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/2fa-backup-code-formatter"
   },
   {
@@ -4438,7 +4438,7 @@
    "platform": "web",
    "category": "Security & Privacy",
    "tagline": "Random PINs without patterns",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/random-pin-generator"
   },
   {
@@ -4498,7 +4498,7 @@
    "platform": "web",
    "category": "Security & Privacy",
    "tagline": "Verify a download's SHA-256",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/file-hash-checker"
   },
   {
@@ -5608,7 +5608,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Invoices saved as PDF offline",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/invoice-generator-desktop"
   },
   {
@@ -5628,7 +5628,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Convert Markdown notes to PDF",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/markdown-to-pdf"
   },
   {
@@ -7128,7 +7128,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Delivery notes to print",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/delivery-challan-maker"
   },
   {
@@ -7138,7 +7138,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Staff salaries and slips",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/payroll-manager"
   },
   {
@@ -7148,7 +7148,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Tax summary from sales",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/gst-sales-tax-report"
   },
   {
@@ -7208,7 +7208,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Match bank statement to book",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/bank-reconciliation-helper"
   },
   {
@@ -7218,7 +7218,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Customers with search and export",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/customer-database"
   },
   {
@@ -7238,7 +7238,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Items rented and due back",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/rental-equipment-tracker"
   },
   {
@@ -7248,7 +7248,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Repair jobs with parts and labour",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/workshop-job-cards"
   },
   {
@@ -7258,7 +7258,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Medicines nearing expiry",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pharmacy-stock-expiry-tracker"
   },
   {
@@ -7288,7 +7288,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Marks entry and results",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/school-result-processor"
   },
   {
@@ -7318,7 +7318,7 @@
    "platform": "windows",
    "category": "Business",
    "tagline": "Charts from sales CSV",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/business-dashboard-csv"
   },
   {
@@ -7348,7 +7348,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Exam schedule without clashes",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/exam-timetable-maker"
   },
   {
@@ -7358,7 +7358,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Teachers and rooms timetable",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/class-timetable-generator"
   },
   {
@@ -7378,7 +7378,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Random papers from a question bank",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/question-paper-generator"
   },
   {
@@ -7398,7 +7398,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Printable arithmetic sheets",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/math-worksheet-printer"
   },
   {
@@ -7438,7 +7438,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Matrix operations and equations",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/matrix-solver"
   },
   {
@@ -7448,7 +7448,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Linear systems and quadratics",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/equation-solver"
   },
   {
@@ -7468,7 +7468,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Track daily recitation progress",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/quran-reading-tracker"
   },
   {
@@ -7478,7 +7478,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Subjects and revision plan",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/study-planner-desktop"
   },
   {

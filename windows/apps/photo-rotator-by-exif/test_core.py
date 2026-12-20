@@ -66,3 +66,27 @@ def test_odd_tags_and_bad_inputs(tmp_path):
     (tmp_path / "f.txt").write_text("x")
     with pytest.raises(InputError, match="is a file"):
         app.compute({**base, "out": str(tmp_path / "f.txt")})
+
+
+def test_rerun_with_subfolders_and_unreadable_files(tmp_path):
+    from PIL import Image
+
+    for d in ("day1", "day2"):
+        (tmp_path / d).mkdir()
+        make_test_image(tmp_path / d / "IMG_1.jpg", (120, 80), exif_orientation=8)
+    base = {"files": "", "folder": str(tmp_path), "recursive": True, "quality": "95", "out": ""}
+    r = app.compute(base)
+    assert r.items[0] == ("Photos fixed", "2 of 2")
+    assert [row[0] for row in r.rows] == [str(Path("day1") / "IMG_1.jpg"), str(Path("day2") / "IMG_1.jpg")]
+    assert [row[2] for row in r.rows] == ["IMG_1.jpg", "IMG_1 (2).jpg"]  # same names never overwrite
+    assert Image.open(tmp_path / "upright" / "IMG_1 (2).jpg").size == (80, 120)
+    again = app.compute(base)  # the copies in "upright" are not picked up as more photos
+    assert again.items[0] == ("Photos fixed", "2 of 2") and (tmp_path / "upright (2)").is_dir()
+
+    junk = tmp_path / "junk"
+    junk.mkdir()
+    (junk / "broken.jpg").write_bytes(b"not a picture")
+    r = app.compute({**base, "folder": str(junk), "recursive": False})
+    assert r.items[2] == ("Could not be read", "1")
+    assert "could be read as a picture" in r.note and "already upright" not in r.note
+    assert r.rows[0][1].startswith("Skipped")
