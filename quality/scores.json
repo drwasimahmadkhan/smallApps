@@ -695,8 +695,8 @@
     "edges": 9
    },
    "measured": {
-    "tests": 7,
-    "asserts": 15,
+    "tests": 8,
+    "asserts": 18,
     "errors": 3,
     "validate": 3,
     "inputs": 3,
@@ -3063,9 +3063,9 @@
     "edges": 9
    },
    "measured": {
-    "tests": 8,
-    "asserts": 23,
-    "errors": 7,
+    "tests": 9,
+    "asserts": 27,
+    "errors": 9,
     "validate": 9,
     "inputs": 9,
     "outputs": 3,
