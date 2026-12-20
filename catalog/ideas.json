@@ -1,22 +1,22 @@
 {
  "summary": {
   "total": 1000,
-  "built": 954,
+  "built": 991,
   "by_platform": {
    "web": {
     "label": "Web",
     "total": 450,
-    "built": 442
+    "built": 449
    },
    "windows": {
     "label": "Windows",
     "total": 300,
-    "built": 276
+    "built": 299
    },
    "android": {
     "label": "Android",
     "total": 250,
-    "built": 236
+    "built": 243
    }
   }
  },
@@ -2558,7 +2558,7 @@
    "platform": "web",
    "category": "Health & Fitness",
    "tagline": "Height and weight percentile for children",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/child-growth-percentile"
   },
   {
@@ -3808,7 +3808,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Search open-source icons and copy SVG",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/icon-search-open-icons"
   },
   {
@@ -3818,7 +3818,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Record screen to a video file",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/screen-recorder-browser"
   },
   {
@@ -3828,7 +3828,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Record voice notes in the browser",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/audio-recorder"
   },
   {
@@ -3838,7 +3838,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Cut audio clips",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/audio-trimmer"
   },
   {
@@ -3848,7 +3848,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Convert short clips to GIF",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/video-to-gif"
   },
   {
@@ -3858,7 +3858,7 @@
    "platform": "web",
    "category": "Design & Media",
    "tagline": "Save frames from a video",
-   "status": "planned",
+   "status": "built",
    "path": "web/apps/video-frame-grabber"
   },
   {
@@ -5188,7 +5188,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Convert audio formats with FFmpeg",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/audio-converter"
   },
   {
@@ -5218,7 +5218,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Trim video clips without re-encoding",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/video-cutter"
   },
   {
@@ -5228,7 +5228,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Join video clips",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/video-merger"
   },
   {
@@ -5238,7 +5238,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Shrink videos for sharing",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/video-compressor"
   },
   {
@@ -5358,7 +5358,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Take timed webcam photos",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/webcam-snapshot"
   },
   {
@@ -5368,7 +5368,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Record screen to MP4",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/screen-recorder"
   },
   {
@@ -5378,7 +5378,7 @@
    "platform": "windows",
    "category": "Images & Media",
    "tagline": "Record microphone to WAV/MP3",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/audio-recorder"
   },
   {
@@ -5478,7 +5478,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Export PDF pages as images",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pdf-to-images"
   },
   {
@@ -5548,7 +5548,7 @@
    "platform": "windows",
    "category": "Documents & PDF",
    "tagline": "Convert DOCX files to PDF",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/word-to-pdf-batch"
   },
   {
@@ -5938,7 +5938,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "History of copied text",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/clipboard-manager"
   },
   {
@@ -5948,7 +5948,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Open apps with keyboard shortcuts",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/hotkey-launcher"
   },
   {
@@ -5978,7 +5978,7 @@
    "platform": "windows",
    "category": "System & Maintenance",
    "tagline": "Per-app volume control",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/volume-mixer-shortcuts"
   },
   {
@@ -6278,7 +6278,7 @@
    "platform": "windows",
    "category": "Developer Tools",
    "tagline": "Annotate screenshots for bug reports",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/screenshot-to-code-notes"
   },
   {
@@ -6488,7 +6488,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Focus timer in the system tray",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pomodoro-timer-tray"
   },
   {
@@ -6508,7 +6508,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Timed reminders with messages",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/reminder-popup"
   },
   {
@@ -6528,7 +6528,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Time spent per application",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/app-usage-tracker"
   },
   {
@@ -6548,7 +6548,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Plan your day in blocks",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/daily-planner-desktop"
   },
   {
@@ -6558,7 +6558,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Pop up a note with a hotkey",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/quick-notes-hotkey"
   },
   {
@@ -6678,7 +6678,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "WPM test offline",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/typing-speed-test-desktop"
   },
   {
@@ -6688,7 +6688,7 @@
    "platform": "windows",
    "category": "Productivity",
    "tagline": "Block distracting sites for a period",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/focus-mode-blocker"
   },
   {
@@ -7388,7 +7388,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Typing lessons offline",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/typing-tutor-desktop"
   },
   {
@@ -7508,7 +7508,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Hear and repeat words",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/pronunciation-practice"
   },
   {
@@ -7518,7 +7518,7 @@
    "platform": "windows",
    "category": "Education",
    "tagline": "Counting and alphabet games",
-   "status": "planned",
+   "status": "built",
    "path": "windows/apps/kids-learning-games"
   },
   {
@@ -7528,7 +7528,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Daily water goal with reminders and a progress ring",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/water-reminder"
   },
   {
@@ -7588,7 +7588,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Alarms for doses with taken log",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/medicine-reminder"
   },
   {
@@ -7698,7 +7698,7 @@
    "platform": "android",
    "category": "Health & Fitness",
    "tagline": "Periodic posture nudges",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/posture-reminder-mobile"
   },
   {
@@ -8288,7 +8288,7 @@
    "platform": "android",
    "category": "Productivity",
    "tagline": "Record and label voice notes",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/voice-notes"
   },
   {
@@ -8588,7 +8588,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Scan codes with the camera",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/qr-and-barcode-scanner"
   },
   {
@@ -8648,7 +8648,7 @@
    "platform": "android",
    "category": "Utilities",
    "tagline": "Zoom with the camera",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/magnifier"
   },
   {
@@ -9428,7 +9428,7 @@
    "platform": "android",
    "category": "Home & Family",
    "tagline": "Send location to contacts",
-   "status": "planned",
+   "status": "built",
    "path": "android/apps/emergency-sos"
   },
   {

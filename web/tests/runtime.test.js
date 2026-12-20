@@ -636,3 +636,299 @@ test('a pad without a canvas is explained; Reset asks before throwing a drawing 
   assert.equal(d.querySelectorAll('.sa-draw-canvas').length, 1, 'one fresh pad');
   w.close();
 });
+
+// ---- Audio, video and recorders: fakes stand in for Web Audio, <video>, getUserMedia and MediaRecorder ----
+const LM = require('../shared/lib.js');
+
+/** A Web Audio decoder that turns each file byte into one sample (byte / 255), at the rate asked for. */
+function fakeAudioDecoder(w, opts) {
+  const o = opts || {};
+  w.OfflineAudioContext = class {
+    constructor(ch, n, rate) { this.rate = rate; }
+    decodeAudioData(buf, ok, bad) {
+      const bytes = new Uint8Array(buf);
+      if (o.broken || bytes[0] === 0xEE) return Promise.reject(new Error('EncodingError'));
+      const len = o.length || bytes.length, rate = this.rate;
+      const data = new w.Float32Array(Math.min(len, bytes.length)).map((x, i) => bytes[i] / 255);
+      const buffer = { length: len, numberOfChannels: o.channels || 1, sampleRate: rate, getChannelData: () => data };
+      if (o.callbacks) { setTimeout(() => ok(buffer), 0); return undefined; } // old Safari: callbacks, no promise
+      return Promise.resolve(buffer);
+    }
+  };
+}
+
+test('an audio input decodes the file in the page, shares the samples between runs and is never saved', async () => {
+  const seen = [];
+  const spec = { inputs: [{ id: 'song', label: 'Audio file', type: 'audio', sampleRate: 8000 }, { id: 'n', label: 'N', type: 'number', value: '1' }],
+    compute: v => { seen.push(v.song); const a = LM.audioInput(v.song); return { items: [{ label: 'Audio', value: a ? a.frames + ' frames at ' + a.sampleRate + ' Hz' : 'none' }] }; } };
+  const w = boot(spec, null, null, x => { fakeAudioDecoder(x); x.URL.createObjectURL = () => 'blob:fake'; x.URL.revokeObjectURL = () => {}; });
+  assert.equal(w.document.getElementById('f_song').getAttribute('type'), 'file');
+  assert.match(w.document.getElementById('f_song').getAttribute('accept'), /audio\/\*/);
+  pickFile(w, 'song', [0, 51, 255, 102], 'voice.mp3');
+  await settle(w, () => w.SmallRuntime.lastResult().items[0].value !== 'none');
+  assert.equal(w.SmallRuntime.lastResult().items[0].value, '4 frames at 8000 Hz');
+  const a = seen[seen.length - 1];
+  assert.deepEqual([...a.channels[0]].map(x => Math.round(x * 255)), [0, 51, 255, 102]);
+  assert.equal(a.name, 'voice.mp3'); assert.equal(a.size, 4); assert.equal(a.duration, 4 / 8000);
+  assert.ok(w.document.querySelector('.sa-media-preview audio'), 'the chosen file can be played to find cut points');
+  typeInto(w, 'n', '2'); w.SmallRuntime.run();
+  assert.equal(seen[seen.length - 1].channels[0], a.channels[0], 'samples are shared, not copied, on every run');
+  assert.notEqual(seen[seen.length - 1].channels, a.channels, 'the list of channels is a fresh copy');
+  assert.deepEqual(stored(w), { n: '2' }, 'audio is not written to storage');
+  w.close();
+});
+
+test('an audio input explains a file it cannot decode, one that is too long, and a browser without Web Audio', async () => {
+  const spec = { inputs: [{ id: 'song', label: 'Audio file', type: 'audio' }], compute: v => ({ items: [{ label: 'Audio', value: v.song ? 'yes' : 'none' }] }) };
+  const w = boot(spec, null, null, x => fakeAudioDecoder(x));
+  pickFile(w, 'song', [0xEE, 1], 'notes.wma');
+  await settle(w, () => w.document.querySelector('.sa-error'));
+  assert.match(w.document.querySelector('.sa-error').textContent, /not audio this browser can decode\. MP3, WAV/);
+  assert.equal(w.SmallRuntime.getValues().song, '');
+  w.close();
+  const w2 = boot(spec, null, null, x => fakeAudioDecoder(x, { length: 70000000 }));
+  pickFile(w2, 'song', [1, 2], 'long.mp3');
+  await settle(w2, () => w2.document.querySelector('.sa-error'));
+  assert.match(w2.document.querySelector('.sa-error').textContent, /This audio is too long to work on in the browser \(26:27\)\. The limit is about 24 minutes/); // 70,000,000 ÷ 44,100 Hz
+  w2.close();
+  const w3 = boot(spec, null, null, x => fakeAudioDecoder(x, { callbacks: true }));
+  pickFile(w3, 'song', [9], 'a.wav');
+  await settle(w3, () => w3.SmallRuntime.lastResult() && w3.SmallRuntime.lastResult().items[0].value === 'yes');
+  assert.equal(w3.SmallRuntime.lastResult().items[0].value, 'yes', 'callback-style decoders (older Safari) work too');
+  w3.close();
+  const w4 = boot(spec);
+  pickFile(w4, 'song', [1], 'a.mp3');
+  await settle(w4, () => w4.document.querySelector('.sa-error'));
+  assert.match(w4.document.querySelector('.sa-error').textContent, /cannot decode audio/);
+  w4.close();
+});
+
+/** A <video> that "opens" any file at the given size and length and seeks at once; pictures show the time. */
+function fakeVideo(w, o) {
+  w.URL.createObjectURL = () => 'blob:fake'; w.URL.revokeObjectURL = () => {};
+  const seeks = [];
+  const P = w.HTMLMediaElement.prototype;
+  Object.defineProperty(P, 'src', { configurable: true, get() { return this._src; }, set(v) { this._src = v; setTimeout(() => this.dispatchEvent(new w.Event(o.broken ? 'error' : 'loadedmetadata')), 0); } });
+  Object.defineProperty(P, 'currentTime', { configurable: true, get() { return this._t || 0; }, set(t) {
+    this._t = t; seeks.push(t);
+    if (o.noLength && t > 1e6) { this._len = o.duration; setTimeout(() => this.dispatchEvent(new w.Event('durationchange')), 0); return; }
+    setTimeout(() => this.dispatchEvent(new w.Event('seeked')), 0);
+  } });
+  Object.defineProperty(P, 'duration', { configurable: true, get() { return o.noLength ? (this._len || Infinity) : o.duration; } });
+  Object.defineProperty(w.HTMLVideoElement.prototype, 'videoWidth', { configurable: true, get: () => o.width });
+  Object.defineProperty(w.HTMLVideoElement.prototype, 'videoHeight', { configurable: true, get: () => o.height });
+  const calls = fakeCanvas(w);
+  const make = w.HTMLCanvasElement.prototype.getContext;
+  w.HTMLCanvasElement.prototype.getContext = function () {
+    const ctx = make.call(this);
+    let shown = 0;
+    ctx.drawImage = (im, x, y, ww, hh) => { shown = im.currentTime; calls.push(['drawImage', ww, hh]); };
+    ctx.getImageData = (x, y, ww, hh) => ({ data: new w.Uint8ClampedArray(ww * hh * 4).fill(Math.round(shown * 10)) });
+    return ctx;
+  };
+  return { seeks, calls };
+}
+const frameSpec = (times) => ({
+  inputs: [{ id: 'clip', label: 'Video', type: 'video' }, { id: 'n', label: 'N', type: 'number', value: '1' }],
+  compute: v => {
+    const vid = LM.videoInput(v.clip);
+    if (!vid) return { items: [{ label: 'Frames', value: 'none' }] };
+    const f = LM.videoFrames(vid, times, 4, 2);
+    if (!f) return { grab: LM.grabRequest('clip', times, 4, 2), items: [{ label: 'Frames', value: 'waiting' }] };
+    return { items: [{ label: 'Frames', value: f.map(x => x.data[0]).join(',') }, { label: 'Size', value: vid.width + 'x' + vid.height + ', ' + vid.duration + ' s' }] };
+  }
+});
+
+test('a video input gives compute its size and length; frames are grabbed when asked, once, then reused', async () => {
+  let fake;
+  const w = boot(frameSpec([0.5, 1.5]), null, null, x => { fake = fakeVideo(x, { width: 640, height: 360, duration: 2 }); });
+  const last = () => w.SmallRuntime.lastResult().items[0].value;
+  pickFile(w, 'clip', [1, 2, 3], 'holiday.mp4');
+  await settle(w, () => last() !== 'none' && last() !== 'waiting');
+  assert.equal(last(), '5,15'); // the pictures at 0.5 s and 1.5 s, in order
+  assert.equal(w.SmallRuntime.lastResult().items[1].value, '640x360, 2 s');
+  assert.deepEqual(fake.seeks, [0.5, 1.5]);
+  assert.ok(fake.calls.some(c => c[0] === 'drawImage' && c[1] === 4 && c[2] === 2), 'drawn at the size asked for');
+  assert.equal(w.document.querySelector('.sa-results').getAttribute('aria-busy'), null);
+  typeInto(w, 'n', '5');
+  await new Promise(r => setTimeout(r, 200));
+  assert.equal(last(), '5,15');
+  assert.deepEqual(fake.seeks, [0.5, 1.5], 'another change does not grab again');
+  assert.deepEqual(stored(w), { n: '5' }, 'the video is never saved');
+  w.close();
+});
+
+test('a video asks for a time past its end, has no length stored, or will not open: friendly answers', async () => {
+  const w = boot(frameSpec([0.5, 3]), null, null, x => fakeVideo(x, { width: 640, height: 360, duration: 2 }));
+  pickFile(w, 'clip', [1], 'short.mp4');
+  await settle(w, () => w.document.querySelector('.sa-error'));
+  assert.equal(w.document.querySelector('.sa-error').textContent, 'The video is only 0:02.0 long, so it has no picture at 0:03.0.');
+  w.close();
+  let fake;
+  const w2 = boot(frameSpec([1]), null, null, x => { fake = fakeVideo(x, { width: 320, height: 240, duration: 7.5, noLength: true }); });
+  pickFile(w2, 'clip', [1], 'recording.webm');
+  await settle(w2, () => /^\d/.test(w2.SmallRuntime.lastResult().items[0].value));
+  assert.equal(w2.SmallRuntime.lastResult().items[1].value, '320x240, 7.5 s', 'a browser recording without a stored length is measured');
+  assert.equal(fake.seeks[0], 1e7);
+  w2.close();
+  const w3 = boot(frameSpec([1]), null, null, x => fakeVideo(x, { width: 1, height: 1, duration: 1, broken: true }));
+  pickFile(w3, 'clip', [1], 'iphone.mov');
+  await settle(w3, () => w3.document.querySelector('.sa-error'));
+  assert.match(w3.document.querySelector('.sa-error').textContent, /not a video this browser can play\. MP4 \(H\.264\) and WebM/);
+  w3.close();
+});
+
+/** Microphone, screen sharing and MediaRecorder. Each recording holds the bytes 1 2 3 4. */
+function fakeRecording(w, o) {
+  const opts = o || {};
+  const log = { tracks: [], asked: [], recorders: [] };
+  const track = kind => { const t = new w.EventTarget(); t.kind = kind; t.stopped = false; t.stop = () => { t.stopped = true; }; t.getSettings = () => ({ width: 1280, height: 720 }); log.tracks.push(t); return t; };
+  const stream = list => ({ getTracks: () => list, getAudioTracks: () => list.filter(t => t.kind === 'audio') });
+  Object.defineProperty(w, 'isSecureContext', { configurable: true, value: true });
+  if (!opts.noRecorder) {
+    w.MediaRecorder = class {
+      constructor(s, op) { this.stream = s; this.mimeType = (op && op.mimeType) || ''; this.state = 'inactive'; log.recorders.push(this); }
+      static isTypeSupported(t) { return t === 'audio/webm;codecs=opus' || t === 'video/webm;codecs=vp9,opus'; }
+      start(slice) { this.state = 'recording'; this.slice = slice; }
+      stop() { this.state = 'inactive'; setTimeout(() => { this.ondataavailable({ data: new w.Blob([new Uint8Array([1, 2, 3, 4])], { type: this.mimeType }) }); this.onstop(); }, 0); }
+    };
+  }
+  w.MediaStream = class { constructor(t) { this.t = t; } getTracks() { return this.t; } getAudioTracks() { return this.t.filter(x => x.kind === 'audio'); } };
+  const no = name => Promise.reject(Object.assign(new Error('no'), { name }));
+  Object.defineProperty(w.navigator, 'mediaDevices', { configurable: true, value: {
+    getUserMedia: c => { log.asked.push(['mic', c]); return opts.deny ? no(opts.deny) : Promise.resolve(stream([track('audio')])); },
+    getDisplayMedia: opts.noScreen ? undefined : c => { log.asked.push(['screen', c]); return Promise.resolve(stream([track('video'), track('audio')])); }
+  } });
+  return log;
+}
+const recSpec = (source, extra) => ({
+  inputs: [Object.assign({ id: 'rec', label: 'Recording', type: 'record', source }, extra), { id: 'n', label: 'N', type: 'number', value: '1' }],
+  compute: v => { const r = LM.recordingInput(v.rec); return { items: [{ label: 'Recording', value: r ? r.type + ', ' + r.size + ' bytes' : 'none' }] }; }
+});
+
+test('a microphone recorder shows a clear notice while recording and gives compute the recording, decoded', async () => {
+  let log;
+  const w = boot(recSpec('microphone'), null, null, x => { log = fakeRecording(x); fakeAudioDecoder(x); });
+  const d = w.document, live = d.querySelector('.sa-rec-live'), title = d.title;
+  assert.equal(live.hidden, true);
+  assert.equal(d.querySelector('.sa-rec-stop').disabled, true);
+  d.querySelector('.sa-rec-start').click();
+  await settle(w, () => !live.hidden);
+  assert.match(live.textContent, /^● Recording the microphone · 0:00 · press Stop to finish$/);
+  assert.equal(live.getAttribute('role'), 'status');
+  assert.equal(d.title, '● REC · ' + title);
+  assert.equal(log.recorders[0].mimeType, 'audio/webm;codecs=opus');
+  assert.equal(log.recorders[0].slice, 1000);
+  d.querySelector('.sa-rec-stop').click();
+  await settle(w, () => w.SmallRuntime.lastResult().items[0].value !== 'none');
+  assert.equal(w.SmallRuntime.lastResult().items[0].value, 'audio/webm;codecs=opus, 4 bytes');
+  const v = w.SmallRuntime.getValues().rec;
+  assert.equal(v.source, 'microphone');
+  assert.equal(v.audio.sampleRate, 48000);
+  assert.deepEqual([...v.audio.channels[0]].map(x => Math.round(x * 255)), [1, 2, 3, 4]);
+  assert.equal(live.hidden, true); assert.equal(d.title, title);
+  assert.ok(log.tracks.every(t => t.stopped), 'the microphone is released');
+  assert.equal(d.querySelector('.sa-rec-start').textContent, 'Record again');
+  typeInto(w, 'n', '3');
+  assert.deepEqual(stored(w), { n: '3' }, 'the recording is never saved');
+  w.close();
+});
+
+test('a refused microphone, a browser without recording and Reset during a recording are handled', async () => {
+  const w = boot(recSpec('microphone'), null, null, x => fakeRecording(x, { deny: 'NotAllowedError' }));
+  w.document.querySelector('.sa-rec-start').click();
+  await settle(w, () => w.document.querySelector('.sa-error'));
+  assert.match(w.document.querySelector('.sa-error').textContent, /The microphone was not allowed\. Allow it for this page/);
+  assert.equal(w.document.querySelector('.sa-rec-start').disabled, false, 'Start works again');
+  w.close();
+  const w2 = boot(recSpec('microphone'), null, null, x => fakeRecording(x, { noRecorder: true }));
+  assert.equal(w2.document.querySelector('.sa-rec-start').disabled, true);
+  assert.match(w2.document.querySelector('.sa-rec-status').textContent, /This browser cannot record/);
+  w2.close();
+  const w3 = boot(recSpec('screen'), null, null, x => fakeRecording(x, { noScreen: true }));
+  assert.match(w3.document.querySelector('.sa-rec-status').textContent, /most phones and tablets do not allow it/);
+  w3.close();
+  let log;
+  const w4 = boot(recSpec('microphone'), null, null, x => { log = fakeRecording(x); fakeAudioDecoder(x); });
+  w4.document.querySelector('.sa-rec-start').click();
+  await settle(w4, () => !w4.document.querySelector('.sa-rec-live').hidden);
+  w4.SmallRuntime.reset();
+  await new Promise(r => setTimeout(r, 50));
+  assert.equal(w4.SmallRuntime.getValues().rec, '', 'a recording running at Reset is thrown away');
+  assert.ok(log.tracks.every(t => t.stopped));
+  w4.close();
+});
+
+test('a screen recorder can add the microphone and stops when sharing ends', async () => {
+  let log;
+  const w = boot(recSpec('screen', { micOption: true, options: () => ({ frameRate: 30 }) }), null, null, x => { log = fakeRecording(x); });
+  const d = w.document;
+  d.querySelector('.sa-rec-mic').checked = true;
+  d.querySelector('.sa-rec-start').click();
+  await settle(w, () => !d.querySelector('.sa-rec-live').hidden);
+  assert.match(d.querySelector('.sa-rec-live').textContent, /Recording your screen/);
+  assert.deepEqual(log.asked.map(a => a[0]), ['screen', 'mic']);
+  assert.deepEqual(JSON.parse(JSON.stringify(log.asked[0][1])), { video: { frameRate: { ideal: 30 } }, audio: true });
+  assert.equal(log.recorders[0].mimeType, 'video/webm;codecs=vp9,opus');
+  log.tracks[0].dispatchEvent(new w.Event('ended')); // the browser's own "Stop sharing" button
+  await settle(w, () => w.SmallRuntime.lastResult().items[0].value !== 'none');
+  const v = w.SmallRuntime.getValues().rec;
+  assert.equal(v.source, 'screen'); assert.equal(v.withMic, true); assert.equal(v.width, 1280); assert.equal(v.audio, null);
+  assert.match(v.note, /Sharing was stopped/);
+  w.close();
+});
+
+test('result files: a WAV made in the page, GIF bytes and a recorded blob, each with a preview and its size', async () => {
+  let blob;
+  const w = boot({ inputs: [{ id: 'n', label: 'N', type: 'number', value: '1' }], compute: () => ({ files: [
+    { label: 'WAV', filename: 'clip.wav', wav: { sampleRate: 8000, channels: [new Float32Array([0, 0.5])] }, preview: 'audio' },
+    { label: 'GIF', filename: 'my clip.gif', mime: 'image/gif', bytes: new Uint8Array([71, 73, 70]), preview: 'image' },
+    { label: 'original WebM', filename: 'note.webm', blob, preview: 'video' }
+  ], items: [{ label: 'A', value: 1 }] }) }, null, null, x => { x.URL.createObjectURL = () => 'blob:fake'; x.URL.revokeObjectURL = () => {}; blob = new x.Blob([new Uint8Array([1, 2, 3, 4])], { type: 'audio/webm' }); });
+  const d = w.document;
+  const buttons = [...d.querySelectorAll('.sa-file-download')];
+  assert.deepEqual(buttons.map(b => b.textContent), ['Download WAV (48 bytes)', 'Download GIF (3 bytes)', 'Download original WebM (4 bytes)']); // 44 + 2 samples × 2 bytes
+  assert.ok(d.querySelector('.sa-file audio.sa-media-player')); assert.ok(d.querySelector('.sa-file img.sa-file-img')); assert.ok(d.querySelector('.sa-file video'));
+  const got = catchDownloads(w);
+  buttons.forEach(b => b.click());
+  assert.deepEqual(got.map(g => g.name), ['clip.wav', 'my-clip.gif', 'note.webm']);
+  const wav = await bytesOf(w, got[0].blob);
+  assert.equal(wav.subarray(0, 4).toString('latin1'), 'RIFF');
+  assert.equal(wav.readInt16LE(46), 16384); // 0.5 × 32767 rounded
+  assert.equal(got[2].blob, blob, 'the recording is offered exactly as recorded');
+  w.close();
+});
+
+test('a microphone recording too long to decode in the page keeps the original and says why, without decoding', async () => {
+  let clock = 1000000, decoded = 0;
+  const w = boot(recSpec('microphone', { maxSeconds: 7200 }), null, null, x => {
+    fakeRecording(x); fakeAudioDecoder(x);
+    const D = x.OfflineAudioContext; x.OfflineAudioContext = class extends D { decodeAudioData(...a) { decoded++; return super.decodeAudioData(...a); } };
+    x.Date.now = () => clock;
+  });
+  w.document.querySelector('.sa-rec-start').click();
+  await settle(w, () => !w.document.querySelector('.sa-rec-live').hidden);
+  clock += 1400 * 1000; // 23 min 20 s: 67.2 million samples at 48 kHz, over the 64 million limit
+  w.document.querySelector('.sa-rec-stop').click();
+  await settle(w, () => w.SmallRuntime.getValues().rec);
+  const v = w.SmallRuntime.getValues().rec;
+  assert.equal(v.duration, 1400);
+  assert.equal(v.audio, null);
+  assert.match(v.audioError, /longer than about 22 minutes, too long to turn into WAV in the browser/); // 64,000,000 ÷ 48,000 ÷ 60
+  assert.equal(decoded, 0, 'the decoder is not even tried');
+  w.close();
+});
+
+test('a button app says when a chosen video is ready, and grabs only when the button is pressed', async () => {
+  let fake;
+  const spec = Object.assign(frameSpec([1]), { button: 'Make it' });
+  const w = boot(spec, null, null, x => { fake = fakeVideo(x, { width: 64, height: 36, duration: 3 }); });
+  pickFile(w, 'clip', [1], 'a.mp4');
+  await settle(w, () => w.document.querySelector('.sa-media-ready'));
+  assert.equal(w.document.querySelector('.sa-media-ready').textContent, 'The video is ready. Press "Make it".');
+  assert.deepEqual(fake.seeks, []);
+  w.SmallRuntime.run();
+  await settle(w, () => /^\d/.test(w.SmallRuntime.lastResult().items[0].value));
+  assert.equal(w.SmallRuntime.lastResult().items[0].value, '10');
+  w.close();
+});

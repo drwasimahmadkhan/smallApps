@@ -56,7 +56,8 @@ def compute(v: dict) -> Result:
                 img.save(dest, dpi=(203, 203))
                 pictures += 1
             except OSError as e:
-                fail(write_error_message(dest, e) if is_write_error(e) else f"Cannot write {dest} ({e}).")
+                why = write_error_message(dest, e) if is_write_error(e) else f"Cannot write {dest} ({e})."
+                fail(f"{why} The labels PDF itself was saved as {out}; {pictures} label picture(s) were saved.")
     labels = sum(r[4] for r in table)
     notes = ["Print at 100% / actual size (not 'fit to page'), then scan one label to check before printing many."]
     if core.is_roll(sheet):

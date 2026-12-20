@@ -16,7 +16,7 @@ import os
 import struct
 from pathlib import Path
 
-from smallapps_win.files import is_write_error, remove_partial, unique_path, write_error_message
+from smallapps_win.files import is_write_error, move_no_replace, remove_partial, unique_path, write_error_message
 from smallapps_win.spec import fail
 
 MAGIC = b"SMALLAPPSENC"
@@ -101,10 +101,14 @@ def _write_through_part(out: Path, writer) -> None:
     try:
         with open(tmp, "wb") as f:
             writer(f)
-        tmp.replace(out)
+        move_no_replace(tmp, out)  # never replaces a file that appeared at `out` while this one was written
     except FileProblem:
         remove_partial(tmp)
         raise
+    except FileExistsError as e:
+        remove_partial(tmp)
+        raise FileProblem(f"A file named {out.name} appeared in {out.parent} while this one was being written, so "
+                          "it was left as it is and nothing was saved. Run again to save under a new name.") from e
     except OSError as e:
         remove_partial(tmp)
         raise FileProblem(write_error_message(out, e) if is_write_error(e) else f"Could not be written ({e}).") from e

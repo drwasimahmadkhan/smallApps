@@ -398,3 +398,228 @@ test('drawingInput checks and copies a drawing, and refuses anything else', () =
   assert.throws(() => L.drawingInput({ cols: 2, rows: 2, cells: ['', ''] }), /Could not read/);
   assert.throws(() => L.drawingInput('a picture'), /Could not read/);
 });
+
+// ---- Audio, video, recordings and GIF (media helpers) ----
+
+test('parseTime reads seconds, m:ss and h:mm:ss, and refuses bad times with a friendly message', () => {
+  assert.equal(L.parseTime('75', 'Start'), 75);
+  assert.equal(L.parseTime('1:15', 'Start'), 75);
+  assert.equal(L.parseTime('1:15.5', 'Start'), 75.5);
+  assert.equal(L.parseTime('1:02:03', 'Start'), 3723);   // 3600 + 120 + 3
+  assert.equal(L.parseTime('.5', 'Start'), 0.5);
+  assert.equal(L.parseTime(' ', 'End', { blank: null }), null);
+  assert.throws(() => L.parseTime('0:75', 'the start'), /seconds in the start must be below 60/);
+  assert.throws(() => L.parseTime('1:75:00', 'the start'), /minutes in the start must be below 60/);
+  assert.throws(() => L.parseTime('-5', 'the start'), /Enter the start in seconds/);
+  assert.throws(() => L.parseTime('1:2:3:4', 'the start'), /Enter the start/);
+  assert.throws(() => L.parseTime('abc', 'the start'), /not "abc"/);
+  assert.throws(() => L.parseTime('', 'the start'), /Enter the start/);
+  assert.throws(() => L.parseTime('11', 'the length', { max: 10 }), /The length must be at most 0:10.0/);
+});
+
+test('fmtTime rounds before splitting, so 59.96 s is 1:00.0', () => {
+  assert.equal(L.fmtTime(65.3), '1:05.3');
+  assert.equal(L.fmtTime(59.96), '1:00.0');
+  assert.equal(L.fmtTime(3723, 0), '1:02:03');
+  assert.equal(L.fmtTime(0), '0:00.0');
+  assert.equal(L.fmtTime(NaN), '—');
+});
+
+/** Reads a 16-bit PCM WAV file by hand: header fields and the interleaved samples. */
+function readWav(b) {
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  const tag = at => String.fromCharCode(b[at], b[at + 1], b[at + 2], b[at + 3]);
+  const n = dv.getUint32(40, true) / 2;
+  const samples = [];
+  for (let i = 0; i < n; i++) samples.push(dv.getInt16(44 + 2 * i, true));
+  return { riff: tag(0), riffSize: dv.getUint32(4, true), wave: tag(8), fmt: tag(12), fmtSize: dv.getUint32(16, true), pcm: dv.getUint16(20, true),
+    channels: dv.getUint16(22, true), rate: dv.getUint32(24, true), byteRate: dv.getUint32(28, true), align: dv.getUint16(32, true), bits: dv.getUint16(34, true), data: tag(36), samples };
+}
+
+test('encodeWav writes a standard 16-bit PCM RIFF header and interleaved, clipped samples', () => {
+  const audio = { sampleRate: 8000, channels: [new Float32Array([0, 0.5, 1, 2]), new Float32Array([-0.5, -1, -3, NaN])] };
+  const b = L.encodeWav(audio);
+  assert.equal(b.length, 44 + 4 * 2 * 2); // header + 4 frames × 2 channels × 2 bytes
+  assert.equal(L.wavSize(4, 2), 60);
+  const w = readWav(b);
+  assert.deepEqual([w.riff, w.wave, w.fmt, w.data], ['RIFF', 'WAVE', 'fmt ', 'data']);
+  assert.equal(w.riffSize, 52);       // file size − 8
+  assert.equal(w.fmtSize, 16); assert.equal(w.pcm, 1); assert.equal(w.channels, 2); assert.equal(w.bits, 16);
+  assert.equal(w.rate, 8000); assert.equal(w.byteRate, 32000); assert.equal(w.align, 4); // 8000 × 2 channels × 2 bytes
+  // 0.5 × 32767 = 16383.5 → 16384; −0.5 × 32768 = −16384; 1 → 32767; −1 → −32768; 2 and −3 clip; NaN → 0
+  assert.deepEqual(w.samples, [0, -16384, 16384, -32768, 32767, -32768, 32767, 0]);
+  assert.throws(() => L.encodeWav({ sampleRate: 8000, channels: [] }), /cannot be saved as WAV/);
+});
+
+test('audioInput checks decoded audio; audioPeak, dbfs and audioPeaks measure it', () => {
+  assert.equal(L.audioInput(''), null);
+  const a = L.audioInput({ sampleRate: 10, channels: [new Float32Array([0, 0.25, -0.5, 0.1, 0, 0, 0, 0, 0, 0.75])] });
+  assert.equal(a.frames, 10); assert.equal(a.duration, 1);
+  assert.equal(L.audioPeak(a), 0.75);
+  assert.ok(Math.abs(L.dbfs(0.5) - (-6.0206)) < 1e-4); // 20 log10(0.5)
+  assert.equal(L.dbfs(1), 0); assert.equal(L.dbfs(0), -Infinity);
+  const p = L.audioPeaks(a, 2, 0, 10); // two columns of five samples each
+  assert.deepEqual([...p.min], [-0.5, 0]); assert.deepEqual([...p.max], [0.25, 0.75]);
+  assert.throws(() => L.audioInput({ sampleRate: 10, channels: [new Float32Array(0)] }, 'the clip'), /The clip is empty/);
+  assert.throws(() => L.audioInput({ sampleRate: 10, channels: [new Float32Array(3), new Float32Array(2)] }), /channels are incomplete/);
+  assert.throws(() => L.audioInput({ sampleRate: 0, channels: [new Float32Array(3)] }), /sample rate/);
+  assert.throws(() => L.audioInput({ sampleRate: 48000, channels: [{ length: 5 }] }), /channels are incomplete/);
+  const long = { sampleRate: 1, channels: [new Float32Array(1)] };
+  Object.defineProperty(long.channels[0], 'length', { value: L.MAX_AUDIO_SAMPLES + 1 });
+  assert.throws(() => L.audioInput(long, 'the song'), /The song is too long/);
+});
+
+test('waveformSvg draws a column per pixel and greys out the parts a trim cuts', () => {
+  const a = { sampleRate: 4, channels: [new Float32Array([1, -1, 0.5, -0.5, 0, 0, 0, 0])] }; // 2 seconds
+  const svg = L.waveformSvg(a, { width: 4, height: 20, keepFrom: 0.5, keepTo: 1.5 });
+  assert.match(svg, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" width="4" height="20"/);
+  assert.match(svg, /M0\.5 2\.0V18\.0/); // first column: max 1 → y 2, min −1 → y 18 (10 ∓ 8)
+  assert.match(svg, /<rect width="1\.0" height="20" fill="#475569"/); // 0 to 0.5 s of 2 s = first pixel
+  assert.match(svg, /<rect x="3\.0" width="1\.0"/);                   // 1.5 s to the end
+  assert.ok(!/<script|onload/i.test(svg));
+});
+
+test('grabRequest and videoFrames: frames are matched by time and size, limits are friendly', () => {
+  assert.equal(L.videoInput(''), null);
+  assert.throws(() => L.videoInput({ width: 0, height: 0, duration: 5 }), /no picture/);
+  assert.throws(() => L.videoInput({ width: 640, height: 360, duration: Infinity }), /length of the video could not be read/);
+  const g = L.grabRequest('clip', [0, 1.5], 4, 2);
+  assert.deepEqual(g, { input: 'clip', times: [0, 1.5], width: 4, height: 2 });
+  const f = t => ({ time: t, width: 4, height: 2, data: new Uint8ClampedArray(32) });
+  assert.equal(L.videoFrames({ frames: [f(0), f(1.5)] }, [0, 1.5], 4, 2).length, 2);
+  assert.equal(L.videoFrames({ frames: [f(0), f(1.5)] }, [0, 2], 4, 2), null);   // another time
+  assert.equal(L.videoFrames({ frames: [f(0), f(1.5)] }, [0, 1.5], 8, 4), null); // another size
+  assert.equal(L.videoFrames({}, [0], 4, 2), null);
+  assert.throws(() => L.grabRequest('clip', [], 4, 2), /at least one time/);
+  assert.throws(() => L.grabRequest('clip', [NaN], 4, 2), /numbers of seconds/);
+  assert.throws(() => L.grabRequest('clip', new Array(100).fill(0), 1920, 1080), /100 frames of 1,920 × 1,080 pixels \(207\.4 megapixels in all\)\. The limit is 48/);
+});
+
+test('recorder formats: the first supported type, its extension, name and a safe file name', () => {
+  assert.equal(L.recorderType('audio', t => t === 'audio/mp4'), 'audio/mp4');            // Safari
+  assert.equal(L.recorderType('video', t => t.startsWith('video/webm')), 'video/webm;codecs=vp9,opus');
+  assert.equal(L.recorderType('audio', () => false), '');
+  assert.equal(L.recorderType('audio', () => { throw new Error('x'); }), '');
+  assert.equal(L.mediaExtension('audio/webm;codecs=opus'), 'webm');
+  assert.equal(L.mediaExtension('audio/mp4'), 'm4a');
+  assert.equal(L.mediaExtension('application/x-what'), 'bin');
+  assert.equal(L.mediaFormatName('video/webm;codecs=vp9,opus'), 'WebM (VP9, Opus)');
+  assert.equal(L.mediaFormatName('audio/ogg; codecs=opus'), 'Ogg (Opus)');
+  assert.equal(L.mediaFilename('My voice note!.webm', 'wav'), 'My-voice-note.wav');
+  assert.equal(L.mediaFilename('', 'webm'), 'recording.webm');
+  assert.equal(L.recordingInput(''), null);
+  assert.throws(() => L.recordingInput({ size: 0, duration: 1 }), /empty: the browser saved no data/);
+});
+
+/**
+ * An independent GIF reader for the tests: header, global palette, the NETSCAPE loop block,
+ * graphic control delays and LZW-compressed frames, decoded back to palette indices.
+ */
+function readGif(b) {
+  let p = 0;
+  const u8 = () => b[p++], u16 = () => { const v = b[p] | (b[p + 1] << 8); p += 2; return v; };
+  const sig = String.fromCharCode(...b.subarray(0, 6)); p = 6;
+  const width = u16(), height = u16(), packed = u8(); u8(); u8();
+  const tableSize = 2 << (packed & 7);
+  const palette = [];
+  if (packed & 0x80) for (let i = 0; i < tableSize; i++) palette.push([u8(), u8(), u8()]);
+  const frames = [], delays = [];
+  let loop = null;
+  for (;;) {
+    const t = u8();
+    if (t === 0x3B) break;
+    if (t === 0x21) {
+      const label = u8();
+      const blocks = [];
+      for (let n = u8(); n; n = u8()) { blocks.push(b.subarray(p, p + n)); p += n; }
+      if (label === 0xF9) delays.push(blocks[0][1] | (blocks[0][2] << 8));
+      if (label === 0xFF && String.fromCharCode(...blocks[0]) === 'NETSCAPE2.0') loop = blocks[1][1] | (blocks[1][2] << 8);
+      continue;
+    }
+    assert.equal(t, 0x2C, 'image descriptor');
+    p += 8; const fp = u8();
+    assert.equal(fp & 0x80, 0, 'no local palette');
+    const minCode = u8();
+    const data = [];
+    for (let n = u8(); n; n = u8()) { assert.ok(n <= 255); for (let i = 0; i < n; i++) data.push(b[p++]); }
+    frames.push(lzwDecode(data, minCode, width * height));
+  }
+  return { sig, width, height, palette, frames, delays, loop };
+}
+function lzwDecode(data, minCode, count) {
+  const clear = 1 << minCode, eoi = clear + 1;
+  let size = minCode + 1, dict = [], next = eoi + 1, prev = null, bitPos = 0;
+  const reset = () => { dict = []; for (let i = 0; i < clear; i++) dict[i] = [i]; size = minCode + 1; next = eoi + 1; prev = null; };
+  reset();
+  const out = [];
+  for (;;) {
+    let code = 0;
+    for (let i = 0; i < size; i++) { const bit = (data[(bitPos + i) >> 3] >> ((bitPos + i) & 7)) & 1; code |= bit << i; }
+    bitPos += size;
+    if (bitPos > data.length * 8) throw new Error('ran out of data');
+    if (code === clear) { reset(); continue; }
+    if (code === eoi) break;
+    let entry;
+    if (prev === null) entry = dict[code];
+    else if (code < next) { entry = dict[code]; if (next < 4096) dict[next++] = dict[prev].concat([entry[0]]); }
+    else if (code === next) { entry = dict[prev].concat([dict[prev][0]]); if (next < 4096) dict[next++] = entry; }
+    else throw new Error('bad code ' + code);
+    if (next === (1 << size) && size < 12) size++;
+    for (const x of entry) out.push(x);
+    prev = code;
+  }
+  assert.equal(out.length, count, 'pixel count');
+  return out;
+}
+const rgbaOf = (w, h, f) => { const d = new Uint8ClampedArray(w * h * 4); for (let i = 0; i < w * h; i++) { const c = f(i % w, Math.floor(i / w)); d.set([c[0], c[1], c[2], 255], i * 4); } return { width: w, height: h, data: d }; };
+
+test('encodeGif writes a GIF89a that decodes back to the exact pixels of a few-colour animation', () => {
+  const red = [255, 0, 0], blue = [0, 0, 255], white = [255, 255, 255];
+  const f1 = rgbaOf(3, 2, (x, y) => (x === y ? red : blue));
+  const f2 = rgbaOf(3, 2, (x) => (x === 2 ? white : red));
+  const bytes = L.encodeGif([f1, f2], { delays: [10, 25] });
+  const g = readGif(bytes);
+  assert.equal(g.sig, 'GIF89a');
+  assert.equal(g.width, 3); assert.equal(g.height, 2);
+  assert.equal(g.palette.length, 4); // 3 colours rounded up to a 2-bit table
+  assert.deepEqual(g.delays, [10, 25]);
+  assert.equal(g.loop, 0);           // NETSCAPE2.0 loop count 0 = forever
+  const back = fr => fr.map(i => g.palette[i]);
+  assert.deepEqual(back(g.frames[0]), [red, blue, blue, blue, red, blue]);
+  assert.deepEqual(back(g.frames[1]), [red, red, white, red, red, white]);
+  assert.equal(bytes[bytes.length - 1], 0x3B, 'trailer');
+  assert.equal(readGif(L.encodeGif([f1, f2], { loop: false })).loop, null);
+});
+
+test('encodeGif compresses a long run past 4,096 codes (table reset) and decodes it exactly', () => {
+  // 200 × 150 = 30,000 pixels in 7 colours with a pattern that fills the LZW table several times.
+  const cols = [[0, 0, 0], [255, 255, 255], [255, 0, 0], [0, 128, 0], [0, 0, 255], [255, 255, 0], [128, 0, 128]];
+  const f = rgbaOf(200, 150, (x, y) => cols[(x * 7 + y * 13 + ((x * y) >> 3)) % 7]);
+  const g = readGif(L.encodeGif([f]));
+  assert.equal(g.palette.length, 8);
+  const want = [];
+  for (let i = 0; i < 30000; i++) want.push(cols[((i % 200) * 7 + Math.floor(i / 200) * 13 + (((i % 200) * Math.floor(i / 200)) >> 3)) % 7]);
+  assert.deepEqual(g.frames[0].map(i => g.palette[i]), want);
+  assert.equal(g.loop, null, 'a still picture has no loop block');
+});
+
+test('a many-colour picture is cut to the palette size with small colour error', () => {
+  const f = rgbaOf(64, 64, (x, y) => [x * 4, y * 4, (x + y) * 2]); // 4,096 colours
+  for (const n of [16, 256]) {
+    const g = readGif(L.encodeGif([f], { colors: n }));
+    assert.ok(g.palette.length <= n);
+    let worst = 0;
+    g.frames[0].forEach((k, i) => { const want = [(i % 64) * 4, Math.floor(i / 64) * 4, ((i % 64) + Math.floor(i / 64)) * 2], got = g.palette[k]; worst = Math.max(worst, ...want.map((v, c) => Math.abs(v - got[c]))); });
+    assert.ok(worst <= (n === 256 ? 24 : 72), `${n} colours: worst channel error ${worst}`);
+  }
+  assert.throws(() => L.encodeGif([f], { colors: 300 }), /from 2 to 256/);
+  assert.throws(() => L.encodeGif([f, rgbaOf(2, 2, () => [0, 0, 0])]), /Frame 2 is not the same size/);
+  assert.throws(() => L.encodeGif([]), /at least one frame/);
+});
+
+test('gifDelays keeps the total time right: 15 fps → 7, 6, 7 …', () => {
+  const d = L.gifDelays(15, 15);
+  assert.deepEqual(d.slice(0, 6), [7, 6, 7, 7, 6, 7]);
+  assert.equal(d.reduce((a, b) => a + b, 0), 100); // 15 frames at 15 fps = 1 second
+  assert.deepEqual(L.gifDelays(3, 10), [10, 10, 10]);
+});

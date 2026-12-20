@@ -44,9 +44,7 @@ def text(value, label: str, *, required: bool = True, max_len: int = MAX_TEXT) -
         fail(f"Type the {label.lower()}.")
     if len(t) > max_len:
         fail(f"{label} is too long (at most {max_len} characters).")
-    if t[:1] in ("=", "+", "@"):
-        fail(f"{label} cannot start with {t[0]} (Excel would run it as a formula). Start it with a word.")
-    return t
+    return t  # = + @ are fine (a note like +92 300 1234567): cell_out guards every cell on write
 
 
 # ---------- CSV files ----------

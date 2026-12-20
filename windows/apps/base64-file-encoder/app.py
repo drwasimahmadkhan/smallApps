@@ -2,7 +2,8 @@
 from pathlib import Path
 
 import core
-from smallapps_win.files import split_paths, unique_path
+from smallapps_win.files import (is_write_error, move_no_replace, remove_partial, split_paths, unique_path,
+                                 write_error_message)
 from smallapps_win.spec import Input, Result, fail, human_size
 
 MODES = ["Encode files to Base64", "Decode Base64 back to files"]
@@ -17,6 +18,22 @@ def _out_dir(v: dict, src: Path) -> Path:
     if not p.is_dir():
         fail(f"Folder not found: {p}")
     return p
+
+
+def save_new(out: Path, data: bytes, done_before: str = "") -> None:
+    """Write through a temporary .part file, so a failed save (disk full) leaves no half file, and never
+    replace a file that appeared at `out` meanwhile."""
+    tmp = unique_path(out.with_name(out.name + ".part"))
+    try:
+        tmp.write_bytes(data)
+        move_no_replace(tmp, out)
+    except FileExistsError:
+        remove_partial(tmp)
+        fail(f"A file named {out.name} appeared while it was being saved, so it was left as it is. Run again."
+             + done_before)
+    except OSError as e:
+        remove_partial(tmp)
+        fail((write_error_message(out, e) if is_write_error(e) else f"Could not save {out.name} ({e}).") + done_before)
 
 
 def compute(v: dict) -> Result:
@@ -44,10 +61,7 @@ def compute(v: dict) -> Result:
             saved = ""
             if save or many or len(b64) > SHOW_LIMIT:
                 out = unique_path(_out_dir(v, p) / (p.name + ".b64.txt"))
-                try:
-                    out.write_text(b64, encoding="ascii", newline="")
-                except OSError as e:
-                    fail(f"Could not save {out.name}: {e.strerror or e}. Files before it in the list were done.")
+                save_new(out, b64.encode("ascii"), " Files before it in the list were done." if rows else "")
                 saved = str(out)
             if not many and len(b64) <= SHOW_LIMIT:
                 text_out = b64
@@ -70,10 +84,7 @@ def compute(v: dict) -> Result:
                 out = unique_path(_out_dir(v, Path()) / ("decoded" + core.guess_ext(data, mime)))
             else:
                 out = unique_path(_out_dir(v, p) / core.decoded_name(p, data, mime))
-            try:
-                out.write_bytes(data)
-            except OSError as e:
-                fail(f"Could not save {out.name}: {e.strerror or e}")
+            save_new(out, data, " Files before it in the list were done." if rows else "")
             rows.append([label, human_size(len(data)), mime or "-", str(out)])
             total_in += len(data)
             total_out += len(data)

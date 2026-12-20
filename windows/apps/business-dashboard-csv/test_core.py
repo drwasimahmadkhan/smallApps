@@ -40,9 +40,10 @@ def test_month_totals_worked_by_hand(tmp_path):
     assert items["Best month"] == "Nov 2026 (Rs 2,350)"
     assert items["Top item"] == "Sugar 1 kg (Rs 2,550)"
     # Oct 1,000; Nov 2,350 (+135.00%); Dec 1,500 - 450 = 1,050: (1,050 - 2,350) / 2,350 = -55.32%.
+    # Average sale = sales before returns / number of sales, as at the top: Dec has one sale of 1,500.
     assert r.rows == [["Oct 2026", "Rs 1,000", 2, "Rs 500", ""],
                       ["Nov 2026", "Rs 2,350", 3, "Rs 783.33", "+135.00%"],
-                      ["Dec 2026", "Rs 1,050", 1, "Rs 1,050", "-55.32%"]]
+                      ["Dec 2026", "Rs 1,050", 1, "Rs 1,500", "-55.32%"]]
 
 
 def test_dashboard_page_has_charts(tmp_path):
@@ -90,3 +91,29 @@ def test_bad_input_is_refused(tmp_path):
     with pytest.raises(InputError, match="Excel file"):
         core.run(form(tmp_path / "sales.xlsx"))
     assert app.SPEC["tagline"] == "Charts from sales CSV"
+
+
+def test_an_unquoted_grouped_amount_is_refused_not_misread(tmp_path):
+    # "8,400" typed without quotes is split by the comma into 8 and 400: refused, never read as Rs 8
+    p = sales(tmp_path, "Date,Item,Amount\n01-12-2026,Ghee 5kg,8,400\n02-12-2026,Tea,450\n")
+    with pytest.raises(InputError, match='Row 2 of sales.csv has 4 values .* in quotes \\("8,400"\\)'):
+        core.run(form(p, save=False))
+    p = sales(tmp_path, 'Date;Item;Amount\n01-12-2026;Ghee 5kg;8,400\n02-12-2026;Tea;"1,25,000"\n')   # Excel with ;
+    r = core.run(form(p, save=False))
+    assert dict(r.items)["Net sales"] == "Rs 133,400" and dict(r.items)["Average sale"] == "Rs 66,700"
+
+
+def test_a_file_that_appears_meanwhile_is_never_replaced(tmp_path, monkeypatch):
+    p = sales(tmp_path)
+    out = tmp_path / "sales dashboard.html"
+    real = core.move_no_replace
+
+    def racing(tmp, dest):
+        dest.write_text("their page", encoding="utf-8")
+        return real(tmp, dest)
+
+    monkeypatch.setattr(core, "move_no_replace", racing)
+    with pytest.raises(InputError, match="appeared while the dashboard was being saved"):
+        core.run(form(p))
+    assert out.read_text(encoding="utf-8") == "their page"
+    assert sorted(x.name for x in tmp_path.iterdir()) == ["sales dashboard.html", "sales.csv"]

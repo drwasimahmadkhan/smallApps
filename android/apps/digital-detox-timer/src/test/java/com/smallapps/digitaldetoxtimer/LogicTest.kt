@@ -39,7 +39,20 @@ class LogicTest {
         assertEquals("1h 5m", hm(65)); assertEquals("0m", hm(0))
     }
 
+    @Test fun groupedMinutesAndNotesStayWhole() {
+        // Before: split(",") read "1,200" as 1 minute with the note "200, hike, then lunch". 1,200 min = 20h.
+        val s = parseSessions("2026-12-14, 1,200, Hike to Daman-e-Koh, then lunch", today)[0]
+        assertEquals(1200, s.minutes); assertEquals("Hike to Daman-e-Koh, then lunch", s.what)
+        assertEquals("20h", hm(s.minutes))
+        // Screen time written as minutes with a comma: 1,005 min = 16h 45m.
+        assertEquals(1005, parseScreen("2026-12-14, 1,005", today)[LocalDate.parse("2026-12-14")])
+        // No spaces after commas still reads date, time, note.
+        assertEquals(90, parseSessions("2026-12-15,90,walk", today)[0].minutes)
+    }
+
     @Test fun bad() {
+        assertThrows(InputError::class.java) { parseSessions("2026-12-15, 12,00, x", today) }
+        assertThrows(InputError::class.java) { parseSessions("2026-12-15, 1,500, x", today) } // more than 1,440 minutes in a day
         assertThrows(InputError::class.java) { parseSessions("2026-12-17, 30m, x", today) }
         assertThrows(InputError::class.java) { parseSessions("2026-12-15, a while, x", today) }
         assertThrows(InputError::class.java) { parseSessions("2026-12-15, 25:00-26:00, x", today) }

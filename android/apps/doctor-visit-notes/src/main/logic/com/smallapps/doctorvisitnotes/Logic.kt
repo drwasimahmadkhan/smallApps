@@ -14,7 +14,7 @@ private val GROUPED = Regex("""^\d{1,3}((,\d{3})+|(,\d{2})*,\d{3})(\.\d+)?$""")
 
 /** Rupees, with or without thousands commas (3,500 or 1,00,000); "35,00" is refused rather than read as 3500. */
 fun rupees(s: String, label: String): Double {
-    val t = s.trim().removePrefix("Rs.").removePrefix("Rs").trim()
+    val t = s.trim().replace(Regex("""^(?i)rs\.?"""), "").trim()
     if (t.contains(",") && !GROUPED.matches(t)) fail("$label: \"$s\" is not an amount. Write it like 3500 or 3,500.")
     return Num.parse(t, label, min = 0.0, max = 10_000_000.0)
 }
@@ -60,7 +60,7 @@ fun parseMedicines(text: String?): List<Medicine> {
         val p = line.split("|").map { it.trim() }
         if (p.size !in 4..5 || p[1].isEmpty()) fail("Medicine $n: write start date | medicine | times a day | days | how, like \"2026-12-10 | Augmentin 625mg | 2 | 7 days | after food\".")
         val start = Dates.parse(p[0], "the start date of medicine $n")
-        val perDay = Num.parseInt(p[2].lowercase().removeSuffix("a day").removeSuffix("x").trim(), "Times a day for ${p[1]}", min = 1, max = 24)
+        val perDay = Num.parseInt(p[2].lowercase().replace(Regex("""\s*(x|times)?\s*(a|per)?\s*day$|\s*x$"""), "").trim(), "Times a day for ${p[1]}", min = 1, max = 24)
         val d = p[3].lowercase()
         val days = if (d in setOf("ongoing", "continue", "long term", "long-term")) null
             else Num.parseInt(d.removeSuffix("days").removeSuffix("day").trim(), "Days for ${p[1]} (or write ongoing)", min = 1, max = 3650)
@@ -89,8 +89,8 @@ fun buildSpec() = AppSpec(
                 "2026-12-10 | Dr. Bilal Ahmed | GP, Al-Shifa Clinic | 1500 | Throat infection, rest 3 days | next 2026-12-14"),
         Field("meds", "Prescriptions: start date | medicine | times a day | days | how", FieldType.MULTILINE,
             "2026-10-05 | Hydrocortisone cream 1% | 2 | 30 days | thin layer\n2026-11-20 | Amlodipine 5mg | 1 | ongoing | morning\n" +
-                "2026-12-10 | Augmentin 625mg | 2 | 7 days | after food\n2026-12-10 | Panadol 500mg | 3 | 3 days | only if fever",
-            help = "Write \"ongoing\" for a medicine with no end date. A medicine started on the same day as a visit is shown with that doctor."),
+                "2026-12-10 | Augmentin 625mg | 3 | 7 days | after food\n2026-12-10 | Panadol 500mg | 3 | 3 days | only if fever",
+            help = "Copy each line from your own prescription; the lines here are only examples. Write \"ongoing\" for a medicine with no end date. A medicine started on the same day as a visit is shown with that doctor."),
         Field("search", "Search (doctor, illness, medicine)", FieldType.TEXT, ""),
         Field("today", "Today", FieldType.DATE, Dates.today()),
     ),

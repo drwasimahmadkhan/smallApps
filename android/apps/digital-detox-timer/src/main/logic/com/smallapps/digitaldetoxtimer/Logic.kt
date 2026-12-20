@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -16,12 +17,13 @@ data class Session(val date: LocalDate, val minutes: Int, val what: String)
 /** "45m", "1h 20m", "2h", or a plain number of minutes. */
 fun parseMinutes(s: String, label: String): Int {
     val t = s.trim().lowercase().replace(" ", "")
-    if (Regex("""^\d+$""").matches(t)) return Num.parseInt(t, label, min = 1, max = 1440)
+    // A plain number of minutes, grouped or not ("90", "1,200"); Num.parseInt refuses a bad grouping such as "12,00".
+    if (Regex("""^[\d,]+$""").matches(t)) return Num.parseInt(t, "the minutes on ${label.replaceFirstChar { it.lowercase() }}", min = 1, max = 1440)
     val m = Regex("""^(?:(\d{1,2})h)?(?:(\d{1,4})m(?:in)?)?$""").matchEntire(t)
     if (m == null || t.isEmpty()) fail("$label: write the time like 45m, 1h 20m, or 21:00-22:30.")
     val total = m.groupValues[1].ifEmpty { "0" }.toInt() * 60 + m.groupValues[2].ifEmpty { "0" }.toInt()
-    if (total <= 0) fail("$label must be more than 0 minutes.")
-    if (total > 1440) fail("$label is more than a whole day.")
+    if (total <= 0) fail("$label: the time must be more than 0 minutes.")
+    if (total > 1440) fail("$label: the time is more than a whole day.")
     return total
 }
 
@@ -45,13 +47,14 @@ fun parseSessions(text: String?, today: LocalDate): List<Session> {
     val lines = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }
     if (lines.size > 3000) fail("Keep 3000 lines or fewer.")
     val out = lines.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        // Rows keeps "1,200" (minutes) in one field and the note's own commas as typed.
+        val p = Rows.fields(line, 2..3, limit = 3)
         if (p.size < 2) fail("Line ${i + 1}: write date, time away, what you did, like \"2026-12-15, 45m, walk\".")
         val date = Dates.parse(p[0], "the date on line ${i + 1}")
         if (date.isAfter(today)) fail("Line ${i + 1}: $date is after today.")
         val label = "Line ${i + 1}"
         val mins = if (p[1].contains(":")) spanMinutes(p[1], label) else parseMinutes(p[1], label)
-        Session(date, mins, p.drop(2).joinToString(", ").trim().ifEmpty { "Time away" })
+        Session(date, mins, p.getOrNull(2).orEmpty().ifEmpty { "Time away" })
     }
     out.groupBy { it.date }.forEach { (d, l) -> if (l.sumOf { it.minutes } > 1440) fail("$d adds up to more than 24 hours. Check for sessions entered twice.") }
     return out
@@ -60,7 +63,7 @@ fun parseSessions(text: String?, today: LocalDate): List<Session> {
 fun parseScreen(text: String?, today: LocalDate): Map<LocalDate, Int> {
     val map = LinkedHashMap<LocalDate, Int>()
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2)
         if (p.size != 2) fail("Screen time line ${i + 1}: write date, time, like \"2026-12-15, 4h 10m\".")
         val d = Dates.parse(p[0], "the date on screen time line ${i + 1}")
         if (d.isAfter(today)) fail("Screen time line ${i + 1}: $d is after today.")

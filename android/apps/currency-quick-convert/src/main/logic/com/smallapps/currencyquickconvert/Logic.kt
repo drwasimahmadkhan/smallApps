@@ -57,7 +57,8 @@ fun buildSpec() = AppSpec(
     val local = code(v["local"], "the local currency"); val home = code(v["home"], "your home currency")
     if (local == home) fail("The local and home currencies are the same.")
     val amount = Num.parse(v["amount"], "Amount", min = 0.0, max = 1e12)
-    val rate = Num.parse(v["rate"], "Rate", positive = true, max = 1e7)
+    // Floor of 0.00000001 so 1 / rate and amount / rate stay finite and readable (1 Iranian rial is about 0.000007 PKR).
+    val rate = Num.parse(v["rate"], "Rate", min = 1e-8, max = 1e7)
     val fee = Num.parse(v["fee"], "Card or exchange charge", min = 0.0, max = 50.0)
     val ladder = parseLadder(v["ladder"])
     val toHome = v["dir"] != TO_LOCAL

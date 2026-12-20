@@ -45,6 +45,18 @@ class LogicTest {
         assertEquals("Saddar 2, Gulberg 1, Hall Road 1, Model Town 1, No area 1", o.items[2].second)
     }
 
+    @Test fun notesKeepTheirAmountsAndPlus92Mobiles() {
+        // The note is everything after the 4th comma, exactly as typed: "owes Rs 8,400, pays Friday" (it was "owes Rs 8, 400, pays Friday").
+        val today = java.time.LocalDate.parse("2026-12-16")
+        val c = parseCustomers("Kashif Traders, 92 300 1234567, Anarkali, 2026-12-01, owes Rs 8,400, pays Friday", today)[0]
+        assertEquals("owes Rs 8,400, pays Friday", c.note)
+        // 92 300 1234567 is the same mobile as 0300-1234567, so it is shown that way and found as a duplicate of Haji Aslam.
+        assertEquals("0300-1234567", c.phone)
+        val o = s.compute(d + ("customers" to s.defaults()["customers"] + "\nKashif Traders, 92 300 1234567, Anarkali, 2026-12-01, owes Rs 8,400"))
+        assertEquals("0300-1234567: Haji Aslam and Kashif Traders", o.items[3].second)
+        assertEquals(listOf("Kashif Traders", "0300-1234567", "Anarkali", "2026-12-01", "15", "owes Rs 8,400"), o.rows[2]) // sorted by name: Bilal, Haji, Kashif
+    }
+
     @Test fun bad() {
         assertThrows(InputError::class.java) { s.compute(d + ("customers" to "Ali, 0300-1234567")) }
         assertThrows(InputError::class.java) { s.compute(d + ("customers" to "Ali, 0300-12345ab, Saddar, 2026-12-01")) }

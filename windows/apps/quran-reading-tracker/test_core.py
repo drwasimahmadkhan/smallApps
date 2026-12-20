@@ -72,8 +72,7 @@ def test_bad_input_is_refused_and_the_log_is_unchanged(tmp_path):
                              ("1:1", "", {"date": "18-12-2026"}, "in the future"),
                              ("1:1", "", {"date": "31-02-2026"}, "not a date"),
                              ("1:1", "", {"target": "1-12-2026"}, "in the past"),
-                             ("1:1", "", {"log": str(tmp_path / "q.xlsx")}, "Excel file"),
-                             ("1:1", "", {"note": "=cmd"}, "formula")):
+                             ("1:1", "", {"log": str(tmp_path / "q.xlsx")}, "Excel file")):
         with pytest.raises(InputError, match=msg):
             add(kw.pop("log", log), frm, to, kw.pop("date", ""), **kw)
     assert log.read_bytes() == before

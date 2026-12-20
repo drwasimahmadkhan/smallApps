@@ -1,0 +1,4 @@
+# One location fix when you press the SOS button, only while the screen is open (nothing is stored or sent by the app)
+android.permission.ACCESS_FINE_LOCATION
+# Android 12+ needs the approximate one asked for together with the precise one
+android.permission.ACCESS_COARSE_LOCATION

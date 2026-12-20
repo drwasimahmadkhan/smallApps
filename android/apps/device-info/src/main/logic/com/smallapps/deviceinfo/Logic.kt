@@ -67,6 +67,7 @@ fun buildSpec() = AppSpec(
             "Space you can fill" to "${Num.fmt(usable / 1000, 1)} GB (after keeping ${Num.fmtSmart(keep)} GB free)",
             "Storage used" to "${Num.pct(used, 0)} (${Num.fmt(total - free, 1)} of ${Num.fmtSmart(total)} GB)",
             "Status" to when {
+                free == 0.0 -> "Full: free up space before saving anything"
                 free <= keep -> "Below your ${Num.fmtSmart(keep)} GB reserve: free up space before saving more"
                 free / total < 0.1 -> "Under 10% free: getting full"
                 else -> "OK"

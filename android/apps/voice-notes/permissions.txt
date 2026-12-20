@@ -1,0 +1,2 @@
+# Microphone for recording notes, only while the screen is open (asked when you press Record; recordings stay on the phone)
+android.permission.RECORD_AUDIO

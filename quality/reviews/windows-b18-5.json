@@ -1,0 +1,105 @@
+{
+ "windows/pomodoro-timer-tray": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 5 pomodoros of 25 min with 5 min breaks and a 15 min break after every 4th, from 09:00: focus 09:00-09:25, 09:30-09:55, 10:00-10:25, 10:30-10:55, long break 10:55-11:10, last focus 11:10-11:35; 125 min focus = 2 h 5 min, breaks 3x5+15 = 30 min, session 2 h 35 min. Night plan 23:00 with 50/10 crosses midnight and says (+1 day). Live: Start at 0 s, 25:00 shown, warn in the last minute, at 1500 s the pomodoro is counted, logged as 2026-12-18,09:00,09:25,25,Report and the 5 min break starts by itself; the next focus waits for Start (option). A block found 5 min late (PC asleep) is not counted. Log summary of a hand-made CSV: 4 pomodoros, 125 min, 2 days, average 2.0, by task Report 3 / 100 min; unreadable rows named by spreadsheet row. Limits: the framework has no tray icon, so the 'tray' timer is a small always-on-top window (said in the app); nothing runs while it is closed; a log row that cannot be written (file open in Excel) is retried after the next pomodoro but lost if the window is closed first.",
+  "fixed": [
+   "The log summary looked for the log file before checking the dates, so a To date before the From date was hidden behind a missing-file message; dates are checked first",
+   "Appending to a log whose columns were moved in Excel wrote values in the app's own order under the wrong headings; each value now goes under its own heading (test added in app-usage-tracker, same code)",
+   "Every append read the whole log back to verify it; now only the bytes just added are read back, and the file is cut back if they do not match",
+   "A CSV with an over-long field raised csv.Error (an unexpected error); it now gives a friendly message"
+  ],
+  "drop": false
+ },
+ "windows/reminder-popup": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand from Fri 18 Dec 2026 13:00 over 24 h: 'every 2 h from 09:00 to 17:00' rings at 13:00 (now), 15:00, 17:00, Sat 09:00, 11:00 (Sat 13:00 is exactly 24 h on and not included); 'in 20 min' at 13:20; 'at 2:30 pm' 14:30; 'daily 21:00' 21:00; the 20-12-2026 date is past the window and 16-12-2026 is reported as in the past: 8 pop-ups. Lengths: 1h30m = 1 h 30 min = 1:30 = 1.5 h = 5400 s; 3 days = 259200 s. Live: 'in 20 min Tea' pops at 13:20 in alert colour, comes to the front, chimes at 0, 15 and 30 s then stays quietly; Snooze 5 brings it back at 13:26; after a 3 h sleep 'every 45 min Water' reports 'Missed: Water x3 (last due 15:15)' and still pops the 16:00 one (26 min late, under the 30 min limit). Saved reminders, applied time and last check come back after a restart; first start shows no example reminders. Limits: pops up only while the window is open (no tray, no wake from sleep); overlaps a little with Alarm Clock, but this one is for relative ('in', 'every') reminders with messages.",
+  "fixed": [
+   "'in 1h30m' was not read because the unit needed a word boundary before the next digit",
+   "'in 20 fortnights Tea' was silently read as 20 minutes with the message 'fortnights Tea'; a bare number is no longer taken as minutes, a unit is required and other units are refused with a message",
+   "Reminders due while the window was closed vanished without a word; the last check time is saved and missed ones are listed, grouped as 'x N', looking back at most 7 days",
+   "The 'every' generator stopped silently after 1000 rings, which could cut a 31-day listing short; it is now lazy and unbounded, stopped by the end time",
+   "The listing included rings exactly at both ends of the window; the end is now excluded"
+  ],
+  "drop": false
+ },
+ "windows/daily-planner-desktop": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: day 09:00-18:00 with 13:00-14:00 Lunch and Zuhr and 16:00-16:30 Team call leaves gaps 09:00-13:00, 14:00-16:00, 16:30-18:00. Urgent '! Call the supplier 15m' goes first 09:00-09:15, then (5 min gaps) report 2h 09:20-11:20, emails 30m 11:25-11:55, gym 1h30m does not fit before 13:00 so 14:00-15:30; 'Read 4h' does not fit even split (60+25+90 = 175 min free in pieces) and is listed under Did not fit; 'x Bank visit' is left out as done. Totals 255 min of tasks, 90 fixed, 195 free = 540. With 'Read 2h' and split on: 12:00-13:00, 15:35-16:00, 16:30-17:05 (parts 1-3, no piece under 15 min). Live window: at 09:58:30 'Now: Report until 10:00', 01:30 left in amber; at 10:00 it chimes for the fixed Call; after marking Report done and adding Tea, Re-plan from now at 10:40 puts Emails 10:40-11:00 and Tea 11:00-11:15. Overlapping fixed blocks, blocks outside the day, tasks without a length, under 5 min or over 12 h are refused naming the line. Limits: one day only (no night shift past midnight); tasks are placed first-fit in typed order, not optimised.",
+  "fixed": [
+   "Re-plan from now rounded up to the next minute, leaving a few seconds in which the window said 'The planned day is over'; it now plans from the current minute"
+  ],
+  "drop": false
+ },
+ "windows/app-usage-tracker": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand with explicit samples every 5 s and away after 1 min: chrome 10:00:00-10:00:10 (10 s); Word from 10:00:10 with the last key press at 10:00:40; at 10:01:40 the 60 untouched seconds are moved to Away, so Word gets 30 s and Away 10:00:40-10:01:50 70 s; a 890 s gap (PC asleep) counts only one 5 s interval and 885 s are reported as not counted; a 10 min stretch in one program is written as two 300 s rows. Log: formula-looking names (=cmd.exe) are written with a leading apostrophe and read back exactly; columns moved in Excel stay under their headings. Summary of a hand-made log: chrome 3600+900 = 1 h 15 min and Word 1800+2700 = 1 h 15 min, 50.0% each of 2 h 30 min active, away 15 min, 2 days, average 1 h 15 min; two bad rows named. Privacy: titles only when ticked, nothing sent anywhere, says it records only while open. Limits: records only while its window is open and recording (no service, no start with Windows); Store apps may all show as ApplicationFrameHost.exe; the first 'away' minutes of a stretch already written to the log (rows are cut every 5 min) are not moved back; time across midnight goes to the day the stretch began.",
+  "fixed": [
+   "Time before the away limit was reached was counted for the program in front; it is now moved to Away when the limit is reached",
+   "Each program switch appended and then re-read the whole log (slow for a big log); rows are now written at most once a minute and only the new bytes are read back",
+   "Rows that could not be written (log open in Excel) were kept without limit; now at most 20,000 are kept and the problem is shown",
+   "The last stretch was lost when the window was closed; it is written when the window saves its settings on closing"
+  ],
+  "drop": false
+ },
+ "windows/typing-speed-test-desktop": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with the standard definitions (word = 5 keystrokes): target 'the cat sat on the mat', typed 'the cat sta on the mat' in 30 s: 17 letters + 5 spaces = 22 keystrokes, gross 22/5/0.5 = 8.8 WPM, net 8.8 - 1/0.5 = 6.8 WPM, accuracy 20/22 = 90.9% (sta vs sat: 1 of 3 letters right). 250 right keystrokes in 60 s = 50 WPM. Time up mid-word: 'good mor' is a correct start (no error, 8 keystrokes), 'good mxr' is a wrong word. Sample 'good mornin class' for 'good morning class' in 12 s: 17 keystrokes, 17.0 WPM, accuracy 17/18 = 94.4%. Live: the clock starts with the first key, 30 s test needs 110 words of text, the result is frozen at 30 s and typing after the end is ignored; the result row is added to the CSV. History: best 42 WPM, last-5 average (30+36+42)/3 = 36.0. Limits: the window sees the box 5 times a second, so the clock may start/stop up to 0.2 s late; backspaced mistakes are not counted, only what is left; words are compared position by position, so a skipped word also makes the following ones wrong (as most tests do).",
+  "fixed": [
+   "Scoring a pasted sample added an untyped space after the last word (one keystroke too many); a 'finished' flag now counts the last word as whole without inventing a space"
+  ],
+  "drop": false
+ },
+ "windows/typing-tutor-desktop": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked: lessons 1-8 use only the keys taught so far (asdf; jkl;; g h; e i; r t y u; q w o p; c v b n m; z x , . /), each starts with drills on its new keys and then real words from the built-in list (e.g. 'idea', 'side' in lesson 4); lines are the same every time. Line score by hand: 'sad dda add' for 'sad dad add' = 9 right (3+1+1+1+3), 2 wrong (81.8%), missed keys a and d; 11 keystrokes in 6 s = 22 WPM; 'flas' for 'flask glass' = 4 right, 6 wrong. Live: Enter scores the line and clears the box; a 3-line lesson with one wrong key passes the 90% goal, best score saved and Lesson ▶ opens lesson 2; progress comes back after restart; the next lesson is locked until the current one is passed. Progress table read from a hand-written JSON (bad entries ignored); a broken file gives a message. Limits: English QWERTY only (no Urdu keyboard lessons); only the text left in the box is scored (corrected slips are not counted); timing per line has 0.2 s resolution.",
+  "fixed": [
+   "The punctuation lessons made nonsense words such as hal'l and once-dads; they now use real contractions (don't, it's) and hyphenated words (part-time, well-known)",
+   "The last lesson was called 'Everyday sentences' but was random words; renamed 'All keys together' and mixes capitals, numbers and punctuation"
+  ],
+  "drop": false
+ },
+ "windows/kids-learning-games": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: Urdu letters written twice independently (code point escapes and the literal alphabet in the test) and compared, 39 letters in the order of the Wikipedia 'Urdu alphabet' article, with the Urdu forms keheh ک, heh goal ہ, Farsi yeh ی and yeh barree ے (not Arabic look-alikes); the 'what comes next' game never asks after ن or ہ and leaves out ں ھ ء, whose place differs between school charts, so every answer is right on any chart. 300 random questions of each kind checked against arithmetic: star count = answer, a+b and a-b answers, letters next by code point, capital/small pairs; distractors stay within the chosen biggest number and the three choices always differ. Play: right first time earns a star and chimes; one wrong answer says 'Try again' in amber and crosses the choice; two wrong shows the right answer and no star; no clock anywhere. Worksheets repeat exactly with the same worksheet number. Limits: the live window's buttons have fixed labels, so answers are picked with three shape buttons (● ■ ▲) matching the shapes beside the answers; Urdu letters shown with left-to-right marks so each stays beside its shape, not checked on a real screen here (no tkinter in this sandbox); no sound of letter names.",
+  "fixed": [
+   "Wrong choices could be bigger than the chosen biggest number (13 when numbers go up to 10); they now stay within it",
+   "The score line read 'Stars:  (0 of 0)' before the first answer; it now says how to answer"
+  ],
+  "drop": false
+ },
+ "windows/clipboard-manager": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: kept 'Meeting at 4 pm', a link, the phone 0300-1234567, an e-mail and 4111 1111 1111 1112 (fails the Luhn check); not kept 'Tr0ub4dor&3x' (password-like), CNIC 35202-1234567-1, 4111 1111 1111 1111 (passes Luhn), a 6-digit code, a GitHub token, text over 100,000 characters, and copies the copying program marks private (ExcludeClipboardContentFromMonitorProcessing / CanIncludeInClipboardHistory = 0). Copying a text again moves it to the top; 60 clips of 100,000 characters keep the newest 50 (5 million character cap). Live with a fake clipboard: browse Older/Newer keeps the same clip selected when a new copy arrives, Copy back puts it on the clipboard and it moves to the top, search 'LINE two' finds the two-line clip; the CSV keeps '=1+1' as text ('=1+1) and reads it back exactly. Saved-file search: 2 of 3 clips contain 'invoice', newest first; a bad time names spreadsheet row 4 (a two-line clip is one row). Limits: text only (never images or files); kept only while the window is open unless a CSV is chosen; the window looks twice a second, so of several copies within half a second only the last is kept; choosing a clip is by Older/Newer buttons (the framework's live window has no clickable list); reading and writing the clipboard is Windows-only.",
+  "fixed": [
+   "A clipboard read that failed (another program holding it) skipped that copy for good; it is now tried again on the next look",
+   "Saved clip times had seconds, which the search could not read back; times are written as YYYY-MM-DD HH:MM",
+   "History size was limited only by count (up to 1000 x 100,000 characters); a 5 million character cap drops the oldest",
+   "Search lower-cased every clip on every tick; the lower-case text is now kept with each clip"
+  ],
+  "drop": false
+ }
+}

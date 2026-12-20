@@ -105,6 +105,22 @@ class SpecTest {
         assertEquals("3", Num.fmtSmart(2.9999999999))      // floating-point noise still rounds
     }
 
+    @Test fun fmtSmartKeepsZerosOfHugeAndWholeNumbers() {
+        // Below 10^15 the whole-number path; at and above it the decimal format, whose zeros were trimmed
+        // even with no decimal point ("1,200,000,000,000," for 1.2e15 with 0 decimals).
+        assertEquals("999,999,999,999,999", Num.fmtSmart(999_999_999_999_999.0, 0))
+        assertEquals("999,999,999,999,999", Num.fmtSmart(999_999_999_999_999.0, 2))
+        assertEquals("1,000,000,000,000,000", Num.fmtSmart(1e15, 0))
+        assertEquals("1,000,000,000,000,000", Num.fmtSmart(1e15, 2))
+        assertEquals("1,200,000,000,000,000", Num.fmtSmart(1.2e15, 0))
+        assertEquals("1,200,000,000,000,000", Num.fmtSmart(1.2e15, 2))
+        assertEquals("-1,200,000,000,000,000", Num.fmtSmart(-1.2e15, 0))
+        // Not whole, 0 decimals: 1230.4 rounds to 1,230 (was "1,23") and 10.4 to 10 (was "1").
+        assertEquals("1,230", Num.fmtSmart(1230.4, 0))
+        assertEquals("10", Num.fmtSmart(10.4, 0))
+        assertEquals("1,230.5", Num.fmtSmart(1230.5, 2))
+    }
+
     @Test fun pctWithoutANumber() {
         assertEquals("—", Num.pct(Double.NaN))
         assertEquals("—", Num.pct(Double.POSITIVE_INFINITY))

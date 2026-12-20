@@ -80,3 +80,23 @@ def test_16_bit_scan_is_not_white():
     deep = Image.fromarray(np.array([[0, 32896, 65535, 65535]], dtype=np.uint16))
     out, _ = core.crop_image(deep, 1, 1, "Centre")
     assert out.mode == "L" and list(out.tobytes()) == [128]  # middle pixel of 4×1 -> 1×1 square, centre x = 1
+
+
+def test_a_failed_save_skips_one_image_not_the_batch(tmp_path, monkeypatch):
+    # save_image reports a failed save (disk full, a file appeared meanwhile) with InputError, not ValueError
+    from smallapps_win.spec import fail
+
+    make_test_image(tmp_path / "a.jpg")
+    make_test_image(tmp_path / "b.jpg")
+    real = app.save_image
+
+    def flaky(img, path, *a, **k):
+        if path.stem == "a":
+            fail(f"Cannot write {path}: the disk is full. Free some space or choose another drive.")
+        return real(img, path, *a, **k)
+
+    monkeypatch.setattr(app, "save_image", flaky)
+    r = run(tmp_path)
+    assert r.items[0] == ("Images cropped", "1 of 2")
+    assert r.rows[0][0] == "a.jpg" and "Skipped" in r.rows[0][1] and "disk is full" in r.rows[0][1]
+    assert r.rows[1][1] == "b.jpg" and (tmp_path / "out" / "b.jpg").is_file()

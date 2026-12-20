@@ -53,6 +53,8 @@ class LogicTest {
         assertEquals("No target set", empty.items[1].second)
         assertEquals("Nothing counted yet", empty.items[2].second)
         assertEquals("Target reached exactly (1,200)", run(mapOf("sheet" to "Cartons, 1,200", "target" to "1200")).items[1].second)
+        // "Gate 2,50" with no space: name Gate 2, count 50 (not one field "Gate 2,50"); 1,05,000 is one lakh five thousand.
+        assertEquals(listOf(Tally("Gate 2", 50, 1), Tally("Bags", 105000, 1)), parseSheet("Gate 2,50\nBags, 1,05,000"))
     }
 
     @Test fun badInputIsRefused() {

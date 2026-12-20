@@ -6,6 +6,7 @@ import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
 import com.smallapps.common.fail
+import com.smallapps.common.sentence
 
 data class Block(val start: Int, val end: Int, val what: String, val line: Int)
 
@@ -15,7 +16,7 @@ private val TIME = Regex("""^(\d{1,2})[:.](\d{2})$""")
 fun minutes(s: String?, label: String, allowMidnightEnd: Boolean = false): Int {
     val m = TIME.matchEntire(s?.trim() ?: "") ?: fail("Enter $label as HH:MM, like 07:30.")
     val h = m.groupValues[1].toInt(); val min = m.groupValues[2].toInt()
-    if (min > 59 || h > 24 || (h == 24 && (min > 0 || !allowMidnightEnd))) fail("$label is not a real time of day.")
+    if (min > 59 || h > 24 || (h == 24 && (min > 0 || !allowMidnightEnd))) fail("${sentence(label)} is not a real time of day.")
     return h * 60 + min
 }
 
@@ -23,14 +24,14 @@ fun clock(m: Int) = String.format(java.util.Locale.US, "%02d:%02d", m / 60, m % 
 
 fun length(m: Int): String = when { m >= 60 && m % 60 != 0 -> "${m / 60} h ${m % 60} min"; m >= 60 -> "${m / 60} h"; else -> "$m min" }
 
-/** Lines like "08:00-13:00, Office". */
+/** Lines like "08:00-13:00, Office" (an en dash, 08:00–13:00, also works). Only the first comma ends the times. */
 fun parsePlan(text: String?): List<Block> {
     val lines = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }
     if (lines.isEmpty()) fail("Add at least one time block, like \"08:00-13:00, Office\".")
     if (lines.size > 200) fail("Keep the plan to 200 blocks or fewer.")
     return lines.mapIndexed { i, line ->
         val k = line.indexOf(',')
-        val times = (if (k < 0) "" else line.substring(0, k)).split("-").map { it.trim() }
+        val times = (if (k < 0) "" else line.substring(0, k)).split('-', '–', '—').map { it.trim() }
         val what = if (k < 0) "" else line.substring(k + 1).trim()
         if (times.size != 2 || what.isEmpty()) fail("Line ${i + 1}: write start-end, activity, like \"08:00-13:00, Office\".")
         val a = minutes(times[0], "the start time on line ${i + 1}")

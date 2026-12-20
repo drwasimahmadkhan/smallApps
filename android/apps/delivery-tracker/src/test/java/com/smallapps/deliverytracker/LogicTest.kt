@@ -41,5 +41,8 @@ class LogicTest {
     @Test fun groupedCodIsRead() {
         val p = parseParcels("2026-12-05, TCS-1002, Faraz, Karachi, 12,800, delivered", LocalDate.of(2026, 12, 16))[0]
         assertEquals(12800.0, p.cod, 0.0); assertEquals("delivered", p.status)
+        // Written with no spaces: still 6 fields, COD 2,800 read whole.
+        val q = parseParcels("2026-12-05,TCS-1002,Faraz,Karachi,2,800,delivered", LocalDate.of(2026, 12, 16))[0]
+        assertEquals(2800.0, q.cod, 0.0); assertEquals("Karachi", q.city)
     }
 }

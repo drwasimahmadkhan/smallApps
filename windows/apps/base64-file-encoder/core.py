@@ -82,15 +82,15 @@ def guess_ext(data: bytes, mime: str | None) -> str:
 
 
 def decoded_name(src: Path, data: bytes, mime: str | None) -> str:
-    """photo.jpg.b64.txt -> photo.jpg; logo.txt holding PNG bytes -> logo.png."""
+    """photo.jpg.b64.txt -> photo.jpg; notes.txt.b64.txt -> notes.txt; logo.txt holding PNG bytes -> logo.png."""
     name = src.name
-    for tail in (".txt", ".b64", ".base64"):
-        if name.lower().endswith(tail):
-            name = name[: -len(tail)]
-    stem_path = Path(name or "decoded")
-    if stem_path.suffix and stem_path.suffix.lower() not in (".txt", ".b64", ".base64"):
-        return stem_path.name
-    return stem_path.stem + guess_ext(data, mime)
+    low = name.lower()
+    for tail in (".b64.txt", ".base64.txt", ".b64", ".base64"):  # what this app (and others) add when encoding
+        if low.endswith(tail) and len(name) > len(tail):
+            original = name[: -len(tail)]
+            return original if Path(original).suffix else original + guess_ext(data, mime)
+    stem = Path(name).stem if Path(name).suffix.lower() == ".txt" else name
+    return (stem or "decoded") + guess_ext(data, mime)
 
 
 def as_text(raw: bytes) -> str:

@@ -104,3 +104,27 @@ def test_bad_input_is_refused(tmp_path):
     r = app.compute(form(files=f"{typed};{tiny}"))
     assert "no scanned picture" in r.rows[0][4] and "too small" in r.rows[1][4]
     assert dict(r.items)["Pages cleaned"] == "0"
+
+
+def test_a_failed_save_or_locked_pdf_skips_one_page_not_the_batch(tmp_path, monkeypatch):
+    # save_image and open_pdf report problems with InputError (not ValueError): the other pages still get done
+    from smallapps_win.spec import fail
+
+    for name in ("a.png", "b.png"):
+        page().save(tmp_path / name)
+    locked = tmp_path / "locked.pdf"
+    locked.write_bytes(b"%PDF-1.4 broken")
+    real = app.save_image
+
+    def flaky(img, path, *a, **k):
+        if path.stem == "a":
+            fail(f"Cannot write {path}: the disk is full. Free some space or choose another drive.")
+        return real(img, path, *a, **k)
+
+    monkeypatch.setattr(app, "save_image", flaky)
+    out = tmp_path / "out"
+    out.mkdir()
+    r = app.compute(form(files=f"{tmp_path / 'a.png'};{locked};{tmp_path / 'b.png'}", out=str(out)))
+    assert dict(r.items)["Pages cleaned"] == "1" and dict(r.items)["Pages skipped"] == "2"
+    assert "disk is full" in r.rows[0][4] and "could not be read as a PDF" in r.rows[1][4]
+    assert r.rows[2][1] == "b.png" and (out / "b.png").is_file()

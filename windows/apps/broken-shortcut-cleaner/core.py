@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from smallapps_win.files import WalkStats, unique_path, walk_files
+from smallapps_win.files import WalkStats, csv_safe_cell, unique_path, walk_files
 from smallapps_win.spec import fail
 
 CLSID = bytes.fromhex("0114020000000000c000000000000046")   # 00021401-0000-0000-C000-000000000046
@@ -34,7 +34,7 @@ HAS_DARWIN_ID = 0x1000   # an "advertised" shortcut made by Windows Installer: i
 ENV_BLOCK = 0xA0000001
 MAX_LNK = 1 << 20
 WORKS, BROKEN, NO_DRIVE, NETWORK, UNKNOWN = ("works", "broken: target not found", "drive not connected",
-                                            "network: not checked", "target cannot be read")
+                                            "network: not checked", "target cannot be read or checked")
 ACTIONS = ["Only list them", "Move them to a folder", "Send them to the Recycle Bin (Windows)"]
 LOG = "moved shortcuts.csv"
 
@@ -133,15 +133,34 @@ def target_of(lnk: Path, info: dict, env: dict) -> str:
     return ""
 
 
-def classify(target: str, exists: Callable[[str], bool]) -> str:
+def classify(target: str, exists: Callable[[str], bool | None]) -> str:
+    """exists(path) is True, False, or None when it cannot be told (no permission): never called broken then."""
     if not target or "%" in target:
         return UNKNOWN
     if target.startswith(("\\\\", "//")):
         return NETWORK
     m = re.match(r"([A-Za-z]):[\\/]", target)
-    if m and not exists(f"{m.group(1).upper()}:\\"):
-        return NO_DRIVE
-    return WORKS if exists(target) else BROKEN
+    if m:
+        drive = exists(f"{m.group(1).upper()}:\\")
+        if drive is None:
+            return UNKNOWN
+        if not drive:
+            return NO_DRIVE
+    found = exists(target)
+    return UNKNOWN if found is None else WORKS if found else BROKEN
+
+
+def exists_or_unknown(path: str) -> bool | None:
+    """True if the file or folder is there, False if it is not, None when that cannot be told (a folder on the
+    way that this user may not open, a path Windows cannot take): os.path.exists would say False then, and a
+    working shortcut into another user's folder would be called broken."""
+    try:
+        os.stat(path)
+        return True
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    except (OSError, ValueError):
+        return None
 
 
 def scan(folder: Path, recursive: bool, env: dict, exists: Callable[[str], bool], stats: WalkStats,
@@ -169,8 +188,9 @@ def to_remove(links: list[Link], drives_too: bool) -> list[Link]:
     return [l for l in links if l.state == BROKEN or (drives_too and l.state == NO_DRIVE)]
 
 
-def move_to(links: list[Link], target: Path) -> int:
-    """Move the shortcuts into target (never replacing a file there); a CSV there lists where each was."""
+def move_to(links: list[Link], target: Path) -> tuple[int, str]:
+    """Move the shortcuts into target (never replacing a file there); a CSV there lists where each was.
+    Returns the number moved and a message if that list could not be written ('' when it was)."""
     try:
         target.mkdir(parents=True, exist_ok=True)
     except OSError as e:
@@ -186,6 +206,7 @@ def move_to(links: list[Link], target: Path) -> int:
         l.result = "moved"
         moved += 1
         log.append([dest.name, str(l.path), l.target])
+    log_error = ""
     if log:
         path = target / LOG
         new = not path.exists()
@@ -194,10 +215,17 @@ def move_to(links: list[Link], target: Path) -> int:
                 w = csv.writer(f)
                 if new:
                     w.writerow(["shortcut", "was in", "pointed to"])
-                w.writerows(log)
-        except OSError:
-            pass
-    return moved
+                w.writerows([[csv_safe_cell(c) for c in row] for row in log])  # a name like =x.lnk never runs in Excel
+        except OSError as e:
+            log_error = f"The list '{LOG}' could not be written ({e.strerror or e}); the table above shows where each was."
+    return moved, log_error
+
+
+# SHFileOperation flags: FOF_SILENT | FOF_NOCONFIRMATION | FOF_ALLOWUNDO (= Recycle Bin) | FOF_NOERRORUI, and
+# FOF_WANTNUKEWARNING: on a drive without a Recycle Bin (some USB and network drives) Windows would otherwise
+# delete for good without a word; with it, Windows asks first.
+FOF_SILENT, FOF_NOCONFIRMATION, FOF_ALLOWUNDO, FOF_NOERRORUI, FOF_WANTNUKEWARNING = 0x4, 0x10, 0x40, 0x400, 0x4000
+RECYCLE_FLAGS = FOF_SILENT | FOF_NOCONFIRMATION | FOF_ALLOWUNDO | FOF_NOERRORUI | FOF_WANTNUKEWARNING
 
 
 def recycle_list(paths: list[Path]) -> str:

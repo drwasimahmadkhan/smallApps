@@ -1,0 +1,31 @@
+{
+ "web/child-growth-percentile": {
+  "useful": 9,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Reference: WHO Child Growth Standards (2006), weight-for-age and length/height-for-age, birth to 5 years, monthly L, M, S for boys and girls (length table 0-24 months, height table 24-60 months). Checked by hand: boy at exactly 48 months (1,461 days) with L -0.1131, M 16.3489, S 0.12759 gives P3 12.9 kg and P97 20.9 kg, height M 103.3273, S 0.04059 gives P3 95.4 cm and P97 111.2 cm, matching WHO's percentile tables; a 2.5 kg newborn boy is z = ((2.5/3.3464)^0.3487 - 1)/(0.3487 x 0.14602) = -1.90, 2.9th percentile; WHO's -2/+2 SD values for girls at birth (2.4/4.2 kg), 12 months (68.9/79.2 cm) and 60 months (13.7/24.9 kg, 99.9/118.9 cm) come back from the curve. Every table was cross-checked against WHO's published SD tables at 0, 6, 12, 24, 36, 48 and 60 months (all seven SD lines to 0.1), first-year rows are identical to the already-reviewed Android baby-growth-tracker table, and all rows are smooth month to month. Limits: weight-for-length/height and BMI-for-age are left out (I could not copy those WHO tables exactly offline, so I did not include them) and the app says so; ages between whole months use straight-line steps between monthly values, not WHO's daily tables; it is not a diagnosis and says so.",
+  "fixed": [
+   "A z-score that rounds to zero showed as '-0.00': now '0.00'",
+   "Removed dead code left in the result builder",
+   "Weight in grams (3200) and height in metres (0.85) get a 'write kg/cm' message instead of a bare range error",
+   "Measurements far outside WHO's plausible range (weight z below -6 or above +5, length z beyond +/-6) are flagged as a likely typing mistake",
+   "Age switch from lying length to standing height follows WHO's 731-day rule, with the 0.7 cm adjustment either way and a test at 730/731 days"
+  ],
+  "drop": false
+ },
+ "web/icon-search-open-icons": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Bundles 261 icons of Feather Icons 4.29.0 (MIT, Cole Bemis; licence text in LICENSE-feather.txt, attribution in the result note), brand logos left out. Checked by hand: the 'x' icon builds to exactly <line x1=18 y1=6 x2=6 y2=18/><line x1=6 y1=6 x2=18 y2=18> on a 24 grid; 48 px with stroke 2 draws 2 x 48/24 = 4 px; the arc M2 12 A10 10 0 0 1 22 12 tops out at y = 2. Every icon was rendered to a contact sheet and looked at, and a test checks every shape stays inside the 24 x 24 grid. Search by name and search words (plural falls back to singular), row number or name to pick, size 8-1024 px, stroke 0.5-4, colour, currentColor option, SVG code to copy, SVG and PNG download (PNG drawn by the shared runtime from the SVG). SVG text is built from parsed numbers and strictly checked path data, never pasted HTML. Limits: the search words are this app's own, not Feather's tags; PNG export depends on the browser's canvas.",
+  "fixed": [
+   "'1 matches' grammar: now 'the only match'",
+   "Plural searches (arrows) found nothing useful: a word ending in s also tries the singular",
+   "Default search 'home' gave one result and hid the list: default is now 'arrow' (40 matches)",
+   "Colour attribute can only be a checked hex code or currentColor (test with an injection attempt)"
+  ],
+  "drop": false
+ }
+}

@@ -37,8 +37,31 @@ class Item:
     result: str = ""
 
 
+def long_path(p) -> str:
+    """The folder's full, real path for comparing: Windows often gives %TEMP% in short 8.3 form
+    (C:\\Users\\ALIKHA~1\\AppData\\Local\\Temp), so short names are expanded (GetLongPathNameW) and links and
+    junctions resolved (realpath) before two folders are compared or a folder's name is looked at."""
+    s = os.path.abspath(str(p).strip().strip('"'))
+    if os.name == "nt":
+        try:
+            import ctypes
+
+            buf = ctypes.create_unicode_buffer(32768)
+            n = ctypes.windll.kernel32.GetLongPathNameW(s, buf, len(buf))
+            if 0 < n < len(buf):
+                s = buf.value
+        except (OSError, AttributeError, ValueError):
+            pass
+    try:
+        s = os.path.realpath(s)
+    except (OSError, ValueError):
+        pass
+    return s
+
+
 def _norm(p) -> str:
-    return os.path.normcase(os.path.abspath(str(p))).rstrip("\\/")
+    """Comparison key: the long, resolved path in Windows' case rules, without a trailing slash."""
+    return os.path.normcase(long_path(p)).rstrip("\\/")
 
 
 def known_temp(env: dict) -> dict[str, list[Path]]:
@@ -61,7 +84,9 @@ def known_temp(env: dict) -> dict[str, list[Path]]:
 
 
 def looks_like_temp(p: Path) -> bool:
-    name = p.name.lower()
+    """The folder's own long, real name says temp or tmp (a short name like TEMPUS~1 or a junction named Temp
+    that leads to another folder does not count)."""
+    name = Path(long_path(p)).name.lower()
     return "temp" in name or "tmp" in name
 
 
@@ -77,7 +102,10 @@ def safe_folder(p: Path, env: dict, known: list[Path]) -> None:
         if env.get(k) and n == _norm(env[k]):
             fail(f"{p} is not a temp folder. Choose a folder like %TEMP%.")
     if not looks_like_temp(p):  # also for the folders Windows names: a %TEMP% set to Documents is refused
-        fail(f'"{p.name}" does not look like a temp folder (its name has no "temp" or "tmp"). '
+        real = Path(long_path(p))
+        where = f'"{p.name}"' if os.path.normcase(real.name) == os.path.normcase(p.name) else \
+            f'"{p.name}" leads to "{real}", which'
+        fail(f'{where} does not look like a temp folder (its name has no "temp" or "tmp"). '
              "To be safe this app clears only temp folders.")
 
 
@@ -165,11 +193,18 @@ def remove_empty(folders: list[Path], older_days: float, now: float, emptied: li
     removed = 0
     roots = {_norm(r) for r in folders}
     touched: set[str] = set()
+    keys: dict[str, str] = {}  # each folder's key is worked out once (long paths take a few system calls)
+
+    def key(d) -> str:
+        if str(d) not in keys:
+            keys[str(d)] = _norm(d)
+        return keys[str(d)]
+
     for f in emptied:
         for parent in Path(f).parents:
-            if _norm(parent) in roots:
+            if key(parent) in roots:
                 break
-            touched.add(_norm(parent))
+            touched.add(key(parent))
 
     def visit(d: Path) -> bool:  # True when d is now empty
         nonlocal removed
@@ -190,7 +225,7 @@ def remove_empty(folders: list[Path], older_days: float, now: float, emptied: li
             if visit(sub):
                 try:
                     if (now - os.stat(sub).st_mtime >= older_days * DAY or older_days == 0
-                            or _norm(sub) in touched):
+                            or key(sub) in touched):
                         os.rmdir(sub)
                         removed += 1
                         continue

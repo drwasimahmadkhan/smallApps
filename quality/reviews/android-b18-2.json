@@ -1,0 +1,51 @@
+{
+ "android/qr-and-barcode-scanner": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: EAN-13 4006381333931 (odd places 20 + even places 23 x 3 = 89, check 1, prefix 400 GS1 Germany), UPC-A 036000291452 (check 2), EAN-8 96385074 (check 4), ISBN 0-306-40615-2 (weighted sum 132 = 11 x 12) -> ISBN-13 9780306406157. The QR decoder reads the published codeword examples (ISO '01234567' numeric, thonky 'HELLO WORLD' alphanumeric), corrects 5 wrong bytes of the ISO 1-M block and refuses 6, and round-trips byte, UTF-8 (Urdu) and Wi-Fi texts at all four levels from the qr-code-maker encoder (copied into the tests). Camera-like frames decode upright, turned 30 and 180 degrees, under uneven light and noise, and a version 7 code under real perspective. Limits: the camera part uses the old Camera API preview frames and was not run on a phone here; very large codes (version 15 and up) held at a strong slant may not read, mirrored codes are tried, Data Matrix/PDF417/Code 128 are not read (QR, EAN-13, UPC-A and EAN-8 only). Links are only shown as text with warnings, never opened.",
+  "fixed": [
+   "Product barcodes failed to read when a bar's blurred edge fell between local window thresholds (found by the EAN-8 test); switched to a per-line histogram threshold with edge sharpening, as ZXing does, and added blurred, noisy and reversed test lines",
+   "Finder pattern centres were stored half a pixel off; corrected",
+   "The alignment search kept only the candidate nearest its guess; it now tries up to three, which fixed strongly tilted version 7 codes in a stress run",
+   "Numeric data was formatted with the phone's locale, which could show Arabic-Indic digits; now Locale.US"
+  ],
+  "drop": false
+ },
+ "android/magnifier": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: at 12 cm with a 50 degree view the camera sees 2 x 120 x tan 25 = 111.9 mm of page, 56.0 mm at 2x; on a 62 mm picture that is 1.1x, so 7 pt print looks like 8 pt (2.7 mm letters); 14 pt needs 14/7 x 111.9/62 = 3.6x, or 6.6 cm at 2x, which is nearer than the 10 cm focus limit and is flagged. 10 cm, 60 degrees, 4x, 65 mm: 28.87 mm seen, 2.25x. Live part: camera preview with zoom steps of at least 25%, light, freeze and tap-to-focus, released in onPause. Limits: zoom on the old Camera API is mostly digital, the view angle and screen size are what the phone reports (approximate, said on screen), and freeze only holds the picture (nothing is saved).",
+  "fixed": [
+   "The zoom row used a gravity property that does not exist on old Android versions (it failed the API 16 compile check); uses setGravity"
+  ],
+  "drop": false
+ },
+ "android/emergency-sos": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: the default message with the preview point is 141 plain characters, so 1 SMS per contact (GSM 7-bit: 160 single, 153 per part; 161 -> 2, 307 -> 3; '[5€]' counts 7 because [ ] and € are extension characters); Urdu goes as UCS-2, 70 single and 67 per part. 0300 1234567 and +92 321 7654321 are Pakistani mobiles, 042-35761234 is flagged as a landline. The SOS button gets one location fix (GPS and network, best within 25 m or after 25 s, else the last fix under 30 minutes old, marked as older) and opens the user's own SMS app (smsto:) or share sheet with the message filled in; Police 15 and Rescue 1122 only open the dialer. It never sends an SMS or calls by itself. Limits: some SMS apps take only the first of several recipients, so there is also a button per contact; nothing runs in the background.",
+  "fixed": [
+   "A fix without an accuracy figure would have said 'about 0 m'; it now says '?', and such a fix no longer beats one that states its accuracy",
+   "Approximate-only location permission (Android 12 'approximate') still works: the GPS request is skipped and the network fix is used"
+  ],
+  "drop": false
+ },
+ "android/voice-notes": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: notes of 0:45, 12:05 and 1:23 total 853 s = 14:13; with today 18 Dec, the notes of the 18th and 17th are in the last 7 days and the 11th is not; #home matches 'Call plumber #home' and 'Shopping list #Home' (2:08); 32 kbps AAC is 240,000 bytes a minute (0.24 MB, 14 MB an hour), 128 kbps 0.96 MB a minute. Recording is AAC in .m4a in the app's private folder with MediaRecorder, only while the screen is open (leaving saves and stops it), with a 60 minute cap and a free-space check; notes can be played, renamed, deleted after a confirmation and searched by words or #tags. Limits: sharing a private file needs a FileProvider in the manifest, which these apps cannot declare, so Share first saves a copy to Music/Voice Notes through MediaStore (Android 10 and newer) and shares that copy; on Android 8 and 9 sharing is not offered and the app says so.",
+  "fixed": [
+   "Reset clears the form, which would have lost every label; labels are now also kept with the recordings, so after Reset the list is rebuilt with them",
+   "The help did not say that a line deleted from the notes list comes back while its recording exists; it now points to the Delete button"
+  ],
+  "drop": false
+ }
+}

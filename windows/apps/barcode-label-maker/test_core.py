@@ -123,3 +123,27 @@ def test_bad_input_refused_with_friendly_messages(tmp_path):
     with pytest.raises(InputError, match="Start at label number"):
         app.compute(form(tmp_path, items="S1", sheet=A4_65, start="66"))
     assert not (tmp_path / "labels.pdf").exists()
+
+
+def test_grouped_prices_and_commas_between_parts(tmp_path):
+    # "8,400" in quotes is one price; "100,30" typed without spaces is price 100 and 30 copies (30 is no
+    # thousands group); a bare "8,400" is refused because it could be price 8 and 400 copies.
+    r = app.compute(form(tmp_path, items='SKU-9, Ghee 5kg, "8,400", 2\nSKU-1,Soap,100,30'))
+    assert r.rows == [["SKU-9", "Code 128", "Ghee 5kg", "Rs 8,400", 2], ["SKU-1", "Code 128", "Soap", "Rs 100", 30]]
+    assert dict(r.items)["Labels"] == "32"                       # 2 + 30
+    for bad in ("SKU-9, Ghee 5kg, 8,400, 2", "SKU-9, Ghee, 1,25,000", "SKU-9,Ghee,100,300"):
+        with pytest.raises(InputError, match="without a comma"):
+            app.compute(form(tmp_path, items=bad))
+
+
+def test_twelve_digits_that_may_be_a_upc_code_are_not_guessed(tmp_path):
+    # UPC-A 036000291452 (on imported packs): 0+3+0+6+... from the right 2 is its own check digit, so as EAN-13
+    # it is 0036000291452. Adding another check digit would print a wrong code, so the app asks for 13 digits.
+    # By hand, 003600029145 from the right with weights 3,1,3,1...: 15+4+3+9+6+0+0+0+18+3+0+0 = 58 -> check 2
+    assert core.ean_check("003600029145") == 2
+    with pytest.raises(InputError, match="0036000291452 for the UPC code"):
+        app.compute(form(tmp_path, items="036000291452, Imported soup"))
+    r = app.compute(form(tmp_path, items="0036000291452, Imported soup"))
+    assert r.rows[0][:2] == ["0036000291452", "EAN-13"]
+    with pytest.raises(InputError, match="Code 128 for your shop's own number"):
+        app.compute(form(tmp_path, items="12345678"))  # 7*3+6+5*3+4+3*3+2+1*3 = 60 -> 1234567 ends in 0, not 8

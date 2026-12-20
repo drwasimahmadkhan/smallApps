@@ -273,6 +273,8 @@ def tape(lines_text: str) -> list[dict]:
                 if not groups:
                     fail("\"total\" needs amounts above it.")
                 value, kind = sum(groups, Decimal(0)), "total"
+                if abs(value) >= LIMIT:
+                    fail("The total is too large (beyond 10^30).")
                 groups = [value]
             elif _CARRY.match(body) and ans is not None:
                 value, kind = evaluate("ans " + body.strip(), ans), "carry"
@@ -362,6 +364,8 @@ def run(v: dict, now: datetime) -> Result:
         else:
             groups_total += r["value"] - prev
         prev = r["value"]
+    if abs(groups_total) >= LIMIT:
+        fail("The total of the amounts on the tape is too large (beyond 10^30).")
     note = "Answers are worked out exactly and only rounded for display."
     if path:
         save(path, tape_text(rows, decimals, lakh, now))

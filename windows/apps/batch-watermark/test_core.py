@@ -87,3 +87,24 @@ def test_bad_inputs(tmp_path):
         run(tmp_path, size="abc")
     r = run(tmp_path)
     assert r.items[0] == ("Photos watermarked", "1 of 2") and "Skipped" in r.rows[1][1]
+
+
+def test_a_failed_save_skips_one_photo_not_the_batch(tmp_path, monkeypatch):
+    # save_image reports a failed save (disk full, a file appeared meanwhile) with InputError, not ValueError
+    from smallapps_win.spec import fail
+
+    (tmp_path / "in").mkdir()
+    make_test_image(tmp_path / "in" / "a.png")
+    make_test_image(tmp_path / "in" / "b.png")
+    real = app.save_image
+
+    def flaky(img, path, *a, **k):
+        if path.stem == "a":
+            fail(f"Cannot write {path}: the disk is full. Free some space or choose another drive.")
+        return real(img, path, *a, **k)
+
+    monkeypatch.setattr(app, "save_image", flaky)
+    r = run(tmp_path)
+    assert r.items[0] == ("Photos watermarked", "1 of 2")
+    assert r.rows[0][0] == "a.png" and "Skipped" in r.rows[0][1] and "disk is full" in r.rows[0][1]
+    assert r.rows[1][1] == "b.png" and (tmp_path / "out" / "b.png").is_file()

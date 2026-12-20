@@ -2,7 +2,7 @@
 import core
 from smallapps_win.files import unique_path
 from smallapps_win.images import FILETYPES, collect, output_dir, save_image, size_text
-from smallapps_win.spec import Input, Result, fail, number
+from smallapps_win.spec import Input, InputError, Result, fail, number
 
 
 def compute(v: dict) -> Result:
@@ -21,7 +21,7 @@ def compute(v: dict) -> Result:
         try:
             img, note, exif = core.crop(p, rw, rh, anchor, width)
             dest = save_image(img, unique_path(out / (p.stem + p.suffix.lower())), 92, exif)
-        except ValueError as e:
+        except (ValueError, InputError) as e:  # a failed save (InputError) skips this photo, not the batch
             rows.append([p.name, f"Skipped: {e}", "", "", ""])
             continue
         ok += 1

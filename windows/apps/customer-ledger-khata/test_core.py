@@ -90,8 +90,6 @@ def test_bad_input_is_refused_with_a_friendly_message(tmp_path):
         core.run(form(p, action=core.ADD, customer="Ali", amount="50", date="17-12-2026"), TODAY)
     with pytest.raises(InputError, match="not a date"):
         core.run(form(p, action=core.ADD, customer="Ali", amount="50", date="31-02-2026"), TODAY)
-    with pytest.raises(InputError, match="formula"):
-        core.run(form(p, action=core.ADD, customer="=HYPERLINK(1)", amount="50"), TODAY)
     with pytest.raises(InputError, match="Did you mean Ali Raza"):
         core.run(form(p, customer="Ali Rza"), TODAY)
     with pytest.raises(InputError, match="no book"):
@@ -157,3 +155,21 @@ def test_an_unrelated_csv_is_refused_in_plain_words(tmp_path):
         core.run(form(p), TODAY)
     assert "type a new file name to start a new book" in str(e.value)
     assert "Date, Customer, Entry, Amount, Note" in str(e.value)
+
+
+@pytest.mark.parametrize("note, stored", [
+    ("+92 300 1234567", "'+92 300 1234567"),   # a phone number note: accepted now, kept as text in Excel
+    ("=SUM(A1:A3)", "'=SUM(A1:A3)"),           # would run in Excel: stored with a leading '
+    ("@Ali call back", "'@Ali call back"),
+    ("+92300", "+92300"),                      # a plain number stays a number
+])
+def test_text_starting_with_formula_signs_is_accepted_and_reads_back_as_typed(tmp_path, note, stored):
+    import csv
+
+    p = tmp_path / "new.csv"
+    core.run(form(p, action=core.ADD, customer="+Plus Mart", amount="8,400", date="15-12-2026", note=note), TODAY)
+    cells = list(csv.reader(p.read_text(encoding="utf-8-sig").splitlines()))
+    assert cells[1] == ["15-Dec-2026", "'+Plus Mart", core.CREDIT, "8400", stored]
+    r = core.run(form(p, customer="+plus mart"), TODAY)
+    assert [row[2] for row in r.rows] == [note]                 # the note comes back exactly as typed
+    assert dict(r.items)["+Plus Mart"] == "Rs 8,400 owed"

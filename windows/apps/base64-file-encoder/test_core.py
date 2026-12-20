@@ -88,3 +88,35 @@ def test_notepad_unicode_base64_file_and_many_files(tmp_path):
     r = run(files=f"{a};{b}")
     assert r.text is None and (tmp_path / "a.txt.b64.txt").read_text() == "Zm9v"
     assert (tmp_path / "b.txt.b64.txt").read_text() == "Zm8="
+
+
+def test_text_file_round_trip_keeps_its_name(tmp_path):
+    # notes.txt -> notes.txt.b64.txt -> notes.txt (it used to come back as notes.bin)
+    src = tmp_path / "notes.txt"
+    src.write_bytes("Milk 2 L = Rs 440\r\n".encode("utf-8"))
+    run(files=str(src), save=True, out_dir=str(tmp_path))
+    r = run(files=str(tmp_path / "notes.txt.b64.txt"), mode=app.MODES[1], out_dir=str(tmp_path))
+    out = Path(r.rows[0][3])
+    assert out.name == "notes (2).txt" and out.read_bytes() == src.read_bytes()
+    assert core.decoded_name(Path("report.pdf.b64"), b"%PDF-1", None) == "report.pdf"
+    assert core.decoded_name(Path("logo.base64.txt"), b"\x89PNG\r\n\x1a\n", None) == "logo.png"
+    assert core.decoded_name(Path("scan.txt"), b"\xff\xd8\xff\xe0", None) == "scan.jpg"
+
+
+def test_a_failed_save_leaves_no_half_file(tmp_path, monkeypatch):
+    import errno
+
+    src = tmp_path / "a.bin"
+    src.write_bytes(b"foobar")
+    real = Path.write_bytes
+
+    def full_disk(self, data):
+        if self.name.endswith(".part"):
+            real(self, data[:2])
+            raise OSError(errno.ENOSPC, "No space left on device")
+        return real(self, data)
+
+    monkeypatch.setattr(Path, "write_bytes", full_disk)
+    with pytest.raises(InputError, match="disk is full"):
+        run(files=str(src), save=True)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["a.bin"]

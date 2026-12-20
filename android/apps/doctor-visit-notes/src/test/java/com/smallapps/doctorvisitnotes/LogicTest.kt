@@ -23,17 +23,17 @@ class LogicTest {
         assertEquals("2: Amlodipine 5mg, Augmentin 625mg", o.items[4].second)
         assertEquals("2", o.items[5].second)
         assertEquals("Taking now:\nAmlodipine 5mg: 1 a day, morning, ongoing since 2026-11-20 (Dr. Ayesha Khan)\n" +
-            "Augmentin 625mg: 2 a day, after food, last day today, 2 doses left (Dr. Bilal Ahmed)", o.text)
+            "Augmentin 625mg: 3 a day, after food, last day today, 3 doses left (Dr. Bilal Ahmed)", o.text)
         assertEquals(listOf("2026-12-10", "Dr. Bilal Ahmed", "GP, Al-Shifa Clinic", "Rs 1,500", "Throat infection, rest 3 days (next 2026-12-14)", "Augmentin 625mg, Panadol 500mg"), o.rows[0])
         assertEquals("2026-09-12", o.rows[4][0])
     }
 
     @Test fun earlierDay() {
-        // On 12 Dec: Augmentin 12-16 Dec is 5 days (10 doses); Panadol ends today; Dr. Bilal's follow-up is in 2 days.
+        // On 12 Dec: Augmentin 12-16 Dec is 5 days, 3 a day = 15 doses; Panadol ends today; Dr. Bilal's follow-up is in 2 days.
         val o = run(mapOf("today" to "2026-12-12"))
         assertEquals("Dr. Bilal Ahmed on 2026-12-14 (in 2 days)", o.items[2].second)
         assertEquals("None", o.items[3].second)
-        assertEquals("Augmentin 625mg: 2 a day, after food, 5 days left (to 2026-12-16), 10 doses incl. today (Dr. Bilal Ahmed)", o.text!!.lines()[2])
+        assertEquals("Augmentin 625mg: 3 a day, after food, 5 days left (to 2026-12-16), 15 doses incl. today (Dr. Bilal Ahmed)", o.text!!.lines()[2])
         assertEquals("Panadol 500mg: 3 a day, only if fever, last day today, 3 doses left (Dr. Bilal Ahmed)", o.text!!.lines()[3])
     }
 
@@ -47,6 +47,16 @@ class LogicTest {
         assertEquals(LocalDate.parse("2026-12-16"), parseMedicines("2026-12-10 | A | 2x | 7 days")[0].end)
     }
 
+    @Test fun feesAndDoseWordings() {
+        // "rs 3,500" and "Rs. 1,00,000" are read as 3,500 and 100,000 rupees.
+        assertEquals(3500.0, rupees("rs 3,500", "fee"), 0.0)
+        assertEquals(100000.0, rupees("Rs. 1,00,000", "fee"), 0.0)
+        // "2 times a day", "3 x per day", "1 a day" and "2x" all give the times a day.
+        assertEquals(listOf(2, 3, 1, 2), parseMedicines("2026-12-10 | A | 2 times a day | 5 days\n2026-12-10 | B | 3 x per day | 5 days\n2026-12-10 | C | 1 a day | 5\n2026-12-10 | D | 2x | 5").map { it.perDay })
+        // 10 Dec + 5 days: 10, 11, 12, 13, 14, so the last day is 14 Dec.
+        assertEquals(LocalDate.parse("2026-12-14"), parseMedicines("2026-12-10 | C | 1 a day | 5")[0].end)
+    }
+
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseVisits("", today) }
         assertThrows(InputError::class.java) { parseVisits("2026-11-20 | Dr. A", today) }
@@ -56,6 +66,8 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseVisits("2026-11-20 | Dr. A | GP | free", today) }
         assertThrows(InputError::class.java) { parseMedicines("2026-12-10 | Augmentin | 0 | 7 days") }
         assertThrows(InputError::class.java) { parseMedicines("2026-12-10 | Augmentin | 2 | a week") }
+        assertThrows(InputError::class.java) { parseMedicines("2026-12-10 | Augmentin | twice | 7 days") }
+        assertThrows(InputError::class.java) { rupees("Rs 35,00", "fee") }
         val e = assertThrows(InputError::class.java) { run(mapOf("today" to "16-12-2026")) }
         assertEquals("Enter Today as YYYY-MM-DD.", e.message)
     }

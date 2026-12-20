@@ -75,7 +75,8 @@
   // Inputs marked noSave (passwords, secret text) are never written to, or read from, this browser's storage.
   // Image inputs hold decoded pixels (megabytes), so they are never saved either; nor are drawings
   // (a signature must not stay behind in the browser): they live only while the page is open.
-  const noSaveIds = new Set((spec.inputs || []).filter(i => i.noSave || i.type === 'image' || i.type === 'draw').map(i => i.id));
+  // Audio, video and recordings (megabytes of sound and pictures, possibly private) are never saved either.
+  const noSaveIds = new Set((spec.inputs || []).filter(i => i.noSave || i.type === 'image' || i.type === 'draw' || i.type === 'audio' || i.type === 'video' || i.type === 'record').map(i => i.id));
   const editedKey = storeKey + ':edited';
   let edited = new Set();
 
@@ -207,6 +208,13 @@
           if (inp.binary) reader.readAsArrayBuffer(f); else reader.readAsText(f);
         } });
         break;
+      case 'audio':
+      case 'video':
+        control = renderMediaInput(inp, id);
+        break;
+      case 'record':
+        control = renderRecorder(inp, id);
+        break;
       case 'draw':
         control = renderDraw(inp, id);
         break;
@@ -237,7 +245,7 @@
         control.value = v;
       }
     }
-    const label = el('label', { for: inp.type === 'rows' || inp.type === 'draw' ? null : id, class: 'sa-label', text: inp.label });
+    const label = el('label', { for: inp.type === 'rows' || inp.type === 'draw' || inp.type === 'record' ? null : id, class: 'sa-label', text: inp.label });
     const row = el('div', { class: 'sa-field sa-field-' + (inp.type || 'text') + (inp.wide ? ' sa-wide' : '') }, [
       inp.type === 'checkbox' ? el('div', { class: 'sa-check' }, [control, label]) : label,
       inp.type === 'checkbox' ? null : control,
@@ -252,6 +260,8 @@
   if (spec.button) actions.appendChild(el('button', { type: 'submit', class: 'sa-btn sa-btn-primary', text: spec.button }));
   function reset() {
     decodeId++; // an image still being read is dropped, not put back after the reset
+    recorders.forEach(r => r.stop(true)); // a running recording is thrown away, as Reset says
+    videos.forEach(v => URL.revokeObjectURL(v.url)); videos.clear(); grabbed.clear();
     values = defaults(); edited.clear(); save(); grid.textContent = ''; (spec.inputs || []).forEach(i => grid.appendChild(renderInput(i))); run(true);
   }
   // Reset asks first (inline, so it works without native dialogs) whenever it
@@ -731,11 +741,407 @@
     }
   }
 
+
+  // ---------- audio and video files (type: 'audio' / 'video') ----------
+  // audio: decoded here with the Web Audio API; compute gets { name, type, size, sampleRate, channels
+  //   (Float32Array per channel), frames, duration }. Options: accept, sampleRate (decode rate, default 44100).
+  // video: compute gets { name, type, size, width, height, duration, frames }. To look at pictures, compute
+  //   returns result.grab = L.grabRequest(inputId, times, width, height); the runtime seeks the video to each
+  //   time, draws it at that size and runs compute again with frames = [{ time, width, height, data }]
+  //   (L.videoFrames finds them). The last grab is kept, so other changes do not grab again.
+  // Media sample data is shared between runs, not copied: compute must treat it as read-only.
+  const MAX_AUDIO_FILE_BYTES = 250 * 1024 * 1024;
+  const mediaIds = new Set((spec.inputs || []).filter(i => i.type === 'audio' || i.type === 'video' || i.type === 'record').map(i => i.id));
+  const videos = new Map();  // input id → { el, url, token, duration } for grabbing frames
+  const grabbed = new Map(); // input id → { token, frames } from the last grab
+  let mediaToken = 0;
+
+  function audioContextClass() { return window.OfflineAudioContext || window.webkitOfflineAudioContext || null; }
+
+  /** Decodes audio bytes (an ArrayBuffer) at `rate` samples a second into a plain audio value. */
+  function decodeAudioBytes(buf, rate, about) {
+    return new Promise((resolve, reject) => {
+      const Ctx = audioContextClass();
+      if (!Ctx) return reject(new L.InputError('This browser cannot decode audio. Try a current version of Chrome, Edge, Firefox or Safari.'));
+      let ctx;
+      try { ctx = new Ctx(1, 1, rate); } catch (e) { return reject(new L.InputError('This browser could not start its audio decoder. Try a current version of Chrome, Edge, Firefox or Safari.')); }
+      let settled = false;
+      const ok = b => {
+        if (settled) return; settled = true;
+        try {
+          if (!b || !b.length || !b.numberOfChannels) throw new L.InputError('This file has no sound in it (0 seconds).');
+          if (b.length * b.numberOfChannels > L.MAX_AUDIO_SAMPLES) L.audioInput({ sampleRate: b.sampleRate, channels: [{ length: b.length }] }, 'this audio');
+          if (b.numberOfChannels > L.MAX_AUDIO_CHANNELS) throw new L.InputError(`This file has ${b.numberOfChannels} channels; the limit is ${L.MAX_AUDIO_CHANNELS}.`);
+          const channels = [];
+          for (let i = 0; i < b.numberOfChannels; i++) channels.push(b.getChannelData(i));
+          resolve(L.audioInput(Object.assign({ sampleRate: b.sampleRate, channels }, about), 'this audio'));
+        } catch (e) { reject(e && e.name === 'InputError' ? e : new L.InputError('This audio is too large for this browser to hold. Try a shorter file.')); }
+      };
+      const bad = () => { if (!settled) { settled = true; reject(new L.InputError('This file is not audio this browser can decode. MP3, WAV, M4A (AAC), Ogg and WebM usually work; formats such as WMA or AMR may not.')); } };
+      try { const p = ctx.decodeAudioData(buf, ok, bad); if (p && typeof p.then === 'function') p.then(ok, bad); } catch (e) { bad(); }
+    });
+  }
+
+  function decodeAudioFile(file, inp) {
+    if (file.size > MAX_AUDIO_FILE_BYTES) return Promise.reject(new L.InputError(`This file is ${L.fileSize(file.size)}. The limit is ${L.fileSize(MAX_AUDIO_FILE_BYTES)}.`));
+    const rate = Number.isInteger(inp.sampleRate) ? inp.sampleRate : 44100;
+    return blobBytes(file).then(b => decodeAudioBytes(b.buffer, rate, { name: file.name || 'audio', type: file.type || '', size: file.size }));
+  }
+
+  /** Waits for one of `events` on target (true), or `ms` milliseconds (false). */
+  function waitFor(target, events, ms) {
+    return new Promise(resolve => {
+      const done = ok => { clearTimeout(timer); events.forEach(e => target.removeEventListener(e, on)); resolve(ok); };
+      const on = () => done(true);
+      const timer = setTimeout(() => done(false), ms);
+      events.forEach(e => target.addEventListener(e, on));
+    });
+  }
+
+  function newVideo() {
+    const v = document.createElement('video');
+    v.muted = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+    return v;
+  }
+
+  /** Opens a video file in a hidden <video> and reads its size and length. */
+  function openVideo(file) {
+    return new Promise((resolve, reject) => {
+      const bad = msg => { URL.revokeObjectURL(url); reject(new L.InputError(msg)); };
+      const url = URL.createObjectURL(file);
+      const v = newVideo();
+      let settled = false;
+      const timer = setTimeout(() => { if (!settled) { settled = true; bad('The video took too long to open. Try another file or browser.'); } }, 30000);
+      v.addEventListener('error', () => { if (settled) return; settled = true; clearTimeout(timer); bad('This file is not a video this browser can play. MP4 (H.264) and WebM work almost everywhere; HEVC or .mov videos from some phones may not.'); });
+      v.addEventListener('loadedmetadata', () => {
+        if (settled) return;
+        settled = true; clearTimeout(timer);
+        // Recordings made by browsers often store no length: seeking far past the end makes the browser find it.
+        const length = Number.isFinite(v.duration) && v.duration > 0 ? Promise.resolve() : (v.currentTime = 1e7, waitFor(v, ['durationchange', 'seeked'], 8000));
+        length.then(() => {
+          const w = v.videoWidth, h = v.videoHeight, d = v.duration;
+          if (!w || !h) return bad('This file has no picture this browser can show (it may be audio only, or use a video format this browser cannot play).');
+          if (!Number.isFinite(d) || d <= 0) return bad('The length of this video could not be read. Try another file or browser.');
+          resolve({ el: v, url, value: { name: file.name || 'video', type: file.type || '', size: file.size, width: w, height: h, duration: d } });
+        });
+      });
+      v.src = url;
+    });
+  }
+
+  /** Seeks the video to t seconds and waits until that picture is ready. */
+  function seekVideo(v, t) {
+    if (v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - t) < 1e-6) return Promise.resolve(); // already showing it
+    const p = waitFor(v, ['seeked'], 15000);
+    v.currentTime = t;
+    return p.then(ok => { if (!ok) throw new L.InputError(`The video did not show its picture at ${L.fmtTime(t)} in time. Try again, or another browser.`); });
+  }
+
+  /** Grabs the pictures a result asked for; resolves null when a newer run took over. */
+  function grabFrames(req, id, progress) {
+    const entry = videos.get(req.input);
+    if (!entry) return Promise.reject(new L.InputError('Choose the video again: it is no longer open.'));
+    const g = L.grabRequest(req.input, req.times, req.width, req.height);
+    if (!canDraw()) return Promise.reject(new L.InputError('This browser cannot read pictures from a video. Try a current version of Chrome, Edge, Firefox or Safari.'));
+    const late = g.times.find(t => t > entry.duration + 0.05);
+    if (late !== undefined) return Promise.reject(new L.InputError(`The video is only ${L.fmtTime(entry.duration)} long, so it has no picture at ${L.fmtTime(late)}.`));
+    const c = document.createElement('canvas'); c.width = g.width; c.height = g.height;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return Promise.reject(new L.InputError('This browser could not draw the video (it may be out of memory). Try a smaller size.'));
+    const frames = [];
+    let chain = Promise.resolve();
+    g.times.forEach((t, i) => {
+      chain = chain.then(() => {
+        if (id !== runId) return;
+        progress(i, g.times.length);
+        return seekVideo(entry.el, Math.min(t, Math.max(0, entry.duration - 0.001))).then(() => {
+          ctx.drawImage(entry.el, 0, 0, g.width, g.height);
+          frames.push({ time: t, width: g.width, height: g.height, data: ctx.getImageData(0, 0, g.width, g.height).data });
+        });
+      });
+    });
+    return chain.then(() => (id === runId ? frames : null));
+  }
+
+  /** The chosen file shown with player controls and the playing position, to help pick times. */
+  function mediaPreview(kind, url) {
+    const player = el(kind, { class: 'sa-media-player', controls: true, preload: 'metadata', src: url });
+    if (kind === 'video') player.setAttribute('playsinline', '');
+    const pos = el('small', { class: 'sa-help sa-media-pos', 'aria-live': 'off' });
+    const show = () => { if (Number.isFinite(player.currentTime)) pos.textContent = 'Position: ' + L.fmtTime(player.currentTime, 1) + ' (pause to read the time to type in)'; };
+    player.addEventListener('timeupdate', show); player.addEventListener('seeked', show); player.addEventListener('pause', show);
+    return el('div', { class: 'sa-media-preview' }, [player, pos]);
+  }
+
+  function renderMediaInput(inp, id) {
+    const kind = inp.type;
+    const box = el('div', { class: 'sa-media-input' });
+    const preview = el('div', { class: 'sa-media-preview-slot' });
+    let shownUrl = null;
+    const input = el('input', { id, type: 'file', accept: inp.accept || (kind === 'audio' ? 'audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.webm,.flac' : 'video/*,.mp4,.webm,.mov,.m4v,.ogv'), onchange: e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const ticket = ++decodeId;
+      results.setAttribute('aria-busy', 'true');
+      results.textContent = ''; toolbar.textContent = '';
+      results.appendChild(el('p', { class: 'sa-note sa-media-progress', text: kind === 'audio' ? 'Reading the audio…' : 'Opening the video…' }));
+      const old = videos.get(inp.id);
+      const opened = kind === 'audio' ? decodeAudioFile(f, inp).then(value => ({ value })) : openVideo(f);
+      opened.then(x => {
+        if (ticket !== decodeId) { if (x.url) URL.revokeObjectURL(x.url); return; }
+        results.removeAttribute('aria-busy');
+        if (old) { URL.revokeObjectURL(old.url); videos.delete(inp.id); }
+        grabbed.delete(inp.id);
+        const token = ++mediaToken;
+        if (x.el) videos.set(inp.id, { el: x.el, url: x.url, token, duration: x.value.duration });
+        if (shownUrl) URL.revokeObjectURL(shownUrl);
+        preview.textContent = '';
+        if (inp.preview !== false && typeof URL.createObjectURL === 'function') { shownUrl = URL.createObjectURL(f); preview.appendChild(mediaPreview(kind, shownUrl)); }
+        values[inp.id] = Object.assign(x.value, { token });
+        if (spec.button) { results.textContent = ''; results.appendChild(el('p', { class: 'sa-note sa-media-ready', text: (kind === 'audio' ? 'The audio is' : 'The video is') + ' ready. Press "' + spec.button + '".' })); }
+        changed(inp.id);
+      }, err => {
+        if (ticket !== decodeId) return;
+        results.removeAttribute('aria-busy');
+        values[inp.id] = ''; e.target.value = ''; preview.textContent = '';
+        fail(err);
+      });
+    } });
+    box.append(input, preview);
+    return box;
+  }
+
+  // ---------- recorders (type: 'record') ----------
+  // source: 'microphone' (default) or 'screen'. Start asks the browser for the microphone or for a screen,
+  // window or tab (getUserMedia / getDisplayMedia) and records it with MediaRecorder. While recording, a red
+  // notice with the elapsed time shows on the page and in the tab title. Stop gives compute
+  // { source, name, type, size, duration, blob, audio, audioError, width, height, withMic, sharedSound, hasAudio, note }: audio is the
+  // decoded sound (microphone recordings), or null with audioError saying why. Nothing is saved or uploaded.
+  // Options: maxSeconds (default 3600), sampleRate (decode rate, default 48000), micOption (screen: offer to add
+  // the microphone), options(values) → { frameRate, clean (false turns off echo and noise reduction), maxSeconds }.
+  const recorders = new Set();
+  const MAX_RECORDING_BYTES = 2 * 1024 * 1024 * 1024;
+
+  function recorderProblem(source) {
+    if (window.isSecureContext === false) return 'Recording needs a secure page: open this app over https:// (or from localhost).';
+    if (typeof window.MediaRecorder !== 'function') return 'This browser cannot record. Use a current Chrome, Edge or Firefox, or Safari 14.1 or later.';
+    const md = navigator.mediaDevices;
+    if (source === 'screen') {
+      if (!md || typeof md.getDisplayMedia !== 'function') return 'This browser cannot record the screen. Screen recording works in desktop Chrome, Edge and Firefox (and Safari 13 or later on a Mac); most phones and tablets do not allow it.';
+    } else if (!md || typeof md.getUserMedia !== 'function') return 'This browser cannot use a microphone on this page. Try a current Chrome, Edge, Firefox or Safari.';
+    return '';
+  }
+
+  function startProblem(err, source) {
+    const n = err && err.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError') {
+      return source === 'screen' ? 'Screen sharing was cancelled or not allowed. Press Start and choose a screen, window or tab to share.'
+        : 'The microphone was not allowed. Allow it for this page (the icon at the left of the address bar) and press Start again.';
+    }
+    if (n === 'NotFoundError' || n === 'OverconstrainedError' || n === 'DevicesNotFoundError') return 'No microphone was found. Plug one in or check your sound settings, then press Start again.';
+    if (n === 'NotReadableError' || n === 'TrackStartError') return 'The ' + (source === 'screen' ? 'screen' : 'microphone') + ' could not be opened: another app may be using it. Close it and try again.';
+    return 'Recording could not start' + (n ? ' (' + n + ')' : '') + '. Try again, or use another browser.';
+  }
+
+  function renderRecorder(inp, id) {
+    const source = inp.source === 'screen' ? 'screen' : 'microphone';
+    const what = source === 'screen' ? 'your screen' : 'the microphone';
+    const startBtn = el('button', { type: 'button', id, class: 'sa-btn sa-btn-primary sa-rec-start', text: values[inp.id] ? 'Record again' : 'Start recording' });
+    const stopBtn = el('button', { type: 'button', class: 'sa-btn sa-btn-danger sa-rec-stop', text: 'Stop', disabled: true });
+    let micBox = null;
+    if (source === 'screen' && inp.micOption) micBox = el('input', { type: 'checkbox', class: 'sa-rec-mic', 'aria-label': 'Also record the microphone' });
+    const live = el('div', { class: 'sa-rec-live', role: 'status', hidden: true });
+    const status = el('small', { class: 'sa-help sa-rec-status', 'aria-live': 'polite' });
+    const wrap = el('div', { class: 'sa-rec' }, [
+      el('div', { class: 'sa-rec-buttons' }, [startBtn, stopBtn]),
+      micBox ? el('label', { class: 'sa-check sa-rec-mic-label' }, [micBox, el('span', { text: 'Also record the microphone' })]) : null,
+      live, status
+    ]);
+    const problem = recorderProblem(source);
+    if (problem) { startBtn.disabled = true; status.textContent = problem; return wrap; }
+    status.textContent = values[inp.id] ? 'Recording again replaces this recording: download it first if you want to keep it.' : 'Nothing is recorded until you press Start, and nothing leaves this device.';
+
+    let s = null; // the running session
+    const baseTitle = () => document.title.replace(/^● REC · /, '');
+    const warn = e => { e.preventDefault(); e.returnValue = ''; return ''; };
+    const api = { stop: discard => stop(discard) };
+
+    function tick() {
+      if (!s) return;
+      const secs = (Date.now() - s.started) / 1000;
+      live.textContent = '● Recording ' + what + ' · ' + L.fmtTime(secs, 0) + ' · press Stop to finish';
+      if (secs >= s.max) { s.note = 'Stopped at the ' + L.fmtTime(s.max, 0) + ' limit.'; stop(false); }
+    }
+
+    function start() {
+      if (s) return;
+      let opts = {};
+      try { opts = typeof inp.options === 'function' ? inp.options(values) || {} : {}; } catch (e) { opts = {}; }
+      const max = Math.max(1, Math.min(Number(opts.maxSeconds) || inp.maxSeconds || 3600, inp.maxSeconds || 3600));
+      startBtn.disabled = true;
+      status.textContent = source === 'screen' ? 'Choose a screen, window or tab to share…' : 'Asking for the microphone…';
+      const md = navigator.mediaDevices, streams = [];
+      let micNote = '';
+      const clean = opts.clean === false ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false } : true;
+      const ask = source === 'screen'
+        ? md.getDisplayMedia({ video: opts.frameRate ? { frameRate: { ideal: opts.frameRate } } : true, audio: true }).then(d => {
+          streams.push(d);
+          if (!micBox || !micBox.checked) return;
+          return md.getUserMedia({ audio: true }).then(m => { streams.push(m); }, () => { micNote = 'The microphone was not allowed, so only the screen (and any sound you shared) is recorded.'; });
+        })
+        : md.getUserMedia({ audio: clean }).then(m => { streams.push(m); });
+      ask.then(() => begin(streams, max, micNote), err => {
+        streams.forEach(st => st.getTracks().forEach(t => t.stop()));
+        startBtn.disabled = false;
+        status.textContent = '';
+        fail(new L.InputError(startProblem(err, source)));
+      });
+    }
+
+    function begin(streams, max, micNote) {
+      const tracks = [].concat(...streams.map(st => st.getTracks()));
+      const videoTracks = tracks.filter(t => t.kind === 'video'), audioTracks = tracks.filter(t => t.kind === 'audio');
+      let mix = null, recTracks = videoTracks.slice();
+      if (audioTracks.length > 1 && (window.AudioContext || window.webkitAudioContext)) {
+        // MediaRecorder keeps only one sound track, so shared sound and the microphone are mixed into one.
+        try {
+          mix = new (window.AudioContext || window.webkitAudioContext)();
+          if (mix.state === 'suspended' && mix.resume) mix.resume();
+          const dest = mix.createMediaStreamDestination();
+          audioTracks.forEach(t => mix.createMediaStreamSource(new MediaStream([t])).connect(dest));
+          recTracks = recTracks.concat(dest.stream.getAudioTracks());
+        } catch (e) { mix = null; recTracks = videoTracks.concat(audioTracks.slice(0, 1)); }
+      } else recTracks = recTracks.concat(audioTracks.slice(0, 1));
+      const stream = streams.length === 1 && !mix ? streams[0] : new MediaStream(recTracks);
+      const type = L.recorderType(source === 'screen' ? 'video' : 'audio', t => window.MediaRecorder.isTypeSupported(t));
+      let rec;
+      try { rec = new window.MediaRecorder(stream, type ? { mimeType: type } : undefined); } catch (e) {
+        tracks.forEach(t => t.stop()); if (mix) mix.close();
+        startBtn.disabled = false; status.textContent = '';
+        fail(new L.InputError('This browser could not start recording (' + (e && e.name || 'error') + '). Try another browser.'));
+        return;
+      }
+      const settings = videoTracks[0] && typeof videoTracks[0].getSettings === 'function' ? videoTracks[0].getSettings() : {};
+      s = { rec, tracks, mix, chunks: [], bytes: 0, type, max, started: Date.now(), discard: false, note: micNote, width: settings.width, height: settings.height, hasAudio: audioTracks.length > 0, withMic: source === 'microphone' || streams.length > 1,
+        sharedSound: source === 'screen' && streams[0].getTracks().some(t => t.kind === 'audio') };
+      rec.ondataavailable = e => {
+        if (!s || !e.data || !e.data.size) return;
+        s.chunks.push(e.data); s.bytes += e.data.size;
+        if (s.bytes > MAX_RECORDING_BYTES) { s.note = 'Stopped at 2 GB, the most this page can hold.'; stop(false); }
+      };
+      rec.onstop = finish;
+      rec.onerror = () => { if (s) s.note = 'The browser reported a recording error; what was recorded before it is kept.'; stop(false); };
+      videoTracks.concat(source === 'microphone' ? audioTracks : []).forEach(t => t.addEventListener('ended', () => { if (s) { s.note = s.note || (source === 'screen' ? 'Sharing was stopped, so the recording ended.' : 'The microphone was disconnected, so the recording ended.'); stop(false); } }));
+      try { rec.start(1000); } catch (e) { s = null; tracks.forEach(t => t.stop()); if (mix) mix.close(); startBtn.disabled = false; fail(new L.InputError('This browser could not start recording. Try another browser.')); return; }
+      recorders.add(api);
+      stopBtn.disabled = false;
+      live.hidden = false;
+      document.title = '● REC · ' + baseTitle();
+      window.addEventListener('beforeunload', warn);
+      status.textContent = 'Keep this tab open while recording.' + (micNote ? ' ' + micNote : '');
+      s.timer = setInterval(tick, 500);
+      tick();
+    }
+
+    function stop(discard) {
+      if (!s) return;
+      s.discard = s.discard || !!discard;
+      stopBtn.disabled = true;
+      try { if (s.rec.state !== 'inactive') { s.rec.stop(); return; } } catch (e) { /* finish below */ }
+      finish();
+    }
+
+    function finish() {
+      const x = s;
+      if (!x) return;
+      s = null;
+      clearInterval(x.timer);
+      x.tracks.forEach(t => { try { t.stop(); } catch (e) { /* already stopped */ } });
+      if (x.mix && x.mix.close) x.mix.close();
+      recorders.delete(api);
+      live.hidden = true; live.textContent = '';
+      document.title = baseTitle();
+      window.removeEventListener('beforeunload', warn);
+      stopBtn.disabled = true; startBtn.disabled = false;
+      if (x.discard) { status.textContent = ''; return; }
+      startBtn.textContent = 'Record again';
+      const duration = Math.max(0, (Date.now() - x.started) / 1000);
+      const type = (x.rec.mimeType || x.type || (source === 'screen' ? 'video/webm' : 'audio/webm'));
+      const blob = new Blob(x.chunks, { type });
+      const value = { source, name: source === 'screen' ? 'screen-recording' : 'voice-note', type, size: blob.size, duration, blob, audio: null, audioError: '', width: x.width || null, height: x.height || null, withMic: x.withMic, hasAudio: x.hasAudio, sharedSound: x.sharedSound, note: x.note || '' };
+      status.textContent = (x.note ? x.note + ' ' : '') + 'Recording again replaces this recording: download it first if you want to keep it.';
+      const ticket = ++decodeId;
+      const done = () => { if (ticket === decodeId) { values[inp.id] = value; changed(inp.id); } };
+      if (source !== 'microphone' || !blob.size) { done(); return; }
+      const rate = Number.isInteger(inp.sampleRate) ? inp.sampleRate : 48000;
+      if (duration * rate > L.MAX_AUDIO_SAMPLES) {
+        // Decoding would need over 256 MB; the browser could run out of memory, so it is not tried.
+        value.audioError = 'this recording is longer than about ' + L.fmt(L.MAX_AUDIO_SAMPLES / rate / 60, 0) + ' minutes, too long to turn into WAV in the browser. Download the original file.';
+        done(); return;
+      }
+      results.setAttribute('aria-busy', 'true');
+      blobBytes(blob).then(b => decodeAudioBytes(b.buffer, rate, { name: value.name, type, size: blob.size }))
+        .then(a => { value.audio = a; }, e => { value.audioError = e && e.name === 'InputError' ? e.message : 'This browser could not decode its own recording.'; })
+        .then(() => { results.removeAttribute('aria-busy'); done(); });
+    }
+
+    startBtn.addEventListener('click', start);
+    stopBtn.addEventListener('click', () => stop(false));
+    return wrap;
+  }
+
+  // ---------- files made by compute (result.files) ----------
+  // result.files = [{ label, filename, mime, bytes (Uint8Array) | blob (Blob) | wav (audio to save as WAV),
+  //   preview: 'audio' | 'video' | 'image', caption }]: each is offered as a Download button with its size,
+  // with a player or picture when preview is given. A WAV file is encoded (L.encodeWav) in the page.
+  const MAX_EAGER_WAV = 64 * 1024 * 1024;
+  let shownUrls = [];
+  function renderFiles(list) {
+    const wrap = el('div', { class: 'sa-files' });
+    list.forEach(f => {
+      if (!f || typeof f !== 'object') return;
+      const fig = el('figure', { class: 'sa-figure sa-file' });
+      const name = String(f.filename || (meta.slug || 'file') + '.bin').replace(/[^A-Za-z0-9._-]+/g, '-');
+      const label = String(f.label || 'file');
+      const bar = el('div', { class: 'sa-image-actions' });
+      const holder = el('div', { class: 'sa-file-preview' });
+      fig.append(holder, bar);
+      if (f.caption) fig.insertBefore(el('figcaption', { class: 'sa-figcaption', text: String(f.caption) }), bar);
+      wrap.appendChild(fig);
+      const show = blob => {
+        if (f.preview && typeof URL.createObjectURL === 'function') {
+          const url = URL.createObjectURL(blob); shownUrls.push(url);
+          if (f.preview === 'image') holder.appendChild(el('img', { class: 'sa-file-img', alt: f.alt || label + ' preview', src: url }));
+          else if (f.preview === 'audio' || f.preview === 'video') { const p = el(f.preview, { class: 'sa-media-player', controls: true, preload: 'metadata', src: url }); if (f.preview === 'video') p.setAttribute('playsinline', ''); holder.appendChild(p); }
+        }
+        const btn = el('button', { type: 'button', class: 'sa-btn sa-btn-primary sa-file-download', 'data-bytes': String(blob.size), text: 'Download ' + label + ' (' + L.fileSize(blob.size) + ')', onclick: () => saveBlob(name, blob) });
+        bar.textContent = '';
+        bar.appendChild(btn);
+      };
+      try {
+        if (f.blob && typeof f.blob.size === 'number') show(f.blob);
+        else if (f.bytes && typeof f.bytes.length === 'number') show(new Blob([f.bytes], { type: f.mime || 'application/octet-stream' }));
+        else if (f.wav && Array.isArray(f.wav.channels)) {
+          const size = L.wavSize(f.wav.channels[0] ? f.wav.channels[0].length : 0, f.wav.channels.length);
+          const make = () => show(new Blob([L.encodeWav(f.wav)], { type: 'audio/wav' }));
+          if (size <= MAX_EAGER_WAV) make();
+          else bar.appendChild(el('button', { type: 'button', class: 'sa-btn sa-btn-primary sa-file-make', text: 'Make the ' + label + ' file (' + L.fileSize(size) + ')', onclick: () => { try { make(); } catch (e) { fail(e); } } }));
+        } else bar.appendChild(el('p', { class: 'sa-note', text: 'This file could not be made.' }));
+      } catch (e) {
+        bar.textContent = '';
+        bar.appendChild(el('p', { class: 'sa-note', text: e && e.name === 'InputError' ? e.message : 'The browser could not make this file (it may be out of memory). Try a shorter clip or a smaller size.' }));
+        if (!(e && e.name === 'InputError') && window.console) console.error(e);
+      }
+    });
+    results.appendChild(wrap);
+  }
+
   // ---------- results ----------
   let lastResult = null;
   function renderResult(r) {
     results.textContent = '';
     toolbar.textContent = '';
+    shownUrls.forEach(u => URL.revokeObjectURL(u)); shownUrls = [];
     lastResult = r;
     if (!r) return;
     if (r.swatch && /^#[0-9a-f]{6}$/i.test(r.swatch)) {
@@ -744,6 +1150,7 @@
       results.appendChild(sw);
     }
     renderImages(r);
+    if (Array.isArray(r.files) && r.files.length) renderFiles(r.files);
     if (r.items && r.items.length) {
       const dl = el('dl', { class: 'sa-items' });
       r.items.forEach((it, i) => {
@@ -823,18 +1230,62 @@
     if (e && e.name === 'InputError') renderError(e.message);
     else { renderError('Something went wrong. Please check your inputs.'); if (window.console) console.error(e); }
   }
+  /** What compute gets: a deep copy of the inputs, except media, whose large sample data is shared (read-only). */
+  function inputValues() {
+    const v = {};
+    for (const k of Object.keys(values)) {
+      const x = values[k];
+      if (!mediaIds.has(k) || !x || typeof x !== 'object') { v[k] = clone(x); continue; }
+      const m = Object.assign({}, x);
+      if (Array.isArray(x.channels)) m.channels = x.channels.slice();
+      if (x.audio && typeof x.audio === 'object') m.audio = Object.assign({}, x.audio, Array.isArray(x.audio.channels) ? { channels: x.audio.channels.slice() } : {});
+      const g = grabbed.get(k);
+      if (g && g.token === x.token) m.frames = g.frames.slice();
+      v[k] = m;
+    }
+    return v;
+  }
+  const grabKey = g => JSON.stringify([g.input, g.times, g.width, g.height]);
   function run(force) {
     if (spec.button && !force) return;
     const id = ++runId;
-    try {
-      const r = spec.compute(clone(values));
-      if (r && typeof r.then === 'function') {
-        // Async apps (hashing, image work): ignore results of older runs.
+    let lastGrab = '';
+    const show = r => {
+      if (id !== runId) return;
+      // A result may ask for video frames (result.grab): show it, grab them, then compute again with them.
+      if (r && r.grab && typeof r.grab === 'object') {
+        const key = grabKey(r.grab), entry = videos.get(r.grab.input);
+        if (key === lastGrab || !entry) { renderResult(r); if (key === lastGrab && window.console) console.error('compute asked again for the frames it was given'); return; }
+        lastGrab = key;
+        renderResult(r);
+        const note = el('p', { class: 'sa-note sa-media-progress', text: 'Reading pictures from the video…' });
+        results.insertBefore(note, results.firstChild);
         results.setAttribute('aria-busy', 'true');
-        r.then(x => { if (id === runId) { results.removeAttribute('aria-busy'); renderResult(x); } },
-               e => { if (id === runId) { results.removeAttribute('aria-busy'); fail(e); } });
-      } else renderResult(r);
-    } catch (e) { fail(e); }
+        let frames;
+        try { frames = grabFrames(r.grab, id, (i, n) => { note.textContent = 'Reading pictures from the video: ' + (i + 1) + ' of ' + n + '…'; }); } catch (e) { frames = Promise.reject(e); }
+        frames.then(f => {
+          if (id !== runId || !f) return;
+          grabbed.set(r.grab.input, { token: entry.token, frames: f });
+          note.textContent = 'Working on the pictures…';
+          // A moment for the page to show that before compute (a GIF encoder, say) keeps it busy.
+          setTimeout(() => { if (id === runId) { results.removeAttribute('aria-busy'); step(); } }, 20);
+        }, e => { if (id === runId) { results.removeAttribute('aria-busy'); fail(e); } });
+        return;
+      }
+      renderResult(r);
+    };
+    function step() {
+      try {
+        const r = spec.compute(inputValues());
+        if (r && typeof r.then === 'function') {
+          // Async apps (hashing, image work): ignore results of older runs.
+          results.setAttribute('aria-busy', 'true');
+          r.then(x => { if (id === runId) { results.removeAttribute('aria-busy'); show(x); } },
+                 e => { if (id === runId) { results.removeAttribute('aria-busy'); fail(e); } });
+        } else show(r);
+      } catch (e) { fail(e); }
+    }
+    step();
   }
 
   let timer = null;
