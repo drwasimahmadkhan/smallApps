@@ -7,10 +7,10 @@ Each idea is listed on the showcase website with its status. An idea is marked *
 <!-- counts:start -->
 | Platform | Ideas | Built and tested |
 |---|---:|---:|
-| Web | 450 | 304 |
-| Windows | 300 | 143 |
+| Web | 450 | 364 |
+| Windows | 300 | 163 |
 | Android | 250 | 211 |
-| **Total** | **1000** | **658** |
+| **Total** | **1000** | **738** |
 <!-- counts:end -->
 
 ## Using the apps

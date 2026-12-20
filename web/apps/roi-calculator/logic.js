@@ -25,15 +25,22 @@
       const r = roi(inv, ret, opt(v.income, 'Income received'), opt(v.costs, 'Extra costs'));
       const items = [{ label: 'ROI', value: L.pct(r.roi * 100), highlight: true }, { label: r.gain >= 0 ? 'Profit' : 'Loss', value: L.fmt(Math.abs(r.gain)) },
         { label: 'Total put in (invested + costs)', value: L.fmt(inv + opt(v.costs, 'Extra costs')) }];
+      let note = '';
       if (!!String(v.from || '').trim() !== !!String(v.to || '').trim()) L.fail('Enter both dates for an annualized return, or leave both empty.');
       if (String(v.from || '').trim() && String(v.to || '').trim()) {
         const a = L.parseDate(v.from, 'Bought on'), b = L.parseDate(v.to, 'Sold on');
         if (b <= a) L.fail('The sale date must be after the purchase date.');
-        const yrs = L.daysBetween(a, b) / 365.2425;
-        if (1 + r.roi > 0) items.push({ label: 'Per year (annualized)', value: L.pct((Math.pow(1 + r.roi, 1 / yrs) - 1) * 100) });
-        items.push({ label: 'Held for', value: L.fmt(yrs, 2) + ' years' });
+        const days = L.daysBetween(a, b), yrs = days / 365.2425;
+        if (1 + r.roi <= 0) items.push({ label: 'Per year (annualized)', value: 'not meaningful: the whole amount was lost' });
+        else {
+          const yearly = (Math.pow(1 + r.roi, 1 / yrs) - 1) * 100;
+          // compounding a short period over a whole year explodes (10% in a day is over 10^17% a year)
+          items.push({ label: 'Per year (annualized)', value: Number.isFinite(yearly) && yearly <= 10000 ? L.pct(yearly) : 'over 10,000%: the period is too short to turn into a yearly rate' });
+        }
+        items.push({ label: 'Held for', value: yrs < 1 ? days + (days === 1 ? ' day' : ' days') : L.fmt(yrs, 2) + ' years' });
+        if (yrs < 1) note = 'Held for less than a year: the yearly rate assumes the same pace for a full year, which rarely happens.';
       }
-      return { items };
+      return note ? { items, note } : { items };
     }
   };
   return { meta, spec, roi };

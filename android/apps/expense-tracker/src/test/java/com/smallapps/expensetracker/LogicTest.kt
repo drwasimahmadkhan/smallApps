@@ -24,10 +24,23 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseSpends("2026-12-01, Food, -5") }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + mapOf("from" to "2026-12-05", "to" to "2026-12-01")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("from" to "2027-01-01")) }
+        assertThrows(InputError::class.java) { parseSpends("2026-12-01, Food, 1,5") }
+        assertThrows(InputError::class.java) { parseSpends("2026-12-01, Food") }
+        val e = assertThrows(InputError::class.java) { spec.compute(mapOf("list" to "")) }
+        assertEquals("Add at least one expense.", e.message)
+    }
+
+    @Test fun openEndedRange() {
+        // From 3 Dec with no end: 4,500 + 600 + 2,500 = 7,600 over 3 to 5 Dec = 3 days, 2,533 a day; transport 2,500 / 7,600 = 33%.
+        val o = spec.compute(spec.defaults() + ("from" to "2026-12-03"))
+        assertEquals("7,600", o.items[0].second); assertEquals("3", o.items[1].second); assertEquals("2,533", o.items[2].second)
+        assertEquals(listOf("Transport", "2,500", "33%", "1"), o.rows[1])
     }
 
     @Test fun groupedAmountsAreRead() {
         val s = parseSpends("2026-12-01, Rent, 45,000, December, paid late")[0]
         assertEquals(45000.0, s.amount, 0.0); assertEquals("December, paid late", s.note)
+        // Lakh grouping, and no spaces after the commas.
+        assertEquals(125000.0, parseSpends("2026-12-01,Fees,1,25,000")[0].amount, 0.0)
     }
 }

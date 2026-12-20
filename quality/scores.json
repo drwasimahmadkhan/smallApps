@@ -614,7 +614,7 @@
    "key": "web/profit-margin-calculator",
    "name": "Profit Margin Calculator",
    "platform": "web",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -625,21 +625,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 8,
-    "complete": 9,
+    "useful": 9,
+    "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 15,
-    "errors": 4,
+    "tests": 7,
+    "asserts": 23,
+    "errors": 7,
     "validate": 8,
     "inputs": 5,
     "outputs": 5,
     "readme": 691
    },
-   "note": "Checked 800 -> 1,000: margin 20%, markup 25%; 25% margin on 800 = 1,066.67 (markup 33.33%); 25% markup + 18% tax = 1,180.",
+   "note": "Re-audit: checked by hand 40% markup on Rs 1,200 = 1,680, profit 480, margin 480 / 1,680 = 28.57%, with 17% GST 1,965.60; 25% margin on 800 = 800 / 0.75 = 1,066.67 (markup 33.33%); selling 1,000-cost stock at 800 shows a loss and -25% margin. Zero cost gives 100% margin and markup n/a, break-even gives 0%. Margins of 100% or more and prices of zero are refused with clear messages. No bugs found.",
    "problems": []
   },
   {
@@ -678,7 +678,7 @@
    "key": "web/sales-tax-gst-calculator",
    "name": "Sales Tax / GST Calculator",
    "platform": "web",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -692,18 +692,18 @@
     "useful": 9,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 12,
-    "errors": 2,
-    "validate": 2,
+    "tests": 7,
+    "asserts": 22,
+    "errors": 4,
+    "validate": 3,
     "inputs": 3,
-    "outputs": 4,
-    "readme": 606
+    "outputs": 8,
+    "readme": 690
    },
-   "note": "Checked 17% on 2,500 = 425 tax, 2,925 gross, and removing 17% from 2,925 gives 2,500 (divide by 1.17, not multiply by 0.83). Tests strengthened from 1 to 5.",
+   "note": "Re-audit. Hand-checked 17% on 2,500 = 425 tax and 2,925 total, 2,925 including 17% = 2,500 before tax (divide by 1.17), and 100 including 18% = 84.75 + 15.25. Maths was right but the shown before-tax and tax could disagree with the total by a paisa, the mode was not validated and amounts were uncapped.",
    "problems": []
   },
   {
@@ -774,7 +774,7 @@
    "key": "web/roi-calculator",
    "name": "ROI Calculator",
    "platform": "web",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -788,18 +788,18 @@
     "useful": 8,
     "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 13,
+    "tests": 6,
+    "asserts": 20,
     "errors": 4,
     "validate": 7,
     "inputs": 6,
-    "outputs": 5,
+    "outputs": 6,
     "readme": 708
    },
-   "note": "Checked defaults: 2,600,000 + 180,000 - (2,000,000 + 90,000) = 690,000 profit, ROI 33.01%; 100 -> 121 over 730 days annualizes to 10.01%.",
+   "note": "Re-audit. Hand-checked the default: 2,600,000 + 180,000 - (2,000,000 + 90,000) = 690,000 profit on 2,090,000 put in = 33.01%; 10% over exactly two years annualizes to 4.88%. Logic was right, but very short holding periods gave absurd yearly rates (10% in one day printed a 16-digit percentage) and a total loss silently dropped the yearly line.",
    "problems": []
   },
   {
@@ -2182,7 +2182,7 @@
    "key": "web/query-string-parser",
    "name": "Query String Parser",
    "platform": "web",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -2196,18 +2196,18 @@
     "useful": 8,
     "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 7,
-    "asserts": 11,
-    "errors": 1,
-    "validate": 3,
+    "tests": 8,
+    "asserts": 19,
+    "errors": 3,
+    "validate": 4,
     "inputs": 3,
     "outputs": 10,
     "readme": 689
    },
-   "note": "Checked the default shop URL by hand: q='winter jacket' (+ as space), size repeated twice, utm_source flagged and removed in the clean link; broken % sequences left as typed. Added sort and on/off options for the clean link.",
+   "note": "Re-audited by hand: the default shop URL gives q = 'winter jacket' (+ read as a space), size M and L marked repeated, utm_source flagged and dropped from the clean link https://shop.example.com/search?q=winter%20jacket&size=M&size=L#results. https://a.com/c++/notes?q=c%2B%2B+tips#part+2 now shows path /c++/notes, fragment part+2 and q = 'c++ tips'. 'example.com/page?id=7&utm_medium=social&gbraid=abc' (no https://) gives host example.com and clean link https://example.com/page?id=7. Limits: the clean link re-encodes kept values in standard form (%20 for spaces), which servers read the same; the tracker list covers common ad and email trackers, not every site's own.",
    "problems": []
   },
   {
@@ -2263,15 +2263,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 19,
-    "errors": 4,
-    "validate": 6,
+    "tests": 8,
+    "asserts": 32,
+    "errors": 11,
+    "validate": 9,
     "inputs": 4,
-    "outputs": 10,
-    "readme": 696
+    "outputs": 11,
+    "readme": 750
    },
-   "note": "Checked 0xff=255, 0b1010=10, 777 octal=511, ZZ base36=1295, 30-digit decimal round-trips exactly, -1 = FF and -128 = 80 at 8 bits, -2 = FFFE at 16 bits. Added two's complement view.",
+   "note": "Re-audit, checked by hand: 0xff = 255 = 1111 1111 = 377 octal; 255 in base 3 = 100110 (243 + 9 + 3 = 255); -2 at 16 bits = FFFE; 200 at 8 bits = C8, which read as signed is 200 - 256 = -56; -1 at 32 bits = FFFFFFFF = 4,294,967,295 unsigned; 0x7FFF reads 32,767 both ways. Big numbers are exact (BigInt). Limits: whole numbers only (no fractions such as 0.1 in binary), at most 2,000 digits.",
    "problems": []
   },
   {
@@ -3383,15 +3383,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 10,
-    "errors": 1,
+    "tests": 6,
+    "asserts": 15,
+    "errors": 2,
     "validate": 2,
     "inputs": 4,
-    "outputs": 6,
+    "outputs": 7,
     "readme": 658
    },
-   "note": "Checked the default list by hand: apple, Banana, cherry kept; 2 duplicates and 1 empty line removed; case/space options. Added a table of which lines repeated and how often.",
+   "note": "Re-audited by hand: the default list 'apple, Banana, apple, \" banana \", blank, cherry' keeps apple, Banana, cherry; 2 duplicates and 1 empty line removed out of 6 lines read; apple and Banana each appeared twice. 'a, blank, b, blank, a' with empty lines kept gives a, blank, b, blank (1 duplicate removed, blank lines left in place). Limits: compares whole lines only (no 'similar' matching), keeps the first copy, and the repeated-lines table lists the 100 most repeated (the caption says so).",
    "problems": []
   },
   {
@@ -3555,6 +3555,38 @@
    "problems": []
   },
   {
+   "key": "web/roman-urdu-to-urdu-helper",
+   "name": "Roman Urdu to Urdu Helper",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 22,
+    "errors": 4,
+    "validate": 4,
+    "inputs": 5,
+    "outputs": 6,
+    "readme": 918
+   },
+   "note": "Checked by hand: 'mera naam Ali hai' becomes \u0645\u06cc\u0631\u0627 \u0646\u0627\u0645 [Ali] \u06c1\u06d2, 3 of 4 words (the name is not in the list); nahi / nahin / NAI / nhi all give \u0646\u06c1\u06cc\u06ba; 'aap kaise hain? theek, shukriya.' gives \u0622\u067e \u06a9\u06cc\u0633\u06d2 \u06c1\u06cc\u06ba\u061f \u0679\u06be\u06cc\u06a9\u060c \u0634\u06a9\u0631\u06cc\u06c1\u06d4 ; the comma inside 1,500.50 is kept and Urdu digits give \u06f1,\u06f5\u06f0\u06f0.\u06f5\u06f0. Every entry uses Urdu \u06cc \u06a9 \u06c1 (not the Arabic look-alikes), checked by a test. 361 Urdu words with 670 spellings. Limits: word-for-word from a fixed list, as the tagline says, so grammar is not fixed, names and rarer words are left (marked or kept) and listed, and a spelling with two meanings gets one of them; in mixed English text the look-alike option leaves words such as is, in, to, or, main unchanged.",
+   "problems": []
+  },
+  {
    "key": "web/character-counter-for-social",
    "name": "Character Counter for Social",
    "platform": "web",
@@ -3680,6 +3712,38 @@
     "readme": 887
    },
    "note": "Checked the default letter line by line: name, 'Lahore | 0300-1234567 | email', '16 December 2026', 'The Hiring Manager / Sunrise Textiles', subject line, 'Dear Hiring Manager,', four body paragraphs, 'Yours sincerely,' and name; skills read 'bank reconciliations, QuickBooks and Excel, and sales tax returns'; a named manager gives 'Dear Imran Ali,' (no guessed Mr/Ms). Limits: a structured template, not a writer: the user must make each line true and specific; email check is a format check only.",
+   "problems": []
+  },
+  {
+   "key": "web/resume-builder",
+   "name": "Resume Builder",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 33,
+    "errors": 13,
+    "validate": 28,
+    "inputs": 14,
+    "outputs": 7,
+    "readme": 868
+   },
+   "note": "Checked by hand (as of 17 Dec 2026): Jul 2022 to present is 54 months and Aug 2019 to Dec 2021 is 29, total 83 = 6 years 11 months, with the Jan-Jun 2022 gap (6 months) pointed out; overlapping Jan-Dec 2020 and Jun 2020-May 2021 count 17 months once; a 5-month gap is not flagged, 6 is. Months are counted with both end months included, as LinkedIn does. Dates line up so each job line is exactly 78 characters; the HTML page escapes every value (a name with <script> comes out as text). Limits: 'one page' is a line-count estimate (about 56 lines); no photo or two-column design; the HTML page is the way to a nicer print or PDF, via the browser's print dialog.",
    "problems": []
   },
   {
@@ -4227,6 +4291,38 @@
    "problems": []
   },
   {
+   "key": "web/story-prompt-generator",
+   "name": "Story Prompt Generator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 24,
+    "errors": 7,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 881
+   },
+   "note": "Checked by hand: one kind of story has 8 characters x 8 goals x 6 twists x 10 settings = 3,840 prompts; all seven kinds with both setting lists = 7 x 384 x 20 = 53,760; with 10 challenges, one kind in Pakistan gives 38,400. Ten fantasy prompts use all 8 characters and 8 goals before repeating, and 10 different settings; a mix of 7 uses 7 different kinds; 'An apprentice mapmaker' gets 'An'. Same seed, same set. Limits: prompts come from fixed hand-written lists (no AI), so a long session will start to repeat parts; some random pairings read oddly (a Mars-born child in a Margalla school), which suits a writing exercise.",
+   "problems": []
+  },
+  {
    "key": "web/headline-analyzer",
    "name": "Headline Analyzer",
    "platform": "web",
@@ -4483,6 +4579,38 @@
    "problems": []
   },
   {
+   "key": "web/text-statistics-report",
+   "name": "Text Statistics Report",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 25,
+    "errors": 6,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 18,
+    "readme": 830
+   },
+   "note": "Checked by hand: 'The cat sat on the mat.' = 6 words, 6 syllables, 1 sentence: Flesch ease 206.835 - 6.09 - 84.6 = 116.1 (very easy), grade -1.45 shown as below grade 1; 'Reading is a beautiful habit. It helps you think.' = 9 words, 13 syllables, 2 sentences: ease 80.1, grade 3.2; 476 words at 238 wpm = 2 min, at 150 wpm = 190 s. Urdu text is counted (8 words, 2 sentences split at \u06d4) with common Urdu words left out of the top list and the English-only formulas left out. Limits: syllables come from a spelling rule (e.g. 'created' counts 2, not 3), so ease and grade are estimates; charts are the framework's bar rows, not graphs; overlaps in part with the Word Counter and Readability Score apps, but this one gives the whole report in one place.",
+   "problems": []
+  },
+  {
    "key": "web/invisible-character-detector",
    "name": "Invisible Character Detector",
    "platform": "web",
@@ -4544,6 +4672,38 @@
     "readme": 775
    },
    "note": "Checked by hand on 16 Dec 2026: gas bill due 20 Dec -> 'Due in 4 days' (within 7 days), uniform marked done -> 1 of 3 (33%); sort order overdue C, then B (high) before A (low) on the same date, undated D, done E; on 19 Dec the bill is 'Due tomorrow', on 25 Dec overdue. Saving: the framework keeps every input, including the task rows, in localStorage, so the list survives closing the tab. Limits: one browser only (no sync); the framework's Reset button replaces the list with the example, which the note warns about.",
+   "problems": []
+  },
+  {
+   "key": "web/habit-tracker",
+   "name": "Habit Tracker",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 24,
+    "errors": 8,
+    "validate": 15,
+    "inputs": 6,
+    "outputs": 7,
+    "readme": 787
+   },
+   "note": "Checked by hand with today = Sun 6 Dec 2026: Walk done 1-4 Dec gives best 4 and streak 0 (5 and 6 missed); Read done 1, 2, 4, 6 gives streak 1, best 2, 4 of 6 days (67%); No sugar 2-4 gives best 3. 1 Dec 2026 is a Tuesday so the Monday-first grid starts with one blank. On 5 Dec Walk still shows a 4-day streak 'not done today yet'. Pray Fajr on 30 Dec to 2 Jan counts a 4-day streak across the year end; two log lines for the same day are merged. Limits: logging is by typing names or numbers per day (no tap-to-tick grid, which the framework's form does not offer); the log is stored only in this browser; prefixes like 'pray' are accepted only when they match one habit.",
    "problems": []
   },
   {
@@ -5059,6 +5219,38 @@
    "problems": []
   },
   {
+   "key": "web/event-rsvp-counter",
+   "name": "Event RSVP Counter",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 27,
+    "errors": 8,
+    "validate": 12,
+    "inputs": 5,
+    "outputs": 13,
+    "readme": 914
+   },
+   "note": "Checked by hand on the defaults: coming = Khan 4 (party size) + Sana and Imran 2 + Chaudhry 5 + Ayesha 1 + 1 + Uncle Javed 2 = 15 people; maybe = Ahmed 3; Bilal declined; Dr. Rizvi (2 seats) has not replied; expected 15 \u00d7 0.9 + 3 \u00d7 0.5 = 15; most who could come 15 + 3 + 2 = 20, exactly the 20-seat venue; reply rate 6 of 7 (86%); Ayesha bringing 2 on a 1-seat invite and Javed not being on the list are flagged. 10 families of 5 with 8 yes and 2 maybe at 20% no-show and 25% maybe: 32 + 2.5 = 34.5, about 35. Limits: replies are typed or pasted lines, not read from WhatsApp directly; expected turnout is only as good as the maybe and no-show rates you enter. Overlaps a little with Guest List Manager, but this one is for counting pasted replies quickly rather than managing dietary needs and tables.",
+   "problems": []
+  },
+  {
    "key": "web/recurring-task-planner",
    "name": "Recurring Task Planner",
    "platform": "web",
@@ -5443,6 +5635,38 @@
    "problems": []
   },
   {
+   "key": "web/flashcards",
+   "name": "Flashcards",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 10,
+    "validate": 13,
+    "inputs": 5,
+    "outputs": 9,
+    "readme": 988
+   },
+   "note": "Checked by hand on 17 Dec 2026 with the log 14 Dec: 1y 2y 3n 4y / 15 Dec: 1y 3n / 16 Dec: 3y 5y 6n: card 1 is box 2 due 17 Dec (14 -> box 1, due 15; 15 -> box 2, +2 days); card 3 forgot twice then knew: box 2, due 18 Dec, 2 lapses; cards 2 and 4 due 15 Dec are 2 days overdue; 5 reviews + 2 new (limit 5) = 7 due; 6 of 9 reviews known = 67%. A longer run 1, 2, 4, 8 Dec all y reaches box 4 due 16 Dec. After logging today's line nothing is due and the next review is Friday 18 Dec. Limits: sessions are recorded by typing one log line (the app writes the line with ? for you) because the framework cannot save button presses; cards are identified by their number, so inserting a card in the middle of the deck shifts the log (the help says to add new cards at the end).",
+   "problems": []
+  },
+  {
    "key": "web/multiplication-table-generator",
    "name": "Multiplication Table Generator",
    "platform": "web",
@@ -5510,7 +5734,7 @@
    "key": "web/quadratic-equation-solver",
    "name": "Quadratic Equation Solver",
    "platform": "web",
-   "score": 95,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -5521,21 +5745,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 7,
-    "complete": 9,
-    "correct": 10,
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
     "edges": 9
    },
    "measured": {
-    "tests": 8,
-    "asserts": 16,
-    "errors": 2,
+    "tests": 10,
+    "asserts": 27,
+    "errors": 3,
     "validate": 4,
     "inputs": 3,
     "outputs": 11,
     "readme": 682
    },
-   "note": "Checked x\u00b2-3x+2 -> 1 and 2, vertex (1.5, -0.25), D = 1; x\u00b2+2x+1 double root -1; x\u00b2+2x+5 -> -1 \u00b1 2i; x\u00b2 - 1e8 x + 1 small root 1e-8 (stable form); linear and degenerate cases.",
+   "note": "Re-audit: x\u00b2 \u2212 3x + 2 gives D = 1, roots 1 and 2, vertex (1.5, \u22120.25); \u22122x\u00b2 + 4x \u2212 10 gives D = 16 \u2212 80 = \u221264, roots 1 \u00b1 2i, vertex (1, \u22128), opens downward; x\u00b2 \u2212 10\u2078x + 1 keeps the tiny root 1e-8 (stable formula). Fixed: the repeated-root test used a fixed 1e-12 on D, so small-scale equations such as 1e-6x\u00b2 \u2212 1e-14 = 0 (roots \u00b10.0001) were shown as one root at 0; it is now relative to b\u00b2 and 4ac, while rounding noise like x\u00b2 + 0.2x + 0.01 still reads as a repeated root. The working wrote '-3\u00b2 \u2212 4\u00d71\u00d72', which reads as \u22129; negatives are now bracketed, and the linear step no longer shows '2x + -4'.",
    "problems": []
   },
   {
@@ -5571,10 +5795,42 @@
    "problems": []
   },
   {
-   "key": "web/prime-number-checker",
-   "name": "Prime Number Checker",
+   "key": "web/scientific-calculator",
+   "name": "Scientific Calculator",
    "platform": "web",
-   "score": 95,
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 53,
+    "errors": 20,
+    "validate": 42,
+    "inputs": 3,
+    "outputs": 5,
+    "readme": 970
+   },
+   "note": "Checked by hand: -2^2 = -4, 2^3^2 = 2^9 = 512, 6/2(1+2) = 9 (left to right, implicit product binds like *), sin 30 = cos 60 = 0.5, tan 45 = 1, sin 180 = 0 exactly, log 1000 + ln e^2 = 5, log(8,2) = 3, root(-8,3) = -2, 5!/(5C2 x 2) = 120/20 = 6, 10P3 = 720, pi x 2.5^2 = 19.63495408, nCr(1000,500) = 2.703e299 (matches published value 2.7029e299). Limits: an expression calculator (type a line) rather than an on-screen keypad; no complex numbers, no memory beyond saved names within the box; tiny trig results below 1e-15 from a non-tiny angle are treated as 0 (sin pi).",
+   "problems": []
+  },
+  {
+   "key": "web/unit-circle-reference",
+   "name": "Unit Circle Reference",
+   "platform": "web",
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -5586,20 +5842,52 @@
    },
    "review": {
     "useful": 7,
-    "complete": 9,
+    "complete": 8,
     "correct": 10,
     "edges": 9
    },
    "measured": {
-    "tests": 7,
-    "asserts": 17,
-    "errors": 3,
+    "tests": 6,
+    "asserts": 31,
+    "errors": 7,
+    "validate": 8,
+    "inputs": 3,
+    "outputs": 10,
+    "readme": 934
+   },
+   "note": "Checked against the standard unit circle: 210 deg = 7pi/6, quadrant III, reference 30, sin -1/2, cos -sqrt3/2 (-0.866), tan sqrt3/3 (0.5774), csc -2, sec -2sqrt3/3 (-1.1547), cot sqrt3; 90 deg tan and sec undefined; 2pi same as 0; -45 = 315; 405 = 45; pi/12 = 15 deg with sin (sqrt6 - sqrt2)/4 = 0.2588, cos 0.9659, tan 2 - sqrt3 = 0.2679; 100 deg sin 0.9848, cos -0.1736, tan -5.6713; all 16 standard angles in the printable table match the textbook. Limits: exact square-root forms only for multiples of 15 degrees; a decimal number of radians is never treated as a standard angle (shown in decimals, the note says why); no drawing of the circle (the framework shows text, tables and bars).",
+   "problems": []
+  },
+  {
+   "key": "web/prime-number-checker",
+   "name": "Prime Number Checker",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 24,
+    "errors": 4,
     "validate": 6,
     "inputs": 3,
     "outputs": 9,
     "readme": 723
    },
-   "note": "Checked isPrime against a sieve for 0..10,000, Carmichael 561 and strong pseudoprime 3215031751 rejected, 25 primes below 100, 600851475143 = 71 \u00d7 839 \u00d7 1471 \u00d7 6857 and 2^53-1 = 6361 \u00d7 69431 \u00d7 20394401 (multiplied back). Added full factorisation and nearest primes.",
+   "note": "Re-audit: 97 is prime, 91 = 7 \u00d7 13, primes up to 1,000,000 number 78,498 and the last is 999,983 (known values). Fixed: the list text and the primes.txt download were silently cut at 20,000 primes, so a 1-to-1,000,000 download held only a quarter of the list; 0 and 1 now say they are not prime because primes are whole numbers above 1; an empty range says 'No primes from a to b.' instead of a blank box.",
    "problems": []
   },
   {
@@ -5731,6 +6019,38 @@
    "problems": []
   },
   {
+   "key": "web/equation-balancer-chemistry",
+   "name": "Equation Balancer (Chemistry)",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 35,
+    "errors": 12,
+    "validate": 24,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 939
+   },
+   "note": "Checked against textbook answers: Fe + O2 -> Fe2O3 = 4,3,2 (Fe 4/4, O 6/6); C3H8 combustion 1,5,3,4; KMnO4 + HCl = 2,16,2,2,8,5; Cu + HNO3 = 3,8,3,2,4; MnO4^- + Fe^2+ + H^+ = 1,5,8,1,5,4 with charge 17 = 17; the hard K4[Fe(CN)6] redox = 10,122,299,162,5,122,60,60,188. Ca(OH)2 counted as Ca1 O2 H2, CuSO4.5H2O as O9 H10. Exact BigInt fractions, so no rounding. Limits: atoms and charge only (says nothing about whether a reaction happens); no states like (aq) or (s); equations that mix two independent reactions are refused rather than given one arbitrary answer.",
+   "problems": []
+  },
+  {
    "key": "web/molar-mass-calculator",
    "name": "Molar Mass Calculator",
    "platform": "web",
@@ -5760,6 +6080,230 @@
     "readme": 722
    },
    "note": "By hand with IUPAC abridged weights: H2O = 2x1.008 + 15.999 = 18.015; NaCl = 58.44; CO2 = 44.009; C6H12O6 = 180.156; Ca(OH)2 = 74.092; K4[Fe(CN)6] = 368.345; CuSO4.5H2O = 249.677; 36.03 g of water = 2 mol = 1.2044 x 10^24 molecules. Limits: atomic weights to about 5 significant figures (textbook precision); synthetic elements use the mass number of a long-lived isotope and are flagged; isotopes such as D and charges are not supported (charges are refused with an explanation).",
+   "problems": []
+  },
+  {
+   "key": "web/physics-formula-solver",
+   "name": "Physics Formula Solver",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 36,
+    "errors": 18,
+    "validate": 19,
+    "inputs": 3,
+    "outputs": 15,
+    "readme": 1040
+   },
+   "note": "Checked by hand: 120 km in 1.5 h = 120,000/5,400 = 22.22 m/s = 80 km/h = 49.71 mph; 1,200 kg at 72 km/h (20 m/s): KE = 0.5 x 1200 x 400 = 240,000 J, and back to 20 m/s and 1,200 kg; PE = 50 x 9.81 x 10 = 4,905 J (810 J with g = 1.62); 0 to 100 km/h in 8 s = 27.78/8 = 3.472 m/s2; 1 kWh in 30 min = 2,000 W; 100 hp at 120 km/h = 74,570/33.33 = 2,237 N; 0.16 kg at 40 m/s = 6.4 kg m/s. Limits: nine single-step school formulas only (no chained problems or vectors); g is not solved for; speeds from kinetic energy are magnitudes.",
+   "problems": []
+  },
+  {
+   "key": "web/exam-countdown-planner",
+   "name": "Exam Countdown Planner",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 30,
+    "errors": 10,
+    "validate": 13,
+    "inputs": 7,
+    "outputs": 11,
+    "readme": 901
+   },
+   "note": "Checked by hand from Thu 17 Dec 2026, 3 h a day, Sundays off: Maths on 5 Jan is 19 days away with 16 study days (19 minus Sundays 20 Dec, 27 Dec, 3 Jan), 20 h / 16 = 1.25 h a day; Physics 22 days / 19 study days; English 26 days / 22 study days; 22 x 3 = 66 h available for 45 h needed. Tight case: A 2 h before 20 Dec and B 2 h before 21 Dec at 1 h a day fills exactly 4 study days. Shortfall: 5 h needed in 2 x 2 h is reported as 1 h short before A. Limits: the plan fills each day fully from the start, so study finishes early and the remaining days are shown as spare for revision; the exam day itself is never used for study; half-hour steps.",
+   "problems": []
+  },
+  {
+   "key": "web/study-timetable-maker",
+   "name": "Study Timetable Maker",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 30,
+    "errors": 11,
+    "validate": 11,
+    "inputs": 7,
+    "outputs": 8,
+    "readme": 896
+   },
+   "note": "Checked by hand with the defaults (2, 2, 2, 2, 1.5, 3, 0 hours; 45-min sessions; 10-min breaks): 120 min fits 2 sessions (45+10+45 = 100), 90 min fits 1, 180 min fits 3, so 12 sessions = 9 h; priorities 5:4:4:3:2 give exact shares 3.33, 2.67, 2.67, 2, 1.33, largest remainder -> 3, 3, 3, 2, 1; leftover 20 min on Mon-Thu, 45 on Fri, 25 on Sat. Every subject lands on different days; Monday reads 16:00-16:45 Maths, 16:55-17:40 Physics. Limits: one start time for every day; a fixed weekly pattern (for exam-date plans use the Exam Countdown Planner); shares follow priority only, not how hard a subject is.",
+   "problems": []
+  },
+  {
+   "key": "web/quiz-maker",
+   "name": "Quiz Maker",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 35,
+    "errors": 14,
+    "validate": 23,
+    "inputs": 6,
+    "outputs": 13,
+    "readme": 914
+   },
+   "note": "Checked by hand with the sample (capital of Pakistan, photosynthesis gas, 7 x 8): answer key b) Islamabad, c) Carbon dioxide, b) 56; the share code decodes back to the same title, questions and answers; answering 'b - b' and finishing scores 2/3 = 66.7% with Q2 (skipped) to review; 'bcb' scores 3/3 = 100%. Urdu text survives the code (UTF-8). Limits: the framework has no per-question screens, so the taker types all answers as letters in one box; answers in the code are scrambled, not encrypted (the note says so: practice quizzes, not exams that count); one right answer per question.",
+   "problems": []
+  },
+  {
+   "key": "web/vocabulary-builder",
+   "name": "Vocabulary Builder",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 31,
+    "errors": 9,
+    "validate": 12,
+    "inputs": 6,
+    "outputs": 9,
+    "readme": 954
+   },
+   "note": "Checked by hand: the 10-word sample gives a round of 10 distinct words in a fixed order for round 1 and a different order for round 2; typing 3 right (one in capitals, one with spaces) and 1 wrong scores 3/4 = 75% and lists the wrong word to revise; 'tedius' and 'tedoius' are one edit from 'tedious' (deletion, swap) and flagged as one letter off; 'frugle' vs 'frugal' is two edits, plain wrong; pick mode gives 4 different choices with exactly one right meaning; list mode counts 10 words, 4 with examples, longest 'meticulous'. Limits: the list box is on the same page (placed last, 4 rows high) so a learner can scroll and peek; no long-term memory of which words you know (use Flashcards for spaced repetition).",
+   "problems": []
+  },
+  {
+   "key": "web/spelling-practice",
+   "name": "Spelling Practice",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 27,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 8,
+    "outputs": 8,
+    "readme": 1043
+   },
+   "note": "Checked by hand: every one of the 48 built-in words appears in its own sentence; the clue for Wednesday is 'We have sports on _________.' and 'again' is blanked without touching 'Against'; test 1 picks 10 different early-class words in a fixed order (test 2 differs); typing 8 right (one in capitals) and 2 wrong gives 8/10 = 80% with the right spellings listed only at the end. Limits: speech uses the browser's built-in voice (en-GB requested) and only after the first click on the page, so the first word is heard after ticking 'Say it again'; where the browser has no voice the app says so and offers written clues; built-in lists are 12 words each; your own list is visible on the page, so it suits a parent reading along.",
+   "problems": []
+  },
+  {
+   "key": "web/times-table-quiz",
+   "name": "Times Table Quiz",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 30,
+    "errors": 9,
+    "validate": 9,
+    "inputs": 6,
+    "outputs": 6,
+    "readme": 992
+   },
+   "note": "Checked by hand with a test clock: tables 2-9, 20 questions, 2:00 limit; 3 right and 1 wrong after 10 s shows '0:10 gone, 1:50 left', 3/20 so far, 10 s / 4 = 2.5 s per question; at 3:30 the run shows time's up with 3 counted (15%), and a fix to Q4 made after the limit is listed as 'after time'. Untimed table of 6: 5 right in 20 s = 100%, 4.0 s per question. Table 7 up to 10 asks 7x1 ... 7x10 each once. Limits: the timer lives in the open page (reloading restarts it) and the child types answers line by line in one box rather than on separate cards; no sound.",
    "problems": []
   },
   {
@@ -5879,15 +6423,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 16,
-    "errors": 5,
+    "tests": 7,
+    "asserts": 28,
+    "errors": 7,
     "validate": 8,
     "inputs": 3,
     "outputs": 1,
     "readme": 626
    },
-   "note": "Checked 15% of 2,400 = 360, 30 of 200 = 15%, 80 -> 100 = +25%, 100 -> 80 = -20%, 117 incl. 17% = 100 before. Added the remaining/added amount and the formula used.",
+   "note": "Re-audit by hand: 15% of 2,400 = 360 (2,040 left); 2,400 + 18% GST = 2,832 (432 added) and 2,832 including 18% was 2,400; 900 after a 10% cut was 900/0.9 = 1,000; 80 to 100 is +25%, 100 to 80 is -20%, -50 to -25 is +50% (change divides by the size of the start); 50 to 50 is 0% with 'No change'; 45 of -180 is -25%.",
    "problems": []
   },
   {
@@ -6310,7 +6854,7 @@
    "key": "web/pregnancy-due-date-calculator",
    "name": "Pregnancy Due Date Calculator",
    "platform": "web",
-   "score": 96,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -6322,20 +6866,20 @@
    },
    "review": {
     "useful": 9,
-    "complete": 9,
+    "complete": 8,
     "correct": 9,
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 15,
-    "errors": 4,
+    "tests": 7,
+    "asserts": 25,
+    "errors": 5,
     "validate": 8,
     "inputs": 5,
     "outputs": 9,
     "readme": 708
    },
-   "note": "Checked Naegele's rule: LMP 2026-01-01 + 280 days = Thursday 2026-10-08; 10w0d on 2026-03-12 with 210 days to go; 32-day cycle shifts LMP by 4 days; IVF day-5 transfer = LMP + 19, day-3 = + 17; weeks 37-42 window 2026-09-17 to 2026-10-22.",
+   "note": "Re-audit by hand: LMP 1 Jan 2026 + 280 days = Thursday 8 Oct 2026; on 12 Mar that is 70 days = 10 weeks 0 days with 210 days to go and a 37-42 week window of 17 Sep to 22 Oct; a 32-day cycle moves the LMP 4 days later; conception 15 Jan and a day-5 IVF transfer on 20 Jan both give LMP 1 Jan (transfer - 19 days; day 3 = - 17). 12w6d is first trimester, 13w0d second, 27w0d third (NHS convention); 12 Oct is 4 days past due.",
    "problems": []
   },
   {
@@ -6406,7 +6950,7 @@
    "key": "web/pace-calculator",
    "name": "Pace Calculator",
    "platform": "web",
-   "score": 93,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -6418,27 +6962,27 @@
    },
    "review": {
     "useful": 8,
-    "complete": 8,
-    "correct": 9,
-    "edges": 8
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
    },
    "measured": {
-    "tests": 7,
-    "asserts": 16,
-    "errors": 3,
+    "tests": 9,
+    "asserts": 26,
+    "errors": 7,
     "validate": 7,
     "inputs": 5,
     "outputs": 8,
-    "readme": 625
+    "readme": 649
    },
-   "note": "Checked 10 km in 55:00 = 5:30/km, 8:51/mile, 10.91 km/h, Riegel half 2:01:21 and marathon 4:13:01 by hand; 26.2 mi at 9:00/mi = 3:55:48.",
+   "note": "Re-audit, checked by hand: 10 km in 55:00 = 330 s/km = 5:30 per km, x 1.609344 = 531 s = 8:51 per mile, 10.91 km/h = 6.78 mph; Riegel half marathon 3300 x 2.10975^1.06 = 7,281 s = 2:01:21; 1:30:00 at 9:00 a mile = 10 miles = 16.09 km; 26.2 miles at 9:00 = 3:55:48. Limits: Riegel predictions assume training for the longer race; from runs under 3 km they are flagged as very rough.",
    "problems": []
   },
   {
    "key": "web/one-rep-max-calculator",
    "name": "One Rep Max Calculator",
    "platform": "web",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -6452,18 +6996,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 14,
-    "errors": 3,
-    "validate": 4,
+    "tests": 6,
+    "asserts": 25,
+    "errors": 8,
+    "validate": 5,
     "inputs": 4,
     "outputs": 7,
     "readme": 659
    },
-   "note": "80 kg x 5: Epley 93.3, Brzycki 90.0, average 91.7 rounded to 92.5 kg; 80% row 72.5 kg checked by hand.",
+   "note": "Re-audit, checked by hand: 80 kg x 5 gives Epley 80 x (1 + 5/30) = 93.3 and Brzycki 80 x 36 / 32 = 90.0, average 91.7 rounded to 2.5 = 92.5 kg; 100 lb x 10 gives 133.3 by both, 132.5 lb, and 133.33 x 0.45359 = 60.5 kg; 95% of 133.3 = 126.7 rounds to 127.5 at about 37 - 34.2 = 3 reps. Limits: estimates are least reliable above 10 reps (the note says so); two formulas only.",
    "problems": []
   },
   {
@@ -6627,6 +7171,38 @@
    "problems": []
   },
   {
+   "key": "web/calories-burned-calculator",
+   "name": "Calories Burned Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 10,
+    "validate": 10,
+    "inputs": 7,
+    "outputs": 9,
+    "readme": 948
+   },
+   "note": "Checked by hand with kcal = MET x 3.5 x kg / 200 x min: 70 kg brisk walk (MET 4.3) 30 min = 158.0; cricket (4.8) 60 min = 352.8; total 511, above resting (MET - 1) 121.3 + 279.3 = 401; 5 days = 2,554 / 2,003; 2,003 / 7,700 = 0.26 kg. 154 lb = 69.85 kg jogging (7.0) 20 min = 171 kcal; custom MET 5.5 for 45 min = 303 kcal. MET values match the 2011 Compendium for the listed activities. Limits: MET averages ignore fitness and effort, so real burn varies 10-20% (the note says so); the 7,700 kcal per kg figure is a rough rule; no heart-rate based estimate.",
+   "problems": []
+  },
+  {
    "key": "web/steps-to-distance-converter",
    "name": "Steps to Distance Converter",
    "platform": "web",
@@ -6755,6 +7331,38 @@
    "problems": []
   },
   {
+   "key": "web/workout-timer-hiit",
+   "name": "Workout Timer (HIIT)",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 6,
+    "validate": 3,
+    "inputs": 10,
+    "outputs": 15,
+    "readme": 970
+   },
+   "note": "Checked by hand: defaults 10 s ready + 8 x 40 s work + 7 x 20 s rest (no rest after the last round) = 470 s = 7:50, work 5:20, rest 2:20, 16 intervals, exercises rotate so round 8 is Mountain climbers again at 7:10; 2 sets with 60 s between = 10 + 2 x 460 + 60 = 990 s = 16:30. With a test clock: at 9.5 s 'GET READY 0:01', at 10 s 'WORK round 1 of 8, 0:40 Jumping jacks', at 55 s 'REST 0:15', at 470 s complete; rest begins exactly at the 20 s boundary. Limits: runs only while the page is open and in front (background tabs slow timers; reloading stops it); no pause button (untick resets); beeps depend on the browser allowing sound.",
+   "problems": []
+  },
+  {
    "key": "web/calorie-counter",
    "name": "Calorie Counter",
    "platform": "web",
@@ -6819,6 +7427,38 @@
    "problems": []
   },
   {
+   "key": "web/alcohol-free-days-tracker",
+   "name": "Alcohol-free Days Tracker",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 9,
+    "validate": 13,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 853
+   },
+   "note": "Checked by hand for Fri 20 Nov to Thu 17 Dec 2026 (28 days) with drinks on 21, 23, 27, 28 Nov and 4, 11 Dec: 22 of 28 days free (78.6%); current streak 12-17 Dec = 6 days counting today; longest 5-10 Dec = 6 days; Monday weeks: 23 Nov has 4 free days (goal 5 not met), 30 Nov and 7 Dec have 6 (met) -> 2 of 3 full weeks; 11 drinks over 6 days = 1.8 average. Drinking on 15-17 Dec leaves the current week 1 free + 3 to come = 4 < 5, so 'No'. Limits: you list drinking days (everything else counts as free), so a day you forgot to log counts as alcohol-free; drinks are whatever unit you use; the health note is general advice, not a treatment plan.",
+   "problems": []
+  },
+  {
    "key": "web/mood-tracker",
    "name": "Mood Tracker",
    "platform": "web",
@@ -6848,6 +7488,38 @@
     "readme": 798
    },
    "note": "Checked by hand for 1-7 Dec with moods 2,3,3,4,4,5,4: average 25/7 = 3.6 (Good); last 3 days 4.3 vs 3.3 before (+1.0); least-squares slope 11/28 per day = +2.8 points a week; tags: family 5.0 (+1.4), exercise 4.5 (+0.9), work 2.5 (-1.1). Two entries on one day are averaged; gaps count toward the span (2 of 10 days logged). Limits: tags show association only (the note says so); weekday averages are in the copyable text.",
+   "problems": []
+  },
+  {
+   "key": "web/symptom-diary",
+   "name": "Symptom Diary",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 20,
+    "errors": 7,
+    "validate": 9,
+    "inputs": 9,
+    "outputs": 11,
+    "readme": 929
+   },
+   "note": "Checked by hand with the sample (1-12 Dec 2026): 6 entries on 6 of 12 days; headache (also typed 'headache') 4 times, average (6+5+3+2)/4 = 4.0, worst 6; halves split at midday 6 Dec: headache 5.5 -> 2.5 'better', acidity 4 -> 6 'worse'; 5-9 Dec holds 1 entry. Two fever entries on 2 Dec (8 at 08:00, 7 at 20:00) count as one day and the bar shows that day's worst, 8; the doctor list is in date and time order. Limits: kept only in this browser; trend is a simple first-half vs second-half comparison, not statistics; it does not diagnose (the note points to a doctor and 1122 for emergencies).",
    "problems": []
   },
   {
@@ -7040,6 +7712,38 @@
     "readme": 790
    },
    "note": "Checked by hand: earnings 60,000 + 27,000 + 6,000 + 5,000 = 98,000; February 2026 has 28 days, 2 unpaid days cut 98,000 x 2 / 28 = 7,000; with tax 1,500 and EOBI 370 the deductions are 8,870 and net 89,130 ('Rupees Eighty Nine Thousand One Hundred Thirty Only'); on a 30-day basis the cut is 6,533.33; 31,000 in December with half a day unpaid cuts 500. Leap-year February 2028 uses 29 days. Limits: tax and EOBI are typed in, not worked out (rates change; defaults are labelled examples); unpaid leave is cut from all earnings, which is the common practice but some employers cut from basic only.",
+   "problems": []
+  },
+  {
+   "key": "web/business-name-generator",
+   "name": "Business Name Generator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 30,
+    "errors": 10,
+    "validate": 10,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 887
+   },
+   "note": "Checked by hand: Smart + Artisan shares 'art' = Smartisan; Chai + Fresh aims for 6 letters, cha|resh / cha|sh / ch|esh all join vowel to consonant, 7 and 5 letters tie, more of 'chai' kept = Charesh; one keyword gives 8 classic and 15 modern names; with a 9-character limit only 'Chai Mart' fits. Same seed gives the same list. Limits: names are made only from the user's keywords plus fixed endings, so blends can be awkward (Fresai); availability of the name or web address is not checked (the note says to search SECP and a registrar).",
    "problems": []
   },
   {
@@ -7491,6 +8195,230 @@
    "problems": []
   },
   {
+   "key": "web/email-signature-generator",
+   "name": "Email Signature Generator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 33,
+    "errors": 9,
+    "validate": 12,
+    "inputs": 13,
+    "outputs": 8,
+    "readme": 881
+   },
+   "note": "Checked by hand: 0300-1234567 with country code 92 -> tel:+923001234567; (042) 35761234 -> tel:+924235761234; www.example.com/ -> https://www.example.com/ shown without the slash; WCAG contrast of #767676 on white = 1.05 / (0.1812 + 0.05) = 4.54, black 21, white 1. Names with & and <b> come out escaped. Limits: the framework cannot render HTML, so the app shows the code and says how to use it (download, open in a browser, copy the rendered signature into Gmail or Outlook) instead of showing a live preview; no logo image (an image would need hosting); right-to-left Urdu names display but the layout stays left-to-right.",
+   "problems": []
+  },
+  {
+   "key": "web/meeting-agenda-builder",
+   "name": "Meeting Agenda Builder",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 32,
+    "errors": 13,
+    "validate": 18,
+    "inputs": 12,
+    "outputs": 7,
+    "readme": 817
+   },
+   "note": "Checked by hand: start 10:00, items of 10, 25, 20 and 5 minutes with 5-minute gaps run 10:00-10:10, 10:15-10:40, 10:45-11:05, 11:10-11:15, so 75 minutes, 15 over an 11:00 finish; with no gaps the defaults fill exactly 60 minutes. A 23:30 start with a 45-minute item ends 00:15 next day, 15 minutes before a 00:30 end-by. 12 am = 00:00 and 12 pm = 12:00. Limits: one gap length for all items (no separate breaks), no attendee list or minutes-taking; an end-by earlier than the start is read as the next day.",
+   "problems": []
+  },
+  {
+   "key": "web/swot-analysis-builder",
+   "name": "SWOT Analysis Builder",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 7,
+    "validate": 8,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 889
+   },
+   "note": "Checked by hand: strengths 5 + 3 (blank = 3) against a weakness of 4 gives +4 inside; an opportunity of 5 against threats 3 + 4 gives -2 outside, so the ST corner (defend with strengths); the threat marked 4 sorts above the one marked 3; with all four boxes filled the SO/WO/ST/WT ideas pair the top point of each box (the standard TOWS matrix). Limits: the balances only add the user's own importance marks, which the note says plainly; strategy ideas pair only the top point of each box, they are prompts to discuss, not advice.",
+   "problems": []
+  },
+  {
+   "key": "web/business-model-canvas",
+   "name": "Business Model Canvas",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 7,
+    "validate": 7,
+    "inputs": 12,
+    "outputs": 7,
+    "readme": 815
+   },
+   "note": "Checked by hand: width 130 gives floor((130 - 6) / 5) = 24-character columns and every grid line is 5 x 24 + 6 = 126 characters; inside a column 22 characters, 20 after '- ', so 'Fresh doodh patti in' (exactly 20) stays on one line and 'two' wraps; width 100 gives 96-character lines with long headings wrapped. With only Value Propositions and Revenue filled, the next block suggested is Customer Segments (customers first). Limits: printing is the browser's print of a monospaced text grid (landscape advised), not a designed poster; the shared print style keeps a 460px height limit on the text box, so a very long canvas may be cut when printed (reported as a framework issue).",
+   "problems": []
+  },
+  {
+   "key": "web/lean-canvas",
+   "name": "Lean Canvas",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 18,
+    "errors": 8,
+    "validate": 12,
+    "inputs": 18,
+    "outputs": 7,
+    "readme": 831
+   },
+   "note": "Checked by hand: fixed costs Rs 1,50,000 with Rs 3,000 earned and Rs 500 spent per customer keeps Rs 2,500 each, so 150,000 / 2,500 = 60 customers and Rs 1,80,000 revenue; 1,00,000 / 750 = 133.3 rounds up to 134. Blocks follow Ash Maurya's fill order (problem, segments, UVP, solution, channels, revenue, costs, metrics, unfair advantage) with existing alternatives, early adopters and high-level concept under their blocks; width 150 gives 28-character columns and 146-character lines. Limits: break-even uses monthly fixed costs and one average price per customer; tips are simple rule checks, not judgement; grid printing is a monospaced text grid (landscape).",
+   "problems": []
+  },
+  {
+   "key": "web/job-description-generator",
+   "name": "Job Description Generator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 11,
+    "validate": 19,
+    "inputs": 16,
+    "outputs": 8,
+    "readme": 894
+   },
+   "note": "Checked by hand: Rs 80,000 to 1,20,000 a month x 12 = Rs 9,60,000 to 14,40,000 a year (lakh grouping); posted 17 Dec 2026, closing 5 Jan 2027 = 14 + 5 = 19 days; the post's sections come out in order with '2+ years of relevant experience' first under 'What you need'. The wording check flags salesman, he, young, age limit and male only, but not 'he' inside 'the' or 'shepherd'. Limits: the wording check is a fixed phrase list (English only); the text is plain, to paste into a job site's own editor.",
+   "problems": []
+  },
+  {
+   "key": "web/interview-scorecard",
+   "name": "Interview Scorecard",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 12,
+    "validate": 16,
+    "inputs": 6,
+    "outputs": 8,
+    "readme": 833
+   },
+   "note": "Checked by hand: weights 40/25/20/15, Ayesha 4,5,3,4 = 1.6 + 1.25 + 0.6 + 0.6 = 4.05 (81%), Sana 3,4,5,5 = 3.95, Bilal 5,2,4,3 = 3.75 and flagged below the minimum of 3 in Communication; weights 2 and 1 on a 0-10 scale give Ali (18+6)/3, Hina (16+8)/3 and Omar (15+9)/3 all 8.00, ranked 1, 1, 1; scores 4, 4, 2 rank 1, 1, 3. Limits: one line per candidate with scores in criteria order (no per-interviewer averaging); half marks only.",
+   "problems": []
+  },
+  {
    "key": "web/shipping-cost-calculator",
    "name": "Shipping Cost Calculator",
    "platform": "web",
@@ -7552,6 +8480,70 @@
     "readme": 780
    },
    "note": "Checked by hand: 50 x 40 x 30 cm = 60,000 cm\u00b3 / 5000 = 12 kg, more than 8 kg actual, two boxes = 24 kg; 30 x 20 x 15 = 9,000 / 5000 = 1.8 kg, less than 3 kg actual, so 3 kg; chargeable 27 kg = 59.52 lb; volume 0.12 + 0.009 = 0.129 m\u00b3. Whole-shipment comparison: max(25.8, 19) = 25.8 -> 26 kg. 20 x 16 x 12 in = 3,840 in\u00b3 x 16.387064 = 62,926 cm\u00b3 -> 12.585 kg. Limits: the divisor list covers the common 5000/6000/4000; couriers differ on per-piece versus per-shipment comparison, so both are offered and the user must pick theirs.",
+   "problems": []
+  },
+  {
+   "key": "web/restaurant-menu-maker",
+   "name": "Restaurant Menu Maker",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 9,
+    "validate": 14,
+    "inputs": 14,
+    "outputs": 7,
+    "readme": 841
+   },
+   "note": "Checked by hand: at width 30, 'Chicken Tikka' (13) and '650' (3) leave 30 - 13 - 3 - 2 = 12 dots; 'Chicken Karahi' with '1,100 / 2,000' has only 12 characters of room, so it wraps and 'Karahi' gets 9 dots; 'Half / Full' is right-aligned with 19 spaces; average of 1,100, 1,900, 700 and 650 = 1,087.5 shown as Rs 1,088; a blank section keeps the section above. Limits: a plain-text menu in a fixed-width font (no pictures or two-column print layout); the shared print style may cut a very long menu at the text box's 460px height (reported as a framework issue).",
+   "problems": []
+  },
+  {
+   "key": "web/table-booking-sheet",
+   "name": "Table Booking Sheet",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 14,
+    "validate": 23,
+    "inputs": 11,
+    "outputs": 7,
+    "readme": 894
+   },
+   "note": "Checked by hand with tables T1:2, T2:4, T3:4, T4:6 and 90-minute sittings: Ali (4, 7:00) gets T2, Sara (2, 7:30) T1, at 8:00 the Khan family (6) T4 then Bilal (4) T3; Hina (3, 8:15) waits because T2 is held until 8:30; Omar (2, 9:00) gets T1 the minute Sara's sitting ends. 21 people booked, 18 seated, 16 of 16 seats in use at 8:00 pm. A chosen table is honoured first; a second booking on it inside the sitting is marked as a clash and a too-small table is flagged. Joined tables typed as T3+T4 seat 4 + 6 = 10 and block both tables. Limits: tables are joined only when the user types them so; one sitting length for everyone; it is a planning sheet, not a live booking system.",
    "problems": []
   },
   {
@@ -7680,6 +8672,38 @@
     "readme": 737
    },
    "note": "Checked by hand: opening 10,000; out 850, 1,200, 2,345.50 and 1,500; in 5,000 -> balances 9,150, 7,950, 12,950, 10,604.50, 9,104.50 in date order even though the rows were typed out of order; top-up to a 15,000 float = 5,895.50 (equal to what was spent, as an imprest system should give); spent by head largest first. Paying 150 from a box holding 100 is refused with the date and the 50 shortfall. Limits: one cash box per list; the book is saved in this browser only (Download CSV for a copy); same-day entries keep the order typed.",
+   "problems": []
+  },
+  {
+   "key": "web/customer-feedback-form-builder",
+   "name": "Customer Feedback Form Builder",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 8,
+    "validate": 11,
+    "inputs": 11,
+    "outputs": 6,
+    "readme": 921
+   },
+   "note": "Checked by hand: a rating, a yes/no, a pick-one, a 0-10 recommend score and a written answer take 10 + 5 + 10 + 10 + 45 = 80 seconds (a rough, labelled estimate) and print as 20 lines; at width 40 the 0-10 scale breaks after [5] because 3 + 10 + 6 x 4 = 37 and [6] would reach 41; 25 written questions with 3 lines each print 129 lines, about 3 A4 pages. The tally sheet lists one column per question with what to record. Limits: a plain-text form in a fixed-width font (no logo or tick-box graphics); the A4 line count assumes about 60 lines per page; answers are tallied by the user in a spreadsheet, the app does not collect them.",
    "problems": []
   },
   {
@@ -8113,21 +9137,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 7,
+    "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 9
+    "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 12,
-    "errors": 4,
+    "tests": 5,
+    "asserts": 19,
+    "errors": 6,
     "validate": 3,
     "inputs": 13,
     "outputs": 6,
     "readme": 598
    },
-   "note": "Checked 32 psi = 2.2063223 bar, 1 atm = 101.325 kPa, 1 bar = 14.503774 psi; mmHg uses the conventional 133.322387 Pa so 1 atm shows 759.99989 mmHg.",
+   "note": "Re-audit: checked by hand 220 kPa = 220,000 / 6,894.757 = 31.908 psi (car tyre), 1 atm = 101,325 / 3,386.389 = 29.921 inHg, 1 bar of water column = 100,000 / (1,000 \u00d7 9.80665) = 10.197 m, 1 Pa = 0.000001 MPa and 0 converts to 0; all match. Blank and unknown units are refused. Limit: negative values (gauge vacuum) are refused rather than converted.",
    "problems": []
   },
   {
@@ -8166,7 +9190,7 @@
    "key": "web/power-converter",
    "name": "Power Converter",
    "platform": "web",
-   "score": 95,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -8178,20 +9202,20 @@
    },
    "review": {
     "useful": 8,
-    "complete": 8,
+    "complete": 9,
     "correct": 10,
     "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 11,
-    "errors": 4,
-    "validate": 3,
-    "inputs": 10,
+    "tests": 6,
+    "asserts": 19,
+    "errors": 6,
+    "validate": 4,
+    "inputs": 12,
     "outputs": 6,
-    "readme": 596
+    "readme": 707
    },
-   "note": "Checked 1.5 AC ton = 18,000 BTU/h = 5.2752793 kW, 1 hp = 745.69987 W, 100 kW = 134.10221 hp.",
+   "note": "Re-audit by hand: 1 AC ton = 12,000 BTU/h exactly = 12,000 x 1055.05585262 J / 3600 s = 3,516.8528 W, so 1.5 ton = 18,000 BTU/h = 5.2752793 kW; 1 hp = 745.69987 W, 1 PS = 735.49875 W, 100 kW = 134.10221 hp; a pump motor's 1 HP plate (746 W) = 0.746 kW; 1 kW = 3600/4.184 = 860.42 kcal/h.",
    "problems": []
   },
   {
@@ -8288,6 +9312,38 @@
     "readme": 675
    },
    "note": "Checked men UK 8 = US 9 = EU 1.27 x 33 = 41.9 -> 42 and women EU 38 = UK 4.92 -> 5 = US 7 against standard retail charts. Limits: brands differ by up to half a size; foot length from the barleycorn/Paris point formulas (UK 8 = 26.2 cm) runs a little shorter than some brand charts; PK size is shown as UK numbering (men) or UK/EU (women), which is how local shops label them.",
+   "problems": []
+  },
+  {
+   "key": "web/clothing-size-converter",
+   "name": "Clothing Size Converter",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 30,
+    "errors": 8,
+    "validate": 12,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 850
+   },
+   "note": "Checked by hand against the usual retail chart (UK 10 = US 6 = DE 36 = FR 38 = IT 42): UK 12 gives US 8, EU 38, FR 40, IT 44, AU 12, JP 13, letter M. Men: collar 15.5 in = 39 cm (15.5 x 2.54 = 39.37), chest 40 = EU 50, waist 32 = EU 48; a 39 cm neck (15.35 in) rounds up to collar 15.5. Limits: one typical chart, not brand-specific (the note says so); women's sizes from a bust measurement are refused honestly because brand charts differ; no children's sizes.",
    "problems": []
   },
   {
@@ -8439,15 +9495,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 18,
-    "errors": 5,
-    "validate": 12,
-    "inputs": 9,
+    "tests": 7,
+    "asserts": 24,
+    "errors": 7,
+    "validate": 13,
+    "inputs": 10,
     "outputs": 4,
-    "readme": 664
+    "readme": 683
    },
-   "note": "Checked 37.1 m\u00b2 walls x 2 coats / 10 x 1.1 = 8.2 L -> 2 x 4 L + 1 x 1 L; with ceiling 51.1 m\u00b2 -> 11.2 L. Tin search verified on 11 L with 4/10 L tins (12 L beats 14 L).",
+   "note": "Re-audit, checked by hand: 4 x 3.5 x 2.7 m room: 2 x 7.5 x 2.7 = 40.5 m\u00b2 less door 1.9 and window 1.5 = 37.1 m\u00b2, x 2 coats / 10 x 1.1 = 8.2 L, buy 2 x 4 L + 1 x 1 L; in feet, 12 x 14 ft with 10 ft walls = 520 sq ft = 48.31 m\u00b2, less 3.4 = 44.9 m\u00b2 (483 sq ft), 9.88 L, one 10 L tin (same 10 L as 4 + 4 + 1 + 1, fewer tins), 0.1 L left over. Limits: one standard door and window size; coverage from the tin in m\u00b2 per litre; 10% extra is fixed.",
    "problems": []
   },
   {
@@ -8803,6 +9859,102 @@
    "problems": []
   },
   {
+   "key": "web/random-number-generator",
+   "name": "Random Number Generator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 7,
+    "validate": 6,
+    "inputs": 6,
+    "outputs": 8,
+    "readme": 842
+   },
+   "note": "Checked: drawing all 7 numbers from -3 to 3 sorted gives -3..3 exactly once with sum 0; 101 numbers from 1..100 without repeats is refused (only 100 exist); 60,000 seeded draws of 1..6 each land within 3% of 10,000. Uses rejection sampling so there is no modulo bias, and 53-bit draws for ranges above 2^32 (a 0..999,999,999,999 range reaches both halves). Range capped at +-1e12 and 10,000 numbers.",
+   "problems": []
+  },
+  {
+   "key": "web/dice-roller",
+   "name": "Dice Roller",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 8,
+    "validate": 14,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 807
+   },
+   "note": "Checked by hand: 2d6 averages 7, a 7 and a total of 10+ each have 6/36 = 16.67%; d20+5 averages 15.5 and 20+ is 6/20; 3d6 = 18 is 1/216; 4d6kh3 averages 15869/1296 = 12.24 and an 18 needs three or four sixes = 21/1296 = 1.62%; d20-2d4kh1 averages 10.5 - 50/16 = 7.38. Limits: at most 100 dice and 1000 sides; keep-highest odds are worked out only up to 300,000 combinations (7d6kh3), beyond that the roll still works and the odds say so.",
+   "problems": []
+  },
+  {
+   "key": "web/coin-flipper",
+   "name": "Coin Flipper",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 18,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 837
+   },
+   "note": "Checked: 8 heads in 10 flips is 2 x (1+10+45)/1024 = 10.94% for a fair coin (fairness check), streak of [H,T,T,T,H,H] is 3 tails; 100,000 seeded flips land within 1% of half. History is kept in memory for the open page (up to 10,000 flips) and cleared when the page closes or the box is unticked; the framework has no way to write it to storage from the logic, so the label says so rather than promising a saved history.",
+   "problems": []
+  },
+  {
    "key": "web/time-duration-calculator",
    "name": "Time Duration Calculator",
    "platform": "web",
@@ -8867,6 +10019,134 @@
    "problems": []
   },
   {
+   "key": "web/leap-year-checker",
+   "name": "Leap Year Checker",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 5,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 10,
+    "readme": 795
+   },
+   "note": "Checked by hand: 1900 and 2100 are not leap (divisible by 100 not 400), 2000 and 2400 are; 2000-2050 has 13 leap years, 1901-2000 has 25, 2001-2100 has 24; 29 Feb 2000 was a Tuesday and 29 Feb 2024 a Thursday; the leap year after 2096 is 2104. Years 1 to 9999, Gregorian rules throughout with a Julian-calendar note for years before 1583.",
+   "problems": []
+  },
+  {
+   "key": "web/aspect-ratio-calculator",
+   "name": "Aspect Ratio Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 19,
+    "readme": 863
+   },
+   "note": "Checked by hand: 1920 x 1080 = 16:9 (gcd 120), new width 1280 gives 720; 1366 x 768 = 683:384, 0.05% wider than 16:9; fitting 4000 x 3000 into 1920 x 1080 gives 1440 x 1080 with 480 px of side bars, filling gives 1920 x 1440 cutting 360 from the height; 1000 x 750 to width 854 is 640.5, shown as 640 (even, for video) or 641 (whole). Decimal sizes (8.5 x 11 in) give a decimal ratio rather than a fake fraction.",
+   "problems": []
+  },
+  {
+   "key": "web/screen-size-calculator",
+   "name": "Screen Size Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 6,
+    "validate": 8,
+    "inputs": 5,
+    "outputs": 11,
+    "readme": 823
+   },
+   "note": "Checked by hand: 32 in 4:3 is 25.6 x 19.2 in (a 3-4-5 triangle); 55 in 16:9 is 55 x 16/sqrt(337) = 47.94 by 26.96 in; 55 in has (55/43)^2 - 1 = 63.6% more area than 43 in; 32 in 4:3 has 12/25 / (144/337) - 1 = 12.3% more area than 32 in 16:9; 81.28 cm = 32 in. Ratio accepts 16:9, 16/9, 16x9, 2.35:1 or 2.35. Note reminds that the bezel adds to the body size.",
+   "problems": []
+  },
+  {
+   "key": "web/ppi-calculator",
+   "name": "PPI Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 6,
+    "validate": 6,
+    "inputs": 5,
+    "outputs": 12,
+    "readme": 765
+   },
+   "note": "Checked by hand: 1920 x 1080 at 24 in = sqrt(4,852,800)/24 = 91.79 PPI, dot pitch 25.4/91.79 = 0.2767 mm; 1080p at 5.5 in = 401 PPI and 2532 x 1170 at 6.1 in = 457 PPI (makers quote 401 and 460 because their diagonal is rounded, which the note explains); pixels blend at 1/(91.79 x tan 1 arc-minute) = 37.45 in = 95 cm. 81.28 cm = 32 in for a 4K TV gives 137.68 PPI.",
+   "problems": []
+  },
+  {
    "key": "web/grade-calculator-weighted",
    "name": "Grade Calculator (Weighted)",
    "platform": "web",
@@ -8928,6 +10208,70 @@
     "readme": 749
    },
    "note": "Checked by hand: 120 km in 1:30 = 80 km/h = 22.22 m/s = 49.71 mph (80/1.609344) = 43.2 knots, pace 0:45 per km. 60 km/h for 2:15 = 135 km = 83.885 miles. 100 km at 80 km/h = 1:15:00; a marathon (42.195 km) at 12 km/h = 3:30:58.5 -> 3:30:59, pace 5:00/km. 10 miles in 0.5 h = 20 mph = 32.19 km/h; 1,500 m in 4:00 = 6.25 m/s. Limits: the field being solved for is ignored; '1:30' always means hours:minutes (the help says so).",
+   "problems": []
+  },
+  {
+   "key": "web/mileage-log-calculator",
+   "name": "Mileage Log Calculator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 7,
+    "validate": 11,
+    "inputs": 9,
+    "outputs": 17,
+    "readme": 871
+   },
+   "note": "Checked by hand: full tanks at 10,000 / 10,360 km and a part fill of 15 L before the full fill of 25 L at 10,900 give stretches of 360/30 = 12.00 and 540/40 = 13.50 km/L, overall 900/70 = 12.86 km/L = 7.78 L/100 km; cost per km (8,700 + 4,500 + 7,250)/900 = Rs 22.72; spend per 30 days 20,450/27 x 30 = Rs 22,722.22. 300 mi on 12 US gal = 25 mpg = 235.215/25 = 9.41 L/100 km. Rows may be typed out of order (sorted by odometer); a higher odometer with an earlier date is refused.",
+   "problems": []
+  },
+  {
+   "key": "web/household-gas-usage-estimator",
+   "name": "Household Gas Usage Estimator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 9,
+    "validate": 22,
+    "inputs": 13,
+    "outputs": 12,
+    "readme": 850
+   },
+   "note": "Checked by hand: 0.3 m\u00b3/h x 3 h + 1 x 1 + 0.25 x 4, over 30 days = 87 m\u00b3 = 0.87 hm\u00b3 x 3.5 = 3.045 MMBtu at the 0.5-1 hm\u00b3 slab rate 600 = Rs 1,827; + Rs 40 fixed + 18% tax 336.06 = Rs 2,203.06. Stepped instead: 0.25 x 3.5 x 200 + 0.25 x 3.5 x 300 + 0.37 x 3.5 x 600 = 175 + 262.5 + 777 = Rs 1,214.50. Meter 12,210 to 12,345 = 135 m\u00b3 = 1.35 hm\u00b3 x Rs 1,200 per hm\u00b3 = Rs 1,620. Limits: tariff slabs, heat value and tax are clearly labelled example inputs, not current OGRA rates; whether a bill charges the whole volume at one slab's rate or steps through slabs is a choice the user sets; LPG cylinders are not covered.",
    "problems": []
   },
   {
@@ -9251,6 +10595,166 @@
    "problems": []
   },
   {
+   "key": "web/event-planner",
+   "name": "Event Planner",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 16,
+    "outputs": 11,
+    "readme": 810
+   },
+   "note": "Checked by hand with today 17 Dec 2026: 10 Jan 2027 (a Sunday) is 14 + 10 = 24 days away; RSVPs 5 coming, 4 maybe, 3 no reply give food for 9 to 12; paid amounts replace estimates so the plan is 28,000 + 5,500 + 8,000 + 4,000 = 45,500, leaving 4,500 of 50,000, Rs 5,056 per expected guest; 'Send invitations' due 15 Dec shows overdue by 2 days and a task due after the event is flagged. Limits: one budget currency (Rs); no reminders (a web page cannot alert) - the plan text can be copied or printed.",
+   "problems": []
+  },
+  {
+   "key": "web/birthday-reminder-list",
+   "name": "Birthday Reminder List",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 7,
+    "validate": 11,
+    "inputs": 7,
+    "outputs": 7,
+    "readme": 802
+   },
+   "note": "Checked by hand with today Thursday 17 Dec 2026: Bilal (1985-12-17) is today and turns 41; Ali (1990-12-25) is Friday in 8 days, turns 36, remind 18 Dec; Sara (2000-02-29) is on Sunday 28 Feb 2027 (14 + 31 + 28 = 73 days) turning 27, or Monday 1 Mar (74 days) with the other setting, and on 29 Feb in 2028; a 1 Jan birthday seen from 31 Dec is 1 day away. Birthdays without a year (03-08) work and show no age. Limits: the page cannot send notifications, so 'remind on' is a date to note and the 'start planning now' line lists who is inside the reminder window.",
+   "problems": []
+  },
+  {
+   "key": "web/gift-ideas-tracker",
+   "name": "Gift Ideas Tracker",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 6,
+    "validate": 8,
+    "inputs": 8,
+    "outputs": 8,
+    "readme": 788
+   },
+   "note": "Checked by hand: ideas 4,500 + 6,000 + 1,500 + 2,000 = Rs 14,000 still to buy, a bought shawl Rs 3,000, so 17,000 of a 20,000 budget leaves 3,000 (and a 15,000 budget is 2,000 over); 'book' for Ali is flagged because 'Book' was given before (case ignored); 'sara' and 'Sara' count as one person. Given gifts are history and are not counted against the budget.",
+   "problems": []
+  },
+  {
+   "key": "web/maintenance-log",
+   "name": "Maintenance Log",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 8,
+    "validate": 15,
+    "inputs": 11,
+    "outputs": 7,
+    "readme": 775
+   },
+   "note": "Checked by hand with today 17 Dec 2026: oil change on 1 Aug at 40,000 km, every 4 months or 5,000 km, is due 1 Dec or 45,000 km - with the car at 46,500 it is 16 days late and 1,500 km over; AC serviced 10 Apr every 6 months was due 10 Oct = 68 days late; generator 20 Nov + 3 months = 20 Feb, 65 days; tyres at 20,000 + 40,000 km leave 13,500 km. Spending 78,000 in all, 30,000 in the last 12 months (the Nov 2025 tyres drop out). Only the latest record of each item + job sets the next due date.",
+   "problems": []
+  },
+  {
+   "key": "web/pet-care-tracker",
+   "name": "Pet Care Tracker",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 8,
+    "validate": 16,
+    "inputs": 14,
+    "outputs": 10,
+    "readme": 860
+   },
+   "note": "Checked by hand with today 17 Dec 2026: 100 g x 2 meals = 200 g a day, a 3 kg bag lasts 15 days, opened 10 Dec it runs out 25 Dec (8 days), Rs 4,500/15 = Rs 300 a day = Rs 9,000 per 30 days; two pets at 80 g x 3 meals = 480 g, 10 kg lasts 20 whole days. Deworming 1 Sep + 3 months = 1 Dec is 16 days overdue, rabies 20 Dec 2025 + 12 months is in 3 days, FVRCP 10 Jun 2027 is 175 days away; care spending 9,300. Limits: one food bag for the pets listed, repeat intervals in whole months (weekly puppy boosters are logged as they happen, as the note says).",
+   "problems": []
+  },
+  {
    "key": "web/school-fee-planner",
    "name": "School Fee Planner",
    "platform": "web",
@@ -9443,6 +10947,134 @@
    "problems": []
   },
   {
+   "key": "web/travel-itinerary-builder",
+   "name": "Travel Itinerary Builder",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 23,
+    "errors": 9,
+    "validate": 11,
+    "inputs": 8,
+    "outputs": 8,
+    "readme": 836
+   },
+   "note": "Checked by hand: 1 Jan 2027 is a Friday, so 9 Apr 2027 (98 days later) is a Friday and a 4-day trip ends Monday 12 Apr with 3 nights; day 3 (Sunday 11 Apr) has no plans and is listed as a free day. 2028-02-27 + 3 days passes 29 Feb 2028 and ends Wed 1 Mar. '7:30 pm' sorts as 19:30, '12 am' as 00:00 and '12 pm' as 12:00. Limits: one place per plan line, no maps or travel-time estimates; 'print' is the browser print dialog of the whole page (heading and summary lines included).",
+   "problems": []
+  },
+  {
+   "key": "web/visa-document-checklist",
+   "name": "Visa Document Checklist",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 23,
+    "errors": 8,
+    "validate": 12,
+    "inputs": 9,
+    "outputs": 8,
+    "readme": 877
+   },
+   "note": "Checked by hand: tourist + salaried + earlier visas = 6 basic + 5 short-stay + 1 itinerary + 3 job papers + 1 earlier visas = 16 items; with 1, 4, 5 ticked, 3 of 16 ready. Return 24 Jun 2027 + 6 months = 24 Dec 2027, so a passport expiring 30 Nov 2027 is 24 days short; return 31 Aug 2027 + 6 months clamps to 29 Feb 2028. 1 Jan to 15 Apr 2027 counts 105 days and triggers the 90-day short-stay warning. Limits: a general list of commonly requested documents for Pakistani applicants, not any one embassy's official list (the note says to check the embassy or visa centre); the 6-month passport rule and the 90-day short-stay limit are common rules, not universal.",
+   "problems": []
+  },
+  {
+   "key": "web/jet-lag-planner",
+   "name": "Jet Lag Planner",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 24,
+    "errors": 8,
+    "validate": 8,
+    "inputs": 7,
+    "outputs": 13,
+    "readme": 808
+   },
+   "note": "Checked by hand: Karachi (UTC+5) to London (UTC+0) on 20 Jan 2027 is 5 h west; bedtime 23:00 moved 1 h later on each of the nights of 17, 18 and 19 Jan gives 00:00, 01:00 and 02:00 with wake-up 08:00 to 10:00; 2 h remain, at 1.5 h a day westward about 2 days; 02:00 Karachi is 21:00 London. In July London is UTC+1 so 4 h; New York is 10 h behind Karachi on 10 Mar 2027 and 9 h after US clocks change on 14 Mar 2027. Tokyo (+4 h) moves sleep earlier; Nepal (+45 min) stops at 45 min. Limits: a rule-of-thumb plan (1 h/day east, 1.5 h/day west), not medical advice; the difference is taken at noon UTC on the departure date, so a clock change during the trip can make it an hour off (said in the note); 27 common zones only.",
+   "problems": []
+  },
+  {
+   "key": "web/distance-calculator",
+   "name": "Distance Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 27,
+    "errors": 10,
+    "validate": 14,
+    "inputs": 6,
+    "outputs": 7,
+    "readme": 799
+   },
+   "note": "Checked against Vincenty's 1975 reference pair (Geoscience Australia): Flinders Peak to Buninyong = 54,972.271 m at 306\u00b0 52' 05.37\", entered in degrees-minutes-seconds with S/E letters; matches to under 2 mm. By hand: 1\u00b0 along the equator = 6,378,137 m \u00d7 \u03c0/180 = 111.319 km (69.171 mi, 60.108 nmi); on the sphere 6371.0088 \u00d7 \u03c0/180 = 111.195 km; 1\u00b0 along a meridian from the equator 110.574 km; opposite points (0,0) and (0,180) give \u03c0 \u00d7 6371.0088 = 20,015.114 km on the sphere. Limits: straight-line distance only, not road distance (said in the note); for points more than 179\u00b0 apart the sphere value is used, which can be off by up to about 0.5%.",
+   "problems": []
+  },
+  {
    "key": "web/travel-packing-weight",
    "name": "Travel Packing Weight",
    "platform": "web",
@@ -9472,6 +11104,38 @@
     "readme": 791
    },
    "note": "Checked by hand: checked bag 6 + 2 x 1.2 + 6 + 1.5 + 4 x 0.8 + 0.7 = 19.8 kg + 4 kg suitcase = 23.8 kg, 0.8 over 23; cabin 2 + 0.9 + 1 + 2 kg bag = 5.9 kg, 1.1 spare; total 29.7 kg = 65.5 lb; suggestion moves 1 book (0.8 kg) to the cabin bag, after which the checked bag is exactly 23.0. 33 lb = 14.97 kg; two checked bags 19.0 + 14.0 = 33.0 kg against a 30 kg combined limit is 3.0 over. Limits: suggestions move whole pieces of one item to one bag; airline rules (liquids, batteries) are only mentioned, not checked.",
+   "problems": []
+  },
+  {
+   "key": "web/currency-cash-planner",
+   "name": "Currency Cash Planner",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 9,
+    "validate": 13,
+    "inputs": 10,
+    "outputs": 7,
+    "readme": 793
+   },
+   "note": "Checked by hand: AED 150 a day \u00d7 5 + 200 one-off = 950, +10% = 1,045, rounded up to AED 10 notes = 1,050, \u00d7 Rs 76.50 = Rs 80,325; USD 60 \u00d7 4 = 240, +10% = 264, up to US$ 20 notes = 280 = Rs 78,400; total Rs 1,58,725 = US$ 566.88 at Rs 280, within a US$ 5,000 limit by 4,433.13. SAR 4,000 \u00d7 5 days +10% = 22,000 \u00d7 74.6 = Rs 16,41,200 = US$ 5,861.43, over by 861.43. Limits: rates and the State Bank cash limit are inputs with labelled example values, not live figures; one rate per currency (no buy/sell spread); the limit check converts at one US dollar rate you enter.",
    "problems": []
   },
   {
@@ -9571,6 +11235,102 @@
    "problems": []
   },
   {
+   "key": "web/time-zone-converter",
+   "name": "Time Zone Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 24,
+    "errors": 8,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 835
+   },
+   "note": "Checked by hand: 09:00 Karachi (UTC+5) on Wed 20 Jan 2027 = 04:00 UTC = 04:00 London and 23:00 Tue 19 Jan in New York (UTC-5); in July London is UTC+1 so 05:00; India is 30 min and Nepal 45 min ahead of Pakistan; Newfoundland in summer (UTC-2:30) is 7 h 30 min behind; 08:00 Auckland (UTC+13) on 1 Jan 2027 = 19:00 UTC on 31 Dec 2026 = 00:00 Karachi. New York 2027: 02:30 on 14 Mar does not exist (clocks jump) and is read with EST; 01:30 on 7 Nov happens twice and the first (EDT, 05:30 UTC = 10:30 PKT) is used, with a message. Limits: 41 listed places only (no free-typed zone names); rules are the browser's time zone database.",
+   "problems": []
+  },
+  {
+   "key": "web/holiday-planner",
+   "name": "Holiday Planner",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 9,
+    "validate": 11,
+    "inputs": 6,
+    "outputs": 10,
+    "readme": 814
+   },
+   "note": "Checked by hand on a two-week example: holiday Thu 7 Jan 2027 with a Sat-Sun weekend; 1 leave day goes on Fri 8 Jan for Thu 7 to Sun 10 (4 days); a second day goes on Wed 6 Jan making Wed 6 to Sun 10 rather than a plain long weekend. Pakistan 2027 example with 4 days: Tue 9 Mar joins Eid ul Fitr (Wed 10 to Fri 12) and the weekend for 6 days; Fri 14 May joins the weekend to Eid ul Adha (Mon 17 to Wed 19) for 6; Fri 11 Jun gives Ashura 5; Thu 4 Feb gives Kashmir Day 4; total 21. Labour Day, Independence Day and Quaid-e-Azam Day 2027 fall on Saturdays and are listed. Limits: greedy (best days off per leave day, one pick at a time), so it is a strong plan, not a proven optimum (said in the note); Eid, Ashura and Milad dates in the example are expected dates marked moon-dependent, to be replaced by the announced ones; leave capped at 120 days and plans at 3 years.",
+   "problems": []
+  },
+  {
+   "key": "web/trip-expense-log",
+   "name": "Trip Expense Log",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 27,
+    "errors": 10,
+    "validate": 12,
+    "inputs": 9,
+    "outputs": 9,
+    "readme": 762
+   },
+   "note": "Checked by hand: AED 120 + 85 + 169 = 374 \u00d7 76.5 = Rs 28,611; US$ 10 \u00d7 280 = Rs 2,800; plus Rs 15,000 gifts = Rs 46,411; budget 60,000 leaves 13,589 (77% used); 46,411 over 10 to 12 June (3 days) = 15,470.33 a day; 11 June is the biggest day at 12,928.50 + 2,800 = 15,728.50; shopping is 15,000 / 46,411 = 32%. Amounts are kept in whole paisa so lines, running total and categories add up. Limits: one rate per currency for the whole trip (enter what your card actually charged); the daily average counts every day from the first to the last expense; the log lives in this browser's storage (said in the note) and can be downloaded as CSV.",
+   "problems": []
+  },
+  {
    "key": "web/password-generator",
    "name": "Password Generator",
    "platform": "web",
@@ -9591,15 +11351,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 23,
+    "tests": 7,
+    "asserts": 27,
     "errors": 5,
     "validate": 6,
     "inputs": 8,
     "outputs": 6,
     "readme": 702
    },
-   "note": "Checked pool sizes 86 and 81 (without look-alikes) and 16 chars = 101 bits; guess time 2^39 / 1e10 = 55 s. Uses crypto randomness; randomness itself can only be spot-checked.",
+   "note": "Re-audit by hand: pool sizes 26 + 26 + 10 + 24 = 86, or 25 + 24 + 8 + 24 = 81 without look-alikes (0 O 1 l I removed); 16 characters from 81 = 16 x log2(81) = 101.4 bits; guess time at 1e10 a second is 2^39/1e10 = 55 s for 40 bits and 2^49/1e10 = 15.6 hours for 50 bits; 2^31 mod 3 = 2 for the redraw test. 400 seeded 100-digit passwords give every digit within 5% of 4,000. Every chosen set appears at least once; excluded characters never appear. The bits figure is an upper bound (forcing one of each set removes a little), as the code comment says.",
    "problems": []
   },
   {
@@ -9632,6 +11392,70 @@
     "readme": 835
    },
    "note": "Checked by hand: the built-in list has exactly 1,024 different words (2^10), so 6 words = 60 bits and a word is picked without bias (floor of a 32-bit random number times 1,024 is a plain bit shift); a digit after one of 4 words adds log2(40) = 5.32 bits. Average offline guess time at 10^10 a second: 2^59 / 10^10 = 5.8e7 s = about 1.8 years, shown as 2 years. 102,400 seeded picks hit all 1,024 words 55-150 times each. Limits: the list is our own (not the EFF diceware list), English only; strength assumes the attacker knows the list and never credits capitals or separators.",
+   "problems": []
+  },
+  {
+   "key": "web/password-strength-meter",
+   "name": "Password Strength Meter",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 7,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 26,
+    "errors": 4,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 9,
+    "readme": 918
+   },
+   "note": "Checked by hand against the page's own guessing model (zxcvbn-style: the cheapest split into known patterns and single characters): random 'kQ7#vX9!pL2m' = 12 \u00d7 log2(95) = 78.8 bits, about 5.4 \u00d7 10^23 guesses, very strong; 'Pakistan@123' = word 'pakistan' (3rd on the list) \u00d7 2 for the capital \u00d7 95 for '@' \u00d7 60 for the run 123 = 34,200 guesses, 1.7 s against 10,000 guesses a second; 'Ayesha1998' with Ayesha and 1998 listed as personal = 20 \u00d7 10 = 200; 'kQ7#kQ7#' = 95^4 \u00d7 2 = 162,901,250; a 4-word passphrase = 4 \u00d7 log2(7,776) + 2 = 53.7 bits, 8 days at 10^10 a second. Limits: the word and common-password lists are small (about 120 each), so a password built from a word not on them (like 'Tr0ub4dor&3') is rated stronger than a real cracker would find; the note says so. The runtime saves typed values in this browser's storage, so the note tells people to press Reset after checking a real password (a framework limit, reported).",
+   "problems": []
+  },
+  {
+   "key": "web/text-encryptor-aes",
+   "name": "Text Encryptor (AES)",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 18,
+    "errors": 9,
+    "validate": 11,
+    "inputs": 3,
+    "outputs": 10,
+    "readme": 896
+   },
+   "note": "Checked against an independent implementation: Node's crypto module (pbkdf2Sync SHA-256, 600,000 rounds, then aes-256-gcm) with the same 16-byte salt and 12-byte nonce gives exactly the same SA-AES1 text for 'Salaam, 1,25,000 rupees' with password 'p\u00e4ssw\u00f6rd 1', and it decrypts back. Output length checked by hand: 8-character prefix + Base64 of 16 + 12 + UTF-8 bytes + 16. A wrong password (one capital changed) and a flipped bit both fail the GCM tag and give a friendly message; a cut-off or non-Base64 text is refused. Limits: only reads text made by this tool (its own SA-AES1 format, documented in the features); the runtime keeps typed text and password in this browser's storage, which the result note says plainly (a framework limit, reported); a forgotten password cannot be recovered.",
    "problems": []
   },
   {
@@ -9696,6 +11520,102 @@
     "readme": 882
    },
    "note": "Checked by hand for 4 digits: same digit 10, runs 20 (0123..9012 and their reverses), repeats aaaa/abab 100, pairs aabb 100, years 1900-2099 plus DDMM and MMDD dates 200 + 366 + 366 - 144 - 24 = 764, common list 22; union worked out by hand removes 958, leaving 9,042 (13.1 bits), which the app counts exactly. 140899 is a date (14 Aug 99), 123123 is a repeat and also 12/31/23. Limits: counts above 6 digits are estimated from a 50,000-PIN sample; the common-PIN list is the published DataGenetics top 20 plus a few keypad and 6-digit favourites, not exhaustive.",
+   "problems": []
+  },
+  {
+   "key": "web/phishing-link-checker",
+   "name": "Phishing Link Checker",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 26,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 948
+   },
+   "note": "Checked by hand: www.hbl.com -> real site hbl.com, no signs; http://hbl.com.verify-account.xyz/login -> real site verify-account.xyz with not-https (low), 'mentions HBL' (high), .xyz (medium) and bait words (low) = Dangerous; https://hbl.com@evil.example opens evil.example; paypa1.com and rnicrosoft.com are look-alikes of paypal.com and microsoft.com; '\u0430pple.com' with a Cyrillic \u0430 becomes xn--pple-43d.com and is flagged twice; www.meezanbank.com.pk is not meezanbank.com when that is the expected site; a Google redirect to evil.tk is reported; bit.ly is Suspicious. Limits: offline heuristics only (the link is never opened, no blocklist lookup), so a clean result is not proof of safety (said in the note); about 40 brands and a short two-part-suffix list, so a look-alike of a brand not on the list is only caught by generic signs.",
+   "problems": []
+  },
+  {
+   "key": "web/email-header-analyzer",
+   "name": "Email Header Analyzer",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 22,
+    "errors": 7,
+    "validate": 8,
+    "inputs": 3,
+    "outputs": 9,
+    "readme": 882
+   },
+   "note": "Checked by hand on the sample: the bottom Received line is the first hop at 05:01:50 +0000; the next at 10:01:55 +0500 = 05:01:55 UTC (5 s later), the last at 10:02:07 +0500 (12 s later); Date 10:01:48 +0500 gives 19 s in all; in Pakistan time the first hop is 10:01:50 PKT. Date parsing: '15 Dec 27 10:00 EST' = 15:00 UTC; 23:30 -0330 on 3 Mar 2025 = 03:00 UTC on 4 Mar. A fake bank mail (gmail sender named 'HBL Support service@hbl.com', Reply-To on a .top site, spf=softfail, dkim=none, dmarc=fail, expected hbl.com) gives all 7 warnings, and a hop stamped earlier than the one before shows 'clocks disagree'. Limits: reads the results the receiving server wrote (it does not verify DKIM signatures or look up SPF/DMARC records, which needs the network); alignment uses a short list of two-part endings like .com.pk instead of the full public suffix list.",
+   "problems": []
+  },
+  {
+   "key": "web/privacy-policy-generator",
+   "name": "Privacy Policy Generator",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 23,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 15,
+    "outputs": 3,
+    "readme": 893
+   },
+   "note": "Checked by reading the generated text for the default (contact form, orders, analytics): 10 standing sections plus Cookies = 11, numbered 1 to 11; JazzCash and Easypaisa are named as the payment services and Google Analytics in collect, cookies and sharing; 24-month keeping period with the accounting exception for orders. With nothing ticked there are 10 sections and no cookie, courier, newsletter or analytics text; newsletter, accounts and children's wording appear only when ticked. Limits: a plain-English template, not legal advice and not tailored to GDPR or any one country's law (the note and the 'Also do' line say so); it cannot check that the site really does what the policy says.",
    "problems": []
   },
   {
@@ -12547,6 +14467,38 @@
    "problems": []
   },
   {
+   "key": "windows/sqlite-browser-lite",
+   "name": "SQLite Browser (lite)",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 6,
+    "validate": 22,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 1089
+   },
+   "note": "Checked on a hand-made shop database: 3 tables, 1 view and 1 index are listed with 5, 4 and 2 rows; customers at 2 rows per page has 3 pages and page 3 holds only row 5 (Hina); searching '_' finds only Bilal_1 and 'LAHORE' finds the two Lahore rows; orders sorted by amount descending are 2500, 1500, 999, 200.5; the JOIN query gives Ali 1500 + 2500 = 4000; a WITHOUT ROWID table is paged by its primary key (A1, B2). DELETE, PRAGMA journal_mode=WAL, PRAGMA query_only=0, ATTACH, a CTE ending in DELETE and two statements are all refused and the file's bytes are unchanged. Limits: read-only by design (no editing), one statement at a time, 1,000 rows per page, cells cut at 300 characters, blobs shown as their size; search is case-blind for English letters only (SQLite LIKE).",
+   "problems": []
+  },
+  {
    "key": "windows/csv-editor",
    "name": "CSV Editor",
    "platform": "windows",
@@ -12643,6 +14595,38 @@
    "problems": []
   },
   {
+   "key": "windows/git-repo-stats",
+   "name": "Git Repo Stats",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 5,
+    "validate": 17,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 951
+   },
+   "note": "Checked on a hand-built repository (two commits in a pack file, the second stored as an OFS delta of the first; three loose commits, a merge, packed-refs and an annotated tag): main has 5 commits, Ali 3 (60.0%), Sara 2 (40.0%) with her e-mail in two cases merged, 1 merge; by month Jan 2, Feb 2, Mar 1, because a commit at 1 Feb 02:00 +0500 (31 Jan in UTC) counts in the author's February as git log shows it; tag v1.0 gives C, B, A; the 15 Jan-1 Feb range over all branches gives 2. A .mailmap merges two spellings. Every commit read is checked against its SHA-1 name, so a damaged or wrongly decoded object is reported (tested by corrupting one). Also ran read-only on a real repository's packs with every commit hash verifying. Limits: SHA-256 repositories are refused; abbreviated hashes are not accepted (use a branch, tag or the full hash); no per-file or line-count statistics (only commits); very large histories are slower than git itself.",
+   "problems": []
+  },
+  {
    "key": "windows/code-line-counter",
    "name": "Code Line Counter",
    "platform": "windows",
@@ -12672,6 +14656,38 @@
     "readme": 901
    },
    "note": "Checked by hand: a 10-line Python file (shebang, two-line docstring, blank, 'import os  # comment', blank, def, a two-line string assigned to s, return) = 3 comment, 2 blank, 5 code (the assigned triple-quoted string is code, not a docstring); a JS file with '/* block ... */ let x = 1;', a '/*' inside a string, and code before a trailing '/*' = 4 comment, 1 blank, 3 code; Batch REM/::, Lua --[[ ]] and HTML <!-- --> handled; project total 8 code lines, Python 62.5% (5/8), 7 comment lines = 88 per 100 code lines. node_modules, .min.js and files over 5 MB are skipped and reported. Honest limits: a fast line classifier like cloc, not a parser: multi-line JS template strings, regex literals containing /* and Ruby =begin blocks can be mis-counted; 40 languages by file extension only.",
+   "problems": []
+  },
+  {
+   "key": "windows/snippet-library",
+   "name": "Snippet Library",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 8,
+    "validate": 52,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1086
+   },
+   "note": "Checked: a 5-line Python snippet with tabs and a blank line comes back byte for byte; its language is guessed as Python and said to be a guess; a snippet starting '-- comment' / '=SUM(A1:A3)' is stored with a leading ' (Excel-safe) and shown exactly as typed; search 'csv' finds 1, language 'sql' finds 2, '#report sum' finds the SQL report; lines 5 + 3 + 2 = 10; replacing keeps the old tags when the Tags box is empty and shows 'version 2'; a .ps1 file with a BOM and CRLF is added as PowerShell with clean line ends; an .exe is refused as not text. Limits: 32,000 characters per snippet (an Excel cell holds 32,767, so the library stays safe to open in Excel); spaces at line ends are trimmed; no syntax colouring (the window shows plain text); the language guess is a few simple patterns.",
    "problems": []
   },
   {
@@ -12771,6 +14787,70 @@
    "problems": []
   },
   {
+   "key": "windows/cron-helper",
+   "name": "Cron Helper",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 9,
+    "validate": 26,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1116
+   },
+   "note": "Checked by hand against the cron(5) rules: */15 9-17 * * 1-5 from Thu 17-Dec-2026 09:05 gives 09:15, 09:30, 09:45, 10:00, and from Fri 17:50 the next run is Mon 21-Dec 09:00; 0 9 1 * MON runs on Mondays 21 and 28 Dec and on Fri 1 Jan 2027 (either day field matches, as Vixie cron does); 0 0 29 2 * next runs 29-Feb-2028 and 29-Feb-2032; 0 0 30 2 * is reported as never running; @weekly and weekday 7 both mean Sunday. Build makes 30 21 * * 1,3-5 from Weekly / 9:30 pm / mon, wed-fri and warns that */7 leaves only 4 minutes between :56 and :00. Limits: standard 5-field cron only (Quartz seconds, L, W and # are refused with a reason, not misread); no time zones or daylight saving, the note says cron uses the machine clock and GitHub Actions uses UTC.",
+   "problems": []
+  },
+  {
+   "key": "windows/requirements-checker",
+   "name": "Requirements Checker",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 30,
+    "errors": 4,
+    "validate": 13,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 941
+   },
+   "note": "Checked by hand with PEP 440: 1.0.dev1 < 1.0a1 < 1.0a2.dev3 < 1.0b1 < 1.0rc1 < 1.0 < 1.0.post1.dev0 < 1.0.post1 < 1.0.1 < 1.10 < 1!0.5; ~=1.4.2 takes 1.4.2 and 1.4.9 but not 1.5; ==1.4.* takes 1.4.7 but not 1.40; <3.0 refuses 3.0rc1; >1.0 refuses 1.0.post1; ==2.0 matches 2.0+cpu. A sample project (requirements.txt with -r dev.txt, a git URL line and a marker) against a fake venv and fake PyPI answers: Django 4.2.7 -> 4.2.16 allowed by <5.0 (newest 5.1.3), requests ==2.31.0 held (newest 2.32.3, the yanked 2.32.0 skipped), numpy ~=1.26 held at 1.26.4, flask not installed, black up to date; upgrade command lists Django pytest pywin32. Offline, it still compares installed versions and says PyPI could not be reached. Limits: the newest versions need internet (the PyPI check is a tick box; tests use a fake PyPI, the live service was not called here); environment markers are shown, not evaluated; Poetry's own format is refused with a hint to export; it reads the venv's dist-info folders rather than running pip.",
+   "problems": []
+  },
+  {
    "key": "windows/node-modules-cleaner",
    "name": "Node Modules Cleaner",
    "platform": "windows",
@@ -12800,6 +14880,102 @@
     "readme": 878
    },
    "note": "Checked by hand with a fixed clock: old-shop's own newest file is 90 days old (npm's 1-day-old files inside node_modules do not count), its node_modules holds 3000 + 1000 B = 3.9 KB including a nested node_modules (part of the same folder, not listed twice); new-app (2 days) is left out by the 30-day limit; a node_modules with no package.json beside it (like AppData\\\\Roaming\\\\npm) is listed as Kept and never deleted; 0.002 MB (2097 B) keeps only old-shop. Deleting removed old-shop/node_modules, kept src/, and a linked package (npm link) was unlinked without touching its target. Honest limits: deletion is permanent (npm install brings it back); 'last changed' looks at up to 20,000 of the project's own files.",
+   "problems": []
+  },
+  {
+   "key": "windows/project-template-generator",
+   "name": "Project Template Generator",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 4,
+    "validate": 16,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 937
+   },
+   "note": "Checked by hand: 'Dukaan POS' becomes folder dukaan-pos, Python package dukaan_pos and CMake project DukaanPos. Every layout was generated and its own first test run: the Python package (src layout, PEP 621 pyproject.toml read back with tomllib, quotes in the description kept) passes 2 pytest tests and python -m dukaan_pos Ali prints Hello, Ali!; the CLI tool passes 2 tests and refuses --times 0 through argparse; the data project passes 1 test; the Node.js app passes node --test (1 test); the C++ program builds with CMake and its ctest passes. Preview writes nothing; a non-empty target folder, Windows reserved names (CON) and names that would hide a standard module (json) are refused. Limits: seven fixed layouts with English starter text; only the MIT license text is written (others: none); the Flask app's test needs Flask installed, which was not available here, so it was only syntax-checked.",
+   "problems": []
+  },
+  {
+   "key": "windows/readme-generator",
+   "name": "README Generator",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 6,
+    "validate": 14,
+    "inputs": 11,
+    "outputs": 3,
+    "readme": 1144
+   },
+   "note": "Checked by hand: the Dukaan POS form gives a README with a contents list (6 sections), the three features with their -, * and '3.' bullets normalised, a git clone block for https://github.com/ayesha/dukaan-pos.git with cd dukaan-pos, Python usage code in a plain fence (not mislabelled bash), '[MIT License](LICENSE) \u00a9 2026 Ayesha Malik' and the issues link. A folder with requirements.txt, app.py and an Apache LICENSE gives pip install -r requirements.txt, python app.py and Apache License 2.0. Saving refuses to replace an existing README.md (any case of the name); Replace keeps the old one as README.md.bak. Code containing ``` gets a four-backtick fence. Limits: English section headings only; it does not write the LICENSE text itself (the note says to add one); guesses cover common build files (Python, Node, Rust, Go, Java, .NET, PHP, Ruby).",
+   "problems": []
+  },
+  {
+   "key": "windows/license-header-adder",
+   "name": "License Header Adder",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 5,
+    "validate": 16,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1106
+   },
+   "note": "Checked byte for byte on a sample project: tool.py keeps its #! and coding lines first and then gets '# Copyright (c) 2026 Ayesha Malik' / '# SPDX-License-Identifier: MIT' and a blank line; app.js with CRLF keeps CRLF and gets // comments; style.css keeps its UTF-8 BOM in front of a /* */ block; index.html gets <!-- --> after <!DOCTYPE html>; util.php gets // after <?php; an empty .py gets just the header. old.py (already 'Copyright 2019') and a cp1252 file are skipped with reasons; node_modules is not entered. Preview changes no bytes; a second Add changes nothing; Remove restores every file byte for byte. Limits: only exact-match removal (change the year and Remove no longer matches); files that are not UTF-8 are skipped rather than converted; JSON and other formats without comments are refused; it changes files in place (with a confirm box and a preview), so committing first is advised in the note.",
    "problems": []
   },
   {
@@ -12867,6 +15043,230 @@
    "problems": []
   },
   {
+   "key": "windows/to-do-desktop",
+   "name": "To-Do Desktop",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 10,
+    "validate": 50,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 1150
+   },
+   "note": "Checked by hand at Wed 16-Dec-2026 10:00: bill due 14 Dec is 'Overdue by 2 days'; Call Ali due today 09:00 is overdue (time passed); Buy milk 18:00 is 'Due today'; car service due 19 Dec with remind 3 is a reminder, CNIC due 31 Dec with remind 7 (15 days away) is not: 4 tasks need attention. Monthly rent on 31 Jan 2027 done -> 28 Feb -> 31 Mar (no drift to the 28th); a daily task left since 13 Dec and done on 16 Dec moves to 17 Dec; weekly due Fri 18 Dec done early on Wed -> 25 Dec. Limits: reminders show when the list is opened (Go); the framework has no background timer, so the app cannot pop up by itself, and says so in its note. Changes are append-only rows (Added/Done/Moved/Removed), so editing a task's text means removing and re-adding it.",
+   "problems": []
+  },
+  {
+   "key": "windows/time-tracker-desktop",
+   "name": "Time Tracker (desktop)",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 10,
+    "validate": 61,
+    "inputs": 12,
+    "outputs": 3,
+    "readme": 1188
+   },
+   "note": "Checked by hand for the week Mon 14 to Sun 20 Dec 2026 at 16 Dec 17:00: Website 09:00-11:30 (2:30) + 1:45 logged = 4:15; Bug fix 23:15-00:45 = 1:30 split 0:45/0:45 across midnight; Accounts running since 14:00 = 3:00; total 8:45 = 8.75 h, at Rs 1,500/h = Rs 13,125; Website share 255/525 = 48.6% and Rs 6,375; the 2 h logged on Sun 13 Dec are outside the week. Starting Client B at 10:20 stops Client A started 09:05 at 1:15. Limits: one timer at a time (starting another stops the first); a timer over 24 hours must be stopped at a typed date and time; times are kept to the minute.",
+   "problems": []
+  },
+  {
+   "key": "windows/calculator-with-history",
+   "name": "Calculator with History",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 33,
+    "errors": 10,
+    "validate": 36,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 1116
+   },
+   "note": "Checked by hand: 2 + 3 x 4 = 14, (2 + 3) x 4 = 20, 0.1 + 0.2 = 0.3 exactly, -2^2 = -4, 2^3^2 = 512; desk-calculator percent: 200 + 10% = 220, 1,500 - 20% = 1,200, 50 x 10% = 5, 50 / 10% = 500. Tape Rent 25,000 / Bills 8,400 / Food 30,000 / - 10% / total / / 3 gives 27,000, 60,400 and 20,133.33 (Twenty Thousand One Hundred Thirty Three point Three Three); 1,30,000 in words is One Lakh Thirty Thousand, 2,50,00,000 is Two Crore Fifty Lakh. Saved tape file read back block by block. Limits: a line starting with - continues the tape (subtract), so a fresh negative number on a later line must be written (-5), as the help says; answers beyond 10^30 are refused; no trig functions (a desk calculator, not scientific).",
+   "problems": []
+  },
+  {
+   "key": "windows/unit-converter-desktop",
+   "name": "Unit Converter (desktop)",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 35,
+    "errors": 8,
+    "validate": 10,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 808
+   },
+   "note": "Checked by hand: 1 acre = 43,560 sq ft = 160 marla of 272.25 sq ft = 8 kanal; 5 kanal = 27,225 sq ft = 0.625 acre; with the 225 sq ft society marla 1 kanal = 4,500 sq ft = 418.06368 m2; 1 tola = 11.6638038 g, 1 maund = 3,200 tola = 37.32417216 kg, 1 tola = 12 masha = 96 ratti; 98.6 F = 37 C, -40 C = -40 F; 10 km/l = 10 L/100 km = 23.5215 mpg (US); 1 GiB = 1.073741824 GB; 100 km/h = 62.1371 mph; 32 psi = 2.206 bar. Exact decimals, rounded to chosen significant digits; a table shows the value in every unit of its kind. Limits: marla size differs by place, so it is a choice (272.25, 250 or 225 sq ft), not a single truth; no currency (rates change and need the internet).",
+   "problems": []
+  },
+  {
+   "key": "windows/habit-tracker-desktop",
+   "name": "Habit Tracker (desktop)",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 28,
+    "errors": 9,
+    "validate": 46,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 999
+   },
+   "note": "Checked by hand on Wed 16-Dec-2026: Walk done 1-5, 10, 13-16 Dec has a current streak of 4 and best of 5, 10 of the 16 days since it started (62%); Read Quran done 14 and 15 Dec keeps a 2-day streak marked 'do it today'; No sugar last done 12 Dec is at 0. Filling in 6-9 Dec joins the runs into a best of 10; undoing 16 Dec drops Walk to 3. The 7-day grid Thu 10 to Wed 16 shows the right ticks. Limits: daily habits only (no 3-times-a-week targets); marks are append-only (Undo rows), stopped habits keep their history and restart when marked again.",
+   "problems": []
+  },
+  {
+   "key": "windows/journal-desktop",
+   "name": "Journal (desktop)",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 8,
+    "validate": 44,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1072
+   },
+   "note": "Checked by hand with three entries: 'rain' finds 'raining' and 'Rain' (2 of 3); rain -office \"long drive\" finds only the Murree entry; #family finds 2 (top tags #family (2), #eid (1), #travel (1)); word count 12 + 9 + 6 = 27; On this day for 16 Dec 2026 shows the 16 Dec 2025 entry (a Tuesday). An entry starting '- Eid shopping' is stored as '- Eid... with a leading apostrophe so Excel does not read it as a formula, and comes back exactly as typed with its line breaks. Limits, said honestly in the app: 'private' means kept only on this computer as a plain CSV, not password-locked (Password-protected Notes does that); entries are not edited in the app (edit the CSV in Excel).",
+   "problems": []
+  },
+  {
+   "key": "windows/password-protected-notes",
+   "name": "Password-protected Notes",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 29,
+    "errors": 13,
+    "validate": 39,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1119
+   },
+   "note": "Checked: after saving two notes the file on disk holds no readable note text (JSON header + AES-256-GCM sealed data, 12-byte nonce, scrypt N=2^17 r=8 p=1); read back gives the exact text with its line break and emoji; list is newest-change first with word counts counted by hand (Locker no. 214 / Key with Ammi = 6 words); search 'PTCL home' finds 1 of 2; a wrong password, a changed header field (log_n) and a non-notes file are each refused with a plain message. Delete needs the tick plus a yes/no question; replacing needs a tick. Saves go through a .part file that is reopened before os.replace, and the previous file is kept as .bak. Limits: one .bak generation; after a password change the .bak still opens with the old password (the app says so); notes are plain text (no formatting or attachments).",
+   "problems": []
+  },
+  {
    "key": "windows/contacts-book",
    "name": "Contacts Book",
    "platform": "windows",
@@ -12928,6 +15328,38 @@
     "readme": 1315
    },
    "note": "Checked by hand: December to the 16th = 13,500 + 5,500 + 9,000 + 1,250.50 = Rs 29,250.50; November to the same day = 12,000 + 5,000 + 8,500 = 25,500, so up 3,750.50 / 25,500 = 14.7% (a fair compare, not against the whole of November). Average a day 29,250.50 / 16 = 1,828.16. Budget 60,000 leaves 30,749.50 for 16 days (16-31 Dec) = Rs 1,921.84 a day. Groceries share 13,500 / 29,250.50 = 46.2%. Year 2026: 73,750.50 over Oct-Dec (3 months) = 24,583.50 a month. Limits: one currency (rupees); the yearly average counts the running month as a whole month (said in the note); no recurring expenses.",
+   "problems": []
+  },
+  {
+   "key": "windows/bill-reminder-desktop",
+   "name": "Bill Reminder (desktop)",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 35,
+    "errors": 11,
+    "validate": 52,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 1162
+   },
+   "note": "Checked by hand on 16-Dec-2026: LESCO first due 10 Oct, paid twice -> next 10 Dec, overdue 6 days; water from 1 Sep never paid -> 4 due dates unpaid, 29 + 31 + 30 + 16 = 106 days late; quarterly school fee from 5 Oct -> 72 days late with 5 Jan not yet due; committee on the 31st falls on 30 Nov; overdue at usual amounts 1,200 x 4 + 15,000 + 10,000 + 8,400 = Rs 38,200; within 5 days PTCL (today) + gas (20 Dec) = Rs 6,500; per month 8,400 + 2,500 + 4,000 + 36,000/12 + 15,000/3 + 10,000 + 1,200 + 1,000 = Rs 35,100. Paying water once clears 1 Sep and leaves 3 unpaid (76 days late). Limits: alerts show when the list is opened (no background pop-up, as the framework has no timer); the usual amount is an estimate for bills that vary (electricity), while each Paid row records the real amount.",
    "problems": []
   },
   {
@@ -13152,6 +15584,38 @@
     "readme": 1364
    },
    "note": "Checked by hand: Imran moved in 31 Aug at Rs 25,000 (rent due 31 Aug, 30 Sep, 31 Oct, 30 Nov; 31 Dec not yet), rent raised to Rs 27,500 from 1 Nov, paid Rs 75,000 -> 25,000x3 + 27,500 - 75,000 = Rs 27,500 due for Nov. Shazia moved in 10 Dec at Rs 15,000 plus a Rs 2,000 bill = Rs 17,000. Total due Rs 44,500. Moving Imran out on 15 Dec with a Rs 50,000 deposit: return Rs 22,500. Receipt in words: Thirty Thousand Rupees only. Limits: rent is paid in advance and a started month is owed in full (no part months); a returning tenant needs a new name for a new tenancy.",
+   "problems": []
+  },
+  {
+   "key": "windows/bookmark-manager-desktop",
+   "name": "Bookmark Manager (desktop)",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 33,
+    "errors": 11,
+    "validate": 64,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1332
+   },
+   "note": "Checked with a Chrome-style export: 5 links, the javascript: bookmarklet skipped, https://DAWN.com recognised as the same page as http://dawn.com/, so 3 imported with folders 'Bookmarks bar' and 'Bookmarks bar/Recipes', TAGS food,eid and ADD_DATE 1735689600 = 01-Jan-2025; re-importing adds 0. Adding www.pakwheels.com/used-cars then http://PakWheels.com/used-cars/#top is refused as a duplicate; folder search 'bookmarks bar' includes its subfolder; the export opens in a browser format (Netscape HTML) and re-imports the same 3 links, folders and dates; an existing export file is never replaced ('out (2).html'). Limits: offline only, so it cannot check whether links still work or fetch page titles (a title is made from the address when none is typed); the book is append-only, a change adds an Updated row.",
    "problems": []
   },
   {
@@ -14019,6 +16483,70 @@
    "problems": []
   },
   {
+   "key": "windows/flashcards-desktop",
+   "name": "Flashcards (desktop)",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 23,
+    "errors": 7,
+    "validate": 30,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 934
+   },
+   "note": "Checked the SM-2 schedule by hand: Good, Good, Good on 1, 2 and 8 Dec gives 1, 6 and 6 x 2.5 = 15 days (due 23 Dec); Again then drops ease to 2.3 and brings the card back today; Good, Good, Good again gives 1, 6 and 6 x 2.3 = 13.8 -> 14 days (due 13 Jan 2027); Easy on a new card is 4 days with ease 2.65, then Hard is max(5, 4.8 -> 5) days. A study session on a 4-card deck with a history file shows the due card Kitab first, then one new card under a limit of 1 per day, records 'Good' as a new row in 'urdu words progress.csv' (6 days, 08-Dec-2026), and the overview counts 2 new, 2 learning, 100% of 4 remembered, ignoring 1 answer for a card no longer in the deck. Anki/Quizlet tab-separated exports without a header load; duplicate fronts and bad progress rows are refused with row numbers. Limits: one window form, so studying is Show card -> Show answer -> grade (a grade is refused until the answer of that very card was shown, so a double click cannot grade an unseen card); cards are matched by their front text, so editing a front starts its history again; no pictures or sound.",
+   "problems": []
+  },
+  {
+   "key": "windows/quiz-maker-desktop",
+   "name": "Quiz Maker (desktop)",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 34,
+    "errors": 11,
+    "validate": 42,
+    "inputs": 13,
+    "outputs": 3,
+    "readme": 1284
+   },
+   "note": "Multiple-choice quizzes in a CSV (2-6 options, marks, explanations), printable paper and answer key, fixed shuffles by paper code for versions, marking typed answers (ACB- or 1A 2C) with optional negative marking and board grade bands, results appended to a CSV.",
+   "problems": []
+  },
+  {
    "key": "windows/exam-timetable-maker",
    "name": "Exam Timetable Maker",
    "platform": "windows",
@@ -14176,6 +16704,38 @@
     "readme": 1118
    },
    "note": "Checked by hand: 7 x 8 = 56; 12 x 4 = 48 gives the exact division 48 / 4 = 12; 3 and 10 in subtraction become 10 - 3 = 7, or 3 - 10 = -7 when negative answers are allowed. For every operation, 200 problems were re-checked independently from the printed problem text (sums, differences never below zero, products and exact quotients within the chosen ranges), and 200 addition problems over 10-99 + 2-12 have no repeats. Same sheet number gives the same sheet, a new number a new one. Rendered pages checked: across layout (45 problems on one page) and column layout with long-division brackets; the answer key is a separate last page. Limits: whole numbers only (no decimals or fractions), division without remainders, A4 only; the built-in PDF font means titles in English letters.",
+   "problems": []
+  },
+  {
+   "key": "windows/vocabulary-trainer",
+   "name": "Vocabulary Trainer",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 6,
+    "validate": 33,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 984
+   },
+   "note": "Checked by hand: 'Hotel' is right for 'dhaba; hotel'; 'to go' for 'go'; '\u06a9\u062a\u0627\u0628' typed without the zer is right for '\u06a9\u0650\u062a\u0627\u0628'; 'beautifull' (one letter) and 'khubsurat' for 'khoobsurat' (two letters in a 10-letter word) are 'almost'; 'bk' and '?' are wrong. Leitner boxes from a practice file with right answers on 1, 3, 7, 15 and 31 Dec 2026: boxes 2, 3, 4, 5 and then mastered, next practice 31 Dec + 32 days = 01-Feb-2027; a wrong answer sends it to box 1 the same day. A session in the meaning -> word direction checks 'Beautiful' as right (box 2, again on 03-Dec-2026), shows the next question at once, and writes exactly one practice row per answer. Limits: typed answers only (no audio or multiple choice); 'almost' counts as remembered but does not move the word up a box; a check is refused unless the question was shown first; words are matched by their spelling in the list, so renaming a word starts it again.",
    "problems": []
   },
   {
@@ -14694,7 +17254,7 @@
    "key": "android/heart-rate-zones",
    "name": "Heart Rate Zones",
    "platform": "android",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -14708,18 +17268,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 11,
-    "errors": 3,
+    "tests": 6,
+    "asserts": 23,
+    "errors": 5,
     "validate": 4,
-    "inputs": 3,
-    "outputs": 5,
+    "inputs": 4,
+    "outputs": 8,
     "readme": 595
    },
-   "note": "Checked Tanaka 208-0.7*40 = 180, Karvonen rest 60/max 200 zone 2 = 144-158. Added the % effort column to the table.",
+   "note": "Checked by hand: Tanaka 208 - 0.7 \u00d7 35 = 183.5 -> 184; zone 1 50-60% = 92 to 110; Karvonen with rest 60: 60 + 124 \u00d7 0.6 = 134, \u00d7 0.7 = 147; CDC moderate 64-76% of 184 = 118-140, vigorous 77-93% = 142-171; 220 - 35 = 185. Sources: Tanaka et al. 2001, Karvonen heart-rate reserve, US CDC target heart rate guide. Formulas are population averages for adults (the note says so).",
    "problems": []
   },
   {
@@ -15174,7 +17734,7 @@
    "key": "android/expense-tracker",
    "name": "Expense Tracker",
    "platform": "android",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -15188,18 +17748,18 @@
     "useful": 9,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 17,
-    "errors": 4,
+    "tests": 6,
+    "asserts": 26,
+    "errors": 7,
     "validate": 8,
     "inputs": 3,
     "outputs": 9,
     "readme": 604
    },
-   "note": "Checked total 9,950 over 5 days = 1,990/day, bills 45%. Added optional From/To date filter and 30-day projection; amounts capped so huge input can't break totals.",
+   "note": "Checked by hand: 850 + 300 + 1,200 + 4,500 + 600 + 2,500 = 9,950 over 1-5 Dec = 5 days, 1,990 a day, 59,700 for 30 days; Bills 4,500 / 9,950 = 45%; Food 2,650 = 27%. From 3 Dec with no end: 7,600 over 3 days = 2,533 a day. Limits: one currency, whole-rupee display, no budget per category.",
    "problems": []
   },
   {
@@ -15622,7 +18182,7 @@
    "key": "android/gold-rate-calculator",
    "name": "Gold Rate Calculator",
    "platform": "android",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -15636,18 +18196,18 @@
     "useful": 9,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 14,
-    "errors": 3,
+    "tests": 6,
+    "asserts": 23,
+    "errors": 6,
     "validate": 9,
     "inputs": 8,
-    "outputs": 6,
+    "outputs": 7,
     "readme": 615
    },
-   "note": "Checked 1 tola 22K at 350,000/tola 24K = 350,000 x 22/24 = 320,833.33; 1 tola = 11.6638 g = 12 masha = 96 ratti. Added sell-back value after the shop's deduction and the 24K rate per 10 g; weights capped.",
+   "note": "Checked by hand: 1 tola = 11.6638038 g = 12 masha = 96 ratti; 1 tola 22K at 350,000 a tola (24K) = 350,000 \u00d7 22/24 = 320,833.33; with a 5% buy-back cut 304,791.67; +10% making 352,916.67; 24K per 10 g = 350,000 / 11.6638 \u00d7 10 = 300,073.63. 2 tola 6 masha + 5 g at 21K = 34.160 g, 87.5% pure = 29.890 g = 2.5626 tola \u00d7 350,000 = 896,907.22. The default rate is labelled an example; making charges are a percent only (some shops charge per tola).",
    "problems": []
   },
   {
@@ -17778,20 +20338,20 @@
    },
    "review": {
     "useful": 9,
-    "complete": 9,
+    "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
     "tests": 5,
-    "asserts": 12,
-    "errors": 4,
+    "asserts": 20,
+    "errors": 8,
     "validate": 7,
     "inputs": 3,
-    "outputs": 19,
+    "outputs": 20,
     "readme": 613
    },
-   "note": "Checked (3x4.0 + 4x3.33 + 2x3.67)/9 = 32.66/9 = 3.63 on the common 4-point scale. Only showed two numbers; added a per-course table, grade points and an optional new CGPA from previous CGPA and credits ((3.2x60+32.66)/69 = 3.26).",
+   "note": "Checked by hand: (3 \u00d7 4.0 + 4 \u00d7 3.33 + 2 \u00d7 3.67) / 9 = 32.66 / 9 = 3.63; with a previous CGPA of 3.2 over 60 credits, (192 + 32.66) / 69 = 3.26 over 69 credits; (3.67 \u00d7 3 + 2.0 \u00d7 1) / 4 = 3.2525. Scale is the HEC-style 4.0 table, and the note says to check the university's own table; repeated courses that replace a grade are not handled (said in the note).",
    "problems": []
   },
   {
@@ -17990,7 +20550,7 @@
    "key": "android/exam-countdown",
    "name": "Exam Countdown",
    "platform": "android",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -18004,18 +20564,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
     "tests": 5,
-    "asserts": 15,
-    "errors": 3,
-    "validate": 6,
+    "asserts": 29,
+    "errors": 6,
+    "validate": 8,
     "inputs": 3,
-    "outputs": 6,
+    "outputs": 7,
     "readme": 588
    },
-   "note": "Checked by hand with today 2027-02-20: Physics on 2 Mar is 10 days away, 30 h needs 3.0 h a day; all 95 h before Maths on 9 Mar (17 days) need 5.6 h a day; at 6 h a day it fits (30<=60, 55<=78, 95<=102), at 2 h it fails at Physics and at 5.5 h at Maths.",
+   "note": "Checked by hand: today 20 Feb 2027 (Feb has 28 days), Physics on 2 Mar is 10 days away, 30 h / 10 = 3.0 a day; Maths on 9 Mar is 17 days, 40 / 17 = 2.4; all 95 h over 17 days = 5.6 a day; at 6 h a day 30<=60, 55<=78, 95<=102 fits; at 5.5 h a day 95 > 93.5 so 1.5 h short before Maths. Today counts as a study day, the exam day does not. Limits: the per-subject hours-a-day column ignores the other subjects; the plan-fits line does account for them (earliest exam first).",
    "problems": []
   },
   {
@@ -18487,15 +21047,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 23,
-    "errors": 5,
+    "tests": 6,
+    "asserts": 38,
+    "errors": 7,
     "validate": 6,
     "inputs": 3,
-    "outputs": 5,
+    "outputs": 8,
     "readme": 645
    },
-   "note": "Checked by hand: 1 1/2 + 3/4 = 6/4 + 3/4 = 9/4 = 2 1/4 = 2.25 = 225%; 1/6 + 1/4 = 2/12 + 3/12 = 5/12; 2/3 \u00f7 3/4 = 2/3 \u00d7 4/3 = 8/9; -7/3 = -2 1/3. Exact BigInteger arithmetic.",
+   "note": "Checked by hand: 1 1/2 + 3/4 = 6/4 + 3/4 = 9/4 = 2 1/4 = 2.25 = 225%; 1/6 + 1/4 with LCD 12 = 2/12 + 3/12 = 5/12; 2/3 \u00f7 3/4 = 2/3 \u00d7 4/3 = 8/9; 1/3 shows as \u2248 0.333333333333; 10^20 \u00d7 10^20 = 1 \u00d7 10^40. Limits: inputs up to 40 characters, decimals shown to 12 significant figures with \u2248 when rounded.",
    "problems": []
   },
   {
@@ -18662,7 +21222,7 @@
    "key": "android/grocery-budget",
    "name": "Grocery Budget",
    "platform": "android",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -18676,18 +21236,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 17,
-    "errors": 4,
-    "validate": 5,
+    "tests": 6,
+    "asserts": 27,
+    "errors": 8,
+    "validate": 7,
     "inputs": 4,
     "outputs": 8,
     "readme": 593
    },
-   "note": "Checked by hand for December 2026, day 16: spent 37,300 of 60,000 (62%), 22,700 left over 16 days = 1,418.75 a day, pace 37,300/16 x 31 = 72,268.75, even spend by day 16 = 30,967.7; with a 30,000 budget it is over by 7,300.",
+   "note": "Checked by hand: 24,500 + 1,800 + 2,600 + 1,500 + 4,800 + 2,100 = 37,300 of 60,000 (62%); 22,700 left over 16-31 Dec = 16 days = 1,419 a day; pace 37,300 / 16 \u00d7 31 = 72,269. Entered with grouping, 'Ration, 24,500' + 'Milk, eggs, 2,600' = 27,100 (45%), 2,056 a day.",
    "problems": []
   },
   {
@@ -19142,7 +21702,7 @@
    "key": "android/gas-cylinder-tracker",
    "name": "Gas Cylinder Tracker",
    "platform": "android",
-   "score": 93,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -19154,20 +21714,20 @@
    },
    "review": {
     "useful": 8,
-    "complete": 8,
+    "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 14,
-    "errors": 4,
-    "validate": 5,
+    "tests": 5,
+    "asserts": 27,
+    "errors": 6,
+    "validate": 9,
     "inputs": 4,
-    "outputs": 11,
+    "outputs": 12,
     "readme": 620
    },
-   "note": "Checked by hand: gaps 35, 33, 36 days average 34.67, so the next refill is 35 days after 2 Dec 2026 = Wed 6 Jan 2027, 21 days after 16 Dec; 11.8 kg / 34.67 = 0.34 kg a day; 3,200 x 30 / 34.67 = 2,769.23 a month and 33,692 a year.",
+   "note": "Checked by hand: 20 Aug -> 24 Sep = 35 days, -> 27 Oct = 33, -> 2 Dec = 36; 104 / 3 = 34.67 days, next refill 2 Dec + 35 = Wed 6 Jan 2027 (21 days from 16 Dec); 11.8 / 34.67 = 0.34 kg a day; 3 used cylinders \u00d7 3,200 = 9,600 / 104 days \u00d7 30 = 2,769 a month. With prices 3,000, 3,300, 3,600: 9,900 / 104 \u00d7 30 = 2,856. LPG prices change monthly, so the price is an example input.",
    "problems": []
   },
   {
@@ -19526,7 +22086,7 @@
    "key": "android/fuel-stops-planner",
    "name": "Fuel Stops Planner",
    "platform": "android",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -19540,18 +22100,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 16,
-    "errors": 3,
-    "validate": 10,
+    "tests": 6,
+    "asserts": 25,
+    "errors": 5,
+    "validate": 6,
     "inputs": 6,
     "outputs": 9,
     "readme": 604
    },
-   "note": "Checked by hand: 40 L tank with 15% reserve at 13 km/L gives 442 km per fill; 1,200 km from full needs 2 stops (latest at km 442 and 884), 92.3 L costing 24,462 at 265, of which at least 58.3 L must be bought on the way.",
+   "note": "Checked by hand: 40 L \u00d7 85% \u00d7 13 km/L = 442 km per tank; 1,200 km - 442 = 758 / 442 = 1.7, so 2 stops at km 442 and 884; 1,200 / 13 = 92.3 L \u00d7 265 = 24,462; buy at least 92.3 - 34 = 58.3 L. A quarter tank with a 25% reserve: fill before leaving, 390 km per tank, 4 stops. 50,000 km gives 113 stops and lists 30. Assumes a fill to full at each stop (now said in the note); the fuel price is an example input.",
    "problems": []
   },
   {
@@ -19878,7 +22438,7 @@
    "key": "android/flight-countdown",
    "name": "Flight Countdown",
    "platform": "android",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -19892,18 +22452,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
     "tests": 6,
-    "asserts": 16,
-    "errors": 4,
+    "asserts": 22,
+    "errors": 6,
     "validate": 5,
     "inputs": 6,
     "outputs": 6,
     "readme": 589
    },
-   "note": "Checked by hand: from 16 Dec 13:00 to 20 Dec 21:40 is 4 d 8 h 40 min; 3 h early and 45 min drive means leave 17:55, reach 18:40; online check-in opens Sat 19 Dec 21:40; a 02:15 flight with 4 h early means leaving 21:30 the night before.",
+   "note": "Checked by hand: now 16 Dec 13:00, flight 20 Dec 21:40 = 4 d 8 h 40 min; 3 h early = reach by 18:40, 45 min drive = leave by 17:55 (4 d 4 h 55 min from now); check-in opens 19 Dec 21:40, counter closes 20:40. At 19:00 on the 20th you are 1 h 5 min late to leave. Limits: times are local; online check-in (24 h) and counter closing (1 h) are typical figures labelled 'usually' and the note says to check the ticket.",
    "problems": []
   },
   {
@@ -20102,7 +22662,7 @@
    "key": "android/fasting-days-tracker",
    "name": "Fasting Days Tracker",
    "platform": "android",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -20116,18 +22676,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
     "tests": 5,
-    "asserts": 16,
-    "errors": 4,
-    "validate": 6,
-    "inputs": 4,
-    "outputs": 8,
+    "asserts": 30,
+    "errors": 8,
+    "validate": 14,
+    "inputs": 5,
+    "outputs": 9,
     "readme": 628
    },
-   "note": "Checked by hand: 3 + 7 + 5 = 15 missed, 4 made up leaves 11; fasting Mondays and Thursdays from Mon 14 Dec 2026 the 11th fast is Mon 18 Jan 2027; every day it is Thu 24 Dec; with 2 left on weekends it ends Sun 20 Dec.",
+   "note": "Checked by hand: 3 + 7 + 5 = 15 missed, 4 made up = 11 left; Mondays and Thursdays from Monday 14 Dec 2026 give 14, 17, 21, 24, 28, 31 Dec, 4, 7, 11, 14, 18 Jan, so the 11th is Monday 18 Jan 2027. Skipping 21-31 Dec drops 4 of those days and the 11th becomes Monday 1 Feb 2027. Honest limit: the app does not know the Islamic calendar, so it cannot keep the plan off Eid days or Ramadan by itself; the user adds those dates (or ranges) to the skip list, and the note says so. No rulings (fidya etc.) are given.",
    "problems": []
   },
   {
@@ -20294,7 +22854,7 @@
    "key": "android/habit-breaker",
    "name": "Habit Breaker",
    "platform": "android",
-   "score": 92,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -20308,18 +22868,18 @@
     "useful": 7,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
     "tests": 4,
-    "asserts": 14,
-    "errors": 3,
-    "validate": 6,
+    "asserts": 21,
+    "errors": 6,
+    "validate": 7,
     "inputs": 6,
     "outputs": 6,
     "readme": 595
    },
-   "note": "Checked by hand: 1 Oct to 16 Dec 2026 is 76 days, saving 34,200 at 450 a day and 50.7 hours at 40 min; day 90 is Wed 30 Dec, 14 days away. With 6 days against a best of 21, day 22 beats it, 16 days on.",
+   "note": "Checked by hand: last time 1 Oct 2026, today 16 Dec = 30 + 30 + 16 = 76 days; 76 \u00d7 450 = 34,200 saved; 76 \u00d7 40 min = 50.7 h; day 90 = Wed 30 Dec 2026, 14 days to go. From 1 Jan 2020 the next milestone is the 7th anniversary, Fri 1 Jan 2027, 16 days away. Limits: one habit at a time; a slip-up means re-entering the date.",
    "problems": []
   },
   {

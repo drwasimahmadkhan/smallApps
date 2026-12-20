@@ -8,8 +8,9 @@ Watts, horsepower and more.
 
 ## Features
 
-- Watts, kilowatts and horsepower
-- AC tonnage and BTU per hour
+- Watts, kilowatts and horsepower (mechanical, metric PS and electric, as on pump motors)
+- AC tonnage and BTU per hour (1 ton = 12,000 BTU/h exactly)
+- Kilocalories per hour
 - All units at once
 
 ## Run

@@ -17,10 +17,27 @@ class LogicTest {
         // Karvonen with rest 60: 60 + 124 * 0.6 = 134, 60 + 124 * 0.7 = 147.
         assertEquals(listOf("134", "147"), spec.compute(spec.defaults() + ("rest" to "60")).rows[1].takeLast(2))
     }
-    @Test fun ownMax() { assertEquals("190 bpm", spec.compute(spec.defaults() + ("max" to "190")).items[0].second) }
+    @Test fun ownMax() {
+        val o = spec.compute(spec.defaults() + ("max" to "190"))
+        assertEquals("190 bpm", o.items[0].second); assertEquals("Your tested value", o.items[1].second)
+        // A tested maximum wins over the formula choice.
+        assertEquals("190 bpm", spec.compute(spec.defaults() + mapOf("max" to "190", "formula" to FOX)).items[0].second)
+    }
+    @Test fun cdcRangesAndFox() {
+        // Max 184: moderate 64% = 117.8 -> 118 to 76% = 139.8 -> 140; vigorous 77% = 141.7 -> 142 to 93% = 171.1 -> 171.
+        val o = spec.compute(spec.defaults())
+        assertEquals("118–140 bpm", o.items[3].second); assertEquals("142–171 bpm", o.items[4].second); assertEquals("Percent of maximum", o.items[2].second)
+        // 220 - 35 = 185; zone 1 is 50% = 92.5 -> 93 to 60% = 111.
+        val f = spec.compute(spec.defaults() + ("formula" to FOX))
+        assertEquals("185 bpm", f.items[0].second); assertEquals(listOf("93", "111"), f.rows[0].takeLast(2)); assertEquals(180, maxHrFox(40.0))
+        assertEquals("Karvonen (heart rate reserve 124 bpm)", spec.compute(spec.defaults() + ("rest" to "60")).items[2].second)
+    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + mapOf("rest" to "110", "max" to "105")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("age" to "abc")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("rest" to "72.5")) }
+        assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("age" to "5")) }
+        val e = assertThrows(InputError::class.java) { spec.compute(spec.defaults() + mapOf("rest" to "110", "max" to "110")) }
+        assertEquals("Resting pulse must be lower than the maximum.", e.message)
     }
 }
