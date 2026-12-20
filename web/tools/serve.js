@@ -7,7 +7,8 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 const port = Number(process.env.PORT || 8080);
-const HOST = process.env.HOST || '127.0.0.1';
+// SERVE_HOST, not HOST: many shells and containers set HOST to the machine's own name.
+const HOST = process.env.SERVE_HOST || '127.0.0.1';
 const ALLOWED_HOSTS = new Set(['127.0.0.1', 'localhost', '::1']);
 if (!ALLOWED_HOSTS.has(HOST)) {
   console.error(`Refusing to bind ${HOST}: use localhost, 127.0.0.1 or ::1.`);
