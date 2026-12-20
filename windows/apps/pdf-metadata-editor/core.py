@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from smallapps_win.pdf import open_pdf, save
+from smallapps_win.pdf import is_encrypted, open_pdf, save
 from smallapps_win.spec import fail
 
 FIELDS = {"title": "/Title", "author": "/Author", "subject": "/Subject", "keywords": "/Keywords"}
@@ -39,6 +39,11 @@ def read_meta(src: Path, reader=None) -> dict[str, str]:
     info = {k: str(m.get(key, "") or "") for k, key in FIELDS.items()}
     xmp = _xmp_values(r)
     return {k: info[k] or xmp.get(k, "") for k in FIELDS}
+
+
+def is_restricted(src: Path) -> bool:
+    """True for a PDF that opens without a password but carries owner restrictions (print/copy)."""
+    return is_encrypted(src)
 
 
 def _update_xmp(writer, new: dict[str, str]) -> bool:

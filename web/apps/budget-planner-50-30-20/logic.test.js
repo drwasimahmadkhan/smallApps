@@ -24,3 +24,15 @@ test('rejects bad percentages and bad numbers', () => {
   assert.throws(() => app.spec.compute({ ...form, actualNeeds: 'lots' }), /valid number/);
   assert.throws(() => app.spec.compute({ ...form, wants: '-10', savings: '60' }), /at least 0/);
 });
+test('re-audit: on-plan spending, savings vs target and hex-looking numbers', () => {
+  // 1,000 income, needs 500 and wants 300 exactly on plan; 200 left = the 20% target.
+  const r = app.spec.compute({ ...form, income: '1000', actualNeeds: '500', actualWants: '300' });
+  assert.equal(r.items[3].value, 'On plan');
+  assert.equal(r.items[4].value, 'On plan');
+  assert.equal(r.items[6].value, 'On target');
+  // 100,000 income, 60,000 needs + 35,000 wants leaves 5,000; target 20,000, so 15,000 short.
+  const short = app.spec.compute({ ...form, income: '100000', actualNeeds: '60000', actualWants: '35000' });
+  assert.equal(short.items[6].value, 'Short by 15,000');
+  assert.throws(() => app.spec.compute({ ...form, needs: '0x32' }), /valid number for Needs %/);
+  assert.throws(() => app.spec.compute({ ...form, income: '0b11' }), /valid number for Income/);
+});

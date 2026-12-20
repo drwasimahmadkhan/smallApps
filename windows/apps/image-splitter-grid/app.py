@@ -1,4 +1,6 @@
 """Image Splitter (grid) — split an image into tiles."""
+import math
+
 import core
 from smallapps_win.files import unique_path
 from smallapps_win.images import FILETYPES, collect, open_image, output_dir, save_image
@@ -18,7 +20,7 @@ def compute(v: dict) -> Result:
     table, tiles = [], 0
     for p in paths:
         try:
-            img = open_image(p)
+            img = core.keep_depth(open_image(p))
             grid = core.boxes(img.width, img.height, rows_n, cols_n)
         except (ValueError, InputError) as e:  # unreadable, or too small for this grid
             table.append([p.name, f"Skipped: {e}", ""])
@@ -30,6 +32,10 @@ def compute(v: dict) -> Result:
             tiles += 1
     note = ("Post the tiles in number order (post 01 first)." if naming == core.NAMING[1]
             else "For an Instagram grid, post the tiles from the last one to the first.")
+    if naming == core.NAMING[1]:
+        g = math.gcd(cols_n * 3, rows_n * 4)
+        note += (" Instagram's profile grid shows posts as 3:4 portraits, so for a seamless grid start from an "
+                 f"image {cols_n * 3 // g}:{rows_n * 4 // g} in shape (each tile 3:4, for example 1080×1440).")
     return Result(items=[("Tiles", str(tiles)), ("Grid", f"{rows_n} rows × {cols_n} columns"), ("Folder", str(out))],
                   columns=["Image", "Tile", "Size"], rows=table, note=note)
 

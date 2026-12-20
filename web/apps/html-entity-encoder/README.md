@@ -10,7 +10,8 @@ Escape and unescape HTML entities.
 
 - Safe escaping of < > & " '
 - Optional encoding of every non-ASCII character
-- Decodes named, decimal and hex entities
+- Decodes all 252 classic named entities (&eacute;, &rsquo;, &alpha;…), decimal and hex
+- Old Windows codes like &#150; decode as the dash they meant
 - Works offline
 
 ## Run

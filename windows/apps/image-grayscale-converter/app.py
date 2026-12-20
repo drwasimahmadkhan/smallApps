@@ -14,11 +14,15 @@ def compute(v: dict) -> Result:
     auto = bool(v.get("auto", False))
     paths = collect(v["files"], v["folder"], bool(v["recursive"]))
     out = output_dir(v["out"], paths[0], style.split(" (")[0].lower())
-    rows, ok = run_batch(paths, out, lambda p: (core.convert(p, style, t, auto), p.suffix.lower(), 92))
+    def work(p):
+        img, exif = core.convert(p, style, t, auto)
+        return img, p.suffix.lower(), 92, exif
+
+    rows, ok = run_batch(paths, out, work)
     return Result(items=[("Images converted", f"{ok} of {len(paths)}"), ("Skipped", str(len(paths) - ok)),
                          ("Folder", str(out))],
                   columns=["Image", "Saved as", "Size", "File size"], rows=rows,
-                  note="Your originals are unchanged.")
+                  note="Your originals are unchanged. Camera details and the date taken are kept.")
 
 
 SPEC = {

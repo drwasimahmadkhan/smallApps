@@ -1,0 +1,157 @@
+{
+ "windows/batch-watermark": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: placement of a 200×50 mark on a 1000×800 photo with a 30 px margin is (770, 720) bottom right, (30, 30) top left, (400, 375) centre; a white '© Ali' at 25% on a black 400×300 photo lands in the bottom-right 100 px with a 12 px margin and leaves the rest black; a red 40×20 logo at 50% width and 50% opacity on blue becomes a 100×50 block of about (128, 0, 127). A phone photo stored sideways (EXIF 6) is turned upright before stamping and keeps its camera details. Limits: one line of text, no rotation of the tiled pattern; Urdu text may show unjoined letters where Pillow has no text shaping (the note suggests a logo image instead); animated GIFs keep only the first frame; font is Segoe UI/Arial bold, not selectable.",
+  "fixed": [
+   "a mark hanging over the top or left edge (tiled pattern, tiny photos) was pasted with its alpha squared; it is now cut at the edge and composited properly"
+  ],
+  "drop": false
+ },
+ "windows/image-cropper-batch": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 4000×3000 to 1:1 keeps (500, 0, 3500, 3000); 1000×1000 to 16:9 gives height 562.5 -> 563 with the spare 437 px split 218/219 (top anchor (0,0,1000,563), bottom (0,437,1000,1000)); 400×300 to 9:16 is 169×300 and is not enlarged to 1080 wide; a sideways-stored phone photo (EXIF 6) is cropped as it is seen (80×120) and keeps camera details; custom 1.91:1 on 1910×1000 changes nothing. Limits: crops by anchor only (no face or subject detection); animated GIFs keep only the first frame; the output keeps the input's format.",
+  "fixed": [
+   "Python's round-half-to-even made 562.5 round to 562; sizes now round half up as a person would"
+  ],
+  "drop": false
+ },
+ "windows/gif-maker": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: frame1/frame2/frame10 (red, green, blue) come out in 1, 2, 10 order (not 1, 10, 2) at 250 ms each, loop 0 (forever), 0.75 s per play = 4 frames per second; 3 plays writes loop count 2 (first play plus 2 repeats) and 1 play writes no loop block; bounce gives red, green, blue, green; 104 ms is stored as 100 ms (GIF's 10 ms steps); a 40×40 frame on a 60×40 canvas is centred with white bars. Limits: 256 colours per frame (photos look grainy), transparency is flattened on white, at most 1000 frames; identical frames in a row are joined by Pillow and the result says so.",
+  "fixed": [
+   "running it twice on the same folder took the GIF saved there as a frame; animated files are now skipped with a reason",
+   "the frame count shown could disagree with the file when repeated frames were joined; it now reads the saved file back and says so"
+  ],
+  "drop": false
+ },
+ "windows/subtitle-shifter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: +2.5 s moves 00:00:01,000 --> 00:00:03,500 to 00:00:03,500 --> 00:00:06,000; -1.2 s makes the first subtitle start at 0:00 (ends 2,300); -4 s removes the first subtitle (ends at -0.5 s) and renumbers the rest; 23.976 -> 25 fps turns 60.000 s into 60×23.976/25 = 57.5424 -> 00:00:57,542 and 62.000 s into 59.46048 -> 59,460; starting from subtitle 102 in a file numbered 101-103 leaves 101 untouched. A Windows-1256 Urdu file with CRLF keeps its bytes and line endings; text with a blank line inside a subtitle stays with it. Limits: fixed shift plus frame-rate presets only (no two-point sync); SRT only (Subtitle Converter handles VTT).",
+  "fixed": [
+   "'start from subtitle number' counted positions, not the file's own numbers; it now uses the number written in the file when there is one",
+   "times were rounded half-to-even; now half up",
+   "files with old Mac CR-only line endings were read as one block; they are now handled and written back the same way",
+   "an unusable output folder raised an unexpected error; it now gives a friendly message"
+  ],
+  "drop": false
+ },
+ "windows/subtitle-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: SRT '{\\an8}Tom & Jerry' at 00:00:01,000 --> 00:00:03,500 becomes VTT '00:00:01.000 --> 00:00:03.500 line:0' / 'Tom &amp; Jerry'; '<font color=red><i>Hi</i></font> 3 < 5' becomes '<i>Hi</i> 3 &lt; 5'. A VTT with a Kind header, a two-line NOTE, a STYLE block, a cue id, mm:ss.ttt times, align/position settings, <v Ali>, <c.yellow>, <i.loud> and a karaoke time tag becomes two numbered SRT subtitles 'Salaam & hello' and 'World <i>now</i> later'. A Windows-1256 Urdu SRT is read with the chosen code page and written as UTF-8 (SRT with a BOM, CRLF). Limits: speaker names in <v> tags and colours are dropped; YouTube auto-caption VTTs keep their rolling repeated lines; only SRT and VTT (no ASS/SSA).",
+  "fixed": [
+   "{\\an8} top-of-screen subtitles lost their position; top and middle codes now become a VTT line setting",
+   "a cue holding only a position code produced an empty VTT line that ends the cue early; empty lines are dropped",
+   "an unusable output folder raised an unexpected error; it now gives a friendly message"
+  ],
+  "drop": false
+ },
+ "windows/photo-print-layout": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: A4 210×297 with 5 mm margins and 2 mm gaps fits (202/37 = 5) × (289/47 = 6) = 30 passport photos upright (28 sideways); 4×6 paper with 2 mm margins fits the familiar 8 passport photos turned sideways (2 × 4); A4 takes two 4×6 prints only sideways; US 2×2 in on Letter gives 3 × 5 = 15. The A4 page is 2480×3508 px at 300 DPI (210/25.4×300 = 2480.3, 297/25.4×300 = 3507.9), the grid starts at 13.5 mm = 159 px and 8.5 mm = 100 px, a photo is 35 mm = 413 px wide, and the PDF page is 595×842 pt. 2 photos × 20 copies give 2 pages (30 + 10). Limits: photos are centre-cropped (no face detection); one print size per run; the user must print at 100%/actual size.",
+  "fixed": [
+   "every chosen photo was kept in memory at full size; only the print-sized copy is kept now",
+   "an empty photo list gave a message about folders the app does not have; now 'Choose one or more photos'"
+  ],
+  "drop": false
+ },
+ "windows/passport-photo-maker": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 35×45 mm at 300 DPI is 413×531 px (35/25.4×300 = 413.4, 45/25.4×300 = 531.5 -> 531), 2×2 in is 600×600 at 300 DPI and 1200×1200 at 600; a 1000×1000 photo cropped to 35:45 is (111, 0, 889, 1000), and at zoom 200% with position 50 it is (305, 250, 694, 750). A top-red/bottom-blue photo gives an all-red result at position 0 and blue at 100. A 240/300 KB limit lowers the JPG quality step by step until the file fits and says when even quality 30 is too big. Limits (honest version of the tagline): this OpenCV build ships no face-detection models, so framing is by zoom and up/down position, not automatic; background is not changed; head-size rules are shown per size but not checked; rules vary by country and change, so the note says to check official requirements.",
+  "fixed": [
+   "dropped a 'Saudi/Gulf 40×60' size whose head rule could not be confirmed",
+   "the 35×45 head rule now gives the UK (29-34 mm) and Schengen (32-36 mm) ranges instead of one number"
+  ],
+  "drop": false
+ },
+ "windows/video-thumbnail-extractor": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on a 4 s, 10 fps clip (black, red, green, blue for one second each): 1.5 s -> frame 15 (red); 50% -> frame 20 (green); 0:09 is past the end -> last frame 39 (blue) with a note; time 0 with 'skip dark frames' moves on to the red second; '1:30' = 90 s, '0:01:30.5' = 90.5 s; width 32 scales 64×48 to 32×24. A file that is not a video is skipped with a reason and the batch continues. Limits: one frame per video; some formats jump to the nearest key frame so the time can be slightly off; video names with non-English letters are opened through the Windows short name or a temporary copy (up to 4 GB).",
+  "fixed": [
+   "a percentage on a video that reports no length silently used the first frame; it now says so",
+   "OpenCV decoding errors would have stopped the batch; they are reported per video"
+  ],
+  "drop": false
+ },
+ "windows/image-duplicate-finder": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: dHash of a 9×8 image that gets brighter to the right is 0 (no pixel brighter than its right neighbour) and its mirror image is 2^64-1, 64 bits apart; hamming(1011, 0001) = 2. On a folder with beach.png, a byte copy, a half-size WhatsApp-style JPG of it and a different mountain.png: exact mode finds 1 group (keeps the older file), 'same picture' finds 1 group of 3 keeping the 200×150 original; moving puts the 2 extras and a 'moved from.txt' log in '_duplicate images', and a rescan does not count them again. Limits: nothing is deleted; very similar burst shots can match; grouping is transitive (A~B and B~C puts A, B, C together); rotated or mirrored copies are not matched.",
+  "fixed": [
+   "in list-only mode the '_duplicate images' folder from an earlier move was scanned and its files reported again; it is now always skipped",
+   "every photo was fully decoded to hash it (slow on big folders); JPEGs are now decoded at 1/8 size, which is plenty for a 9×8 hash",
+   "exact copies showed '—' for difference; now 'identical'"
+  ],
+  "drop": false
+ },
+ "windows/document-word-counter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 8,
+  "edges": 9,
+  "note": "Checked by hand on a built .docx: 'Hel'+'lo world' in two runs = 2 words; 'Price:<tab>Rs 1,500 — only' = 4 (a lone dash is not a word), 18 characters without spaces and 22 with; an empty paragraph is not counted; Urdu 'سلام دنیا' in a table = 2 words, 8 characters; a text box stored twice (Choice + Fallback) counts once; deleted tracked-change text is ignored; a footnote adds 2 -> 13 words, 6 paragraphs, 56 / 64 characters; without notes and boxes 9; with headers 15; Pages 3 from docProps/app.xml. Several files give a Total row. Limits: Word itself may differ by a word or two on unusual symbols; page counts are what Word last saved (no layout engine); .doc (Word 97-2003), .odt and password-protected files are not read (each gets a clear message); Chinese/Japanese text without spaces counts as one word per run.",
+  "fixed": [
+   "password-protected .docx files were called 'old .doc or damaged'; they now get their own message"
+  ],
+  "drop": false
+ },
+ "windows/image-grayscale-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: (200, 30, 30) -> 0.299×200 + 0.587×30 + 0.114×30 = 80.83 -> 81, (0, 255, 0) -> 149.7 -> 150, white stays 255; threshold 150 turns 150 white and 81 black, threshold 151 turns 150 black; a faded 100/150 pair stretches to 0/255; a 16-bit 32896 pixel becomes 128; CMYK red (0,255,255,0) becomes 76 = luma of (255,0,0); sepia keeps R > G > B and PNG transparency. A sideways phone photo comes out upright with its date taken and camera kept. Limits: animated GIFs keep only the first frame; one style per run.",
+  "fixed": [
+   "EXIF was dropped, so converted photos lost their date taken and camera details (photo albums then sorted them by file date); EXIF is now kept without the orientation tag, since the picture is already upright"
+  ],
+  "drop": false
+ },
+ "windows/image-splitter-grid": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 100 px in 3 columns has edges at 0, 33, 67, 100 -> widths 33, 34, 33; 90×60 in 2×3 gives six 30×30 tiles; in Instagram order the bottom-right (red) tile of a 3×3 is 'post 01'; a 10 px tall image cannot make 20 rows and is skipped with a reason. A big-endian 16-bit TIFF (value 40000) now gives tiles that keep 40000. Limits: tiles keep the input format; for Instagram's 3:4 profile grid the image must already have the right shape (the note says which, e.g. 3:4 for 3×3).",
+  "fixed": [
+   "16-bit scans stored big-endian (common in TIFF) or as 32-bit came out as pure white tiles, because the shared saver clipped them; they are now saved as plain 16-bit",
+   "added a note that Instagram's profile grid shows posts as 3:4 portraits and which image shape gives seamless tiles"
+  ],
+  "drop": false
+ },
+ "windows/pdf-metadata-editor": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: setting Title 'Report' and Author 'Ali', then only Subject 'Q3', gives {Report, Ali, Q3, ''} and keeps the page text; 'Set exactly as typed' with only Title clears the rest; a Word-style file with an XMP block gets XMP dc:title and dc:creator ['Sara Khan', 'Bilal'] updated too (what Acrobat shows) and reports 2 fields changed; a title stored only in XMP is shown; an indirect /Title object reads correctly. A PDF that opens without a password but has print/copy restrictions is edited and the result now says the copy has no restrictions. Limits: ModDate is not updated; the Producer becomes this app; password-protected PDFs must be unlocked first.",
+  "fixed": [
+   "a PDF with owner restrictions (no password to open) was saved without its restrictions and nothing said so; the result now shows 'Restrictions: removed in the copy' with a note to keep the original"
+  ],
+  "drop": false
+ }
+}

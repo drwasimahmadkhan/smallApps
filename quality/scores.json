@@ -230,7 +230,7 @@
    "key": "web/budget-planner-50-30-20",
    "name": "Budget Planner 50/30/20",
    "platform": "web",
-   "score": 93,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -242,20 +242,20 @@
    },
    "review": {
     "useful": 8,
-    "complete": 8,
+    "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 12,
-    "errors": 4,
-    "validate": 6,
+    "tests": 7,
+    "asserts": 18,
+    "errors": 6,
+    "validate": 3,
     "inputs": 6,
-    "outputs": 13,
-    "readme": 623
+    "outputs": 14,
+    "readme": 708
    },
-   "note": "Checked 150,000 splits to 75,000/45,000/30,000 and a 60/30/10 split of 2,000. Actual-spending comparison checked by hand.",
+   "note": "Re-audit, checked by hand: 150,000 splits into 75,000 / 45,000 / 30,000; 1,000 with needs 600 and wants 200 is over by 100 and under by 100, leaving 200 (20%), exactly the savings target; 100,000 with 60,000 + 35,000 spent leaves 5,000, which is 15,000 short of the 20,000 target. Limits: one month at a time, no category breakdown inside needs or wants.",
    "problems": []
   },
   {
@@ -518,7 +518,7 @@
    "key": "web/emergency-fund-calculator",
    "name": "Emergency Fund Calculator",
    "platform": "web",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -532,18 +532,18 @@
     "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 15,
-    "errors": 4,
-    "validate": 4,
+    "tests": 6,
+    "asserts": 20,
+    "errors": 5,
+    "validate": 3,
     "inputs": 4,
-    "outputs": 9,
+    "outputs": 11,
     "readme": 729
    },
-   "note": "Checked defaults: 6 x 120,000 = 720,000 target, 200,000 covers 1.7 months, 520,000 / 12 = 43,333.33 a month; 9-month case 1,080,000.",
+   "note": "Re-audit, checked by hand: 6 x 120,000 = 720,000 target; 200,000 covers 200,000 / 120,000 = 1.7 months and is 27.8% of the target; 520,000 still needed, 43,333.33 a month over 12 months; 9-month case 1,080,000. Limits: no return on the savings while you build them.",
    "problems": []
   },
   {
@@ -870,7 +870,7 @@
    "key": "web/fuel-cost-calculator",
    "name": "Fuel Cost Calculator",
    "platform": "web",
-   "score": 93,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -882,20 +882,20 @@
    },
    "review": {
     "useful": 8,
-    "complete": 8,
+    "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 14,
-    "errors": 4,
-    "validate": 5,
+    "tests": 6,
+    "asserts": 21,
+    "errors": 6,
+    "validate": 3,
     "inputs": 6,
-    "outputs": 5,
-    "readme": 632
+    "outputs": 9,
+    "readme": 674
    },
-   "note": "Checked defaults: 380 km x 2 / 12 km/l = 63.3 l x 265 = 16,783.33, 22.08 per km; 8 l/100 km over 200 km = 16 l.",
+   "note": "Re-audit, checked by hand: 380 km x 2 / 12 km per litre = 63.3 litres x 265 = 16,783.33, 22.08 per km; 8 litres per 100 km over 200 km = 16 litres; 12 km per litre = 100 / 12 = 8.3 litres per 100 km; a 2 km trip needs 0.17 litres. Fuel price is the user's own figure, not a claim of today's price.",
    "problems": []
   },
   {
@@ -960,6 +960,262 @@
     "readme": 776
    },
    "note": "Checked by hand: 100 at 50 + 200 at 35 = 12,000 / 300 = 40 average; selling 100 at 45 realises 500 and keeps the 40 average; 200 shares at 42 are worth 8,400 (400 or 5% unrealised); to reach a 38 average buying at 30 needs (8,000 - 38 x 200) / (38 - 30) = 50 shares; defaults 84,000 / 400 = 210 and 134 shares at 190 for a 205 average. Average-cost method only (no FIFO lots), no capital gains tax.",
+   "problems": []
+  },
+  {
+   "key": "web/price-per-unit-comparator",
+   "name": "Price per Unit Comparator",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 17,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 6,
+    "outputs": 8,
+    "readme": 745
+   },
+   "note": "Checked by hand: rice 1 kg for 450 = 450/kg, 500 g for 250 = 500/kg, 5 kg for 2,100 = 420/kg, so the 5 kg bag is cheapest and the others are 7.1% and 19.0% dearer; 6 x 250 ml for 600 = 400 a litre vs 1.5 l for 420 = 280 a litre; a dozen eggs for 360 equals 30 for 900 (30 each, shown as a tie). Limits: no ounces or pounds; mixing weight with volume is refused rather than guessed.",
+   "problems": []
+  },
+  {
+   "key": "web/pay-raise-calculator",
+   "name": "Pay Raise Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 6,
+    "validate": 4,
+    "inputs": 5,
+    "outputs": 10,
+    "readme": 730
+   },
+   "note": "Checked by hand: 15% on 100,000 a month = 115,000 (1,380,000 a year, +180,000); with 10% inflation the real raise is 1.15 / 1.10 - 1 = 4.55% and 110,000 is needed just to keep up; a 5% raise with 12% inflation is 1.05 / 1.12 - 1 = -6.25%; 1,200,000 a year + 60,000 = 5%. Inflation is an editable example figure. Limits: before tax.",
+   "problems": []
+  },
+  {
+   "key": "web/hourly-to-salary-converter",
+   "name": "Hourly to Salary Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 6,
+    "validate": 3,
+    "inputs": 5,
+    "outputs": 6,
+    "readme": 758
+   },
+   "note": "Checked by hand: 1,000 an hour, 8 hours x 6 days x 52 weeks = 2,496 hours: 8,000 a day, 48,000 a week, 2,496,000 a year, 208,000 a month; 100,000 a month at 40 hours x 52 weeks = 1,200,000 / 2,080 = 576.92 an hour; 960,000 a year over 48 paid weeks of 40 hours = 500 an hour. Limits: before tax, no overtime rates.",
+   "problems": []
+  },
+  {
+   "key": "web/simple-interest-calculator",
+   "name": "Simple Interest Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 25,
+    "errors": 7,
+    "validate": 3,
+    "inputs": 5,
+    "outputs": 11,
+    "readme": 792
+   },
+   "note": "Checked by hand: 100,000 at 12% for 3 years = 36,000 interest, 136,000 total, 136,000 / 36 = 3,777.78 a month; 50,000 at 10% for 73 days = 1,000 on a 365-day year and 1,013.89 on a 360-day year; 60,000 at 10% for 18 months = 9,000 split 6,000 + 3,000 in the table. The equivalent reducing-balance rate of a flat loan (21.20% for 12% flat over 36 months) is verified by plugging it back into the EMI formula. Limits: interest is per year only (no per-month rate input); the reducing-rate equivalent assumes equal monthly instalments.",
+   "problems": []
+  },
+  {
+   "key": "web/loan-comparison-tool",
+   "name": "Loan Comparison Tool",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 7,
+    "validate": 6,
+    "inputs": 7,
+    "outputs": 8,
+    "readme": 728
+   },
+   "note": "Checked against standard EMI tables: 1,000,000 at 12% reducing for 60 months = 22,244.45 (334,666.86 interest), at 11% = 21,742.42 (304,545.38 interest, 329,545.38 with 25,000 fees); 8% flat = 400,000 interest and 1,400,000 / 60 = 23,333.33. Bank C saves 5,121.48 against Bank A. True rates are checked by putting them back into the EMI formula on amount minus fees. Limits: fees are upfront only; insurance, tax on fees and variable rates are not modelled; the true rate is a nominal yearly rate (monthly rate x 12).",
+   "problems": []
+  },
+  {
+   "key": "web/prepayment-savings-calculator",
+   "name": "Prepayment Savings Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 22,
+    "errors": 7,
+    "validate": 7,
+    "inputs": 7,
+    "outputs": 11,
+    "readme": 755
+   },
+   "note": "Checked by hand: 1,000,000 at 12% for 60 months has EMI 22,244.4477 and 334,666.86 interest; prepaying 200,000 and keeping the term cuts EMI and interest by exactly 20% (17,795.56, saving 66,933.37). Keeping the EMI, n = -ln(1 - 0.01 x 800,000 / 22,244.45) / ln(1.01) = 44.8, so 45 payments (15 saved) and about 196,440 interest; the app gives 196,458.43 (the last part-payment). At 0%, 500,000 over 50 months with 2,500 extra ends in 40 months. Limits: fixed rate, prepayment made today, prepayment charge as a % of the lump sum only.",
+   "problems": []
+  },
+  {
+   "key": "web/depreciation-calculator",
+   "name": "Depreciation Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 21,
+    "errors": 7,
+    "validate": 4,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 758
+   },
+   "note": "Checked textbook cases for cost 100,000, salvage 10,000, 5 years: straight-line 18,000 a year; double declining 40%: 40,000, 24,000, 14,400, 8,640, then 2,960 to reach salvage (same as Excel DDB/VDB); 150% declining: 30,000, 21,000, 14,700, then straight-line 12,150 twice; written-down value 20% with no salvage leaves 100,000 x 0.8^5 = 32,768. Limits: full years only (no part first year), no sum-of-years-digits or units-of-production, and it is not a tax computation.",
+   "problems": []
+  },
+  {
+   "key": "web/wedding-budget-planner",
+   "name": "Wedding Budget Planner",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 26,
+    "errors": 8,
+    "validate": 4,
+    "inputs": 8,
+    "outputs": 12,
+    "readme": 751
+   },
+   "note": "Defaults checked by hand: catering 300 guests x 2,000 = 600,000 plus other costs 1,490,000 = 2,090,000 planned of 2,500,000, leaving 410,000 (16.4%); paid 380,000, still to pay 1,710,000; 6,967 a guest; catering is 28.7% of spending. Over-budget and overpaid categories are flagged. Limits: one currency, no per-event split (mehndi, barat, walima) beyond what you type as categories.",
    "problems": []
   },
   {
@@ -1056,6 +1312,38 @@
     "readme": 696
    },
    "note": "Checked quoted commas, escaped quotes and line breaks inside fields, delimiter detection, type detection (007 and 20-digit ids stay text). Now warns when rows have more cells than the header instead of dropping them silently.",
+   "problems": []
+  },
+  {
+   "key": "web/yaml-json-converter",
+   "name": "YAML \u2194 JSON Converter",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 24,
+    "errors": 9,
+    "validate": 33,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 870
+   },
+   "note": "Checked against YAML 1.2 spec examples 2.1-2.4 by hand: '- Mark McGwire' list and 'hr: 65' map give the same JSON as the spec shows; '|' keeps the final newline, '|-' strips it, '>' folds lines into spaces; '<<: *base' merges with own keys winning; 'big: 12345678901234567890' stays exact (not 12345678901234567000). JSON to YAML quotes 'yes', '0123' and ': ' text so YAML 1.1 readers do not change them. Limits: own parser, not a full YAML implementation; YAML 1.2 rules so yes/no stay text; custom tags other than !!str and .inf/.nan are refused with a message.",
    "problems": []
   },
   {
@@ -1222,32 +1510,32 @@
    "key": "web/hash-generator",
    "name": "Hash Generator",
    "platform": "web",
-   "score": 93,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
     "asserts": 10,
     "errors": 10,
     "validate": 10,
-    "depth": 7,
+    "depth": 10,
     "docs": 5
    },
    "review": {
-    "useful": 9,
+    "useful": 8,
     "complete": 9,
-    "correct": 10,
+    "correct": 9,
     "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 12,
-    "errors": 1,
-    "validate": 2,
+    "tests": 8,
+    "asserts": 20,
+    "errors": 2,
+    "validate": 3,
     "inputs": 3,
-    "outputs": 2,
-    "readme": 693
+    "outputs": 5,
+    "readme": 725
    },
-   "note": "Checked FIPS 180 'abc' vectors for SHA-1/SHA-256 and RFC 1321 MD5 vectors ('', abc, message digest, 80 digits). Added MD5 (still common for download checksums) and an expected-hash checker.",
+   "note": "Re-audited 16 Dec 2026. Checked against FIPS 180 and RFC 1321 vectors: SHA-1('abc') a9993e36..., SHA-256('abc') ba7816bf..., MD5('') d41d8cd9..., MD5 of the 80-digit string 57edf4a2...; SHA-256('') in Base64 47DEQpj8...uFU=. The expected-hash check now ignores spaces (sha256sum output in groups), accepts hex or Base64 whatever the output setting, and on a miss says whether the length fits an algorithm (32 hex = 128 bits = MD5) or fits none. A table shows algorithm, bits, hash and whether it is fit for security. Limit: text only, no file hashing; MD5 is shown though the tagline names SHA only (labelled as weak).",
    "problems": []
   },
   {
@@ -1379,6 +1667,38 @@
    "problems": []
   },
   {
+   "key": "web/sql-formatter",
+   "name": "SQL Formatter",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 18,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 3,
+    "outputs": 6,
+    "readme": 774
+   },
+   "note": "Hand-laid: SELECT a, CASE WHEN a > 0 THEN 'pos' ELSE 'neg' END AS s FROM t WHERE id IN (SELECT id FROM u WHERE v = -1) gives each clause on its own line, list items two spaces in, CASE branches four in, the subquery indented two more and -1 kept attached; BETWEEN 1 AND 5 stays on one line. A test checks only spacing and keyword case change (tokens identical). Limits: standard SQL string rules (a MySQL backslash escape inside quotes is not understood), CREATE TABLE column lists stay on one line, no dialect choice.",
+   "problems": []
+  },
+  {
    "key": "web/html-entity-encoder",
    "name": "HTML Entity Encoder",
    "platform": "web",
@@ -1393,21 +1713,53 @@
     "docs": 5
    },
    "review": {
-    "useful": 7,
+    "useful": 8,
     "complete": 8,
     "correct": 9,
-    "edges": 9
+    "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 11,
+    "tests": 8,
+    "asserts": 16,
     "errors": 1,
     "validate": 2,
     "inputs": 3,
     "outputs": 6,
-    "readme": 658
+    "readme": 766
    },
-   "note": "Checked escaping of < > & \" ' and decoding of named, decimal and hex entities including emoji; invalid code points left alone. Added entity counts and a size guard.",
+   "note": "Re-audited 16 Dec 2026. Hand check: '<a href=\"x\">Tom & Jerry's</a>' -> &lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&#39;s&lt;/a&gt;; \u00e9 and \ud83d\ude00 in all-mode -> &#233;&#128512;; decode &#150; -> \u2013 (en dash), &#x80; -> \u20ac and &#153; -> \u2122 as the HTML standard's Windows-1252 rule says; &eacute; &rsquo; &alpha; &hearts; now decode. Unknown or wrong-case names (&AMP;, &toString;) are left as typed. Limit: the full HTML5 list of 2,231 names is not included, only the 252 classic ones plus &apos; and &check;.",
+   "problems": []
+  },
+  {
+   "key": "web/markdown-previewer",
+   "name": "Markdown Previewer",
+   "platform": "web",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 27,
+    "errors": 2,
+    "validate": 3,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 848
+   },
+   "note": "Checked against CommonMark spec examples: '# Hi' -> <h1>Hi</h1>, setext '===' heading, fenced code escaped, '*a* **b** `c`' -> <em>/<strong>/<code>, two trailing spaces -> <br />, loose vs tight lists, GFM table with :---: -> style=\"text-align:center\". Raw <script> is shown as text and javascript:/data: links become '#'. Honest limit: the runtime shows text only, so 'see the rendered HTML' is delivered as the generated HTML code plus a plain-text reading view and outline, not a visual render; HTML blocks and footnotes are not supported.",
    "problems": []
   },
   {
@@ -1475,6 +1827,38 @@
    "problems": []
   },
   {
+   "key": "web/http-status-code-reference",
+   "name": "HTTP Status Code Reference",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 777
+   },
+   "note": "Checked against the IANA registry and RFC 9110: 63 official codes (1xx 4, 2xx 10, 3xx 9 counting the unused 306, 4xx 29 incl. 418, 5xx 11); 404 'Not Found' client error, 308 Permanent Redirect keeps the method, 'timeout' finds 408, 504 and Cloudflare 522. Unknown but valid 299 explains the 2xx class; 600 and 99 are refused. Unofficial nginx/Cloudflare codes (444, 499, 520-524) only appear when switched on and are labelled as such.",
+   "problems": []
+  },
+  {
    "key": "web/number-base-converter",
    "name": "Number Base Converter",
    "platform": "web",
@@ -1539,6 +1923,262 @@
    "problems": []
   },
   {
+   "key": "web/gitignore-builder",
+   "name": ".gitignore Builder",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 23,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 6,
+    "readme": 769
+   },
+   "note": "Hand check of node + python + macOS/Windows/Linux + VS Code: build/, dist/ and .env appear in more than one template and are written once (3 repeats removed); a repeat that comes after a '!' rule that could re-include it is kept so the result is unchanged. Android template does not ignore google-services.json (it is normally committed). 21 templates with aliases (py, js, cs, golang). Limits: templates are a curated summary of the github/gitignore files, not full copies; no fetching of the latest versions offline.",
+   "problems": []
+  },
+  {
+   "key": "web/mock-data-generator",
+   "name": "Mock Data Generator",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 22,
+    "errors": 7,
+    "validate": 7,
+    "inputs": 5,
+    "outputs": 6,
+    "readme": 798
+   },
+   "note": "Seed 42 gives the same 25 records every time; every email is unique and on example.com/.org/.net (RFC 2606 reserved), US phones are (XXX) 555-01XX which are reserved for fiction, zip/postcodes kept as text so leading zeros survive, CSV quotes '12 Mall Road, Lahore' and parses back to the same rows. Count 1-1000; hex counts like 0x10 refused. Limits: Pakistani mobile numbers follow the real +92 3XX pattern so a generated one could belong to someone; the note warns not to call or text them.",
+   "problems": []
+  },
+  {
+   "key": "web/css-gradient-generator",
+   "name": "CSS Gradient Generator",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 24,
+    "errors": 6,
+    "validate": 14,
+    "inputs": 5,
+    "outputs": 7,
+    "readme": 792
+   },
+   "note": "Hand check: red to blue 'to right' has the 50% colour (255+0)/2 = 127.5 -> #800080; stops 'red, yellow, blue' with no positions spread to 0/50/100% per CSS Images 3; a fade to transparent is interpolated premultiplied so red->transparent at 50% is rgba(255,0,0,0.5), not grey. 45deg, 0.25turn, 'to top left' accepted; positions going backwards refused. Honest limit: the page cannot draw the gradient itself, so it shows the CSS, the colour at a chosen point as a swatch, and a solid fallback colour.",
+   "problems": []
+  },
+  {
+   "key": "web/box-shadow-generator",
+   "name": "Box Shadow Generator",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 18,
+    "errors": 8,
+    "validate": 10,
+    "inputs": 11,
+    "outputs": 6,
+    "readme": 738
+   },
+   "note": "Hand check of the Tailwind md preset 0 4px 6px -1px and 0 2px 4px -2px: layer 1 reaches blur+spread = 5px, so top 5-4 = 1, bottom 5+4 = 9, sides 5; layer 2 reaches 2 so top 0, bottom 4; combined top 1, right 5, bottom 9, left 5. Opacity 50% of #000 gives rgba(0,0,0,0.5); 0 is written without a unit; inset layers are not counted in reach. Blur below 0 refused; px capped at 1000, rem/em at 50. Honest limit: 'visually' is limited by the runtime: it cannot draw the shadow, so it shows the CSS, reach numbers and a colour swatch.",
+   "problems": []
+  },
+  {
+   "key": "web/meta-tag-generator",
+   "name": "Meta Tag Generator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 5,
+    "validate": 8,
+    "inputs": 9,
+    "outputs": 7,
+    "readme": 731
+   },
+   "note": "Hand count for the default page: title, description, canonical, og:type, og:title, og:description, og:url, og:image, og:site_name, twitter:card = 10 tags; with an image the card is summary_large_image. Title of 60 characters gets 'fine', 61 gets 'may be cut' (Google ~60 guidance); description 70-160. Quotes and < are escaped as &quot;/&lt;; robots tag only written when not index,follow. URLs must be absolute, Twitter handle 1-15 of A-Z 0-9 _, locale like en_US.",
+   "problems": []
+  },
+  {
+   "key": "web/robots-txt-generator",
+   "name": "Robots.txt Generator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 27,
+    "errors": 7,
+    "validate": 12,
+    "inputs": 8,
+    "outputs": 7,
+    "readme": 825
+   },
+   "note": "Checked against RFC 9309 and Google's documentation: for Googlebot, /admin/public/prices matches Allow /admin/public/ (14 chars) and Disallow /admin/ (7) so the longer Allow wins; equal length goes to Allow; '/*.pdf$' blocks /a/b.pdf but not /b.pdf?x; a crawler with its own group (GPTBot) ignores the * group; Googlebot-Image falls back to Googlebot; /robots.txt is always allowed. Urdu path characters are percent-encoded. Crawl-delay is written but the note says Google ignores it.",
+   "problems": []
+  },
+  {
+   "key": "web/sitemap-xml-generator",
+   "name": "Sitemap XML Generator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 17,
+    "errors": 8,
+    "validate": 17,
+    "inputs": 5,
+    "outputs": 6,
+    "readme": 820
+   },
+   "note": "Hand check: three lines with one repeat give 3 <url> entries and 1 duplicate dropped; '/about#team' resolves against the base to https://example.pk/about; an Urdu path becomes %D8%A7%D8%B1%D8%AF%D9%88 (UTF-8 bytes) and '&' becomes &amp; per the sitemaps.org protocol; 'URL 2026-12-01' sets lastmod. Other hosts are refused (a sitemap covers one site), limit 50,000 URLs and 2,048 characters each, priority 0.0-1.0 with hex refused.",
+   "problems": []
+  },
+  {
+   "key": "web/xml-formatter",
+   "name": "XML Formatter",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 11,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 771
+   },
+   "note": "Hand check: the default invoice is re-indented with 2 spaces, text-only elements stay on one line and mixed content ('Deliver <b>after</b> 5 pm') is kept exactly; minify removes only whitespace between tags; CDATA and xml:space=\"preserve\" untouched. Errors give line and column, e.g. '<a><b></a>' reports the mismatched </a> at line 1, column 7; undeclared entities, two roots, '--' in a comment are refused. Limits: no DTD or schema validation (well-formedness only); entities declared in a DOCTYPE are accepted but not expanded.",
+   "problems": []
+  },
+  {
    "key": "web/semantic-version-comparator",
    "name": "Semantic Version Comparator",
    "platform": "web",
@@ -1568,6 +2208,102 @@
     "readme": 802
    },
    "note": "Checked against the semver.org section 11 example: 1.0.0-alpha < alpha.1 < alpha.beta < beta < beta.2 < beta.11 < rc.1 < 1.0.0, and sorting the reversed list restores that order; 2.10.0 > 2.9.12 (numbers, not text); build metadata ignored; 21-digit numbers compared exactly as digit strings. Version ranges (^1.2, ~1.2) are not supported.",
+   "problems": []
+  },
+  {
+   "key": "web/slug-generator",
+   "name": "Slug Generator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 24,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 7,
+    "outputs": 6,
+    "readme": 728
+   },
+   "note": "Hand check: 'Hello, World!' -> hello-world; 'Caf\u00e9 D\u00e9j\u00e0 Vu' -> cafe-deja-vu; 'Rock & Roll' -> rock-and-roll; \"Don't Stop\" -> dont-stop; '1,000 Ways' -> 1000-ways; 'Stra\u00dfe' -> strasse; max 20 cuts at a word boundary; a repeated title gets -2, -3. Unicode mode keeps Urdu letters, ASCII mode reports that nothing is left rather than giving an empty slug. Limits: no transliteration of Urdu/Arabic/CJK into Latin in ASCII mode.",
+   "problems": []
+  },
+  {
+   "key": "web/unicode-inspector",
+   "name": "Unicode Inspector",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 28,
+    "errors": 4,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 9,
+    "readme": 860
+   },
+   "note": "Names checked against Python unicodedata (Unicode 15.1): all 116,187 names the app can produce match, e.g. U+00E9 LATIN SMALL LETTER E WITH ACUTE, U+20A8 RUPEE SIGN, U+06D2 ARABIC LETTER YEH BARREE; CJK U+4E2D -> CJK UNIFIED IDEOGRAPH-4E2D and Hangul U+D55C -> HANGUL SYLLABLE HAN worked out by rule. Encodings by hand: \u00e9 = UTF-8 C3 A9, \ud83d\ude00 = F0 9F 98 80 and UTF-16 D83D DE00. Warns about the zero-width space in the default text and about bidi controls. Limits: names cover the common blocks (about 85 KB of data); rarer ones show only the code point, category and script.",
+   "problems": []
+  },
+  {
+   "key": "web/markdown-table-generator",
+   "name": "Markdown Table Generator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 18,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 5,
+    "outputs": 6,
+    "readme": 835
+   },
+   "note": "Hand check: a 'Name' column centred over 'Al' pads to | Name | / | :--: | / |  Al  |; left/right alignment gives :--- and ---:; a pipe in a cell becomes \\| and a line break <br>; ragged rows are padded with empty cells; Urdu or emoji count as two columns wide so pipes line up in a monospace editor. Paste accepts Excel tabs, CSV, semicolon CSV and an existing Markdown table to tidy. Honest limit: the 'grid editor' is the framework's fixed rows input with 6 columns (A-F); more columns go through the paste box.",
    "problems": []
   },
   {
@@ -1920,6 +2656,230 @@
     "readme": 626
    },
    "note": "Checked the default list numbers 1-3 with the blank line kept unnumbered, padding to two digits at 10+ lines, start 10 step 10.",
+   "problems": []
+  },
+  {
+   "key": "web/word-frequency-counter",
+   "name": "Word Frequency Counter",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 7,
+    "outputs": 8,
+    "readme": 770
+   },
+   "note": "Checked by hand: 'The cat and the hat. And THE bat!' = the 3 (37.5%), and 2 (running 62.5%), bat/cat/hat 1 each sharing rank 3; 8 words, 5 different, 3 used once, variety 62.5%; case-sensitive gives 8 different forms; ignoring common words leaves 3. Urdu words are counted. Limits: overlaps with the Keyword Density Checker, but this gives the full ranked list with tie ranks, running totals and custom exclusions rather than top phrases; no stemming (run and running are different words).",
+   "problems": []
+  },
+  {
+   "key": "web/number-to-words",
+   "name": "Number to Words",
+   "platform": "web",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 7,
+    "validate": 9,
+    "inputs": 6,
+    "outputs": 7,
+    "readme": 731
+   },
+   "note": "Checked by hand: 12,34,567.50 = Rupees Twelve Lakh Thirty-Four Thousand Five Hundred Sixty-Seven and Fifty Paisa Only, and One Million Two Hundred Thirty-Four Thousand Five Hundred Sixty-Seven in the international system; 10,00,00,000 = Ten Crore; 10^12 = One Lakh Crore = One Trillion; 12.1 = Twelve and Ten Paisa; 250.01 dollars = One Cent. Digits are parsed as text, so 15-digit amounts are exact. Limits: no arab/kharab wording (crore is repeated, as banks do); 'and' is only offered after hundred.",
+   "problems": []
+  },
+  {
+   "key": "web/number-to-urdu-words",
+   "name": "Number to Urdu Words",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 720
+   },
+   "note": "All 1-99 words checked against a standard Urdu counting table (e.g. 49 \u0627\u0646\u0686\u0627\u0633, 59 \u0627\u0646\u0633\u0679\u06be, 67 \u0633\u0691\u0633\u0679\u06be, 69 \u0627\u0646\u06c1\u062a\u0631, 79 \u0627\u0646\u0627\u0633\u06cc, 99 \u0646\u0646\u0627\u0646\u0648\u06d2). Hand examples: 1,25,000 = \u0627\u06cc\u06a9 \u0644\u0627\u06a9\u06be \u067e\u0686\u06cc\u0633 \u06c1\u0632\u0627\u0631 \u0631\u0648\u067e\u06d2; 12,34,567.50 = \u0628\u0627\u0631\u06c1 \u0644\u0627\u06a9\u06be \u0686\u0648\u0646\u062a\u06cc\u0633 \u06c1\u0632\u0627\u0631 \u067e\u0627\u0646\u0686 \u0633\u0648 \u0633\u0691\u0633\u0679\u06be \u0631\u0648\u067e\u06d2 \u0627\u0648\u0631 \u067e\u0686\u0627\u0633 \u067e\u06cc\u0633\u06d2; 1 = \u0627\u06cc\u06a9 \u0631\u0648\u067e\u06cc\u06c1; 0.01 = \u0627\u06cc\u06a9 \u067e\u06cc\u0633\u06c1; 10^9 = \u0627\u06cc\u06a9 \u0627\u0631\u0628; 10^11 = \u0627\u06cc\u06a9 \u06a9\u06be\u0631\u0628. Urdu digits typed in are understood. Limits: words are written without aerab and some numbers have accepted spelling variants; no Roman Urdu output.",
+   "problems": []
+  },
+  {
+   "key": "web/morse-code-translator",
+   "name": "Morse Code Translator",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 770
+   },
+   "note": "Checked against the ITU table: SOS = ... --- ..., 'Help me' = .... . .-.. .--. / -- .; PARIS is 43 units plus the 7-unit word gap = the standard 50; SOS is 27 units = 1.62 s at 20 WPM (60 ms dot). Decoding accepts / or | or double spaces between words and \u2022 \u2013 symbols; unknown codes show as * and are listed. Audio: plays with the browser's Web Audio when 'Play sound' is ticked (untick and tick to replay); the framework has no play button, so it does not replay on every keystroke. Limits: no prosigns or Farnsworth spacing; characters without Morse are skipped and listed.",
+   "problems": []
+  },
+  {
+   "key": "web/rot13-caesar-cipher",
+   "name": "ROT13 / Caesar Cipher",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 17,
+    "readme": 725
+   },
+   "note": "Checked known examples: Caesar 3 ATTACK AT DAWN = DWWDFN DW GDZQ; ROT13 Hello, World! = Uryyb, Jbeyq!; ROT47 Hello = w6==@; Atbash Wizard = Draziw; shift 29 = shift 3. The cracker ranks all 25 shifts by chi-squared distance from English letter frequencies and recovers a shift-7 sentence. Limits: English letters A-Z only; short texts may be ranked wrongly (the app says so and lists every shift).",
+   "problems": []
+  },
+  {
+   "key": "web/invisible-character-detector",
+   "name": "Invisible Character Detector",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 18,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 859
+   },
+   "note": "Checked by hand: 'a<ZWSP>b<NBSP>c' has a zero-width space at line 1 column 2 and a no-break space at column 4, cleaned to 'ab c'; a BOM at 1:1 and a right-to-left override at 2:3 are found; Urdu ZWNJ and emoji ZWJ are kept by default (removing them breaks Urdu words and family emoji). Columns count characters, so an emoji is one column. Limits: look-alike letters (homoglyphs) are not detected; tag characters are removed even inside regional flag emoji (the note says so).",
+   "problems": []
+  },
+  {
+   "key": "web/meeting-cost-calculator",
+   "name": "Meeting Cost Calculator",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 21,
+    "errors": 8,
+    "validate": 5,
+    "inputs": 9,
+    "outputs": 11,
+    "readme": 769
+   },
+   "note": "Checked by hand: 3 developers at 2,000 an hour + a manager on 880,000 a month / 176 hours = 5,000 an hour, so 11,000 an hour, 183.33 a minute and 8,250 for 45 minutes; 4 times a month = 33,000, 396,000 a year. 1,200,000 a year = 568.18 an hour at 176 hours, 710.23 with 25% overhead. Honest limit: the framework recomputes on input only, so there is no ticking clock; the app shows cost per minute and the running cost at 5, 15, 30 and 60 minutes instead, and says so. Paid hours a month is an editable example.",
    "problems": []
   },
   {
@@ -2291,19 +3251,19 @@
    "review": {
     "useful": 7,
     "complete": 8,
-    "correct": 7,
-    "edges": 9
+    "correct": 8,
+    "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 12,
-    "errors": 4,
-    "validate": 5,
+    "tests": 7,
+    "asserts": 20,
+    "errors": 7,
+    "validate": 3,
     "inputs": 5,
-    "outputs": 5,
-    "readme": 671
+    "outputs": 7,
+    "readme": 709
    },
-   "note": "Checked 70 kg: 33 ml/kg = 2.31 l + 0.35 l per 30 min exercise = 2.66 l, 11 glasses of 250 ml (10.64 up), one every 87 min over 16 h; hot weather +0.5 l. The 33 ml/kg rule is a common guideline, not a medical standard.",
+   "note": "Re-audited 16 Dec 2026. Hand check: 70 kg x 33 ml = 2.31 l + 30 min / 30 x 0.35 = 0.35 l -> 2.66 l, shown 2.7 l; 2660 / 250 = 10.64 -> 11 glasses; 960 min / 11 = 87 minutes; 2.66 l / 16 h = 166 ml an hour. 120 kg, 300 min, hot over 6 h = 3.96 + 3.5 + 0.5 = 7.96 l = 1.33 l an hour, which now gets a warning (healthy kidneys clear about 0.8-1 l an hour). Limits: a general rule of thumb for healthy adults, stated in the note; not for children, pregnancy, or kidney/heart conditions.",
    "problems": []
   },
   {
@@ -3046,7 +4006,7 @@
    "key": "windows/duplicate-file-finder",
    "name": "Duplicate File Finder",
    "platform": "windows",
-   "score": 95,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -3060,25 +4020,25 @@
     "useful": 9,
     "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 8,
-    "asserts": 17,
+    "tests": 10,
+    "asserts": 21,
     "errors": 4,
     "validate": 4,
     "inputs": 4,
     "outputs": 3,
     "readme": 868
    },
-   "note": "Checked: 3 identical 3000-byte files -> 2 extra copies, 6000 B = 5.9 KB freeable; 200 KB files differing only in the last byte are not grouped (full SHA-256 after the 64 KB quick hash). Same folder twice or hard links not double counted.",
+   "note": "Re-audit, checked by hand: three 3000-byte copies and two 100-byte copies with 'ignore under 1 KB' -> one group, 2 extra copies, 6000 B = 5.9 KB to free, keep/duplicate/duplicate; 200 KB files differing only in the last byte are not grouped (full SHA-256); the same folder given twice is not double counted; moving keeps the shortest-path copy and logs where each moved file came from. Limits: the kept copy is chosen by shortest path, not by the user; empty files are never reported.",
    "problems": []
   },
   {
    "key": "windows/folder-size-analyzer",
    "name": "Folder Size Analyzer",
    "platform": "windows",
-   "score": 94,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -3090,20 +4050,20 @@
    },
    "review": {
     "useful": 9,
-    "complete": 8,
+    "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 14,
+    "tests": 6,
+    "asserts": 16,
     "errors": 3,
     "validate": 4,
     "inputs": 3,
     "outputs": 3,
     "readme": 748
    },
-   "note": "Checked: folders of 300, 5000 and 20 bytes -> total 5320, shares 5.6% / 94.0% / 0.4%, 5000 B shown as 4.9 KB (binary units like Explorer). Links not followed, unreadable items counted and reported.",
+   "note": "Re-audit, checked by hand: a (3 x 100 B), b (1 x 5000 B), c (2 x 10 B) = 5320 B; sorted by file count with 2 rows -> a\\ (300 B, 5.6% = 300/5320), c\\, then '(1 more)' 4.9 KB, 94.0%, 1 file; largest item b (4.9 KB); 3 subfolders. Loose files are shown as '(files in this folder)'. Empty folder -> 0 B and a note; limit 0 refused. Limits: file sizes, not size on disk; hard links counted each time.",
    "problems": []
   },
   {
@@ -3127,15 +4087,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 12,
+    "tests": 6,
+    "asserts": 15,
     "errors": 3,
     "validate": 3,
     "inputs": 3,
     "outputs": 3,
     "readme": 703
    },
-   "note": "Checked: a/b/c, d and full/e empty (full has a file) -> 5 empty, 3 top-level; Thumbs.db-only folder counts as empty when ticked; chosen folder itself never removed.",
+   "note": "Re-audit, checked by hand: a/b/c, d, full/e empty and full holding x.txt -> 5 empty folders, 3 top-level (a, d, full/e), deepest first, preview removes nothing; with remove, a/b plus x holding only desktop.ini -> 3 removed and the folder is left empty; root itself never removed; a drive root is refused for removal. Limits: Thumbs.db / desktop.ini are deleted with the folder when 'treat as empty' is ticked; some programs expect their empty folders, so preview first.",
    "problems": []
   },
   {
@@ -3331,6 +4291,70 @@
    "problems": []
   },
   {
+   "key": "windows/zip-batch-compressor",
+   "name": "Zip Batch Compressor",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1035
+   },
+   "note": "Checked by hand: clients/Ali (a.txt 500 B, sub/b.txt 1 B, an empty folder, Thumbs.db) and clients/Sara (c.txt 2 B) -> preview Ali 2 files 501 B, Sara 1 file 2 B, nothing written; creating gives Ali.zip with exactly Ali/, Ali/a.txt, Ali/empty/, Ali/sub/b.txt (testzip OK, Thumbs.db left out) and Sara.zip; loose files are not zipped. An existing Ali.zip is skipped (untouched) or, if chosen, 'Ali (2).zip' is made; without the top folder and with 'Store only' the entries are a.txt, empty/, sub/b.txt stored. An output folder inside the parent is not zipped itself; one inside a sub-folder is refused. Zips are written as .partial and renamed only when complete. Limits: unreadable files (in use) are left out and named in the Status; no password option (Python cannot write encrypted zips); originals are never deleted.",
+   "problems": []
+  },
+  {
+   "key": "windows/archive-extractor",
+   "name": "Archive Extractor",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 10
+   },
+   "measured": {
+    "tests": 9,
+    "asserts": 37,
+    "errors": 5,
+    "validate": 12,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1026
+   },
+   "note": "Checked by hand: bills.zip (jan.txt '1000', feb.txt '2000') and photos.zip (one top folder Photos/) -> preview 3 files, 10 B, nothing written; extract gives bills\\jan.txt and Photos\\a.jpg (not Photos\\Photos). Existing 'data' folder is kept and the zip goes into 'data (2)'. '../../outside.txt' (zip-slip), absolute, drive-letter, reserved (CON.txt) and '?' names are refused before anything is written; a damaged zip is reported. A classic-password zip built in the test from the PKWARE spec: no password -> 'password needed', wrong -> 'wrong password' with no folder left, right -> 'Rs. 85,000'. Entry dates restored (2024-03-15 10:30). Two scan.zip files into one folder -> 'scan' and 'scan (2)', and the preview shows the same names. Free space and a 50 GB / zip-bomb ratio cap are checked first. Limits (honest, in the help text): AES-encrypted zips from 7-Zip/WinRAR cannot be opened by Python; only .zip (no .rar/.7z); names in old DOS code pages other than UTF-8 may show wrongly.",
+   "problems": []
+  },
+  {
    "key": "windows/recent-files-finder",
    "name": "Recent Files Finder",
    "platform": "windows",
@@ -3459,6 +4483,70 @@
    "problems": []
   },
   {
+   "key": "windows/old-file-archiver",
+   "name": "Old File Archiver",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 26,
+    "errors": 7,
+    "validate": 12,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1007
+   },
+   "note": "Checked by hand with a fixed 'now': Office/2019/tax.pdf (2000 days, 1024 B), 2019/notes.txt (400 days), edge.docx (exactly 365) are archived at 365 days, current.xlsx (10 days) and .git contents are not; 3 files, 1.0 KB, oldest tax.pdf. Move keeps '2019\\tax.pdf' in 'Office archive' beside the folder with its modified date, logs every move and 'Put back' restores all 3. Existing archive files are kept ('a (2).txt'). An archive folder inside the source is never scanned again. Refuses a drive root, the same folder, and an archive folder that contains the source. A symlinked folder pointing outside is not followed (its old files stay). Limits: uses last-modified date (Windows does not reliably record last-opened); folders left empty are not removed (Empty Folder Cleaner does that); hidden and system files are skipped unless ticked.",
+   "problems": []
+  },
+  {
+   "key": "windows/downloads-folder-cleaner",
+   "name": "Downloads Folder Cleaner",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1055
+   },
+   "note": "Checked by hand with a fixed 'now': installers rule, 30 days -> setup.exe (45 days, 2.0 KB) and edge.msi (exactly 30 days) are picked, new.exe (5 days) and old.pdf (not an installer) are not. Repeat downloads: 'bill (1).pdf' and Firefox-style 'bill(2).pdf' with the same bytes as bill.pdf are picked; 'bill (3).pdf' with other bytes and 'photo (1).jpg' with no original are not. Moving puts a.zip into the review folder as 'a (2).zip' because a.zip was already there, writes cleanup-log.csv, and 'Put back' restores both zips. A .crdownload from 5 hours ago is never moved, a 10-day-old .part is. Nothing is ever deleted. Limits: age is the file's modified date, which is normally the download time but can be the server's date for some browsers; only files directly in Downloads are checked (folders are left alone).",
+   "problems": []
+  },
+  {
    "key": "windows/filename-cleaner",
    "name": "Filename Cleaner",
    "platform": "windows",
@@ -3488,6 +4576,38 @@
     "readme": 908
    },
    "note": "Checked by hand: 'My  Report  final .PDF' -> My_Report_final.PDF; 'Invoice - March.pdf' -> Invoice-March.pdf (not Invoice_-_March); 'x #1 & 50%.jpg' web-safe with dashes -> x-1-50.jpg; 'Caf\u00e9 Menu.docx' ASCII + lowercase -> cafe-menu.docx; Urdu names kept unless ASCII only; con.txt -> con_.txt; .env stays .env; a:b*c?\"d<e>f|g.txt -> 'a b c d e f g.txt'; '???.txt' -> file.txt; 300-char name cut to 255. Clash test: 'a  b.txt' and 'a b.txt' beside a_b.txt -> a_b_2.txt, a_b_3.txt and a_b.txt untouched; LOUD.TXT -> loud.txt (case-only rename works). Undo restores everything. Limit: cleans file names only, not folder names (said in the preview).",
+   "problems": []
+  },
+  {
+   "key": "windows/long-path-finder",
+   "name": "Long Path Finder",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 936
+   },
+   "note": "Checked by hand: with root length n, a folder of 20 'd's is n+21 characters and its file of 30 'f's + '.txt' is n+56; with limit n+30 only the file is listed, over by 26 ('shorten by 26'); with n+20 both, longest first. 'Check as if copied into' D:\\Backup\\2024\\ for folder Project/report.docx gives 'D:\\Backup\\2024\\Project\\report.docx' = 14 + 8 + 12 = 34 characters (over a 33 limit by 1, fine at 34). Counting is in UTF-16 units like Windows: an emoji counts 2, Urdu letters 1 each. Names over 255 characters are flagged too. Reads through the \\\\?\\ prefix so already-too-long paths are found; junctions are listed but not followed. Limits: the app finds and reports; it does not rename or move anything (shortening needs the user's judgement); 248-character folder-creation limit of old programs is not checked separately.",
    "problems": []
   },
   {
@@ -3523,6 +4643,38 @@
    "problems": []
   },
   {
+   "key": "windows/text-file-merger",
+   "name": "Text File Merger",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 19,
+    "errors": 5,
+    "validate": 15,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 1036
+   },
+   "note": "Checked by hand: folder 'notes' with a.txt = 'one\\r\\ntwo' (CRLF, no final newline), file2.txt = Urdu '\u062a\u06cc\u0646' in UTF-16 with BOM, file10.txt = 'caf\\xe9' in Windows-1252 and z32.txt in UTF-32, LF output -> 'one\\ntwo\\n\u062a\u06cc\u0646\\ncaf\u00e9\\nend\\n', 5 lines, order a, file2, file10, z32 (2 before 10), saved as 'notes merged.txt' beside the folder so it is never merged into itself. Header separator + CRLF + BOM gives '\\ufeff===== jan.txt =====\\r\\n...' exactly. Date order checked with set mtimes (c, b, a). Limits: files that are not UTF-8 are read as Windows-1252 (Urdu files saved in Windows-1256 would come out wrong; use Encoding Converter first); UTF-16 without a BOM is treated as binary and skipped (reported); lone CR line breaks become new lines; 200 MB per file / 1 GB total caps.",
+   "problems": []
+  },
+  {
    "key": "windows/csv-merger",
    "name": "CSV Merger",
    "platform": "windows",
@@ -3552,6 +4704,134 @@
     "readme": 859
    },
    "note": "Checked by hand: jan.csv (comma, UTF-8: Ali,Lahore,500; Sara,Karachi,\"1,200\") + feb.csv (semicolon, Windows-1252, columns 'amount; name ;CITY': 750;Jos\u00e9;Multan and 500;Ali;Lahore) -> Name,City,Amount with 4 rows in that order, 1,200 kept as one value, Jos\u00e9 intact; duplicates option drops the second Ali row; 'All columns' with mar.csv adds Phone and leaves Amount blank for Zara; trailing comma accepted, pasted header line skipped, short row padded, a row with an extra value refused naming file and row. Limits: up to 500 MB per file and 1 GB in total (read into memory); output is always comma-separated.",
+   "problems": []
+  },
+  {
+   "key": "windows/csv-splitter",
+   "name": "CSV Splitter",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 23,
+    "errors": 7,
+    "validate": 16,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 1022
+   },
+   "note": "Checked by hand: 5 data rows with a quoted two-line value split 2 per file -> part001 (id,note / 1,a / 2,'two\\r\\nlines'), part002, part003 (5,e), header in each. 10 rows into 4 files -> 3, 3, 2, 2 (even split, not 3,3,3,1); 10 rows into 20 files -> 10 files with a note. Split by 'city' (case-insensitive name) on a Windows-1252, semicolon file: Lahore + lahore together, Karachi, Multan\\xe9 kept in Windows-1252, blank value -> '(blank)', 'CON' -> '_CON' (reserved name). Streams the file, so big CSVs are fine; at most 64 files open at once, reopened to append without a second BOM. Limits: delimiter is guessed from the first line (comma, semicolon, tab, pipe); one file per value is capped at 1000 files; UTF-16/32 input is written back as UTF-8 with BOM.",
+   "problems": []
+  },
+  {
+   "key": "windows/encoding-converter",
+   "name": "Encoding Converter",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1061
+   },
+   "note": "Checked by hand: 'caf\\xe9 au lait\\r\\n' (Windows-1252) -> UTF-8 'caf\u00e9 au lait\\r\\n' with the original kept byte for byte as a.txt.bak, line endings unchanged; UTF-16 'hello' -> b'hello'; already-UTF-8 file untouched (no .bak); binary skipped; Urdu bytes D3 E1 C7 E3 read as Windows-1256 -> '\u0633\u0644\u0627\u0645' (U+0633 U+0644 U+0627 U+0645) written with a BOM into a copies folder keeping sub-folders; byte 0x81 (unused in Windows-1252) is refused, not guessed; a second run converts nothing and never overwrites copies. Limits (honest): a file that is not UTF-8 cannot be told apart between Windows-1252 and Windows-1256 by its bytes, so the user picks the code page and the preview shows the first line to check; UTF-16 without BOM is only detected for mostly-Latin text; 100 MB per file.",
+   "problems": []
+  },
+  {
+   "key": "windows/line-ending-converter",
+   "name": "Line Ending Converter",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 22,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 918
+   },
+   "note": "Checked by hand: unix.txt 'a\\nb\\n' (LF, 2 breaks), win.txt (CRLF), mixed.txt 'a\\r\\nb\\nc' -> 'mixed (CRLF + LF)', ANSI 'caf\\xe9\\n' -> preview says 3 would change, 1 already OK; converting to CRLF gives 'a\\r\\nb\\r\\nc' (no break added at the end) and keeps the 0xE9 byte; back to LF converts all 4. Lone CR 'a\\rb\\r\\nc\\n' is left and reported ('1 lone CR left as is') unless the option is ticked, then 'a\\r\\nb\\r\\nc\\r\\n'. UTF-16 file re-encoded with its BOM; .git and node_modules are never touched; binary and UTF-32 skipped. Writes a new file then swaps it in, keeping permissions. Limits: files over 200 MB are skipped; the file's modified date changes (on purpose, so backup tools notice).",
+   "problems": []
+  },
+  {
+   "key": "windows/file-type-statistics",
+   "name": "File Type Statistics",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 4,
+    "validate": 4,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 840
+   },
+   "note": "Checked by hand: pics/a.JPG 3000 B, pics/b.jpg 1000 B, c.png 500, notes.txt 100, README 20, .gitignore 4 -> 6 files, 4624 B = 4.5 KB, 4 types; .jpg 2 files 4000 B = 3.9 KB, 86.5% (4000/4624), average 2.0 KB, largest a.JPG; '(no extension)' = README + .gitignore = 24 B, 0.5%. Type groups: Images 3 files 4500 B = 4.4 KB; with a 1-row limit the rest line says '(2 more types)', 3 files. Without subfolders/hidden: 3 files. Rules: 'archive.tar.gz' counts as .gz, 'Mr. Khan letter' has no extension. Limits: sizes are file sizes, not size on disk; hard-linked files are counted each time; .ts is grouped as video.",
    "problems": []
   },
   {
@@ -3651,6 +4931,38 @@
    "problems": []
   },
   {
+   "key": "windows/batch-watermark",
+   "name": "Batch Watermark",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 12,
+    "outputs": 3,
+    "readme": 1055
+   },
+   "note": "Checked by hand: placement of a 200\u00d750 mark on a 1000\u00d7800 photo with a 30 px margin is (770, 720) bottom right, (30, 30) top left, (400, 375) centre; a white '\u00a9 Ali' at 25% on a black 400\u00d7300 photo lands in the bottom-right 100 px with a 12 px margin and leaves the rest black; a red 40\u00d720 logo at 50% width and 50% opacity on blue becomes a 100\u00d750 block of about (128, 0, 127). A phone photo stored sideways (EXIF 6) is turned upright before stamping and keeps its camera details. Limits: one line of text, no rotation of the tiled pattern; Urdu text may show unjoined letters where Pillow has no text shaping (the note suggests a logo image instead); animated GIFs keep only the first frame; font is Segoe UI/Arial bold, not selectable.",
+   "problems": []
+  },
+  {
    "key": "windows/photo-renamer-by-exif-date",
    "name": "Photo Renamer by EXIF Date",
    "platform": "windows",
@@ -3712,6 +5024,38 @@
     "readme": 764
    },
    "note": "Checked on JPG, PNG, WebP and TIFF with GPS + orientation 6: 'remove everything' leaves no GPS/camera tags and the picture upright (JPG keeps orientation 6 tag, pixels byte-identical); 'location only' keeps camera name and date taken 2024:05:06 07:08:09 but no GPS block. Originals untouched.",
+   "problems": []
+  },
+  {
+   "key": "windows/image-cropper-batch",
+   "name": "Image Cropper (batch)",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1053
+   },
+   "note": "Checked by hand: 4000\u00d73000 to 1:1 keeps (500, 0, 3500, 3000); 1000\u00d71000 to 16:9 gives height 562.5 -> 563 with the spare 437 px split 218/219 (top anchor (0,0,1000,563), bottom (0,437,1000,1000)); 400\u00d7300 to 9:16 is 169\u00d7300 and is not enlarged to 1080 wide; a sideways-stored phone photo (EXIF 6) is cropped as it is seen (80\u00d7120) and keeps camera details; custom 1.91:1 on 1910\u00d71000 changes nothing. Limits: crops by anchor only (no face or subject detection); animated GIFs keep only the first frame; the output keeps the input's format.",
    "problems": []
   },
   {
@@ -3843,6 +5187,38 @@
    "problems": []
   },
   {
+   "key": "windows/gif-maker",
+   "name": "GIF Maker",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 18,
+    "errors": 4,
+    "validate": 10,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 977
+   },
+   "note": "Checked by hand: frame1/frame2/frame10 (red, green, blue) come out in 1, 2, 10 order (not 1, 10, 2) at 250 ms each, loop 0 (forever), 0.75 s per play = 4 frames per second; 3 plays writes loop count 2 (first play plus 2 repeats) and 1 play writes no loop block; bounce gives red, green, blue, green; 104 ms is stored as 100 ms (GIF's 10 ms steps); a 40\u00d740 frame on a 60\u00d740 canvas is centred with white bars. Limits: 256 colours per frame (photos look grainy), transparency is flattened on white, at most 1000 frames; identical frames in a row are joined by Pillow and the result says so.",
+   "problems": []
+  },
+  {
    "key": "windows/video-to-images",
    "name": "Video to Images",
    "platform": "windows",
@@ -3872,6 +5248,102 @@
     "readme": 953
    },
    "note": "Checked on generated videos: slides A, B, black, C (cross-fade), A -> A, B, C (blank and repeat dropped), A, B, C, A when repeats kept; new 'every 1.5 s' mode on a 6 s, 20 fps video saves frames at 0, 1.5, 3, 4.5 s = A, A, B, C.",
+   "problems": []
+  },
+  {
+   "key": "windows/video-thumbnail-extractor",
+   "name": "Video Thumbnail Extractor",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 20,
+    "errors": 4,
+    "validate": 13,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1062
+   },
+   "note": "Checked by hand on a 4 s, 10 fps clip (black, red, green, blue for one second each): 1.5 s -> frame 15 (red); 50% -> frame 20 (green); 0:09 is past the end -> last frame 39 (blue) with a note; time 0 with 'skip dark frames' moves on to the red second; '1:30' = 90 s, '0:01:30.5' = 90.5 s; width 32 scales 64\u00d748 to 32\u00d724. A file that is not a video is skipped with a reason and the batch continues. Limits: one frame per video; some formats jump to the nearest key frame so the time can be slightly off; video names with non-English letters are opened through the Windows short name or a temporary copy (up to 4 GB).",
+   "problems": []
+  },
+  {
+   "key": "windows/subtitle-shifter",
+   "name": "Subtitle Shifter",
+   "platform": "windows",
+   "score": 96,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 965
+   },
+   "note": "Checked by hand: +2.5 s moves 00:00:01,000 --> 00:00:03,500 to 00:00:03,500 --> 00:00:06,000; -1.2 s makes the first subtitle start at 0:00 (ends 2,300); -4 s removes the first subtitle (ends at -0.5 s) and renumbers the rest; 23.976 -> 25 fps turns 60.000 s into 60\u00d723.976/25 = 57.5424 -> 00:00:57,542 and 62.000 s into 59.46048 -> 59,460; starting from subtitle 102 in a file numbered 101-103 leaves 101 untouched. A Windows-1256 Urdu file with CRLF keeps its bytes and line endings; text with a blank line inside a subtitle stays with it. Limits: fixed shift plus frame-rate presets only (no two-point sync); SRT only (Subtitle Converter handles VTT).",
+   "problems": []
+  },
+  {
+   "key": "windows/subtitle-converter",
+   "name": "Subtitle Converter",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 14,
+    "errors": 3,
+    "validate": 7,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 842
+   },
+   "note": "Checked by hand: SRT '{\\an8}Tom & Jerry' at 00:00:01,000 --> 00:00:03,500 becomes VTT '00:00:01.000 --> 00:00:03.500 line:0' / 'Tom &amp; Jerry'; '<font color=red><i>Hi</i></font> 3 < 5' becomes '<i>Hi</i> 3 &lt; 5'. A VTT with a Kind header, a two-line NOTE, a STYLE block, a cue id, mm:ss.ttt times, align/position settings, <v Ali>, <c.yellow>, <i.loud> and a karaoke time tag becomes two numbered SRT subtitles 'Salaam & hello' and 'World <i>now</i> later'. A Windows-1256 Urdu SRT is read with the chosen code page and written as UTF-8 (SRT with a BOM, CRLF). Limits: speaker names in <v> tags and colours are dropped; YouTube auto-caption VTTs keep their rolling repeated lines; only SRT and VTT (no ASS/SSA).",
    "problems": []
   },
   {
@@ -3910,7 +5382,7 @@
    "key": "windows/image-grayscale-converter",
    "name": "Image Grayscale Converter",
    "platform": "windows",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -3921,21 +5393,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 7,
+    "useful": 8,
     "complete": 9,
     "correct": 9,
     "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 13,
+    "tests": 5,
+    "asserts": 16,
     "errors": 2,
     "validate": 2,
     "inputs": 7,
     "outputs": 3,
     "readme": 977
    },
-   "note": "Checked luma by hand (BT.601): (200,30,30) -> 80.83 -> 81, (0,255,0) -> 149.7 -> 150; threshold 150 makes 150 white, 151 makes it black; contrast stretch maps 100/150 -> 0/255; 16-bit 0/32896/65535 -> 0/128/255.",
+   "note": "Re-audit, checked by hand: (200, 30, 30) -> 0.299\u00d7200 + 0.587\u00d730 + 0.114\u00d730 = 80.83 -> 81, (0, 255, 0) -> 149.7 -> 150, white stays 255; threshold 150 turns 150 white and 81 black, threshold 151 turns 150 black; a faded 100/150 pair stretches to 0/255; a 16-bit 32896 pixel becomes 128; CMYK red (0,255,255,0) becomes 76 = luma of (255,0,0); sepia keeps R > G > B and PNG transparency. A sideways phone photo comes out upright with its date taken and camera kept. Limits: animated GIFs keep only the first frame; one style per run.",
    "problems": []
   },
   {
@@ -3974,7 +5446,7 @@
    "key": "windows/image-splitter-grid",
    "name": "Image Splitter (grid)",
    "platform": "windows",
-   "score": 94,
+   "score": 95,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -3985,21 +5457,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 7,
+    "useful": 8,
     "complete": 9,
     "correct": 9,
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 12,
+    "tests": 6,
+    "asserts": 14,
     "errors": 3,
     "validate": 5,
     "inputs": 5,
     "outputs": 3,
     "readme": 712
    },
-   "note": "Checked: 100 px in 3 columns -> edges 0, 33, 67, 100 = widths 33, 34, 33 covering every pixel; 90x60 in 2x3 -> six 30x30 tiles; Instagram order: bottom-right tile is 'post 01'.",
+   "note": "Re-audit, checked by hand: 100 px in 3 columns has edges at 0, 33, 67, 100 -> widths 33, 34, 33; 90\u00d760 in 2\u00d73 gives six 30\u00d730 tiles; in Instagram order the bottom-right (red) tile of a 3\u00d73 is 'post 01'; a 10 px tall image cannot make 20 rows and is skipped with a reason. A big-endian 16-bit TIFF (value 40000) now gives tiles that keep 40000. Limits: tiles keep the input format; for Instagram's 3:4 profile grid the image must already have the right shape (the note says which, e.g. 3:4 for 3\u00d73).",
    "problems": []
   },
   {
@@ -4064,6 +5536,102 @@
     "readme": 707
    },
    "note": "Checked GPS by hand: 31 30' 0\" N, 74 20' 0\" E -> 31.500000, 74.333333; 33 52' 4.8\" S, 70 30' W -> -33.868000, -70.500000; altitude 2240.4 -> 2240 m.",
+   "problems": []
+  },
+  {
+   "key": "windows/image-duplicate-finder",
+   "name": "Image Duplicate Finder",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 18,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 927
+   },
+   "note": "Checked by hand: dHash of a 9\u00d78 image that gets brighter to the right is 0 (no pixel brighter than its right neighbour) and its mirror image is 2^64-1, 64 bits apart; hamming(1011, 0001) = 2. On a folder with beach.png, a byte copy, a half-size WhatsApp-style JPG of it and a different mountain.png: exact mode finds 1 group (keeps the older file), 'same picture' finds 1 group of 3 keeping the 200\u00d7150 original; moving puts the 2 extras and a 'moved from.txt' log in '_duplicate images', and a rescan does not count them again. Limits: nothing is deleted; very similar burst shots can match; grouping is transitive (A~B and B~C puts A, B, C together); rotated or mirrored copies are not matched.",
+   "problems": []
+  },
+  {
+   "key": "windows/photo-print-layout",
+   "name": "Photo Print Layout",
+   "platform": "windows",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 5,
+    "validate": 13,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 931
+   },
+   "note": "Checked by hand: A4 210\u00d7297 with 5 mm margins and 2 mm gaps fits (202/37 = 5) \u00d7 (289/47 = 6) = 30 passport photos upright (28 sideways); 4\u00d76 paper with 2 mm margins fits the familiar 8 passport photos turned sideways (2 \u00d7 4); A4 takes two 4\u00d76 prints only sideways; US 2\u00d72 in on Letter gives 3 \u00d7 5 = 15. The A4 page is 2480\u00d73508 px at 300 DPI (210/25.4\u00d7300 = 2480.3, 297/25.4\u00d7300 = 3507.9), the grid starts at 13.5 mm = 159 px and 8.5 mm = 100 px, a photo is 35 mm = 413 px wide, and the PDF page is 595\u00d7842 pt. 2 photos \u00d7 20 copies give 2 pages (30 + 10). Limits: photos are centre-cropped (no face detection); one print size per run; the user must print at 100%/actual size.",
+   "problems": []
+  },
+  {
+   "key": "windows/passport-photo-maker",
+   "name": "Passport Photo Maker",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 17,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1158
+   },
+   "note": "Checked by hand: 35\u00d745 mm at 300 DPI is 413\u00d7531 px (35/25.4\u00d7300 = 413.4, 45/25.4\u00d7300 = 531.5 -> 531), 2\u00d72 in is 600\u00d7600 at 300 DPI and 1200\u00d71200 at 600; a 1000\u00d71000 photo cropped to 35:45 is (111, 0, 889, 1000), and at zoom 200% with position 50 it is (305, 250, 694, 750). A top-red/bottom-blue photo gives an all-red result at position 0 and blue at 100. A 240/300 KB limit lowers the JPG quality step by step until the file fits and says when even quality 30 is too big. Limits (honest version of the tagline): this OpenCV build ships no face-detection models, so framing is by zoom and up/down position, not automatic; background is not changed; head-size rules are shown per size but not checked; rules vary by country and change, so the note says to check official requirements.",
    "problems": []
   },
   {
@@ -4375,15 +5943,47 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 13,
+    "tests": 6,
+    "asserts": 16,
     "errors": 3,
     "validate": 3,
     "inputs": 7,
     "outputs": 3,
     "readme": 749
    },
-   "note": "Checked: title/author set then subject added keeps the others; 'set exactly' clears author; on a Word-style PDF with an XMP block the new title is written to both Info (/Title) and XMP dc:title, and 'A; B' becomes two dc:creator entries.",
+   "note": "Re-audit, checked by hand: setting Title 'Report' and Author 'Ali', then only Subject 'Q3', gives {Report, Ali, Q3, ''} and keeps the page text; 'Set exactly as typed' with only Title clears the rest; a Word-style file with an XMP block gets XMP dc:title and dc:creator ['Sara Khan', 'Bilal'] updated too (what Acrobat shows) and reports 2 fields changed; a title stored only in XMP is shown; an indirect /Title object reads correctly. A PDF that opens without a password but has print/copy restrictions is edited and the result now says the copy has no restrictions. Limits: ModDate is not updated; the Producer becomes this app; password-protected PDFs must be unlocked first.",
+   "problems": []
+  },
+  {
+   "key": "windows/document-word-counter",
+   "name": "Document Word Counter",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 20,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 5,
+    "outputs": 3,
+    "readme": 880
+   },
+   "note": "Checked by hand on a built .docx: 'Hel'+'lo world' in two runs = 2 words; 'Price:<tab>Rs 1,500 \u2014 only' = 4 (a lone dash is not a word), 18 characters without spaces and 22 with; an empty paragraph is not counted; Urdu '\u0633\u0644\u0627\u0645 \u062f\u0646\u06cc\u0627' in a table = 2 words, 8 characters; a text box stored twice (Choice + Fallback) counts once; deleted tracked-change text is ignored; a footnote adds 2 -> 13 words, 6 paragraphs, 56 / 64 characters; without notes and boxes 9; with headers 15; Pages 3 from docProps/app.xml. Several files give a Total row. Limits: Word itself may differ by a word or two on unusual symbols; page counts are what Word last saved (no layout engine); .doc (Word 97-2003), .odt and password-protected files are not read (each gets a clear message); Chinese/Japanese text without spaces counts as one word per run.",
    "problems": []
   },
   {
@@ -4934,7 +6534,7 @@
    "key": "android/squat-challenge",
    "name": "Squat Challenge",
    "platform": "android",
-   "score": 91,
+   "score": 92,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -4945,21 +6545,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 6,
+    "useful": 7,
     "complete": 8,
     "correct": 9,
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 13,
-    "errors": 3,
-    "validate": 7,
-    "inputs": 6,
-    "outputs": 7,
+    "tests": 6,
+    "asserts": 27,
+    "errors": 7,
+    "validate": 12,
+    "inputs": 7,
+    "outputs": 9,
     "readme": 601
    },
-   "note": "Checked 30 days, rest every 4th: 23 training days, 23*20 + 5*253 = 1,725 squats, last 130. Rest every 1 day (no training at all) is now refused.",
+   "note": "Re-audit. Checked 30 days, rest every 4th from 1 Dec: 23 training days, 23 x 20 + 5 x (0+...+22) = 460 + 1,265 = 1,725 squats, final target 130; on 5 Dec (day 5) target 35, planned before today 20 + 25 + 30 = 75. With days 1-2 and 5 logged: 20 + 25 + 35 = 80 squats done, day 3 missed, streak 1; with 1-3 logged and today pending, streak 3. Limit: no reminders or timer (framework).",
    "problems": []
   },
   {
@@ -5667,6 +7267,38 @@
    "problems": []
   },
   {
+   "key": "android/income-tax-calculator-pk",
+   "name": "Income Tax Calculator (PK)",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 28,
+    "errors": 8,
+    "validate": 13,
+    "inputs": 7,
+    "outputs": 10,
+    "readme": 633
+   },
+   "note": "Checked against the FBR fixed-plus-% form of the tax year 2026 salaried slabs: 150,000 a month = 1,800,000 a year -> 6,000 + 11% x 600,000 = 72,000 (6,000 a month, 4.00%); 12,000,000 a year -> 616,000 + 35% x 7,900,000 = 3,381,000 + 9% surcharge 304,290 = 3,685,290; 600,000 -> 0; 1,200,000 -> 6,000; with 30,000 already deducted and 6 months left -> 7,000 a month. Slabs, surcharge rate and threshold are editable inputs labelled as examples, not claimed to be current. Limits: salaried only; user must enter taxable salary (after exempt allowances); no tax credits or bonus handling.",
+   "problems": []
+  },
+  {
    "key": "android/petrol-cost-splitter",
    "name": "Petrol Cost Splitter",
    "platform": "android",
@@ -6051,6 +7683,38 @@
    "problems": []
   },
   {
+   "key": "android/electricity-bill-calculator-pk",
+   "name": "Electricity Bill Calculator (PK)",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 28,
+    "errors": 7,
+    "validate": 18,
+    "inputs": 8,
+    "outputs": 12,
+    "readme": 667
+   },
+   "note": "Checked 250 units (12,700 - 12,450) on the example slabs: 100 x 22.44 + 100 x 28.91 + 50 x 33.10 = 6,790; duty 1.5% = 101.85; sales tax 18% = 1,222.20; TV fee 35 -> 8,149.05 (32.60 a unit all in); all units at the reached slab: 250 x 33.10 = 8,275 -> 9,923.63; FPA 2.50 adds 625 and 112.50 tax -> 8,886.55; 800 units on slabs alone = 29,471. Honest limits: rates are example NEPRA residential base rates (labelled as examples to replace from the bill); real bills may add fixed charges, QTA, income tax on large bills and slightly different tax bases, so this is an estimate. Two charging methods are offered because DISCO bills differ by consumer category.",
+   "problems": []
+  },
+  {
    "key": "android/wedding-expense-tracker",
    "name": "Wedding Expense Tracker",
    "platform": "android",
@@ -6240,6 +7904,38 @@
     "readme": 591
    },
    "note": "Checked the default day: blocks total 30+60+300+60+180+60+60+30 = 780 min = 13 h; 05:30-23:00 is 1,050 min so 4 h 30 min free in four gaps (07:00-08:00, 17:00-17:30, 18:30-20:00, 21:00-22:30). At 15:10 the office block has 1 h 50 min left and Kids' homework at 17:30 is next. Overlapping blocks are flagged, not double counted (09:00-10:30 and 10:00-11:00 cover 2 h). Plans stay within one day; 24:00 is allowed only as an end time. The 'time now' box is filled when the app opens and does not tick by itself.",
+   "problems": []
+  },
+  {
+   "key": "android/meeting-notes",
+   "name": "Meeting Notes",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 30,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 6,
+    "outputs": 9,
+    "readme": 586
+   },
+   "note": "Checked defaults (meeting 14 Dec, today 16 Dec 2026): 5 actions, 4 open, 1 done; Sana's 15 Dec call is 1 day overdue; Ali's 18 Dec quotation is due within 7 days; open per person Ali 1, Hina 1, Sana 1, Unassigned 1; 2 decisions; minutes text starts 'Weekly sales meeting, Monday, 14 December 2026'. Parsing: 'Call at 10:30 sharp' is not read as an owner; more than 3 words before a colon is not a name; 'by Friday' is kept in the task text, only YYYY-MM-DD dates become due dates; an owner who did not attend is flagged (first-name match). Limits: no reminders (no notifications in the framework); one meeting per screen.",
    "problems": []
   },
   {
@@ -6502,7 +8198,7 @@
    "key": "android/pros-and-cons",
    "name": "Pros and Cons",
    "platform": "android",
-   "score": 91,
+   "score": 92,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -6516,18 +8212,18 @@
     "useful": 6,
     "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
     "tests": 4,
-    "asserts": 14,
-    "errors": 3,
-    "validate": 2,
+    "asserts": 25,
+    "errors": 5,
+    "validate": 4,
     "inputs": 3,
-    "outputs": 7,
+    "outputs": 9,
     "readme": 578
    },
-   "note": "Checked defaults: pros 4+3+1 = 8 vs cons 5 -> leaning yes, 62% of the weight; strong/even verdicts tested. Added pros share line.",
+   "note": "Re-audit. Checked defaults: pros 4 + 3 + 1 = 8 vs cons 2 + 3 = 5 -> leaning yes (8 < 2 x 5), 8/13 = 62%; biggest reasons Higher salary (4) and Leave good team (3); 3 vs 4 -> leaning no; 1 vs 2 -> strong no. Limit: a simple weighted tally, not a decision method beyond that.",
    "problems": []
   },
   {
@@ -6935,15 +8631,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 12,
-    "errors": 3,
-    "validate": 6,
-    "inputs": 5,
-    "outputs": 4,
+    "tests": 6,
+    "asserts": 19,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 6,
+    "outputs": 6,
     "readme": 623
    },
-   "note": "Checked ranges: 500 seeded dice rolls stay in 1-6 and hit every face, 1,000 coin flips near 50%, unique draws of 10 from 1-10 give each once; reversed range refused. Added a sorted list for number draws.",
+   "note": "Re-audit. Seeded checks: 500 dice in 1-6 hit every face, 1,000 coins near half heads, 10 unique draws from 1-10 give each once, 5-5 gives 5 with a 1 in 1 chance, 1-100 a 1 in 100 chance; the dice total equals the sum of the faces shown. Limit: rolls happen when a field changes (framework recomputes then); not for lotteries or security.",
    "problems": []
   },
   {
@@ -7008,6 +8704,38 @@
     "readme": 631
    },
    "note": "Checked 4,850 + 10% = 5,335 / 4 = 1,333.75 -> 1,340 each, 25 extra; 2,000 + 16% + 10% = 2,520 / 3 = 840. Added collected-total row and bill cap.",
+   "problems": []
+  },
+  {
+   "key": "android/world-clock-mobile",
+   "name": "World Clock (mobile)",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 24,
+    "errors": 7,
+    "validate": 9,
+    "inputs": 4,
+    "outputs": 73,
+    "readme": 609
+   },
+   "note": "Checked against tz rules: 3:30 PM Karachi (UTC+5) on 16 Dec 2026 = Dubai 2:30 PM, London 10:30 AM (GMT), New York/Toronto 5:30 AM (EST), Riyadh 1:30 PM, Sydney 9:30 PM (AEDT +11); 11:30 PM Karachi = 5:30 AM Thursday Sydney (Tomorrow); 8 AM Karachi = 7 PM previous day in LA; 1 July: London -4:00 (BST), New York -9:00 (EDT), Kathmandu +0:45, Oslo 9:00 AM. Honest limit: not a ticking clock; the framework has no live timer, so times are worked out on opening or on a field change (said in the note). Differs from Time Zone Helper by letting you name your own list of people and places.",
    "problems": []
   },
   {
@@ -7203,6 +8931,38 @@
    "problems": []
   },
   {
+   "key": "android/formula-book",
+   "name": "Formula Book",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 26,
+    "errors": 6,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 44,
+    "readme": 580
+   },
+   "note": "17 formulas checked against textbook answers: x^2 - 5x + 6 -> 3 and 2; x^2 + 2x + 5 -> -1 +/- 2i; x^2 - 4x + 4 -> 2 repeated; 3-4-5 hypotenuse 5 and Heron area 6; circle r = 7 -> 153.938; SI 50,000 x 12% x 3 = 18,000; CI 100,000 at 10% for 2 years = 121,000; 100 m in 9.58 s = 10.4384 m/s = 37.5783 km/h; s = 1/2 x 9.8 x 3^2 = 44.1 m; KE 1/2 x 1000 x 20^2 = 200,000 J; PE 10 x 9.8 x 5 = 490 J; V = 2 x 110 = 220 V. Tiny answers use x 10^ form instead of rounding to 0. Limits: inputs are labelled a, b, c and the result says what each means (the framework cannot rename fields per formula); g is fixed at 9.8; Num.parse reads '1,5' as 15.",
+   "problems": []
+  },
+  {
    "key": "android/unit-circle-quiz",
    "name": "Unit Circle Quiz",
    "platform": "android",
@@ -7360,6 +9120,38 @@
     "readme": 661
    },
    "note": "Checked by hand: 42 of 60 is 70%; 12 classes in a row give 54/72 = 75%. 45/50 at 75% can miss 10 (45/60 = 75%). New term-end check: with 40 classes left, 75 of 100 are needed so attend at least 33, best possible 82%; with 10 left, 53 of 70 are needed, 11 more, so it is not possible.",
+   "problems": []
+  },
+  {
+   "key": "android/quiz-maker-mobile",
+   "name": "Quiz Maker (mobile)",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 30,
+    "errors": 9,
+    "validate": 15,
+    "inputs": 5,
+    "outputs": 12,
+    "readme": 603
+   },
+   "note": "Checked the default 5-question Pakistan quiz (key 1b 2c 3a 4b 5a: Islamabad, Hafeez Jalandhari, four provinces, K2, water boils at 100 C): answers 1b 2a 3a 4b 5a score 4/5 = 80%, pass at 50%, Q2 wrong; 'b, c' scores 2/5 = 40% with Q3-Q5 unanswered. Share view hides the * answers. Honest limit: there is no share intent; 'share' is the Copy result button, and the note says to paste into WhatsApp. No shuffling or timer.",
    "problems": []
   },
   {
@@ -7712,6 +9504,38 @@
     "readme": 604
    },
    "note": "Checked: Ali earns 3 (6 Dec) + 6 - 1 + 5 + 5 = 18, 15 this week, claimed ice cream 10, balance 8 so 2 more for the next ice cream; Sara 21, can claim ice cream or the cartoon hour, park trip needs 9 more; namaz done 10 times this week; 2 stars lost for fighting.",
+   "problems": []
+  },
+  {
+   "key": "android/family-contacts-card",
+   "name": "Family Contacts Card",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 26,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 6,
+    "outputs": 11,
+    "readme": 616
+   },
+   "note": "Checked by hand: 0300-1234567, +92 300 1234567, 0092 300 1234567, 923001234567 and +92 0300 1234567 all read as 0300-1234567 / +92 300 1234567; 021-34567890 is a Karachi landline (+92 21 34567890), 0544-123456 a 3-digit-code town line; defaults give 3 mobiles and 2 landlines, call order kept, helplines Rescue 1122, Police 15, Edhi 115, Fire 16. Limits: numbers are checked for shape and length only, not that they are in service; landline area-code grouping uses a short list of 2-digit codes, so a rare code may be grouped oddly (the digits are still right). A name containing a comma splits the line.",
    "problems": []
   },
   {
@@ -8163,6 +9987,70 @@
    "problems": []
   },
   {
+   "key": "android/wardrobe-organizer",
+   "name": "Wardrobe Organizer",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 24,
+    "errors": 7,
+    "validate": 11,
+    "inputs": 5,
+    "outputs": 16,
+    "readme": 606
+   },
+   "note": "Checked defaults on 16 Dec 2026: 7 items in 6 categories (Western 2); not worn in 12 months = party suit (Aug 2025), khussa (never), sweater (Jan 2025); value 3,600 + 12,000 + 6,000 + 4,000 + 2,500 + 2,400 = 30,500 with the joggers unpriced; cost per wear jeans 4,000/40 = 100 (best), party suit 12,000/2 = 6,000 (costliest); winter-ready = 6 (winter + all-season). Boundary: worn exactly 12 months ago counts as idle, a day later does not. Limits: no photos; names with commas split the line.",
+   "problems": []
+  },
+  {
+   "key": "android/home-inventory-mobile",
+   "name": "Home Inventory (mobile)",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 22,
+    "errors": 8,
+    "validate": 11,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 619
+   },
+   "note": "Checked by hand on 16 Dec 2026 at 10% a year (reducing balance, whole months): TV 145,000 x 0.9^2 = 117,450; fridge 36 months 120,000 x 0.729 = 87,480; gold at 0% = 900,000; laptop 1 year at 25% = 135,000; AC 18 months 165,000 x 0.9^1.5 = 140,879; motorcycle 2 years at 15% = 166,175; total 1,546,984 vs cover 1,200,000 = short by 346,984; bedroom 1,040,879. Limits: worth-now is a rough straight rate, not a market or insurer's valuation; no photos (the note tells users to keep receipts and photos).",
+   "problems": []
+  },
+  {
    "key": "android/trip-planner",
    "name": "Trip Planner",
    "platform": "android",
@@ -8320,6 +10208,38 @@
     "readme": 604
    },
    "note": "Checked by hand: 40 L tank with 15% reserve at 13 km/L gives 442 km per fill; 1,200 km from full needs 2 stops (latest at km 442 and 884), 92.3 L costing 24,462 at 265, of which at least 58.3 L must be bought on the way.",
+   "problems": []
+  },
+  {
+   "key": "android/hotel-booking-notes",
+   "name": "Hotel Booking Notes",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 30,
+    "errors": 7,
+    "validate": 15,
+    "inputs": 5,
+    "outputs": 11,
+    "readme": 612
+   },
+   "note": "Checked defaults on 16 Dec 2026: nights 2 + 3 + 2 + 2 = 9 (7 ahead); still to pay 42,000 - 10,000 = 32,000 plus 18,000 = 50,000; total 191,000, paid 141,000; next check-in PC Lahore 24 Dec in 8 days; free cancellation for PC ends 18 Dec (in 2 days); 1 night (26 Dec) with no room between Lahore and Skardu; back-to-back stays are neither a clash nor a gap; overlapping stays are flagged as a double booking. On 28 Dec it shows the current stay and Hotel One's cancel deadline as 'today'. Limits: one currency for the whole list; no reminders (the framework has no notifications), deadlines show when the app is opened.",
    "problems": []
   },
   {
@@ -8640,6 +10560,38 @@
     "readme": 595
    },
    "note": "Checked by hand: 1 Oct to 16 Dec 2026 is 76 days, saving 34,200 at 450 a day and 50.7 hours at 40 min; day 90 is Wed 30 Dec, 14 days away. With 6 days against a best of 21, day 22 beats it, 16 days on.",
+   "problems": []
+  },
+  {
+   "key": "android/life-goals-board",
+   "name": "Life Goals Board",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 24,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 606
+   },
+   "note": "Checked by hand: board started 1 Jan 2026, today 16 Dec 2026 = 349 days. Umrah by 31 Mar 2027: 349/454 = 76.9% expected vs 40% -> behind; savings by 31 Dec 2027: 349/729 = 47.9% vs 45% -> on track (within 10 points); ACCA from 1 Sep 2025: 471/1033 = 45.6% vs 30% -> behind; 10K target 31 Oct passed 46 days ago -> overdue; average (40+45+80+30+100+10)/6 = 50.8%; Umrah needs 60 points over 105 days = 17.4% a month. Limits: progress is self-reported and assumed to grow evenly; it is a text board grouped by area, not pictures (the framework shows text only).",
    "problems": []
   },
   {

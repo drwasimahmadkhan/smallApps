@@ -16,12 +16,18 @@ def compute(v: dict) -> Result:
     if mode == core.MODES[1] and not any(typed.values()):
         fail("Type at least one new value, or choose 'Set exactly as typed' to clear the details.")
     out = output_file(v["out"], src.with_name(f"{src.stem} edited.pdf"), ".pdf")
+    restricted = core.is_restricted(src)
     new = core.write_meta(src, out, typed, mode == core.MODES[1])
     changed = sum(1 for k in core.FIELDS if old[k] != new[k])
+    note = "The original file is unchanged."
+    if restricted:
+        note += (" The original had printing or copying restrictions (opens without a password); the edited copy "
+                 "has none. Keep the original if those restrictions matter.")
     return Result(columns=["Field", "Before", "After"],
                   rows=[[k.title(), old[k], new[k]] for k in core.FIELDS],
-                  items=[("Saved as", str(out)), ("Fields changed", str(changed))],
-                  note="The original file is unchanged.")
+                  items=[("Saved as", str(out)), ("Fields changed", str(changed)),
+                         ("Restrictions", "removed in the copy" if restricted else "none")],
+                  note=note)
 
 
 SPEC = {

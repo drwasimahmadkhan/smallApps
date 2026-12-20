@@ -17,6 +17,14 @@ def boxes(w: int, h: int, rows: int, cols: int) -> list[tuple[int, int, int, int
     return [(xs[c], ys[r], xs[c + 1], ys[r + 1]) for r in range(rows) for c in range(cols)]
 
 
+def keep_depth(img):
+    """16-bit scans in big-endian or 32-bit form as plain 16-bit, which PNG and TIFF can save.
+    Saving those forms directly turned every tile white (values above 255 were clipped)."""
+    if img.mode in ("I;16B", "I;16L", "I;16N", "I"):
+        return img.convert("I").convert("I;16")
+    return img
+
+
 def tile_name(stem: str, k: int, rows: int, cols: int, naming: str) -> str:
     """Name for tile k (0 = top-left). Instagram shows the newest post top-left, so the
     bottom-right tile is posted first."""
