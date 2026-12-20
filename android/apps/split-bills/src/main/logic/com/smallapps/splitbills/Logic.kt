@@ -9,10 +9,13 @@ import com.smallapps.common.fail
 
 data class Expense(val payer: String, val amount: Double, val among: List<String>)
 
-/** Lines like "Ali paid 3000 for dinner" or "Sara paid 1200 for taxi: Sara, Ali". No list after ":" means everyone. */
+/**
+ * Lines like "Ali paid 3000 for dinner", "Ali paid Rs 3,000" or "Sara paid 1200 for taxi: Sara, Ali". No list after ":"
+ * means everyone. Line numbers in messages are the lines as typed, blank lines included.
+ */
 fun parseExpenses(text: String?, people: List<String>): List<Expense> {
-    val re = Regex("""^\s*(.+?)\s+paid\s+([\d,.]+)(?:\s+for\s+[^:]*)?(?::\s*(.+))?$""", RegexOption.IGNORE_CASE)
-    val out = text.orEmpty().lines().filter { it.isNotBlank() }.mapIndexed { i, line ->
+    val re = Regex("""^\s*(.+?)\s+paid\s+(?:rs\.?\s*)?([\d,.]+)(?:\s*rupees)?(?:\s+for\s+[^:]*)?(?::\s*(.+))?$""", RegexOption.IGNORE_CASE)
+    val out = text.orEmpty().lines().withIndex().filter { it.value.isNotBlank() }.map { (i, line) ->
         val m = re.matchEntire(line) ?: fail("Line ${i + 1}: write it like \"Ali paid 3000 for dinner\".")
         val payer = find(people, m.groupValues[1], i)
         val among = m.groupValues[3].takeIf { it.isNotBlank() }?.split(",")?.map { find(people, it, i) }?.distinct() ?: people
@@ -59,6 +62,6 @@ fun buildSpec() = AppSpec(
         items = listOf("Total spent" to Num.fmt(exp.sumOf { it.amount }), "Transfers needed" to "${moves.size}",
             "Biggest payer" to exp.groupBy { it.payer }.mapValues { (_, l) -> l.sumOf { it.amount } }.maxBy { it.value }.let { "${it.key} (${Num.fmt(it.value)})" }),
         columns = listOf("Who pays", "To", "Amount"), rows = moves.map { listOf(it.first, it.second, Num.fmt(it.third)) },
-        text = people.joinToString("\n") { p -> val n = net[p]!!; "$p: " + if (n >= 0) "gets back ${Num.fmt(n)}" else "owes ${Num.fmt(-n)}" },
+        text = people.joinToString("\n") { p -> val n = net[p]!!; "$p: " + when { n >= 0.005 -> "gets back ${Num.fmt(n)}"; n <= -0.005 -> "owes ${Num.fmt(-n)}"; else -> "settled" } },
     )
 }

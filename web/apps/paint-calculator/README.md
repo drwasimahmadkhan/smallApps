@@ -8,7 +8,7 @@ How much paint a room needs.
 
 ## Features
 
-- Walls from room length, width and height
+- Walls from room length, width and height, in metres or feet
 - Takes off doors and windows
 - Ceiling optional, any number of coats
 - Litres and number of tins to buy

@@ -21,18 +21,23 @@
     return true;
   }
   function gcdB(a, b) { while (b) [a, b] = [b, a % b]; return a < 0n ? -a : a; }
-  function rho(n) {
+  /** Pollard's rho within a shared step budget, so a hard 30-digit number cannot freeze the page. */
+  function rho(n, budget) {
     if (n % 2n === 0n) return 2n;
     for (let c = 1n; c < 50n; c++) {
       let x = 2n, y = 2n, d = 1n;
       const f = v => (v * v + c) % n;
-      while (d === 1n) { x = f(x); y = f(f(y)); d = gcdB(x > y ? x - y : y - x, n); }
+      while (d === 1n) {
+        if (budget.left-- <= 0) return null;
+        x = f(x); y = f(f(y)); d = gcdB(x > y ? x - y : y - x, n);
+      }
       if (d !== n) return d;
     }
     return null;
   }
   /** Prime factors as a sorted map {prime: exponent}; `complete` is false if a part could not be split. */
-  function factorize(n) {
+  function factorize(n, budget) {
+    budget = budget || { left: 300000 };
     const out = new Map(); let complete = true;
     const add = p => out.set(p, (out.get(p) || 0) + 1);
     let x = n;
@@ -41,18 +46,31 @@
     while (stack.length) {
       const m = stack.pop();
       if (isPrimeBig(m)) { add(m); continue; }
-      const d = rho(m);
+      const d = rho(m, budget);
       if (!d) { add(m); complete = false; continue; }
       stack.push(d, m / d);
     }
     return { factors: new Map([...out].sort((a, b) => (a[0] < b[0] ? -1 : 1))), complete };
   }
-  function factorText(n) {
-    const r = factorize(n);
+  function factorText(n, budget) {
+    const r = factorize(n, budget);
     const s = [...r.factors].map(([p, k]) => (k > 1 ? p + '^' + k : String(p))).join(' × ') || '1';
-    return r.complete ? s : s + ' (last part not split)';
+    return r.complete ? s : s + ' (last part too large to split quickly)';
   }
-  function factor(n) { return factorText(n); }
+  function factor(n, budget) { return factorText(n, budget); }
+  /** Euclid's algorithm for the HCF, one division per row: a = q × b + r. */
+  function euclid(nums) {
+    const rows = [];
+    let h = nums[0];
+    for (const n of nums.slice(1)) {
+      let a = h > n ? h : n, b = h > n ? n : h;
+      if (nums.length > 2) rows.push([`HCF(${h}, ${n})`, '']);
+      while (b) { const q = a / b, r = a % b; rows.push([String(rows.length + 1), `${a} = ${q} × ${b} + ${r}`]); [a, b] = [b, r]; }
+      h = a;
+      if (nums.length > 2) rows.push(['', `HCF so far: ${h}`]);
+    }
+    return rows;
+  }
   function parse(text) {
     const parts = String(text).split(/[\s,;]+/).filter(Boolean);
     if (parts.length < 2) L.fail('Enter at least two whole numbers.');
@@ -64,17 +82,23 @@
     return { hcf: h, lcm: l };
   }
   const spec = {
-    inputs: [{ id: 'nums', label: 'Numbers (separated by commas or spaces)', type: 'text', value: '12, 18, 30' }],
+    inputs: [{ id: 'nums', label: 'Numbers (separated by commas or spaces)', type: 'text', value: '12, 18, 30' },
+      { id: 'show', label: 'Show working', type: 'select', value: 'factors', options: [{ value: 'factors', label: 'Prime factors of each number' }, { value: 'euclid', label: "Euclid's division steps for the HCF" }] }],
     compute(v) {
       const nums = parse(v.nums);
       if (nums.length > 100) L.fail('Enter at most 100 numbers.');
+      const show = v.show || 'factors';
+      L.choice({ factors: 1, euclid: 1 }, show, 'way to show the working');
       const r = calc(nums);
-      const items = [{ label: 'HCF (GCD)', value: String(r.hcf) }, { label: 'LCM', value: String(r.lcm) }, { label: 'HCF prime factors', value: factor(r.hcf) }];
-      if (r.lcm < 10n ** 30n) items.push({ label: 'LCM prime factors', value: factor(r.lcm) });
+      const budget = { left: 300000 }; // about a second of factoring for the whole page
+      const items = [{ label: 'HCF (GCD)', value: String(r.hcf) }, { label: 'LCM', value: String(r.lcm) }, { label: 'HCF prime factors', value: factor(r.hcf, budget) }];
+      if (r.lcm < 10n ** 30n) items.push({ label: 'LCM prime factors', value: factor(r.lcm, budget) });
       items.push({ label: 'Co-prime (HCF is 1)?', value: r.hcf === 1n ? 'Yes' : 'No' });
-      return { items,
-        table: { caption: 'Prime factors', columns: ['Number', 'Prime factors', 'LCM ÷ number'], rows: nums.map(n => [String(n), factor(n), String(r.lcm / n)]) } };
+      const table = show === 'euclid'
+        ? { caption: "Euclid's algorithm: divide, then divide the divisor by the remainder until the remainder is 0", columns: ['Step', 'Division'], rows: euclid(nums), limit: 500 }
+        : { caption: 'Prime factors', columns: ['Number', 'Prime factors', 'LCM ÷ number'], rows: nums.map(n => [String(n), factor(n, budget), String(r.lcm / n)]) };
+      return { items, table };
     }
   };
-  return { meta, spec, calc, parse, factor };
+  return { meta, spec, calc, parse, factor, euclid };
 });

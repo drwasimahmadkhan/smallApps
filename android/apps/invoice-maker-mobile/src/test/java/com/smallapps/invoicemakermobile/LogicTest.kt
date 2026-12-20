@@ -29,12 +29,18 @@ class LogicTest {
         assertEquals("Wire, cable", i[0].desc); assertEquals(833.33, i[0].amount, 1e-9); assertEquals("833.33", money(i[0].amount))
     }
     @Test fun bad() {
-        val e = assertThrows(InputError::class.java) { parseItems("Wiring, 6, 4,500") }
+        val e = assertThrows(InputError::class.java) { parseItems("Wiring, 6, 4, 500") }   // a space split the rate
         assertEquals("Item line 1: don't put commas inside numbers. Write 4500, not 4,500.", e.message)
         assertThrows(InputError::class.java) { parseItems("Wiring, 6") }
         assertThrows(InputError::class.java) { parseItems("Wiring, 0, 4500") }
         assertThrows(InputError::class.java) { parseItems("") }
         assertThrows(InputError::class.java) { s.compute(d + ("tax" to "120")) }
         assertThrows(InputError::class.java) { s.compute(d + ("due" to "2.5")) }
+    }
+
+    @Test fun groupedRateIsRead() {
+        val i = parseItems("Wiring, 6, 4,500\nFan fitting, kitchen, 2, 1,25,000")
+        assertEquals(6.0, i[0].qty, 0.0); assertEquals(4500.0, i[0].rate, 0.0)
+        assertEquals("Fan fitting, kitchen", i[1].desc); assertEquals(125000.0, i[1].rate, 0.0)
     }
 }

@@ -3,6 +3,7 @@ package com.smallapps.orderbook
 import com.smallapps.common.InputError
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
@@ -34,5 +35,10 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseOrders("Sana, Cake, abc, 2000, 2026-12-18") }
         val e = assertThrows(InputError::class.java) { s.compute(d + ("window" to "0")) }
         assertEquals("Days ahead must be at least 1.", e.message)
+    }
+
+    @Test fun groupedAmountsAreRead() {
+        val o = parseOrders("Sana, Cake 2 kg, 6,500, 2,000, 2026-12-18, delivered")[0]
+        assertEquals(6500.0, o.amount, 0.0); assertEquals(2000.0, o.advance, 0.0); assertTrue(o.delivered)
     }
 }

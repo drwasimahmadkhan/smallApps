@@ -12,6 +12,7 @@ Binary, octal, decimal and hexadecimal conversion.
 - Exact for very large whole numbers
 - Accepts 0x, 0b and 0o prefixes
 - Negative numbers, with two's complement at 8 to 64 bits
+- Shows how the same bits read as signed and unsigned
 
 ## Run
 

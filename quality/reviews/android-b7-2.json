@@ -1,0 +1,172 @@
+{
+ "android/family-shopping-list": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: still to buy atta 1,250 + oil 3 x 560 + milk 6 x 220 + tomatoes 2 x 120 + milk 2 x 220 + shampoo 650 = Rs 5,580 (6 items); bought eggs 360 + sugar 2 x 150 = 660; whole list 6,240 is 240 over a 6,000 budget; Bilal still buys 1,250 + 1,680 + 440 = 3,370; milk asked for twice (Sara 6, Ammi 2). Honest limit: the phone keeps one list and cannot sync between family phones; sharing is by Copy result into the family WhatsApp group, and the note says so.",
+  "fixed": [
+   "Added a 'For <name>' line when one person's view is chosen, so each shopper sees their own count and total"
+  ],
+  "drop": false
+ },
+ "android/load-shedding-schedule": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: cuts 07-08, 12-13, 16:30-18, 23:00-00:30 = 5 h off, 19 h on; at 11:15 the next cut is 45 min away and 'get ready' (30 min before) is 11:30; at 12:20 power is back at 13:00 and the next cut 16:30 is 40 min + 3 h 30 = 4 h 10 min away; at 00:10 the overnight cut ends in 20 min; longest stretch with power 00:30-07:00 = 6 h 30; a 1 h UPS is 30 min short for the 1.5 h cuts. Honest limits: the framework has no alarms or notifications, so 'reminder' is a get-ready time to read or set on the phone clock (stated in the note); one daily schedule, not a weekly rota.",
+  "fixed": [
+   "The next cut is marked 'Next' in the table even when it is an after-midnight slot that already happened today"
+  ],
+  "drop": false
+ },
+ "android/party-planner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: coming 7 adults + 5 children (12); maybes 4 and no-reply 2; at 50% adults 7 + 5 x 0.5 = 9.5 -> 10, children 5 + 0.5 -> 6; portions 10 + 6 x 0.5 = 13 x Rs 1,500 = Rs 19,500; 'buy decorations' due 15 Dec is 1 day overdue on 16 Dec; party on Sunday 20 Dec is 4 days away. Food cost is a rough per-head guide and the note says so.",
+  "fixed": [
+   "Grammar for one invite / one child",
+   "Clearer label for the most seats needed (it counts maybes and no-replies)"
+  ],
+  "drop": false
+ },
+ "android/trip-planner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 22 Dec 2026 is a Tuesday, 4 days end Friday 25 Dec (3 nights); costs day 1 4,000 + 36,000 = 40,000, day 2 11,500, day 3 6,000, day 4 20,000 = Rs 77,500 / 4 people = Rs 19,375; on 23 Dec it shows day 2's plan; a 3-day plan with nothing on day 2 and two 10:00 items flags both. Honest limit: clashes are same start time only (no durations).",
+  "fixed": [
+   "Trips over New Year show both years",
+   "A plan with no costs says 'No costs entered' instead of naming a Rs 0 costliest day"
+  ],
+  "drop": false
+ },
+ "android/currency-quick-convert": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 250 AED x 76.5 = 19,125 PKR, plus 4% = 765 -> 19,890 PKR, effective 79.56 per AED; the other way 10,000 PKR / 76.5 = 130.72 AED, after the charge 10,000 / 79.56 = 125.69 AED; 37.5 SAR x 74.9 = 2,808.75. Rate and card charge are inputs labelled as examples, not live rates. Differs from the existing Currency Converter by the travel card/exchange charge and the quick price table.",
+  "fixed": [
+   "Quick-table amounts written as 1,000 or 12,50,000 are read as one number, while '1,5,10' is read as three amounts instead of 1,510"
+  ],
+  "drop": false
+ },
+ "android/places-visited-log": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 6 visits = 5 cities in 3 countries; 2026 trips Lahore and Istanbul; Lahore stars (5 + 4) / 2 = 4.5; best rated Istanbul and Skardu at 5; last trip 5 Nov to 16 Dec = 41 days; sort orders and the 'Mosque' search (Istanbul, Lahore) checked. Future dates and stars outside 1-5 are refused.",
+  "fixed": [
+   "'By country' now says cities, e.g. 'Pakistan (3 cities)', instead of a bare number"
+  ],
+  "drop": false
+ },
+ "android/daily-gratitude": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 10-16 Dec counts 3,2,3,3,3,3,2 = 19; today has 2 of 3 so the streak counts back from 15 Dec: 15,14,13,12 = 4 (11 Dec had 2); with a goal of 2 it is 7; 'Ammi' appears on 4 days, 'chai' on 3; 16 Dec is day 350 so the prompt is the first of ten; on 18 Dec the newest entry a week old is 11 Dec.",
+  "fixed": [
+   "Streak note 'finish today to keep it going' only shows when there is a streak to keep"
+  ],
+  "drop": false
+ },
+ "android/flashcards-mobile": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with waits 1,2,4,8,16 days: box 3 studied 12 Dec is due 16 Dec, box 5 from 5 Dec is due 21 Dec, box 2 from 15 Dec is due 17 Dec, new cards are due; after marking 1, 2, 6 right and 4 wrong, card 1 moves to box 4 (next 24 Dec), card 4 back to box 1 (17 Dec), score 3 of 4. Honest limit: the screen cannot flip cards or write back to the deck, so answers are hidden behind a 'Show answers' tick and the updated deck is copied from the result and pasted back; the help says so.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/math-quiz": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 7+8=15, 10-7=3, 7x8=56, 63/7=9; tests work each generated question out from its printed text, check subtraction never goes below zero and division is exact for every level, and score 8 of 9 with 1:30 for 9 answers = 10 s each, 4 s over a 6 s target. Honest limit: the framework has no live timer, so the user times themselves with the phone stopwatch and types the time (the field and note say so); a quiz number keeps questions fixed while answers are typed.",
+  "fixed": [
+   "Help text tells users to type 1250, not 1,250, since commas separate answers"
+  ],
+  "drop": false
+ },
+ "android/quran-recitation-tracker": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: pages 1-162 of the 604-page Madani mushaf = 26.8%; page 163 is in Juz 9 (Juz n starts at page 20(n-1)+2, Juz 30 at 582); read today so 17 Dec to 15 Jan = 30 days for 442 pages = 15 a day; last 7 days 72 pages = 10.3 a day -> about 43 days (28 Jan 2027); a 30-page booklet read 1-20, 21-30 then 1-5 counts one khatam and 16.7%. Other mushaf sizes give approximate Juz, labelled 'about'.",
+  "fixed": [
+   "A finish date of today no longer says 'the date has passed'",
+   "After a finished khatam the next page says to start a new khatam instead of 'read the pages you skipped'"
+  ],
+  "drop": false
+ },
+ "android/tasbeeh-counter": {
+  "useful": 6,
+  "complete": 6,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: Tasbeeh-e-Fatimah 33 + 33 + 34 = 100; 45 counted = SubhanAllah done and 12 of 33 Alhamdulillah; on a 33-bead tasbih 45 = 1 round + 12 and 100 = 3 rounds + 1; daily targets: Durood 70 + 30 on 15 Dec counts as met, so all targets met 14-15 Dec = 2 days; last 7 days 300 + 300 + 133 = 733. Honest limit: the framework has no tap button, so this is not a tap counter; the user types the count from their beads or hand counter and the app shows where they are and tracks daily targets. The note says this plainly.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/calculator-with-history": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 1,250 + 340 = 1,590, x 3 = 4,770, - 500 = 4,270; 12,500 / 4 = 3,125, + 17% = 3,656.25; 45 x 120 = 5,400, - 10% = 4,860; M (280) x 3 = 840; GT 4,270 + 3,656.25 + 4,860 + 840 = 13,626.25. Also 2 + 3 x 4 = 14, -2^2 = -4, 2^3^2 = 512, 2,000 + 10% = 2,200 like a pocket calculator, 1,25,000 read as 125,000. Division by zero, square roots of negatives and results over 1e15 are refused.",
+  "fixed": [
+   "Carry-on lines are evaluated through 'ans' instead of pasting the previous result as text, which broke for results printed in E-notation",
+   "Help explains how to start a new sum with a minus number"
+  ],
+  "drop": false
+ },
+ "android/multiplication-tables": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 8,
+  "note": "Checked by hand: 7x3 = 21, 7x10 = 70, 12x12 = 144, -3x2 = -6; quiz questions are unique multiples of the table; a 5-question quiz answered with one wrong and one blank scores 3 of 4, each expected answer worked out from the question text in the test.",
+  "fixed": [
+   "Quizzes used a fresh random seed on every recompute, so questions changed whenever any field changed, and the note told users to 'press again' though there is no such button; a quiz number now fixes the questions",
+   "Answers were shown next to the questions; they are now hidden until answered or 'Show all the answers' is ticked",
+   "Added an answers box that marks each answer and lists the ones to practise"
+  ],
+  "drop": false
+ },
+ "android/physics-solver": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: F = 12 x 2.5 = 30 N; R = 230 / 23 = 10 ohm; KE 18 J with 4 kg gives 3 m/s; light at 3e8 m/s and 6e14 Hz has wavelength 5 x 10^-7 m; with g = 10, 70 kg weighs 700 N and 2 kg raised 5 m stores 100 J.",
+  "fixed": [
+   "Small results were rounded to 6 decimals, so 5e-7 m showed as 0.000001 and 2e-7 as 0; results now keep 4 significant figures and use powers of ten when tiny or huge",
+   "Added a gravity input (9.81 by default; many textbooks use 9.8 or 10) used by weight and potential energy"
+  ],
+  "drop": false
+ },
+ "android/luggage-weight-check": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: checked 24.2 + 12.6 = 36.8 of 40 kg; big suitcase 1.2 over 23 kg, small has 10.4 kg room; cabin 7.5 is 0.5 over 7 and fits in the small suitcase; 26 + 22 = 48 kg is 8 over with no bag able to take the 3 kg extra; 45 kg checked at 2,000 per kg over 40 = 10,000.",
+  "fixed": [
+   "Two bags with the same name gave tips like 'move from Suitcase to Suitcase' (rooms were keyed by name); bags are now numbered and tracked by position",
+   "The cabin-to-checked tip could push a bag over its piece limit; it now names a bag with room, or says none has room",
+   "When no bag can take an overweight bag's extra, the app now says so instead of staying silent"
+  ],
+  "drop": false
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "android/counter-tally": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: Gate A 120+64 = 184, Gate B 95, Gate C 41 -> 320 of a 400 target = 80 to go (80%), shares 57.5% / 29.7% / 12.8%; with a saved 'Gate D, 30' at Rs 500 -> 350, Rs 175,000, 117% of a 300 target. Pace: 30 counts in 2 minutes = 15 a minute. Live part: big +1 button, -1, Save (puts 'name, count' into the sheet), hold-to-clear, optional volume-key counting. Limits: one running counter at a time (saved counts make the list); the live count joins the sheet only when you press Save.",
+  "fixed": [
+   "Target refused decimals silently by rounding; now it must be a whole number, with a test",
+   "Rows of three buttons overflowed on 320 dp phones because of the default button min width; min width set to 0"
+  ],
+  "drop": false
+ },
+ "android/azkar-counter": {
+  "useful": 9,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked the list against Hisn al-Muslim (morning and evening chapter): Ayat al-Kursi 1, Ikhlas/Falaq/Nas 3 each, Sayyid al-Istighfar 1, Bismillahil-ladhi 3, Raditu billahi 3, Hasbiyallahu 7, Tahlil 10, Tasbih 100, Salawat 10, plus 'adada khalqihi' 3 (morning) and 'A'udhu bi-kalimatillahit-tammati' 3 (evening): 147 recitations per set, worked by hand. Streaks checked by hand on the sample log (both 2 days, morning 5, evening 2; last 7 days 5 and 4). Limits: a selection of the chapter only, transliteration only (no Arabic script), long adhkar show opening words to be read in full from the book; the live counter uses the built-in list (it cannot be edited).",
+  "fixed": [
+   "Note now says plainly that the list is a selection of the chapter, not all of it"
+  ],
+  "drop": false
+ },
+ "android/pomodoro-focus": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: sample log 150+200+200+225 = 775 min = 12 h 55 min over 27 sessions, 775/7 = 110.7 -> about 1 h 51 min a day; goal 8 met on 16 Dec only -> 1 day in a row; a 25/5/15 round of 4 = 100+15+15 = 2 h 10 min; long break after the 4th and 8th focus. Live timer: Start/Pause/Resume, Skip, Stop, beeps at the end of each part, saves each finished focus session to the stats with the 'Working on' text. Limits: no background running or notifications (no permission); the timer pauses when you leave the app, and keeps going through a screen rotation.",
+  "fixed": [
+   "Start/Skip/Stop row could be cut on narrow phones; buttons now shrink and wrap"
+  ],
+  "drop": false
+ },
+ "android/meditation-timer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 15 s settling in + 20 min with bells every 5 min -> start 0:15, interval bells 5:15, 10:15, 15:15, end 20:15 (the 20-minute interval bell is the end bell, not doubled); a late tick still rings a bell exactly once (due() window test). Log: 60 min on 4 of the last 7 days, 3 days in a row at a 10-minute goal. Stopping early saves whole minutes sat (2 min 5 s -> 2). Limits: the 'bells' are soft beeps from ToneGenerator, not recorded bell sounds; nothing runs in the background, so leaving the app pauses the sit.",
+  "fixed": [
+   "Start/Stop row could overflow on 320 dp phones; buttons now shrink"
+  ],
+  "drop": false
+ },
+ "android/breathing-coach": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: box 4-4-4-4 = 16 s, 3.75 -> 3.8 breaths a minute, 3 minutes = 11 breaths = 2 min 56 s; 4-7-8 = 19 s, 9 breaths in 3 min = 2 min 51 s with 36 s in, 63 s holding, 72 s out; 5.5-5.5 = 16 breaths. momentAt checked at several times (e.g. 15 s into 4-7-8 is breathing out, 4 s left, circle half full). Live part: a growing and shrinking circle drawn on a Canvas, step and seconds, breath count, optional soft beep. Limits: no medical claims; a safety line says to stop if dizzy. The circle runs only while the app is open.",
+  "fixed": [
+   "Custom views now have the plain (Context) constructor",
+   "Session is kept (paused) through a screen rotation instead of being lost"
+  ],
+  "drop": false
+ },
+ "android/eye-exercise-reminder": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 09:00-17:00 every 20 min = 24 steps, the one at 17:00 is the end of work -> 23 breaks (09:20 to 16:40), 23 x 20 s = 7 min 40 s; 20 ft = 6.1 m; night shift 22:00-06:00 every 30 min -> 15 breaks, last 05:30 next day. Live timer: 20 minutes of work, beep, 20-second look-away countdown, beep, saves the break, repeats; 'Break now' jumps to a break. Honest limit (in the app's note): with no notification or alarm permission it cannot remind you in the background, so it works when left open on the desk while you use a computer or read; the screen stays on while it runs.",
+  "fixed": [
+   "Three-button row overflowed on narrow phones; buttons now shrink and long labels wrap"
+  ],
+  "drop": false
+ },
+ "android/metronome": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 120 BPM -> 500 ms a beat, 4/4 bar 2 s, 32 bars 1:04; delay table quarter 500 / dotted 750 / triplet 333.3, 32nd dotted 93.75 -> 93.8; 6/8 counted in eighths makes a quarter 1000 ms; 100 BPM x 128 beats = 76.8 s -> 1:17. Tap tempo: taps 500 ms apart = 120 BPM, a pause over 2 s starts again, only the last 8 taps count. Live part: BPM -5/-1/+1/+5, beats a bar, tap tempo, accented first beat, beat dots; clicks are scheduled from a fixed anchor so they do not drift, and a tempo change keeps the beat. Limits: clicks come from ToneGenerator and can wobble by a few ms; the live metronome plays beats only (the subdivision choice is for the spacing table); tempo names are rough ranges.",
+  "fixed": [
+   "Changing the tempo mid-play reset the bar accent; a separate beat counter keeps the accent on beat 1",
+   "Subdivision field relabelled so it does not suggest the live metronome plays subdivisions",
+   "Four step buttons overflowed on narrow phones"
+  ],
+  "drop": false
+ },
+ "android/night-light": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Colour from Tanner Helland's blackbody fit, worked by hand: 2,700 K -> 255, 167, 87 (#FFA757); 1,900 K -> 255, 132, 0; 2,200 K -> 255, 146, 39; 6,500 K -> 255, 254, 250; 10,000 K red 202. 30 min from 22:00 -> 22:30; battery 80% at 5%/h -> 77.5% after, 16 h in all; 10% lasts only 2 h, so it says the battery runs out first. Live part: full-screen colour at the chosen window brightness, keeps the screen on only for the chosen minutes, then restores brightness so the phone can sleep; tap or Back turns it off. Limits: works only while the app is open; very low brightness is limited by each phone's minimum; battery use per hour is an example input, not a measured figure.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/whiteboard": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand on the sample notes: 4 tasks, 1 done, 2 plain points, 36 words; per person Sara 1 open 1 done, Usman 1 open, Bilal 1 open; share text in numbered, bullet and plain styles. Drawing maths tested: Ramer-Douglas-Peucker keeps the corner of an L (distance 20/sqrt 2 = 14.1) and drops a 1-unit wobble; smoothing midpoints; save/load round trip and damaged saves refused. Live part: finger drawing in 4 colours and an eraser, thin/thick, undo, hold-to-clear, saved on the phone, Share notes (text) and Share drawing. Limits: Share drawing saves the picture through MediaStore, which needs no permission only on Android 10+; on Android 8-9 the app says so and suggests a screenshot. No multi-page boards.",
+  "fixed": [
+   "An e-mail address in a task (ali@gmail.com) was read as a person 'gmail.com'; mentions now need @ at the start of a word, with a test",
+   "Strokes dragged past the board edge could save points that failed to load and wiped the board; points are now kept on the board",
+   "Very long single strokes are capped so simplifying cannot recurse too deep"
+  ],
+  "drop": false
+ }
+}

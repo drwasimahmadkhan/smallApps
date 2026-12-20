@@ -1,0 +1,4 @@
+# Location for the live GPS speed, only while the screen is open (asked when you press Start)
+android.permission.ACCESS_FINE_LOCATION
+# Android 12+ needs the approximate one asked for together with the precise one
+android.permission.ACCESS_COARSE_LOCATION

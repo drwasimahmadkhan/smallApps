@@ -5,17 +5,18 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
-data class Staff(val name: String, val salary: Double, val absent: Double, val advance: Double, val overtime: Double)
+data class Staff(val name: String, val salary: Double, val absent: Double, val advance: Double, val overtime: Double, val line: Int = 0)
 
 /** Lines like "Imran, 32000, 2, 5000, 6" (name, monthly salary, days absent, advance taken, overtime hours). */
 fun parseStaff(text: String?): List<Staff> {
-    val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+    val out = text.orEmpty().lines().withIndex().filter { it.value.isNotBlank() }.map { (i, line) ->
+        val p = Rows.fields(line.trim(), 2..5)
         if (p.size !in 2..5 || p[0].isEmpty()) fail("Line ${i + 1}: write name, salary, days absent, advance, overtime hours, like \"Imran, 32000, 2, 5000, 6\".")
         fun opt(k: Int, label: String, max: Double? = null) = p.getOrNull(k)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it, "$label on line ${i + 1}", min = 0.0, max = max) } ?: 0.0
-        Staff(p[0], Num.parse(p[1], "Salary on line ${i + 1}", positive = true, max = 1e9), opt(2, "Days absent", 31.0), opt(3, "Advance", 1e9), opt(4, "Overtime hours", 400.0))
+        Staff(p[0], Num.parse(p[1], "Salary on line ${i + 1}", positive = true, max = 1e9), opt(2, "Days absent", 31.0), opt(3, "Advance", 1e9), opt(4, "Overtime hours", 400.0), i + 1)
     }
     if (out.isEmpty()) fail("Add at least one staff member.")
     return out
@@ -39,7 +40,8 @@ fun buildSpec() = AppSpec(
     var cuts = 0.0; var ots = 0.0
     val rows = staff.map { s ->
         val day = s.salary / days
-        val cut = Num.round(day * minOf(s.absent, days.toDouble()), 0)
+        if (s.absent > days) fail("Line ${s.line}: ${s.name} has ${Num.fmtSmart(s.absent)} days absent, more than the $days days counted per month.")
+        val cut = Num.round(day * s.absent, 0)
         val ot = Num.round(day / hours * rate * s.overtime, 0)
         val net = s.salary - cut + ot - s.advance
         cuts += cut; ots += ot

@@ -54,3 +54,20 @@ def test_bad_folder_and_drive_root(tmp_path):
     root = Path(tmp_path.resolve().anchor)
     with pytest.raises(InputError, match="whole drive"):
         app.compute({"folder": str(root), "junk": True, "remove": True})
+
+
+def test_links_are_content_and_never_followed(tmp_path):
+    outside = tmp_path / "outside"
+    (outside / "empty-inside").mkdir(parents=True)
+    root = tmp_path / "root"
+    (root / "holder").mkdir(parents=True)
+    (root / "plain").mkdir()
+    try:
+        (root / "holder" / "link").symlink_to(outside, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("this system does not allow symbolic links")
+    found = core.find_empty(root)
+    assert found == [root / "plain"]                        # holder keeps its link, so it is not empty
+    app.compute({"folder": str(root), "junk": True, "remove": True})
+    assert (outside / "empty-inside").is_dir()              # nothing outside the chosen folder is removed
+    assert (root / "holder" / "link").is_symlink()

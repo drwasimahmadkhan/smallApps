@@ -1,0 +1,157 @@
+{
+ "android/inventory-mobile": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on 16 Dec 2026 with a 14-day window (3-16 Dec): sugar 40-10-12+20-25 = 13, sold 37 in the window = 2.64/day, 13/2.64 = 4.9 -> 4 days left, order 37 + 15 - 13 = 39; oil 9 left, 8 days, order 16; rice out of stock, order 8 + 5 = 13. Stock value 18,865, order cost 35,610. Honest limit: the tagline's 'alerts' are the low/out-of-stock list shown when the app is opened; the framework has no notifications, and the note says so.",
+  "fixed": [
+   "A sale typed before a delivery on the same day was refused as taking stock below zero; receipts are now counted first within a day (test added)"
+  ],
+  "drop": false
+ },
+ "android/sales-counter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: chai 57 x 60 = 3,420 (720 online), samosa 1,200, paratha 1,760, anda paratha 2,100 online, lassi 1,080, water 420: total 9,980, online 2,820, cash 7,160; drawer 2,000 + 7,160 = 9,160, counted 9,000 = short by 160; with 500 paid out the drawer should hold 8,660. Limit: no discounts or returns per sale; adjust the quantity instead.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/expense-book": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: December 60,000 + 23,450 + 90,000 + 2,500 + 1,800 + 3,200 + 4,500 + 2,100 = 187,550; November 177,800, so up 9,750 = 5.5%; 16 days so far = 11,722 a day; Salaries share 48.0%; Repairs 4,500 is outside the budget list; with a 5,000 transport budget, over by 700. November uses all 30 days (5,927/day). Limit: one currency, no receipts or photos.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/quotation-maker-mobile": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: 3 x 18,500 + 64,000 + 48 x 210 + 12,000 = 141,580; 5% = 7,079; + 2,500 delivery = 137,001 = 'one lakh thirty-seven thousand one'; with 18% tax on 134,501 = 24,210, total 161,211. Line amounts, discount and tax are rounded to whole rupees so the printed quote adds up. Words checked for 12,50,000 and 123,45,67,890 (crore/lakh system). Honest limit: the tagline promises PDF sharing, which the framework cannot do (no PDF, no share intent); the app builds the full quote as text for Copy result to paste into WhatsApp/email, and the note says so plainly.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/customer-list": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked on 16 Dec: Shahid last contact 2 Sep = 28 + 31 + 30 + 16 = 105 days, Farah 28 Oct = 49, Bilal 15 Nov = 31, so 3 due at a 30-day limit. '+92 321 7654321', '0092 321...' and '3217654321' all become 0321-7654321; the same number typed two ways is flagged as a duplicate. Search 'rice saddar' finds only Haji Aslam. Limit: no call/WhatsApp button (framework has no intents); numbers can be copied.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/service-job-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked on 16 Dec: ready jobs Imran 6,500 - 2,000 = 4,500 and Nasir 3,500 - 1,000 = 2,500 (collect 7,000); Nasir ready since 4 Dec = 12 days, so flagged at 7; Sadia promised 15 Dec = 1 day late; open balance 16,500, advances 6,000; Amna received 8 Dec, delivered 9 Dec = 1 day. Limit: a delivered job counts as fully paid (stated in the note); no SMS to customers.",
+  "fixed": [
+   "Average delivery time said '(from 1 jobs)'; now singular"
+  ],
+  "drop": false
+ },
+ "android/appointments-book": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 16 Dec, 10:00-20:00, 1 chair: Sara 10:00-10:45 and Hina 10:30-11:30 overlap 10:30-10:45; busy 90 + 90 + 30 + 120 = 330 min = 5 h 30 of 10 h; free 11:30-12:00, 13:30-15:00, 15:30-16:00, 18:00-20:00 (330 + 270 = 600). With 2 chairs there is no clash. Cancelling Hina frees 10:45-12:00 (75 min). Limit: no reminders or alarms; bookings must end by midnight.",
+  "fixed": [
+   "Times were formatted with the phone's locale, which can give non-Latin digits on some phones; now always 00:00 style"
+  ],
+  "drop": false
+ },
+ "android/rental-tracker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked on 16 Dec: crockery 2 x 800 x 6 days = 9,600 (4 days late), generator 3,000 x 3 = 9,000 - 5,000 deposit = 4,000, shamiana 2,500 x 3 = 7,500 returned 1 day late; Akram owes 13,600, Rizwan 7,500 = 21,100; rent earned 34,100. With a 200/day/item late fine: Akram 15,400, Rizwan 7,700. Limit: rent is per whole day (minimum 1), no hourly rates.",
+  "fixed": [
+   "An item still out with a deposit larger than the rent so far said 'Give back'; it now says 'Deposit covers it' until it is returned (test added)"
+  ],
+  "drop": false
+ },
+ "android/field-visit-log": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 1-16 Dec: 4 visits to 3 clients, orders 45,000 + 120,000 = 165,000 on 2 of 4 visits (50%), 12 + 18 + 25 + 12 = 67 km x 15 = 1,005 claim; Hamza last visited 20 Oct = 57 days, Fazal 10 Nov = 36 days. A follow-up date in the past shows as missed. Limit: the per-km rate is an example input, not a company rate; no GPS.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/hijri-calendar": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against announced dates: 1 Ramadan 1446 = 1 Mar 2025, Eid ul Fitr = 30 Mar 2025 (so Ramadan had 29 days), Eid ul Adha 1446 = 6 Jun 2025, 1 Muharram 1447 = 26 Jun 2025, 1 Ramadan 1447 = 18 Feb 2026 (48 days after 1 Jan 2026). With -1 for Pakistan: Ramadan 2 Mar, Eid 31 Mar, Eid ul Adha 7 Jun 2025, which match Ruet-e-Hilal's 2025 dates. Honest limit: Umm al-Qura is a calculated calendar; local sighting can shift a date by a day, which the adjustment and note cover.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/recipe-book": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: karahi written for 4, cooked for 6 (x 1.5): 1 kg -> 1 1/2 kg, 1/2 cup -> 3/4 cup, 1 1/2 tsp -> 2 1/4 tsp, 6 chillies -> 9. Kheer for 3 (x 1/2): 1/8 cup rice; for 4 (x 2/3): 1/6 cup shown as 0.17, 4 cardamoms -> 2 2/3. Limit: one text box holds all recipes; no photos; amounts like '2-3' are refused rather than guessed.",
+  "fixed": [
+   "Numbered steps ('1. Boil the water') were read as ingredients and refused as a bad amount; they are now steps (test added)"
+  ],
+  "drop": false
+ },
+ "android/meal-planner-mobile": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: 13 of 21 meals planned; daal chawal 3 times (over a limit of 2); rice 3 x 500 g + 2 x 1 kg = 3.5 kg, chicken 1 kg + 2 x 750 g = 2.5 kg, onions 3 + 2 + 4 + 1 = 10, atta 1.5 kg, eggs 8; 600 g + 0.5 kg = 1.1 kg and 250 ml + 1 litre = 1.25 litre. Limit: three meals a day only (no separate sehri/iftar slots); amounts are per cooking, not per person.",
+  "fixed": [
+   "'kgs' and 'gms' made a second shopping-list line instead of adding to kg and g (test added)"
+  ],
+  "drop": false
+ },
+ "android/workout-log": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit 16 Dec: volume 4x6x80 + 3x8x60 + 3x10x50 = 1,920 + 1,440 + 1,500 = 4,860 kg vs 4,725 last time (+135); Epley 80 x (1 + 6/30) = 96. Ramping sets: warm-up 1x5x60 then 3x5x100 vs 3x5x95 now shows Same and +5 kg, volume +75 kg. Limit: one weight per line, so drop sets need a line each.",
+  "fixed": [
+   "With two lines for the same exercise (warm-up and working sets), both were compared with last time's first line, e.g. +40 kg instead of +5 kg; lines are now matched in order",
+   "'+1 sets' and '-1 reps' wording; now singular"
+  ],
+  "drop": false
+ },
+ "android/pet-care": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit 16 Dec: 70 g in 2 meals = 35 g at 08:00 and 20:00; 1.2 kg lasts 1200/70 = 17.1 days, so from 1 Dec it runs out 18 Dec; 30 days = 2,100 g = 1.75 bags x 2,400 = Rs 4,200; deworming 10 Sep + 3 months = 10 Dec (6 days late), rabies 20 Jan + 1 year = 35 days away. Limit: no alarms; the list shows what is due when opened.",
+  "fixed": [
+   "A bag that lasts under a day said 'Lasts about 0 days'; now 'less than a day'",
+   "Food below 1 g a day (e.g. 0.0001) was accepted and pushed the run-out date thousands of years ahead; now refused"
+  ],
+  "drop": false
+ },
+ "android/symptom-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit 16 Dec, 14 days (3-16 Dec): headache 7, 6, 8, 4, 3, 2 = 5.0 average on 6 days; first half 7.0, second 3.0 = getting better; 11 days with symptoms = 3 symptom-free. Logging Headache 6 then 0, 0 now gives 1 day with a headache, 13 free days and an average of 2.0. Limit: a log for the doctor, not a diagnosis (stated).",
+  "fixed": [
+   "A severity of 0 (symptom gone) counted the day as a day with the symptom and not symptom-free; 0 now counts only in averages and trends"
+  ],
+  "drop": false
+ }
+}

@@ -14,3 +14,17 @@ test('letters form and folder wording', () => {
   assert.deepEqual(r.table.rows[1], ['Group', 'list files, enter the folder']);
   assert.throws(() => spec.compute({ value: '', file: 'x', kind: 'file' }), /Enter permissions/);
 });
+test('special bits in the letters form, sticky /tmp note, file type check and safe quoting', () => {
+  const { ugo, shellName } = require('./logic.js');
+  // 4755: setuid on top of rwxr-xr-x; 1777 is /tmp
+  assert.equal(ugo(fromOctal('4755')), 'u=rwxs,g=rx,o=rx');
+  assert.equal(ugo(fromOctal('1777')), 'u=rwx,g=rwx,o=rwxt');
+  const tmp = spec.compute({ value: '1777', file: '/tmp', kind: 'folder' });
+  assert.match(tmp.note, /sticky bit stops them deleting/);
+  assert.throws(() => fromSymbolic('zrwxr-xr-x'), /file type/);
+  assert.equal(toOctal(fromSymbolic('-rw-r--r--')), '644');
+  assert.equal(shellName('a;rm -rf x'), "'a;rm -rf x'");
+  assert.equal(shellName('-weird'), '-- -weird');
+  assert.equal(shellName('dir/file-1.txt'), 'dir/file-1.txt');
+  assert.throws(() => spec.compute({ value: '755', file: 'x', kind: 'socket' }), /file or folder/);
+});

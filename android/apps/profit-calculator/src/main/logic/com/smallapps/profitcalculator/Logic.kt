@@ -22,11 +22,14 @@ fun buildSpec() = AppSpec(
     fields = listOf(
         Field("cost", "Cost price (per item)", default = "800"),
         Field("price", "Selling price (per item)", default = "1000"),
+        Field("other", "Other costs per item (packing, delivery, fees)", default = "0"),
         Field("qty", "Quantity sold", default = "1"),
         Field("target", "Target margin % (optional)", default = "30"),
     ),
 ) { v ->
-    val cost = Num.parse(v["cost"], "Cost", min = 0.0, max = 1e10)
+    val buy = Num.parse(v["cost"], "Cost", min = 0.0, max = 1e10)
+    val other = Num.parse(v["other"]?.ifBlank { "0" }, "Other costs", min = 0.0, max = 1e10)
+    val cost = buy + other
     val price = Num.parse(v["price"], "Selling price", positive = true, max = 1e10)
     val qty = Num.parse(v["qty"]?.ifBlank { "1" }, "Quantity", positive = true, max = 1e7)
     val p = profit(cost, price)
@@ -36,7 +39,9 @@ fun buildSpec() = AppSpec(
         "Margin (on price)" to Num.pct(p.margin),
         "Markup (on cost)" to if (cost > 0) Num.pct(p.markup) else "—",
         "Total sales" to Num.fmt(price * qty),
+        "Total cost" to Num.fmt(cost * qty),
     )
     v["target"]?.takeIf { it.isNotBlank() }?.let { Num.parse(it, "Target margin", min = 0.0, max = 99.0) }?.takeIf { it > 0 }?.let { items += "Price for ${Num.fmtSmart(it)}% margin" to Num.fmt(priceForMargin(cost, it)) }
-    Output(items = items)
+    Output(items = items, note = "Margin is profit as a share of the selling price; markup is profit as a share of the full cost per item" +
+        (if (other > 0) " (${Num.fmt(buy)} + ${Num.fmt(other)} other costs = ${Num.fmt(cost)})." else "."))
 }

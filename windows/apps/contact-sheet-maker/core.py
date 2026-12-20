@@ -2,12 +2,30 @@
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 
 from smallapps_win.images import flatten, open_image
 from smallapps_win.spec import fail
 
+
+def to_8bit(img):
+    """16/32-bit grayscale (scanners, medical and astro PNG/TIFF) scaled to 8-bit.
+
+    A plain convert('RGB') clips every value above 255 to white, so a mid-grey 16-bit image came out white."""
+    if img.mode in ("I;16", "I;16L", "I;16B", "I;16N", "I"):
+        return img.convert("I").point(lambda v: v * (255 / 65535)).convert("L")
+    return img
+
+
+OUTPUT_NAME = re.compile(r"^contact sheet \d{2,}(?: \(\d+\))?\.(?:jpg|png)$|^contact sheets(?: \(\d+\))?\.pdf$",
+                         re.IGNORECASE)
 MAX_SHEET_PIXELS = 100_000_000  # about 10,000 x 10,000; bigger sheets exhaust memory and most viewers
+
+
+def is_own_output(path: Path) -> bool:
+    """A sheet made by an earlier run ('contact sheet 01.jpg'), so a second run does not include it."""
+    return bool(OUTPUT_NAME.match(path.name))
 
 
 def layout(n: int, cols: int, cell: int, captions: bool, title: bool) -> tuple[int, int]:
@@ -68,7 +86,7 @@ def sheets(paths: list[Path], cols: int, cell: int, per_sheet: int, captions: bo
             except ValueError:
                 skipped.append(p.name)
                 continue
-            img = ImageOps.contain(flatten(img), (cell, cell), Image.Resampling.LANCZOS)
+            img = ImageOps.contain(flatten(to_8bit(img)), (cell, cell), Image.Resampling.LANCZOS)
             thumbs.append((p, img))
         if not thumbs:
             continue

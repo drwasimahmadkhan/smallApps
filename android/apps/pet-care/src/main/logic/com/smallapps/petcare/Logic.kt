@@ -81,7 +81,7 @@ fun buildSpec() = AppSpec(
 ) { v ->
     val today = Dates.parse(v["today"], "Today")
     val pet = v["pet"].orEmpty().trim().ifEmpty { "Your pet" }
-    val food = Num.parse(v["food"], "Food per day", positive = true, max = 5000.0)
+    val food = Num.parse(v["food"], "Food per day", min = 1.0, max = 5000.0)
     val meals = Num.parseInt(v["meals"], "Meals a day", min = 1, max = 4)
     val times = mealTimes(parseTime(v["first"], "First meal"), parseTime(v["last"], "Last meal"), meals)
     val bagG = Num.parse(v["bag"], "Bag size", positive = true, max = 50.0) * 1000
@@ -99,7 +99,7 @@ fun buildSpec() = AppSpec(
     Output(
         items = listOf(
             "$pet's feeding times" to "${times.joinToString(", ") { hhmm(it) }} (${Num.fmtSmart(Num.round(food / meals, 1))} g each)",
-            "Food bag" to "Lasts about ${Num.fmtSmart(Math.floor(lasts))} days; " + when {
+            "Food bag" to (if (lasts < 1) "Lasts less than a day; " else "Lasts about ${days(Math.floor(lasts).toLong())}; ") + when {
                 left < 0 -> "should have run out on ${Dates.long(runOut)}"
                 left == 0L -> "runs out today"
                 else -> "buy a new one by ${Dates.long(runOut)} (${days(left)} left)"

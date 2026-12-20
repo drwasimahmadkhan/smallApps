@@ -22,6 +22,11 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseGifts("A, b") }
         assertThrows(InputError::class.java) { parseGifts("A, b, -5") }
         assertEquals("Line 1: write person, idea, price, bought, like \"Ammi, shawl, 4500, yes\" (no commas inside the price).",
-            assertThrows(InputError::class.java) { parseGifts("Ammi, shawl, 4,500, yes") }.message)
+            assertThrows(InputError::class.java) { parseGifts("Ammi, shawl, 4, 500, yes") }.message)
+    }
+
+    @Test fun groupedPriceIsRead() {
+        val g = parseGifts("Ammi, shawl, 4,500, yes")[0]
+        assertEquals(4500.0, g.price, 0.0); assertTrue(g.bought)
     }
 }

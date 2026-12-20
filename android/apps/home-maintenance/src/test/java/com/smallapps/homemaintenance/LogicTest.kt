@@ -45,4 +45,9 @@ class LogicTest {
         val e = assertThrows(InputError::class.java) { parseJobs("", today) }
         assertEquals("Add at least one job, like \"AC service, 2026-04-10, 6 months, 3500\".", e.message)
     }
+
+    @Test fun groupedCostIsRead() {
+        assertEquals(3500.0, parseJobs("AC service, 2026-04-10, 6 months, 3,500", LocalDate.of(2026, 12, 16))[0].cost, 0.0)
+        assertEquals(12000.0, parseJobs("Roof sealing, 2026-04-10, 1 year, Rs 12,000", LocalDate.of(2026, 12, 16))[0].cost, 0.0)
+    }
 }

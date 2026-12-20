@@ -24,6 +24,11 @@ fun roll(mode: String, count: Int, lo: Long, hi: Long, unique: Boolean, rnd: Ran
     }
 }
 
+/**
+ * A fresh roll each time the result is worked out. The framework works it out again whenever a field changes,
+ * so the "Roll number" field is the roll-again control: change it (1, 2, 3 ...) for a new roll.
+ * Tests pass a seeded [rnd] so results are repeatable.
+ */
 fun buildSpec(rnd: Random = Random.Default) = AppSpec(
     title = "Random Number & Dice",
     tagline = "Dice, coin and numbers",
@@ -33,16 +38,27 @@ fun buildSpec(rnd: Random = Random.Default) = AppSpec(
         Field("lo", "Lowest number", default = "1"),
         Field("hi", "Highest number", default = "100"),
         Field("unique", "No repeats (numbers)", FieldType.CHECK, "true"),
+        Field("roll", "Roll number (change it to roll again)", default = "1", help = "Any change to any field rolls again; this field is the quick way."),
     ),
 ) { v ->
-    val mode = v["mode"] ?: "Dice (1-6)"
+    val mode = v["mode"]?.takeIf { it in setOf("Dice (1-6)", "Coin", "Number in a range") } ?: "Dice (1-6)"
     val count = Num.parseInt(v["count"], "How many", min = 1, max = 100)
-    val lo = Num.parse(v["lo"], "Lowest", min = -1e15, max = 1e15); val hi = Num.parse(v["hi"], "Highest", min = -1e15, max = 1e15)
-    if (lo != Math.floor(lo) || hi != Math.floor(hi)) fail("Use whole numbers for the range.")
-    val r = roll(mode, count, lo.toLong(), hi.toLong(), v["unique"] == "true", rnd)
+    Num.parseInt(v["roll"], "Roll number", min = -1000000000, max = 1000000000)
+    var lo = 1L; var hi = 6L
+    if (mode == "Number in a range") {
+        // The range only matters for numbers; a stray value there must not block a dice or coin roll.
+        val a = Num.parse(v["lo"], "Lowest", min = -1e15, max = 1e15); val b = Num.parse(v["hi"], "Highest", min = -1e15, max = 1e15)
+        if (a != Math.floor(a) || b != Math.floor(b)) fail("Use whole numbers for the range.")
+        lo = a.toLong(); hi = b.toLong()
+    }
+    val r = roll(mode, count, lo, hi, v["unique"] == "true", rnd)
     val items = mutableListOf("Result" to r.joinToString("  "))
-    if (mode == "Dice (1-6)" && count > 1) items += "Total" to "${r.sumOf { it.toInt() }}"
+    if (mode == "Dice (1-6)" && count > 1) {
+        items += "Total" to "${r.sumOf { it.toInt() }}"
+        items += "Faces" to (1..6).filter { f -> r.any { it == "$f" } }.joinToString(", ") { f -> "$f×${r.count { it == "$f" }}" }
+    }
     if (mode == "Coin" && count > 1) items += "Heads" to "${r.count { it == "Heads" }} of $count"
     if (mode == "Number in a range" && count > 1) items += "Sorted" to r.map { it.toLong() }.sorted().joinToString("  ")
-    Output(items = items, note = "Press the button again to roll again.")
+    if (mode == "Number in a range") items += "Chance of each number" to "1 in ${Num.fmtSmart((hi - lo + 1).toDouble())}"
+    Output(items = items, note = "To roll again, change the roll number (or any other field). Rolls use the phone's random generator and are fair, but not for lotteries or security.")
 }

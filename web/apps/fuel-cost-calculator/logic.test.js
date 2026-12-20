@@ -25,3 +25,15 @@ test('rejects zero mileage, bad people and bad unit', () => {
   assert.throws(() => spec.compute({ ...ok, unit: 'mpg' }), /fuel average/);
   assert.throws(() => spec.compute({ ...ok, km: 'far' }), /valid number/);
 });
+test('re-audit: unit equivalence, short trips, price cap and hex input', () => {
+  const base = { km: '380', mileage: '12', unit: 'kml', price: '265', round: true, people: '1' };
+  assert.equal(spec.compute(base).items[5].value, '8.3 litres per 100 km'); // 100 / 12
+  assert.equal(spec.compute({ ...base, unit: 'l100', mileage: '8' }).items[5].value, '12.5 km per litre'); // 100 / 8
+  // 2 km one way at 12 km/l = 0.17 l (not rounded to 0.2 or 0)
+  const short = spec.compute({ ...base, km: '2', round: false });
+  assert.equal(short.items[1].value, '0.17 litres');
+  assert.equal(short.items[2].value, '2.0 km');
+  assert.equal(spec.compute({ ...base, people: '' }).items[3].value, '16,783.33');
+  assert.throws(() => spec.compute({ ...base, price: '1e300' }), /at most/);
+  assert.throws(() => spec.compute({ ...base, km: '0x10' }), /valid number for Distance/);
+});

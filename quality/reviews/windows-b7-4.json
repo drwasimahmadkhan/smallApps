@@ -1,0 +1,161 @@
+{
+ "windows/folder-compare": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: A and B with same.txt equal, changed.txt 3 vs 4 bytes, newer.txt same bytes but A saved an hour later, Photo.JPG vs photo.jpg, only_a.txt, only_b.txt and a folder sub/ (3 + 5 bytes) only in A -> Same 2, Changed 2, Only in A 1 file + 1 folder ('2 file(s) inside', 8 B), Only in B 1, Differences 5; content mode turns newer.txt into Same (3 same, 1 changed); 2-second difference counts as same (FAT), 3 seconds does not. Limits: size-and-date mode treats a file with the same size and time but different bytes as the same (content mode catches it); FAT drives that shift times by an hour after a daylight-saving change show as 'newer' (Pakistan has no DST, but use content mode then); hidden files such as Thumbs.db are compared too. Read-only: never copies or deletes.",
+  "fixed": [
+   "unreadable file pairs were counted as 'Different'; now reported separately",
+   "finding the one-sided folder for each file looped over every folder (slow on big trees); now checks the file's own parent folders",
+   "with subfolders off, a folder only on one side said '0 file(s) inside'; now says its contents were not compared"
+  ],
+  "drop": false
+ },
+ "windows/file-extension-changer": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked: a.jpeg, b.JPEG, c.png, notes.jpeg.txt with jpeg -> jpg renames only a.jpeg and b.JPEG; x.JPG -> x.jpg (case-only, via a temporary name) while y.jpeg is skipped because y.jpg exists and y.jpg is untouched; r.htm + r.html -> txt: second one skipped; README with 'none' -> README.txt and .gitignore left alone; backup.tar.gz -> backup.tgz; change then undo restores every name and content. Limit: it only renames, it does not convert formats (the result note says so).",
+  "fixed": [
+   "hidden names like .gitignore matched 'none' and would have got an extension added",
+   "two files wanting the same new name were both skipped; now the first is renamed and the second skipped with the reason",
+   "a new name already used by a folder was only caught at rename time; now shown in the preview",
+   "undo-log check treated C:\\foobar as inside C:\\foo; now compares whole folder names"
+  ],
+  "drop": false
+ },
+ "windows/file-splitter-and-joiner": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 2,500 bytes in 1 KB parts -> 1,024 + 1,024 + 452 bytes (.001 .002 .003); plan_split(10, 3) -> 3,3,3,1; join from any part gives byte-identical output and its SHA-256 equals hashlib's of the original; flipping one byte in .002 -> 'DOES NOT MATCH'; deleting .002 -> refused with 'a.bin.002 is missing'; 1,000 parts of 1 KB refused (max 999) and no parts left behind. Parts use the 7-Zip/HJSplit .001 naming so either tool can join them. Limits: at most 999 parts; joining without the .sha256 file says it could not check.",
+  "fixed": [
+   "clean-up after a failed split could miss or remove the wrong part; now removes exactly the parts this run created",
+   "help said 25 MB parts fit a 25 MB email limit; attachments grow about a third, so it now suggests 18 MB"
+  ],
+  "drop": false
+ },
+ "windows/recent-files-finder": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked with a fixed 'now': files 1 hour, 3 days, 10 days and 7 days + 1 second old, one dated 2 days in the future, one in .git -> last 7 days lists camera.jpg (future, flagged), report.docx '1 hour ago', budget.xlsx '3 days ago'; total 1 + 5 + 3 = 9 B; 0.5 days = last 12 hours; types 'xlsx, .PDF' over 30 days -> budget.xlsx, old.pdf. Limits: 'days' means N x 24 hours back from now, not calendar days; uses the modified date, not created.",
+  "fixed": [
+   "the skip option said 'folders' but also skips hidden files; label corrected"
+  ],
+  "drop": false
+ },
+ "windows/file-search-by-content": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked: 'invoice' found in a UTF-8 file (lines 1 and 3, line 3 twice), a Windows-1252 file (Café invoices), a UTF-16 Notepad 'Unicode' file (line 2), an old-Mac CR file (line 2) and a subfolder log -> 5 files, 6 lines, 7 matches; the PNG skipped as binary; match case keeps 2, whole word drops 'invoices'; Urdu 'روپے' found on line 1; regex Rs\\s*[\\d,]+ finds 'total due: Rs 5,000' on line 2. Limits: .docx/.xlsx/.pdf hold compressed text and are skipped as binary (the note says so); UTF-16 files without a BOM look binary; files over the size cap (max 500 MB) are skipped.",
+  "fixed": [
+   "line numbers were wrong for files with form feeds and similar characters (splitlines); now counts CR, LF and CRLF as editors do",
+   "'Matching lines' showed only the listed lines when the list was capped; now the true total",
+   "size cap lowered from 2 GB to 500 MB so one file cannot exhaust memory"
+  ],
+  "drop": false
+ },
+ "windows/folder-tree-exporter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the drawing by hand for Project/{A/{x.txt 100 B, deep/y.txt 200 B}, b.txt 10 B, Z.doc 1 B, .hidden 5 B}: folders first then files ignoring case, ├── │ └── prefixes exactly as written in the test; depth 1 -> 'A\\  (2 file(s), 1 folder(s) inside, not shown)'; sizes: root 311 B, A 300 B, with hidden 316 B; saved file is UTF-8 with BOM and CRLF so Notepad shows the lines and Urdu names; never overwrites (tree (2).txt). Limits: reads the whole tree even at a low depth so totals are right, which takes a while on a full drive; stops at 200,000 lines and 300 levels.",
+  "fixed": [
+   "folders and files looked the same in the line styles; folders now end with \\",
+   "a folder nested deeper than Python's call stack would crash the app; now stops at 300 levels with a note",
+   "the first line showed only the folder's short name; now its full path"
+  ],
+  "drop": false
+ },
+ "windows/file-lister-to-csv": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked: a.txt 1,536 B -> Size (KB) 1.5 and modified as the local time of the fixed timestamp; Photos/b.JPG 2,048 B -> 2.0 KB, extension jpg, folder Photos; total 1,536 + 2,048 + 10 + 100 = 3,694 B = 3.6 KB; biggest-first order 2048, 1536, 100, 10; Urdu name رپورٹ.pdf kept (UTF-8 BOM so Excel shows it). Limits: 'Created' is blank where the system keeps no creation time (Linux); names starting with = + - @ get a leading apostrophe so Excel does not run them as formulas; a previous 'file list.csv' in the folder is listed like any other file.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/filename-cleaner": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 'My  Report  final .PDF' -> My_Report_final.PDF; 'Invoice - March.pdf' -> Invoice-March.pdf (not Invoice_-_March); 'x #1 & 50%.jpg' web-safe with dashes -> x-1-50.jpg; 'Café Menu.docx' ASCII + lowercase -> cafe-menu.docx; Urdu names kept unless ASCII only; con.txt -> con_.txt; .env stays .env; a:b*c?\"d<e>f|g.txt -> 'a b c d e f g.txt'; '???.txt' -> file.txt; 300-char name cut to 255. Clash test: 'a  b.txt' and 'a b.txt' beside a_b.txt -> a_b_2.txt, a_b_3.txt and a_b.txt untouched; LOUD.TXT -> loud.txt (case-only rename works). Undo restores everything. Limit: cleans file names only, not folder names (said in the preview).",
+  "fixed": [
+   "hidden names such as .env lost their leading dot",
+   "the preview did not say that folder names are left as they are"
+  ],
+  "drop": false
+ },
+ "windows/checksum-verifier": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked against the published FIPS 180 / RFC 1321 vectors for 'abc': MD5 900150983cd24fb0d6963f7d28e17f72, SHA-1 a9993e36..., SHA-256 ba7816bf..., SHA-512 ddaf35a1...; empty file SHA-256 e3b0c442...b855. A pasted SHA-1 in capitals with a space in it matches and picks SHA-1 automatically; saved list 'hash *name' re-verifies OK, then MISSING and MISMATCH after deleting and changing files; BSD 'SHA1 (x) = hash' lines read; '../secret.txt' in a list is skipped. Limit: verifying a list only checks files in the list's own folder or below.",
+  "fixed": [
+   "saving a list for files from two folders hashed everything before refusing; now refused first",
+   "help did not say that the Files box is ignored when a checksum list is chosen"
+  ],
+  "drop": false
+ },
+ "windows/csv-merger": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: jan.csv (comma, UTF-8: Ali,Lahore,500; Sara,Karachi,\"1,200\") + feb.csv (semicolon, Windows-1252, columns 'amount; name ;CITY': 750;José;Multan and 500;Ali;Lahore) -> Name,City,Amount with 4 rows in that order, 1,200 kept as one value, José intact; duplicates option drops the second Ali row; 'All columns' with mar.csv adds Phone and leaves Amount blank for Zara; trailing comma accepted, pasted header line skipped, short row padded, a row with an extra value refused naming file and row. Limits: up to 500 MB per file and 1 GB in total (read into memory); output is always comma-separated.",
+  "fixed": [
+   "values starting with + - = @ were rewritten with an apostrophe, changing the data; now written exactly as read",
+   "no limit on the total read into memory; now 1 GB across all files"
+  ],
+  "drop": false
+ },
+ "windows/color-palette-extractor": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 10x10 image of 50 px #336699, 30 px #ffcc00, 20 px black -> #336699 50.0%, #ffcc00 30.0%, #000000 20.0%; with 'ignore white/black' -> 62.5% and 37.5% (50/80, 30/80). Earlier checks still hold (75/25 flag, 96% white logo, WCAG text colour #777777 -> black, #757575 -> white). A 16-bit grey PNG at 30000/65535 now gives about #747474 (30000 x 255 / 65535 = 116.7). Limit: shares are measured on a 300 px thumbnail; similar shades are merged by median cut.",
+  "fixed": [
+   "16-bit greyscale PNG/TIFF images (scanners) came out as pure white #ffffff 100%; now scaled to 8-bit first",
+   "added a three-colour hand-checked test and a 16-bit test"
+  ],
+  "drop": false
+ },
+ "windows/contact-sheet-maker": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: layout for cell 100 -> gap 6, caption 20; 7 photos in 3 columns -> 324x384 (+32 with a title); 7 photos at 4 per sheet -> 4 and 3; 5 photos at 3 per sheet -> 2-page PDF; half-transparent red over white -> pink. New: a second run with subfolders on placed '3 of 3' because it picked up the first run's 'contact sheets/contact sheet 01' - now 2 of 2; a 16-bit grey PNG showed as a white square - now grey (116 of 255). Limit: PDF sheets are held in memory until saved.",
+  "fixed": [
+   "running again with 'Include subfolders' added the previous contact sheets as photos",
+   "16-bit greyscale PNG/TIFF previews came out white",
+   "added regression tests for both"
+  ],
+  "drop": false
+ },
+ "windows/image-border-adder": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 200x100 + 10 px -> 220x120; 5% of 100 -> 210x110; 3% of 333 = 9.99 -> 10 px; square pad 200x100 + 10 px -> 220x220 with 60 px top and bottom. New: a 120x80 photo with orientation 6 -> 80x120 upright + 5 px -> 90x130 and the date taken 2024:05:06 07:08:09 is kept (orientation reset to 1); 16-bit grey 30000 -> 116 (was 255). Limit: animated GIFs keep only the first frame.",
+  "fixed": [
+   "all EXIF (date taken, camera) was dropped from bordered photos, which breaks sorting by date; now kept with the orientation reset",
+   "16-bit greyscale images came out white",
+   "added regression tests for both"
+  ],
+  "drop": false
+ }
+}

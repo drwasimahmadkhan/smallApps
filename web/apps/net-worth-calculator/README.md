@@ -9,7 +9,8 @@ Assets minus liabilities with a simple breakdown chart.
 ## Features
 
 - List what you own and what you owe
-- Breakdown bars by item
+- Breakdown bars by item, debts drawn in red
+- Each item's share of your assets or debts
 - Debt-to-asset ratio
 - Download the list as CSV
 

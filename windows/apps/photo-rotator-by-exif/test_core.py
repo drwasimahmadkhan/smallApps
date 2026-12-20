@@ -66,3 +66,48 @@ def test_odd_tags_and_bad_inputs(tmp_path):
     (tmp_path / "f.txt").write_text("x")
     with pytest.raises(InputError, match="is a file"):
         app.compute({**base, "out": str(tmp_path / "f.txt")})
+
+
+def test_rerun_with_subfolders_and_unreadable_files(tmp_path):
+    from PIL import Image
+
+    for d in ("day1", "day2"):
+        (tmp_path / d).mkdir()
+        make_test_image(tmp_path / d / "IMG_1.jpg", (120, 80), exif_orientation=8)
+    base = {"files": "", "folder": str(tmp_path), "recursive": True, "quality": "95", "out": ""}
+    r = app.compute(base)
+    assert r.items[0] == ("Photos fixed", "2 of 2")
+    assert [row[0] for row in r.rows] == [str(Path("day1") / "IMG_1.jpg"), str(Path("day2") / "IMG_1.jpg")]
+    assert [row[2] for row in r.rows] == ["IMG_1.jpg", "IMG_1 (2).jpg"]  # same names never overwrite
+    assert Image.open(tmp_path / "upright" / "IMG_1 (2).jpg").size == (80, 120)
+    again = app.compute(base)  # the copies in "upright" are not picked up as more photos
+    assert again.items[0] == ("Photos fixed", "2 of 2") and (tmp_path / "upright (2)").is_dir()
+
+    junk = tmp_path / "junk"
+    junk.mkdir()
+    (junk / "broken.jpg").write_bytes(b"not a picture")
+    r = app.compute({**base, "folder": str(junk), "recursive": False})
+    assert r.items[2] == ("Could not be read", "1")
+    assert "could be read as a picture" in r.note and "already upright" not in r.note
+    assert r.rows[0][1].startswith("Skipped")
+
+
+def test_a_failed_save_skips_one_photo_not_the_batch(tmp_path, monkeypatch):
+    # save_image reports a failed save with InputError (not ValueError); the other photos are still fixed
+    from smallapps_win.spec import fail
+
+    make_test_image(tmp_path / "a.jpg", (120, 80), exif_orientation=6)
+    make_test_image(tmp_path / "b.jpg", (120, 80), exif_orientation=8)
+    real = core.save_image
+
+    def flaky(img, path, *a, **k):
+        if path.stem == "a":
+            fail(f"Cannot write {path}: the disk is full. Free some space or choose another drive.")
+        return real(img, path, *a, **k)
+
+    monkeypatch.setattr(core, "save_image", flaky)
+    r = app.compute({"files": "", "folder": str(tmp_path), "recursive": False, "quality": "95", "out": ""})
+    assert r.items[0] == ("Photos fixed", "1 of 2") and r.items[3] == ("Could not be saved", "1")
+    assert r.rows[0][0] == "a.jpg" and "Not saved" in r.rows[0][1] and "disk is full" in r.rows[0][1]
+    assert r.rows[1] == ["b.jpg", "turned 90° left", "b.jpg"] and (tmp_path / "upright" / "b.jpg").is_file()
+    assert r.note.startswith("1 fixed copy could not be saved")

@@ -18,6 +18,7 @@ fun parseAttendance(text: String?): List<Pair<String, String>> {
         line.substring(0, k).trim() to marks
     }
     if (out.isEmpty()) fail("Add at least one staff member.")
+    out.groupBy { it.first.lowercase() }.values.firstOrNull { it.size > 1 }?.let { fail("${it[0].first} is listed more than once. Put all of their days on one line.") }
     return out
 }
 
@@ -39,14 +40,15 @@ fun buildSpec() = AppSpec(
     val rows = list.map { (n, m) ->
         val p = m.count { it == 'P' } + 0.5 * m.count { it == 'H' }
         val work = m.count { it != 'O' }
-        val pct = if (work > 0) p / work * 100 else 100.0
-        listOf(n, Num.fmtSmart(p, 1), "${m.count { it == 'A' }}", "${m.count { it == 'L' }}", Num.pct(pct, 0), if (pct < alert) "Check" else "OK") +
+        val pct = if (work > 0) p / work * 100 else Double.NaN
+        listOf(n, Num.fmtSmart(p, 1), "${m.count { it == 'A' }}", "${m.count { it == 'L' }}", if (work > 0) Num.pct(pct, 1) else "—",
+            if (work == 0) "No work days" else if (pct < alert) "Check" else "OK") +
             (if (wage != null) listOf(Num.fmt(pay(m), 0)) else emptyList())
     }
     val work = list.sumOf { (_, m) -> m.count { it != 'O' } }
     val present = list.sumOf { (_, m) -> m.count { it == 'P' } + 0.5 * m.count { it == 'H' } }
     Output(
-        items = listOf("Overall attendance" to Num.pct(if (work > 0) present / work * 100 else 100.0, 1), "Absent days" to "${list.sumOf { (_, m) -> m.count { it == 'A' } }}",
+        items = listOf("Overall attendance" to if (work > 0) Num.pct(present / work * 100, 1) else "No working days", "Absent days" to "${list.sumOf { (_, m) -> m.count { it == 'A' } }}",
             "Leave days" to "${list.sumOf { (_, m) -> m.count { it == 'L' } }}", "Below ${Num.fmtSmart(alert)}%" to rows.filter { it[5] == "Check" }.joinToString(", ") { it[0] }.ifEmpty { "Nobody" }) +
             (if (wage != null) listOf("Total wages" to Num.fmt(list.sumOf { pay(it.second) }, 0)) else emptyList()),
         columns = listOf("Name", "Present", "Absent", "Leave", "Rate", "") + (if (wage != null) listOf("Pay") else emptyList()), rows = rows,

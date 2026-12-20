@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Period(val day: Int, val start: Int, val end: Int, val subject: String, val place: String)
@@ -22,7 +23,7 @@ fun dayIndex(s: String, line: Int): Int {
 
 /** "Mon" -> [0], "Mon-Fri" -> [0..4]. */
 fun days(s: String, line: Int): List<Int> {
-    val p = s.split("-")
+    val p = s.split("-", "–")
     if (p.size > 2) fail("Line $line: write one day or a range like Mon-Fri.")
     val a = dayIndex(p[0], line); val b = if (p.size == 2) dayIndex(p[1], line) else a
     if (b < a) fail("Line $line: write the day range from the earlier day, like Mon-Fri.")
@@ -48,13 +49,14 @@ fun parseTimetable(text: String?): List<Period> {
     if (lines.size > 300) fail("Keep the timetable to 300 lines or fewer.")
     return lines.flatMapIndexed { i, line ->
         val n = i + 1
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, limit = 4)
         if (p.size < 3 || p[2].isEmpty()) fail("Line $n: write day, start-end, subject (and room or teacher), like \"Mon, 08:15-09:00, Maths, Room 7\".")
-        val t = p[1].split("-")
+        val t = p[1].split("-", "–")
         if (t.size != 2) fail("Line $n: write the time as start-end, like 08:15-09:00.")
         val a = minutes(t[0], "the start time on line $n"); val b = minutes(t[1], "the end time on line $n")
         if (b <= a) fail("Line $n: the class must end after it starts.")
-        days(p[0], n).map { Period(it, a, b, p[2], p.drop(3).joinToString(", ")) }
+        if (p[2].length > 60) fail("Line $n: keep the subject under 60 characters.")
+        days(p[0], n).map { Period(it, a, b, p[2], p.getOrElse(3) { "" }) }
     }.sortedWith(compareBy({ it.day }, { it.start }))
 }
 

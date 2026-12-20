@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -17,7 +18,7 @@ val STATUSES = listOf("booked", "transit", "delivered", "returned")
 /** Lines like "2026-12-05, TCS-1002, Faraz, Karachi, 2800, delivered" and ", remitted" once the courier pays the COD. */
 fun parseParcels(text: String?, today: LocalDate): List<Parcel> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 6..7)
         if (p.size !in 6..7 || p[1].isEmpty()) fail("Line ${i + 1}: write date, tracking no., customer, city, COD, status, like \"2026-12-05, TCS-1002, Faraz, Karachi, 2800, transit\".")
         val d = Dates.parse(p[0], "the booking date on line ${i + 1}")
         if (d.isAfter(today)) fail("Line ${i + 1}: the booking date is after today.")

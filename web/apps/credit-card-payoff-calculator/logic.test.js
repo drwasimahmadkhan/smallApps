@@ -31,4 +31,14 @@ test('rejects bad input', () => {
   assert.throws(() => app.spec.compute({ ...form, balance: '0' }), /greater than 0/);
   assert.throws(() => app.spec.compute({ ...form, payment: 'abc' }), /valid number/);
   assert.throws(() => app.spec.compute({ ...form, target: '1.5' }), /whole number/);
+  assert.throws(() => app.spec.compute({ ...form, apr: '-1' }), /at least 0/);
+  assert.throws(() => app.spec.compute({ ...form, payment: '1e300' }), /at most/);
+});
+test('a blank target leaves out the set-time payment; 1 month means paying the balance plus one month of interest', () => {
+  const r = app.spec.compute({ ...form, target: '' });
+  assert.equal(r.items.length, 3);
+  assert.equal(r.items[0].value, '21 (1y 9m)');
+  const one = app.spec.compute({ ...form, target: '1' });
+  assert.equal(one.items[3].label, 'Payment to clear in 1 month');
+  assert.equal(one.items[3].value, '154,500.00'); // 150,000 x 1.03
 });

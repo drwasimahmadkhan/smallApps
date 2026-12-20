@@ -1,0 +1,205 @@
+{
+ "web/text-reverser": {
+  "useful": 6,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 'Hello World' -> 'dlroW olleH'; 'ab\\ncd' -> 'dc\\nba' (whole text) and 'ba\\ndc' (line by line); word order 'one two  three' -> 'three two  one' keeping the double gap; letters 'Hello world' -> 'olleH dlrow'; lines a/b/c -> c/b/a. Emoji with skin tone (a👍🏽b -> b👍🏽a), flags and e + combining accent stay whole via Intl.Segmenter graphemes. Limits: punctuation travels with its word in word mode ('Hello, world!' -> 'world! Hello,'), which is how word reversal is usually defined; a novelty-leaning tool by nature.",
+  "fixed": [
+   "character count label now says it does not count line breaks"
+  ],
+  "drop": false
+ },
+ "web/whitespace-visualizer": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 'a \\tb  \\n\\tc\\r\\n  d' marks as 'a·→b··␊ / →c␍␊ / ··d', 5 spaces, 2 tabs, 'Mixed (1 LF, 1 CRLF)', 1 line with trailing whitespace, indents 1 tab = 4 columns and 2 spaces = 2 columns; tab stops ' \\t' = 4 columns at width 4 and 8 at width 8; CRLF-only and CR-only files named correctly; Rs NBSP 500 thin-space kg -> 'Rs⍽500␣kg'. Honest limit: browsers turn every line break typed or pasted into a textarea into LF, so the app offers 'Opened file' (FileReader keeps CR) and says so in its note. Zero-width characters are left to the Invisible Character Detector.",
+  "fixed": [
+   "strict decimal check on the tab width (0x4 was accepted as 4)"
+  ],
+  "drop": false
+ },
+ "web/acronym-generator": {
+  "useful": 6,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: Pakistan International Airlines -> PIA; Federal Board of Revenue -> FBR (FBOR counting 'of'); state-of-the-art -> SOTA with small words, SA without; Water and Power Development Authority at 2 letters -> WAPODEAU; dots -> P.I.A.; a phrase of only small words still gets an acronym (TOA); Urdu first letters work. Limits: real acronyms often pick letters by ear (WAPDA, NADRA); this tool applies a fixed rule and shows the words it used so the user can adjust.",
+  "fixed": [
+   "help text promised 'WaPo' casing the app does not produce; now WAPO",
+   "strict decimal check on letters per word (0x2 refused)"
+  ],
+  "drop": false
+ },
+ "web/anagram-finder": {
+  "useful": 6,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: Listen/Silent yes (sorted letters eilnst); Dormitory/'Dirty room!' yes ignoring spaces and punctuation, no when spaces count (extra: space); apple/pale -> missing p; stressed/desert -> missing s ×2; Café/face no unless accents are ignored; Urdu سلام/مالس yes; Listen/Listen reported as the same word, not an anagram. Defaults: 3 of 4 (Listens has an extra s). Limits: checks given words, it does not search a dictionary for anagrams.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/palindrome-checker": {
+  "useful": 6,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 'A man, a plan, a canal: Panama' -> amanaplanacanalpanama, yes; 'Was it a car or a cat I saw?' yes; 12321 yes; 'Never odd or even' yes on letters, no in strict mode; Racecar no in strict mode (capital R); word mode 'Fall leaves after leaves fall' yes and 'Fall leaves after fall' fails at leaves/after (positions 2 and 3); Hello fails h vs o, longest inside 'll'; forgeeksskeegfor -> geeksskeeg. Defaults 4 of 5 lines.",
+  "fixed": [
+   "the longest-palindrome search was quadratic (a 5,000-letter line of one letter would freeze the page); replaced with Manacher's linear algorithm and tested on 5,000 characters"
+  ],
+  "drop": false
+ },
+ "web/list-randomizer": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: Fisher–Yates with a generator that always returns 0 turns A B C D into B C D A (traced swap by swap); every shuffle is a permutation of the input; the same seed repeats the draw exactly; over 4,000 seeds each of 4 names came first 850–1,150 times; 7 names in 3 groups -> sizes 3, 2, 2; Ali/ali deduplicated. Limits: the seeded generator is 32-bit, so for long lists not every possible order can occur (each item is still equally likely in each place); the note says it is not for money lotteries.",
+  "fixed": [
+   "feature text claimed every order is equally likely, which a 32-bit seed cannot give for 13+ items; reworded"
+  ],
+  "drop": false
+ },
+ "web/sentence-splitter": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: 'Mr. Khan went to Lahore. He arrived at 3.30 p.m. on Monday! Was it late? Yes.' -> 4 sentences; 'He said \"Stop.\" Then he left.' -> 2; e.g. and U.S. do not split; 'Wait... What?!' -> 2; 'See No. 5 on p. 12 now. The answer was no. We left.' -> 3; Urdu ۔ and ؟ end sentences; defaults give 6 sentences of 10, 4, 1, 5, 4, 4 words. Limits: rule based, so a sentence ending in a title-like abbreviation (Main St.) or a lone capital (Plan B.) joins the next one; the note says to check those.",
+  "fixed": [
+   "text ending with a full stop and trailing spaces crashed (read past the end); fixed and tested",
+   "'no.', 'p.' and similar now only continue a sentence when a number follows, so 'The answer was no. We left.' splits",
+   "removed a junk entry ('etc.al') from the abbreviation list"
+  ],
+  "drop": false
+ },
+ "web/headline-analyzer": {
+  "useful": 6,
+  "complete": 8,
+  "correct": 8,
+  "edges": 9,
+  "note": "Checked by hand: '7 Simple Ways to Save Money on Your Electricity Bill' = 52 characters, 10 words, power words simple and save, a number -> 30+20+20+10+0+5 = 85; 'How to Pass the CSS Exam on Your First Try' (42 characters) = 65; 'Electricity bills' (17 characters, 2 words) = 7+4+0+0+0+5 = 16; 'WHY YOU MUST READ THIS!!!' = 15+16+10+0+10+0 = 51. Honest limit: the score is a transparent rule of thumb from common copywriting advice (length band, 6–12 words, power words, numbers, a How/Why hook, no shouting), shown with its breakdown, and the note says it cannot predict clicks.",
+  "fixed": [
+   "dropped the score bars: the framework draws bars relative to the best headline, which made a 60/100 look like full marks"
+  ],
+  "drop": false
+ },
+ "web/speech-timer-estimator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 260 words at 130 wpm = 2:00 (2:36 at 100); three paragraphs with 2 s pauses add 0:04; 300 words at 150 wpm for a 1.5-minute limit -> 225 fit, cut 75; 100 words at 130 for 1 minute -> room for 30 more; the default script is 34 words in 4 paragraphs = 15.7 s + 6 s = 0:22. Paces (110/130/160) are labelled typical values and an own-speed box is offered. Limits: numbers and abbreviations take longer to say than one word; the note says so.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/braille-translator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked cell by cell against the UEB alphabet and dot-to-Unicode rule (U+2800 + 1,2,4,8,16,32 for dots 1–6): abc = ⠁⠃⠉, w = ⠺ (2456), Hello = ⠠⠓⠑⠇⠇⠕, NASA = ⠠⠠⠝⠁⠎⠁, PDFs = ⠠⠠⠏⠙⠋⠠⠄⠎ (capitals terminator), I AM VERY HAPPY uses the capitals passage ⠠⠠⠠ ... ⠠⠄, 123 = ⠼⠁⠃⠉, 3.5 = ⠼⠉⠲⠑, 1,000 = ⠼⠁⠂⠚⠚⠚, 3d = ⠼⠉⠰⠙ (grade 1 indicator), 4th = ⠼⠙⠞⠓, 3D = ⠼⠉⠠⠙. Limits (stated in the note): uncontracted only, no Grade 2 contractions; accented letters, Urdu and emoji are passed through and listed; UEB modifier signs for accents are not attempted; a certified transcriber should check documents a reader relies on.",
+  "fixed": [
+   "a closing ’ after a word (students’) was going to be read as a closing quote; it is now an apostrophe unless a ‘ was opened"
+  ],
+  "drop": false
+ },
+ "web/eisenhower-matrix": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand on 16 Dec 2026 with 'urgent within 2 days': the electricity bill due 18 Dec (2 days) is urgent and important -> Do now; exam prep -> Schedule; group chat -> Delegate; social media -> Drop; the tap with no date stays Schedule. 3 days left is not urgent, 5 days overdue is; on 20 Dec the bill shows 'overdue by 2 days'. Tasks are kept in the browser by the framework's local storage.",
+  "fixed": [
+   "error messages counted rows after skipping blanks; they now name the row the user sees",
+   "'Today' no longer comes back as a stale saved date the next day: blank means the device's date"
+  ],
+  "drop": false
+ },
+ "web/countdown-timer": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 16 Dec 2026 10:00 to 1 Jan 2027 00:00 = 15 days 14 h = 374 h = 22,440 min = 1,346,400 s = 2 weeks 1 day, and 1 Jan 2027 is a Friday; 28 Feb to 1 Mar 2028 = 2 days (leap year); a target 1 day 30 min in the past reads '... ago'. With a blank start it ticks every second while the page is open (re-running via the framework's SmallRuntime, browser only). Limits: times are wall-clock on the device; across a daylight-saving change the count can be an hour out (no DST in Pakistan).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/to-do-list": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand on 16 Dec 2026: gas bill due 20 Dec -> 'Due in 4 days' (within 7 days), uniform marked done -> 1 of 3 (33%); sort order overdue C, then B (high) before A (low) on the same date, undated D, done E; on 19 Dec the bill is 'Due tomorrow', on 25 Dec overdue. Saving: the framework keeps every input, including the task rows, in localStorage, so the list survives closing the tab. Limits: one browser only (no sync); the framework's Reset button replaces the list with the example, which the note warns about.",
+  "fixed": [
+   "'Today' was saved and restored by the framework, so the list would judge 'overdue' against an old date; blank now means the device's date"
+  ],
+  "drop": false
+ },
+ "web/cover-letter-builder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the default letter line by line: name, 'Lahore | 0300-1234567 | email', '16 December 2026', 'The Hiring Manager / Sunrise Textiles', subject line, 'Dear Hiring Manager,', four body paragraphs, 'Yours sincerely,' and name; skills read 'bank reconciliations, QuickBooks and Excel, and sales tax returns'; a named manager gives 'Dear Imran Ali,' (no guessed Mr/Ms). Limits: a structured template, not a writer: the user must make each line true and specific; email check is a format check only.",
+  "fixed": [
+   "missing blank line after the greeting",
+   "skills were forced to lowercase (quickBooks); kept as typed with help text",
+   "achievements were grammatically joined to 'I have:' and broke on past-tense verbs; now a 'Recent results include:' list",
+   "Oxford comma so a skill containing 'and' stays readable"
+  ],
+  "drop": false
+ },
+ "web/meeting-minutes-template": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the default minutes by hand: Wednesday, 16 December 2026, 10:00 to 11:15 (1 h 15 min), 4 present and 1 apology, 3 agenda items, 2 decisions, actions sorted 17, 18, 31 Dec with one per owner; an owner not present (Usman Raza) is flagged; typed numbering '1.' or '2)' is not doubled but '3.5% raise' keeps its number. Limits: one discussion section per agenda item is not modelled (decisions and actions cover the outcome).",
+  "fixed": [
+   "stripping typed numbering removed '3.' from '3.5% raise'; it now needs a space after the marker"
+  ],
+  "drop": false
+ },
+ "web/meeting-cost-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 3 developers at 2,000 an hour + a manager on 880,000 a month / 176 h = 11,000 an hour, 183.33 a minute, 8,250 for 45 minutes, 33,000 a month at 4 meetings, 396,000 a year; 1,200,000 a year = 568.18 an hour, 710.23 with 25% overhead. New live mode: started 10:00, now 10:12:30 = 12.5 min x 183.33 = 2,291.67, ticking every second in the browser; a start at 23:50 seen at 00:10 = 20 minutes. Limits: paid hours a month is an editable example; the live cost uses the device clock.",
+  "fixed": [
+   "the tagline promises a live cost but the app had no running clock; added 'Meeting started at', which shows the cost so far and ticks every second",
+   "a start time later than now is refused with a message"
+  ],
+  "drop": false
+ },
+ "web/morse-code-translator": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked against ITU-R M.1677-1: SOS = ... --- ..., PARIS = 43 units + 7-unit word gap = 50, SOS = 27 units = 1.6 s at 20 WPM (60 ms dot), É = ..-..; 25 x PARIS at 5 WPM = 1,243 units x 240 ms = 298.3 s = 4 min 58 s. Limits: no prosigns or Farnsworth spacing; ! & ; _ $ are common non-ITU extras and are now labelled so.",
+  "fixed": [
+   "times just under a whole minute showed as '1 min 60 s' (seconds rounded after splitting); now rounded first and tested",
+   "added the ITU accented E (..-..) instead of skipping it",
+   "feature text claimed all punctuation is ITU; the non-ITU extras are now named"
+  ],
+  "drop": false
+ },
+ "web/gpa-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: (4x3 + 3.33x4 + 3.67x2) / 9 = 32.66 / 9 = 3.63; new CGPA from 3.20 over 60 credits = 224.66 / 69 = 3.26; A x3 + F x3 = 12 / 6 = 2.00 (F counts). Scale matches the common HEC 4.0 table (A 4.0, A- 3.67, B+ 3.33 ... D 1.0, F 0). Limits: pass/fail and repeated-course replacement rules differ by university and are not modelled; the note says to check the university's own scale.",
+  "fixed": [
+   "numeric grades like '0x3' or '1e0' and credits like '0x3' were accepted; only plain decimals now",
+   "error messages and course names counted rows after skipping blank rows; they now use the row number the user sees"
+  ],
+  "drop": false
+ }
+}

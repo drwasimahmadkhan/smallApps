@@ -20,8 +20,10 @@
       if (v.unit !== 'kg' && v.unit !== 'lb') L.fail('Choose kg or lb.');
       const e = epley(w, r), b = brzycki(w, r), avg = (e + b) / 2, u = v.unit;
       const other = u === 'kg' ? L.fmt(avg / 0.45359237, 1) + ' lb' : L.fmt(avg * 0.45359237, 1) + ' kg';
+      // The lightest row (50%) must still round to at least one step, or the table would show 0.
+      if (roundTo(avg * 0.5, step) <= 0) L.fail(`Rounding to ${L.fmtSmart(step)} ${u} is too coarse for these weights. Use a smaller step.`);
       const rows = [95, 90, 85, 80, 75, 70, 60, 50].map(p => [p + '%', L.fmtSmart(roundTo(avg * p / 100, step)) + ' ' + u, String(Math.max(1, Math.round(37 - 36 * p / 100)))]);
-      return { items: [{ label: 'Estimated 1 rep max', value: L.fmtSmart(roundTo(avg, step)) + ' ' + u, highlight: true }, { label: 'Epley', value: L.fmt(e, 1) + ' ' + u }, { label: 'Brzycki', value: L.fmt(b, 1) + ' ' + u }, { label: 'In ' + (u === 'kg' ? 'pounds' : 'kilograms'), value: other }],
+      return { items: [{ label: 'Estimated 1 rep max', value: L.fmtSmart(roundTo(avg, step)) + ' ' + u, highlight: true }, { label: 'Epley', value: L.fmt(e, 1) + ' ' + u }, { label: 'Brzycki', value: L.fmt(b, 1) + ' ' + u }, { label: 'In ' + (u === 'kg' ? 'pounds' : 'kilograms') + ' (before rounding)', value: other }],
         table: { caption: 'Training weights', columns: ['Of 1RM', 'Weight', 'About how many reps'], rows },
         note: 'Most accurate from sets of 10 reps or fewer. Test a true maximum only with a spotter.' };
     }

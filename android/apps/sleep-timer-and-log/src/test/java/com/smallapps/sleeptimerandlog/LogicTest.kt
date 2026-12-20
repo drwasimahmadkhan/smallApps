@@ -22,4 +22,20 @@ class LogicTest {
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("goal" to "2")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("wake" to "25:00")) }
     }
+
+    @Test fun commasAndLongLabels() {
+        // 23:30 -> 07:15 = 7 h 45 min (465), 22:45 -> 06:00 = 7 h 15 min (435); average 450 = 7 h 30 min, 30 min short of 8 h.
+        // Wake 07:00 minus 8 h minus 15 min = 22:45. Bedtimes 22:45 and 23:30 are 45 min apart.
+        val o = spec.compute(mapOf("log" to "Sat night, 23:30, 07:15\nSun, 22:45, 06:00", "goal" to "8", "wake" to "07:00"))
+        assertEquals("7 h 30 min", o.items[0].second); assertEquals("Short by 0 h 30 min", o.items[1].second)
+        assertEquals("22:45", o.items[2].second); assertEquals("0 h 45 min", o.items[3].second)
+        assertEquals(listOf("Sat night", "7 h 45 min"), o.rows[0])
+    }
+    @Test fun twelveHourSlipIsCaught() {
+        // "11:30" meant 11:30 pm: 11:30 -> 06:45 would be 19 h 15 min of sleep.
+        assertEquals("Line 2: that is 19 h 15 min of sleep. Use 24-hour times, like 23:30 for 11:30 pm.",
+            assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("log" to "Mon 23:00 06:00\nTue 11:30 06:45")) }.message)
+        assertEquals("Line 3: write an optional day, then bedtime and wake time, like \"Mon 23:40 06:50\".",
+            assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("log" to "Mon 23:00 06:00\n\n23:00")) }.message)
+    }
 }

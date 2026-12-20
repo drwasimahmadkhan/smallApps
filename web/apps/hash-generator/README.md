@@ -10,7 +10,7 @@ SHA-1, SHA-256 and SHA-512 hashes of text.
 
 - MD5, SHA-1, SHA-256, SHA-384, SHA-512 at once
 - UTF-8 text, hex or Base64 output
-- Paste an expected hash to check which one matches
+- Paste an expected hash (hex or Base64, spaces ignored) to check which one matches
 - Runs locally with the browser crypto API
 
 ## Run

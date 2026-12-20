@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -15,7 +16,7 @@ data class Fill(val date: LocalDate, val odo: Double, val litres: Double, val pr
 /** Lines like "2026-12-01, 45200, 35, 265" (date, odometer km, litres, price per litre optional). Fill the tank fully each time. */
 fun parseFills(text: String?): List<Fill> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3..4)
         if (p.size !in 3..4) fail("Line ${i + 1}: write date, odometer, litres (and price per litre).")
         Fill(Dates.parse(p[0], "the date on line ${i + 1}"), Num.parse(p[1], "Odometer on line ${i + 1}", min = 0.0, max = 1e7),
             Num.parse(p[2], "Litres on line ${i + 1}", positive = true, max = 1000.0), p.getOrNull(3)?.let { Num.parse(it, "Price on line ${i + 1}", positive = true, max = 1e5) })

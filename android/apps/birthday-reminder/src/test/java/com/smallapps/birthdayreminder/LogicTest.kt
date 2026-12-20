@@ -19,10 +19,21 @@ class LogicTest {
         assertEquals(listOf("Zara", "Sunday, 28 February 2027", "In 74 days", "7"), o.rows[3]); assertEquals("—", o.rows[5][3])
     }
     @Test fun leap() { assertEquals(LocalDate.of(2028, 2, 29), next(parsePeople("Z, 02-29")[0], LocalDate.of(2028, 1, 1))) }
+    @Test fun bornToday() {
+        // Born on 16 Dec 2026 itself: birthday today, turns 0. Unknown year shows a dash.
+        val o = spec.compute(d + ("list" to "New baby, 2026-12-16\nSara, 01-05"))
+        assertEquals(listOf("New baby", "Wednesday, 16 December 2026", "Today", "0"), o.rows[0])
+        assertEquals("Sara, in 20 days", o.items[2].second)
+    }
     @Test fun within() { assertEquals("Abbu", spec.compute(d + ("ahead" to "14")).items[1].second) }
     @Test fun bad() {
         assertThrows(InputError::class.java) { parsePeople("Ali, 13-40") }
         assertThrows(InputError::class.java) { parsePeople("Ali 03-14") }
         assertThrows(InputError::class.java) { spec.compute(d + ("list" to "Baby, 2030-01-01")) }
+        // Born later this year is still in the future (was let through before the re-audit).
+        val e = assertThrows(InputError::class.java) { spec.compute(d + ("list" to "Baby, 2026-12-20")) }
+        assertTrue(e.message!!.contains("after today"))
+        assertThrows(InputError::class.java) { parsePeople("Ali, 1990-02-30") }
+        assertThrows(InputError::class.java) { parsePeople("") }
     }
 }

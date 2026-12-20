@@ -38,12 +38,29 @@ class LogicTest {
 
     @Test fun parse() { assertEquals(LocalDate.parse("2027-01-05"), parseContacts("Ali, 2026-12-06, 30", today)[0].due) }
 
+    @Test fun groupedNumbersAndNotesStayWhole() {
+        // Before: split(",") read "1,000 days" as 1 day and turned the note "owes Rs 8,400" into "owes Rs 8, 400".
+        // 1 Dec 2026 + 1,000 days: +365 to 1 Dec 2027, +366 to 1 Dec 2028 (leap Feb), +31 to 1 Jan 2029 = 762; 238 more is day 239 of 2029 = 27 Aug.
+        val c = parseContacts("Ali, 2026-12-01, 1,000 days, owes Rs 8,400, call after Asr", today)[0]
+        assertEquals(LocalDate.parse("2029-08-27"), c.due)
+        assertEquals("owes Rs 8,400, call after Asr", c.note)
+        // "1 day" and "7d" are read as days; 15 Dec + 1 day = 16 Dec, which is today.
+        assertEquals(LocalDate.parse("2026-12-16"), parseContacts("Sana, 2026-12-15, 1 day", today)[0].due)
+        assertEquals(LocalDate.parse("2026-12-17"), parseContacts("Sana, 2026-12-10, 7d", today)[0].due)
+        // No spaces after the commas: still name, date, days.
+        assertEquals(LocalDate.parse("2026-12-17"), parseContacts("Flat 12,2026-12-10,7", today)[0].due)
+        assertEquals("Call today", run(mapOf("list" to "Sana, 2026-12-15, 1 day")).rows[0][3])
+    }
+
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseContacts("", today) }
         assertThrows(InputError::class.java) { parseContacts("Ali, 2026-12-20, 7", today) }
         assertThrows(InputError::class.java) { parseContacts("Ali, 2026-12-10, 2026-12-01", today) }
         assertThrows(InputError::class.java) { parseContacts("Ali, 2026-12-10, 0", today) }
         assertThrows(InputError::class.java) { parseContacts("Ali, 2026-12-10", today) }
+        assertThrows(InputError::class.java) { parseContacts("Ali, 2026-12-10, -5", today) }
+        assertThrows(InputError::class.java) { parseContacts("Ali, 2026-12-10, 2.5 days", today) }
+        assertThrows(InputError::class.java) { parseContacts("Ali, 2026-12-10, 12,5", today) }
         val e = assertThrows(InputError::class.java) { parseContacts("Ali, 10/12/2026, 7", today) }
         assertTrue(e.message!!.contains("YYYY-MM-DD"))
     }

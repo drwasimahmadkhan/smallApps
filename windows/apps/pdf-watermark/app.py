@@ -1,6 +1,7 @@
 """PDF Watermark — stamp text on every page."""
 import core
 from smallapps_win.files import output_file, split_paths
+from smallapps_win.pdf import is_encrypted
 from smallapps_win.spec import Input, Result, number
 
 
@@ -9,9 +10,13 @@ def compute(v: dict) -> Result:
     size = number(v["size"], "Text size", minimum=6, maximum=300)
     opacity = number(v["opacity"], "Opacity", minimum=5, maximum=100) / 100
     out = output_file(v["out"], src.with_name(f"{src.stem} watermarked.pdf"), ".pdf")
+    protected = is_encrypted(src)   # here only a PDF with print/copy limits and no open password gets through
     n = core.watermark(src, out, v["text"], v["position"], size, opacity, v["pages"])
-    return Result(items=[("Pages stamped", str(n)), ("Saved as", str(out)), ("Text", v["text"].strip())],
-                  note="The watermark is added on top of each page. The original file is unchanged.")
+    note = "The watermark is added on top of each page. The original file is unchanged."
+    if protected:
+        note += (" The original had permission limits (such as no printing or copying); the watermarked copy does "
+                 "not keep them, so protect it again (PDF Password Protect) if it needs them.")
+    return Result(items=[("Pages stamped", str(n)), ("Saved as", str(out)), ("Text", v["text"].strip())], note=note)
 
 
 SPEC = {

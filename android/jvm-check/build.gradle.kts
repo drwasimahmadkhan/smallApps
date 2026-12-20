@@ -12,7 +12,7 @@ sourceSets {
     main { kotlin.srcDirs(listOf(androidRoot.resolve("common/src/main/logic")) + apps.map { it.resolve("src/main/logic") }) }
     test { kotlin.srcDirs(listOf(androidRoot.resolve("common/src/test/java")) + apps.map { it.resolve("src/test/java") }) }
     create("ui") {
-        kotlin.srcDirs(listOf(androidRoot.resolve("common/src/main/java")) + apps.map { it.resolve("src/main/java") })
+        kotlin.srcDirs(listOf(androidRoot.resolve("common/src/main/java"), androidRoot.resolve("features/reminders/java")) + apps.map { it.resolve("src/main/java") })
         compileClasspath += sourceSets["main"].output
     }
 }

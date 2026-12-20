@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from smallapps_win.pdf import is_encrypted, open_pdf, save
-from smallapps_win.spec import fail
+from smallapps_win.spec import InputError, fail
 
 
 def limits(reader) -> list[str]:
@@ -31,7 +31,14 @@ def unlock(src: Path, out: Path, password: str) -> tuple[Path, str, list[str]]:
 
     if not is_encrypted(src):
         fail(f"{src.name} has no password. Nothing to remove.")
-    r = open_pdf(src, password or None)  # friendly errors for wrong or missing passwords
+    try:
+        r = open_pdf(src, password or None)  # friendly errors for wrong or missing passwords
+    except InputError:
+        # a password copied from an email or chat often brings a space or line break with it
+        if not password or password.strip() == password or not password.strip():
+            raise
+        password = password.strip()
+        r = open_pdf(src, password)
     info = PdfReader(str(src))
     kind = info.decrypt(password or "")
     opened = {PasswordType.OWNER_PASSWORD: "owner password",

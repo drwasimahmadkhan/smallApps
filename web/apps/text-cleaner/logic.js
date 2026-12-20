@@ -5,19 +5,26 @@
   'use strict';
   const meta = { slug: 'text-cleaner', name: 'Text Cleaner', tagline: 'Strip extra spaces, line breaks and invisible characters',
     features: ['Removes zero-width and other invisible characters', 'Joins lines broken by PDF copy-paste', 'Straightens curly quotes', 'Shows exactly what was changed'] };
-  const INVISIBLE = /[​-‍⁠﻿­‪-‮⁦-⁩]/g;
+  const INVISIBLE = /[\u200B\u2060\uFEFF\u00AD\u202A-\u202E\u2066-\u2069]/g;
+  // Zero-width joiner / non-joiner are needed inside Urdu, Persian and Hindi words and emoji such as
+  // family groups, so they are removed only when they sit between plain (ASCII) characters or at an edge.
+  const STRAY_JOINER = /(^|[\x00-\x7F])[\u200C\u200D]+(?=[\x00-\x7F]|$)/gm;
   function clean(text, o) {
-    let s = String(text).replace(/\r\n?/g, '\n');
+    let s = String(text);
     const stats = {};
+    const crlf = (s.match(/\r\n?/g) || []).length;
+    if (crlf) { s = s.replace(/\r\n?/g, '\n'); stats['Windows line breaks made plain'] = crlf; }
     const count = (re, name, fn) => { let n = 0; s = s.replace(re, (...a) => { n++; return fn(...a); }); if (n) stats[name] = (stats[name] || 0) + n; };
-    if (o.invisible) count(INVISIBLE, 'Invisible characters removed', () => '');
+    if (o.invisible) { count(INVISIBLE, 'Invisible characters removed', () => ''); count(STRAY_JOINER, 'Invisible characters removed', (m, a) => a); }
     if (o.nbsp) count(/[  -   　]/g, 'Odd spaces made normal', () => ' ');
     if (o.quotes) { count(/[‘’‚‛′]/g, 'Quotes straightened', () => "'"); count(/[“”„‟″]/g, 'Quotes straightened', () => '"'); }
     if (o.dashes) count(/[‒–—―]/g, 'Dashes made plain', () => '-');
     if (o.joinLines) count(/([^\n])\n(?=[^\n])/g, 'Broken lines joined', (m, a) => a + ' ');
     if (o.spaces) { count(/[ \t]{2,}/g, 'Repeated spaces removed', () => ' '); s = s.split('\n').map(l => l.trim()).join('\n'); }
     if (o.blankLines) count(/\n{3,}/g, 'Extra blank lines removed', () => '\n\n');
-    return { text: s.trim() + (s.trim() ? '\n' : ''), stats };
+    const t = s.trim();
+    if (t !== s.replace(/\n$/, '')) stats['Blank space trimmed from start and end'] = 1;
+    return { text: t + (t ? '\n' : ''), stats };
   }
   const spec = {
     inputs: [

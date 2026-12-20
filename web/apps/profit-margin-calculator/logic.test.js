@@ -27,3 +27,17 @@ test('rejects impossible margins and bad input', () => {
   assert.throws(() => spec.compute({ mode: 'price', cost: '800', price: '1000', pct: '', tax: 'x' }), /valid number/);
   assert.throws(() => spec.compute({ mode: 'price', cost: '-1', price: '1000', pct: '', tax: '' }), /at least 0/);
 });
+test('re-audit: 40% markup on Rs 1,200 with 17% GST, and edge cases by hand', () => {
+  // price = 1,200 × 1.4 = 1,680; profit 480; margin 480 / 1,680 = 28.57%; with tax 1,680 × 1.17 = 1,965.60
+  const r = spec.compute({ mode: 'markup', cost: '1200', pct: '40', price: '', tax: '17' });
+  assert.deepEqual(r.items.map(i => i.value), ['1,680.00', '480.00', '28.57%', '40.00%', '1,965.60']);
+  // free stock: every rupee is profit, markup has no meaning
+  const z = spec.compute({ mode: 'price', cost: '0', price: '500', pct: '', tax: '' });
+  assert.equal(z.items[2].value, '100.00%'); assert.equal(z.items[3].value, 'n/a');
+  // break-even
+  const b = spec.compute({ mode: 'price', cost: '100', price: '100', pct: '', tax: '' });
+  assert.equal(b.items[1].label, 'Profit'); assert.equal(b.items[2].value, '0.00%');
+  assert.throws(() => spec.compute({ mode: 'margin', cost: '800', pct: '100', price: '', tax: '' }), /at most 99.99/);
+  assert.throws(() => spec.compute({ mode: 'margin', cost: '0', pct: '20', price: '', tax: '' }), /zero or less/);
+  assert.throws(() => spec.compute({ mode: 'other', cost: '1', price: '2', pct: '', tax: '' }), /Choose/);
+});

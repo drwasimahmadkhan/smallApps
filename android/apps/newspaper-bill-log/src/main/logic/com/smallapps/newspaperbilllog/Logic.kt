@@ -11,7 +11,11 @@ import com.smallapps.common.Dates
 import java.time.DayOfWeek
 import java.time.YearMonth
 
-fun month(s: String?): YearMonth = try { YearMonth.parse(s?.trim() ?: "") } catch (e: Exception) { fail("Enter the month as YYYY-MM, for example 2026-12.") }
+fun month(s: String?): YearMonth {
+    val ym = try { YearMonth.parse(s?.trim() ?: "") } catch (e: Exception) { fail("Enter the month as YYYY-MM, for example 2026-12.") }
+    if (ym.year !in 1900..2200) fail("The month must be between the years 1900 and 2200.")
+    return ym
+}
 
 fun days(text: String?, ym: YearMonth): Set<Int> = text.orEmpty().split(Regex("""[\s,]+""")).filter { it.isNotEmpty() }
     .map { Num.parseInt(it, "Missed day", min = 1, max = ym.lengthOfMonth()) }.toSet()
@@ -33,8 +37,8 @@ fun buildSpec() = AppSpec(
     val got = (1..ym.lengthOfMonth()).filter { it !in miss }.map { ym.atDay(it) }
     val sundays = got.count { it.dayOfWeek == DayOfWeek.SUNDAY }
     val papers = sundays * sun + (got.size - sundays) * week
-    val fee = Num.parse(v["fee"], "Delivery charge", min = 0.0, max = 1e6)
-    val paid = Num.parse(v["paid"] ?: "0", "Already paid", min = 0.0, max = 1e9)
+    val fee = Num.parse(v["fee"]?.ifBlank { "0" }, "Delivery charge", min = 0.0, max = 1e6)
+    val paid = Num.parse(v["paid"]?.ifBlank { "0" } ?: "0", "Already paid", min = 0.0, max = 1e9)
     val all = (1..ym.lengthOfMonth()).map { ym.atDay(it) }
     val full = all.count { it.dayOfWeek == DayOfWeek.SUNDAY } * sun + all.count { it.dayOfWeek != DayOfWeek.SUNDAY } * week
     val bill = papers + fee
@@ -43,6 +47,7 @@ fun buildSpec() = AppSpec(
             "Saved by missed days" to Num.fmt(full - papers),
             (if (bill >= paid) "Still to pay" else "Paid in advance") to Num.fmt(Math.abs(bill - paid))),
         columns = listOf("Kind", "Count", "Amount"),
-        rows = listOf(listOf("Weekdays", "${got.size - sundays}", Num.fmt((got.size - sundays) * week)), listOf("Sundays", "$sundays", Num.fmt(sundays * sun)), listOf("Delivery", "", Num.fmt(fee))),
+        rows = listOf(listOf("Weekdays", "${got.size - sundays}", Num.fmt((got.size - sundays) * week)), listOf("Sundays", "$sundays", Num.fmt(sundays * sun)), listOf("Delivery", "", Num.fmt(fee)),
+            listOf("Missed (not charged)", "${miss.size}", Num.fmt(full - papers)), listOf("Bill", "${got.size}", Num.fmt(bill))),
     )
 }

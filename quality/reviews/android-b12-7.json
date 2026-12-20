@@ -1,0 +1,182 @@
+{
+ "android/budget-planner": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked defaults by hand on 2026-12-16: limits 110,000, spent 84,200 (76.5% -> 77%), 25,800 left; December has 31 days so 16 days remain counting today, 25,800/16 = 1,612.5 -> 1,613 a day; Bills 13,200 vs 12,000 = Over 1,200 (110%), Food 22,500 of 25,000 = 90%. Leap check: 20 Feb 2028 leaves 29-20+1 = 10 days. Lakh grouping 1,25,000 read as 125,000. Limits: one month at a time; money already spent in a category with no limit counts as over.",
+  "fixed": [
+   "'Food, 25,000' was refused because the amount was split at its grouping comma; everything after the first comma is now the amount, so 25,000 and 1,25,000 work and 1,5 is refused with a clear message",
+   "Day of month and days in month were two separate typed fields that could disagree (day 31 of a 30-day month); replaced by one Today date, from which the days left are worked out (leap Februaries included)",
+   "Limits adding up to 0 showed 'Spent X (0%)'; now refused with a friendly message",
+   "'Left in budget' showed a negative number when overspent; now reads 'Over budget by'",
+   "Added a Used % column and caps on amounts (1e12); overspend comparison now ignores float noise",
+   "Tests: 5 tests with hand-worked defaults, grouped amounts, leap February, overspend and bad input"
+  ],
+  "drop": false
+ },
+ "android/cgpa-calculator-mobile": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Defaults by hand: 3.2x18 + 3.5x17 + 3.8x18 = 57.6+59.5+68.4 = 185.5 over 53 hours = 3.50; after semester 2 (117.1/35) = 3.35; best next = (185.5+72)/71 = 3.63; target 3.6 needs (255.6-185.5)/18 = 3.894, shown as 'At least 3.90' (3.90 really reaches 3.6014, while 3.89 would give 3.5989). Unequal hours check: 2.0x3 + 4.0x1 over 4 = 2.5, not 3.0. Limit: 4.0 scale only (HEC style); no grade-letter or percentage conversion because universities differ.",
+  "fixed": [
+   "GPA and credit hours were read with toDoubleOrNull instead of Num.parse; now use Num.parse with clear messages naming the line",
+   "GPA needed was rounded to nearest, so scoring the shown GPA (3.89) could miss the target; it is now rounded up and labelled 'At least'",
+   "'credit hours must be between 0 and 40' while 0 was refused; message now says greater than 0",
+   "Added grade points line and a per-semester table with the running CGPA",
+   "Tests: weighted average with unequal hours, rounding up, decimal comma and empty input refused"
+  ],
+  "drop": false
+ },
+ "android/chemistry-molar-mass": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Hand sums with IUPAC abridged weights: H2O 2x1.008+15.999 = 18.015; NaCl 22.990+35.45 = 58.44; Ca(OH)2 = 74.092; CuSO4·5H2O = 63.546+32.06+9x15.999+10x1.008 = 249.677; Fe4[Fe(CN)6]3 = Fe7 C18 N18. 9.0075 g water = 0.5 mol = 3.011e23 molecules (Avogadro 6.02214076e23, exact SI). Checked all 94 elements H to Pu are present and the weights match the IUPAC abridged table; radioactive-only elements use the longest-lived isotope's mass number, which the note now says. Limits: no charges (SO4^2-) or isotopes.",
+  "fixed": [
+   "Only two inputs; added 'Moles you need' which gives the grams to weigh",
+   "Added number of formula units (molecules) in the given mass, shown as 3.011 × 10²³",
+   "Phone keyboards' subscript digits (H₂O) and bullet dots (•) were refused; they are now read as plain digits and the hydrate dot",
+   "Tabs and other whitespace in the formula are ignored, not only spaces",
+   "Table now shows each element's mass in the formula; note names the atomic weight source",
+   "Tests now compare exact hand sums (1e-9) instead of loose tolerances"
+  ],
+  "drop": false
+ },
+ "android/committee-bc-tracker": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Defaults with this month 2026-12: 6 shares x 10,000 = 60,000 pot; Oct, Nov, Dec makes December the 3rd month = You; paid 3 x 10,000 = 30,000 of 60,000; paid this month Ayesha, Bilal, You, Sana = 40,000 collected, Fatima and Hamza owe 20,000. Year end: 2027-01 is month 4 = Fatima. Two shares (You at 2 and 4 of 4, 5,000 each) in month 3: paid 3x5,000x2 = 30,000 of 40,000, received 1 of 2, next in 1 month. Limit: records who has paid this month only, not a full history of every month.",
+  "fixed": [
+   "Tagline promises records but the app only showed the payout schedule; added a 'Paid this month' list giving the amount collected and who still owes",
+   "A member holding two shares (written twice, which is common) was only counted once for 'You have paid' and their second payout was ignored; shares are now counted and every payout month shown",
+   "'In 1 months' grammar; now 'in 1 month (2026-12)' with the payout month",
+   "YearMonth.parse accepted years like 0026; months are now checked as YYYY-MM with years 1900 to 2200",
+   "A name on the paid list that is not a member is refused naming the line",
+   "Caps: amount 1e10, at most 120 shares"
+  ],
+  "drop": false
+ },
+ "android/currency-converter-mobile": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Defaults: 100 USD x 280 = 28,000 PKR, x 3.6725 = 367.25 AED, x 3.75 = 375 SAR. Cross rate: 28,000 PKR / 280 = 100 USD = 375 SAR, and 1 PKR = 3.75/280 = 0.013393 SAR. Rates per 1 AED (76.25 PKR): 2 AED = 152.5 PKR. Honest limit: offline means the user types the rates; the starting rates are labelled as examples, not today's.",
+  "fixed": [
+   "A code listed twice silently replaced the first rate; now refused",
+   "Codes were not checked (P1R accepted); codes must be 2 to 6 letters",
+   "A rate like 1e-300 could overflow to Infinity; rates below 0.000001 are refused",
+   "Table amounts showed as 92.0000; now shown without needless zeros, plus a '1 FROM =' rate column",
+   "Help text and note now say the default rates are examples only",
+   "Tests: grouped amount 28,000, other base, duplicate code, bad code and tiny rate"
+  ],
+  "drop": false
+ },
+ "android/daily-cash-book": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Defaults by hand: in 8,400 + 12,650 + 3,000 = 24,050; out 3,500 + 600 + 2,000 = 6,100; 15,000 + 24,050 - 6,100 = 32,950; drawer 32,900 is 50 short; running balance after supplier 19,900. Grouped: 1,000 + 8,400 - 2,500 = 6,900. Limit: one day per sheet, no date column.",
+  "fixed": [
+   "Silent wrong answer: 'in, 8,400, sales' was read as 8 with the note '400, sales'. Commas between two digits now group thousands, so 8,400 is 8,400 and a badly grouped 8,40 is refused",
+   "Blank opening cash now means 0 instead of an error; messages name the line and field",
+   "Tests: grouped amounts, notes with commas, bad grouping refused"
+  ],
+  "drop": false
+ },
+ "android/daily-sales-book": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Defaults by hand: sales 1,920 + 3,360 + 3,780 + 5,400 + 2,800 + 880 = 18,140; profit on costed lines 180+240+360+450+400 = 1,630 over 17,260 = 9.4%; after 1,500 expenses 130; drawer 5,000 + 18,140 - 1,500 = 21,640. Grouped: Oil 5L, 2 at 2,850 cost 2,700 = 5,700 sales, 300 profit (5.3%). Limit: the drawer check assumes all sales were cash.",
+  "fixed": [
+   "Silent wrong answer: 'Oil, 6, 1,560' was read as price 1 and cost 560. Commas between digits now group thousands; lines typed with no spaces ('Sugar,12,160,145') are refused with a message instead of being misread",
+   "'Profit after expenses' left out items with no cost without saying so; label now says '(costed items only)' when some are missing",
+   "'Top seller' now says it is by sales value",
+   "Tests: grouped prices, drawer match, run-together and badly grouped lines refused"
+  ],
+  "drop": false
+ },
+ "android/date-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "1 Jan to 1 Apr 2026: 31+28+31 = 90 days = 12 weeks 6 days; 1 Jan 2026 is a Thursday so the 6 extra days Thu..Tue hold 4 weekdays, 60+4 = 64; +100 days = Saturday 11 April 2026. Backwards with end counted: 1 to 8 March 2026 = 8 days, Mon 2 to Fri 6 = 5 weekdays, 3 weekend days; 8 March - 1 day = Saturday 7 March. Leap: 28 Feb to 1 Mar 2028 = 2 days. Limit: weekdays ignore public holidays (the note says so).",
+  "fixed": [
+   "'0 weeks 1 days' and 'Start date + 1 days' grammar; singular/plural now correct",
+   "An end date before the start date was silently swapped; the note now says it was counted backwards",
+   "Error messages read 'Enter Start date as...'; labels now read naturally",
+   "Tests: backwards range, singular forms, leap day, wrong date format and too many days to add"
+  ],
+  "drop": false
+ },
+ "android/debt-payoff-planner": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Hand-worked two-debt case, budget 2,000: Card 10,000 at 24% (2%/month, min 1,000) and Friend 3,000 at 0% (min 500). Snowball: Friend clear in month 3, card interest 200+184+167.68+151.03+114.05+76.34+37.86 = 930.97, clear in month 7, total paid 13,930.97. Avalanche: 200+174+147.48+120.43+92.84+64.69+35.99 = 835.43, Friend clear month 6. Single debt 1,000 at 1%/month paying 100: 11 months, 58.98 interest (annuity formula). Limits: fixed rates, no fees.",
+  "fixed": [
+   "Two debts with the same name: the second was never marked paid and vanished from the table; payoff is now tracked per debt",
+   "'Card, 1,20,000, 36, 6,000' was refused (grouping commas split the line); commas between digits now group thousands and '24%' is accepted",
+   "Minimum payment had no cap; capped at 1e11, at most 50 debts",
+   "'Other method's interest' gave no comparison; now 'Interest if you use avalanche instead: 835.43 (saves 95.54)', with the difference worked from the shown amounts so the figures add up",
+   "'0 years 7 months'; durations now read '7 months', '1 year', '2 years 1 month'",
+   "Table now shows interest paid on each debt",
+   "Tests: a fully hand-worked two-debt case for both methods instead of a weak 'ends with months' check"
+  ],
+  "drop": false
+ },
+ "android/discount-calculator-mobile": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "5,000 less 20% (1,000) = 4,000, less 10% (400) = 3,600: 1,400 saved = 28%; with 17% tax 612 -> 4,212. 10% then 20% also gives 72 of 100. 100% off gives 0; a price of 0 stays 0 with 0% and no division by zero. Limit: discounts are percentages only (no flat rupee off).",
+  "fixed": [
+   "'12,5' (a decimal comma) was read silently as 12% then 5%; now refused with a message to use a point",
+   "Added a step table showing the amount off and price after each discount",
+   "Tax accepts '17%'; at most 10 discounts; messages read naturally",
+   "Tests: order independence, step table, 100% and zero price, decimal comma and tax over 100 refused"
+  ],
+  "drop": false
+ },
+ "android/donation-tracker": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "2026 defaults: 5,000+42,000+8,000+35,000+10,000+5,000 = 105,000 = 87.5% of 120,000 (88%), 15,000 to go; Zakat 42,000/105,000 = 40%; Hospital 2 gifts = 10,000 (10%); largest gift 42,000 Zakat on 2026-03-28. Grouped: 1,25,000 + 42,000 = 167,000 in 2027 passes a 150,000 goal. Limit: tax note is general advice, not a tax calculation.",
+  "fixed": [
+   "'2026-03-28, Zakat, 42,000' was refused because the grouping comma split the line; commas between digits now group thousands",
+   "Entries from other years were dropped silently; the note now says how many were not counted",
+   "Added largest gift and a gift count per cause",
+   "Tests: grouped amounts, other-year note, impossible date and badly grouped amount refused"
+  ],
+  "drop": false
+ },
+ "android/equation-solver-mobile": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "x² − 5x + 6: D = 25 − 24 = 1, roots 2 and 3, vertex (2.5, 6 − 25/4 = −0.25), sum 5, product 6. 2x² − 5x − 3 = (2x + 1)(x − 3): −0.5 and 3. x² + 2x + 5: D = −16, −1 ± 2i. (x + 0.1)² = x² + 0.2x + 0.01 must give a double root −0.1. 4x − 10 = 0: x = 2.5, check 4 × 2.5 − 10 = 0. Limit: real coefficients, degree 2 at most.",
+  "fixed": [
+   "Rounding noise in b² − 4ac (about 7e-18 for x² + 0.2x + 0.01) made a double root show as two roots; tiny discriminants relative to b² and 4ac now count as 0",
+   "Check line read '4 × 2.5 + -10 = 0'; now '4 × 2.5 − 10 = 0', and negative answers are bracketed",
+   "Added the equation written out with proper signs, and the discriminant says how many real roots there are",
+   "With a = 0 in quadratic mode a note now says it was solved as linear; linear a = 0 explains why there is no or every solution",
+   "Tests: equation text, near-zero discriminant, negative check, hex input refused"
+  ],
+  "drop": false
+ }
+}

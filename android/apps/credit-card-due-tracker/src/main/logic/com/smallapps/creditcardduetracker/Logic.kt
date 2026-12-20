@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -16,7 +17,7 @@ data class Card(val name: String, val limit: Double, val used: Double, val dueDa
 /** Lines like "Visa gold, 200000, 45000, 28" (card, limit, amount used, due day of month), optional minimum payment % at the end. */
 fun parseCards(text: String?): List<Card> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 4..5)
         if (p.size !in 4..5) fail("Line ${i + 1}: write card, limit, used, due day (and minimum payment %).")
         Card(p[0].ifEmpty { "Card ${i + 1}" }, Num.parse(p[1], "Limit on line ${i + 1}", positive = true, max = 1e10), Num.parse(p[2], "Used on line ${i + 1}", min = 0.0, max = 1e10),
             Num.parseInt(p[3], "Due day on line ${i + 1}", min = 1, max = 31), p.getOrNull(4)?.let { Num.parse(it, "Minimum % on line ${i + 1}", min = 0.0, max = 100.0) } ?: 5.0)

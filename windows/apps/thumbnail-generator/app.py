@@ -11,24 +11,32 @@ def compute(v: dict) -> Result:
         fail("Choose a format to save as.")
     size = int(number(v["size"], "Longest side", integer=True, minimum=16, maximum=4000))
     tag = core.check_tag(v["suffix"])
-    paths = collect(v["files"], v["folder"], bool(v["recursive"]))
+    chosen = (v["out"] or "").strip().strip('"')
+    if chosen and Path(chosen).exists() and not Path(chosen).is_dir():
+        fail(f"The save folder is a file, not a folder: {chosen}")
+    # Thumbnails from earlier runs ("thumbnails", "thumbnails (2)"... or the chosen save folder) are left out,
+    # so a re-run with subfolders does not make thumbnails of thumbnails.
+    paths = collect(v["files"], v["folder"], bool(v["recursive"]), skip=[chosen] if chosen else [],
+                    skip_names=[core.OWN_FOLDER])
     folder = (v["folder"] or "").strip().strip('"')
-    if folder:
-        paths = core.skip_own_output(paths, Path(folder))
-        if not paths:
-            fail("The folder only holds thumbnails made earlier.")
     suffix = FORMATS[v["format"]]
-    out = output_dir(v["out"], paths[0], "thumbnails")
+    # With a folder, "thumbnails" goes inside it (not into whichever subfolder holds the first picture).
+    out = output_dir(v["out"], Path(folder) / "x" if folder else paths[0], "thumbnails")
 
     def work(p):
         img = core.thumbnail(p, size, bool(v["square"]))
         return img, f"{tag}{suffix}", 85
 
     rows, ok = run_batch(paths, out, work)
+    if folder:  # same names in different subfolders: show where each picture came from
+        for row, p in zip(rows, paths):
+            row[0] = core.shown_name(p, Path(folder))
     total = sum((out / r[1]).stat().st_size for r in rows if not r[1].startswith("Skipped") and (out / r[1]).exists())
     from smallapps_win.images import size_text
     return Result(items=[("Thumbnails", f"{ok} of {len(paths)}"), ("Total size", size_text(total)), ("Folder", str(out))],
-                  columns=["Image", "Thumbnail", "Size", "File size"], rows=rows)
+                  columns=["Image", "Thumbnail", "Size", "File size"], rows=rows,
+                  note="Thumbnails are new files; your pictures are unchanged. Photos taken sideways are turned "
+                       "upright, and camera details (EXIF, GPS) are not copied into the thumbnails.")
 
 
 SPEC = {

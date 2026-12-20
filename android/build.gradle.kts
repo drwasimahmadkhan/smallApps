@@ -21,6 +21,97 @@ fun appTitle(slug: String): String {
 
 fun packageOf(slug: String) = slug.replace("-", "").replace(Regex("^(\\d)"), "a$1")
 
+// Permissions an app may list in android/apps/SLUG/permissions.txt, one full name per line (# starts a comment).
+// The same rules live in common/src/main/logic/com/smallapps/common/Permissions.kt and tools/apps.py: keep all three in step.
+val allowedPermissions = listOf(
+    "android.permission.RECORD_AUDIO",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.CAMERA",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.VIBRATE",
+)
+
+// Hardware a permission implies, declared as not required so the app still installs on phones without it.
+val impliedFeatures = mapOf(
+    "android.permission.RECORD_AUDIO" to "android.hardware.microphone",
+    "android.permission.ACCESS_FINE_LOCATION" to "android.hardware.location.gps",
+    "android.permission.CAMERA" to "android.hardware.camera",
+)
+
+fun appPermissions(file: java.io.File): List<String> {
+    val names = file.readLines().map { it.substringBefore('#').trim() }.filter { it.isNotEmpty() }.distinct()
+    val bad = names.filter { it !in allowedPermissions }
+    if (bad.isNotEmpty()) {
+        throw GradleException("$file: permission not allowed: ${bad.joinToString(", ")}. Allowed, one per line: ${allowedPermissions.joinToString(", ")}")
+    }
+    if ("android.permission.ACCESS_FINE_LOCATION" in names && "android.permission.ACCESS_COARSE_LOCATION" !in names) {
+        throw GradleException("$file: android.permission.ACCESS_FINE_LOCATION needs android.permission.ACCESS_COARSE_LOCATION on its own line too")
+    }
+    return names
+}
+
+// Shared features an app may list in android/apps/SLUG/features.txt, one short name per line (# starts a comment).
+// The same list lives in common/src/main/logic/com/smallapps/common/Permissions.kt (FEATURES) and tools/apps.py: keep all three in step.
+// "reminders": the shared reminder notifications (features/reminders/java/com/smallapps/common/ReminderEngine.kt), which fire
+// while the app is closed. Each feature adds these permissions to the manifest:
+val featurePermissions = mapOf(
+    "reminders" to listOf("android.permission.POST_NOTIFICATIONS", "android.permission.RECEIVE_BOOT_COMPLETED"),
+)
+
+// ... and these components inside <application>. The alarm receiver is not exported: only this app's own alarm (an explicit
+// PendingIntent) reaches it. The restart receiver must be exported to get the system's boot, update and clock-change
+// broadcasts (all protected, so only the system can send them, and all allowed for manifest receivers on Android 8+);
+// it also ignores any other action.
+val featureComponents = mapOf(
+    "reminders" to listOf(
+        "        <receiver",
+        "            android:name=\"com.smallapps.common.ReminderReceiver\"",
+        "            android:exported=\"false\" />",
+        "        <receiver",
+        "            android:name=\"com.smallapps.common.ReminderRestartReceiver\"",
+        "            android:exported=\"true\">",
+        "            <intent-filter>",
+        "                <action android:name=\"android.intent.action.BOOT_COMPLETED\" />",
+        "                <action android:name=\"android.intent.action.MY_PACKAGE_REPLACED\" />",
+        "                <action android:name=\"android.intent.action.TIME_SET\" />",
+        "                <action android:name=\"android.intent.action.TIMEZONE_CHANGED\" />",
+        "            </intent-filter>",
+        "        </receiver>",
+    ).joinToString("\n", postfix = "\n"),
+)
+
+fun appFeatures(file: java.io.File): List<String> {
+    val names = file.readLines().map { it.substringBefore('#').trim() }.filter { it.isNotEmpty() }.distinct()
+    val bad = names.filter { it !in featurePermissions }
+    if (bad.isNotEmpty()) {
+        throw GradleException("$file: feature not allowed: ${bad.joinToString(", ")}. Allowed, one per line: ${featurePermissions.keys.joinToString(", ")}")
+    }
+    return names
+}
+
+// The shared manifest with the app's <uses-permission> lines added before <application> and its features' components
+// added before </application>; rewritten only when it changes. With no features the result is the same as before features existed.
+fun manifestWithPermissions(template: java.io.File, permissions: List<String>, out: java.io.File, features: List<String> = emptyList()): java.io.File {
+    val xml = template.readText()
+    val app = xml.indexOf("<application")
+    if (app < 0) throw GradleException("$template: no <application> element")
+    val at = xml.lastIndexOf('\n', app) + 1
+    val lines = permissions.joinToString("") { "    <uses-permission android:name=\"$it\" />\n" } +
+        permissions.mapNotNull { impliedFeatures[it] }.distinct()
+            .joinToString("") { "    <uses-feature android:name=\"$it\" android:required=\"false\" />\n" }
+    var text = xml.substring(0, at) + lines + xml.substring(at)
+    if (features.isNotEmpty()) {
+        val close = text.lastIndexOf("</application>")
+        if (close < 0) throw GradleException("$template: no </application> element")
+        val lineStart = text.lastIndexOf('\n', close) + 1
+        text = text.substring(0, lineStart) + features.joinToString("") { featureComponents.getValue(it) } + text.substring(lineStart)
+    }
+    out.parentFile.mkdirs()
+    if (!out.isFile || out.readText() != text) out.writeText(text)
+    return out
+}
+
 subprojects {
     // ":apps" is only the folder that holds the app modules; it has no build of its own.
     if (path == ":apps") return@subprojects
@@ -33,6 +124,18 @@ subprojects {
     }
 
     if (isApp) {
+        // An app with its own permissions.txt or features.txt gets a copy of the shared manifest with those permissions
+        // and feature components added (kept in android/build/, which a module's clean task does not delete); every
+        // other app uses the template as before.
+        val template = rootDir.resolve("app-template/AndroidManifest.xml")
+        val permissionsFile = projectDir.resolve("permissions.txt")
+        val featuresFile = projectDir.resolve("features.txt")
+        val featureNames = if (featuresFile.isFile) appFeatures(featuresFile) else emptyList()
+        val appManifest = if (permissionsFile.isFile || featuresFile.isFile) {
+            val own = if (permissionsFile.isFile) appPermissions(permissionsFile) else emptyList()
+            val all = (own + featureNames.flatMap { featurePermissions.getValue(it) }).distinct()
+            manifestWithPermissions(template, all, rootDir.resolve("build/generated-manifests/$name/AndroidManifest.xml"), featureNames)
+        } else template
         extensions.configure<ApplicationExtension> {
             val pkg = packageOf(name)
             namespace = "com.smallapps.$pkg"
@@ -46,9 +149,16 @@ subprojects {
                 resValue("string", "app_name", appTitle(name))
             }
             sourceSets.getByName("main") {
-                manifest.srcFile(rootDir.resolve("app-template/AndroidManifest.xml"))
+                manifest.srcFile(appManifest)
                 java.srcDirs("src/main/logic")
                 res.srcDirs(rootDir.resolve("app-template/res"))
+                // The reminder notification icon, only for apps with the "reminders" feature.
+                // The reminder code itself is compiled into those apps only, so lint never sees notification code in
+                // an app that lacks the POST_NOTIFICATIONS permission.
+                if ("reminders" in featureNames) {
+                    res.srcDirs(rootDir.resolve("app-template/res-reminders"))
+                    java.srcDirs(rootDir.resolve("features/reminders/java"))
+                }
             }
             // Release signing comes from environment variables so no keystore or password is committed:
             // RELEASE_KEYSTORE_PATH (absolute, or relative to android/), RELEASE_KEYSTORE_PASSWORD,

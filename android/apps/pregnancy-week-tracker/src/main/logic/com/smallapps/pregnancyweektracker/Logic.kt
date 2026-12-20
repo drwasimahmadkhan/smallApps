@@ -11,11 +11,15 @@ import com.smallapps.common.Dates
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
-/** Size comparisons are rough lengths from crown to heel at that week. */
+/**
+ * Size comparisons follow the widely used week-by-week fruit charts (as BabyCenter publishes): lengths are
+ * crown to rump up to 20 weeks and crown to heel from 20 weeks. Scan windows follow NHS guidance; term
+ * definitions follow ACOG (early term from 37 weeks).
+ */
 val MILESTONES = mapOf(
     4 to "Pregnancy test usually turns positive", 6 to "Heartbeat may show on an ultrasound", 8 to "About the size of a raspberry (1.6 cm)",
-    12 to "Dating scan window (11-14 weeks)", 14 to "Second trimester begins", 16 to "About the size of an avocado (11.6 cm)",
-    20 to "Anomaly scan around now; about the size of a banana (25 cm)", 24 to "About the size of an ear of corn (30 cm)",
+    12 to "First scan for dating and screening, usually around 11-14 weeks", 14 to "Second trimester begins", 16 to "About the size of an avocado (11.6 cm)",
+    20 to "Anomaly scan due (usually 18-21 weeks); about the size of a banana (25 cm)", 24 to "About the size of an ear of corn (30 cm)",
     28 to "Third trimester begins", 32 to "About the size of a squash (42 cm)", 37 to "Early term from 37 weeks",
     40 to "Due date", 42 to "Most doctors plan delivery by 42 weeks",
 )
@@ -33,7 +37,7 @@ fun buildSpec() = AppSpec(
     title = "Pregnancy Week Tracker",
     tagline = "Due date and weekly info",
     fields = listOf(
-        Field("lmp", "First day of last period", FieldType.DATE, LocalDate.now().minusWeeks(10).toString()),
+        Field("lmp", "First day of last period", FieldType.DATE, LocalDate.parse(Dates.today()).minusWeeks(10).toString()),
         Field("cycle", "Usual cycle length (days)", default = "28"),
         Field("today", "Today", FieldType.DATE, Dates.today()),
     ),
@@ -49,9 +53,12 @@ fun buildSpec() = AppSpec(
         items = listOf(
             "Due date" to Dates.long(s.due), "Now" to "${s.weeks} weeks ${s.rest} days (trimester ${s.trimester})",
             (if (left >= 0) "Days to go" else "Days past due date") to Math.abs(left).toString(),
+            "Week of pregnancy" to "Week ${s.weeks + 1}",
+            "Conception around" to Dates.long(lmp.plusDays(14)),
+            "Of 40 weeks done" to Num.pct(minOf(100.0, s.days / 2.8), 0),
         ),
         columns = listOf("Week", "Date", "What happens"),
         rows = MILESTONES.filterKeys { it >= s.weeks }.map { (w, t) -> listOf("$w", lmp.plusWeeks(w.toLong()).toString(), t) },
-        note = "An estimate: only about 1 in 25 babies arrive on the due date. Your doctor or midwife may adjust it after the first scan.",
+        note = (if (cycle != 28) "Dates are moved ${Math.abs(cycle - 28)} days ${if (cycle > 28) "later" else "earlier"} for your $cycle-day cycle. " else "") + "An estimate: only about 1 in 25 babies arrive on the due date. Your doctor or midwife may adjust it after the first scan.",
     )
 }
