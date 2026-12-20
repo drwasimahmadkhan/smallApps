@@ -234,6 +234,26 @@ def write_error_message(path: Path, e: OSError) -> str:
     return f"Cannot write {path} ({e.strerror or e}). Choose another folder."
 
 
+def move_no_replace(tmp: Path, out: Path) -> None:
+    """Move the finished temporary file `tmp` to `out`, never replacing a file that is at `out` by then
+    (FileExistsError, and `tmp` is left for the caller to remove).
+
+    A hard link is made first: it fails at once if `out` exists, with no moment when another program's file
+    could be replaced. Where links are not possible (FAT32/exFAT USB drives, some network shares) the file is
+    renamed instead; on Windows a rename never replaces a file either."""
+    tmp, out = Path(tmp), Path(out)
+    try:
+        os.link(tmp, out)
+    except FileExistsError:
+        raise
+    except (OSError, NotImplementedError):  # no hard links on this drive
+        if os.name != "nt" and os.path.lexists(out):  # elsewhere rename would replace: check first
+            raise FileExistsError(errno.EEXIST, "File exists", str(out))
+        os.rename(tmp, out)
+        return
+    remove_partial(tmp)  # the finished file is at `out` now; a leftover .part (still locked) is harmless
+
+
 def remove_partial(tmp: Path) -> None:
     """Delete a half-written temporary file, ignoring a failure (it may still be locked on Windows)."""
     try:

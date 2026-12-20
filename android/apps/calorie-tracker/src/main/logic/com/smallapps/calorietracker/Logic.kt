@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import com.smallapps.common.sentence
 
@@ -19,7 +20,7 @@ fun parseFoods(text: String?, meal: String = "this meal"): List<Food> {
     if (lines.size > 100) fail("$meal: keep it to 100 lines or fewer.")
     return lines.mapIndexed { i, line ->
         val at = "$meal, line ${i + 1}"
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2..3)
         when (p.size) {
             2 -> Food(p[0].ifEmpty { "Item ${i + 1}" }, 1.0, Num.parse(p[1], "the calories in $at", min = 0.0, max = 10000.0))
             3 -> Food(p[0].ifEmpty { "Item ${i + 1}" }, Num.parse(p[1], "the amount in $at", positive = true, max = 100.0), Num.parse(p[2], "the calories in $at", min = 0.0, max = 10000.0))

@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -30,7 +31,7 @@ fun buildSpec() = AppSpec(
     if (now.isAfter(start.plusYears(50))) fail("Keep the record to 50 years or less.")
     val paid = HashMap<YearMonth, Double>()
     v["paid"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
-        val p = line.split(Regex("""[\s,]+"""))
+        val p = Rows.words(line, 2)
         if (p.size != 2) fail("Payment line ${i + 1}: write the month and amount, like \"2026-10 45000\".")
         val m = ym(p[0], "the month on payment line ${i + 1}")
         paid[m] = (paid[m] ?: 0.0) + Num.parse(p[1], "Amount on payment line ${i + 1}", min = 0.0, max = 1e10)

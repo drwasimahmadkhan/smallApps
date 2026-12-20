@@ -23,4 +23,12 @@ class LogicTest {
         assertThrows(InputError::class.java) { run(mapOf("paid" to "2026-07")) }
         assertThrows(InputError::class.java) { run(mapOf("now" to "2099-01")) }
     }
+
+    @Test fun groupedPaymentsAreRead() {
+        // "2026-10 40,000" used to split into three parts and was refused.
+        val o = run(mapOf("paid" to "2026-07 45,000\n2026-08, 45,000\n2026-09 45000\n2026-10 40,000\n2026-11,45,000"))
+        assertEquals("50,000 still due", o.items[0].second); assertEquals("220,000", o.items[2].second)
+        assertEquals(listOf("2026-10", "45,000", "40,000", "5,000"), o.rows[3])
+        assertEquals("50,000 still due", run(mapOf("paid" to "2026-07 1,80,000\n2026-11 40,000")).items[0].second)
+    }
 }

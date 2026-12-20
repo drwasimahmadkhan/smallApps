@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -16,7 +17,7 @@ data class Service(val name: String, val lastKm: Double, val everyKm: Double?, v
 /** Lines like "Engine oil, 48200, 5000, 2026-09-10, 6": service, km when last done, every km, date last done, every months. Use - to skip a limit. */
 fun parseServices(text: String?): List<Service> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 5)
         if (p.size != 5 || p[0].isEmpty()) fail("Line ${i + 1}: write service, last km, every km, last date, every months, like \"Engine oil, 48200, 5000, 2026-09-10, 6\".")
         val ek = if (p[2] == "-" || p[2].isEmpty()) null else Num.parse(p[2], "Every km on line ${i + 1}", positive = true, max = 1e6)
         val em = if (p[4] == "-" || p[4].isEmpty()) null else Num.parseInt(p[4], "Every months on line ${i + 1}", min = 1, max = 240)

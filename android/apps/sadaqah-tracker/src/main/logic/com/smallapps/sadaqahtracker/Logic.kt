@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.YearMonth
@@ -15,7 +16,7 @@ data class Gift(val date: LocalDate, val amount: Double, val to: String)
 /** Lines like "2026-12-04, 3000, Ration for Bashir" (who or what it was for is optional). */
 fun parseGifts(text: String?): List<Gift> =
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",", limit = 3).map { it.trim() }
+        val p = Rows.fields(line, 2..3, limit = 3)
         if (p.size < 2) fail("Line ${i + 1}: write date, amount and who it was for, like \"2026-12-04, 3000, Masjid box\".")
         Gift(Dates.parse(p[0], "the date on line ${i + 1}"), Num.parse(p[1], "Amount on line ${i + 1}", positive = true, max = 1e10), p.getOrNull(2)?.ifEmpty { null } ?: "—")
     }

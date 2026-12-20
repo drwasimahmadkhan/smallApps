@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -16,7 +17,7 @@ data class Reading(val date: LocalDate, val value: Double)
 /** Lines like "2026-11-01 12345". */
 fun parseReadings(text: String?): List<Reading> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(Regex("""[\s,]+"""))
+        val p = Rows.words(line, 2)
         if (p.size != 2) fail("Line ${i + 1}: write the date and the meter reading, like \"2026-11-01 12345\".")
         Reading(Dates.parse(p[0], "the date on line ${i + 1}"), Num.parse(p[1], "Reading on line ${i + 1}", min = 0.0, max = 1e12))
     }.sortedBy { it.date }

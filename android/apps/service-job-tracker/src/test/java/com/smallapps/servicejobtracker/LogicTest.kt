@@ -56,4 +56,9 @@ class LogicTest {
         assertEquals("Enter a valid number for Charge on job line 1.", e.message)
         assertThrows(InputError::class.java) { s.compute(d + ("pickup" to "0")) }
     }
+
+    @Test fun groupedAmountsAreRead() {
+        val j = parseJobs("Imran, A52 screen, 2026-12-10, 2026-12-12, 6,500, 2,000, repairing", LocalDate.of(2026, 12, 16))[0]
+        assertEquals(6500.0, j.charge, 0.0); assertEquals(2000.0, j.advance, 0.0); assertEquals("repairing", j.status)
+    }
 }

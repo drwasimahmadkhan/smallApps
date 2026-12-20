@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -20,7 +21,7 @@ fun parseItems(text: String?, today: LocalDate): List<Valuable> {
     if (lines.size > 500) fail("Keep the list to 500 items or fewer.")
     return lines.mapIndexed { i, line ->
         val n = i + 1
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line)
         if (p.size < 4 || p[0].isEmpty() || p[1].isEmpty()) fail("Line $n: write item, room, price paid, date bought, like \"LED TV, Lounge, 145000, 2024-12-16\".")
         val paid = Num.parse(p[2], "Price on line $n", positive = true, max = 1e11)
         val bought = Dates.parse(p[3], "the date bought on line $n")

@@ -50,4 +50,9 @@ class LogicTest {
         val e = assertThrows(InputError::class.java) { run(mapOf("parked" to "2pm")) }
         assertEquals("Write the parking time like 14:20 or 2:20 pm.", e.message)
     }
+    @Test fun groupedRupeesAreRead() {
+        // "Rs 1,200" used to split into "Rs 1" and "200", so the payment was refused. At Rs 600 an hour it buys 120 minutes.
+        val p = parsePayments("14:05, Rs 1,200", 14 * 60 + 5, 600.0)[0]
+        assertEquals(1200.0, p.rupees, 0.0); assertEquals(120, p.minutes)
+    }
 }

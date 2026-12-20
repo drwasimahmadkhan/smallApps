@@ -25,4 +25,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseGoals("Laptop, 0, 0, 2027-01-01") }
         assertThrows(InputError::class.java) { parseGoals("") }
     }
+
+    @Test fun groupedAmountsAreRead() {
+        val g = parseGoals("Car, 25,00,000, 4,50,000, 2028-06-30")[0]
+        assertEquals(2500000.0, g.target, 0.0); assertEquals(450000.0, g.saved, 0.0)
+    }
 }

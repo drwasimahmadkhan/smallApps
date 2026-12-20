@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Offer(val name: String, val price: Double, val qty: Double, val perUnit: Double)
@@ -23,7 +24,7 @@ fun parseSize(s: String, defaultFactor: Double, label: String): Double {
 /** Lines like "Brand A, 450, 1" = name, price, size (in the chosen unit). "3x200" and "1.5kg" sizes work too. */
 fun parseOffers(text: String?, defaultFactor: Double = 1.0): List<Offer> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3)
         if (p.size != 3) fail("Line ${i + 1}: write name, price, size.")
         val qty = parseSize(p[2], defaultFactor, "Size on line ${i + 1}")
         val price = Num.parse(p[1], "Price on line ${i + 1}", positive = true, max = 1e10)

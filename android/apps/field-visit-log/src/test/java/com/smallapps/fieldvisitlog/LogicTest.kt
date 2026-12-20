@@ -54,4 +54,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { s.compute(d + ("visits" to "")) }
         assertThrows(InputError::class.java) { s.compute(d + ("rate" to "abc")) }
     }
+
+    @Test fun groupedOrderIsRead() {
+        val v = parseVisits("2026-12-03, Al-Shifa Clinic, Gulshan, 18, 1,25,000, 2026-12-17, call back", today)[0]
+        assertEquals(18.0, v.km, 0.0); assertEquals(125000.0, v.order, 0.0); assertEquals("call back", v.note)
+    }
 }

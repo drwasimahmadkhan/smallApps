@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Rider(val name: String, val km: Double)
@@ -29,7 +30,7 @@ fun shares(riders: List<Rider>, fuelPerKm: Double, tolls: Double, fixed: Double)
 
 fun parseRiders(text: String?): List<Rider> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2)
         if (p.size != 2) fail("Line ${i + 1}: write name, km ridden.")
         Rider(p[0].ifEmpty { "Rider ${i + 1}" }, Num.parse(p[1], "km on line ${i + 1}", positive = true, max = 50000.0))
     }

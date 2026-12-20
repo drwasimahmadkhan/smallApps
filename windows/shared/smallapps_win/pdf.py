@@ -67,16 +67,27 @@ def open_pdf(path: Path, password: str | None = None):
     return r
 
 
-def save(writer, out: Path) -> Path:
+def save(writer, out: Path, *, overwrite: bool = False) -> Path:
     """Write through a temporary .part file. Any failure removes the partial file; file-system failures (no
-    permission, disk full, path too long, folder gone) become a plain message."""
-    from .files import is_write_error, remove_partial, unique_path, write_error_message
+    permission, disk full, path too long, folder gone) become a plain message.
+
+    The finished file never replaces one that appeared at `out` after the name was chosen (another program,
+    a second run): that is refused with a clear message and the other file is left as it is. Pass
+    overwrite=True only where replacing `out` is meant (for example a name the user confirmed)."""
+    from .files import is_write_error, move_no_replace, remove_partial, unique_path, write_error_message
 
     tmp = unique_path(out.with_name(out.name + ".part"))  # never replace a file of the user's that has this name
     try:
         with open(tmp, "wb") as f:
             writer.write(f)
-        tmp.replace(out)
+        if overwrite:
+            tmp.replace(out)
+        else:
+            move_no_replace(tmp, out)
+    except FileExistsError:
+        remove_partial(tmp)
+        fail(f"A file named {out.name} appeared in {out.parent} while this one was being made, so it was left "
+             "as it is and nothing was saved. Run again to save under a new name.")
     except PermissionError:
         remove_partial(tmp)
         fail(f"Cannot write {out}. Close it if it is open in another program, or choose another folder.")

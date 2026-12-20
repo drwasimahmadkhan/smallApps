@@ -52,4 +52,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { run(mapOf("days" to "0")) }
         assertThrows(InputError::class.java) { run(mapOf("people" to "2.5")) }
     }
+
+    @Test fun groupedCostIsRead() {
+        val s = parsePlan("2, 09:00, Jeep to the lake, 8,000\n3, , Hotel, Rs 1,25,000", 3)
+        assertEquals(8000.0, s[0].cost, 0.0); assertEquals(125000.0, s[1].cost, 0.0)
+    }
 }

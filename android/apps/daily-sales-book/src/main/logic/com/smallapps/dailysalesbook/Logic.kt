@@ -5,20 +5,15 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Sale(val item: String, val qty: Double, val price: Double, val cost: Double?)
 
-/**
- * Splits a line at its commas, except a comma written between two digits, which groups thousands:
- * "Oil 5L, 2, 2,850, 2,700" is Oil 5L / 2 / 2,850 / 2,700. Num.parse refuses a badly grouped number.
- */
-fun fields(line: String): List<String> = line.split(Regex("""(?<!\d),|,(?!\d)""")).map { it.trim() }
-
 /** Lines like "Sugar 1kg, 12, 160, 145" (item, quantity, sale price each, optional cost each). */
 fun parseSales(text: String?): List<Sale> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = fields(line)
+        val p = Rows.fields(line, 3..4)
         if (p.size !in 3..4 || p[0].isEmpty()) fail("Line ${i + 1}: write item, quantity, price, cost with a comma and space between them, like \"Sugar 1kg, 12, 160, 145\".")
         Sale(p[0], Num.parse(p[1], "the quantity on line ${i + 1}", positive = true, max = 1e6), Num.parse(p[2], "the price on line ${i + 1}", min = 0.0, max = 1e8),
             p.getOrNull(3)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it, "the cost on line ${i + 1}", min = 0.0, max = 1e8) })

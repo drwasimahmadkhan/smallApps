@@ -17,7 +17,7 @@ SPEC = {
     "button": "Go",
     "inputs": [
         Input("book", "Register file (.csv)", "file", value=str(Path.home() / "Documents" / "Attendance register.csv"),
-              filetypes=core.CSV_TYPES,
+              filetypes=core.CSV_TYPES, new_ok=True,
               help="Days are added to the end of this file; old rows are never changed. Type a new name to start "
                    "a new register (one file per class or team). It opens in Excel too"),
         Input("action", "What to do", "select", value=core.MARK, options=core.ACTIONS),

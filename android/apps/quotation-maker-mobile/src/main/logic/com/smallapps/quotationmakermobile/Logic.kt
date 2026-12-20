@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -20,7 +21,7 @@ data class Line(val item: String, val qty: Double, val rate: Double) {
 /** Lines like "Sliding door 6x7 ft, 1, 64000": description, quantity, rate. */
 fun parseLines(text: String?): List<Line> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3)
         if (p.size != 3 || p[0].isEmpty()) fail("Item line ${i + 1}: write description, quantity, rate, like \"Sliding door 6x7 ft, 1, 64000\".")
         Line(p[0], Num.parse(p[1], "Quantity on item line ${i + 1}", positive = true, max = 1e6), Num.parse(p[2], "Rate on item line ${i + 1}", min = 0.0, max = 1e9))
     }

@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Price(val item: String, val price: Double)
@@ -13,7 +14,7 @@ data class Sale(val item: String, val qty: Int, val online: Boolean)
 /** Lines like "Chai, 60". */
 fun parsePrices(text: String?): List<Price> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2)
         if (p.size != 2 || p[0].isEmpty()) fail("Price line ${i + 1}: write item, price, like \"Chai, 60\".")
         Price(p[0], Num.parse(p[1], "Price on line ${i + 1}", positive = true, max = 1e8))
     }
@@ -25,7 +26,7 @@ fun parsePrices(text: String?): List<Price> {
 /** Lines like "Chai, 45" or "Chai, 12, online" (card, JazzCash, Easypaisa or bank transfer). */
 fun parseSales(text: String?, prices: List<Price>): List<Sale> =
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2..3)
         if (p.size !in 2..3) fail("Sale line ${i + 1}: write item, quantity (and \"online\" if not paid in cash), like \"Chai, 12\".")
         val price = prices.firstOrNull { it.item.equals(p[0], true) } ?: fail("Sale line ${i + 1}: \"${p[0]}\" is not in the price list.")
         val mode = p.getOrNull(2)?.lowercase()

@@ -140,4 +140,84 @@ class SpecTest {
         assertEquals(mapOf("unit" to "kg", "n" to "1"), s.restore(mapOf("unit" to "stone", "n" to null)))   // stale option
         assertEquals(mapOf("unit" to "kg", "n" to "1"), s.restore(emptyMap()))
     }
+
+    @Test fun roundsLikeBefore() {
+        assertEquals(1234.57, Num.round(1234.5678), 0.0)
+        assertEquals(3.0, Num.round(2.5, 0), 0.0)
+        assertEquals(-2.0, Num.round(-2.5, 0), 0.0)          // halves go up, as Math.round does
+        assertEquals(1200.0, Num.round(1234.5, -2), 0.0)     // negative places round to hundreds
+        assertEquals(12345678901.24, Num.round(12345678901.239), 0.0)
+    }
+
+    @Test fun roundKeepsLargeValues() {
+        // 1e300 x 100 is past Long.MAX_VALUE: Math.round capped it and gave 9.223372036854776E16.
+        assertEquals(1e300, Num.round(1e300), 0.0)
+        assertEquals(-1e20, Num.round(-1e20), 0.0)
+        assertEquals(123456789012345678.0, Num.round(123456789012345678.0, 2), 0.0)
+        // 46,000,000,000,000.25 x 100 = 4.6e15, past 2^52: already exact to the paisa, kept as is.
+        assertEquals(46000000000000.25, Num.round(46000000000000.25), 0.0)
+        assertEquals(1.5, Num.round(1.5, 400), 0.0)           // 10^400 overflows: was 0.0
+        assertEquals(Double.NaN, Num.round(Double.NaN), 0.0)  // was 0.0
+        assertEquals(Double.POSITIVE_INFINITY, Num.round(Double.POSITIVE_INFINITY), 0.0)
+    }
+
+    @Test fun rowFieldsKeepGroupedAmounts() {
+        assertEquals(listOf("Rice", "8,400"), Rows.fields("Rice, 8,400"))
+        assertEquals(8400.0, Num.parse(Rows.fields("Rice, 8,400")[1], "x"), 0.0)
+        assertEquals(listOf("in", "1,25,000", "sales"), Rows.fields("in, 1,25,000, sales"))
+        assertEquals(125000.0, Num.parse(Rows.fields("in, 1,25,000, sales")[1], "x"), 0.0)
+        assertEquals(listOf("Oil 5L", "2", "2,850", "2,700"), Rows.fields("Oil 5L, 2, 2,850, 2,700"))
+        assertEquals(listOf("Card", "-1,20,000", "+3,200"), Rows.fields("Card, -1,20,000, +3,200"))
+        assertEquals(listOf("out", "Rs 3,500", "rent"), Rows.fields("out, Rs 3,500, rent"))
+        assertEquals(listOf("42,000", "paid 10,000", "SAR 1,200"), Rows.fields("42,000, paid 10,000, SAR 1,200"))
+        assertEquals(listOf("Rice", "8,400"), Rows.fields("Rice,8,400"))           // no spaces at all
+        assertEquals(listOf("x", "1,234.50"), Rows.fields("x, 1,234.50"))
+        // A one-digit group cannot follow 48,200, so that comma separates: 48,200 | 5,000.
+        assertEquals(listOf("Engine oil", "48,200", "5,000", "2026-09-10", "6"), Rows.fields("Engine oil,48,200,5,000,2026-09-10,6"))
+        assertEquals(listOf("a", "12,34,567", "8"), Rows.fields("a, 12,34,567,8"))
+    }
+
+    @Test fun rowFieldsSeparators() {
+        assertEquals(listOf("2026-01-05", "500", "Rice"), Rows.fields("2026-01-05,500,Rice"))   // a date is not a number
+        assertEquals(listOf("Tea", "2.5", "1,200"), Rows.fields("Tea,2.5,1,200"))               // no grouping after a point
+        assertEquals(listOf("PC-88231", "42000"), Rows.fields("PC-88231,42000"))               // field before is not a number
+        assertEquals(listOf("Flat 2b", "300"), Rows.fields("Flat 2b,300"))
+        assertEquals(listOf("a", "b", "", "c"), Rows.fields("a,b,,c"))
+        assertEquals(listOf("x", "y"), Rows.fields("  x , y "))
+        assertEquals(listOf(""), Rows.fields(""))
+        assertEquals(listOf("in", "8", "sales"), Rows.fields("in,8,sales"))
+    }
+
+    @Test fun rowFieldsKeepBadGroupingForNumParse() {
+        // "12,5" stays one field, so Num.parse refuses it rather than the line being read as 12 and 5.
+        assertEquals(listOf("in", "12,5", "sales"), Rows.fields("in, 12,5, sales"))
+        assertEquals("Commas in Amount may only group thousands, like 1,234,567 or 1,23,45,678. Use a point for decimals, like 1.5.",
+            message { Num.parse(Rows.fields("in, 12,5, sales")[1], "Amount") })
+    }
+
+    @Test fun rowFieldsAmbiguousLines() {
+        assertEquals(listOf("Sugar", "2,150"), Rows.fields("Sugar,2,150"))
+        assertEquals(listOf("Sugar", "2", "150"), Rows.fields("Sugar,2,150", 3))       // the count decides
+        assertEquals(listOf("Sugar", "2,150"), Rows.fields("Sugar,2,150", 2))
+        assertEquals(listOf("Sugar", "2", "150"), Rows.fields("Sugar,2,150", 3..4))
+        assertEquals(listOf("Sugar", "2", "150", "140"), Rows.fields("Sugar,2,150,140", 3..4))
+        assertEquals(listOf("Sugar", "2,150"), Rows.fields("Sugar, 2,150", 3))          // ", " used: 2,150 is one number
+        assertEquals(listOf("Rice", "8,400", "x", "y"), Rows.fields("Rice,8,400,x,y", 2))   // neither fits: rule reading
+    }
+
+    @Test fun rowFieldsLimit() {
+        assertEquals(listOf("2026-12-04", "3,000", "Masjid box, for Ali, Ahmed"), Rows.fields("2026-12-04, 3,000, Masjid box, for Ali, Ahmed", limit = 3))
+        assertEquals(listOf("a", "b"), Rows.fields("a, b", limit = 3))
+        assertEquals(listOf("a, b, c"), Rows.fields("a, b, c", limit = 1))
+    }
+
+    @Test fun rowWords() {
+        assertEquals(listOf("2026-11-01", "12,345"), Rows.words("2026-11-01 12,345"))
+        assertEquals(listOf("2026-10", "45,000"), Rows.words("2026-10, 45,000"))
+        assertEquals(listOf("2026-10", "1,25,000"), Rows.words("  2026-10   1,25,000 "))
+        assertEquals(listOf("2026-10", "45,000"), Rows.words("2026-10,45,000", 2))
+        assertEquals(listOf("2026-10", "45", "000"), Rows.words("2026-10 45 000"))
+        assertEquals(listOf("5,1", "2"), Rows.words("5,1 2,"))
+        assertEquals(listOf("5", "1", "2"), Rows.words("5,1 2,", 3))
+    }
 }

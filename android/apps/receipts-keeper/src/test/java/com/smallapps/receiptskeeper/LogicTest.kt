@@ -42,11 +42,17 @@ class LogicTest {
     @Test fun bad() {
         assertThrows(InputError::class.java) { run(mapOf("receipts" to "")) }
         assertThrows(InputError::class.java) { parseReceipts("2026-12-20, Shop, TV, 50000", today) } // after today
-        val c = assertThrows(InputError::class.java) { parseReceipts("2026-12-10, Shop, TV, 85,000", today) } // comma in amount shifts columns
+        val c = assertThrows(InputError::class.java) { parseReceipts("2026-12-10, Shop, TV, 85, 000", today) } // a space after the comma shifts columns
         assertEquals("Receipt 1: \"85,000\" looks like an amount with a comma. Write it without commas, like 85000.", c.message)
         assertThrows(InputError::class.java) { parseReceipts("2026-12-10, Shop, TV, -5", today) }
         assertThrows(InputError::class.java) { parseReceipts("2026-12-10, Shop, TV", today) }
         val e = assertThrows(InputError::class.java) { parseReceipts("2026-12-10, Shop, TV, 5000, two", today) }
         assertEquals("Enter a valid number for Warranty months on receipt 1.", e.message)
+    }
+
+    @Test fun groupedAmountIsRead() {
+        val r = parseReceipts("2026-12-10, Hafeez Centre, Phone, 85,000, 12, 7", today)[0]
+        assertEquals(85000.0, r.amount, 0.0); assertEquals(12, r.warrantyMonths); assertEquals(7, r.returnDays)
+        assertEquals(185000.0, parseReceipts("2026-12-10, Shop, TV, 1,85,000", today)[0].amount, 0.0)
     }
 }

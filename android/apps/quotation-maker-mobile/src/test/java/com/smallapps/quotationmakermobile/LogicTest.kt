@@ -76,4 +76,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { s.compute(d + ("items" to "Plaza, 1000, 999999999")) }
         assertThrows(InputError::class.java) { s.compute(d + ("valid" to "0")) }
     }
+
+    @Test fun groupedRateIsRead() {
+        val l = parseLines("Sliding door 6x7 ft, 1, 64,000")[0]
+        assertEquals(1.0, l.qty, 0.0); assertEquals(64000.0, l.rate, 0.0)
+    }
 }

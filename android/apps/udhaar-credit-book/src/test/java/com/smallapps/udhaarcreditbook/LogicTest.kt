@@ -26,4 +26,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("who" to "Nobody")) }
         assertThrows(InputError::class.java) { spec.compute(mapOf("list" to "", "who" to "")) }
     }
+
+    @Test fun groupedAmountsAreRead() {
+        val e = parseEntries("Aslam, +5,000, 2026-12-01\nAslam, -1,25,000")
+        assertEquals(5000.0, e[0].amount, 0.0); assertEquals(-125000.0, e[1].amount, 0.0)
+    }
 }

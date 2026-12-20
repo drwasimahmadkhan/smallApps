@@ -5,6 +5,7 @@ output folder and never overwrites an existing file. One bad image never stops t
 """
 from __future__ import annotations
 
+import math
 import os
 from pathlib import Path
 from typing import Callable, Iterable
@@ -159,17 +160,33 @@ def _icc_for(fmt: str, mode: str, icc: bytes | None) -> bytes | None:
     return icc if icc[16:20] == space else None
 
 
+DPI_FORMATS = ("JPEG", "PNG", "TIFF", "BMP")  # formats Pillow writes a resolution into
+
+
+def _valid_dpi(dpi) -> tuple[float, float] | None:
+    """(x, y) when both are positive finite numbers (a JPEG with only an aspect ratio has none), else None."""
+    try:
+        x, y = (float(d) for d in dpi)
+    except (TypeError, ValueError):
+        return None
+    return (x, y) if all(math.isfinite(d) and d > 0 for d in (x, y)) else None
+
+
 def save_image(img, path: Path, quality: int = 90, exif: bytes | None = None, keep_depth: bool | None = None,
-               icc_profile: bytes | None = None) -> Path:
+               icc_profile: bytes | None = None, dpi=None) -> Path:
     """Save through a temporary .part file, so a failed save leaves nothing behind.
 
     16/32-bit grayscale is scaled to 8-bit for formats without 16-bit (JPG, WebP, BMP, GIF). For PNG and TIFF:
     keep_depth=None (default) keeps 16-bit pictures (I;16, I;16B...) 16-bit as before and makes "I"/"F" 8-bit;
     True keeps every deep picture as 16-bit; False always makes 8-bit.
     The ICC colour profile (icc_profile, or the image's own) is kept when the format can hold it and it suits
-    the saved pixels; pass icc_profile=b"" to drop it."""
+    the saved pixels; pass icc_profile=b"" to drop it.
+    The resolution (dpi=None: the image's own img.info["dpi"], which JPG keeps only in its JFIF header) is kept
+    for JPG, PNG, TIFF and BMP, so a re-saved scan or photo still prints at the same size; pass dpi=(x, y) to
+    set it or dpi=() to leave it out."""
     fmt = PIL_FORMAT[path.suffix.lower()]
     icc = img.info.get("icc_profile") if icc_profile is None else icc_profile
+    keep_dpi = _valid_dpi(img.info.get("dpi") if dpi is None else dpi)  # read before flatten() drops img.info
     kw: dict = {}
     if img.mode in DEEP_MODES:
         deep_ok = fmt in ("PNG", "TIFF") and keep_depth is not False and (keep_depth or img.mode in SIXTEEN_BIT)
@@ -188,6 +205,8 @@ def save_image(img, path: Path, quality: int = 90, exif: bytes | None = None, ke
         kw["exif"] = exif
     if fmt in ("JPEG", "WEBP", "PNG", "TIFF"):
         kw["icc_profile"] = _icc_for(fmt, img.mode, icc)  # None: PNG/TIFF would otherwise copy a wrong one
+    if keep_dpi and fmt in DPI_FORMATS:
+        kw["dpi"] = keep_dpi
     tmp = path.with_name(path.name + ".part")
     try:
         img.save(tmp, fmt, **kw)

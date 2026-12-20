@@ -25,4 +25,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseBills("A, 0, 0, 2026-01-01") }
         assertThrows(InputError::class.java) { parseBills("") }
     }
+
+    @Test fun groupedAmountsAreRead() {
+        val b = parseBills("Ahmed Traders, 1,85,000, 50,000, 2026-12-10")[0]
+        assertEquals(185000.0, b.amount, 0.0); assertEquals(50000.0, b.paid, 0.0)
+    }
 }

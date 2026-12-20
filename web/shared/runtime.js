@@ -28,32 +28,72 @@
     return e;
   }
 
+  function defaultFor(inp) {
+    let d = typeof inp.value === 'function' ? inp.value() : inp.value;
+    if (d === undefined) d = inp.type === 'checkbox' ? false : inp.type === 'rows' ? [] : '';
+    return inp.type === 'rows' ? JSON.parse(JSON.stringify(d)) : d;
+  }
+
   function defaults() {
     const v = {};
-    for (const inp of spec.inputs || []) {
-      let d = typeof inp.value === 'function' ? inp.value() : inp.value;
-      if (d === undefined) d = inp.type === 'checkbox' ? false : inp.type === 'rows' ? [] : '';
-      v[inp.id] = inp.type === 'rows' ? JSON.parse(JSON.stringify(d)) : d;
-    }
+    for (const inp of spec.inputs || []) v[inp.id] = defaultFor(inp);
     return v;
   }
+
+  /** Deep copy of plain input data (objects, arrays, file bytes), so compute can never change saved values. */
+  function clone(x) {
+    if (Array.isArray(x)) return x.map(clone);
+    if (x && typeof x === 'object') {
+      if (ArrayBuffer.isView(x)) return typeof x.slice === 'function' ? x.slice() : x;
+      if (Object.prototype.toString.call(x) !== '[object Object]') return x;
+      const o = {};
+      for (const k of Object.keys(x)) o[k] = clone(x[k]);
+      return o;
+    }
+    return x;
+  }
+
+  // Inputs whose default is a function (such as "today") are evaluated fresh on
+  // every load while the user has not changed them, so yesterday's default never
+  // comes back. Once the user edits one, it is listed under editedKey and their
+  // value is saved and restored like any other (a chosen month, a list of rows).
+  const fresh = new Map((spec.inputs || []).filter(i => typeof i.value === 'function').map(i => [i.id, i]));
+  const editedKey = storeKey + ':edited';
+  let edited = new Set();
 
   function loadState() {
     const base = defaults();
     try {
+      const list = JSON.parse(localStorage.getItem(editedKey) || '[]');
+      edited = new Set(Array.isArray(list) ? list.filter(id => fresh.has(id)) : []);
+    } catch (e) { edited = new Set(); }
+    try {
       const saved = JSON.parse(localStorage.getItem(storeKey) || 'null');
       if (saved && typeof saved === 'object') {
-        // Inputs whose default is a function (such as "today") are evaluated fresh
-        // on every load, so a saved copy of yesterday's default never comes back.
-        const fresh = new Set((spec.inputs || []).filter(i => typeof i.value === 'function').map(i => i.id));
-        for (const k of Object.keys(base)) if (!fresh.has(k) && L.hasOwn(saved, k) && typeof saved[k] === typeof base[k]) base[k] = saved[k];
+        for (const k of Object.keys(base)) if ((!fresh.has(k) || edited.has(k)) && L.hasOwn(saved, k) && typeof saved[k] === typeof base[k]) base[k] = saved[k];
       }
     } catch (e) { /* ignore broken storage */ }
     return base;
   }
 
+  /** Notes that the user changed input `id`; back at its fresh default it is fresh again. */
+  function touch(id) {
+    const inp = fresh.get(id);
+    if (!inp) return;
+    if (JSON.stringify(values[id]) === JSON.stringify(defaultFor(inp))) edited.delete(id);
+    else edited.add(id);
+  }
+
   let values = loadState();
-  function save() { try { localStorage.setItem(storeKey, JSON.stringify(values)); } catch (e) { /* private mode */ } }
+  // File bytes (binary file inputs) are not saved: they are large and JSON cannot hold them.
+  const storable = (k, v) => (v && typeof v === 'object' && ArrayBuffer.isView(v) ? undefined : v);
+  function save() {
+    try {
+      localStorage.setItem(storeKey, JSON.stringify(values, storable));
+      if (edited.size) localStorage.setItem(editedKey, JSON.stringify([...edited]));
+      else localStorage.removeItem(editedKey);
+    } catch (e) { /* private mode */ }
+  }
 
   // ---------- layout ----------
   document.title = (meta.name || 'App') + ' · smallApps';
@@ -93,21 +133,21 @@
         inp.columns.forEach(c => {
           let control;
           if (c.type === 'select') {
-            control = el('select', { 'aria-label': c.label, onchange: e => { row[c.id] = e.target.value; changed(); } },
+            control = el('select', { 'aria-label': c.label, onchange: e => { row[c.id] = e.target.value; changed(inp.id); } },
               (c.options || []).map(o => { const ov = typeof o === 'object' ? o.value : o; return el('option', { value: ov, text: typeof o === 'object' ? o.label : o, selected: String(row[c.id]) === String(ov) }); }));
           } else {
-            control = el('input', { type: c.type === 'number' ? 'text' : (c.type || 'text'), inputmode: c.type === 'number' ? 'decimal' : null, 'aria-label': c.label, placeholder: c.placeholder || '', value: row[c.id] === undefined ? '' : row[c.id], oninput: e => { row[c.id] = e.target.value; changed(); } });
+            control = el('input', { type: c.type === 'number' ? 'text' : (c.type || 'text'), inputmode: c.type === 'number' ? 'decimal' : null, 'aria-label': c.label, placeholder: c.placeholder || '', value: row[c.id] === undefined ? '' : row[c.id], oninput: e => { row[c.id] = e.target.value; changed(inp.id); } });
           }
           tr.appendChild(el('td', null, [control]));
         });
-        tr.appendChild(el('td', null, [el('button', { type: 'button', class: 'sa-icon-btn', title: 'Remove row', 'aria-label': 'Remove row', text: '×', onclick: () => { values[inp.id].splice(ri, 1); redraw(); changed(); } })]));
+        tr.appendChild(el('td', null, [el('button', { type: 'button', class: 'sa-icon-btn', title: 'Remove row', 'aria-label': 'Remove row', text: '×', onclick: () => { values[inp.id].splice(ri, 1); redraw(); changed(inp.id); } })]));
         body.appendChild(tr);
       });
       table.appendChild(body);
       wrap.appendChild(el('div', { class: 'sa-table-scroll' }, [table]));
       wrap.appendChild(el('button', { type: 'button', class: 'sa-btn sa-btn-ghost', text: '+ Add ' + (inp.rowName || 'row'), onclick: () => {
         const r = {}; inp.columns.forEach(c => { r[c.id] = c.value !== undefined ? c.value : ''; });
-        values[inp.id].push(r); redraw(); changed();
+        values[inp.id].push(r); redraw(); changed(inp.id);
       } }));
     }
     redraw();
@@ -118,7 +158,7 @@
     const id = fieldId(inp.id);
     let control;
     const v = values[inp.id];
-    const onval = e => { values[inp.id] = inp.type === 'checkbox' ? e.target.checked : e.target.value; changed(); };
+    const onval = e => { values[inp.id] = inp.type === 'checkbox' ? e.target.checked : e.target.value; changed(inp.id); };
     switch (inp.type) {
       case 'textarea':
         control = el('textarea', { id, rows: inp.rows || 6, placeholder: inp.placeholder || '', spellcheck: inp.spellcheck ? 'true' : 'false', oninput: onval });
@@ -141,9 +181,10 @@
         control = el('input', { id, type: 'file', accept: inp.accept || '', onchange: e => {
           const f = e.target.files && e.target.files[0];
           if (!f) return;
+          // binary: true gives compute the file's bytes (a Uint8Array); otherwise its text.
           const reader = new FileReader();
-          reader.onload = () => { values[inp.id] = String(reader.result); changed(); };
-          reader.readAsText(f);
+          reader.onload = () => { values[inp.id] = inp.binary ? new Uint8Array(reader.result) : String(reader.result); changed(inp.id); };
+          if (inp.binary) reader.readAsArrayBuffer(f); else reader.readAsText(f);
         } });
         break;
       default: {
@@ -166,7 +207,7 @@
   const actions = el('div', { class: 'sa-actions' });
   if (spec.button) actions.appendChild(el('button', { type: 'submit', class: 'sa-btn sa-btn-primary', text: spec.button }));
   function reset() {
-    values = defaults(); save(); grid.textContent = ''; (spec.inputs || []).forEach(i => grid.appendChild(renderInput(i))); run(true);
+    values = defaults(); edited.clear(); save(); grid.textContent = ''; (spec.inputs || []).forEach(i => grid.appendChild(renderInput(i))); run(true);
   }
   // Reset asks first (inline, so it works without native dialogs) whenever it
   // would throw away anything: typed values or saved rows.
@@ -236,7 +277,7 @@
       if (t.caption) results.appendChild(el('p', { class: 'sa-caption', text: t.caption }));
       results.appendChild(el('div', { class: 'sa-table-scroll' }, [table]));
       if (t.rows.length > (t.limit || 1000)) results.appendChild(el('p', { class: 'sa-help', text: `Showing first ${t.limit || 1000} of ${t.rows.length} rows. Download the CSV for all.` }));
-      toolbar.appendChild(el('button', { type: 'button', class: 'sa-btn', text: 'Download CSV', onclick: () => download((meta.slug || 'table') + '.csv', L.toCSV(t.columns, t.rows), 'text/csv') }));
+      toolbar.appendChild(el('button', { type: 'button', class: 'sa-btn', text: 'Download CSV', onclick: () => download((meta.slug || 'table') + '.csv', L.csvFile(t.columns, t.rows), 'text/csv') }));
     }
     if (r.note) results.appendChild(el('p', { class: 'sa-note', text: r.note }));
     if (r.items && r.items.length) {
@@ -263,6 +304,8 @@
     ta.remove();
   }
   function download(name, content, mime) {
+    // Excel reads a CSV without a byte order mark as the local code page, garbling Urdu and accents.
+    if (mime === 'text/csv' && typeof content === 'string' && content.charAt(0) !== L.CSV_BOM) content = L.CSV_BOM + content;
     const blob = new Blob([content], { type: mime + ';charset=utf-8' });
     const a = el('a', { href: URL.createObjectURL(blob), download: name });
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
@@ -277,7 +320,7 @@
     if (spec.button && !force) return;
     const id = ++runId;
     try {
-      const r = spec.compute(Object.assign({}, values));
+      const r = spec.compute(clone(values));
       if (r && typeof r.then === 'function') {
         // Async apps (hashing, image work): ignore results of older runs.
         results.setAttribute('aria-busy', 'true');
@@ -288,7 +331,7 @@
   }
 
   let timer = null;
-  function changed() { save(); clearTimeout(timer); timer = setTimeout(() => run(false), 120); }
+  function changed(id) { if (id !== undefined) touch(id); save(); clearTimeout(timer); timer = setTimeout(() => run(false), 120); }
 
   window.SmallRuntime = { run: () => run(true), getValues: () => values, lastResult: () => lastResult, reset };
   run(true);

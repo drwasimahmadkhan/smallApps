@@ -45,10 +45,10 @@ def measure(idea):
     logic, test, readme = files(idea)
     p = idea["platform"]
     if p == "web":
-        tests = len(re.findall(r"\btest\(", test))
+        tests = len(re.findall(r"(?<![.\w])test\(", test))  # not regex .test( calls
         asserts = len(re.findall(r"\bassert\.\w+\(", test))
         errors = len(re.findall(r"assert\.(throws|rejects)\(", test))
-        validate = len(re.findall(r"\bL\.(fail|num|parseDate|optionalNum|choice)\(|\bfail\(|throw new", logic))
+        validate = len(re.findall(r"\bL\.(fail|num|parseDate|choice)\(|\bfail\(|throw new", logic))
         inputs = len(re.findall(r"\{\s*id:\s*'", logic))
         outputs = len(re.findall(r"\{\s*label:", logic)) + (3 if re.search(r"\btable\s*:|\brows\s*:|\btext\s*:|\bbars\s*:|\bconvert", logic) else 0)
     elif p == "windows":

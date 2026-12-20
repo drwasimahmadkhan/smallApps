@@ -51,4 +51,9 @@ class LogicTest {
         assertThrows(InputError::class.java) { run(mapOf("insured" to "-5")) }
         assertThrows(InputError::class.java) { run(mapOf("list" to "")) }
     }
+
+    @Test fun groupedPriceIsRead() {
+        val v = parseItems("LED TV, Lounge, 1,45,000, 2024-12-16, 10%, bill in drawer", today)[0]
+        assertEquals(145000.0, v.paid, 0.0); assertEquals(10.0, v.rate!!, 0.0); assertEquals("bill in drawer", v.proof)
+    }
 }

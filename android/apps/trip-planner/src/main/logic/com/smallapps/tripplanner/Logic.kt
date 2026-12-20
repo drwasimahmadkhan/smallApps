@@ -6,6 +6,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -30,7 +31,7 @@ fun parsePlan(text: String?, days: Int): List<Stop> {
     if (lines.isEmpty()) fail("Add at least one plan, like \"1, 09:00, Leave Islamabad, 0\".")
     if (lines.size > 300) fail("Keep the plan to 300 lines or fewer.")
     return lines.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3..4)
         if (p.size !in 3..4 || p[2].isEmpty()) fail("Line ${i + 1}: write day, time, what, cost, like \"2, 09:00, Jeep to the lake, 8000\".")
         val day = Num.parseInt(p[0].removePrefix("Day").removePrefix("day").trim(), "The day on line ${i + 1}", min = 1, max = 60)
         if (day > days) fail("Line ${i + 1} is for day $day, but the trip is $days days long.")

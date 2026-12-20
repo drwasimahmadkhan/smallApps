@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -18,7 +19,7 @@ val CYCLES = mapOf("monthly" to 1L, "quarterly" to 3L, "6-monthly" to 6L, "yearl
 /** Lines like "Netflix, 1100, monthly, 2026-03-14" (name, price, cycle, a past or next renewal date). */
 fun parseSubs(text: String?): List<Sub> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 4)
         if (p.size != 4) fail("Line ${i + 1}: write name, price, monthly or yearly, a renewal date.")
         Sub(p[0].ifEmpty { "Subscription ${i + 1}" }, Num.parse(p[1], "Price on line ${i + 1}", min = 0.0, max = 1e10),
             CYCLES[p[2].lowercase()] ?: fail("Line ${i + 1}: the cycle must be one of ${CYCLES.keys.joinToString()}."), Dates.parse(p[3], "the date on line ${i + 1}"))

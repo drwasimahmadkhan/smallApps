@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -15,7 +16,7 @@ data class KhataEntry(val date: java.time.LocalDate, val customer: String, val a
 /** Lines like "2026-11-05, Rashid, +3200": + is goods given on credit, - is a payment received. */
 fun parseKhata(text: String?): List<KhataEntry> =
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3)
         if (p.size != 3 || p[1].isEmpty() || (!p[2].startsWith("+") && !p[2].startsWith("-")))
             fail("Line ${i + 1}: write date, customer, +credit or -payment, like \"2026-11-05, Rashid, +3200\".")
         val n = Num.parse(p[2].drop(1), "Amount on line ${i + 1}", positive = true, max = 1e12)

@@ -3,6 +3,7 @@ package com.smallapps.salescounter
 import com.smallapps.common.InputError
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LogicTest {
@@ -45,5 +46,12 @@ class LogicTest {
         assertThrows(InputError::class.java) { s.compute(d + ("sales" to "Chai, 2, udhaar")) }
         assertThrows(InputError::class.java) { s.compute(d + ("counted" to "nine thousand")) }
         assertThrows(InputError::class.java) { s.compute(d + ("paidOut" to "50000")) }
+    }
+
+    @Test fun groupedNumbersAreRead() {
+        val prices = parsePrices("Biryani deg, 12,500\nChai, 60")
+        assertEquals(12500.0, prices[0].price, 0.0)
+        val sales = parseSales("Chai, 1,200, online", prices)
+        assertEquals(1200, sales[0].qty); assertTrue(sales[0].online)
     }
 }

@@ -56,4 +56,10 @@ class LogicTest {
         assertThrows(InputError::class.java) { s.compute(d + ("month" to "2027-01")) }
         assertThrows(InputError::class.java) { parseBudgets("Rent, 1\nrent, 2") }
     }
+
+    @Test fun groupedAmountsAreRead() {
+        val e = parseExpenses("2026-12-05, Salaries, 1,20,000, 3 staff, December", LocalDate.of(2026, 12, 16))[0]
+        assertEquals(120000.0, e.amount, 0.0); assertEquals("3 staff, December", e.note)
+        assertEquals(60000.0, parseBudgets("Rent, 60,000")["rent"]!!.second, 0.0)
+    }
 }

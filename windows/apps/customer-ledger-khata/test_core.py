@@ -99,6 +99,8 @@ def test_bad_input_is_refused_with_a_friendly_message(tmp_path):
     with pytest.raises(InputError, match="Excel file"):
         core.run(form(tmp_path / "khata.xlsx"), TODAY)
     with pytest.raises(InputError, match="at most"):
+        core.run(form(p, action=core.ADD, customer="Ali", amount="10,000,000,000,000"), TODAY)
+    with pytest.raises(InputError, match="valid number"):  # exponent forms are not plain amounts
         core.run(form(p, action=core.ADD, customer="Ali", amount="1e13"), TODAY)
     # nothing was written by any refused entry
     assert p.read_text(encoding="utf-8") == BOOK
