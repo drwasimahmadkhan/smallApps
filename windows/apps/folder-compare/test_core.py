@@ -113,3 +113,31 @@ def test_bad_inputs_are_refused(tmp_path):
         app.compute(base(a, a / "sub"))
     with pytest.raises(InputError, match="how to compare"):
         app.compute(base(a, b, mode="guess"))
+
+
+def test_links_and_junctions_are_not_compared(tmp_path):
+    import stat
+    from types import SimpleNamespace
+    assert core.is_link("j", SimpleNamespace(st_mode=stat.S_IFDIR, st_reparse_tag=0xA0000003))   # a junction
+    assert not core.is_link("d", SimpleNamespace(st_mode=stat.S_IFDIR, st_reparse_tag=0))
+    a, b = tmp_path / "A", tmp_path / "B"
+    put(a, "k.txt", b"k")
+    put(b, "k.txt", b"k")
+    outside = tmp_path / "outside"
+    put(outside, "big.bin", b"x" * 100)
+    try:
+        (a / "link").symlink_to(outside, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("this system does not allow symbolic links")
+    r = app.compute(base(a, b))
+    assert dict(r.items)["Differences"] == "0" and "The folders match" in r.note
+
+
+def test_file_against_folder_of_same_name(tmp_path):
+    a, b = tmp_path / "A", tmp_path / "B"
+    put(a, "report", b"12345")                  # a file in A ...
+    put(b, "report/page1.txt", b"1")            # ... where B has a folder of that name
+    r = app.compute(base(a, b))
+    got = {row[1]: row[0] for row in r.rows}
+    assert got == {"report": "Only in A", "report/": "Folder only in B"}
+    assert dict(r.items)["Differences"] == "2"

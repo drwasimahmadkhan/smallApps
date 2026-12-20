@@ -7,7 +7,7 @@
     slug: 'morse-code-translator',
     name: 'Morse Code Translator',
     tagline: 'Text to Morse and back with audio',
-    features: ['Letters, digits and punctuation in international (ITU) Morse', 'Reads Morse written with dots and dashes, • and –, / or | between words',
+    features: ['Letters, digits, É and punctuation in international (ITU) Morse, plus the common extras ! & ; _ $', 'Reads Morse written with dots and dashes, • and –, / or | between words',
       'Plays the code as sound at your chosen speed and pitch', 'Transmission time by the standard PARIS timing']
   };
 
@@ -16,7 +16,7 @@
     N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..',
     0: '-----', 1: '.----', 2: '..---', 3: '...--', 4: '....-', 5: '.....', 6: '-....', 7: '--...', 8: '---..', 9: '----.',
     '.': '.-.-.-', ',': '--..--', '?': '..--..', "'": '.----.', '!': '-.-.--', '/': '-..-.', '(': '-.--.', ')': '-.--.-', '&': '.-...',
-    ':': '---...', ';': '-.-.-.', '=': '-...-', '+': '.-.-.', '-': '-....-', '_': '..--.-', '"': '.-..-.', '$': '...-..-', '@': '.--.-.'
+    ':': '---...', ';': '-.-.-.', '=': '-...-', '+': '.-.-.', '-': '-....-', '_': '..--.-', '"': '.-..-.', '$': '...-..-', '@': '.--.-.', 'É': '..-..'
   };
   const BACK = Object.fromEntries(Object.entries(CODE).map(([k, c]) => [c, k]));
   const MAX_CHARS = 10000;
@@ -91,7 +91,12 @@
     return true;
   }
 
-  function seconds(s) { return s < 60 ? L.fmt(s, 1) + ' s' : Math.floor(s / 60) + ' min ' + L.fmt(s % 60, 0) + ' s'; }
+  /** Under a minute to 0.1 s; otherwise whole seconds, rounded before splitting so 119.8 s is "2 min 0 s", never "1 min 60 s". */
+  function seconds(s) {
+    if (s < 59.95) return L.fmt(s, 1) + ' s';
+    const r = Math.round(s);
+    return Math.floor(r / 60) + ' min ' + (r % 60) + ' s';
+  }
 
   const spec = {
     inputs: [
@@ -139,5 +144,5 @@
       return { items, text: out, filename: dir === 'encode' ? 'morse.txt' : 'decoded.txt', note };
     }
   };
-  return { meta, spec, encode, decode, timeline, units };
+  return { meta, spec, encode, decode, timeline, units, seconds };
 });

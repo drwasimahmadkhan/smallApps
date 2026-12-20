@@ -44,6 +44,14 @@ class LogicTest {
         assertEquals("0 days", run(mapOf("log" to "")).items[5].second)
     }
 
+    @Test fun bigLogDoesNotOverflow() {
+        // 3,000 lines of 1,000,000 today = 3,000,000,000, more than an Int holds (2,147,483,647). It must not wrap to a negative number.
+        val o = run(mapOf("log" to List(3000) { "2026-12-16, Istighfar, 1000000" }.joinToString("\n")))
+        assertEquals("3,000,000,000 in total", o.items[6].second)
+        assertEquals(listOf("Istighfar", "3,000,000,000", "100", "Done", "1 day"), o.rows[0])
+        assertEquals("1 of 3", o.items[4].second)
+    }
+
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseTargets("SubhanAllah", "sitting") }
         assertThrows(InputError::class.java) { parseTargets("SubhanAllah, 0", "sitting") }

@@ -16,6 +16,17 @@ MAX_FILES = 1_000_000
 DATE = "%Y-%m-%d %H:%M:%S"  # Excel reads this as a date and time in every regional setting
 
 
+JUNCTION = 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT: a Windows junction (also a mounted volume)
+
+
+def is_link(entry: os.DirEntry, st: os.stat_result) -> bool:
+    """A symlink or a Windows junction, from the entry's own (not followed) details. Never walked into, so a
+    scan cannot leave the chosen folder or go round in a loop. DirEntry.is_junction only exists from
+    Python 3.12, so the reparse tag is checked directly too."""
+    return (stat_mod.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == JUNCTION or entry.is_symlink()
+            or getattr(entry, "is_junction", lambda: False)())
+
+
 def parse_types(text: str) -> set[str]:
     out = set()
     for part in re.split(r"[\s,;]+", text or ""):
@@ -56,7 +67,7 @@ def collect(folder: Path, recursive: bool = True, types: set[str] | None = None)
                 errors += 1
                 continue
             if stat_mod.S_ISDIR(st.st_mode):
-                if recursive and not e.is_symlink() and not getattr(e, "is_junction", lambda: False)():
+                if recursive and not is_link(e, st):
                     stack.append(Path(e.path))
                 continue
             if not stat_mod.S_ISREG(st.st_mode):

@@ -1,6 +1,6 @@
 {
  "pass_mark": 70,
- "average": 93.9,
+ "average": 93.8,
  "apps": [
   {
    "key": "web/loan-emi-calculator",
@@ -835,6 +835,38 @@
    "problems": []
   },
   {
+   "key": "web/gold-price-calculator",
+   "name": "Gold Price Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 6,
+    "validate": 7,
+    "inputs": 7,
+    "outputs": 18,
+    "readme": 844
+   },
+   "note": "Hand-checked: 2 tola of 22K at Rs 250,000 per tola (24K) = 2 x 22/24 = 1.8333 tola pure -> 458,333.33, 10% making 45,833.33, total 504,166.67; 22K rate per tola 229,166.67. 10 g of 24K at 200,000 per 10 g plus 500/g making = 205,000. 1 ratti 18K at 20,000/g = 0.121498 g x 0.75 x 20,000 = 1,822.47. 1 tola = 11.6638038 g (180 grains), 12 masha, 96 ratti. Limits: the 24K rate is an input with an example default, not a live rate; value assumes purity pricing (karat/24); selling-side deductions (khot) are only mentioned in a note.",
+   "problems": []
+  },
+  {
    "key": "web/committee-rosca-planner",
    "name": "Committee (ROSCA) Planner",
    "platform": "web",
@@ -931,6 +963,38 @@
    "problems": []
   },
   {
+   "key": "web/invoice-late-fee-calculator",
+   "name": "Invoice Late Fee Calculator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 9,
+    "outputs": 9,
+    "readme": 805
+   },
+   "note": "Hand-checked: 100,000 due 2026-01-01 paid 2026-03-02 = 31+28+1 = 60 days; 18% a year simple: 100,000 x 0.18 x 60/365 = 2,958.90; plus 2,000 fee = 104,958.90. Grace 5 with interest after grace, paid 9 days late: 4 days = 197.26. 1.5% a month treated as 18% a year: 50,000 over Feb 1 -> Mar 3 (30 days) = 739.73. Projection table for 15-365 days late. Limits: simple interest only (no monthly compounding or 'per month or part of a month' rule), one invoice at a time.",
+   "problems": []
+  },
+  {
    "key": "web/stock-average-calculator",
    "name": "Stock Average Calculator",
    "platform": "web",
@@ -960,6 +1024,102 @@
     "readme": 776
    },
    "note": "Checked by hand: 100 at 50 + 200 at 35 = 12,000 / 300 = 40 average; selling 100 at 45 realises 500 and keeps the 40 average; 200 shares at 42 are worth 8,400 (400 or 5% unrealised); to reach a 38 average buying at 30 needs (8,000 - 38 x 200) / (38 - 30) = 50 shares; defaults 84,000 / 400 = 210 and 134 shares at 190 for a 205 average. Average-cost method only (no FIFO lots), no capital gains tax.",
+   "problems": []
+  },
+  {
+   "key": "web/dividend-yield-calculator",
+   "name": "Dividend Yield Calculator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 9,
+    "outputs": 10,
+    "readme": 832
+   },
+   "note": "Hand-checked: OGDC 100 @ 200 with 50% of Rs 10 face value paid quarterly = 5 x 4 = 20 a year -> 2,000, yield 10%; HBL 50 @ 250, Rs 4.5 quarterly = 18 -> 900, 7.2%; portfolio 32,500, income 2,900, yield 8.92%, 15% tax 435 -> 2,465 a year, 205.42 a month. Yield on cost 10 on 100 = 10%. Limits: withholding tax is an example input (rate varies by filer status and company); uses the dividends typed in, no forecasts; Zakat deduction on dividends not modelled.",
+   "problems": []
+  },
+  {
+   "key": "web/bill-reminder-planner",
+   "name": "Bill Reminder Planner",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 6,
+    "validate": 8,
+    "inputs": 8,
+    "outputs": 7,
+    "readme": 845
+   },
+   "note": "Hand-checked December 2026: 1 Dec 2026 is a Tuesday, so the PTCL bill on the 5th is a Saturday with a reminder on 2 Dec; monthly bills total 8,000 + 2,500 + 3,500 + 15,000 = 29,000; quarterly water (from January) falls in October (30,800 that month); average to set aside 29,000 + 1,800/3 + 45,000/12 = 33,350. A bill due on 31 Jan falls on 28 Feb 2026, 31 Mar and 29 Feb 2028 (counted from the first date, not chained). Calendar grid checked for February 2026 (starts on a Sunday). Limits: the calendar is text (the framework shows text, not a drawn calendar); no notifications, it only lists reminder dates.",
+   "problems": []
+  },
+  {
+   "key": "web/subscription-cost-auditor",
+   "name": "Subscription Cost Auditor",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 18,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 8,
+    "outputs": 13,
+    "readme": 840
+   },
+   "note": "Hand-checked sample: 1,100x12 + 479x12 + 5,000x12 + 3,000 + 300x12 = 85,548 a year (7,129 a month); gym 5,000/2 uses = 2,500 per use over the 500 limit and the unused magazine are flagged: saving 63,600; Netflix and YouTube both 'Video' are marked to review; cloud 3,000 a year = 250 a month, 8.33 per use. Weekly paper 100 x 52 = 5,200. Limits: verdicts are rules of thumb (unused, over your cost-per-use limit, same kind twice); usage is the user's estimate.",
    "problems": []
   },
   {
@@ -1155,6 +1315,38 @@
    "problems": []
   },
   {
+   "key": "web/rule-of-72-calculator",
+   "name": "Rule of 72 Calculator",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 5,
+    "validate": 4,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 746
+   },
+   "note": "Hand-checked: 12% yearly: rule 72/12 = 6.00 years, exact ln2/ln1.12 = 6.116 (about 6 years 1 month), rule 1.9% short; rate to double in 6 years = 2^(1/6)-1 = 12.25%. 8%: 9.006 years. Monthly 12%: ln2/(12 ln1.01) = 5.805. Continuous 10%: 6.931. 4x at 12% = 12.23 years. Limits: returns above 100% are refused (the rule is meaningless there); before tax and inflation.",
+   "problems": []
+  },
+  {
    "key": "web/depreciation-calculator",
    "name": "Depreciation Calculator",
    "platform": "web",
@@ -1187,6 +1379,38 @@
    "problems": []
   },
   {
+   "key": "web/lease-vs-loan-calculator",
+   "name": "Lease vs Loan Calculator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 22,
+    "errors": 5,
+    "validate": 3,
+    "inputs": 11,
+    "outputs": 11,
+    "readme": 843
+   },
+   "note": "Hand-checked with the closed-form annuity: 36-month lease 50,000 + 25,000 x 36 = 950,000; loan 800,000 at 12% for 36 months EMI 26,571.45, net = 200,000 + 956,572.12 - 600,000 resale = 556,572.12 -> loan cheaper by 393,427.88. 60-month loan: balance after 36 payments = 17,795.56 x (1-1.01^-24)/0.01 = 378,037.93, net 618,678.03. 12 x 1,000 at 12% discount = 11,255.08 today. Limits: resale value is the user's estimate; taxes, registration and ijarah-specific terms are not modelled unless entered as costs.",
+   "problems": []
+  },
+  {
    "key": "web/wedding-budget-planner",
    "name": "Wedding Budget Planner",
    "platform": "web",
@@ -1216,6 +1440,102 @@
     "readme": 751
    },
    "note": "Defaults checked by hand: catering 300 guests x 2,000 = 600,000 plus other costs 1,490,000 = 2,090,000 planned of 2,500,000, leaving 410,000 (16.4%); paid 380,000, still to pay 1,710,000; 6,967 a guest; catering is 28.7% of spending. Over-budget and overpaid categories are flagged. Limits: one currency, no per-event split (mehndi, barat, walima) beyond what you type as categories.",
+   "problems": []
+  },
+  {
+   "key": "web/pocket-money-planner",
+   "name": "Pocket Money Planner",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 19,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 8,
+    "outputs": 8,
+    "readme": 747
+   },
+   "note": "Hand-checked: Rs 500 a week, save 40% = 200, give 10% = 50, spend 250. Cycle 3,000: 15th allowance, 5 Jan 2026 + 14 weeks = 13 Apr; bat 2,000 more: 25th allowance = 22 Jun 2026, nothing left over. With 1,000 already saved and 150 a week: first goal covered now, second needs ceil(500/150) = 4 weeks -> 26 Jan, 100 left. 333 x 33% = 109.89 worked in paisa. Limits: weekly allowance only; goals are bought in the order listed.",
+   "problems": []
+  },
+  {
+   "key": "web/expense-category-analyzer",
+   "name": "Expense Category Analyzer",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 25,
+    "errors": 4,
+    "validate": 9,
+    "inputs": 3,
+    "outputs": 10,
+    "readme": 854
+   },
+   "note": "Hand-checked sample month: Utilities 8,450 + 2,300 = 10,750; Eating out 2,230; Groceries 12,300; Transport 1,050; Fuel 5,000; Subscriptions 1,100; unmatched Daraz 3,499; total 35,929, groceries 34.2%. Bank statement with -1,500, +50,000 salary, (2,000): spending 3,500, salary left out. Debit/Credit columns: debits always counted. Limits: keywords match as substrings (Metro also matches Metropolitan); an unquoted comma paste like 'qty, 5, 250' may join 5 and 250 as 5,250; dates are not used for monthly splits.",
+   "problems": []
+  },
+  {
+   "key": "web/currency-converter-offline-rates",
+   "name": "Currency Converter (offline rates)",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 18,
+    "errors": 7,
+    "validate": 8,
+    "inputs": 6,
+    "outputs": 7,
+    "readme": 786
+   },
+   "note": "Hand-checked: 100 USD at 280 = 28,000 PKR and 28,000 PKR back = 100 USD; 100 USD to EUR at 280/305 = 91.80 (1 USD = 0.918033 EUR); SAR 375.34; 1.5% margin on 28,000 = 420 -> 27,580. Rates accept 'USD = 280', '1 USD = 280 PKR', 'USD: 280'. Limits: rates are only what the user enters (example defaults are labelled as not current); cross rates go through the base currency.",
    "problems": []
   },
   {
@@ -1687,15 +2007,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 18,
+    "tests": 8,
+    "asserts": 25,
     "errors": 6,
     "validate": 9,
     "inputs": 3,
     "outputs": 6,
     "readme": 774
    },
-   "note": "Hand-laid: SELECT a, CASE WHEN a > 0 THEN 'pos' ELSE 'neg' END AS s FROM t WHERE id IN (SELECT id FROM u WHERE v = -1) gives each clause on its own line, list items two spaces in, CASE branches four in, the subquery indented two more and -1 kept attached; BETWEEN 1 AND 5 stays on one line. A test checks only spacing and keyword case change (tokens identical). Limits: standard SQL string rules (a MySQL backslash escape inside quotes is not understood), CREATE TABLE column lists stay on one line, no dialect choice.",
+   "note": "Re-audit: the hand-laid default (clauses, lists, AND, BETWEEN, JOIN) and subquery/CASE layouts still match. Found: N'Ali' and e'it\\'s' were split into N 'Ali' and e '...', which turns the prefix into a column alias and changes the query; now prefixes E, N, X, B stay attached. MySQL 'O\\'Brien' used to fail as an unclosed quote; when standard quoting cannot close a string the formatter now retries with backslash escapes and says so in the note, while standard 'C:\\' stays a complete string. Limits: CREATE TABLE column lists stay on one line; no dialect choice.",
    "problems": []
   },
   {
@@ -1734,7 +2054,7 @@
    "key": "web/markdown-previewer",
    "name": "Markdown Previewer",
    "platform": "web",
-   "score": 90,
+   "score": 92,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -1745,28 +2065,28 @@
     "docs": 5
    },
    "review": {
-    "useful": 7,
-    "complete": 7,
+    "useful": 8,
+    "complete": 8,
     "correct": 8,
     "edges": 8
    },
    "measured": {
-    "tests": 7,
-    "asserts": 27,
+    "tests": 9,
+    "asserts": 33,
     "errors": 2,
     "validate": 3,
     "inputs": 3,
     "outputs": 7,
     "readme": 848
    },
-   "note": "Checked against CommonMark spec examples: '# Hi' -> <h1>Hi</h1>, setext '===' heading, fenced code escaped, '*a* **b** `c`' -> <em>/<strong>/<code>, two trailing spaces -> <br />, loose vs tight lists, GFM table with :---: -> style=\"text-align:center\". Raw <script> is shown as text and javascript:/data: links become '#'. Honest limit: the runtime shows text only, so 'see the rendered HTML' is delivered as the generated HTML code plus a plain-text reading view and outline, not a visual render; HTML blocks and footnotes are not supported.",
+   "note": "Re-audit: CommonMark/GFM reference outputs still match (headings, fences, lists, tables, safety). Hand-counted the default trip plan as 48 visible words (3+8+2+12+7+7+9); the old count was 57 because it counted URL parts, the link title and split 45,000 into two words. Reading view of 'See [the map](https://example.com/map)' now gives 'See the map (https://example.com/map)'. Limits: own parser, not a full CommonMark implementation; raw HTML is shown as text on purpose; e-mail addresses without <> are not linked.",
    "problems": []
   },
   {
    "key": "web/lorem-ipsum-generator",
    "name": "Lorem Ipsum Generator",
    "platform": "web",
-   "score": 94,
+   "score": 92,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -1778,20 +2098,20 @@
    },
    "review": {
     "useful": 7,
-    "complete": 9,
+    "complete": 8,
     "correct": 9,
-    "edges": 9
+    "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 13,
-    "errors": 3,
-    "validate": 3,
+    "tests": 9,
+    "asserts": 25,
+    "errors": 8,
+    "validate": 5,
     "inputs": 5,
     "outputs": 3,
     "readme": 691
    },
-   "note": "Checked exact word counts, the classic 'Lorem ipsum dolor sit amet' start, sentence counts and that the same seed repeats the text. Added a sentence count line.",
+   "note": "Re-audited. Classic start 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' checked; 10 classic words = the 8 classic words then 2 random; same seed gives the same text; word and sentence counts shown equal the counts in the text (checked in tests); caps 100 paragraphs, 500 sentences, 10,000 words. Limits: uses the standard Latin word pool only; it is filler, not real Latin.",
    "problems": []
   },
   {
@@ -1990,7 +2310,7 @@
    "key": "web/css-gradient-generator",
    "name": "CSS Gradient Generator",
    "platform": "web",
-   "score": 91,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -2002,27 +2322,27 @@
    },
    "review": {
     "useful": 7,
-    "complete": 7,
+    "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 24,
-    "errors": 6,
-    "validate": 14,
+    "tests": 8,
+    "asserts": 33,
+    "errors": 10,
+    "validate": 15,
     "inputs": 5,
     "outputs": 7,
-    "readme": 792
+    "readme": 803
    },
-   "note": "Hand check: red to blue 'to right' has the 50% colour (255+0)/2 = 127.5 -> #800080; stops 'red, yellow, blue' with no positions spread to 0/50/100% per CSS Images 3; a fade to transparent is interpolated premultiplied so red->transparent at 50% is rgba(255,0,0,0.5), not grey. 45deg, 0.25turn, 'to top left' accepted; positions going backwards refused. Honest limit: the page cannot draw the gradient itself, so it shows the CSS, the colour at a chosen point as a swatch, and a solid fallback colour.",
+   "note": "Re-audit: red to blue middle = #800080 (127.5 rounds to 128), 25% = #bf0040; Pakistan green #01411c to white middle #80a08e; red to transparent at 50% = rgba(255, 0, 0, 0.5) (premultiplied). Found: for a repeating gradient red 0% -> blue 20%, 'colour at 50%' showed blue, but the pattern repeats every 20%, so 50% is halfway through a repeat = #800080; 45% = #bf0040. Only 38 colour names were known (darkgreen, rebeccapurple were refused); now all 148 CSS Color 4 names, checked against the CSS Color 4 table. Limits: linear gradients only; positions in % only (px now gets a clear message).",
    "problems": []
   },
   {
    "key": "web/box-shadow-generator",
    "name": "Box Shadow Generator",
    "platform": "web",
-   "score": 91,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -2033,21 +2353,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 7,
-    "complete": 7,
+    "useful": 8,
+    "complete": 8,
     "correct": 9,
     "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 18,
-    "errors": 8,
+    "tests": 8,
+    "asserts": 26,
+    "errors": 10,
     "validate": 10,
     "inputs": 11,
     "outputs": 6,
     "readme": 738
    },
-   "note": "Hand check of the Tailwind md preset 0 4px 6px -1px and 0 2px 4px -2px: layer 1 reaches blur+spread = 5px, so top 5-4 = 1, bottom 5+4 = 9, sides 5; layer 2 reaches 2 so top 0, bottom 4; combined top 1, right 5, bottom 9, left 5. Opacity 50% of #000 gives rgba(0,0,0,0.5); 0 is written without a unit; inset layers are not counted in reach. Blur below 0 refused; px capped at 1000, rem/em at 50. Honest limit: 'visually' is limited by the runtime: it cannot draw the shadow, so it shows the CSS, reach numbers and a colour swatch.",
+   "note": "Re-audited. Default two-layer shadow worked by hand: CSS '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)'; reach top 1, right 5, bottom 9, left 5 px (spread + blur -/+ offset, never negative). Colour parsing checked: hsl(120 100% 25%) = #008000, hsl(-120 100% 50%) = blue, #0008 alpha 136/255 = 0.533. Tailwind arbitrary value uses _ for spaces. Limits: cannot draw a live preview, named colours are a common subset.",
    "problems": []
   },
   {
@@ -2147,6 +2467,38 @@
    "problems": []
   },
   {
+   "key": "web/json-schema-validator",
+   "name": "JSON Schema Validator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 25,
+    "errors": 8,
+    "validate": 20,
+    "inputs": 4,
+    "outputs": 6,
+    "readme": 891
+   },
+   "note": "Hand-checked against JSON Schema rules: sample with age 31.5 (type integer) and repeated tags gives exactly two problems; missing 'name', -1 below minimum 0, 'nope' not an email, 'Quetta' not in enum and an extra property under additionalProperties:false are each reported with their path; exclusiveMinimum 0 rejects 0 and -2; multipleOf 0.1 accepts 0.3 (float-safe) and rejects 0.35; 2026-02-29 is not a date, 2028-02-29 is; minLength counts the emoji as one character. Limits: own validator for the common keywords of drafts 4 to 2020-12; only local $ref; dependentRequired, unevaluated*, propertyNames and remote refs are not checked but are listed as 'not checked' rather than skipped silently.",
+   "problems": []
+  },
+  {
    "key": "web/xml-formatter",
    "name": "XML Formatter",
    "platform": "web",
@@ -2211,6 +2563,198 @@
    "problems": []
   },
   {
+   "key": "web/epoch-batch-converter",
+   "name": "Epoch Batch Converter",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 30,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 833
+   },
+   "note": "Hand-checked well-known values: 1,700,000,000 s = 2023-11-14T22:13:20Z = 2023-11-15 03:13:20 +05:00 (Wednesday); 1,000,000,000 = 2001-09-09T01:46:40Z; -1 = 1969-12-31T23:59:59Z; 86,400,000 s forced = 1972-09-27. 13/16/19-digit values keep every digit (\u202620.123456789Z) using BigInt. 2026-12-16 00:00 at +05:00 = 1,797,379,200 - 18,000 = 1,797,361,200. Limits: auto-detection is by digit count, so 12-digit millisecond values from before 1973 must use the unit choice; fixed offsets do not follow daylight saving.",
+   "problems": []
+  },
+  {
+   "key": "web/text-escape-tool",
+   "name": "Text Escape Tool",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 4,
+    "outputs": 6,
+    "readme": 813
+   },
+   "note": "Hand-checked: Ali's \"quote\" with a newline, C:\\temp and a tab -> JSON \"Ali's \\\"quote\\\"\\nPath: C:\\\\temp\\tdone\" (5 escapes); JS single quotes escape the apostrophe instead; SQL O'Brien -> 'O''Brien'; MySQL escapes \\ ' \" and newline; template literal escapes ` and ${. NUL before a digit becomes \\x00 (not an octal-looking \\01). Round trips for every target with emoji, U+2028 and a lone surrogate. Limits: SQL output is for literals only; the app recommends parameterised queries.",
+   "problems": []
+  },
+  {
+   "key": "web/api-request-builder",
+   "name": "API Request Builder",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 18,
+    "errors": 7,
+    "validate": 15,
+    "inputs": 10,
+    "outputs": 6,
+    "readme": 834
+   },
+   "note": "Hand-checked output: default POST gives curl 'https://api.example.com/v1/orders?notify=true' with Accept and an added Content-Type: application/json and --data-raw of the 32-byte body, no needless -X POST; HEAD uses -I (curl -X HEAD waits for a body); q=chai & biscuits encodes to chai%20%26%20biscuits and joins an existing ?page=2 with &; it's quotes as 'it'\\''s' in bash and 'it''s' in PowerShell. Limits: bash/zsh and PowerShell 7.3+ only (Windows PowerShell 5.1 drops embedded double quotes, which the note says); no file uploads (-F) or cookies.",
+   "problems": []
+  },
+  {
+   "key": "web/env-file-validator",
+   "name": "Env File Validator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 2,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 835
+   },
+   "note": "Hand-checked sample: PORT on lines 3 and 6 reported as a duplicate with a different value; 'PORT = 3000' warned for spaces around =; 2FA_SECRET (starts with a digit) and 'SMTP HOST' (space) are bad keys; API_KEY=changeme flagged as a placeholder; unquoted 'Hello there' warned; DEBUG= empty noted; REDIS_URL missing from the required list. Multi-line double-quoted values, inline # comments and export are read like dotenv. Values never appear in the problem table. Limits: follows dotenv-style rules; variable expansion (${VAR}) is not checked.",
+   "problems": []
+  },
+  {
+   "key": "web/dockerfile-linter",
+   "name": "Dockerfile Linter",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 8,
+    "asserts": 24,
+    "errors": 3,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 873
+   },
+   "note": "Hand-checked the 9-line sample line by line: python:latest (DL3007), MAINTAINER (DL4000 error), relative WORKDIR app (DL3000 error), apt-get update alone, apt-get install without -y, --no-install-recommends, pins or list cleanup (DL3014/DL3015/DL3008/DL3009), pip without --no-cache-dir and pins (DL3042/DL3013), shell-form CMD (DL3025), no USER -> 2 errors, 7 warnings, 4 tips, each on the right line. Secrets in ARG/ENV use Docker's SecretsUsedInArgOrEnv word list. Codes and wording follow Hadolint and Docker build checks. Limits: a static subset of rules (no shell parsing beyond words, no ShellCheck), cannot see base-image contents, so 'no USER' is advice not proof.",
+   "problems": []
+  },
+  {
+   "key": "web/git-commit-message-helper",
+   "name": "Git Commit Message Helper",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 27,
+    "errors": 6,
+    "validate": 8,
+    "inputs": 8,
+    "outputs": 8,
+    "readme": 805
+   },
+   "note": "Default header 'feat(auth): add login with SMS one-time code' counted by hand = 44 characters (under 50). Checked bump rules against semantic-release defaults: BREAKING CHANGE/! = major, feat = minor, fix/perf/revert = patch; body wrapped at 72 with hanging indent for bullets; 'Closes #12' footers; shell command escapes single quotes as '\\''. Limits: imperative-mood check uses a word list, so unusual verbs may slip through; it does not read your repository.",
+   "problems": []
+  },
+  {
    "key": "web/slug-generator",
    "name": "Slug Generator",
    "platform": "web",
@@ -2240,6 +2784,38 @@
     "readme": 728
    },
    "note": "Hand check: 'Hello, World!' -> hello-world; 'Caf\u00e9 D\u00e9j\u00e0 Vu' -> cafe-deja-vu; 'Rock & Roll' -> rock-and-roll; \"Don't Stop\" -> dont-stop; '1,000 Ways' -> 1000-ways; 'Stra\u00dfe' -> strasse; max 20 cuts at a word boundary; a repeated title gets -2, -3. Unicode mode keeps Urdu letters, ASCII mode reports that nothing is left rather than giving an empty slug. Limits: no transliteration of Urdu/Arabic/CJK into Latin in ASCII mode.",
+   "problems": []
+  },
+  {
+   "key": "web/case-converter-for-code",
+   "name": "Case Converter for Code",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 26,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 13,
+    "outputs": 7,
+    "readme": 899
+   },
+   "note": "Hand-checked the seven defaults to camelCase: user_id -> userId, XMLHttpRequest -> xmlHttpRequest, parseHTTPResponse -> parseHttpResponse, base64Encode, content-type -> contentType, _privateField (prefix kept), first name -> firstName; XMLHttpRequest worked through all 8 cases (xml_http_request, XML_HTTP_REQUEST, xml-http-request, Xml-Http-Request ...), acronyms kept when asked. Warns when the result starts with a digit (invalid identifier). Limits: does not know language keywords, and word splitting of all-lowercase run-together words (e.g. 'username') is impossible without a dictionary.",
    "problems": []
   },
   {
@@ -2275,6 +2851,102 @@
    "problems": []
   },
   {
+   "key": "web/csv-viewer",
+   "name": "CSV Viewer",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 28,
+    "errors": 4,
+    "validate": 6,
+    "inputs": 7,
+    "outputs": 10,
+    "readme": 842
+   },
+   "note": "Sample household expenses sorted by Amount descending gives Electricity bill, Petrol, Groceries, Internet, Lunch, Rickshaw; Amount total 23,019.5 across 5 numeric rows (one blank skipped) checked by hand. Delimiter detection (comma, semicolon, tab, pipe) by steady count, quoted fields per RFC 4180, ragged rows reported, numbers with 1,234 and % understood, blanks sorted last. Limits: sorting is chosen with inputs (column + direction), not by clicking headers; table shows the first rows only for very large files; dates must be ISO-like to sort as dates.",
+   "problems": []
+  },
+  {
+   "key": "web/crontab-generator",
+   "name": "Crontab Generator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 32,
+    "errors": 8,
+    "validate": 12,
+    "inputs": 8,
+    "outputs": 7,
+    "readme": 794
+   },
+   "note": "Weekdays at 09:00 -> '0 9 * * 1-5'; checked next runs from Wednesday 2026-12-16 10:07: Thu 17, Fri 18, Mon 21, Tue 22, Wed 23 Dec at 09:00 (weekend skipped). Monthly on day 31 warns that short months are skipped; '*/7' minutes warns about the uneven jump at the hour; % in commands escaped as \\% as cron requires. Next-run preview follows Vixie cron's rule that day-of-month and day-of-week are ORed when both set. Limits: shows times in the computer's local clock, no seconds field, no Quartz/AWS syntax.",
+   "problems": []
+  },
+  {
+   "key": "web/html-to-markdown-converter",
+   "name": "HTML to Markdown Converter",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 26,
+    "errors": 4,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 10,
+    "readme": 888
+   },
+   "note": "Hand-checked the sample: h1/h2 to #/##, strong/em to **/_ , links inline or reference style, nested ul/ol indented, pre with language class to fenced code, GFM table with | escaped, br to two-space hard break, entities decoded, and Markdown characters in text escaped so they stay literal. Code spans use longer backtick fences when the code contains backticks (CommonMark rule). Limits: colspan/rowspan and nested tables are flattened, inline styles and classes are dropped, scripts/styles skipped; not a full HTML5 parser but forgiving of unclosed p/li/td.",
+   "problems": []
+  },
+  {
    "key": "web/markdown-table-generator",
    "name": "Markdown Table Generator",
    "platform": "web",
@@ -2304,6 +2976,70 @@
     "readme": 835
    },
    "note": "Hand check: a 'Name' column centred over 'Al' pads to | Name | / | :--: | / |  Al  |; left/right alignment gives :--- and ---:; a pipe in a cell becomes \\| and a line break <br>; ragged rows are padded with empty cells; Urdu or emoji count as two columns wide so pipes line up in a monospace editor. Paste accepts Excel tabs, CSV, semicolon CSV and an existing Markdown table to tidy. Honest limit: the 'grid editor' is the framework's fixed rows input with 6 columns (A-F); more columns go through the paste box.",
+   "problems": []
+  },
+  {
+   "key": "web/port-number-reference",
+   "name": "Port Number Reference",
+   "platform": "web",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 31,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 3,
+    "outputs": 11,
+    "readme": 872
+   },
+   "note": "Spot-checked against the IANA registry and common practice: 22 SSH, 53 DNS TCP/UDP, 443 HTTPS, 3306 MySQL, 5432 PostgreSQL, 6379 Redis, 27017 MongoDB, 3389 RDP; RFC 6335 classes (0-1023 system, 1024-49151 user, 49152-65535 dynamic) applied to any number typed. Search by number, range or service name with protocol and category filters; gives an 'ss -tulpn | grep :PORT' check. Limits: about 110 well-known entries, not the full IANA list; ports marked 'convention' (e.g. 8080, 3000) are habits, not registrations.",
+   "problems": []
+  },
+  {
+   "key": "web/mime-type-lookup",
+   "name": "MIME Type Lookup",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 30,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 824
+   },
+   "note": "Checked against IANA and the WHATWG/MDN common types list: .js text/javascript (application/javascript noted as an old alias), .json application/json, .webp image/webp, .docx application/vnd.openxmlformats-officedocument.wordprocessingml.document, .tar.gz application/gzip, unknown -> application/octet-stream. Reverse lookup by MIME type, and ready Content-Type, nginx and Apache lines. Limits: about 100 extensions; it guesses from the name only and cannot sniff file contents.",
    "problems": []
   },
   {
@@ -2339,10 +3075,10 @@
    "problems": []
   },
   {
-   "key": "web/word-counter",
-   "name": "Word Counter",
+   "key": "web/json-path-tester",
+   "name": "JSON Path Tester",
    "platform": "web",
-   "score": 96,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -2353,21 +3089,53 @@
     "docs": 5
    },
    "review": {
-    "useful": 9,
-    "complete": 9,
+    "useful": 8,
+    "complete": 8,
     "correct": 9,
-    "edges": 9
+    "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 18,
-    "errors": 2,
-    "validate": 2,
+    "tests": 5,
+    "asserts": 33,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 785
+   },
+   "note": "Bookstore sample from RFC 9535: $.store.book[*].author gives 4 authors, $..price gives 5 prices (8.95, 12.99, 8.99, 22.99, 399 bicycle), $.store.book[?@.price < 10].title gives Sayings of the Century and Moby Dick, $..book[-1:] the last book; output paths are normalized like $['store']['book'][0]. Errors point at the character position. Limits: no function extensions (length(), match(), search()), results capped at 10,000 nodes.",
+   "problems": []
+  },
+  {
+   "key": "web/word-counter",
+   "name": "Word Counter",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 9,
+    "asserts": 31,
+    "errors": 4,
+    "validate": 3,
     "inputs": 3,
     "outputs": 9,
     "readme": 654
    },
-   "note": "Checked the default text by hand: 19 words, 3 sentences, 2 paragraphs; 19 words at 230 wpm = 5 s, at 140 wpm = 8 s; 460 words = 2 min. Urdu words and the Urdu full stop counted. Added adjustable reading/speaking speeds and average word length.",
+   "note": "Re-audited. Default text: 19 words, 3 sentences, 2 paragraphs, 5 sec reading at 230 wpm (19/230 min = 4.96 s), 8 sec speaking at 140 wpm. 230 words, blank speeds -> 1 min 0 sec and 1 min 39 sec. Fixed real bugs: Urdu words with zer/zabar and Hindi words with matras were split into several words; '1,250.50' counted as 2 words; sentences ending inside quotes were missed; CRLF counted extra characters; skin-tone and ZWJ emoji counted as 2-5 characters; reading speed accepted 0xE6. Limits: abbreviations like 'Dr.' add a sentence (stated in the note).",
    "problems": []
   },
   {
@@ -2595,6 +3363,102 @@
    "problems": []
   },
   {
+   "key": "web/character-counter-for-social",
+   "name": "Character Counter for Social",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 5,
+    "validate": 4,
+    "inputs": 16,
+    "outputs": 13,
+    "readme": 825
+   },
+   "note": "Default text counted by hand: 154 visible characters, X weight 151/280 (URL counted as 23, emoji as 2, per twitter-text v3). Limits table: X 280 (Premium 25,000), Instagram caption 2,200 and bio 150, LinkedIn post 3,000, comment 1,250, headline 220, Facebook 63,206, Threads 500, Bluesky 300 graphemes, YouTube title 100 and description 5,000. Limits: platforms change limits; bare-domain link detection uses a list of common endings, so some links are counted as plain text; LinkedIn and Instagram may count some emoji differently.",
+   "problems": []
+  },
+  {
+   "key": "web/cover-letter-builder",
+   "name": "Cover Letter Builder",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 8,
+    "validate": 13,
+    "inputs": 15,
+    "outputs": 7,
+    "readme": 887
+   },
+   "note": "Checked the default letter line by line: name, 'Lahore | 0300-1234567 | email', '16 December 2026', 'The Hiring Manager / Sunrise Textiles', subject line, 'Dear Hiring Manager,', four body paragraphs, 'Yours sincerely,' and name; skills read 'bank reconciliations, QuickBooks and Excel, and sales tax returns'; a named manager gives 'Dear Imran Ali,' (no guessed Mr/Ms). Limits: a structured template, not a writer: the user must make each line true and specific; email check is a format check only.",
+   "problems": []
+  },
+  {
+   "key": "web/citation-generator",
+   "name": "Citation Generator",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 29,
+    "errors": 7,
+    "validate": 20,
+    "inputs": 11,
+    "outputs": 7,
+    "readme": 856
+   },
+   "note": "Matched official APA 7 and MLA 9 examples: Jackson (2019) book with DOI, Morrison Beloved (MLA), Dorris & Erdrich two authors, WHO and U.S. Census Bureau group authors, HuffPost web article; APA n.d. pages get 'Retrieved Month D, YYYY, from'; MLA drops https:// and adds Accessed date. Author lists follow & / 'and' / et al. rules and APA 21+ ellipsis. Limits: titles kept as you type them (APA sentence case is not forced, proper nouns cannot be detected), only books and websites, no journal articles.",
+   "problems": []
+  },
+  {
    "key": "web/bulk-text-prefix-suffix",
    "name": "Bulk Text Prefix/Suffix",
    "platform": "web",
@@ -2659,6 +3523,166 @@
    "problems": []
   },
   {
+   "key": "web/text-reverser",
+   "name": "Text Reverser",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 18,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 816
+   },
+   "note": "Checked by hand: 'Hello World' -> 'dlroW olleH'; 'ab\\ncd' -> 'dc\\nba' (whole text) and 'ba\\ndc' (line by line); word order 'one two  three' -> 'three two  one' keeping the double gap; letters 'Hello world' -> 'olleH dlrow'; lines a/b/c -> c/b/a. Emoji with skin tone (a\ud83d\udc4d\ud83c\udffdb -> b\ud83d\udc4d\ud83c\udffda), flags and e + combining accent stay whole via Intl.Segmenter graphemes. Limits: punctuation travels with its word in word mode ('Hello, world!' -> 'world! Hello,'), which is how word reversal is usually defined; a novelty-leaning tool by nature.",
+   "problems": []
+  },
+  {
+   "key": "web/whitespace-visualizer",
+   "name": "Whitespace Visualizer",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 25,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 12,
+    "readme": 855
+   },
+   "note": "Checked by hand: 'a \\tb  \\n\\tc\\r\\n  d' marks as 'a\u00b7\u2192b\u00b7\u00b7\u240a / \u2192c\u240d\u240a / \u00b7\u00b7d', 5 spaces, 2 tabs, 'Mixed (1 LF, 1 CRLF)', 1 line with trailing whitespace, indents 1 tab = 4 columns and 2 spaces = 2 columns; tab stops ' \\t' = 4 columns at width 4 and 8 at width 8; CRLF-only and CR-only files named correctly; Rs NBSP 500 thin-space kg -> 'Rs\u237d500\u2423kg'. Honest limit: browsers turn every line break typed or pasted into a textarea into LF, so the app offers 'Opened file' (FileReader keeps CR) and says so in its note. Zero-width characters are left to the Invisible Character Detector.",
+   "problems": []
+  },
+  {
+   "key": "web/acronym-generator",
+   "name": "Acronym Generator",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 6,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 768
+   },
+   "note": "Checked by hand: Pakistan International Airlines -> PIA; Federal Board of Revenue -> FBR (FBOR counting 'of'); state-of-the-art -> SOTA with small words, SA without; Water and Power Development Authority at 2 letters -> WAPODEAU; dots -> P.I.A.; a phrase of only small words still gets an acronym (TOA); Urdu first letters work. Limits: real acronyms often pick letters by ear (WAPDA, NADRA); this tool applies a fixed rule and shows the words it used so the user can adjust.",
+   "problems": []
+  },
+  {
+   "key": "web/anagram-finder",
+   "name": "Anagram Finder",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 20,
+    "errors": 3,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 779
+   },
+   "note": "Checked by hand: Listen/Silent yes (sorted letters eilnst); Dormitory/'Dirty room!' yes ignoring spaces and punctuation, no when spaces count (extra: space); apple/pale -> missing p; stressed/desert -> missing s \u00d72; Caf\u00e9/face no unless accents are ignored; Urdu \u0633\u0644\u0627\u0645/\u0645\u0627\u0644\u0633 yes; Listen/Listen reported as the same word, not an anagram. Defaults: 3 of 4 (Listens has an extra s). Limits: checks given words, it does not search a dictionary for anagrams.",
+   "problems": []
+  },
+  {
+   "key": "web/palindrome-checker",
+   "name": "Palindrome Checker",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 25,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 8,
+    "readme": 776
+   },
+   "note": "Checked by hand: 'A man, a plan, a canal: Panama' -> amanaplanacanalpanama, yes; 'Was it a car or a cat I saw?' yes; 12321 yes; 'Never odd or even' yes on letters, no in strict mode; Racecar no in strict mode (capital R); word mode 'Fall leaves after leaves fall' yes and 'Fall leaves after fall' fails at leaves/after (positions 2 and 3); Hello fails h vs o, longest inside 'll'; forgeeksskeegfor -> geeksskeeg. Defaults 4 of 5 lines.",
+   "problems": []
+  },
+  {
    "key": "web/word-frequency-counter",
    "name": "Word Frequency Counter",
    "platform": "web",
@@ -2688,6 +3712,38 @@
     "readme": 770
    },
    "note": "Checked by hand: 'The cat and the hat. And THE bat!' = the 3 (37.5%), and 2 (running 62.5%), bat/cat/hat 1 each sharing rank 3; 8 words, 5 different, 3 used once, variety 62.5%; case-sensitive gives 8 different forms; ignoring common words leaves 3. Urdu words are counted. Limits: overlaps with the Keyword Density Checker, but this gives the full ranked list with tie ranks, running totals and custom exclusions rather than top phrases; no stemming (run and running are different words).",
+   "problems": []
+  },
+  {
+   "key": "web/text-to-columns-splitter",
+   "name": "Text to Columns Splitter",
+   "platform": "web",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 11,
+    "inputs": 8,
+    "outputs": 7,
+    "readme": 830
+   },
+   "note": "Sample contact list (Name, City, Phone, Amount; Ayesha Khan, Bilal Ahmed, Sara Malik) splits into 3 rows x 4 columns, quotes respected so \"Karachi, Sindh\" stays one cell; 'space' mode treats runs as one; max-splits keeps the rest in the last column; ragged rows padded and counted. CSV and TSV downloads re-quote fields that need it. Limits: one delimiter at a time (no regex), blank lines are skipped.",
    "problems": []
   },
   {
@@ -2755,10 +3811,74 @@
    "problems": []
   },
   {
-   "key": "web/morse-code-translator",
-   "name": "Morse Code Translator",
+   "key": "web/plain-text-table-formatter",
+   "name": "Plain Text Table Formatter",
    "platform": "web",
-   "score": 92,
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 6,
+    "outputs": 8,
+    "readme": 865
+   },
+   "note": "Hand-aligned the sample: widest cell per column sets the width, numbers right-aligned in auto mode, Markdown output with ---: markers, ASCII +---+ and Unicode box borders; reading back a table with existing borders strips them. Urdu/CJK wide characters counted as width 2 and combining marks as 0 so columns line up in monospace. Limits: assumes a monospace font; emoji width varies by font.",
+   "problems": []
+  },
+  {
+   "key": "web/list-randomizer",
+   "name": "List Randomizer",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 20,
+    "errors": 7,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 8,
+    "readme": 776
+   },
+   "note": "Checked by hand: Fisher\u2013Yates with a generator that always returns 0 turns A B C D into B C D A (traced swap by swap); every shuffle is a permutation of the input; the same seed repeats the draw exactly; over 4,000 seeds each of 4 names came first 850\u20131,150 times; 7 names in 3 groups -> sizes 3, 2, 2; Ali/ali deduplicated. Limits: the seeded generator is 32-bit, so for long lists not every possible order can occur (each item is still equally likely in each place); the note says it is not for money lotteries.",
+   "problems": []
+  },
+  {
+   "key": "web/name-picker",
+   "name": "Name Picker",
+   "platform": "web",
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -2772,18 +3892,242 @@
     "useful": 7,
     "complete": 8,
     "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 18,
+    "errors": 7,
+    "validate": 11,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 784
+   },
+   "note": "Seeded draw is repeatable; over 6,000 seeded draws each of 3 names wins about a third and a double ticket about half (tested); 'Name * 3' gives three tickets and a winner is removed before the next pick (no repeats unless allowed). Without a seed it uses crypto randomness and shows the seed used so the draw can be replayed. Limits: fairness depends on the list you paste; duplicate names are treated as extra tickets only when you choose that.",
+   "problems": []
+  },
+  {
+   "key": "web/sentence-splitter",
+   "name": "Sentence Splitter",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 20,
+    "errors": 3,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 814
+   },
+   "note": "Checked by hand: 'Mr. Khan went to Lahore. He arrived at 3.30 p.m. on Monday! Was it late? Yes.' -> 4 sentences; 'He said \"Stop.\" Then he left.' -> 2; e.g. and U.S. do not split; 'Wait... What?!' -> 2; 'See No. 5 on p. 12 now. The answer was no. We left.' -> 3; Urdu \u06d4 and \u061f end sentences; defaults give 6 sentences of 10, 4, 1, 5, 4, 4 words. Limits: rule based, so a sentence ending in a title-like abbreviation (Main St.) or a lone capital (Plan B.) joins the next one; the note says to check those.",
+   "problems": []
+  },
+  {
+   "key": "web/headline-analyzer",
+   "name": "Headline Analyzer",
+   "platform": "web",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 8,
+    "correct": 8,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 23,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 824
+   },
+   "note": "Checked by hand: '7 Simple Ways to Save Money on Your Electricity Bill' = 52 characters, 10 words, power words simple and save, a number -> 30+20+20+10+0+5 = 85; 'How to Pass the CSS Exam on Your First Try' (42 characters) = 65; 'Electricity bills' (17 characters, 2 words) = 7+4+0+0+0+5 = 16; 'WHY YOU MUST READ THIS!!!' = 15+16+10+0+10+0 = 51. Honest limit: the score is a transparent rule of thumb from common copywriting advice (length band, 6\u201312 words, power words, numbers, a How/Why hook, no shouting), shown with its breakdown, and the note says it cannot predict clicks.",
+   "problems": []
+  },
+  {
+   "key": "web/meeting-minutes-template",
+   "name": "Meeting Minutes Template",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 8,
+    "validate": 14,
+    "inputs": 16,
+    "outputs": 9,
+    "readme": 845
+   },
+   "note": "Checked the default minutes by hand: Wednesday, 16 December 2026, 10:00 to 11:15 (1 h 15 min), 4 present and 1 apology, 3 agenda items, 2 decisions, actions sorted 17, 18, 31 Dec with one per owner; an owner not present (Usman Raza) is flagged; typed numbering '1.' or '2)' is not doubled but '3.5% raise' keeps its number. Limits: one discussion section per agenda item is not modelled (decisions and actions cover the outcome).",
+   "problems": []
+  },
+  {
+   "key": "web/letter-writer",
+   "name": "Letter Writer",
+   "platform": "web",
+   "score": 90,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
     "edges": 8
    },
    "measured": {
     "tests": 5,
-    "asserts": 26,
+    "asserts": 33,
+    "errors": 6,
+    "validate": 13,
+    "inputs": 13,
+    "outputs": 7,
+    "readme": 836
+   },
+   "note": "Default school leave 18-21 December 2026 counted by hand: Fri 18 to Mon 21 = 4 days inclusive, 2 of them Monday to Friday; subject \"Application for 4 days' leave\"; subject, 'Respected Sir/Madam', 'Yours obediently' for school, 'Yours faithfully' for formal complaints and 'Yours sincerely' when a name is given, as taught in Pakistani schools and offices. Text wrapped at 80 columns, date as 16 December 2026. Limits: four letter types only, English only, does not know public holidays when counting working days.",
+   "problems": []
+  },
+  {
+   "key": "web/speech-timer-estimator",
+   "name": "Speech Timer Estimator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 6,
+    "validate": 5,
+    "inputs": 5,
+    "outputs": 9,
+    "readme": 781
+   },
+   "note": "Checked by hand: 260 words at 130 wpm = 2:00 (2:36 at 100); three paragraphs with 2 s pauses add 0:04; 300 words at 150 wpm for a 1.5-minute limit -> 225 fit, cut 75; 100 words at 130 for 1 minute -> room for 30 more; the default script is 34 words in 4 paragraphs = 15.7 s + 6 s = 0:22. Paces (110/130/160) are labelled typical values and an own-speed box is offered. Limits: numbers and abbreviations take longer to say than one word; the note says so.",
+   "problems": []
+  },
+  {
+   "key": "web/morse-code-translator",
+   "name": "Morse Code Translator",
+   "platform": "web",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 32,
     "errors": 6,
     "validate": 7,
     "inputs": 5,
     "outputs": 8,
-    "readme": 770
+    "readme": 807
    },
-   "note": "Checked against the ITU table: SOS = ... --- ..., 'Help me' = .... . .-.. .--. / -- .; PARIS is 43 units plus the 7-unit word gap = the standard 50; SOS is 27 units = 1.62 s at 20 WPM (60 ms dot). Decoding accepts / or | or double spaces between words and \u2022 \u2013 symbols; unknown codes show as * and are listed. Audio: plays with the browser's Web Audio when 'Play sound' is ticked (untick and tick to replay); the framework has no play button, so it does not replay on every keystroke. Limits: no prosigns or Farnsworth spacing; characters without Morse are skipped and listed.",
+   "note": "Re-audit, checked against ITU-R M.1677-1: SOS = ... --- ..., PARIS = 43 units + 7-unit word gap = 50, SOS = 27 units = 1.6 s at 20 WPM (60 ms dot), \u00c9 = ..-..; 25 x PARIS at 5 WPM = 1,243 units x 240 ms = 298.3 s = 4 min 58 s. Limits: no prosigns or Farnsworth spacing; ! & ; _ $ are common non-ITU extras and are now labelled so.",
+   "problems": []
+  },
+  {
+   "key": "web/braille-translator",
+   "name": "Braille Translator",
+   "platform": "web",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 26,
+    "errors": 3,
+    "validate": 4,
+    "inputs": 3,
+    "outputs": 7,
+    "readme": 864
+   },
+   "note": "Checked cell by cell against the UEB alphabet and dot-to-Unicode rule (U+2800 + 1,2,4,8,16,32 for dots 1\u20136): abc = \u2801\u2803\u2809, w = \u283a (2456), Hello = \u2820\u2813\u2811\u2807\u2807\u2815, NASA = \u2820\u2820\u281d\u2801\u280e\u2801, PDFs = \u2820\u2820\u280f\u2819\u280b\u2820\u2804\u280e (capitals terminator), I AM VERY HAPPY uses the capitals passage \u2820\u2820\u2820 ... \u2820\u2804, 123 = \u283c\u2801\u2803\u2809, 3.5 = \u283c\u2809\u2832\u2811, 1,000 = \u283c\u2801\u2802\u281a\u281a\u281a, 3d = \u283c\u2809\u2830\u2819 (grade 1 indicator), 4th = \u283c\u2819\u281e\u2813, 3D = \u283c\u2809\u2820\u2819. Limits (stated in the note): uncontracted only, no Grade 2 contractions; accented letters, Urdu and emoji are passed through and listed; UEB modifier signs for accents are not attempted; a certified transcriber should check documents a reader relies on.",
    "problems": []
   },
   {
@@ -2851,10 +4195,42 @@
    "problems": []
   },
   {
-   "key": "web/meeting-cost-calculator",
-   "name": "Meeting Cost Calculator",
+   "key": "web/to-do-list",
+   "name": "To-Do List",
    "platform": "web",
-   "score": 92,
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 15,
+    "errors": 4,
+    "validate": 7,
+    "inputs": 7,
+    "outputs": 9,
+    "readme": 775
+   },
+   "note": "Checked by hand on 16 Dec 2026: gas bill due 20 Dec -> 'Due in 4 days' (within 7 days), uniform marked done -> 1 of 3 (33%); sort order overdue C, then B (high) before A (low) on the same date, undated D, done E; on 19 Dec the bill is 'Due tomorrow', on 25 Dec overdue. Saving: the framework keeps every input, including the task rows, in localStorage, so the list survives closing the tab. Limits: one browser only (no sync); the framework's Reset button replaces the list with the example, which the note warns about.",
+   "problems": []
+  },
+  {
+   "key": "web/eisenhower-matrix",
+   "name": "Eisenhower Matrix",
+   "platform": "web",
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -2866,20 +4242,84 @@
    },
    "review": {
     "useful": 7,
-    "complete": 8,
+    "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 21,
-    "errors": 8,
-    "validate": 5,
-    "inputs": 9,
-    "outputs": 11,
-    "readme": 769
+    "tests": 5,
+    "asserts": 20,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 7,
+    "outputs": 5,
+    "readme": 741
    },
-   "note": "Checked by hand: 3 developers at 2,000 an hour + a manager on 880,000 a month / 176 hours = 5,000 an hour, so 11,000 an hour, 183.33 a minute and 8,250 for 45 minutes; 4 times a month = 33,000, 396,000 a year. 1,200,000 a year = 568.18 an hour at 176 hours, 710.23 with 25% overhead. Honest limit: the framework recomputes on input only, so there is no ticking clock; the app shows cost per minute and the running cost at 5, 15, 30 and 60 minutes instead, and says so. Paid hours a month is an editable example.",
+   "note": "Checked by hand on 16 Dec 2026 with 'urgent within 2 days': the electricity bill due 18 Dec (2 days) is urgent and important -> Do now; exam prep -> Schedule; group chat -> Delegate; social media -> Drop; the tap with no date stays Schedule. 3 days left is not urgent, 5 days overdue is; on 20 Dec the bill shows 'overdue by 2 days'. Tasks are kept in the browser by the framework's local storage.",
+   "problems": []
+  },
+  {
+   "key": "web/meeting-cost-calculator",
+   "name": "Meeting Cost Calculator",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 27,
+    "errors": 10,
+    "validate": 7,
+    "inputs": 10,
+    "outputs": 12,
+    "readme": 847
+   },
+   "note": "Re-audit, checked by hand: 3 developers at 2,000 an hour + a manager on 880,000 a month / 176 h = 11,000 an hour, 183.33 a minute, 8,250 for 45 minutes, 33,000 a month at 4 meetings, 396,000 a year; 1,200,000 a year = 568.18 an hour, 710.23 with 25% overhead. New live mode: started 10:00, now 10:12:30 = 12.5 min x 183.33 = 2,291.67, ticking every second in the browser; a start at 23:50 seen at 00:10 = 20 minutes. Limits: paid hours a month is an editable example; the live cost uses the device clock.",
+   "problems": []
+  },
+  {
+   "key": "web/countdown-timer",
+   "name": "Countdown Timer",
+   "platform": "web",
+   "score": 95,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 5,
+    "validate": 5,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 760
+   },
+   "note": "Checked by hand: 16 Dec 2026 10:00 to 1 Jan 2027 00:00 = 15 days 14 h = 374 h = 22,440 min = 1,346,400 s = 2 weeks 1 day, and 1 Jan 2027 is a Friday; 28 Feb to 1 Mar 2028 = 2 days (leap year); a target 1 day 30 min in the past reads '... ago'. With a blank start it ticks every second while the page is open (re-running via the framework's SmallRuntime, browser only). Limits: times are wall-clock on the device; across a daylight-saving change the count can be an hour out (no DST in Pakistan).",
    "problems": []
   },
   {
@@ -2999,15 +4439,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 14,
-    "errors": 4,
-    "validate": 6,
+    "tests": 6,
+    "asserts": 21,
+    "errors": 7,
+    "validate": 5,
     "inputs": 6,
     "outputs": 8,
     "readme": 688
    },
-   "note": "Checked defaults by hand: (4x3 + 3.33x4 + 3.67x2) / 9 = 32.66/9 = 3.63; new CGPA from 3.20 over 60 credits = 224.66/69 = 3.26. Added cumulative GPA and a per-course table.",
+   "note": "Re-audit, checked by hand: (4x3 + 3.33x4 + 3.67x2) / 9 = 32.66 / 9 = 3.63; new CGPA from 3.20 over 60 credits = 224.66 / 69 = 3.26; A x3 + F x3 = 12 / 6 = 2.00 (F counts). Scale matches the common HEC 4.0 table (A 4.0, A- 3.67, B+ 3.33 ... D 1.0, F 0). Limits: pass/fail and repeated-course replacement rules differ by university and are not modelled; the note says to check the university's own scale.",
    "problems": []
   },
   {
@@ -3991,15 +5431,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 10,
-    "asserts": 23,
-    "errors": 6,
-    "validate": 13,
+    "tests": 12,
+    "asserts": 27,
+    "errors": 7,
+    "validate": 15,
     "inputs": 9,
     "outputs": 3,
     "readme": 948
    },
-   "note": "Checked by hand: a.jpg,b.JPG with holiday-{n:3} -> holiday-001.jpg, holiday-002.JPG; swap 1.txt<->2.txt and undo restore contents; {date}_{n:2}_{name}.{ext} upper, start 7 -> DATE_07_SCAN.PDF. Conflicts, reserved names, >255 chars flagged.",
+   "note": "Re-audited. Checked by hand: 'ali's cv.DOCX' and '{date} notes.txt' with template '{n:2} - {name}', start 9, title case -> '09 - Ali's Cv.DOCX' and '10 - {Date} Notes.txt' (the braces in the old name stay text); a.jpg, b.JPG with holiday-{n:3} -> holiday-001.jpg, holiday-002.JPG; 1.txt and 2.txt swap and undo restores their contents; two files to one name, an existing name, CON, '?' and 300-character names are all flagged before anything moves. Junctions: it lists only files directly in the chosen folder, so it never walks into one. Limits: one folder at a time (no subfolders); undo covers only the last run; regex replace uses Python syntax.",
    "problems": []
   },
   {
@@ -4183,22 +5623,22 @@
     "edges": 9
    },
    "measured": {
-    "tests": 5,
-    "asserts": 22,
+    "tests": 7,
+    "asserts": 28,
     "errors": 6,
     "validate": 5,
     "inputs": 4,
     "outputs": 3,
     "readme": 762
    },
-   "note": "Checked: sizes 5, 500, 50, 5000 with top 2 -> 5000, 500 (scanned 4 files, 5555 bytes); 2 MiB file shown as 2.0 MB; mtime 40 days before now -> '40 days ago'; 90 days -> 3 months.",
+   "note": "Re-audit, checked by hand: sizes 5, 500, 50, 5000 with top 2 -> 5000, 500, 4 files and 5555 bytes scanned; a 2 MiB file shows as 2.0 MB and 100.0% of 2,097,153 scanned bytes; movie.MP4 3000 B + disc.iso 2000 B with filter '*.mp4, .iso' -> total 5000 B = 4.9 KB, 2 scanned, 40 days ago; a folder linking back to its parent is skipped (1 link noted) so the 3000-byte file is counted once (2.9 KB); ages: 59 days -> '59 days ago', 60 -> '2 months ago', a date in the future -> 'in the future (clock was wrong)'. Limits: hard links to the same file are listed twice; sizes are file lengths, not size on disk.",
    "problems": []
   },
   {
    "key": "windows/folder-compare",
    "name": "Folder Compare",
    "platform": "windows",
-   "score": 95,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -4212,18 +5652,50 @@
     "useful": 9,
     "complete": 9,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 24,
+    "tests": 8,
+    "asserts": 29,
     "errors": 5,
     "validate": 5,
     "inputs": 5,
     "outputs": 3,
     "readme": 770
    },
-   "note": "Checked by hand: A and B with same.txt equal, changed.txt 3 vs 4 bytes, newer.txt same bytes but A saved an hour later, Photo.JPG vs photo.jpg, only_a.txt, only_b.txt and a folder sub/ (3 + 5 bytes) only in A -> Same 2, Changed 2, Only in A 1 file + 1 folder ('2 file(s) inside', 8 B), Only in B 1, Differences 5; content mode turns newer.txt into Same (3 same, 1 changed); 2-second difference counts as same (FAT), 3 seconds does not. Limits: size-and-date mode treats a file with the same size and time but different bytes as the same (content mode catches it); FAT drives that shift times by an hour after a daylight-saving change show as 'newer' (Pakistan has no DST, but use content mode then); hidden files such as Thumbs.db are compared too. Read-only: never copies or deletes.",
+   "note": "Re-audit, checked by hand: same.txt equal, changed.txt 3 vs 4 bytes, newer.txt same bytes but A an hour newer, Photo.JPG vs photo.jpg, only_a.txt, only_b.txt, sub/ (3 + 5 bytes) only in A -> Same 2, Changed 2, Only in A '1 file(s), 1 folder(s)' with sub/ '2 file(s) inside, 8 B', Only in B 1, Differences 5; content mode: 3 same, 1 changed, and a same-size same-date one-byte change is caught only there; 2 s apart = same (FAT), 3 s = 'B is newer'; a file 'report' in A against a folder 'report/' in B gives one 'Only in A' and one 'Folder only in B' (2 differences); a linked folder is not compared. Limits: size-and-date mode trusts equal size and time; FAT drives that store local time can show every file 1 hour apart after a daylight-saving change (not an issue in Pakistan).",
+   "problems": []
+  },
+  {
+   "key": "windows/folder-sync-mirror",
+   "name": "Folder Sync (Mirror)",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 35,
+    "errors": 7,
+    "validate": 10,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 862
+   },
+   "note": "Checked by hand: source a.txt (new), b.txt 4 B vs backup 2 B, c.txt same, d.txt same bytes saved an hour later, sub/e.txt (new), emptydir, Thumbs.db skipped; backup-only old.txt and gone/f.txt -> preview: 2 new, 2 changed, 2 extra files + 1 extra folder, 1 same, 3 + 5 + 4 + 4 = 16 B to copy, nothing changed; Mirror now updates b to 4 B, keeps d's new date, creates emptydir, moves old.txt and gone/f.txt into '_removed by mirror/2026-12-16 103000', removes the empty 'gone', leaves the backup's Thumbs.db; a second preview finds 5 the same and nothing to do; Keep leaves extras, Delete removes them; content mode finds a one-byte change that size-and-date misses; file-vs-folder clashes are reported and left alone; an unreadable source folder never makes its backup copy 'extra'. Limits: one way only (changes made in the backup are overwritten); no scheduling (run it yourself or use Task Scheduler); a name that differs only in case keeps the backup's spelling; long paths need Windows long-path support.",
    "problems": []
   },
   {
@@ -4358,7 +5830,7 @@
    "key": "windows/recent-files-finder",
    "name": "Recent Files Finder",
    "platform": "windows",
-   "score": 95,
+   "score": 96,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -4369,21 +5841,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 8,
+    "useful": 9,
     "complete": 9,
     "correct": 9,
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 22,
+    "tests": 8,
+    "asserts": 27,
     "errors": 6,
     "validate": 4,
     "inputs": 6,
     "outputs": 3,
     "readme": 924
    },
-   "note": "Checked with a fixed 'now': files 1 hour, 3 days, 10 days and 7 days + 1 second old, one dated 2 days in the future, one in .git -> last 7 days lists camera.jpg (future, flagged), report.docx '1 hour ago', budget.xlsx '3 days ago'; total 1 + 5 + 3 = 9 B; 0.5 days = last 12 hours; types 'xlsx, .PDF' over 30 days -> budget.xlsx, old.pdf. Limits: 'days' means N x 24 hours back from now, not calendar days; uses the modified date, not created.",
+   "note": "Re-audited. Checked by hand with a fixed 'now': report.docx 1 hour old and work/budget.xlsx 3 days old are in the last 7 days; edge.txt at 7 days + 1 second and old.pdf at 10 days are not; camera.jpg dated 2 days in the future is listed first with a warning; 0.5 days = 12 hours keeps only report.docx (and the future file); 9 bytes total = 1 + 5 + 3. 'Newest change' now shows report.docx's time, not the wrong future date. Junction loops could hang on Python before 3.12; fixed with the reparse-tag check. Limits: uses the modified date (a file copied in keeps its old date); hidden and system folders are skipped unless the box is unticked, and the note says how many.",
    "problems": []
   },
   {
@@ -4407,15 +5879,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 21,
+    "tests": 8,
+    "asserts": 26,
     "errors": 7,
     "validate": 7,
     "inputs": 8,
     "outputs": 3,
     "readme": 940
    },
-   "note": "Checked: 'invoice' found in a UTF-8 file (lines 1 and 3, line 3 twice), a Windows-1252 file (Caf\u00e9 invoices), a UTF-16 Notepad 'Unicode' file (line 2), an old-Mac CR file (line 2) and a subfolder log -> 5 files, 6 lines, 7 matches; the PNG skipped as binary; match case keeps 2, whole word drops 'invoices'; Urdu '\u0631\u0648\u067e\u06d2' found on line 1; regex Rs\\s*[\\d,]+ finds 'total due: Rs 5,000' on line 2. Limits: .docx/.xlsx/.pdf hold compressed text and are skipped as binary (the note says so); UTF-16 files without a BOM look binary; files over the size cap (max 500 MB) are skipped.",
+   "note": "Re-audit, checked by hand: 'invoice' in UTF-8 notes.txt (line 1 once, line 3 twice), Windows-1252 'Caf\u00e9 invoices', UTF-16 Notepad file line 2, old-Mac CR file line 2 and sub/old.log -> 5 files, 6 lines, 7 matches, the PNG skipped as binary; match case keeps notes.txt:1 and unicode.txt:2; whole word drops 'invoices'; Urdu '\u0631\u0648\u067e\u06d2' on line 1; regex Rs\\s*[\\d,]+ -> 'total due: Rs 5,000'; a 1.6 MB file over a 1 MB limit is skipped with a note; a UTF-8 file with one damaged byte still shows '\u0642\u06cc\u0645\u062a invoice' while a real ANSI 'Caf\u00e9' still reads as Windows-1252; a linked folder outside is not searched. Limits: .docx/.xlsx/.pdf are compressed and skipped as binary (the note says so); UTF-16 without a BOM is treated as binary.",
    "problems": []
   },
   {
@@ -4471,15 +5943,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 6,
-    "asserts": 19,
+    "tests": 7,
+    "asserts": 21,
     "errors": 4,
     "validate": 5,
     "inputs": 5,
     "outputs": 3,
     "readme": 814
    },
-   "note": "Checked: a.txt 1,536 B -> Size (KB) 1.5 and modified as the local time of the fixed timestamp; Photos/b.JPG 2,048 B -> 2.0 KB, extension jpg, folder Photos; total 1,536 + 2,048 + 10 + 100 = 3,694 B = 3.6 KB; biggest-first order 2048, 1536, 100, 10; Urdu name \u0631\u067e\u0648\u0631\u0679.pdf kept (UTF-8 BOM so Excel shows it). Limits: 'Created' is blank where the system keeps no creation time (Linux); names starting with = + - @ get a leading apostrophe so Excel does not run them as formulas; a previous 'file list.csv' in the folder is listed like any other file.",
+   "note": "Re-audited. Checked by hand: a.txt 1536 bytes -> Size (KB) 1.5 and its modified time as 'YYYY-MM-DD HH:MM:SS'; Photos/b.JPG -> extension 'jpg', folder 'Photos', 2.0 KB; total 1536 + 2048 + 10 + 100 = 3694 bytes = 3.6 KB; '=SUM(A1).csv' is written as text ('=SUM(A1).csv with an apostrophe) so Excel never runs it; UTF-8 BOM so the Urdu name shows in Excel; a second run saves 'file list (2).csv' and keeps the first. Junctions: scandir/os.walk walk into them, and DirEntry.is_junction only exists from Python 3.12, so a folder loop on older Python could run forever; now the reparse tag is checked too. Limits: Created is blank where the system keeps no creation date; names starting with = + - @ show a leading apostrophe; an earlier 'file list.csv' in the folder is listed like any other file.",
    "problems": []
   },
   {
@@ -4611,6 +6083,102 @@
    "problems": []
   },
   {
+   "key": "windows/hidden-files-viewer",
+   "name": "Hidden Files Viewer",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 24,
+    "errors": 3,
+    "validate": 2,
+    "inputs": 3,
+    "outputs": 3,
+    "readme": 711
+   },
+   "note": "Checked by hand on a fake USB drive: desktop.ini (hidden+system, 100 B), a hidden 'photos' folder holding 1000 + 500 + 250 B, photos.lnk next to it, docs/~$report.docx (hidden, 162 B) and runme.vbs (hidden, 50 B) -> 4 items, 3 files / 1 folder, 1 system, photos shown as 1.7 KB with 3 files inside and flagged as the USB shortcut virus, space used 100 + 1750 + 162 + 50 = 2062 B = 2.0 KB; top level only drops ~$report.docx and gives 1.9 KB; 'System only' lists just desktop.ini; a real hidden file is found on this system (Hidden flag on Windows, dot name elsewhere). Limits: outside Windows nothing is a system file and only dot names count as hidden; sizes are file lengths, not size on disk; the 'What it is' hints cover common Windows/Mac/Office/USB-virus names only; links and junctions are listed but not opened.",
+   "problems": []
+  },
+  {
+   "key": "windows/file-timestamp-editor",
+   "name": "File Timestamp Editor",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 32,
+    "errors": 8,
+    "validate": 16,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 1025
+   },
+   "note": "Checked by hand: '06/05/2024 2:30 pm' = 6 May 2024 14:30 (day first), '-1d 3h' = -97,200 s, '-1:30' = -5,400 s, '+1 week, 2 days' = 9 days; two files set to 2024-05-06 14:30 (preview leaves 2020-03-01 12:00 untouched, apply changes both, a re-run says 'already right'); a folder shift of -1d 3h moves IMG_1.JPG from T0 to T0 - 97,200 s and leaves notes.txt alone; -15000 days would land in 1979 so both files are skipped; a JPEG with EXIF DateTimeOriginal 2023:12:25 08:15:00 gets that modified date, a .txt is skipped. Limits: the created date can only be changed on Windows (SetFileTime; its test runs on Windows CI only), elsewhere the app refuses it plainly; dates are local time; folders' own dates are not changed; dates are limited to 1980-2099.",
+   "problems": []
+  },
+  {
+   "key": "windows/file-attribute-manager",
+   "name": "File Attribute Manager",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 26,
+    "errors": 5,
+    "validate": 7,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 955
+   },
+   "note": "Checked by hand (USB shortcut-virus repair): photos (H+S folder), docs (H+S+A folder), docs/inner.txt (H+A), a.txt (R+A) and three plain files; Clear Hidden + Clear System -> 7 matching, 3 will change (docs -HSA -> ---A, docs/inner.txt -H-A -> ---A, photos -HS- -> ----), 4 already right; preview changes nothing; apply changes files before folders and a second run finds 0 to change; Set Read-only on *.docx (Files only) really removes write permission from report.docx and sub/Old.DOCX but not notes.txt, and Clear restores it. Limits: hidden, system and archive exist only on Windows (elsewhere each such change is reported as failed per item); SetFileAttributesW is exercised only on Windows CI; links and junctions are never changed; the Windows folder, Program Files, ProgramData and a whole system drive are refused.",
+   "problems": []
+  },
+  {
    "key": "windows/checksum-verifier",
    "name": "Checksum Verifier",
    "platform": "windows",
@@ -4640,6 +6208,70 @@
     "readme": 961
    },
    "note": "Checked against the published FIPS 180 / RFC 1321 vectors for 'abc': MD5 900150983cd24fb0d6963f7d28e17f72, SHA-1 a9993e36..., SHA-256 ba7816bf..., SHA-512 ddaf35a1...; empty file SHA-256 e3b0c442...b855. A pasted SHA-1 in capitals with a space in it matches and picks SHA-1 automatically; saved list 'hash *name' re-verifies OK, then MISSING and MISMATCH after deleting and changing files; BSD 'SHA1 (x) = hash' lines read; '../secret.txt' in a list is skipped. Limit: verifying a list only checks files in the list's own folder or below.",
+   "problems": []
+  },
+  {
+   "key": "windows/batch-file-copier",
+   "name": "Batch File Copier",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 27,
+    "errors": 7,
+    "validate": 11,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1017
+   },
+   "note": "Checked by hand: a.pdf 100 B, b.docx 200 B, c.txt, ~$b.docx (excluded), sub/d.pdf 300 B, sub/deeper/a.pdf 400 B with *.pdf; *.DOCX -> 4 files, 1000 B; copy keeps the tree and the original modified date; flat copy with 'Keep both' gives a.pdf and 'a (2).pdf' (the deeper one), with 'Skip' the second a.pdf is skipped as 'same name as a.pdf'; second run with Skip skips all 4; 'Replace if newer' replaces a.pdf edited an hour later but not b.docx touched 1 s later (2-second FAT slack); a target inside the source is left out of the search; a symlinked folder is not followed. Limits: name patterns only (no folder patterns or size/date filters); paths over 260 characters need Windows long-path support turned on, otherwise those copies are reported as failed.",
+   "problems": []
+  },
+  {
+   "key": "windows/disk-usage-report",
+   "name": "Disk Usage Report",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 21,
+    "errors": 5,
+    "validate": 3,
+    "inputs": 4,
+    "outputs": 3,
+    "readme": 813
+   },
+   "note": "Checked by hand: Movies 3000 + 1000, R&D 500 + 250, loose.zip 200 + readme 50, Empty folder -> total 5000 B (4.9 KB), Movies 80.0%, R&D 750 B 15.0%, loose files 5.0%, Empty 0 B; 6 files in 4 folders; kinds Videos 4000, Documents 750, Archives 200, Other 50; largest 3000, 1000, 500; the HTML escapes R&amp;D, draws the Movies bar at width 80.0%, has no outside links, shows the fixed date 16 Dec 2026 10:30; an existing report.html is kept and 'report (2).html' written; a symlink loop is not followed (1 link noted). Limits: sizes are file lengths, not size on disk; only the top level is broken down by folder (types and the largest files cover the whole tree); the report is a snapshot, not live.",
    "problems": []
   },
   {
@@ -4832,6 +6464,134 @@
     "readme": 840
    },
    "note": "Checked by hand: pics/a.JPG 3000 B, pics/b.jpg 1000 B, c.png 500, notes.txt 100, README 20, .gitignore 4 -> 6 files, 4624 B = 4.5 KB, 4 types; .jpg 2 files 4000 B = 3.9 KB, 86.5% (4000/4624), average 2.0 KB, largest a.JPG; '(no extension)' = README + .gitignore = 24 B, 0.5%. Type groups: Images 3 files 4500 B = 4.4 KB; with a 1-row limit the rest line says '(2 more types)', 3 files. Without subfolders/hidden: 3 files. Rules: 'archive.tar.gz' counts as .gz, 'Mr. Khan letter' has no extension. Limits: sizes are file sizes, not size on disk; hard-linked files are counted each time; .ts is grouped as video.",
+   "problems": []
+  },
+  {
+   "key": "windows/path-copier",
+   "name": "Path Copier",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 20,
+    "errors": 5,
+    "validate": 9,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 856
+   },
+   "note": "Checked by hand: picked 'b report.pdf;a.txt' -> two full paths in picked order, character count equals the text length; Name A to Z + quotes + semicolons -> \"...a.txt\";\"...b report.pdf\"; folder with subfolders in folder-then-name order: names 'a.txt, b report.pdf, c.pdf', stems 'a, b report, c', relative 'a.txt', 'b report.pdf', 'sub/c.pdf' (with the system's separator), forward slashes, and a file link ending /Client%20Files/b%20report.pdf; space-separated list quotes only 'b report.pdf'; picked files without a folder are made relative to the folder they share; duplicates are removed. Limits: the clipboard is set with the Windows clipboard API (tests replace it, so only Windows users exercise it; elsewhere the list is shown to copy by hand); it cannot be added to Explorer's right-click menu.",
+   "problems": []
+  },
+  {
+   "key": "windows/image-folder-gallery-exporter",
+   "name": "Image Folder Gallery Exporter",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 22,
+    "errors": 6,
+    "validate": 9,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 1034
+   },
+   "note": "Checked by hand: b.jpg 400x200 -> 100x50 thumbnail, rot.jpg 300x200 with EXIF orientation 6 -> upright 67x100, broken.jpg skipped, notes.txt ignored; links ../Eid%202024/a.png etc. resolve to the originals; 'Smaller copies' with date order puts b (10 Apr) before rot (11 Apr) and a.png (no EXIF, file date) last, keeps rot at 200x300 (never enlarged); title '<Eid & Family>' is escaped; a non-empty output folder gets a new 'gallery' subfolder; a 16-bit grey scan (32768) gives a thumbnail pixel near 127.5 instead of white; a second run does not pick up the first gallery's thumbnails. Limits: one page with thumbnails linking to full photos (no slideshow); HEIC and RAW photos are not read; 'link to originals' galleries only work on this computer, the copy options make a portable folder.",
+   "problems": []
+  },
+  {
+   "key": "windows/media-library-indexer",
+   "name": "Media Library Indexer",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 6,
+    "validate": 4,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 849
+   },
+   "note": "Checked by hand with files built from the format specs: MP3 with ID3v2.3 (Latin-1 title, UTF-16 Urdu artist, UTF-8 album, year) and a Xing header of 3000 frames -> 3000 x 1152 / 44100 = 78.4 s = 1:18; a constant 128 kbit/s MP3 of 300 x 417-byte frames with an ID3v1 tag -> 125,100 x 8 / 128,000 = 7.8 s = 0:08, title/artist/year from ID3v1; M4A mvhd 44100 x 215 -> 3:35 with iTunes title/artist/year; FLAC STREAMINFO 44100 Hz x 185 s -> 3:05 with Vorbis TITLE/ARTIST/DATE; WAV 16,000 frames at 8 kHz -> 0:02; AVI 3000 frames x 40 ms -> 2:00; music total 488.2 s = 8:08, 4 artists; CSV saved as 'list (2).csv' beside an existing list.csv (never replaced), UTF-8 with BOM for Excel; empty, noisy, cut and lying headers give a blank length without stopping the scan. Limits: no length for MKV, WebM, OGG, Opus, WMA (no standard-library reader), so they show blank; VBR MP3 without a Xing/VBRI header is estimated from the first frame's bit rate; QuickTime-style .mov tags are not read.",
+   "problems": []
+  },
+  {
+   "key": "windows/file-hash-database",
+   "name": "File Hash Database",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 9,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 20,
+    "errors": 6,
+    "validate": 10,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1007
+   },
+   "note": "Checked by hand: the saved list holds 'ba7816bf...f20015ad,3,1700000000.000,a.txt' for a.txt = 'abc' (the FIPS 180-2 SHA-256 example); Thumbs.db is skipped and the list file in the folder is never counted as new; after editing b.txt (5 -> 11 bytes, new date), changing one byte of c.txt with size and date kept, deleting d.txt, moving e.txt to sub/e2.txt and adding f.txt: c.txt 'Changed, date not' (listed first, possible damage), b.txt 'size 5 -> 11 bytes', d.txt Missing, sub/e2.txt 'Moved or renamed, was e.txt', f.txt New, 1 unchanged; quick mode cannot see c.txt (as its label warns); renaming a.txt to A.TXT counts as unchanged (Windows names ignore case). Limits: SHA-256 only; the list stores relative paths, so it follows the folder if moved; 'Save' replaces an earlier list at the same place after a confirmation.",
    "problems": []
   },
   {
@@ -5475,6 +7235,38 @@
    "problems": []
   },
   {
+   "key": "windows/photo-collage-builder",
+   "name": "Photo Collage Builder",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 27,
+    "errors": 7,
+    "validate": 16,
+    "inputs": 9,
+    "outputs": 3,
+    "readme": 1077
+   },
+   "note": "Checked by hand: 1000 px across, 3 cells, 10 px gaps -> 960 px of photo, cells (10,330),(340,660),(670,990); 100 px with 5 px gaps -> 26, 27, 27 px cells (5,31),(36,63),(68,95), last still ends 5 px from the edge; a 2:1 photo in a 500x500 cell with Fit -> 500x250 centred, black above and below. 'Auto' grid = ceil(sqrt(n)) columns; more photos than cells make collage 2, 3...; 16-bit PNGs and EXIF rotation handled. Limits: grid only (no free layout, no captions, no per-photo crop control), at most 36 cells per collage and 100 MP output.",
+   "problems": []
+  },
+  {
    "key": "windows/color-palette-extractor",
    "name": "Color Palette Extractor",
    "platform": "windows",
@@ -5955,6 +7747,102 @@
    "problems": []
   },
   {
+   "key": "windows/certificate-generator",
+   "name": "Certificate Generator",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 34,
+    "errors": 11,
+    "validate": 30,
+    "inputs": 14,
+    "outputs": 3,
+    "readme": 1469
+   },
+   "note": "Checked by hand: A4 landscape = 297x210 mm = 841.89x595.28 pt, rendered at 200 dpi = 2339x1654 px; border 3.5% of height = 58 px in; '1. Ali  Khan' -> 'Ali Khan'; Excel date 45641 -> 15-12-2024; {Class} in the body filled per row. A 16:9 background is fitted without stretching: 2339/1.778 = 1316 px tall, 169 px white bands. Limits: pages are pictures with an invisible text layer (crisp at print size, but not editable); 2000 names per run; Urdu text is drawn with the fonts Windows has, and Pillow without libraqm does not join Urdu letters, so Urdu names should be checked on the first page.",
+   "problems": []
+  },
+  {
+   "key": "windows/id-card-generator",
+   "name": "ID Card Generator",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 30,
+    "errors": 8,
+    "validate": 24,
+    "inputs": 13,
+    "outputs": 3,
+    "readme": 1333
+   },
+   "note": "Checked by hand: CR80 card 85.6x54 mm at 300 dpi = 1011x638 px; landscape sheet 2 across x 5 down: 2x85.6+5 = 176.2 mm -> 16.9 mm side margins, 5x54+4x2 = 278 mm -> 9.5 mm top; card 10 at (107.5, 233.5) mm; portrait 3x3 with 20 and 16.1 mm margins. Photos matched by a Photo column (with or without extension, any case) or by ID; missing photos get a grey placeholder and are listed. Limits: front side only, no barcode/QR, one fixed layout (colour band, photo left, text right), A4 JPEG pages to print and cut.",
+   "problems": []
+  },
+  {
+   "key": "windows/label-printer",
+   "name": "Label Printer",
+   "platform": "windows",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 27,
+    "errors": 8,
+    "validate": 33,
+    "inputs": 11,
+    "outputs": 3,
+    "readme": 1265
+   },
+   "note": "Checked by hand: L7160 is 3x7 labels of 63.5x38.1 mm with 2.54 mm gaps: 3x63.5+2x2.54 = 195.58 mm -> 7.21 mm side margin, 7x38.1 = 266.7 mm -> 15.15 mm top; label 5 at (73.25, 53.25) mm. Starting at label 19 with 25 addresses -> 3 on page 1, 21 on page 2, 1 on page 3. Avery 5160 on Letter uses 3/16 in and 1/2 in margins. Long lines wrap first, then shrink to 5 pt, and only then get '\u2026'. Limits: presets are the common Avery/A4 sheets plus a custom size; printer scaling must be set to 100% (the app says so); no barcodes.",
+   "problems": []
+  },
+  {
    "key": "windows/document-word-counter",
    "name": "Document Word Counter",
    "platform": "windows",
@@ -5984,6 +7872,198 @@
     "readme": 880
    },
    "note": "Checked by hand on a built .docx: 'Hel'+'lo world' in two runs = 2 words; 'Price:<tab>Rs 1,500 \u2014 only' = 4 (a lone dash is not a word), 18 characters without spaces and 22 with; an empty paragraph is not counted; Urdu '\u0633\u0644\u0627\u0645 \u062f\u0646\u06cc\u0627' in a table = 2 words, 8 characters; a text box stored twice (Choice + Fallback) counts once; deleted tracked-change text is ignored; a footnote adds 2 -> 13 words, 6 paragraphs, 56 / 64 characters; without notes and boxes 9; with headers 15; Pages 3 from docProps/app.xml. Several files give a Total row. Limits: Word itself may differ by a word or two on unusual symbols; page counts are what Word last saved (no layout engine); .doc (Word 97-2003), .odt and password-protected files are not read (each gets a clear message); Chinese/Japanese text without spaces counts as one word per run.",
+   "problems": []
+  },
+  {
+   "key": "windows/find-and-replace-in-documents",
+   "name": "Find and Replace in Documents",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 26,
+    "errors": 7,
+    "validate": 17,
+    "inputs": 10,
+    "outputs": 3,
+    "readme": 1013
+   },
+   "note": "Checked by hand: 'ABC Traders' -> 'XYZ & Sons' whole words, any case: a.docx has it in the body, as 'abc traders', and in the header = 3; b.docx's 'ABCD Traders' is not a whole word = 0, so only a.docx is saved; 'Cli'+'ent' across runs is found. Pairs 'A => B' and 'B => C' run in one pass (A becomes B, old B becomes C, no chain). Whole-word 'Rs.' still matches 'Rs.500'. Preview / copies in a new folder / in place with .bak backups; Word lock files and junctions skipped. Limits: .docx only; text inside text boxes in headers and tracked changes is replaced as plain text; formatting of a match is that of its first run.",
+   "problems": []
+  },
+  {
+   "key": "windows/report-card-generator",
+   "name": "Report Card Generator",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 30,
+    "errors": 9,
+    "validate": 34,
+    "inputs": 12,
+    "outputs": 3,
+    "readme": 1228
+   },
+   "note": "Checked by hand: Ali 80+45+30 = 155/300 = 51.67% grade C but Fail (Urdu 30 < 33% of 100); Sara 252/300 = 84.00% A1 and Hina 252 share 1st, next is 3rd; Bilal absent in one subject: 70+0+60 = 130/300 = 43.33% D, Fail; class average 65.75%. Percent rounds half up (Decimal). Subject totals can differ ('100, Urdu 75'); grade scale editable. Limits: one exam per run (no term-wise totals), up to 15 subjects, cards are A4 picture pages; a blank mark is refused rather than guessed.",
+   "problems": []
+  },
+  {
+   "key": "windows/e-book-converter-txt-to-epub",
+   "name": "E-book Converter (TXT to EPUB)",
+   "platform": "windows",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 7,
+    "asserts": 32,
+    "errors": 6,
+    "validate": 11,
+    "inputs": 8,
+    "outputs": 3,
+    "readme": 951
+   },
+   "note": "Checked by hand: sample text with 'CHAPTER I', 'Chapter 2' and '# Epilogue' -> 4 chapters (opening lines kept); 'But the chapter of life is long.' is a sentence, not a heading; CHAPTER I's wrapped lines join into paragraphs of 12 and 4 words ('&' not counted) = 16 words. EPUB has mimetype first and stored, OPF, nav.xhtml and toc.ncx; every page parses as XML and pandoc opens the book. Urdu/Arabic books get dir=rtl. Limits: plain text only (no bold/italic or images inside), chapters found by headings or split every 200k characters; old encodings guessed (cp1256 for Urdu/Arabic, else cp1252).",
+   "problems": []
+  },
+  {
+   "key": "windows/document-template-filler",
+   "name": "Document Template Filler",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 25,
+    "errors": 8,
+    "validate": 29,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 1195
+   },
+   "note": "Checked by hand: a template with 'Dear {{Na'+'me}},' split over runs as Word does, '{{class}}' in any case, and {{Name}} in the header, filled from a 2-row sheet -> 2 files with 5 replacements each; the name goes into the first run (keeps its formatting), '&' is escaped, and the XML outside the text pieces is byte-identical to the template. Opened the output in LibreOffice to confirm. Four placeholder styles ({{ }}, << >>, \u00ab \u00bb, [ ]). Limits: .docx only (no .doc or PDF output), one file per row, placeholders inside fields, charts or text effects are not filled; images cannot be inserted.",
+   "problems": []
+  },
+  {
+   "key": "windows/contract-clause-finder",
+   "name": "Contract Clause Finder",
+   "platform": "windows",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 5,
+    "asserts": 26,
+    "errors": 8,
+    "validate": 12,
+    "inputs": 6,
+    "outputs": 3,
+    "readme": 909
+   },
+   "note": "Checked by hand: lease.docx with 'termin'+'ate' split over runs in clause 12.3, 'laws of' in 13 and 'rent' (but not 'fee' inside 'coffee') -> Termination, Governing law, Payment rows with clause numbers; scan.pdf page 1 'Clause 5' -> Termination; overview marks lease.docx missing Arbitration and counts 3 documents missing a clause type. 'terminat*' finds terminate/termination/Terminated but not 'determination'. Limits: key-word search, not legal reading: it shows where clauses likely are, cannot judge what they say, and misses clauses worded without any key word; scanned PDFs without text are reported as unreadable.",
+   "problems": []
+  },
+  {
+   "key": "windows/bulk-document-renamer",
+   "name": "Bulk Document Renamer",
+   "platform": "windows",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 6,
+    "asserts": 29,
+    "errors": 6,
+    "validate": 14,
+    "inputs": 7,
+    "outputs": 3,
+    "readme": 928
+   },
+   "note": "Checked by hand: scan0001.docx with title property 'Annual Budget 2025: Draft' -> 'Annual Budget 2025 - Draft.docx' (':' not allowed); Doc1.docx whose Heading 1 is 'Leave Application' -> 'Leave Application.docx' (heading beats first line); file.pdf titled 'Microsoft Word - rent agreement' -> 'rent agreement.pdf'; untitled.pdf -> first line 'Electricity Bill March'. a.txt and b.txt swap names safely; a file with no title keeps its name and nothing may take it; log + Undo restore. Limits: .docx, .pdf, .txt, .md only; scanned PDFs without text keep their names; titles are only as good as what is in the file.",
    "problems": []
   },
   {
@@ -6080,6 +8160,38 @@
     "readme": 591
    },
    "note": "Re-audit 16 Dec: volume 4x6x80 + 3x8x60 + 3x10x50 = 1,920 + 1,440 + 1,500 = 4,860 kg vs 4,725 last time (+135); Epley 80 x (1 + 6/30) = 96. Ramping sets: warm-up 1x5x60 then 3x5x100 vs 3x5x95 now shows Same and +5 kg, volume +75 kg. Limit: one weight per line, so drop sets need a line each.",
+   "problems": []
+  },
+  {
+   "key": "android/hiit-interval-timer",
+   "name": "HIIT Interval Timer",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 6,
+    "complete": 7,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 35,
+    "errors": 7,
+    "validate": 8,
+    "inputs": 8,
+    "outputs": 10,
+    "readme": 630
+   },
+   "note": "Checked by hand: 3:00 warm-up + 2 sets x 8 x (40 + 20 s) + 1:00 between sets + 2:00 cool-down = 22:00; work 16 x 40 = 10:40 (48%); set 2 round 1 starts at 12:00, cool-down at 20:00. Tabata 8 x (20 + 10) = 4:00, work 2:40 (67%), 2 : 1. Limits (honest, the tagline promises beeps): this framework has no live timer, sound or notifications, so the app builds the full interval plan with start times to follow on the phone's stopwatch or to type into the phone's own timer; the note says it cannot beep. Every round is work then rest (Tabata-style), with an optional extra rest between sets.",
    "problems": []
   },
   {
@@ -6464,6 +8576,38 @@
     "readme": 604
    },
    "note": "Checked for Ali born 1 May 2026 on 16 Dec 2026: IPV-1 at 14 weeks = 7 Aug, 131 days overdue; MR-1, TCV and IPV-2 at 9 months = 1 Feb 2027 (47 days); MR-2 at 15 months = 1 Aug 2027 (228 days); 14 of 19 EPI doses recorded. Ammi's yearly flu from 20 Oct 2025 is 57 days late; Abbu's Td every 10 years is due 1 Mar 2027. Names like Penta-I, polio 3, Measles-II are matched. Limit: the EPI list is Pakistan's routine schedule as I know it (birth; 6, 10, 14 weeks; 9 and 15 months); the note tells parents the EPI card and doctor come first. No alarms.",
+   "problems": []
+  },
+  {
+   "key": "android/doctor-visit-notes",
+   "name": "Doctor Visit Notes",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 32,
+    "errors": 9,
+    "validate": 16,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 624
+   },
+   "note": "Checked defaults on 16 Dec 2026 by hand: fees 1,500 + 3,000 + 3,000 + 3,500 + 1,500 = Rs 12,500; Dr. Sana's 5 Nov follow-up counts as kept (seen again 8 Nov), Dr. Ayesha's 20 Dec is in 4 days, Dr. Bilal's 14 Dec was missed 2 days ago; Augmentin 10 Dec for 7 days ends 16 Dec (last day, 2 doses), on 12 Dec it has 5 days / 10 doses; Panadol 10-12 Dec and hydrocortisone (to 3 Nov) are finished. Limits: a follow-up counts as kept by any later visit to the same doctor name (spelling must match, case ignored); doses left assume today's doses are not yet taken; a booked future visit is written as 'next' on the last visit, not as its own line. A notebook, not medical advice.",
    "problems": []
   },
   {
@@ -7779,6 +9923,38 @@
    "problems": []
   },
   {
+   "key": "android/stock-portfolio-notes",
+   "name": "Stock Portfolio Notes",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 32,
+    "errors": 12,
+    "validate": 19,
+    "inputs": 4,
+    "outputs": 10,
+    "readme": 623
+   },
+   "note": "Checked by hand: OGDC 100 @ 120 + Rs 50 fee and 200 @ 150 + 100 = 300 shares costing 42,150 (avg 140.50); selling 100 @ 200 less 80 gives 19,920 - 14,050 = +5,870 realised, 200 left at 140.50 = 28,100, worth 43,060 at 215.30 (+14,960, 53.2%). HBL 500 @ 100 plus 50 bonus = 550 at 90.91, worth 60,500 (+10,500). LUCK 10 @ 800 sold @ 750 = -500. Totals: invested 78,100, value 103,560, unrealised +25,460 (32.60%), realised +5,370, dividends 2,000, total +32,830. Limits: average-cost method (as most brokers show); capital gains tax and withholding on dividends are not worked out; prices are typed by the user, nothing is fetched live; no stock splits (a bonus line covers bonus issues).",
+   "problems": []
+  },
+  {
    "key": "android/to-do-and-tasks",
    "name": "To-Do & Tasks",
    "platform": "android",
@@ -7808,6 +9984,38 @@
     "readme": 603
    },
    "note": "Checked by hand for 16 Dec 2026 with a 2-day reminder window: electricity (15 Dec) overdue 1 day, plumber due today, shoes (17 Dec) and bus tickets (18 Dec) in the window, token tax (31 Dec) 15 days away, fridge undated; 6 open, 2 high priority, 1 of 7 done. Same-day tasks sort high, normal, low. Honest limit: the framework cannot fire alarms or notifications, so 'reminders' are the overdue / due today / coming-up lists you see when you open the app; the note says so.",
+   "problems": []
+  },
+  {
+   "key": "android/notes",
+   "name": "Notes",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 31,
+    "errors": 5,
+    "validate": 6,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 546
+   },
+   "note": "Checked: 'oil' matches Shopping (cooking oil) and Car (Oil changed) whatever the case; 'oil -#car' leaves only Shopping; the phrase \"family dinner\" matches but \"dinner family\" does not; '#BILLS 22nd' finds Bills to pay; #bills written twice in one note counts once; the Car snippet is the first 60 characters with an ellipsis; words are counted title plus body ('Milk / buy 2 litres' = 4). Limits: notes are plain text separated by blank lines and kept in the app's storage (no sync, no dates per note); 200,000 characters at most.",
    "problems": []
   },
   {
@@ -8163,6 +10371,38 @@
    "problems": []
   },
   {
+   "key": "android/password-free-bookmarks",
+   "name": "Password-free Bookmarks",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 29,
+    "errors": 11,
+    "validate": 11,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 633
+   },
+   "note": "Checked defaults: tags government 3 (FBR, NADRA, IRIS), news/shopping/tax 2 each; https://www.dawn.com and https://dawn.com/ are found as the same page (lines 1 and 8); www.daraz.pk gets https:// added; 'tax' matches FBR and IRIS. Refused on purpose: links with user:password@, or with password=, pin=, otp=, token=, access_token (also after #), so the list stays password-free. Limits: only http and https links; links are not opened or checked online; long-press in the result to copy a link (there is no tap-to-open in this framework).",
+   "problems": []
+  },
+  {
    "key": "android/decision-maker",
    "name": "Decision Maker",
    "platform": "android",
@@ -8192,6 +10432,38 @@
     "readme": 594
    },
    "note": "Re-audit: weights 1+1+2+1 = 5 so karahi 40%; 4,000 seeded draws at 1:3 land near 75%. Found that the weight pattern matched any x followed by a number, so 'Matrix 4' became option 'Matri' with weight 4 and 'Xbox 360' was refused; and a name typed twice made 'All, in random order' crash (empty list) and showed the wrong chance. Now 'Biryani' twice = one option with weight 2 (2 of 3 = 67%).",
+   "problems": []
+  },
+  {
+   "key": "android/simple-calendar-notes",
+   "name": "Simple Calendar Notes",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 29,
+    "errors": 8,
+    "validate": 9,
+    "inputs": 4,
+    "outputs": 8,
+    "readme": 624
+   },
+   "note": "Checked the December 2026 grid by hand: 1 Jan 2026 is a Thursday, 334 days later 1 Dec is a Tuesday, so 16 Dec is a Wednesday; 7 notes on 6 days (16 Dec has 2), next 7 days only Fri 18 Dec; March 2027 starts on a Monday; the yearly 03-14 birthday's next date is Sun 14 Mar 2027; a yearly 02-29 note shows on 28 Feb 2027. Limits: no reminders or alarms (the framework has none); a note is one line; the grid shows only whether a day has notes.",
    "problems": []
   },
   {
@@ -8256,6 +10528,38 @@
     "readme": 608
    },
    "note": "Checked for 16 Dec 2026: Usman last called 1 Oct, every 60 days -> 30 Nov, 16 days overdue and 76 days since the call; Bilal 12 Dec + 3 = 15 Dec and Ahmed's 15 Dec date both 1 day overdue; Phupho 20 Nov + 30 = 20 Dec in 4 days. Call-back dates before the last call and last-call dates after today are refused. Limit: no notification; you open the app to see who to call.",
+   "problems": []
+  },
+  {
+   "key": "android/parking-spot-saver",
+   "name": "Parking Spot Saver",
+   "platform": "android",
+   "score": 91,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 36,
+    "errors": 10,
+    "validate": 12,
+    "inputs": 9,
+    "outputs": 9,
+    "readme": 608
+   },
+   "note": "Checked by hand: parked 14:20, now 16:25 = 2 h 05 min, 3 started hours at Rs 50 + 2 x 30 = Rs 110; a 3-hour ticket runs to 17:20 (55 min left). 23:30 to 00:45 = 1 h 15 min (Rs 80) with a 1-hour ticket out at 00:30. Walk back from 31.4720, 74.2700 to 31.4697, 74.2728: 0.0023 deg = 255.8 m south, 0.0028 deg x cos 31.47 = 265.6 m east, about 368.7 m (shown 370 m) south-east, 5 min at 5 km/h; one degree of latitude = 111.2 km due north. Limits: no GPS, camera or alarm in this framework, so the user pastes coordinates from a maps app and sets their own alarm; stays over 24 hours are not handled; fee model is first hour + each started hour with an optional daily cap.",
    "problems": []
   },
   {
@@ -8742,7 +11046,7 @@
    "key": "android/tasbeeh-counter",
    "name": "Tasbeeh Counter",
    "platform": "android",
-   "score": 89,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -8753,28 +11057,28 @@
     "docs": 5
    },
    "review": {
-    "useful": 6,
-    "complete": 6,
+    "useful": 8,
+    "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 31,
+    "tests": 5,
+    "asserts": 34,
     "errors": 8,
     "validate": 13,
     "inputs": 6,
     "outputs": 10,
     "readme": 598
    },
-   "note": "Checked by hand: Tasbeeh-e-Fatimah 33 + 33 + 34 = 100; 45 counted = SubhanAllah done and 12 of 33 Alhamdulillah; on a 33-bead tasbih 45 = 1 round + 12 and 100 = 3 rounds + 1; daily targets: Durood 70 + 30 on 15 Dec counts as met, so all targets met 14-15 Dec = 2 days; last 7 days 300 + 300 + 133 = 733. Honest limit: the framework has no tap button, so this is not a tap counter; the user types the count from their beads or hand counter and the app shows where they are and tracks daily targets. The note says this plainly.",
+   "note": "Re-audit, checked by hand: 45 counted in Tasbeeh-e-Fatimah = 33 SubhanAllah done + 12 of 33 Alhamdulillah (21 to go), 45% of 100; 45 on a 33-bead tasbih = 1 round + 12 beads, 100 = 3 rounds + 1; today Istighfar 100 (done, 3 days in a row), Durood 33 of 100 (67 left), all-targets streak 2 days; last 7 days 300 + 300 + 133 = 733. 107 counted shows complete (+7 extra). Limits: the screen cannot count taps, so the user types the count from beads or a hand counter (stated in the note).",
    "problems": []
   },
   {
    "key": "android/flashcards-mobile",
    "name": "Flashcards (mobile)",
    "platform": "android",
-   "score": 91,
+   "score": 94,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -8785,21 +11089,21 @@
     "docs": 5
    },
    "review": {
-    "useful": 7,
-    "complete": 7,
+    "useful": 8,
+    "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 27,
-    "errors": 8,
+    "tests": 5,
+    "asserts": 31,
+    "errors": 9,
     "validate": 11,
     "inputs": 6,
     "outputs": 9,
     "readme": 616
    },
-   "note": "Checked by hand with waits 1,2,4,8,16 days: box 3 studied 12 Dec is due 16 Dec, box 5 from 5 Dec is due 21 Dec, box 2 from 15 Dec is due 17 Dec, new cards are due; after marking 1, 2, 6 right and 4 wrong, card 1 moves to box 4 (next 24 Dec), card 4 back to box 1 (17 Dec), score 3 of 4. Honest limit: the screen cannot flip cards or write back to the deck, so answers are hidden behind a 'Show answers' tick and the updated deck is copied from the result and pasted back; the help says so.",
+   "note": "Re-audit, checked by hand with waits 1, 2, 4, 8, 16 on 16 Dec 2026: #1 box 3 from 12 Dec + 4 = 16 Dec (due), #2 box 1 from 15 Dec (due), #4 box 2 from 14 Dec (due), #6 new (due), #3 box 5 from 5 Dec + 16 = 21 Dec, #5 18 Dec, #7 17 Dec. Marking 1, 2, 6 right and 4 wrong: 3 of 4 (75%), #1 -> box 4 next 24 Dec, #4 -> box 1 next 17 Dec. New check: #3 studied ahead and right stays in box 5 with next 16 + 16 = 1 Jan 2027. No bug found. Limits: the deck is updated by copying the result back into the deck box (the framework keeps form text only).",
    "problems": []
   },
   {
@@ -8838,7 +11142,7 @@
    "key": "android/math-quiz",
    "name": "Math Quiz",
    "platform": "android",
-   "score": 91,
+   "score": 93,
    "passed": true,
    "auto": {
     "tests": 15,
@@ -8850,20 +11154,20 @@
    },
    "review": {
     "useful": 7,
-    "complete": 7,
+    "complete": 8,
     "correct": 9,
-    "edges": 8
+    "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 34,
+    "tests": 5,
+    "asserts": 38,
     "errors": 7,
     "validate": 9,
     "inputs": 7,
     "outputs": 9,
     "readme": 565
    },
-   "note": "Checked by hand: 7+8=15, 10-7=3, 7x8=56, 63/7=9; tests work each generated question out from its printed text, check subtraction never goes below zero and division is exact for every level, and score 8 of 9 with 1:30 for 9 answers = 10 s each, 4 s over a 6 s target. Honest limit: the framework has no live timer, so the user times themselves with the phone stopwatch and types the time (the field and note say so); a quiz number keeps questions fixed while answers are typed.",
+   "note": "Re-audit: hand-checked 7 + 8 = 15, 10 - 7 = 3, 7 x 8 = 56, 63 / 7 = 9; 1:15 = 75 s; every quiz question for every operation and level is re-solved from its printed text in the test (divisions exact, no negative answers); 8 of 9 right = 89%, 90 s / 9 = 10 s, 4 s over a 6 s target; one answer in 7 s = 0:07 for 1 answer. Quizzes are seeded by the quiz number, so they do not change on every keystroke. Limits: no live timer (time is typed from the stopwatch); answers like 1,250 must be typed without the comma (help says so).",
    "problems": []
   },
   {
@@ -8928,6 +11232,38 @@
     "readme": 620
    },
    "note": "Checked 3.2x18 + 3.5x17 + 3.8x18 = 185.5/53 = 3.50; target 3.6 with 18 hours needs (3.6x71-185.5)/18 = 3.89. Invalid target was silently ignored; 'Already reached' was misleading; added the best CGPA reachable next semester.",
+   "problems": []
+  },
+  {
+   "key": "android/periodic-table-mobile",
+   "name": "Periodic Table (mobile)",
+   "platform": "android",
+   "score": 94,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 56,
+    "errors": 6,
+    "validate": 5,
+    "inputs": 3,
+    "outputs": 54,
+    "readme": 619
+   },
+   "note": "Checked against standard tables: Fe 55.845, period 4 group 8, [Ar] 3d6 4s2, shells 2, 8, 14, 2; Cl 1s2 2s2 2p6 3s2 3p5, 7 valence electrons, halogen, gas; exceptions Cr [Ar] 3d5 4s1, Cu [Ar] 3d10 4s1, Pd [Kr] 4d10, Gd [Xe] 4f7 5d1 6s2, Au [Xe] 4f14 5d10 6s1, U [Rn] 5f3 6d1 7s2, Lr [Rn] 5f14 7s2 7p1; Og shells 2, 8, 18, 32, 32, 18, 8; period sizes 2, 8, 8, 18, 18, 32, 32; groups 1 and 18 have 7 elements, group 2 has 6; Hg and Br liquid. All 118 symbols unique and electron totals equal Z (test). Limits: masses are abridged IUPAC values; for 104-118 the bracketed mass numbers and configurations are predictions and marked so; lanthanides/actinides get no group number (tables disagree on La/Lu); category borders (Po, At) follow one common convention.",
    "problems": []
   },
   {
@@ -9955,6 +12291,38 @@
    "problems": []
   },
   {
+   "key": "android/family-calendar",
+   "name": "Family Calendar",
+   "platform": "android",
+   "score": 93,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 28,
+    "errors": 9,
+    "validate": 12,
+    "inputs": 4,
+    "outputs": 9,
+    "readme": 587
+   },
+   "note": "Checked the two weeks from Wed 16 Dec 2026 by hand: football 16 and 23 Dec (weekly), PTM and dentist on Fri 18 Dec (Ammi clashes 09:30 < 10:00), mehndi Sun 20, Quran Mon 21 and 28, Quaid-e-Azam Day Fri 25, dinner Sat 26 = 9 events on 8 days; Ahmed busiest with 5 (two family-wide days count for everyone). Monthly from 31 Jan falls on 28 Feb and 31 Mar; yearly 29 Feb shows on 28 Feb 2027; back-to-back 9-10 and 10-11 is not a clash. Limits (honest): 'shared' means Copy result to paste the plan into a family chat; there is no online sync or notification; no 'every 2 weeks' or end date for repeats; a time with no end counts as one hour for clashes.",
+   "problems": []
+  },
+  {
    "key": "android/party-planner",
    "name": "Party Planner",
    "platform": "android",
@@ -10243,6 +12611,38 @@
    "problems": []
   },
   {
+   "key": "android/travel-documents-vault",
+   "name": "Travel Documents Vault",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 32,
+    "errors": 8,
+    "validate": 10,
+    "inputs": 6,
+    "outputs": 8,
+    "readme": 625
+   },
+   "note": "Checked defaults on 16 Dec 2026, trip 10-24 Jan 2027: return + 6 months = 24 Jul 2027, so Ali's passport (10 May 2027) must be renewed; Sana's visa ends 20 Jan, before the return; the trip is 15 days and starts in 25 days; the return flight is in 39 days. Masking checked by hand: AB1234567 -> \u2022\u2022\u2022\u2022\u20224567, 35202-1234567-1 -> \u2022\u2022\u2022\u2022\u2022-\u2022\u2022\u2022\u2022567-1, PNR X7K2LM -> \u2022\u2022\u2022\u2022LM, flight 'PK-757 LHE-JED' left readable. Without a trip, a passport is checked against today + 6 months and other papers warn within 90 days. Limits (honest): the framework cannot encrypt, so this is plain text on the phone and the note says so; the 6-month rule and visa rules differ by country, so the months are an input and the note says to check with the embassy; the tagline's 'vault' is a document list with hidden numbers, not a secure store.",
+   "problems": []
+  },
+  {
    "key": "android/hijri-calendar",
    "name": "Hijri Calendar",
    "platform": "android",
@@ -10403,6 +12803,38 @@
    "problems": []
   },
   {
+   "key": "android/offline-notes-for-trips",
+   "name": "Offline Notes for Trips",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 27,
+    "errors": 7,
+    "validate": 8,
+    "inputs": 4,
+    "outputs": 7,
+    "readme": 626
+   },
+   "note": "Checked Hunza defaults: 7 notes, costs 12,000 + 1,000 + 2,500 + 3,000 = Rs 18,500 of which 2,500 is done (boat ride), one sight left (Baltit Fort); the trip sheet lists Stay, Transport, See, Food, Contact, Tip in that order. Overview: Hunza 18,500, Skardu 25,000, Lahore 0 = 43,500; 3 open sights. 'sk' picks Skardu; 'H' with Hunza and Hyderabad asks which. Limits: plain-text notes; 'still to do' counts only See, Do and Buy notes; costs are planned rupees, not a full trip budget.",
+   "problems": []
+  },
+  {
    "key": "android/namaz-tracker",
    "name": "Namaz Tracker",
    "platform": "android",
@@ -10560,6 +12992,38 @@
     "readme": 595
    },
    "note": "Checked by hand: 1 Oct to 16 Dec 2026 is 76 days, saving 34,200 at 450 a day and 50.7 hours at 40 min; day 90 is Wed 30 Dec, 14 days away. With 6 days against a best of 21, day 22 beats it, 16 days on.",
+   "problems": []
+  },
+  {
+   "key": "android/screen-time-notes",
+   "name": "Screen Time Notes",
+   "platform": "android",
+   "score": 92,
+   "passed": true,
+   "auto": {
+    "tests": 15,
+    "asserts": 10,
+    "errors": 10,
+    "validate": 10,
+    "depth": 10,
+    "docs": 5
+   },
+   "review": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8
+   },
+   "measured": {
+    "tests": 4,
+    "asserts": 36,
+    "errors": 10,
+    "validate": 16,
+    "inputs": 4,
+    "outputs": 11,
+    "readme": 613
+   },
+   "note": "Checked by hand: this week 190 + 170 + 255 + 210 + 165 + 160 + 150 = 1,300 min / 7 = 3:06 a day, goal 3:00 met on 4 days; the week before 1,740 / 7 = 248.6, so 1:03 less a day (25% down); YouTube 505 min = 8:25 (1:12 a day), over its 1:00 limit on 4 days; 185.7 min x 365 = 1,130 hours, 47 days a year; streak 3 (14-16 Dec). With today not yet logged, the week is 6 days at 3:05 and the streak still counts to yesterday. Limits (honest): the app cannot read phone usage (no such permission in this framework); times are typed from Digital Wellbeing. Averages use logged days only.",
    "problems": []
   },
   {

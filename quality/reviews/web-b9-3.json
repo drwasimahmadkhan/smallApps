@@ -1,0 +1,201 @@
+{
+  "web/dockerfile-linter": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8,
+    "note": "Hand-checked the 9-line sample line by line: python:latest (DL3007), MAINTAINER (DL4000 error), relative WORKDIR app (DL3000 error), apt-get update alone, apt-get install without -y, --no-install-recommends, pins or list cleanup (DL3014/DL3015/DL3008/DL3009), pip without --no-cache-dir and pins (DL3042/DL3013), shell-form CMD (DL3025), no USER -> 2 errors, 7 warnings, 4 tips, each on the right line. Secrets in ARG/ENV use Docker's SecretsUsedInArgOrEnv word list. Codes and wording follow Hadolint and Docker build checks. Limits: a static subset of rules (no shell parsing beyond words, no ShellCheck), cannot see base-image contents, so 'no USER' is advice not proof.",
+    "fixed": [
+      "Comment lines inside a backslash continuation broke the joined RUN into a fake instruction; continuation loop rewritten",
+      "Secret detection matched substrings (e.g. MONKEY); now uses Docker's word list split on _ . -",
+      "Packages written as $(...) or backticks were reported as unpinned; now skipped"
+    ],
+    "drop": false
+  },
+  "web/git-commit-message-helper": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Default header 'feat(auth): add login with SMS one-time code' counted by hand = 44 characters (under 50). Checked bump rules against semantic-release defaults: BREAKING CHANGE/! = major, feat = minor, fix/perf/revert = patch; body wrapped at 72 with hanging indent for bullets; 'Closes #12' footers; shell command escapes single quotes as '\\''. Limits: imperative-mood check uses a word list, so unusual verbs may slip through; it does not read your repository.",
+    "fixed": [
+      "Width accepted 0x48 through L.num; strict digits now",
+      "Added a tip that git strips body lines starting with #"
+    ],
+    "drop": false
+  },
+  "web/case-converter-for-code": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Hand-checked the seven defaults to camelCase: user_id -> userId, XMLHttpRequest -> xmlHttpRequest, parseHTTPResponse -> parseHttpResponse, base64Encode, content-type -> contentType, _privateField (prefix kept), first name -> firstName; XMLHttpRequest worked through all 8 cases (xml_http_request, XML_HTTP_REQUEST, xml-http-request, Xml-Http-Request ...), acronyms kept when asked. Warns when the result starts with a digit (invalid identifier). Limits: does not know language keywords, and word splitting of all-lowercase run-together words (e.g. 'username') is impossible without a dictionary.",
+    "fixed": [],
+    "drop": false
+  },
+  "web/csv-viewer": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8,
+    "note": "Sample household expenses sorted by Amount descending gives Electricity bill, Petrol, Groceries, Internet, Lunch, Rickshaw; Amount total 23,019.5 across 5 numeric rows (one blank skipped) checked by hand. Delimiter detection (comma, semicolon, tab, pipe) by steady count, quoted fields per RFC 4180, ragged rows reported, numbers with 1,234 and % understood, blanks sorted last. Limits: sorting is chosen with inputs (column + direction), not by clicking headers; table shows the first rows only for very large files; dates must be ISO-like to sort as dates.",
+    "fixed": [
+      "Delimiter ties picked the wrong separator; replaced with steady-count detection",
+      "Math.max spread could overflow the stack on huge files; uses reduce"
+    ],
+    "drop": false
+  },
+  "web/crontab-generator": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Weekdays at 09:00 -> '0 9 * * 1-5'; checked next runs from Wednesday 2026-12-16 10:07: Thu 17, Fri 18, Mon 21, Tue 22, Wed 23 Dec at 09:00 (weekend skipped). Monthly on day 31 warns that short months are skipped; '*/7' minutes warns about the uneven jump at the hour; % in commands escaped as \\% as cron requires. Next-run preview follows Vixie cron's rule that day-of-month and day-of-week are ORed when both set. Limits: shows times in the computer's local clock, no seconds field, no Quartz/AWS syntax.",
+    "fixed": [],
+    "drop": false
+  },
+  "web/html-to-markdown-converter": {
+    "useful": 8,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8,
+    "note": "Hand-checked the sample: h1/h2 to #/##, strong/em to **/_ , links inline or reference style, nested ul/ol indented, pre with language class to fenced code, GFM table with | escaped, br to two-space hard break, entities decoded, and Markdown characters in text escaped so they stay literal. Code spans use longer backtick fences when the code contains backticks (CommonMark rule). Limits: colspan/rowspan and nested tables are flattened, inline styles and classes are dropped, scripts/styles skipped; not a full HTML5 parser but forgiving of unclosed p/li/td.",
+    "fixed": [
+      "Paragraph followed by a list now separated by a blank line",
+      "Text starting with < before a letter is escaped",
+      "Empty result now gives a clear message instead of blank output"
+    ],
+    "drop": false
+  },
+  "web/port-number-reference": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8,
+    "note": "Spot-checked against the IANA registry and common practice: 22 SSH, 53 DNS TCP/UDP, 443 HTTPS, 3306 MySQL, 5432 PostgreSQL, 6379 Redis, 27017 MongoDB, 3389 RDP; RFC 6335 classes (0-1023 system, 1024-49151 user, 49152-65535 dynamic) applied to any number typed. Search by number, range or service name with protocol and category filters; gives an 'ss -tulpn | grep :PORT' check. Limits: about 110 well-known entries, not the full IANA list; ports marked 'convention' (e.g. 8080, 3000) are habits, not registrations.",
+    "fixed": [],
+    "drop": false
+  },
+  "web/mime-type-lookup": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8,
+    "note": "Checked against IANA and the WHATWG/MDN common types list: .js text/javascript (application/javascript noted as an old alias), .json application/json, .webp image/webp, .docx application/vnd.openxmlformats-officedocument.wordprocessingml.document, .tar.gz application/gzip, unknown -> application/octet-stream. Reverse lookup by MIME type, and ready Content-Type, nginx and Apache lines. Limits: about 100 extensions; it guesses from the name only and cannot sniff file contents.",
+    "fixed": [
+      "Noted that x- types are unregistered and listed audio/vnd.wave beside audio/wav"
+    ],
+    "drop": false
+  },
+  "web/json-path-tester": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Bookstore sample from RFC 9535: $.store.book[*].author gives 4 authors, $..price gives 5 prices (8.95, 12.99, 8.99, 22.99, 399 bicycle), $.store.book[?@.price < 10].title gives Sayings of the Century and Moby Dick, $..book[-1:] the last book; output paths are normalized like $['store']['book'][0]. Errors point at the character position. Limits: no function extensions (length(), match(), search()), results capped at 10,000 nodes.",
+    "fixed": [],
+    "drop": false
+  },
+  "web/character-counter-for-social": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8,
+    "note": "Default text counted by hand: 154 visible characters, X weight 151/280 (URL counted as 23, emoji as 2, per twitter-text v3). Limits table: X 280 (Premium 25,000), Instagram caption 2,200 and bio 150, LinkedIn post 3,000, comment 1,250, headline 220, Facebook 63,206, Threads 500, Bluesky 300 graphemes, YouTube title 100 and description 5,000. Limits: platforms change limits; bare-domain link detection uses a list of common endings, so some links are counted as plain text; LinkedIn and Instagram may count some emoji differently.",
+    "fixed": [
+      "Email addresses such as ali@example.com were counted as a 23-character link; now ignored"
+    ],
+    "drop": false
+  },
+  "web/citation-generator": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8,
+    "note": "Matched official APA 7 and MLA 9 examples: Jackson (2019) book with DOI, Morrison Beloved (MLA), Dorris & Erdrich two authors, WHO and U.S. Census Bureau group authors, HuffPost web article; APA n.d. pages get 'Retrieved Month D, YYYY, from'; MLA drops https:// and adds Accessed date. Author lists follow & / 'and' / et al. rules and APA 21+ ellipsis. Limits: titles kept as you type them (APA sentence case is not forced, proper nouns cannot be detected), only books and websites, no journal articles.",
+    "fixed": [
+      "A title typed with a trailing full stop produced '..'; the full stop is now dropped (? and ! kept)"
+    ],
+    "drop": false
+  },
+  "web/text-to-columns-splitter": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Sample contact list (Name, City, Phone, Amount; Ayesha Khan, Bilal Ahmed, Sara Malik) splits into 3 rows x 4 columns, quotes respected so \"Karachi, Sindh\" stays one cell; 'space' mode treats runs as one; max-splits keeps the rest in the last column; ragged rows padded and counted. CSV and TSV downloads re-quote fields that need it. Limits: one delimiter at a time (no regex), blank lines are skipped.",
+    "fixed": [],
+    "drop": false
+  },
+  "web/plain-text-table-formatter": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8,
+    "note": "Hand-aligned the sample: widest cell per column sets the width, numbers right-aligned in auto mode, Markdown output with ---: markers, ASCII +---+ and Unicode box borders; reading back a table with existing borders strips them. Urdu/CJK wide characters counted as width 2 and combining marks as 0 so columns line up in monospace. Limits: assumes a monospace font; emoji width varies by font.",
+    "fixed": [
+      "Detection was confused by +---+ border lines; they are now ignored when guessing the separator"
+    ],
+    "drop": false
+  },
+  "web/name-picker": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Seeded draw is repeatable; over 6,000 seeded draws each of 3 names wins about a third and a double ticket about half (tested); 'Name * 3' gives three tickets and a winner is removed before the next pick (no repeats unless allowed). Without a seed it uses crypto randomness and shows the seed used so the draw can be replayed. Limits: fairness depends on the list you paste; duplicate names are treated as extra tickets only when you choose that.",
+    "fixed": [],
+    "drop": false
+  },
+  "web/letter-writer": {
+    "useful": 7,
+    "complete": 7,
+    "correct": 8,
+    "edges": 8,
+    "note": "Default school leave 18-21 December 2026 counted by hand: Fri 18 to Mon 21 = 4 days inclusive, 2 of them Monday to Friday; subject \"Application for 4 days' leave\"; subject, 'Respected Sir/Madam', 'Yours obediently' for school, 'Yours faithfully' for formal complaints and 'Yours sincerely' when a name is given, as taught in Pakistani schools and offices. Text wrapped at 80 columns, date as 16 December 2026. Limits: four letter types only, English only, does not know public holidays when counting working days.",
+    "fixed": [],
+    "drop": false
+  },
+  "web/box-shadow-generator": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Re-audited. Default two-layer shadow worked by hand: CSS '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)'; reach top 1, right 5, bottom 9, left 5 px (spread + blur -/+ offset, never negative). Colour parsing checked: hsl(120 100% 25%) = #008000, hsl(-120 100% 50%) = blue, #0008 alpha 136/255 = 0.533. Tailwind arbitrary value uses _ for spaces. Limits: cannot draw a live preview, named colours are a common subset.",
+    "fixed": [
+      "rgb() accepted a 'deg' unit on a colour channel; now refused",
+      "Values typed with the chosen unit (e.g. 4px) are accepted instead of failing; other units still refused",
+      "Added hand-worked colour and transparency tests"
+    ],
+    "drop": false
+  },
+  "web/word-counter": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 8,
+    "edges": 8,
+    "note": "Re-audited. Default text: 19 words, 3 sentences, 2 paragraphs, 5 sec reading at 230 wpm (19/230 min = 4.96 s), 8 sec speaking at 140 wpm. 230 words, blank speeds -> 1 min 0 sec and 1 min 39 sec. Fixed real bugs: Urdu words with zer/zabar and Hindi words with matras were split into several words; '1,250.50' counted as 2 words; sentences ending inside quotes were missed; CRLF counted extra characters; skin-tone and ZWJ emoji counted as 2-5 characters; reading speed accepted 0xE6. Limits: abbreviations like 'Dr.' add a sentence (stated in the note).",
+    "fixed": [
+      "Words now include combining marks (Urdu, Hindi) and numbers with , or .",
+      "Sentences ending in a closing quote or bracket are counted",
+      "Characters counted as graphemes; CRLF normalised; trailing newline not an extra line",
+      "Reading/speaking speed refuse hex and non-decimal text; blank uses the labelled default",
+      "Average word length labelled 'characters' since digits count"
+    ],
+    "drop": false
+  },
+  "web/lorem-ipsum-generator": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 8,
+    "note": "Re-audited. Classic start 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' checked; 10 classic words = the 8 classic words then 2 random; same seed gives the same text; word and sentence counts shown equal the counts in the text (checked in tests); caps 100 paragraphs, 500 sentences, 10,000 words. Limits: uses the standard Latin word pool only; it is filler, not real Latin.",
+    "fixed": [
+      "Count and seed accepted 0x10, 1e2 and 0b11; now plain digits only",
+      "The same word could appear twice in a row; now never repeats",
+      "Classic start followed by a random 'elit' could repeat; fixed",
+      "Character count notes when it includes <p> tags"
+    ],
+    "drop": false
+  }
+}

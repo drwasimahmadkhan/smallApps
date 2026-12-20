@@ -44,3 +44,18 @@ test('Postgres dollar-quoted bodies are kept exactly', () => {
   assert.ok(out.includes(body));
   assert.equal(format('select $1, $2', O).text, 'SELECT\n  $1,\n  $2\n');
 });
+test('re-audit: string prefixes E, N, X stay attached to their quotes', () => {
+  // a space between N and 'Ali' would turn N into a column alias and change the query
+  assert.equal(format("select N'Ali' as n, e'it\\'s' as x, X'1F' as h", O).text, "SELECT\n  N'Ali' AS n,\n  e'it\\'s' AS x,\n  X'1F' AS h\n");
+  assert.equal(format("select n, e from t", O).text, 'SELECT\n  n,\n  e\nFROM\n  t\n');
+});
+test("re-audit: MySQL backslash-escaped quotes are understood when standard quoting can't close", () => {
+  const r = format("select a from t where a = 'O\\'Brien' and b = 1", O);
+  assert.equal(r.text, "SELECT\n  a\nFROM\n  t\nWHERE\n  a = 'O\\'Brien'\n  AND b = 1\n");
+  assert.equal(r.backslash, true);
+  // standard SQL: a backslash before the closing quote is just a character
+  const std = format("select 'C:\\' as p, 'ok' as q", O);
+  assert.equal(std.text, "SELECT\n  'C:\\' AS p,\n  'ok' AS q\n");
+  assert.equal(std.backslash, false);
+  assert.match(spec.compute({ sql: "select 'O\\'Brien'", case: 'upper', indent: '2' }).note, /MySQL-style backslash escapes/);
+});

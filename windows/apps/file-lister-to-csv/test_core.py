@@ -98,3 +98,26 @@ def test_bad_inputs_are_refused(tmp_path):
         app.compute(base(src, sort="Random"))
     with pytest.raises(InputError, match="Folder not found"):
         app.compute(base(src, out=str(tmp_path / "missing" / "x.csv")))
+
+
+class FakeEntry:
+    name = "link"
+
+    def is_symlink(self):
+        return False
+
+
+def test_links_and_junctions_are_not_followed(tmp_path):
+    import stat as st_mod
+    import types
+    src = setup(tmp_path)
+    try:
+        os.symlink(src, src / "Photos" / "loop", target_is_directory=True)  # a folder that points back up
+    except (OSError, NotImplementedError):
+        pytest.skip("this system cannot make symlinks")
+    r = app.compute(base(src, out=str(tmp_path / "l.csv")))
+    assert dict(r.items)["Files listed"] == "4"  # each file once; the loop is not walked
+    # a Windows junction looks like a plain folder except for its reparse tag
+    junction = types.SimpleNamespace(st_mode=st_mod.S_IFDIR, st_reparse_tag=0xA0000003)
+    plain = types.SimpleNamespace(st_mode=st_mod.S_IFDIR, st_reparse_tag=0)
+    assert core.is_link(FakeEntry(), junction) and not core.is_link(FakeEntry(), plain)

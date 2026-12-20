@@ -14,6 +14,20 @@ NOISY = {"$recycle.bin", "system volume information", "appdata", "node_modules",
          "windows", "programdata", "$windows.~bt", "$windows.~ws", "temp", "tmp"}
 HIDDEN = getattr(stat_mod, "FILE_ATTRIBUTE_HIDDEN", 2)
 SYSTEM = getattr(stat_mod, "FILE_ATTRIBUTE_SYSTEM", 4)
+# Skipped only straight under a drive (C:\Windows), so a project folder that happens to be called "windows"
+# deeper down is still searched.
+DRIVE_ONLY = {"windows", "programdata"}
+
+
+JUNCTION = 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT: a Windows junction (also a mounted volume)
+
+
+def is_link(entry: os.DirEntry, st: os.stat_result) -> bool:
+    """A symlink or a Windows junction, from the entry's own (not followed) details. Never walked into, so a
+    scan cannot leave the chosen folder or go round in a loop. DirEntry.is_junction only exists from
+    Python 3.12, so the reparse tag is checked directly too."""
+    return (stat_mod.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == JUNCTION or entry.is_symlink()
+            or getattr(entry, "is_junction", lambda: False)())
 
 
 def parse_types(text: str) -> set[str]:
@@ -38,12 +52,13 @@ def find_recent(folder: Path, days: float, now: float, types: set[str] | None = 
                 skip_noisy: bool = True) -> dict:
     """Files whose modified time is within `days` x 24 hours before `now`.
 
-    Returns {"found": [(mtime, size, path)] newest first, "scanned": n, "future": n, "errors": n}.
+    Returns {"found": [(mtime, size, path)] newest first, "scanned": n, "future": n, "errors": n,
+    "skipped": hidden or system folders left out}.
     Files dated in the future (wrong clock, or copied from another time zone) are counted separately."""
     if not folder.is_dir():
         fail(f"Folder not found: {folder}")
     cutoff = now - days * DAY
-    found, scanned, future, errors = [], 0, 0, 0
+    found, scanned, future, errors, skipped = [], 0, 0, 0, 0
     stack = [folder]
     while stack:
         here = stack.pop()
@@ -59,9 +74,12 @@ def find_recent(folder: Path, days: float, now: float, types: set[str] | None = 
                 errors += 1
                 continue
             if stat_mod.S_ISDIR(st.st_mode):
-                if not recursive or e.is_symlink() or getattr(e, "is_junction", lambda: False)():
+                if not recursive or is_link(e, st):
                     continue
-                if skip_noisy and (e.name.lower() in NOISY or _hidden(e, st)):
+                name = e.name.lower()
+                at_drive = here.parent == here
+                if skip_noisy and (_hidden(e, st) or (name in NOISY and (name not in DRIVE_ONLY or at_drive))):
+                    skipped += 1
                     continue
                 stack.append(Path(e.path))
                 continue
@@ -78,7 +96,7 @@ def find_recent(folder: Path, days: float, now: float, types: set[str] | None = 
             elif st.st_mtime >= cutoff:
                 found.append((st.st_mtime, st.st_size, Path(e.path)))
     found.sort(key=lambda x: (-x[0], str(x[2]).lower()))
-    return {"found": found, "scanned": scanned, "future": future, "errors": errors}
+    return {"found": found, "scanned": scanned, "future": future, "errors": errors, "skipped": skipped}
 
 
 def age_text(mtime: float, now: float) -> str:

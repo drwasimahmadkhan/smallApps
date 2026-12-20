@@ -10,6 +10,7 @@ Live cost of a meeting from attendees and rates.
 
 - Groups of attendees paid by the hour, month or year
 - Cost per minute and per hour, and the cost of the whole meeting
+- Live running cost that ticks every second from the time the meeting started
 - Running cost at each 5, 15, 30 and 60-minute mark
 - Monthly and yearly cost of a meeting that repeats
 

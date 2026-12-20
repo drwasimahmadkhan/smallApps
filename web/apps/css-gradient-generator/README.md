@@ -10,7 +10,7 @@ Build linear gradients and copy the CSS.
 
 - Any number of colour stops, with or without positions
 - Angles (135deg, 0.25turn) or directions (to right)
-- Hex, rgb(), hsl() and named colours, with transparency
+- Hex, rgb(), hsl() and all 148 CSS colour names, with transparency
 - Solid fallback colour for old browsers
 - Shows the colour at any point of the gradient
 

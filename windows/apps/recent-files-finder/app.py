@@ -27,10 +27,15 @@ def compute(v: dict, now: float | None = None) -> Result:
                      "they are listed at the top.")
     if res["errors"]:
         notes.append(f"{res['errors']} folder(s) or file(s) could not be read and were skipped.")
+    if res["skipped"]:
+        notes.append(f"{res['skipped']} hidden or system folder(s) were not searched; untick the skip box to include them.")
     if not found:
         notes.append("No files changed in that time.")
+    # a file with a wrong future date is not the newest real change
+    real = [m for m, _, _ in found if m <= now + 60]
+    newest = datetime.fromtimestamp(real[0]).strftime("%Y-%m-%d %H:%M") if real else "—"
     return Result(items=[("Files found", f"{len(found):,}"), ("Their total size", human_size(sum(s for _, s, _ in found))),
-                         ("Newest change", rows[0][0] if rows else "—"), ("Files checked", f"{res['scanned']:,}")],
+                         ("Newest change", newest), ("Files checked", f"{res['scanned']:,}")],
                   columns=["Modified", "Age", "Size", "Name", "Folder"], rows=rows, note=" ".join(notes))
 
 

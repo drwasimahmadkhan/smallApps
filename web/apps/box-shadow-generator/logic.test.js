@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { parseLayers, layerCss, reach, tailwind, spec } = require('./logic.js');
+const { parseLayers, layerCss, reach, tailwind, spec, parseColor } = require('./logic.js');
 const md = [{ x: '0', y: '4', blur: '6', spread: '-1', color: '#000000', opacity: '10', inset: 'no' }, { x: '0', y: '2', blur: '4', spread: '-2', color: '#000000', opacity: '10', inset: 'no' }];
 const form = { preset: 'custom', layers: md, unit: 'px', tailwind: false };
 
@@ -40,4 +40,18 @@ test('rem and em values are capped at 50; px at 1000', () => {
   assert.throws(() => parseLayers([{ x: '60', y: '0', blur: '1', color: '#000' }], 'em'), /at most 50/);
   assert.equal(layerCss(parseLayers([{ x: '0.5', y: '1', blur: '2', spread: '', color: '#000', opacity: '25' }], 'rem')[0], 'rem'), '0.5rem 1rem 2rem 0 rgba(0, 0, 0, 0.25)');
   assert.throws(() => parseLayers([{ x: '0x10', y: '0', blur: '1', color: '#000' }], 'px'), /valid number/);
+});
+test('colour formats worked by hand', () => {
+  // hsl(120, 100%, 25%): chroma = (1 - |2*0.25 - 1|) * 1 = 0.5, green = 0.25 + 0.25 = 0.5 -> 127.5 -> 128 (CSS "green" #008000)
+  assert.deepEqual(parseColor('hsl(120deg 100% 25%)', 'C'), { r: 0, g: 128, b: 0, a: 1 });
+  assert.deepEqual(parseColor('hsl(-120, 100%, 50%)', 'C'), { r: 0, g: 0, b: 255, a: 1 }); // -120 = 240 = blue
+  assert.deepEqual(parseColor('rgb(100% 0% 0% / 50%)', 'C'), { r: 255, g: 0, b: 0, a: 0.5 });
+  assert.equal(parseColor('#0008', 'C').a, 0.533); // 0x88 = 136, 136 / 255 = 0.533
+  assert.throws(() => parseColor('rgb(10deg, 0, 0)', 'C'), /not a colour/);
+});
+test('a value typed with the chosen unit is accepted, another unit is refused', () => {
+  assert.equal(layerCss(parseLayers([{ x: '2px', y: '4px', blur: '6', spread: '', color: '#000', opacity: '' }], 'px')[0], 'px'), '2px 4px 6px 0 #000000');
+  assert.throws(() => parseLayers([{ x: '2rem', y: '0', blur: '1', color: '#000' }], 'px'), /valid number/);
+  // a fully transparent layer adds no reach
+  assert.deepEqual(reach(parseLayers([{ x: '0', y: '9', blur: '9', spread: '0', color: '#000', opacity: '0' }], 'px')), { top: 0, right: 0, bottom: 0, left: 0 });
 });

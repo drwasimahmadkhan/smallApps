@@ -4,17 +4,34 @@
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
   const meta = { slug: 'css-gradient-generator', name: 'CSS Gradient Generator', tagline: 'Build linear gradients and copy the CSS',
-    features: ['Any number of colour stops, with or without positions', 'Angles (135deg, 0.25turn) or directions (to right)', 'Hex, rgb(), hsl() and named colours, with transparency', 'Solid fallback colour for old browsers', 'Shows the colour at any point of the gradient'] };
-  const NAMED = { black: '000000', white: 'ffffff', red: 'ff0000', lime: '00ff00', green: '008000', blue: '0000ff', yellow: 'ffff00', cyan: '00ffff', aqua: '00ffff', magenta: 'ff00ff', fuchsia: 'ff00ff',
-    gray: '808080', grey: '808080', silver: 'c0c0c0', maroon: '800000', olive: '808000', purple: '800080', teal: '008080', navy: '000080', orange: 'ffa500', pink: 'ffc0cb',
-    brown: 'a52a2a', gold: 'ffd700', indigo: '4b0082', violet: 'ee82ee', coral: 'ff7f50', salmon: 'fa8072', crimson: 'dc143c', tomato: 'ff6347', turquoise: '40e0d0', skyblue: '87ceeb', khaki: 'f0e68c', beige: 'f5f5dc', ivory: 'fffff0', lavender: 'e6e6fa', tan: 'd2b48c', chocolate: 'd2691e' };
+    features: ['Any number of colour stops, with or without positions', 'Angles (135deg, 0.25turn) or directions (to right)', 'Hex, rgb(), hsl() and all 148 CSS colour names, with transparency', 'Solid fallback colour for old browsers', 'Shows the colour at any point of the gradient'] };
+  // All 148 CSS named colours (CSS Color Module Level 4), name:rrggbb.
+  const NAMED = Object.fromEntries(('aliceblue:f0f8ff antiquewhite:faebd7 aqua:00ffff aquamarine:7fffd4 azure:f0ffff beige:f5f5dc bisque:ffe4c4 black:000000 ' +
+    'blanchedalmond:ffebcd blue:0000ff blueviolet:8a2be2 brown:a52a2a burlywood:deb887 cadetblue:5f9ea0 chartreuse:7fff00 chocolate:d2691e ' +
+    'coral:ff7f50 cornflowerblue:6495ed cornsilk:fff8dc crimson:dc143c cyan:00ffff darkblue:00008b darkcyan:008b8b darkgoldenrod:b8860b ' +
+    'darkgray:a9a9a9 darkgreen:006400 darkgrey:a9a9a9 darkkhaki:bdb76b darkmagenta:8b008b darkolivegreen:556b2f darkorange:ff8c00 darkorchid:9932cc ' +
+    'darkred:8b0000 darksalmon:e9967a darkseagreen:8fbc8f darkslateblue:483d8b darkslategray:2f4f4f darkslategrey:2f4f4f darkturquoise:00ced1 darkviolet:9400d3 ' +
+    'deeppink:ff1493 deepskyblue:00bfff dimgray:696969 dimgrey:696969 dodgerblue:1e90ff firebrick:b22222 floralwhite:fffaf0 forestgreen:228b22 ' +
+    'fuchsia:ff00ff gainsboro:dcdcdc ghostwhite:f8f8ff gold:ffd700 goldenrod:daa520 gray:808080 green:008000 greenyellow:adff2f ' +
+    'grey:808080 honeydew:f0fff0 hotpink:ff69b4 indianred:cd5c5c indigo:4b0082 ivory:fffff0 khaki:f0e68c lavender:e6e6fa ' +
+    'lavenderblush:fff0f5 lawngreen:7cfc00 lemonchiffon:fffacd lightblue:add8e6 lightcoral:f08080 lightcyan:e0ffff lightgoldenrodyellow:fafad2 lightgray:d3d3d3 ' +
+    'lightgreen:90ee90 lightgrey:d3d3d3 lightpink:ffb6c1 lightsalmon:ffa07a lightseagreen:20b2aa lightskyblue:87cefa lightslategray:778899 lightslategrey:778899 ' +
+    'lightsteelblue:b0c4de lightyellow:ffffe0 lime:00ff00 limegreen:32cd32 linen:faf0e6 magenta:ff00ff maroon:800000 mediumaquamarine:66cdaa ' +
+    'mediumblue:0000cd mediumorchid:ba55d3 mediumpurple:9370db mediumseagreen:3cb371 mediumslateblue:7b68ee mediumspringgreen:00fa9a mediumturquoise:48d1cc mediumvioletred:c71585 ' +
+    'midnightblue:191970 mintcream:f5fffa mistyrose:ffe4e1 moccasin:ffe4b5 navajowhite:ffdead navy:000080 oldlace:fdf5e6 olive:808000 ' +
+    'olivedrab:6b8e23 orange:ffa500 orangered:ff4500 orchid:da70d6 palegoldenrod:eee8aa palegreen:98fb98 paleturquoise:afeeee palevioletred:db7093 ' +
+    'papayawhip:ffefd5 peachpuff:ffdab9 peru:cd853f pink:ffc0cb plum:dda0dd powderblue:b0e0e6 purple:800080 rebeccapurple:663399 ' +
+    'red:ff0000 rosybrown:bc8f8f royalblue:4169e1 saddlebrown:8b4513 salmon:fa8072 sandybrown:f4a460 seagreen:2e8b57 seashell:fff5ee ' +
+    'sienna:a0522d silver:c0c0c0 skyblue:87ceeb slateblue:6a5acd slategray:708090 slategrey:708090 snow:fffafa springgreen:00ff7f ' +
+    'steelblue:4682b4 tan:d2b48c teal:008080 thistle:d8bfd8 tomato:ff6347 turquoise:40e0d0 violet:ee82ee wheat:f5deb3 ' +
+    'white:ffffff whitesmoke:f5f5f5 yellow:ffff00 yellowgreen:9acd32').split(' ').map(x => x.split(':')));
   /** CSS colour text → {r, g, b, a} (0-255, alpha 0-1). Hex, rgb()/rgba(), hsl()/hsla(), common names, transparent. */
   function parseColor(input, label) {
     const s = String(input || '').trim().toLowerCase();
     const bad = () => L.fail(`${label}: "${String(input || '').trim()}" is not a colour. Use #RRGGBB, rgb(…), hsl(…) or a name like red.`);
     if (!s) L.fail(`${label}: enter a colour.`);
     if (s === 'transparent') return { r: 0, g: 0, b: 0, a: 0 };
-    let hex = NAMED[s];
+    let hex = Object.prototype.hasOwnProperty.call(NAMED, s) ? NAMED[s] : undefined;
     if (!hex && s[0] === '#') {
       const h = s.slice(1);
       if (!/^[0-9a-f]+$/.test(h) || ![3, 4, 6, 8].includes(h.length)) bad();
@@ -58,7 +75,7 @@
   function parseDirection(text) {
     const s = String(text || '').trim().toLowerCase().replace(/\s+/g, ' ');
     if (!s) return { css: '', deg: 180, corner: false };        // CSS default: top to bottom
-    if (s in SIDES) return { css: s, deg: SIDES[s], corner: s.split(' ').length === 3 };
+    if (Object.prototype.hasOwnProperty.call(SIDES, s)) return { css: s, deg: SIDES[s], corner: s.split(' ').length === 3 };
     const m = /^([-+]?(?:\d+\.?\d*|\.\d+))\s*(deg|turn|rad|grad)?$/.exec(s);
     if (!m) L.fail('Direction: use an angle like 90 or 135deg, or words like "to right" or "to bottom left".');
     const n = L.num(m[1], 'Angle', { min: -3600, max: 3600 });
@@ -80,6 +97,7 @@
     if (lines.length < 2) L.fail('Add at least two colour stops, one per line (for example  #ff7e5f 0%).');
     if (lines.length > 50) L.fail('Use at most 50 colour stops.');
     const stops = lines.map((line, i) => {
+      if (/\s[-+]?(\d+\.?\d*|\.\d+)(px|em|rem|vw|vh|cm|mm|in|pt)$/i.test(line)) L.fail(`Stop ${i + 1}: give the position in % (for example  #ff7e5f 40%).`);
       const m = /^(.*?)(?:\s+([-+]?(?:\d+\.?\d*|\.\d+))%)?$/.exec(line);
       const color = parseColor(m[1], `Stop ${i + 1}`);
       const pos = m[2] === undefined ? null : L.num(m[2], `Stop ${i + 1} position`, { min: 0, max: 100 });
@@ -141,7 +159,10 @@
       const probe = probeRaw === '' ? 50 : plainNum(probeRaw, 'Colour position', { min: 0, max: 100 });
       if (v.kind === 'repeating' && stops[stops.length - 1].pos === stops[0].pos) L.fail('A repeating gradient needs stops at different positions.');
       const grad = gradientCss(dir, stops, v.kind === 'repeating');
-      const mid = colorAt(stops, 50), at = colorAt(stops, probe);
+      // A repeating gradient repeats its stop pattern every (last - first) percent, in both directions.
+      const first = stops[0].pos, period = stops[stops.length - 1].pos - first;
+      const place = t => v.kind === 'repeating' ? first + (((t - first) % period) + period) % period : t;
+      const mid = colorAt(stops, place(50)), at = colorAt(stops, place(probe));
       const css = (v.fallback ? 'background: ' + cssColor(mid) + ';\n' : '') + 'background: ' + grad + ';';
       return {
         swatch: hex6(at),
@@ -149,7 +170,7 @@
           { label: 'Colour stops', value: String(stops.length) }, { label: 'Fallback (middle colour)', value: cssColor(mid) }],
         text: css, filename: 'gradient.css',
         table: { columns: ['Stop', 'Colour', 'Position'], rows: stops.map((s, i) => [i + 1, cssColor(s.color), L.round(s.pos, 2) + '%']) },
-        note: v.kind === 'repeating' ? 'For "Repeating" the pattern of the stops repeats; the colour shown is for the first repeat. ' : 'The colour box shows the colour at the point you chose; paste the CSS into your stylesheet to see the full gradient.'
+        note: v.kind === 'repeating' ? `The stop pattern repeats every ${L.fmtSmart(period, 2)}%; the colour shown is where the pattern is at the point you chose.` : 'The colour box shows the colour at the point you chose; paste the CSS into your stylesheet to see the full gradient.'
       };
     }
   };

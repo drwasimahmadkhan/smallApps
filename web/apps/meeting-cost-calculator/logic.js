@@ -8,6 +8,7 @@
     name: 'Meeting Cost Calculator',
     tagline: 'Live cost of a meeting from attendees and rates',
     features: ['Groups of attendees paid by the hour, month or year', 'Cost per minute and per hour, and the cost of the whole meeting',
+      'Live running cost that ticks every second from the time the meeting started',
       'Running cost at each 5, 15, 30 and 60-minute mark', 'Monthly and yearly cost of a meeting that repeats']
   };
 
@@ -26,6 +27,22 @@
     return L.fail('Choose hour, month or year for the pay.');
   }
 
+  /** Seconds since `startMin` (minutes after midnight) at `nowSec` (seconds after midnight); a start up to 12 hours "ahead" is taken as yesterday. */
+  function elapsedSeconds(startMin, nowSec) {
+    let e = nowSec - startMin * 60;
+    if (e < 0 && -e > 12 * 3600) e += 86400;
+    if (e < 0) L.fail('The start time is later than the time now. Check the start time, or clear it.');
+    return e;
+  }
+  function clockNow() { const d = new Date(); return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds(); }
+  let tick = null;
+  function scheduleTick() {
+    if (typeof window === 'undefined' || !window.SmallRuntime || typeof setTimeout !== 'function') return;
+    clearTimeout(tick);
+    tick = setTimeout(() => window.SmallRuntime.run(), 1000 - (Date.now() % 1000) + 5);
+  }
+  const mmss = sec => { const s = Math.floor(sec); return (s >= 3600 ? Math.floor(s / 3600) + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') : String(Math.floor(s / 60))) + ':' + String(s % 60).padStart(2, '0'); };
+
   const spec = {
     inputs: [
       { id: 'people', label: 'Who is in the meeting', type: 'rows', rowName: 'group', columns: [
@@ -40,7 +57,8 @@
       { id: 'minutes', label: 'Meeting length (minutes)', type: 'number', value: '45' },
       { id: 'hours', label: 'Paid hours in a month', type: 'number', value: '176', help: 'Example: 22 working days × 8 hours. Used to turn monthly or yearly pay into an hourly cost.' },
       { id: 'overhead', label: 'Extra employer cost (% on top of pay)', type: 'number', value: '0', help: 'Benefits, office and equipment. 0 to count pay only.' },
-      { id: 'repeats', label: 'Times this meeting happens each month', type: 'number', value: '4' }
+      { id: 'repeats', label: 'Times this meeting happens each month', type: 'number', value: '4' },
+      { id: 'started', label: 'Meeting started at (optional, for a live running cost)', type: 'time', value: '', help: 'Fill in when the meeting starts and leave the page open: the cost so far ticks up every second.' }
     ],
     compute(v) {
       const minutes = num(v.minutes, 'Meeting length', { positive: true, max: 1440 });
@@ -59,8 +77,17 @@
       if (!people) L.fail('Add at least one person to the meeting.');
       const perHour = L.sum(groups.map(g => g.perHour)), perMin = perHour / 60, total = perMin * minutes;
       const marks = [5, 15, 30, 60].filter(m => m < minutes).concat([minutes]);
+      const startText = String(v.started === undefined || v.started === null ? '' : v.started).trim();
+      let live = [];
+      if (startText) {
+        const m = /^(\d{1,2}):(\d{2})$/.exec(startText);
+        if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) L.fail('Enter the start time like 14:30.');
+        const e = elapsedSeconds(Number(m[1]) * 60 + Number(m[2]), v.nowSeconds === undefined ? clockNow() : v.nowSeconds);
+        live = [{ label: `Cost so far (${mmss(e)} elapsed)`, value: L.fmt(perMin * e / 60), highlight: true }];
+        if (v.nowSeconds === undefined) scheduleTick();
+      } else if (tick !== null) { clearTimeout(tick); tick = null; }
       return {
-        items: [
+        items: live.concat([
           { label: `Cost of this ${L.fmtSmart(minutes, 2)}-minute meeting`, value: L.fmt(total) },
           { label: 'Cost per minute', value: L.fmt(perMin) },
           { label: 'Cost per hour', value: L.fmt(perHour) },
@@ -68,13 +95,13 @@
           { label: 'People-hours used', value: L.fmtSmart(people * minutes / 60, 2) },
           { label: `Each month (${L.fmtSmart(repeats, 2)} time${repeats === 1 ? '' : 's'})`, value: L.fmt(total * repeats) },
           { label: 'Each year', value: L.fmt(total * repeats * 12) }
-        ],
+        ]),
         table: { caption: 'Cost by group', columns: ['Group', 'People', 'Cost per person-hour', 'Cost of this meeting'],
           rows: groups.map(g => [g.role, g.count, L.fmt(g.each), L.fmt(g.perHour * minutes / 60)]) },
         bars: marks.map(m => ({ label: `After ${L.fmtSmart(m, 2)} min`, value: perMin * m, display: L.fmt(perMin * m, 0) })),
-        note: 'Works out the cost for the length you enter; it does not run a ticking clock. Watch the cost per minute: every extra minute adds that much.'
+        note: startText ? 'The cost so far ticks every second while this page is open, using this device\'s clock.' : 'Fill in "Meeting started at" for a live running cost. Every extra minute adds the cost per minute shown.'
       };
     }
   };
-  return { meta, spec, hourly };
+  return { meta, spec, hourly, elapsedSeconds };
 });

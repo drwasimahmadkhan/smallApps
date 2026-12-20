@@ -6,6 +6,7 @@ import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
 import com.smallapps.common.fail
+import java.util.Locale
 import kotlin.random.Random
 
 val OPS = listOf("Addition", "Subtraction", "Multiplication", "Division", "Mixed")
@@ -95,8 +96,9 @@ fun buildSpec() = AppSpec(
             "Score" to if (done.isEmpty()) "Type your answers below the questions" else "$right of ${done.size} right (${Num.fmt(pct, 0)}%)",
             "Not answered" to if (left.isEmpty()) "None" else "${left.size}: " + left.joinToString(", ") { "#${it + 1}" },
             "Time per question" to when {
+                secs != null && done.isEmpty() -> "Type your answers to see your speed"
                 each == null -> "Add your time to see your speed"
-                else -> "${Num.fmtSmart(Num.round(each, 1), 1)} s (${secs!! / 60}:${"%02d".format(secs % 60)} for ${done.size} answers)"
+                else -> "${Num.fmtSmart(Num.round(each, 1), 1)} s (${secs!! / 60}:${String.format(Locale.US, "%02d", secs % 60)} for ${done.size} ${if (done.size == 1) "answer" else "answers"})"
             },
             "Speed" to when {
                 each == null -> "—"
