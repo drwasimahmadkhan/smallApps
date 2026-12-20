@@ -30,5 +30,15 @@ test('rejects negative, text, zero plot sides and unknown choices', () => {
   assert.throws(() => plot('0', '70', 'ft'), /at least 0.1/);
   assert.throws(() => area('1', 'marla', '300'), /marla size/);
   assert.throws(() => plot('30', '70', 'karam'), /feet, yards or metres/);
+  assert.throws(() => plot('30', '70', 'constructor'), /feet, yards or metres/); // re-audit: was NaN
   assert.throws(() => area('1', 'bigha'), /convert from/);
+});
+test('re-audit: 1 kanal is 4,500 sq ft (500 gaz, 418.06 m²) at 225 and 5,445 sq ft (605 gaz) at 272.25; 20 x 20 m plot', () => {
+  const k = area('1', 'kanal');
+  assert.equal(k.items[3].value, '4,500');
+  assert.equal(k.items[4].value, '500');
+  assert.equal(k.items[5].value, '418.06'); // 4500 / 10.7639
+  assert.equal(area('1', 'kanal', '272.25').items[4].value, '605');
+  // 400 m² = 4,305.56 sq ft = 19.1358 marla of 225
+  assert.equal(plot('20', '20', 'm').items[0].value, '19.1358');
 });

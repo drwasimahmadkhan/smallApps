@@ -14,6 +14,11 @@ def compute(v: dict) -> Result:
     title = (v["title"] or "").strip()
     core.check_size(per, cols, cell, bool(v["captions"]), bool(title))
     paths = collect(v["files"], v["folder"], bool(v["recursive"]))
+    if (v["folder"] or "").strip():
+        picked = {str(p).lower() for p in collect(v["files"], "", False)} if (v["files"] or "").strip() else set()
+        paths = [p for p in paths if not core.is_own_output(p) or str(p).lower() in picked]
+        if not paths:
+            fail("The folder only holds contact sheets made earlier. Choose a folder of photos.")
     out = output_dir(v["out"], paths[0], "contact sheets")
     pdf = v["format"].startswith("PDF")
     ext = ".jpg" if v["format"] == "JPG" else ".png"

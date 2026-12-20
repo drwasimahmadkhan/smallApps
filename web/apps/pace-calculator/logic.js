@@ -4,7 +4,7 @@
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
   const meta = { slug: 'pace-calculator', name: 'Pace Calculator', tagline: 'Running pace, time and distance',
-    features: ['Find pace, finish time or distance from the other two', 'Per km and per mile', 'Race predictions for 5K to marathon'] };
+    features: ['Find pace, finish time or distance from the other two', 'Per km and per mile', 'Race predictions for 5K to marathon', 'Speed in km/h and mph'] };
   function parseTime(s, label) {
     const t = String(s || '').trim();
     if (!/^\d+(:\d{1,2}){0,2}(\.\d+)?$/.test(t)) L.fail(`Enter ${label} as h:mm:ss, mm:ss or minutes.`);
@@ -38,8 +38,10 @@
       if (km > 100000 || sec > 1e8) L.fail('That is far beyond any race; check the numbers.');
       const pred = [['5K', 5], ['10K', 10], ['Half marathon', 21.0975], ['Marathon', 42.195]].map(([n, d]) => [n, hms(sec * Math.pow(d / km, 1.06))]);
       return { items: [{ label: 'Pace per km', value: hms(perKm) }, { label: 'Pace per mile', value: hms(perKm * KM_PER_MI) },
-        { label: 'Time', value: hms(sec) }, { label: 'Distance', value: L.fmt(km, 2) + ' km (' + L.fmt(km / KM_PER_MI, 2) + ' mi)' }, { label: 'Speed', value: L.fmt(km / sec * 3600, 2) + ' km/h' }],
-        table: { caption: 'Race predictions (Riegel formula)', columns: ['Race', 'Predicted time'], rows: pred } };
+        { label: 'Time', value: hms(sec) }, { label: 'Distance', value: L.fmt(km, 2) + ' km (' + L.fmt(km / KM_PER_MI, 2) + ' mi)' }, { label: 'Speed', value: L.fmt(km / sec * 3600, 2) + ' km/h (' + L.fmt(km / KM_PER_MI / sec * 3600, 2) + ' mph)' }],
+        table: { caption: 'Race predictions (Riegel formula)', columns: ['Race', 'Predicted time'], rows: pred },
+        note: km < 3 ? 'Predictions from a run shorter than 3 km are very rough: a short burst does not show your endurance. Use a 5K or longer result.'
+          : 'Predictions assume you train for the longer distance; most people run marathons slower than this.' };
     }
   };
   return { meta, spec, parseTime, hms };

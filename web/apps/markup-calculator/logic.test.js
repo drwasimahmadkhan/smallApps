@@ -21,3 +21,14 @@ test('rejects 100% margin and bad input', () => {
   assert.throws(() => spec.compute({ mode: 'pct', cost: 'x', pct: '10', kind: 'markup', price: '' }), /valid number/);
   assert.throws(() => spec.compute({ mode: 'price', cost: '5', pct: '', kind: 'markup', price: '0' }), /greater than 0/);
 });
+test('re-audit: 30% markup on 1,500 = 1,950, margin 450 / 1,950 = 23.08%', () => {
+  const r = spec.compute({ mode: 'pct', cost: '1500', pct: '30', kind: 'markup', price: '' });
+  assert.deepEqual(r.items.map(i => i.value), ['1,950.00', '450.00', '30.00%', '23.08%']);
+});
+test('re-audit: zero cost with a percentage, and an unknown mode, are refused', () => {
+  assert.throws(() => spec.compute({ mode: 'pct', cost: '0', pct: '25', kind: 'markup', price: '' }), /greater than 0/);
+  assert.throws(() => spec.compute({ mode: 'other', cost: '10', pct: '25', kind: 'markup', price: '' }), /Choose what you know/);
+  // a free item sold for 100 is fine in price mode: markup has no meaning, margin 100%
+  const r = spec.compute({ mode: 'price', cost: '0', pct: '', kind: 'markup', price: '100' });
+  assert.deepEqual(r.items.slice(2).map(i => i.value), ['—', '100.00%']);
+});

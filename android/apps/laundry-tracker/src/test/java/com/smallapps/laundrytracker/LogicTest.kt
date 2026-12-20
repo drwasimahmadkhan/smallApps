@@ -38,4 +38,8 @@ class LogicTest {
         assertEquals("More suit came back (9) than were given (5). Check the lists.", e.message)
         assertThrows(InputError::class.java) { s.compute(d + ("given" to "")) }
     }
+
+    @Test fun groupedRateIsRead() {
+        assertEquals(1200.0, parseRates("Wedding suit, 1,200")["wedding suit"]!!.second, 0.0)
+    }
 }

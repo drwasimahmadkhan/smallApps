@@ -12,6 +12,7 @@ import java.time.temporal.ChronoUnit
 
 fun parsePeople(text: String?): List<String> {
     val p = text.orEmpty().split(",", "\n").map { it.trim() }.filter { it.isNotEmpty() }
+    p.firstOrNull { it.length > 40 }?.let { fail("Keep each name under 40 letters: \"${it.take(20)}…\" is too long.") }
     if (p.isEmpty()) fail("Add the family members, separated by commas, like \"Ali, Sara, Hamza\".")
     if (p.size > 20) fail("Rotate between 20 people or fewer.")
     p.groupBy { it.lowercase() }.values.firstOrNull { it.size > 1 }?.let { fail("${it[0]} is listed twice. Use different names, like ${it[0]} 1 and ${it[0]} 2.") }
@@ -25,7 +26,7 @@ fun parseChores(text: String?): List<String> {
     return c
 }
 
-/** In turn k (0 = the first turn), chore i goes to person (i + k) mod n, so everyone moves one chore down each turn. */
+/** In turn k (0 = the first turn), chore i goes to person (i + k) mod n, so each turn every chore passes to the next person. */
 fun assign(chore: Int, turn: Long, people: Int): Int = ((chore + turn) % people).toInt()
 
 fun buildSpec() = AppSpec(
@@ -46,20 +47,21 @@ fun buildSpec() = AppSpec(
     val ahead = Num.parseInt(v["ahead"], "Turns to show", min = 1, max = 8)
     val len = if (v["every"] == "Day") 1L else 7L
     val word = if (len == 1L) "day" else "week"
+    val thisTurn = if (len == 1L) "today" else "this week"
     val turn = ChronoUnit.DAYS.between(start, today) / len
     val from = start.plusDays(turn * len); val next = from.plusDays(len)
     val load = people.indices.map { p -> chores.indices.count { assign(it, turn, people.size) == p } }
     Output(
         items = listOf(
-            "This $word" to if (len == 1L) from.toString() else "$from to ${next.minusDays(1)}",
+            thisTurn.replaceFirstChar { it.uppercase() } to if (len == 1L) from.toString() else "$from to ${next.minusDays(1)}",
             "Next change" to Dates.long(next),
-            "Chores per person this $word" to people.indices.joinToString(", ") { "${people[it]} ${load[it]}" },
-            "Free this $word" to people.indices.filter { load[it] == 0 }.joinToString(", ") { people[it] }.ifEmpty { "Nobody" },
+            "Chores per person $thisTurn" to people.indices.joinToString(", ") { "${people[it]} ${load[it]}" },
+            "Free $thisTurn" to people.indices.filter { load[it] == 0 }.joinToString(", ") { people[it] }.ifEmpty { "Nobody" },
             "Full cycle" to if (people.size == 1) "1 $word" else "${people.size} ${word}s",
         ),
-        columns = listOf("Chore") + (0 until ahead).map { if (it == 0) "This $word" else from.plusDays(it * len).toString() },
+        columns = listOf("Chore") + (0 until ahead).map { if (it == 0) thisTurn.replaceFirstChar { c -> c.uppercase() } else from.plusDays(it * len).toString() },
         rows = chores.indices.map { c -> listOf(chores[c]) + (0 until ahead).map { people[assign(c, turn + it, people.size)] } },
-        note = "Each ${word}, everyone moves one chore down the list. Over a full cycle (${if (people.size == 1) "1 $word" else "${people.size} ${word}s"}) each person does every chore exactly once, so the work evens out" +
-            (if (chores.size % people.size == 0) "." else "; within a single $word some people have one chore more than others."),
+        note = "Each ${word}, every chore passes to the next person on the list (the last person's chores go to the first). Over a full cycle (${if (people.size == 1) "1 $word" else "${people.size} ${word}s"}) each person does every chore exactly once, so the work evens out" +
+            (if (chores.size % people.size == 0) "." else "; ${if (len == 1L) "on a single day" else "within a single week"} some people have one chore more than others."),
     )
 }

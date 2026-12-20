@@ -8,10 +8,15 @@ from smallapps_win.spec import fail
 
 
 def strength(pw: str) -> str:
-    kinds = sum(any(f(c) for c in pw) for f in (str.islower, str.isupper, str.isdigit, lambda c: not c.isalnum()))
-    if len(pw) >= 12 and kinds >= 3:
+    """Rough guide. Kinds: small letters, capitals, digits, symbols/spaces, and letters of scripts without case
+    (Urdu, Arabic, Hindi...). A long passphrase of everyday words is strong even with only two kinds; a long run of
+    one repeated character is not."""
+    kinds = sum(any(f(c) for c in pw) for f in (str.islower, str.isupper, str.isdigit, lambda c: not c.isalnum(),
+                                                 lambda c: c.isalpha() and not c.islower() and not c.isupper()))
+    distinct = len(set(pw))
+    if (len(pw) >= 12 and kinds >= 3 and distinct >= 6) or (len(pw) >= 16 and kinds >= 2 and distinct >= 8):
         return "Strong"
-    if len(pw) >= 8 and kinds >= 2:
+    if (len(pw) >= 8 and kinds >= 2 and distinct >= 4) or (len(pw) >= 12 and distinct >= 6):
         return "Fair"
     return "Weak"
 

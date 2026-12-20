@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Item(val name: String, val qty: Double, val category: String, val price: Double?, val got: Boolean, val line: Int) {
@@ -19,7 +20,7 @@ fun parseList(text: String?): List<Item> {
     if (lines.isEmpty()) fail("Add at least one item, like \"Atta 10 kg, 1, Grocery, 1250\".")
     if (lines.size > 300) fail("Keep the list to 300 items or fewer.")
     return lines.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }.toMutableList()
+        val p = Rows.fields(line, 1..5).toMutableList()
         val got = p.size > 1 && p.last().lowercase() in TICK
         if (got) p.removeAt(p.size - 1)
         if (p.size > 4) fail("Line ${i + 1}: write item, quantity, category, price each (and \"got\" when bought).")

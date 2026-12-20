@@ -1,0 +1,182 @@
+{
+ "android/health-records-vault": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults on 16 Dec 2026 by hand: HbA1c 6.8 % is above 4.0-5.6 (High) and up +0.4 from 6.4 in May; Vitamin D 18 ng/mL is below 30-100 (Low) and was last done 1 Jun 2025 = 18 whole months ago, so it is flagged at the 12-month mark; Cholesterol 190 under <200 is Normal; Platelets 250,000 inside 150000-450000 is Normal; Hepatitis C Negative vs expected Negative is Normal; 7 records, 6 tests, 4 report days; newest report Thursday 10 Dec 2026. Strict '<100' flags exactly 100 as High, '>=40' keeps 40 Normal. Honest limits: 'store reports' means typed results kept in the app's own storage on the phone (no photos/PDFs, no cloud backup); qualitative results are limited to a fixed word list (Positive, Negative, Normal, Trace...); results like '<0.5' must be written as a plain number; ranges are the ones printed on the user's own report, not built-in medical ranges.",
+  "fixed": [
+   "'1,5' typed as a decimal would have been split into result 1 and unit 5: now refused with a 'use a dot for decimals' message (Num.parse alone would read it as 15)",
+   "range error message now says no commas inside the range (150,000-450,000 split badly)"
+  ],
+  "drop": false
+ },
+ "android/journal": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults on 16 Dec 2026: entries on 13, 14, 15 Dec but not 12 or 16 give a current streak of 3 waiting for today, longest 3; December has 5 written days of 16; moods in 10-16 Dec are 4, 2, 4, 5 (15 Dec has none) = 3.75 -> 3.8 'good'; 'on this day' finds 16 Dec 2025; word count 11+10+5+7+7+8 = 48. Streaks cross month ends (30 Nov-2 Dec = 3). Honest limit: the tagline promises a lock, but the shared framework has no PIN/lock screen and always shows the entries box, so the app says plainly that it has no lock of its own and relies on the phone's screen lock or app lock; entries stay in the app's private storage on the phone. Mood is optional.",
+  "fixed": [
+   "a line without a mood ('2026-12-10, Went out, bought milk') used to be refused as a bad mood; now the mood is optional, while 4.5 or 7 are still refused",
+   "a line with only a mood and no text is refused",
+   "'1 days' wording fixed to '1 day'"
+  ],
+  "drop": false
+ },
+ "android/clipboard-notes": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: 'PK36 SCBL 0000 0011 2345 6702' is 24 characters + 5 spaces = 29 characters in 6 groups and passes the ISO 13616 mod-97 check (verified independently: remainder 1); GB82 WEST 1234 5698 7654 32 (the standard ISO example) passes, changing the last digit fails (remainder 28); a PK IBAN of 25 characters is flagged. '+92 321 7654321' is shown as mobile 0321 7654321. Preview of 'Order 4417 delivered to gate 2, ask for Bilal' (45 chars) cuts to 29 chars + ellipsis. Honest limits: Android does not let the app read the clipboard, so the user pastes text in; the open snippet is shown alone in a selectable box so it can be copied on its own (Copy result copies the whole summary); CNIC is a format check only (no public checksum); an IBAN check catches typing mistakes, not a wrong account.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/quick-contacts-dial": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked: 03001234567, 0300-1234567, +92 300 1234567, 0092 300 1234567 and 923001234567 all become 0300 1234567 / +92 300 1234567 / wa.me/923001234567; 051-2345678 is a 9-digit-national landline (+92 512345678); +971 50 123 4567 keeps its country code; 111-786-786 is read as a UAN; two entries for the same mobile are flagged 'same number as #1'. Emergency list: 15 police, 1122 Rescue (where it runs), 115 Edhi, 16 fire brigade, 130 motorway police. Honest limits: the framework has no dial intent, so it cannot place a call in one tap; the chosen number is shown alone in a selectable box (many phones offer Call on a selected number, otherwise copy and paste). Landlines are not split into area code and number for display.",
+  "fixed": [
+   "landline pattern accepted 9-10 digit numbers starting with 3 (mobile range) as landlines; now 3xx numbers must be complete 10-digit mobiles"
+  ],
+  "drop": false
+ },
+ "android/timer-presets": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults by hand: ready together at 20:30 means karahi (35m) starts 19:55, dough rest 20:00, rice 20:05, raita 20:15, chai 20:23; 'start together at 11:45 pm' with 1h 5m and 1h 30m gives 12:50 AM and 1:15 AM next day; finishing at 00:10 with 35 minutes starts 11:35 PM the day before; one after another from 6:00 with 2m30s, 90s and 1 min ends 6:02:30, 6:04:00, 6:05:00. 12 pm = noon, 12:00 am = midnight. Honest limit: the framework has no live countdown or alarm, so the app is a named-preset planner that tells you when to start and stop each one; the note tells the user to set the actual timer/alarm in the phone's Clock app.",
+  "fixed": [
+   "formatted clock times with String.format(Locale.US) instead of the default locale"
+  ],
+  "drop": false
+ },
+ "android/phrasebook": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "41 travel phrases in 7 topics, English with Urdu (script + Roman) and Modern Standard Arabic (script + simple pronunciation), all written and checked by me against standard usage: e.g. 'How much is this?' = بكم هذا؟ bikam haadha / یہ کتنے کا ہے؟; 'Where is the hospital?' = أين المستشفى؟; 'I need a doctor' = أحتاج إلى طبيب. Test checks the numbering (31 = How much is this?), the 5 'where' phrases (13, 14, 22, 39, 40) and that every phrase has all four fields. Limits: Arabic is MSA, understood across the Gulf but people may answer in dialect; where Arabic changes for the listener the form for speaking to a man is given (noted), and speaker-gender forms are noted (taa'iha, nabaatiyya, samjhi, gayi). Users can add their own phrases. No audio (framework has none).",
+  "fixed": [
+   "added the woman's form for 'I am vegetarian' in Arabic"
+  ],
+  "drop": false
+ },
+ "android/english-to-urdu-dictionary-offline": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "278 everyday headwords (food, home, family, time, body, travel, common verbs and adjectives, colours, question words, numbers, days) with Urdu script, Roman Urdu and part of speech, written and checked by me; a test confirms no repeated headword. Checked: water = پانی (paani); 'to eat' looks up eat (کھانا khaana) and then the words containing 'eat' (meat, death); Urdu-to-English 'kal' finds both tomorrow and yesterday as exact matches; 'khauf' finds fear; 'watr' suggests water and war (edit distance 1); an empty box lists all words A to Z. Limits: a small common-word list, not a full dictionary (users can add their own words); Roman Urdu spellings vary, so prefix search is used.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/vocabulary-builder-mobile": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "90 exam/work words with plain-English meanings, Urdu meaning and an example sentence (written by me). Checked by hand: start 1 Dec, today 16 Dec = day 16; 2 a day -> words 31-32 (essential, evident); reviews 1, 3, 7, 14 days back = days 15, 13, 9, 2 -> endure, enhance, diligent, diminish, consequence, consistent, adequate, advocate; 32 of 90 learned. With 91 words (one of mine) and 3 a day, day 31 shows words 91, 1, 2 and says round 2. Quiz mode hides meanings. Limits: the daily word comes from the start date, so changing the start date or words per day reshuffles which word falls on which day (said in the note); reviews are a fixed spaced plan, not adaptive.",
+  "fixed": [
+   "the day that wraps past the end of the list was labelled round 1 and 'words 91-2'; now it shows 'words 91, 1, 2' and round 2"
+  ],
+  "drop": false
+ },
+ "android/kids-counting": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "8 games (count objects, next, before, bigger, add, take away, skip counting, number words) at 1-10, 1-20 or 1-100, 5 questions per game number from a seeded generator (same game number = same questions). A test checks every question of every game, level and 20 seeds against its own prompt (emoji count, n+1, max, a+b, a-b, step, number word) and that answers stay within the level. Number words checked: 17 seventeen, 45 forty-five, 90 ninety, 100 one hundred; Urdu digits ۲۵ <-> 25 (U+06F0-06F9) and Arabic-Indic digits accepted as answers. Scoring checked with a right, a wrong and a skipped answer = 1 of 5, 2 answered. Limits: answers are typed in one box in order (framework has no buttons per question or sounds).",
+  "fixed": [
+   "'what comes before' could show a number above the level (10, 11 at 1-10); now capped",
+   "add with objects could show zero objects on one side; now starts at 1",
+   "skip counting by 10 at level 1-20 could ask for 30; now only 2s and 5s there"
+  ],
+  "drop": false
+ },
+ "android/typing-practice": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: typing 'The quick brown fox jumsp over the lazy dog' for the 44-character pangram is 3 character mistakes (2 for the swap, 1 missing full stop) -> 93.2% accuracy; 43 characters in 15 s = 43/5/0.25 = 34.4 raw wpm, minus 3 mistakes / 0.25 min = 22.4 net wpm; words to practise: jumps, dog. kitten -> sitting = 3 (classic Levenshtein example). A missed word and an extra word are shown as (missed) and (nothing). Limits: the framework has no live timer, so the user times themselves with the phone's stopwatch and types the seconds (blank = accuracy only); mistakes are counted as the edit distance, a standard but not the only way.",
+  "fixed": [
+   "seconds like '1,5' would have been read as 15 by Num.parse; now refused with a friendly message"
+  ],
+  "drop": false
+ },
+ "android/digital-detox-timer": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults on 16 Dec 2026: 10-16 Dec = 45+90+30+60+20+75+50 = 370 min = 6h 10m, 53m a day; 60-minute goal met on 11, 13 and 15 Dec; today 50 of 60 (10m to go) so the streak is 1 day waiting for today; best day Fri 11 Dec 1h 30m; screen time 1500 min over 6 logged days = 4h 10m a day. 23:00-01:00 counts 2h on the start day; with last week's 5h and this week's 4h 30m screen time it says down 30m. A day adding up to more than 24 h is refused (double entry). Limits: Android does not let the app read usage or run a timer, so phone-free sessions and Digital Wellbeing screen time are typed in.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/storage-cleaner-guide": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults by hand: 64 GB phone, 2.5 GB free, want 10 GB -> need 7.5 GB; deletable 6.2 (WhatsApp videos) + 2.8 (20% of 14 GB camera) + 1.8 + 1.05 + 0.85 = 12.7 GB; biggest first: delete WhatsApp videos 6.2 GB then 1.3 GB of camera files -> 10 GB free = 15.6%; wanting 20 GB is short by 4.8 GB. 1500 MB = 1.5 GB (decimal units as Android shows). Items adding to more than the used space are refused as probably counted twice. Limits: the app cannot scan files (no storage access in the framework), so the user types the sizes from Settings > Storage or the Files app; tips name where to look (WhatsApp Manage storage, Files > Downloads, Clear cache).",
+  "fixed": [
+   "used the item itself as a map key, so two identical lines would merge; now keyed by position",
+   "a plan with nothing marked deletable showed an empty line; now explains what to change"
+  ],
+  "drop": false
+ },
+ "android/birthday-reminder": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit, checked on 16 Dec 2026: Hina (1994-12-16) is today and turns 32; Abbu 28 Dec is 12 days away; Zara (29 Feb 2020) gets 28 Feb 2027 = 15 + 31 + 28 = 74 days, turns 7, and 29 Feb 2028 in a leap year; Sara 05 Jan with no year is in 20 days. Limit: the tagline promises notifications but the framework cannot notify, so the app now says so and suggests a yearly reminder in the phone's calendar; the 'Within N days' line is the reminder.",
+  "fixed": [
+   "a full birth date later this year (2026-12-20 on 16 Dec 2026) was accepted and shown as 'turns 0'; now refused as after today",
+   "added a note that the app cannot send notifications",
+   "capped the list at 500 and added tests for a born-today baby, an impossible date and an empty list"
+  ],
+  "drop": false
+ },
+ "android/blood-pressure-diary": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit: defaults (136/86, 132/84, 128/82, 126/80, 124/79) average 129.2/82.2 -> 129/82, stage 1 by ACC/AHA 2017 because the bottom is 80-89; first two vs last two top numbers 134 -> 125 = going down; pulse 365/5 = 73. Boundaries checked against the 2017 table: 129/79 elevated, 120/80 stage 1, 139/89 stage 1, 140/70 and 110/90 stage 2, 150/121 very high. Limits: no date-in-future check (there is no today field); the trend compares first and second half of all readings.",
+  "fixed": [
+   "the first result said only 'Average' although it averages the last N readings; now labelled 'Average of the last N'",
+   "added boundary tests for each category"
+  ],
+  "drop": false
+ },
+ "android/blood-sugar-diary": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit: defaults (104, 162, 98, 188, 66, 101 mg/dL) average 119.8 -> 120; 66 is low (<70) and 188 high (>180), so 4 of 6 = 67% in range; ADAG eA1c = (119.8 + 46.7)/28.7 = 5.8%; fasting 98-104 averages 101. Readings exactly on the limits (70 and 180) count as in range. 3.9 and 10 mmol/L limits convert by 18. Limits: 18 is the usual rounded mg/dL-per-mmol/L factor; eA1c needs about 3 months of readings, so the app now also shows how many days the readings cover.",
+  "fixed": [
+   "added a 'Readings' line with the number of readings and the days they span, so a 4-day estimated A1c is not over-trusted",
+   "added tests for limits that are inclusive, a comma decimal (5,5) and an impossible reading"
+  ],
+  "drop": false
+ },
+ "android/body-measurements-log": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit: defaults waist 88 -> 83 (-5 cm), hips 104 -> 101.5 (-2.5 cm), ratio 83/101.5 = 0.818 -> 0.82 below the WHO 0.85 for women; waist 83 cm is above 80 so 'increased risk'; 34 in = 86.4 cm; a man at 104/110 = 0.95 and waist above 102 cm is high risk. WHO cut-offs (80/88 cm women, 94/102 cm men; WHR 0.85/0.90) verified. Limits: no future-date check (no today field).",
+  "fixed": [
+   "a tiny change such as +0.04 cm showed as '+0 cm' because the sign was picked before rounding; now rounds first and shows '0 cm'"
+  ],
+  "drop": false
+ }
+}

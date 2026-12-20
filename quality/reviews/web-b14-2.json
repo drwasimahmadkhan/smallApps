@@ -1,0 +1,224 @@
+{
+ "web/qr-code-generator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against published references: 'HELLO WORLD' at 1-M encodes to data codewords 32 91 11 120 209 114 220 77 67 64 236 17 236 17 236 17 and error-correction codewords 196 35 39 119 235 215 231 226 93 23; format bits for L/M/Q/H with mask 0 and version-7 bits match the standard tables; byte capacities 17/14/11/7 (v1), 271/213/151/119 (v10) and 2953/2331/1663/1273 (v40) match the capacity table. During review every generated version 1-40 plus numeric, alphanumeric, UTF-8 and Wi-Fi codes was decoded back with an independent decoder (OpenCV). Limits: the runtime has no image output, so the code is drawn by adding one style rule to the page (an SVG data URI built only from the generated modules); the SVG download is the print copy. One segment per code (no mixed-mode optimisation), so some mixed texts make a slightly bigger code than the best possible.",
+  "fixed": [
+   "Print-size line reworded to a real rule of thumb (about 0.5 mm per module, a tenth of the scanning distance)",
+   "Removed the unused upi: link scheme"
+  ],
+  "drop": false
+ },
+ "web/barcode-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: PJJ123C in set B = 104 + 48 + 84 + 126 + 68 + 90 + 114 + 245 = 879, 879 mod 103 = 55; 1234 = Start C, 12, 34, check (105 + 12 + 68) mod 103 = 82, giving bars 211232 112232 131123 121241 2331112 from the Code 128 table; AB12345678 switches to set C after AB (check 57). The symbol table was checked for 11 modules per symbol, an even bar total and 107 distinct patterns. At 0.5 mm per bar, 1234 is 77 modules = 38.5 mm wide. Limits: sets B and C only (no control characters or GS1-128 FNC1); the tagline says 'for products', but supermarket retail codes need EAN-13 with a GS1 Pakistan number, which the note says plainly. The on-screen picture is drawn with an added style rule because the runtime cannot show images; the SVG file is the print copy. An independent decoder for Code 128 was not available offline.",
+  "fixed": [
+   "'Character sets used' said B and C for an all-digit code; now reports only the sets that carry data",
+   "Symbol count wording corrected (start, check and stop included)"
+  ],
+  "drop": false
+ },
+ "web/password-hash-strength-checker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: 'abc' at 1,000 guesses/s is 26^3 = 17,576 guesses, 8.8 s on average and 18 s worst case; 'kqzvbmwx' is 26^8 = 208,827,064,576 guesses, against bcrypt cost 10 (184,000/2^5 = 5,750/s) half of that takes 18,158,875 s = 210 days, and against MD5 at 164.1 billion/s the worst case is 1.27 s; 'Pakistan@123' = word 3 x 2 (capital) x 10^3 x 33 x 4 = 792,000 guesses; a 4-word passphrase = 7,776^4 guesses = 23 minutes on 8 MD5 GPUs. Limits: GPU speeds are labelled example figures from public hashcat benchmarks for one RTX 4090, not measurements; the word list is small, so the note says real attacks are stronger; Argon2 and scrypt are not listed.",
+  "fixed": [
+   "Times that round up (59.96 s, 23.9 h, 999.7 years) now move to the next unit instead of showing '60 seconds'",
+   "Crash at the 1,000-year boundary fixed",
+   "Passphrases of random words were rated by letters (10^29 years); now estimated as words from a 7,776-word list",
+   "'Fair' verdict no longer says 'years' for a 210-day result"
+  ],
+  "drop": false
+ },
+ "web/svg-optimizer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: the sample with an XML declaration, a comment, <metadata>, an inkscape:label and xmlns:inkscape goes from 265 bytes (22 + 22 + 122 + 28 + 64 + 7, counted line by line) to the exact string <svg xmlns=... viewBox=\"0 0 10 10\"><rect x=\"1\" y=\"1\" width=\"8\" height=\"8\"/></svg> of 106 bytes, 60.0% smaller. Path data 'M 10,10 L 20 20 L 30 10 Z m 5 5 l 1 1 1 1 z' becomes 'M10 10 20 20 30 10Zm5 5 1 1 1 1z' (implicit lineto after M), packed numbers like 1.5.5 are read as 1.5 and .5, arc flags are parsed separately. Text inside <text> and xml:space=\"preserve\" keeps its spaces. Limits: does not merge paths, collapse groups or remove unused ids/defs like full optimisers; DOCTYPEs with an internal subset are kept; entities are passed through unchanged.",
+  "fixed": [
+   "The opened file is no longer saved in browser storage (could be up to 2 MB); help text explains the file is used instead of the pasted box"
+  ],
+  "drop": false
+ },
+ "web/image-to-base64": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against references: 'Man' -> TWFu, 'Ma' -> TWE=, 'M' -> TQ== (RFC 4648 examples); the widely published 1x1 PNG Base64 string round-trips exactly (92 characters = 68 bytes) and its IHDR gives 1 x 1; a GIF89a header with width bytes 0A 00 and height 05 00 reads as 10 x 5; a JPEG SOF0 with height 01E0 and width 0280 reads as 640 x 480; 200 bytes give 4 x ceil(200/3) = 268 characters, wrapped at 76. Limits: 5 MB cap; HEIC and PDF are refused; the preview is drawn with an added style rule since the runtime has no image output.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/exif-viewer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with EXIF blocks built byte by byte in both byte orders: 1/125 s, FNumber 28/10 = f/2.8, ISO 400, 50/1 = 50 mm, Flash 16 (bit 0 clear) = did not fire, Orientation 6 = rotated 90 degrees clockwise, GPS 31 31' 12\" N = 31 + 31/60 + 12/3600 = 31.52 and 74 21' 0\" E = 74.35 (Lahore). A pointer past the end of the block is skipped, not followed. Limits: JPEG, TIFF and PNG/WebP EXIF chunks only; iPhone HEIC is refused with advice to export as JPEG; maker notes and XMP are not decoded; the date is the camera clock unless an offset tag is present.",
+  "fixed": [
+   "Every tag showed as 'not recorded' because tags were looked up in the wrong table; fixed and covered by the hand-built EXIF tests",
+   "Position row no longer added when the table is set to camera settings only"
+  ],
+  "drop": false
+ },
+ "web/keycode-finder": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against the UI Events / MDN key tables: Enter = code Enter or NumpadEnter, keyCode 13; KeyA = 'a', 65; F1 = 112 (F1-F12 are 112-123); Escape 27; '-' is Minus 189 and NumpadSubtract 109, and Firefox's 173 also finds Minus; Semicolon shows 186 (Firefox 59). A simulated keydown in the capture box (jsdom) shows key 'q', code KeyQ, keyCode 81 and the default action is blocked so nothing is typed; Tab is let through so keyboard users are not trapped. Limits: the reference table is a US QWERTY layout; keys the browser or system keeps (Alt+Tab, Ctrl+W) never reach the page, and phone keyboards report Unidentified/229, which the note explains.",
+  "fixed": [
+   "A single digit like '1' was read as keyCode 1 and refused; now one character is a key, two or more digits a keyCode"
+  ],
+  "drop": false
+ },
+ "web/big-o-cheat-sheet": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Entries checked against standard textbook results (CLRS): quicksort n log n average, n^2 worst, log n stack; merge sort n log n with O(n) space and stable; heapsort O(1) space, not stable; binary heap insert O(log n) worst, find-min O(1); hash table O(1) average, O(n) worst; Dijkstra with a binary heap O((V+E) log V). Growth worked by hand for n = 1,000 at 10^8 steps/s: n log n = 1000 x 9.966 = 9,966 steps = 99.7 microseconds, n^2 = 10 ms, n^3 = 10 s, 2^1000 = 1.07 x 10^301, 1000! = 4.02 x 10^2567; n = 10^6 gives n^2 = 10^4 s = 2.8 hours and n^3 = 10^10 s = 316.9 years. Huge values are shown as powers of ten, never Infinity. Limits: a reference sheet, not exhaustive (no Shell sort or string algorithms); times assume one step per unit and are labelled as orders of magnitude.",
+  "fixed": [
+   "Search for 'n^2' or 'n2' now finds the O(n²) rows",
+   "'1 steps' now reads '1 step'"
+  ],
+  "drop": false
+ },
+ "web/color-palette-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: red #ff0000 gives complementary #00ffff, triadic #00ff00 and #0000ff, analogous #ff0080 and #ff8000 (hue 330 and 30, 127.5 rounded to 0x80), square #80ff00 #00ffff #8000ff; monochromatic red at lightness 20/35/65/80% is #660000 #b30000 #ff4d4d #ff9999; a 120 degree turn of #1e88e5 permutes the channels to #e51e88 and #88e51e. WCAG contrast: black/white 21:1, #777777 on white 4.48:1, red 4.00:1 with white and 5.25:1 with black. Limits: harmonies are HSL hue turns (not a perceptual colour space), so yellows and blues can look unequal in brightness; the page shows the base swatch plus an SVG strip drawn with an added style rule, since the runtime cannot show several colours.",
+  "fixed": [
+   "A grey base gave several identical colours without explanation; the note now says greys have no hue and suggests monochromatic"
+  ],
+  "drop": false
+ },
+ "web/font-pairing-preview": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: a major-third scale from 16 px gives h4 20, h3 25, h2 31.25, h1 16 x 1.25^4 = 39.0625 px (2.441 rem); a perfect fifth from 18 px gives 27, 40.5, 60.75, 91.125 px; the CSS uses the fixed font stacks with fallbacks. Pairing tips flag two similar serifs, a display face or monospace as body text, and suggest line-height 2 for Nastaliq. Limits: only fonts already installed on the device can be previewed (no web-font downloads, by design, since apps run offline); a missing font falls back to the next in its stack, which the note says. The preview styles the first result lines with an added style rule, as the runtime has no font option.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/css-button-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: white on #1565c0 has luminance 0.2126 x 0.00749 + 0.7152 x 0.13013 + 0.0722 x 0.52713 = 0.1327, contrast 1.05 / 0.1827 = 5.75:1 (AA); 10% darker hover = 0x15, 0x65, 0xc0 x 0.9 = #135bad; height 16 x 1.2 + 2 x 14 = 47.2 px; white on #1e88e5 is 3.68:1, which fails for 16 px text but passes the 3:1 large-text rule at 24 px; 50% lighten of black is #808080. Label text is escaped both in the HTML (&lt;) and in the preview's CSS string (6-digit escapes). Limits: one button style per run (no gradients or icons); width depends on the font so only the height is estimated.",
+  "fixed": [
+   "Default colours failed WCAG AA (3.68:1); default background changed to #1565c0 (5.75:1) and padding raised so the default button is over 44 px tall"
+  ],
+  "drop": false
+ },
+ "web/border-radius-previewer": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against the CSS Backgrounds 3 rules: shorthand 10 20 10 20 -> '10px 20px', 10 20 30 20 -> '10px 20px 30px', top-left 10/20 -> '10px / 20px 10px 10px'; 50px corners on a 100 x 50 box scale by min(100/100, 50/100) = 0.5 and draw at 25px (a pill); 50% corners give a circle on 120 x 120 and a 100px / 50px ellipse on 200 x 100. Limits: one unit for all four corners (mixing px and % is refused with a message rather than guessed); the preview is drawn with an added style rule and scaled down for big boxes, which the note states.",
+  "fixed": [
+   "'10%' typed while the unit was px was silently read as 10px; now refused with a message to switch the unit"
+  ],
+  "drop": false
+ },
+ "web/ascii-art-generator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand-checked: 'HI' with spacing 1 is H (5 columns) + 1 gap + I (3 columns) = 9 characters wide and 5 lines, matching the drawn glyphs row by row; a 300-character cap, a 40-line cap and word wrapping at the chosen width (20 to 400) keep output pasteable; box border adds 2 columns and 2 lines. Limits: one built-in 5-line block font (A to Z, 0 to 9 and printable ASCII symbols); lower case is drawn as capitals and letters outside ASCII such as Urdu are refused with a message, not FIGlet fonts.",
+  "fixed": [
+   "Words longer than the chosen width are split across lines instead of overflowing",
+   "Characters the font cannot draw (such as Urdu letters) are refused with a message naming the character, instead of being skipped silently"
+  ],
+  "drop": false
+ },
+ "web/social-media-image-sizes": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Hand-checked: a 4000 x 3000 photo for an Instagram 4:5 portrait post (1080 x 1350) keeps the full 3000 px height, so width 3000 x 0.8 = 2400 px, cropping 1600 px (800 each side) = 40.0% lost, then shrinks 1080/2400 = 45.0%; 1200 x 630 shows as about 1.9:1 because 40:21 is not a useful ratio. Fit mode adds bars instead of cropping. Limits: platform sizes change without notice, so the list is a dated guide (labelled, with advice to check each platform's help page); it does not resize the image itself.",
+  "fixed": [
+   "Ratios with large terms like 40:21 shown as a decimal ratio",
+   "Warns when a small image would be enlarged and look soft"
+  ],
+  "drop": false
+ },
+ "web/text-to-speech-reader": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand-checked: 'One two three. Four five! Six?' splits into 3 sentences and 6 words; 6 words at 150 words a minute is 2.4 s, shown as 0 min 2 s; 300 words at 2x speed is 300 / 300 = 1 min; 50 copies of 'abcd' (249 characters) split at the last space before 200 into 40 + 10 words; Urdu full stop and question mark split sentences. Tests check with a stand-in speech engine that sentences 2 and 3 are spoken with the chosen language, rate, pitch and on-device voice, are not repeated on re-render, and are cancelled on untick. Limits: uses the browser's own voices, so sound and languages vary by device and many devices have no Urdu voice (the app says so); reading stops when the page is closed; online voices send text to their provider, so on-device voices are preferred by default.",
+  "fixed": [
+   "'Read aloud' is not remembered between visits, because browsers block speech that starts without a tap",
+   "Long sentences are cut into pieces of at most 200 characters so Chrome does not stop part-way"
+  ],
+  "drop": false
+ },
+ "web/temperature-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited by hand: 100 °C = 212 °F = 373.15 K; -40 °F = -40 °C; 300 K = 26.85 °C = 80.33 °F; -459.67 °F = -273.15 °C = 0 K and -459.7 °F is refused as below absolute zero; 36.6 °C = 97.88 °F = 309.75 K, shown to 0 places as 37 / 98 / 310; a change of 10 °C = 18 °F and 5 K = 9 °F (no offset). Limits: Celsius, Fahrenheit and Kelvin only (no Rankine); body-temperature comparison uses 37 °C as a typical value, not a medical threshold.",
+  "fixed": [
+   "Unit names such as '__proto__' crashed and 'constructor' was accepted as a unit; units are now checked with L.choice",
+   "With 0 decimal places, 36.6 °C was called 'Same' as body temperature; the comparison now uses at least one decimal (0.4 °C cooler)",
+   "Tests added for absolute zero in °F, whole-degree rounding, changes in kelvin and bad units"
+  ],
+  "drop": false
+ },
+ "web/text-cleaner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audited by hand: '  a  b[ZWSP]\\nc d “e” — f\\n\\n\\n\\ng  ' with every option gives 'a b c d \"e\" - f\\n\\ng'; Windows CRLF line ends become \\n; low German quotes „ ‚ are straightened; soft hyphens and byte-order marks removed. Zero-width joiner and non-joiner are kept inside Urdu/Persian words (می‌خواہم) and emoji groups (man-woman-girl family) and removed only between plain ASCII letters. Limits: joining lines joins every single line break inside a paragraph, including short list lines; hyphenated line ends are not re-joined into one word.",
+  "fixed": [
+   "'Remove invisible characters' deleted every zero-width joiner and non-joiner, which breaks Urdu, Persian and Hindi spelling and splits emoji such as family groups; now only stray ones between ASCII characters are removed",
+   "Changes were reported as 'None needed' even when Windows line breaks were converted or blank space trimmed; both are now counted",
+   "Tests added for joiners, the size cap and the all-options-off case"
+  ],
+  "drop": false
+ },
+ "web/tile-calculator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audited by hand: 4 x 3 m = 12 m² with 60 x 60 cm tiles: 12 / 0.36 = 33.33 x 1.1 = 36.7 -> 37 tiles, 10 boxes of 4 (40 tiles), 10 x 2,500 = 25,000, 2,083.33 per m²; straight lay 7 columns x 5 rows = 35. 10 x 10 ft with 12 in tiles = 9.29 m² (100 sq ft) -> 105 tiles with 5% extra. A 1.3 x 1.3 m bathroom estimates 6 tiles but needs 3 x 3 = 9 whole tiles, which is now warned. Limits: one rectangle at a time (no door or window deductions), no grout-gap allowance, cost is in whatever currency the price is entered in.",
+  "fixed": [
+   "A price entered with 'Tiles per box' left blank was silently ignored; now refused with a message",
+   "In small rooms the area estimate could be well below the rows-and-columns count (6 vs 9); a warning now says to buy for the higher number",
+   "Tests added for both"
+  ],
+  "drop": false
+ },
+ "web/time-converter": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited by hand: 1 h = 60 min = 3,600 s; 36 h = 1.5 d; 2 weeks = 336 h; 100,000 s = 1 d 3 h 46 min 40 s; average month = 365.2425 / 12 = 30.436875 d = 2,629,746 s; 1 ms = 0.001 / 31,556,952 = 3.16887 x 10^-11 years; 1e306 years overflows and is refused. Limits: months and years are calendar averages (the note points to Date Difference for exact dates); negative durations are refused.",
+  "fixed": [
+   "The days/hours/minutes/seconds line showed '0 s' for tiny values such as 1 nanosecond and only repeated the seconds for values under a minute; it now shows from one minute up",
+   "Tests added for calendar-average month, very small values and an unknown 'from' unit"
+  ],
+  "drop": false
+ }
+}

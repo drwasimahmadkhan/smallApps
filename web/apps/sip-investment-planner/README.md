@@ -8,9 +8,10 @@ Future value of a monthly investment plan at an expected return.
 
 ## Features
 
-- Monthly investment with optional yearly step-up
+- Monthly investment at the start of each month, compounded monthly (the usual SIP formula)
+- Optional yearly step-up of the monthly amount
 - Year-by-year growth table
-- Shows amount invested vs gains
+- Shows amount invested against gains (or losses at a negative return)
 
 ## Run
 

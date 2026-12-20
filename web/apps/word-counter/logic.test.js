@@ -18,7 +18,32 @@ test('defaults: 19 words, 3 sentences, 5 sec to read at 230 wpm', () => {
 test('custom reading speed: 460 words at 230 wpm = 2 min', () => {
   const r = app.spec.compute({ text: 'word '.repeat(460), read: '230', speak: '140' });
   assert.equal(r.items[6].value, '2 min 0 sec');
-  assert.equal(r.items[8].value, '4.0 letters');
+  assert.equal(r.items[8].value, '4.0 characters');
   assert.throws(() => app.spec.compute({ text: 'a', read: '0', speak: '140' }), /at least 50/);
   assert.throws(() => app.spec.compute({ text: 'a', read: '200', speak: 'fast' }), /valid number/);
+});
+test('Urdu words with zer/zabar marks stay one word; numbers with , or . are one word', () => {
+  // کِتاب has a zer (U+0650), a combining mark: one word, not two
+  assert.equal(app.count('یہ کِتاب ہے').words, 3);
+  // Hindi matras are marks too: नमस्ते दुनिया = 2 words
+  assert.equal(app.count('नमस्ते दुनिया').words, 2);
+  // "Rs 1,250.50 and 3.5 kg" = Rs, 1,250.50, and, 3.5, kg
+  assert.equal(app.count('Rs 1,250.50 and 3.5 kg').words, 5);
+  // but a full stop between words still ends a sentence
+  assert.equal(app.count('Price is 3.5 lakh. Call me.').sentences, 2);
+});
+test('sentences ending inside quotes, CRLF lines and grapheme characters', () => {
+  assert.equal(app.count('He said "Stop." Then he left.').sentences, 2);
+  const c = app.count('one\r\ntwo\r\n');
+  assert.equal(c.lines, 2); // a final newline does not add an empty line
+  assert.equal(c.chars, 8); // o n e \n t w o \n, CR not counted separately
+  assert.equal(app.count('👍🏽').chars, 1); // thumbs up + skin tone = 1 visible character
+  assert.equal(app.count('👨‍👩‍👧').chars, 1); // family emoji joined by ZWJ
+});
+test('blank speed uses the default; hex, words and too-slow speeds are refused', () => {
+  const r = app.spec.compute({ text: 'word '.repeat(230), read: '', speak: '' });
+  assert.equal(r.items[6].value, '1 min 0 sec'); // 230 / 230
+  assert.equal(r.items[7].value, '1 min 39 sec'); // 230 / 140 min = 98.6 s
+  assert.throws(() => app.spec.compute({ text: 'a', read: '0xE6', speak: '140' }), /valid number/);
+  assert.throws(() => app.spec.compute({ text: 'a', read: '230', speak: '600' }), /at most 500/);
 });

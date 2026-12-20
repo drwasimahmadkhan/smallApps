@@ -71,3 +71,18 @@ def test_bad_inputs(tmp_path):
         app.compute(base(tmp_path, cell="10"))
     with pytest.raises(InputError, match="Choose some images"):
         app.compute(base(tmp_path, folder=""))
+
+
+def test_second_run_skips_own_sheets_and_16_bit_grey(tmp_path):
+    from PIL import Image
+
+    make_test_image(tmp_path / "a.jpg")
+    Image.new("I;16", (100, 100), 30000).save(tmp_path / "g16.png")
+    args = base(tmp_path, recursive=True, out="", captions=False, format="PNG", cols="2")
+    r1 = app.compute(args)
+    r2 = app.compute(args)  # the first run's 'contact sheets/contact sheet 01.png' is not a photo to add
+    assert r1.items[1] == ("Photos placed", "2 of 2") and r2.items[1] == ("Photos placed", "2 of 2")
+    sheet = Image.open(tmp_path / "contact sheets" / "contact sheet 01.png").convert("RGB")
+    gx = 6 + 100 + 6 + 50  # second cell's centre: gap 6, cell 100
+    assert 115 <= sheet.getpixel((gx, 56))[0] <= 117  # grey, not white
+    assert core.is_own_output(Path("contact sheet 12 (2).jpg")) and not core.is_own_output(Path("contact.jpg"))

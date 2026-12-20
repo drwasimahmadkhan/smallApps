@@ -29,10 +29,18 @@ test('compute shows value, invested and gains for the defaults', () => {
   assert.equal(r.items[2].value, '1,123,390.76');
   assert.equal(r.table.rows.length, 10);
 });
+test('a negative return loses money: 1,000/month at −12% for a year = 1,000 × (1 − 0.99^12) / 0.01 × 0.99 = 11,247.90', () => {
+  near(app.project(1000, -12, 1, 0)[0].balance, 11247.90);
+  const r = app.spec.compute({ monthly: '1,000', rate: '-12', years: '1', step: '0' });
+  assert.equal(r.items[2].value, '-752.10');
+  assert.match(r.note, /-12% a year is taken as -1% a month/);
+});
 test('rejects bad input with a friendly message', () => {
   const ok = { monthly: '1000', rate: '12', years: '5', step: '0' };
   assert.throws(() => app.spec.compute({ ...ok, years: '0' }), /Years/);
   assert.throws(() => app.spec.compute({ ...ok, years: '2.5' }), /whole number/);
   assert.throws(() => app.spec.compute({ ...ok, monthly: '-5' }), /greater than 0/);
   assert.throws(() => app.spec.compute({ ...ok, rate: 'x' }), /valid number/);
+  assert.throws(() => app.spec.compute({ ...ok, monthly: '1e300' }), /at most 10000000000/); // would overflow to Infinity
+  assert.throws(() => app.spec.compute({ ...ok, step: '-10' }), /at least 0/);
 });

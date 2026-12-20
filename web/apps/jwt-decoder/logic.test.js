@@ -38,3 +38,11 @@ test('rejects non-JWTs, bad JSON and bad check times', () => {
   assert.throws(() => app.spec.compute({ token: tok, at: 'tomorrow', leeway: '0' }), /YYYY-MM-DD/);
   assert.throws(() => app.spec.compute({ token: '', at: '', leeway: '0' }), /Paste a JWT/);
 });
+test('re-audit: "Bearer " prefix and line breaks are ignored; JWE, non-object headers and unreal check dates are refused', () => {
+  assert.equal(app.decode('Bearer ' + tok.slice(0, 40) + '\n' + tok.slice(40)).payload.sub, '1234567890');
+  assert.throws(() => app.decode('a.b.c.d.e'), /encrypted token \(JWE/);
+  assert.throws(() => app.decode(b64(null) + '.' + b64({ sub: 'a' }) + '.'), /header is not a JSON object/);
+  assert.throws(() => app.spec.compute({ token: expTok, at: '2023-02-30T10:00', leeway: '0' }), /not a real calendar date/);
+  assert.throws(() => app.spec.compute({ token: expTok, at: '2023-11-14T24:30', leeway: '0' }), /not a real time of day/);
+  assert.throws(() => app.spec.compute({ token: expTok, at: '', leeway: 'a minute' }), /valid number for Clock skew/);
+});

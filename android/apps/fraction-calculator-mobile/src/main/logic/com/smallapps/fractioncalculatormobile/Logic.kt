@@ -3,7 +3,6 @@ package com.smallapps.fractioncalculatormobile
 import com.smallapps.common.AppSpec
 import com.smallapps.common.Field
 import com.smallapps.common.FieldType
-import com.smallapps.common.Num
 import com.smallapps.common.Output
 import com.smallapps.common.fail
 import java.math.BigInteger
@@ -23,6 +22,25 @@ data class Frac(val n: BigInteger, val d: BigInteger) {
     }
     fun toDouble() = java.math.BigDecimal(n).divide(java.math.BigDecimal(d), java.math.MathContext.DECIMAL64).toDouble()
 
+    /**
+     * The value as a decimal, worked out exactly with BigDecimal (no double rounding): "2.25", or 12 significant
+     * figures with "≈" when it does not end there ("≈ 0.333333333333"). Very large or very small values use
+     * powers of ten ("1 × 10^40"), so a 40-digit result is never shown with made-up digits.
+     */
+    fun decimal(times: Int = 1): String {
+        val num = java.math.BigDecimal(n * BigInteger.valueOf(times.toLong())); val den = java.math.BigDecimal(d)
+        val q = num.divide(den, java.math.MathContext(12, java.math.RoundingMode.HALF_UP))
+        val exact = q.multiply(den).compareTo(num) == 0
+        val s = q.stripTrailingZeros()
+        val a = s.abs()
+        val text = if (s.signum() != 0 && (a >= java.math.BigDecimal("1e15") || a < java.math.BigDecimal("1e-6"))) {
+            val mant = s.unscaledValue().toString().trimStart('-'); val exp = mant.length - 1 - s.scale()
+            val m = (if (s.signum() < 0) "-" else "") + mant.take(1) + (if (mant.length > 1) "." + mant.drop(1) else "")
+            "$m × 10^$exp"
+        } else s.toPlainString()
+        return if (exact) text else "≈ $text"
+    }
+
     companion object {
         fun of(n: BigInteger, d: BigInteger): Frac {
             if (d.signum() == 0) fail("Denominator cannot be zero.")
@@ -36,12 +54,12 @@ data class Frac(val n: BigInteger, val d: BigInteger) {
             val t = text?.trim() ?: ""
             if (t.isEmpty()) fail("Enter $label.")
             if (t.length > 40) fail("Keep $label to 40 characters or fewer.")
-            Regex("""^(-?)(\d+)\s+(\d+)/(\d+)$""").matchEntire(t)?.let { m ->
+            Regex("""^(-?)(\d+)\s+(\d+)\s*/\s*(\d+)$""").matchEntire(t)?.let { m ->
                 val whole = BigInteger(m.groupValues[2]); val nn = BigInteger(m.groupValues[3]); val dd = BigInteger(m.groupValues[4])
                 val f = of(whole * dd + nn, dd)
                 return if (m.groupValues[1] == "-") of(f.n.negate(), f.d) else f
             }
-            Regex("""^(-?\d+)/(-?\d+)$""").matchEntire(t)?.let { return of(BigInteger(it.groupValues[1]), BigInteger(it.groupValues[2])) }
+            Regex("""^(-?\d+)\s*/\s*(-?\d+)$""").matchEntire(t)?.let { return of(BigInteger(it.groupValues[1]), BigInteger(it.groupValues[2])) }
             Regex("""^(-?)(\d+)(?:\.(\d+))?$""").matchEntire(t)?.let { m ->
                 val dec = m.groupValues[3]
                 val f = of(BigInteger(m.groupValues[2] + dec), BigInteger.TEN.pow(dec.length))
@@ -76,7 +94,7 @@ fun buildSpec() = AppSpec(
         else -> "${a} × ${if (b.n.signum() == 0) "?" else Frac.of(b.d, b.n).toString()}"
     }
     Output(items = listOf(
-        "Result" to r.toString(), "Mixed number" to r.mixed(), "Decimal" to Num.fmtSmart(r.toDouble(), 8),
-        "Percent" to Num.fmtSmart(r.toDouble() * 100, 6) + "%", "Working" to working,
+        "Result" to r.toString(), "Mixed number" to r.mixed(), "Decimal" to r.decimal(),
+        "Percent" to r.decimal(100) + "%", "Working" to working,
     ))
 }

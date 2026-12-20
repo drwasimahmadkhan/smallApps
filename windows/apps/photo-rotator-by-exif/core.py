@@ -32,3 +32,11 @@ def fix(path: Path, out_dir: Path, quality: int) -> Path:
     ex = img.getexif()
     ex[0x0112] = 1
     return save_image(img, unique_path(out_dir / path.name), quality, ex.tobytes())
+
+
+def shown_name(path: Path, root: Path) -> str:
+    """The photo's name as shown in the table: with its subfolder when it came from one."""
+    try:
+        return str(path.relative_to(root))
+    except ValueError:
+        return path.name

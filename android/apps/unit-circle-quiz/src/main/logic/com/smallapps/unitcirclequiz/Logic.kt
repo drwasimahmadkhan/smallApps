@@ -53,6 +53,15 @@ fun readAnswer(s: String?): Double? {
     return sign * term(parts[0]) / den
 }
 
+/** Quadrant and reference angle, for a hint that does not give the answer away. */
+fun hint(fn: String, deg: Int): String {
+    if (deg % 90 == 0) return "$deg° lies on an axis, so the point (cos, sin) is one of (1, 0), (0, 1), (−1, 0) or (0, −1)."
+    val q = deg / 90 + 1
+    val ref = listOf(deg, 180 - deg, deg - 180, 360 - deg)[q - 1]
+    val positive = when (q) { 1 -> "all three are"; 2 -> "only sin is"; 3 -> "only tan is"; else -> "only cos is" }
+    return "$deg° is in quadrant $q, where $positive positive. Its reference angle is $ref°, so use $fn $ref° with the right sign."
+}
+
 fun buildSpec() = AppSpec(
     title = "Unit Circle Quiz",
     tagline = "Trig values practice",
@@ -60,18 +69,22 @@ fun buildSpec() = AppSpec(
         Field("fn", "Function", FieldType.SELECT, "sin", listOf("sin", "cos", "tan")),
         Field("deg", "Angle", FieldType.SELECT, "210° (7π/6)", ANGLES.map { "$it° (${RADIANS[it]})" }),
         Field("ans", "Your answer", FieldType.TEXT, "-1/2", help = "Write √ as sqrt if your keyboard has no √. Type undefined where tan has no value."),
+        Field("show", "Show the answer and the full table", FieldType.CHECK, "false"),
     ),
 ) { v ->
-    val fn = v["fn"] ?: "sin"
-    val deg = v["deg"].orEmpty().substringBefore("°").toIntOrNull() ?: fail("Pick an angle.")
+    val fn = v["fn"]?.takeIf { it in setOf("sin", "cos", "tan") } ?: fail("Pick sin, cos or tan.")
+    val deg = v["deg"].orEmpty().substringBefore("°").toIntOrNull()?.takeIf { it in ANGLES } ?: fail("Pick an angle from the list.")
+    val show = v["show"] == "true"
     val truth = value(fn, deg)
     val mine = readAnswer(v["ans"])
     val ok = if (truth == null || mine == null) truth == mine else abs(truth - mine) < 0.005
     Output(
-        items = listOf("Result" to if (ok) "Correct" else "Not quite", "$fn ${deg}°" to exact(truth),
-            "Decimal" to (truth?.let { Num.fmt(it, 4) } ?: "undefined")),
-        columns = listOf("Angle", "sin", "cos", "tan"),
-        rows = ANGLES.map { listOf("$it° (${RADIANS[it]})", exact(value("sin", it)), exact(value("cos", it)), exact(value("tan", it))) },
-        note = "Tip: in quadrant II only sin is positive, in III only tan, in IV only cos.",
+        items = listOf("Result" to if (ok) "Correct" else "Not quite",
+            "$fn ${deg}°" to if (ok || show) exact(truth) else "Hidden: try again, or tick Show the answer",
+            "Decimal" to if (ok || show) (truth?.let { Num.fmt(it, 4) } ?: "undefined") else "Hidden",
+            "Hint" to hint(fn, deg)),
+        columns = if (show) listOf("Angle", "sin", "cos", "tan") else emptyList(),
+        rows = if (show) ANGLES.map { listOf("$it° (${RADIANS[it]})", exact(value("sin", it)), exact(value("cos", it)), exact(value("tan", it))) } else emptyList(),
+        note = "Answers within 0.005 of the exact value count as correct, so 0.866 is accepted for √3/2." + if (show) "" else " Tick the box to see the full unit-circle table.",
     )
 }

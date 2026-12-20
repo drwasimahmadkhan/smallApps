@@ -8,9 +8,11 @@ Sort text lines alphabetically, numerically or by length.
 
 ## Features
 
-- A to Z with natural number order (item2 before item10)
-- Numeric, by length, reverse, shuffle
-- Optional removal of duplicates and blanks
+- A to Z with natural number order (item2 before item10), ignoring case
+- By the number in each line (1,250 and 1,25,000 read as grouped numbers; lines without a number go last)
+- By length, reverse, or a fair random shuffle
+- Descending order keeps equal lines in their original order
+- Optional removal of exact duplicates and blank lines
 
 ## Run
 

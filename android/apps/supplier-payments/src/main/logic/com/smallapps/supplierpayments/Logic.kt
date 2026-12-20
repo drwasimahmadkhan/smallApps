@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -15,7 +16,7 @@ data class Bill(val supplier: String, val amount: Double, val paid: Double, val 
 /** Lines like "Ahmed Traders, 85000, 50000, 2026-12-10" (supplier, bill amount, paid so far, due date). */
 fun parseBills(text: String?): List<Bill> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 4)
         if (p.size != 4 || p[0].isEmpty()) fail("Line ${i + 1}: write supplier, bill, paid, due date, like \"Ahmed Traders, 85000, 50000, 2026-12-10\".")
         val amt = Num.parse(p[1], "Bill on line ${i + 1}", positive = true, max = 1e12)
         val paid = Num.parse(p[2], "Paid on line ${i + 1}", min = 0.0, max = 1e12)
@@ -25,6 +26,8 @@ fun parseBills(text: String?): List<Bill> {
     if (out.isEmpty()) fail("Add at least one bill.")
     return out
 }
+
+fun days(n: Long) = if (n == 1L) "1 day" else "$n days"
 
 fun buildSpec() = AppSpec(
     title = "Supplier Payments",
@@ -51,7 +54,7 @@ fun buildSpec() = AppSpec(
         columns = listOf("Supplier", "Left to pay", "Due", "Status"),
         rows = open.map { b ->
             val d = ChronoUnit.DAYS.between(today, b.due)
-            listOf(b.supplier, Num.fmt(left(b), 0), b.due.toString(), when { d < 0 -> "${-d} days late"; d == 0L -> "Due today"; else -> "In $d days" })
+            listOf(b.supplier, Num.fmt(left(b), 0), b.due.toString(), when { d < 0 -> "${days(-d)} late"; d == 0L -> "Due today"; else -> "In ${days(d)}" })
         },
         note = "Fully paid bills are left out of the list.",
     )

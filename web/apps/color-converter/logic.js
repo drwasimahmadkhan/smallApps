@@ -5,6 +5,8 @@
   'use strict';
   const meta = { slug: 'color-converter', name: 'Color Converter', tagline: 'HEX, RGB and HSL conversion with preview',
     features: ['Accepts #hex, rgb(), hsl() or a colour picker', 'Outputs HEX, RGB, HSL, CMYK and CSS variables', 'Tints and shades table', 'Short hex and alpha supported'] };
+  // A plain decimal such as 50, 12.5 or .5 (never "1.2.3", which would give NaN).
+  const NUM = '(?:\\d+(?:\\.\\d+)?|\\.\\d+)';
   function parse(input) {
     const s = String(input || '').trim().toLowerCase();
     let m;
@@ -12,17 +14,17 @@
       let h = m[1]; if (h.length <= 4) h = h.split('').map(c => c + c).join('');
       return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16), a: h.length === 8 ? parseInt(h.slice(6), 16) / 255 : 1 };
     }
-    if ((m = /^rgba?\(\s*(\d+)\s*[, ]\s*(\d+)\s*[, ]\s*(\d+)\s*(?:[,/]\s*([\d.]+%?))?\s*\)$/.exec(s))) {
+    if ((m = new RegExp(`^rgba?\\(\\s*(\\d+)\\s*[, ]\\s*(\\d+)\\s*[, ]\\s*(\\d+)\\s*(?:[,/]\\s*(${NUM}%?))?\\s*\\)$`).exec(s))) {
       const [r, g, b] = [m[1], m[2], m[3]].map(Number); if ([r, g, b].some(x => x > 255)) L.fail('RGB values must be 0 to 255.');
       return { r, g, b, a: alpha(m[4]) };
     }
-    if ((m = /^hsla?\(\s*([\d.]+)(?:deg)?\s*[, ]\s*([\d.]+)%\s*[, ]\s*([\d.]+)%\s*(?:[,/]\s*([\d.]+%?))?\s*\)$/.exec(s))) {
-      const h = Number(m[1]) % 360, sat = Number(m[2]), l = Number(m[3]); if (sat > 100 || l > 100) L.fail('Saturation and lightness must be 0 to 100%.');
+    if ((m = new RegExp(`^hsla?\\(\\s*(-?${NUM})(?:deg)?\\s*[, ]\\s*(${NUM})%\\s*[, ]\\s*(${NUM})%\\s*(?:[,/]\\s*(${NUM}%?))?\\s*\\)$`).exec(s))) {
+      const h = ((Number(m[1]) % 360) + 360) % 360, sat = Number(m[2]), l = Number(m[3]); if (sat > 100 || l > 100) L.fail('Saturation and lightness must be 0 to 100%.');
       return Object.assign(hslToRgb(h, sat, l), { a: alpha(m[4]) });
     }
     L.fail('Enter a colour like #3554d1, rgb(53, 84, 209) or hsl(228, 62%, 51%).');
   }
-  function alpha(s) { if (s === undefined) return 1; const v = s.endsWith('%') ? parseFloat(s) / 100 : parseFloat(s); if (!(v >= 0 && v <= 1)) L.fail('Alpha must be 0 to 1.'); return v; }
+  function alpha(s) { if (s === undefined) return 1; const v = s.endsWith('%') ? Number(s.slice(0, -1)) / 100 : Number(s); if (!(v >= 0 && v <= 1)) L.fail('Alpha must be 0 to 1.'); return v; }
   function hslToRgb(h, s, l) {
     s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
     const f = n => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1))));

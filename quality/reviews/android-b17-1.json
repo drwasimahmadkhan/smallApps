@@ -1,0 +1,63 @@
+{
+ "android/sound-meter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: a half-scale sine (peak 16384) has RMS 16384/sqrt2 = -9.03 dBFS; Android CDD reference 2,500 RMS = -22.35 dBFS reads 94 dB with the default 116.4 offset. NIOSH log 120 min at 88 dB + 30 min at 94 dB + 300 min at 60 dB = 50% + 50% + 0 = 100%, TWA 85.0, Leq 85.3 dB over 7 h 30 min; OSHA same log 18.95% + 10.88% = 30%, TWA 81.3. Honest limits: phone microphones are not calibrated (the CDD allows several dB either way), readings are unweighted, not dB(A), and the meter only runs while the screen is open.",
+  "fixed": [
+   "exactly 100% dose said 'within the limit'; now 'At the daily limit'",
+   "live session statistics kept in dBFS so a changed calibration offset applies to the whole session",
+   "MicReader uses one stop flag per start so a slow old thread cannot stop a new one"
+  ],
+  "drop": false
+ },
+ "android/guitar-tuner": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: E2 = 440 x 2^(-29/12) = 82.41 Hz, middle C 261.63 Hz, A2 at A4=432 is 108 Hz; 146 Hz vs D3 146.83 Hz = -9.8 cents; capo 2 makes string 6 F#2 92.50 Hz. YIN tested on synthetic sines (110, 329.63, 41.2 Hz) and a low E whose 2nd and 3rd harmonics are louder than the fundamental (reads 82.41, not 164.8); silence, a -56 dBFS tone and Gaussian noise give no pitch. Limits: needs a quiet room and one string at a time; chords are not analysed.",
+  "fixed": [
+   "YIN window shortened by one sample so the parabola never reads past the last computed lag",
+   "advice no longer prints a whole-cent figure that disagreed with the -9.8 cents shown above it"
+  ],
+  "drop": false
+ },
+ "android/speedometer-gps": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 1 degree of great circle = 2 pi x 6,371,008.8 / 360 = 111,195.08 m; ten fixes 5 s apart, 0.001 deg apart on the equator = 22.24 m/s = 80.06 km/h and 1,000.76 m; 375 km in 4:30 = 83.3 km/h (51.8 mph), 3 h 8 min at 120 km/h; speedometer 100 vs GPS 95 = 5.3% high, so an indicated 120 is really 114. Standing-still GPS wander (2 m with 8 m accuracy) adds no distance or moving time, an 11 km jump is skipped, vague (>50 m) or impossible (>360 km/h) fixes are refused. Limits: GPS only while the screen is open (trip pauses when the app is left), first fix can take a minute, nothing is saved as a route or sent.",
+  "fixed": [
+   "fallback speed (when the phone gives no Doppler speed) now comes from steps larger than the accuracy, so GPS jitter no longer shows as walking speed",
+   "'GPS is off' and permission notices are cleared when the user comes back from Settings"
+  ],
+  "drop": false
+ },
+ "android/flashlight-with-sos": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: SOS sent as one ITU distress signal (no letter gaps): 15 units on + 8 gaps + 7-unit pause = 30 units, so a 250 ms unit gives 7.5 s, 80 signals in 10 minutes, light on 50%, 4.8 WPM by PARIS (1200/250); strobe 2 a second at 50% = 250/250 ms, 3 a second rounds to 167/166 ms. Player position at 650 ms of a 100 ms-unit SOS is 50 ms into the first dash. Limits: torch through CameraManager.setTorchMode (Android 6+, no camera permission); phones without a flash get a white full-brightness screen panel instead; very short strobe flashes (10 ms) may not show on every flash; photosensitive-epilepsy warning shown above 3 flashes a second.",
+  "fixed": [
+   "camera service name read by reflection instead of a literal string, which Android lint can reject",
+   "flash failures (camera busy) stop the light and say how to use the screen instead"
+  ],
+  "drop": false
+ },
+ "android/morse-flashlight": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: PARIS plus its word gap = 50 units; 6 WPM = 200 ms a unit; 'Help at camp 3' = HELP 37 + AT 11 + CAMP 43 + 3 13 + 3 word gaps of 7 = 125 units = 25 s, 3 sends with two 7-unit pauses = 77.8 s, light on 61/125 = 49%; '... --- ...' reads back as SOS and takes 27 units (with letter gaps, unlike the SOS prosign). Table from ITU-R M.1677-1 (letters, figures and its punctuation); '!' and other signs without an ITU code are refused with their position. Limits: sending only (no camera decoding of received light); speed capped at 25 WPM because a phone flash cannot switch reliably much faster.",
+  "fixed": [
+   "the status line now updates when the message below changes",
+   "corrected two of my own hand expectations (second dash at 1,200 ms; 27 not 23 units for SOS with letter gaps)"
+  ],
+  "drop": false
+ }
+}

@@ -9,12 +9,17 @@
     let w = word.toLowerCase().replace(/[^a-z]/g, '');
     if (!w) return 0;
     if (w.length <= 3) return 1;
-    w = w.replace(/eau/g, 'o').replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+    // Silent endings: -es after most consonants (makes) but not after s, x, z, c, g, h (boxes, pages);
+    // -ed except after t or d (jumped, but wanted); a final silent e (make, but not table).
+    w = w.replace(/eau/g, 'o').replace(/(?:[^laeiouysxzcgh]es|(?<![td])ed|[^laeiouy]e)$/, '').replace(/^y/, '');
     const m = w.match(/[aeiouy]{1,2}/g);
     return Math.max(1, m ? m.length : 1);
   }
   function sentences(text) {
-    return String(text).replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])|\n/).map(s => s.trim()).filter(s => /[A-Za-z]/.test(s));
+    // Paragraph breaks (blank lines) always end a sentence, so headings and list items
+    // without a full stop are not glued to the next sentence. Single line breaks are
+    // treated as spaces because pasted text is often hard-wrapped.
+    return String(text).split(/\n[ \t]*\n/).flatMap(p => p.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/)).map(s => s.trim()).filter(s => /[A-Za-z]/.test(s));
   }
   function words(text) { return String(text).match(/[A-Za-z]+(?:['’-][A-Za-z]+)*|\d+(?:[.,]\d+)*/g) || []; }
   function analyse(text) {

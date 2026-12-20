@@ -25,7 +25,7 @@ val ELEMENTS = mapOf(
 /** Parses formulas like H2O, Ca(OH)2, CuSO4·5H2O or CuSO4.5H2O into element counts. */
 fun parseFormula(formula: String): Map<String, Int> {
     val total = mutableMapOf<String, Int>()
-    for (part in formula.replace(" ", "").split('·', '.', '*').filter { it.isNotEmpty() }) {
+    for (part in formula.filterNot { it.isWhitespace() }.split('·', '.', '*').filter { it.isNotEmpty() }) {
         val lead = Regex("""^(\d+)""").find(part)
         val mult = lead?.value?.let { it.toIntOrNull()?.takeIf { n -> n in 1..1000 } ?: fail("The number $it in front of \"$part\" must be from 1 to 1,000.") } ?: 1
         val body = part.substring(lead?.value?.length ?: 0)
@@ -77,18 +77,42 @@ private fun parseGroup(s: String): Map<String, Int> {
 
 fun molarMass(counts: Map<String, Int>) = counts.entries.sumOf { ELEMENTS[it.key]!! * it.value }
 
+/** Avogadro constant, exact by the 2019 SI definition. */
+const val AVOGADRO = 6.02214076e23
+
+private val superscript = mapOf('-' to '⁻', '0' to '⁰', '1' to '¹', '2' to '²', '3' to '³', '4' to '⁴', '5' to '⁵', '6' to '⁶', '7' to '⁷', '8' to '⁸', '9' to '⁹')
+
+/** 3.01107e23 -> "3.011 × 10²³" (4 significant figures). */
+fun sci(n: Double): String {
+    val (m, e) = String.format(java.util.Locale.US, "%.3e", n).split('e')
+    return m + " × 10" + e.toInt().toString().map { superscript.getValue(it) }.joinToString("")
+}
+
+/** Phone keyboards often give H₂O or CuSO4•5H2O: subscript digits and other dots are read as plain ones. */
+fun normalise(f: String): String = f.map { c -> if (c in '₀'..'₉') '0' + (c - '₀') else if (c == '•' || c == '∙' || c == '⋅') '·' else c }
+    .joinToString("").filterNot { it.isWhitespace() }
+
 fun buildSpec() = AppSpec(
     title = "Chemistry Molar Mass",
     tagline = "Molar mass from formula",
     fields = listOf(
-        Field("f", "Chemical formula", FieldType.TEXT, "CuSO4·5H2O", help = "Case matters: Co is cobalt, CO is carbon monoxide."),
+        Field("f", "Chemical formula", FieldType.TEXT, "CuSO4·5H2O", help = "Case matters: Co is cobalt, CO is carbon monoxide. Brackets and hydrates (·5H2O or .5H2O) work."),
         Field("g", "Mass you have in grams (optional)", default = ""),
+        Field("mol", "Moles you need (optional)", default = ""),
     ),
 ) { v ->
-    val counts = parseFormula(v["f"].orEmpty())
+    val counts = parseFormula(normalise(v["f"].orEmpty()))
     val m = molarMass(counts)
-    val items = mutableListOf("Molar mass" to "${Num.fmt(m, 3)} g/mol", "Atoms per formula unit" to "${counts.values.sum()}")
-    v["g"]?.takeIf { it.isNotBlank() }?.let { items += "Moles" to Num.fmtSmart(Num.parse(it, "Mass", positive = true, max = 1e9) / m, 6) }
-    Output(items = items, columns = listOf("Element", "Atoms", "Mass %"),
-        rows = counts.entries.sortedBy { it.key }.map { listOf(it.key, "${it.value}", Num.pct(ELEMENTS[it.key]!! * it.value / m * 100, 2)) })
+    val items = mutableListOf("Molar mass" to "${Num.fmt(m, 3)} g/mol", "Atoms per formula unit" to Num.fmtSmart(counts.values.sum().toDouble()))
+    v["g"]?.takeIf { it.isNotBlank() }?.let {
+        val moles = Num.parse(it, "the mass in grams", positive = true, max = 1e9) / m
+        items += "Moles in that mass" to Num.fmtSmart(moles, 6)
+        items += "Formula units (molecules) in that mass" to sci(moles * AVOGADRO)
+    }
+    v["mol"]?.takeIf { it.isNotBlank() }?.let {
+        items += "Grams to weigh for ${it.trim()} mol" to "${Num.fmtSmart(Num.round(Num.parse(it, "the moles you need", positive = true, max = 1e6) * m, 4), 4)} g"
+    }
+    Output(items = items, columns = listOf("Element", "Atoms", "Mass in formula (g/mol)", "Mass %"),
+        rows = counts.entries.sortedBy { it.key }.map { listOf(it.key, "${it.value}", Num.fmt(ELEMENTS[it.key]!! * it.value, 3), Num.pct(ELEMENTS[it.key]!! * it.value / m * 100, 2)) },
+        note = "Atomic weights are IUPAC standard (abridged) values; for elements with no stable isotope (Tc, Pm, Po to Ac, Np, Pu) the mass number of the longest-lived isotope is used.")
 }

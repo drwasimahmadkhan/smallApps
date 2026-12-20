@@ -7,6 +7,19 @@ from smallapps_win.spec import InputError
 
 core = loader.load(Path(__file__).with_name("core.py"))
 app = loader.load(Path(__file__).with_name("app.py"))
+
+
+def link_folder(target, link):
+    """A Windows junction (what the apps must not follow; needs no admin rights) or, elsewhere, a symlink."""
+    import os
+    if os.name == "nt":
+        import _winapi
+        _winapi.CreateJunction(str(target), str(link))
+        return
+    try:
+        os.symlink(target, link, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("this system does not allow folder links")
 import os
 from datetime import datetime
 
@@ -90,3 +103,61 @@ def test_bad_inputs(tmp_path):
     (tmp_path / "file.txt").write_text("x")
     with pytest.raises(InputError, match="is a file"):
         app.compute({**BASE, "folder": str(tmp_path), "dest": str(tmp_path / "file.txt"), "apply": False})
+
+
+def test_links_not_followed_and_copy_rerun_adds_nothing(tmp_path):
+    src = tmp_path / "phone"
+    src.mkdir()
+    elsewhere = tmp_path / "documents"
+    elsewhere.mkdir()
+    touch(elsewhere / "tax.pdf", 2019, 4, 1)
+    link_folder(elsewhere, src / "docs-link")
+    touch(src / "a.jpg", 2023, 8, 14)
+    v = {**BASE, "folder": str(src), "recursive": True, "copy": True, "apply": True}
+    r = app.compute(v)
+    assert r.items[0] == ("Files copied", "1") and "1 link(s) or junction(s) were not followed" in r.note
+    assert (elsewhere / "tax.pdf").exists() and not (src / "2019-04").exists()
+    r = app.compute(v)  # the copy from the first run is recognised: no 'a (2).jpg'
+    assert r.items[0] == ("Files copied", "0")
+    assert sorted(p.name for p in (src / "2023-08").iterdir()) == ["a.jpg"]
+    touch(src / "a.jpg", 2023, 8, 14)
+    (src / "a.jpg").write_text("changed content")
+    os.utime(src / "a.jpg", (datetime(2023, 8, 14, 12).timestamp(),) * 2)
+    app.compute(v)  # a different file with the same name is still kept as a second copy
+    assert sorted(p.name for p in (src / "2023-08").iterdir()) == ["a (2).jpg", "a.jpg"]
+
+
+def test_unknown_layout_refused(tmp_path):
+    touch(tmp_path / "a.txt", 2022, 1, 1)
+    with pytest.raises(InputError, match="Choose a folder layout"):
+        app.compute({**BASE, "folder": str(tmp_path), "layout": "By week", "apply": False})
+    with pytest.raises(InputError, match="Choose a folder layout"):
+        core.folder_for(datetime(2024, 1, 1), "Decade")
+
+
+def test_move_to_another_drive_never_leaves_two_copies(tmp_path, monkeypatch):
+    import errno
+    touch(tmp_path / "a.txt", 2021, 3, 9)
+    touch(tmp_path / "b.txt", 2021, 3, 9)
+    touch(tmp_path / "~$report.docx", 2021, 3, 9)                # Word's lock file: never moved
+    out = tmp_path / "Organized"
+    out.mkdir()
+    touch(out / "old.txt", 2010, 1, 1)                          # destination inside the source: not searched
+    real_unlink = core.os.unlink
+
+    def other_drive(a, b):
+        raise OSError(errno.EXDEV, "Invalid cross-device link")
+
+    def unlink(p):
+        if Path(p).name == "b.txt" and Path(p).parent == tmp_path:
+            raise PermissionError(13, "The process cannot access the file")   # b.txt is open elsewhere
+        real_unlink(p)
+
+    monkeypatch.setattr(core.os, "rename", other_drive)
+    monkeypatch.setattr(core.os, "unlink", unlink)
+    r = app.compute({**BASE, "folder": str(tmp_path), "dest": str(out), "recursive": True, "apply": True})
+    assert r.items[0] == ("Files moved", "1") and "1 file(s) could not be moved: b.txt" in r.note
+    assert [row[0] for row in r.rows] == ["a.txt", "b.txt"]
+    assert sorted(p.name for p in (out / "2021-03").iterdir()) == ["a.txt"]   # no stray copy of b.txt
+    assert (tmp_path / "b.txt").exists() and not (tmp_path / "a.txt").exists()
+    assert (tmp_path / "~$report.docx").exists() and (out / "old.txt").exists()

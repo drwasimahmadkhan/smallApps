@@ -31,7 +31,7 @@
       { id: 'len', label: 'Length', type: 'number', value: '35' },
       { id: 'wid', label: 'Width', type: 'number', value: '70' },
       { id: 'plotUnit', label: 'Plot sides measured in', type: 'select', value: 'ft', options: [{ value: 'ft', label: 'Feet' }, { value: 'yd', label: 'Yards (gaz)' }, { value: 'm', label: 'Metres' }] },
-      { id: 'marla', label: 'Marla size', type: 'select', value: '225', options: [{ value: '225', label: '225 sq ft (standard, most housing schemes)' }, { value: '250', label: '250 sq ft (some schemes, e.g. older DHA)' }, { value: '272.25', label: '272.25 sq ft (revenue record, 30.25 sq yd)' }] }
+      { id: 'marla', label: 'Marla size', type: 'select', value: '225', options: [{ value: '225', label: '225 sq ft (standard, most housing schemes)' }, { value: '250', label: '250 sq ft (used by some schemes)' }, { value: '272.25', label: '272.25 sq ft (revenue record, 30.25 sq yd)' }] }
     ],
     compute(v) {
       const size = v.marla === undefined || v.marla === '' ? '225' : String(v.marla);
@@ -39,9 +39,8 @@
       const m = Number(size), U = units(m);
       let x = 0, from = v.from;
       if (v.mode === 'plot') {
-        const pu = v.plotUnit || 'ft';
-        if (!PLOT_UNITS[pu]) L.fail('Choose feet, yards or metres for the plot sides.');
-        x = L.num(v.len, 'Length', { min: 0.1, max: 1e6 }) * L.num(v.wid, 'Width', { min: 0.1, max: 1e6 }) * PLOT_UNITS[pu]; from = 'sqft';
+        const sq = L.choice(PLOT_UNITS, v.plotUnit || 'ft', 'unit for the plot sides: feet, yards or metres');
+        x = L.num(v.len, 'Length', { min: 0.1, max: 1e6 }) * L.num(v.wid, 'Width', { min: 0.1, max: 1e6 }) * sq; from = 'sqft';
       } else if (v.mode === 'area' || v.mode === undefined) x = L.num(v.value, 'Area', { min: 0, max: 1e12 });
       else L.fail('Choose whether to enter an area or a plot size.');
       const rows = L.convertUnits(U, x, from), get = id => rows.find(r => r.id === id).value;

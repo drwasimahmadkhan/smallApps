@@ -1,0 +1,44 @@
+{
+ "windows/audio-recorder": {
+  "useful": 8, "complete": 7, "correct": 8, "edges": 8,
+  "note": "Checked by hand: 44,100 Hz mono 16-bit gives the MCI line 'bytespersec 88200 alignment 2' (44,100 x 1 x 2) and 48 kHz stereo 192,000 / 4; a 1.5 s 8 kHz mono test WAV reads as 24,000 data bytes and a 16384-amplitude tone as peak 0.5 = -6.02 dBFS. Records with Windows' own MCI (winmm) through ctypes, one command thread; file names never replace (tested with an existing file of the same second); MP3 through the user's FFmpeg, found and checked before recording starts. Honest limits: uses Windows' default recording device (no device picker, no live level meter, no pause); MCI itself could not be run on Linux, so the Windows calls are covered only by the command-string and fake-device tests; MP3 needs FFmpeg.",
+  "fixed": ["Closing the recorder window while recording left the microphone recording invisibly: a watchdog now stops and saves within 3 s when the window stops updating, and the app saves on exit", "MCI calls now all run on one thread, so the time limit, Stop and the watchdog stop the same device", "A device alias left open by a crash would block 'open': it is closed first", "MCI that cannot write in the chosen folder now saves in the temp folder and copies over", "A completely silent recording (microphone blocked in Windows privacy settings) is now reported with where to fix it"],
+  "drop": false
+ },
+ "windows/webcam-snapshot": {
+  "useful": 7, "complete": 7, "correct": 8, "edges": 8,
+  "note": "Checked by hand: countdown 5 s and 3 photos every 10 s from a press at 100 s gives shots at 105, 115 and 125 s; the window shows 5, then 3 (amber) at 102.5 s; files are named 'Class 9 2026-12-18 14-05-05 001.jpg' etc. and are real JPEGs, saved into an Urdu-named folder. The camera turns on only after Start and is released after the last photo, on Stop, on errors and when the window is closed; gaps of 30 s or more turn it off between photos. Honest limits: the framework's live window shows text only, so there is no live preview to frame the shot (Test camera reports size and brightness instead); camera behaviour with real drivers was not run here (fake camera in tests).",
+  "fixed": ["Closing the window during a series left the camera on: a watchdog now stops and releases it", "Photos could come from stale frames queued in the driver: three frames are dropped before each photo", "A PC that slept past several photo times would fire a burst: missed photos are now counted and skipped", "Dark first frames after opening: the camera is warmed up until the picture has light"],
+  "drop": false
+ },
+ "windows/screen-recorder": {
+  "useful": 8, "complete": 7, "correct": 8, "edges": 8,
+  "note": "Checked by hand: 2 s at 4 frames a second = 8 frames written and read back with OpenCV; with a grab costing 0.5 s only 3 grabs fit and 5 repeats keep the video at 8 frames = real time; 2560x1440 capped to 1920 long side = 1920x1080, 1366x768 to 1280 = 1280x718 (719.6 rounded down to even). The always-on-top window shows a red '● REC' line the whole time and the recording stops and is saved if that window is closed. Honest limits: no sound (stated in the app); OpenCV's MP4 writer (MPEG-4 Part 2) makes fairly big files (measured about 21-28 MB a minute for text screens at 10 fps; the app points to Video Compressor); the mouse pointer is drawn as a ring because screen grabs do not include it; not run on a real Windows desktop here.",
+  "fixed": ["The size-per-minute guide was a guess (0.05-0.15 bits per pixel); measured OpenCV's writer and changed it to 0.15-0.35", "A closed window left recording running: the recorder stops and saves when the window stops updating, and on app exit", "OpenCV cannot write non-English paths on Windows: such recordings are written in the temp folder and moved (copied across drives) without replacing", "Screen size and pointer are read per-monitor DPI aware, like the grab, so they match on scaled screens", "A grab that keeps failing (locked PC) no longer spins the CPU"],
+  "drop": false
+ },
+ "windows/audio-converter": {
+  "useful": 9, "complete": 9, "correct": 9, "edges": 8,
+  "note": "Checked by hand: MP3 192 kbps mono 44.1 kHz builds '-map 0:a:0 -vn -sn -dn -map_metadata 0 -ar 44100 -ac 1 -c:a libmp3lame -b:a 192k'; OGG 150 kbps picks Vorbis q5 (nominal 160 kbps per the Xiph/Wikipedia table). With real FFmpeg 6.1 a 1.5 s 22,050 Hz WAV became a 16 kHz FLAC of 1.5 s; a video with an Urdu name became M4A; a broken file failed with 'FFmpeg cannot read this file' while the other converted; an existing output gets '(2)'. Progress window shows percent, speed and time left (120 s file, 30 s done at 2x = 45 s left). Honest limits: only the first sound track is converted; WAV output is 16-bit; needs the user's FFmpeg.",
+  "fixed": ["Vorbis refused many bitrate/sample-rate pairs (8 kHz at 45 kbps failed in real FFmpeg): OGG now uses the nearest Vorbis quality level, which works at every rate", "Opus above 256 kbps fails for mono: capped at 256", "Encoder-open failures were explained as 'FFmpeg too old': now a clear settings message with FFmpeg's own reason", "FFmpeg exits with code 0 when the output exists under -n: that case is now caught", "File names in failure messages were capitalised (bad.mp4 -> Bad.mp4)"],
+  "drop": false
+ },
+ "windows/video-cutter": {
+  "useful": 9, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand: '1:30 - 2:45' = 90 s to 165 s gives '-ss 90.000 -i ... -t 75.000 ... -c copy -avoid_negative_ts make_zero' and the file 'wedding 01m30s-02m45s.mp4'; with real FFmpeg an exact cut 3-5 s of a test video lasts 2.0 s and a fast cut starts at the keyframe at 2 s (about 3 s long), which the app explains. A line ending after the video goes to the end with a note; a start after the end, an end before the start and bad times are refused. Honest limits: fast mode keeps picture and sound tracks only (no subtitles or chapters) and its table shows the requested times, not the keyframe; exact mode always writes H.264 MP4 at CRF 18 (big but clean).",
+  "fixed": ["Checked -t against -to in copy mode with real FFmpeg: both keep the whole requested range", "Ends past the video are taken as 'to the end' with a note instead of an error", "Typed clip names are cleaned of characters and device names Windows refuses (CON, NUL...)", "Odd picture sizes would make libx264 fail in exact mode: sizes are made even"],
+  "drop": false
+ },
+ "windows/video-merger": {
+  "useful": 8, "complete": 8, "correct": 8, "edges": 8,
+  "note": "Checked by hand: two matching 10 s clips join by copying (list file 'file 'C:\\Videos\\Ali'\\''s birthday.mp4'' keeps backslashes and escapes the quote); a 640x360 clip among 1280x720 ones switches Auto to re-encode with the reason shown; 1280x720 at 480p = 853.3 -> 854x480. With real FFmpeg a 2 s 320x240 clip with sound plus a 1.5 s 640x360 clip without sound joined into 3.5 s at 320x240 with sound (silence added). Honest limits: Auto compares codec, size, frame rate (to 0.01), turn and sound format, so phone clips with slightly different average frame rates are re-encoded (slower but safe), and a fast join of clips that match on paper but differ inside can still glitch (the note says to re-encode then); re-encode uses the first clip's frame rate.",
+  "fixed": ["Clips without sound broke the concat filter: they now get matching silence of their own length", "Upright phone videos have a turn flag: the picture size is worked out as shown, not as stored", "A save name with another ending in re-encode mode is refused with a clear message", "Fast-only mode with a chosen picture size is refused instead of silently ignoring the size"],
+  "drop": false
+ },
+ "windows/video-compressor": {
+  "useful": 9, "complete": 9, "correct": 9, "edges": 8,
+  "note": "Checked by hand: 16 MB over 120 s with 128 kbps sound = 16 x 1,048,576 x 8 x 0.98 / 120 - 128,000 = 968,111 bit/s -> 968 kbps; a 10-minute video with 64 kbps sound needs at least (100+64) kbps x 600 / 8 / 0.98 = 11.97 MB -> 12 MB. With real FFmpeg a 67.6 MB test video aimed at 2 MB (2612 kbps by the same formula) came out 1.90 MB, and 720p made an upright 540x960 clip stay 540x960 while 480p made it 480x854. Honest limits: a size target lands a few percent under the target, not exactly on it; H.264 + AAC MP4 only; the original is never changed and a bigger result is reported as BIGGER.",
+  "fixed": ["Max-resolution scaling now limits the shorter side, so upright phone videos are not squashed or enlarged", "Odd source sizes are made even so libx264 does not fail", "A target at or above the current size is refused instead of making the file bigger", "Too-small targets now say the smallest workable size", "Pass logs go to a temporary folder that is removed after the job"],
+  "drop": false
+ }
+}

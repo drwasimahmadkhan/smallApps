@@ -16,11 +16,15 @@ def compute(v: dict) -> Result:
     todo = sum(1 for _, n, _ in moves if n)
     if v["apply"] and todo:
         log = paths[0].parent / f"rename log {dt.datetime.now():%Y-%m-%d %H%M%S}.txt"
-        n, bad = core.apply(moves, log)
+        errors: dict = {}
+        n, bad = core.apply(moves, log, errors)
+        rows = [[str(o.name), (f"NOT RENAMED: {errors[o]}" if o in errors else nn.name) if nn else "(unchanged)", why]
+                for o, nn, why in moves]
         return Result(items=[("Photos renamed", str(n)), ("Could not rename", str(bad)),
                              ("Undo list", str(log) if n else "—")],
                       columns=["Old name", "New name", "Date from"], rows=rows,
-                      note="The undo list holds each old and new full path." if n else "")
+                      note=("The undo list holds each old and new full path. " if n else "")
+                           + ("Photos marked NOT RENAMED were left as they were." if bad else ""))
     no_date = sum(1 for _, _, why in moves if why == "no date taken")
     return Result(items=[("Photos to rename", str(todo)), ("Unchanged", str(len(moves) - todo)),
                          ("Without a date taken", str(no_date))],

@@ -25,4 +25,19 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseRiders("Ali, 100\nSara, -5") }
         val sp = buildSpec(); assertThrows(InputError::class.java) { sp.compute(sp.defaults() + ("avg" to "0")) }
     }
+
+    @Test fun groupedKmAreRead() {
+        val r = parseRiders("Ali, 1,250\nSara, 800")
+        assertEquals(1250.0, r[0].km, 0.0); assertEquals(800.0, r[1].km, 0.0)
+    }
+
+    @Test fun oneGetsOffHalfway() {
+        // 250 a litre at 10 km/l = 25 a km. 0-50 km: 1,250 / 3 = 416.67 each; 50-100 km: 1,250 / 2 = 625 for A and B.
+        // Fixed 300 = 100 each. A 1,141.67, C 516.67; trip total 2,800, equal split 933.
+        val sp = buildSpec()
+        val o = sp.compute(mapOf("riders" to "A, 100\nB, 100\nC, 50", "avg" to "10", "price" to "250", "tolls" to "", "fixed" to "300"))
+        assertEquals("2,800", o.items[0].second); assertEquals("25.00", o.items[1].second); assertEquals("933", o.items[3].second)
+        assertEquals(listOf("A", "100", "1,142"), o.rows[0]); assertEquals(listOf("C", "50", "517"), o.rows[2])
+        assertEquals("Line 3: write name, km ridden, like \"Ali, 380\".", assertThrows(InputError::class.java) { parseRiders("A, 100\n\nB 50") }.message)
+    }
 }

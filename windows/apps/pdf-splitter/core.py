@@ -70,6 +70,10 @@ def split(src: Path, out_dir: Path, groups: list[list[int]], titles: list[str] |
     except OSError as e:
         fail(f"Cannot create the folder {out_dir} ({e.strerror or e}).")
     digits = max(2, len(str(len(groups))))
+    # Keep names short enough for Windows' 260-character path limit: a long file name is cut,
+    # never the page numbers that tell the parts apart.
+    room = max(20, 240 - len(str(out_dir.resolve())) - 40)
+    stem = src.stem if len(src.stem) <= min(80, room) else src.stem[:min(80, room)].rstrip(" .") + "~"
     made = []
     for n, g in enumerate(groups, 1):
         w = PdfWriter()
@@ -78,6 +82,11 @@ def split(src: Path, out_dir: Path, groups: list[list[int]], titles: list[str] |
         first, last = g[0] + 1, g[-1] + 1
         pages = f"(p{first}" + (f"-{last})" if last != first else ")")
         label = f" {safe_name(titles[n - 1])}" if titles else ""
-        name = f"{src.stem} part {n:0{digits}d}{label} {pages}.pdf"
-        made.append(save(w, unique_path(out_dir / name)))  # never overwrite an earlier split
+        name = f"{stem} part {n:0{digits}d}{label} {pages}.pdf"
+        dest = unique_path(out_dir / name)  # never overwrite an earlier split
+        try:
+            made.append(save(w, dest))
+        except OSError as e:
+            dest.with_name(dest.name + ".part").unlink(missing_ok=True)
+            fail(f"Could not save {dest.name} ({e.strerror or e}); {len(made)} file(s) were saved before it.")
     return made

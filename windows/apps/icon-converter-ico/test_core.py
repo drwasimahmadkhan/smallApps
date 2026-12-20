@@ -61,3 +61,43 @@ def test_folder_goes_to_icons_and_bad_files_skipped(tmp_path):
     assert (tmp_path / "icons" / "a.ico").exists()
     with pytest.raises(InputError, match="non-square"):
         app.compute({"files": "", "folder": str(tmp_path), "sizes": "32", "shape": "Stretch", "out": ""})
+
+
+def test_16_bit_grey_picture_keeps_its_tones(tmp_path):
+    """A 16-bit greyscale PNG used to come out white: mid grey 32768 of 65535 must become about 128 of 255."""
+    from PIL import Image
+
+    img = Image.new("I;16", (40, 40), 32768)
+    img.save(tmp_path / "grey16.png")
+    assert Image.open(tmp_path / "grey16.png").mode in core_modes()
+    r = app.compute({"files": str(tmp_path / "grey16.png"), "folder": "", "sizes": "32", "shape": "Pad to square",
+                     "out": ""})
+    assert r.items[0] == ("Icons made", "1 of 1")
+    px = Image.open(tmp_path / "grey16.ico").convert("RGBA").getpixel((16, 16))
+    assert 126 <= px[0] <= 130 and px[0] == px[1] == px[2] and px[3] == 255
+    with pytest.raises(InputError, match="8 to 256"):
+        app.compute({"files": str(tmp_path / "grey16.png"), "folder": "", "sizes": "1024", "shape": "Pad to square",
+                     "out": ""})
+
+
+def core_modes():
+    return ("I;16", "I;16B", "I;16L", "I")
+
+
+def test_folder_scan_does_not_follow_links(tmp_path):
+    """A link (or Windows junction) inside the chosen folder must not be followed out of it."""
+    import os
+
+    pics, outside = tmp_path / "pics", tmp_path / "outside"
+    pics.mkdir()
+    outside.mkdir()
+    make_test_image(pics / "logo.png", (48, 48), mode="RGBA")
+    make_test_image(outside / "secret.png", (48, 48), mode="RGBA")
+    try:
+        os.symlink(outside / "secret.png", pics / "linked.png")
+        os.symlink(outside, pics / "linked folder", target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("this system does not allow symbolic links")
+    r = app.compute({"files": "", "folder": str(pics), "sizes": "16 32", "shape": "Pad to square", "out": ""})
+    assert r.items[0] == ("Icons made", "1 of 1") and [row[0] for row in r.rows] == ["logo.png"]
+    assert not (outside / "icons").exists() and not (pics / "icons" / "linked.ico").exists()

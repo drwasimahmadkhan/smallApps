@@ -12,6 +12,8 @@ Monthly installment, total interest and full amortization schedule.
 - Month-by-month amortization schedule with CSV export
 - Tenure in months or years
 - Handles 0% interest loans
+- Reducing-balance rate (banks) or flat rate (some car and appliance quotes)
+- Schedule rounded to the paisa like a bank statement: the rows add up exactly to the totals
 
 ## Run
 

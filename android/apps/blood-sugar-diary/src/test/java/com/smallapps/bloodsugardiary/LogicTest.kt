@@ -20,9 +20,19 @@ class LogicTest {
         val o = spec.compute(mapOf("unit" to "mmol/L", "log" to "2026-12-01, 3.8, fasting\n2026-12-01, 10.5, after meal\n2026-12-02, 6", "low" to "3.9", "high" to "10"))
         assertEquals("6.8 mmol/L", o.items[0].second); assertEquals("33%", o.items[1].second); assertEquals("1", o.items[2].second); assertEquals("1", o.items[3].second)
     }
+    @Test fun limitsAreInclusiveAndSpan() {
+        // 70 and 180 sit exactly on the limits, so they count as in range; 69 is low. Mean (70+180+69)/3 = 106.3.
+        val o = spec.compute(mapOf("unit" to "mg/dL", "log" to "2026-12-01, 70, fasting\n2026-12-05, 180, after meal\n2026-12-03, 69", "low" to "70", "high" to "180"))
+        assertEquals("106 mg/dL", o.items[0].second); assertEquals("67%", o.items[1].second); assertEquals("1", o.items[2].second); assertEquals("0", o.items[3].second)
+        assertEquals("3 over 5 days (2026-12-01 to 2026-12-05)", o.items[5].second)
+        // Defaults: 10 to 13 Dec is 4 days.
+        assertEquals("6 over 4 days (2026-12-10 to 2026-12-13)", spec.compute(spec.defaults()).items[5].second)
+    }
     @Test fun badInput() {
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("log" to "2026-12-01, 100, lunch")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("low" to "200")) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("log" to "")) }
+        assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("log" to "2026-12-01, 5,5, fasting")) }
+        assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("log" to "2026-12-01, 800, fasting")) }
     }
 }

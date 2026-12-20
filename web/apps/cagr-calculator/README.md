@@ -9,9 +9,9 @@ Compound annual growth rate between two values.
 ## Features
 
 - Growth per year from start and end values
-- Period in years or between two dates
+- Period in years or between two dates (whole years counted exactly)
 - Shows total growth and doubling time
-- Handles losses (negative CAGR)
+- Handles losses (negative CAGR) with the halving time
 
 ## Run
 

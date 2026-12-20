@@ -8,6 +8,8 @@ from smallapps_win.spec import Input, Result, fail, number
 def compute(v: dict) -> Result:
     if v["page"] not in core.PAGES:
         fail("Choose a page size.")
+    if v["orientation"] not in core.ORIENTATIONS:
+        fail("Choose the orientation: Auto, Portrait or Landscape.")
     dpi = core.QUALITY.get(v.get("quality") or next(iter(core.QUALITY)))
     if dpi is None:
         fail("Choose a quality.")
@@ -34,8 +36,9 @@ SPEC = {
         Input("folder", "Or a folder of images", "folder"),
         Input("order", "Page order", "select", value="As listed", options=["As listed", "By file name"],
               help="By file name puts page2 before page10"),
-        Input("page", "Page size", "select", value="A4", options=list(core.PAGES)),
-        Input("orientation", "Orientation", "select", value="Auto", options=["Auto", "Portrait", "Landscape"]),
+        Input("page", "Page size", "select", value="A4", options=list(core.PAGES),
+              help="Same as each image: a scan keeps its own size (its saved dpi); otherwise the Quality dpi"),
+        Input("orientation", "Orientation", "select", value="Auto", options=core.ORIENTATIONS),
         Input("margin", "Margin (mm)", value="10"),
         Input("quality", "Quality", "select", value=next(iter(core.QUALITY)), options=list(core.QUALITY)),
         Input("out", "Save as (empty = next to the first image)", "savefile", filetypes=[("PDF files", "*.pdf")]),

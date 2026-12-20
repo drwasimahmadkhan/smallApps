@@ -1,0 +1,160 @@
+{
+ "android/doctor-visit-notes": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked defaults on 16 Dec 2026 by hand: fees 1,500 + 3,000 + 3,000 + 3,500 + 1,500 = Rs 12,500; Dr. Sana's 5 Nov follow-up counts as kept (seen again 8 Nov), Dr. Ayesha's 20 Dec is in 4 days, Dr. Bilal's 14 Dec was missed 2 days ago; Augmentin 10 Dec for 7 days ends 16 Dec (last day, 2 doses), on 12 Dec it has 5 days / 10 doses; Panadol 10-12 Dec and hydrocortisone (to 3 Nov) are finished. Limits: a follow-up counts as kept by any later visit to the same doctor name (spelling must match, case ignored); doses left assume today's doses are not yet taken; a booked future visit is written as 'next' on the last visit, not as its own line. A notebook, not medical advice.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/stock-portfolio-notes": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: OGDC 100 @ 120 + Rs 50 fee and 200 @ 150 + 100 = 300 shares costing 42,150 (avg 140.50); selling 100 @ 200 less 80 gives 19,920 - 14,050 = +5,870 realised, 200 left at 140.50 = 28,100, worth 43,060 at 215.30 (+14,960, 53.2%). HBL 500 @ 100 plus 50 bonus = 550 at 90.91, worth 60,500 (+10,500). LUCK 10 @ 800 sold @ 750 = -500. Totals: invested 78,100, value 103,560, unrealised +25,460 (32.60%), realised +5,370, dividends 2,000, total +32,830. Limits: average-cost method (as most brokers show); capital gains tax and withholding on dividends are not worked out; prices are typed by the user, nothing is fetched live; no stock splits (a bonus line covers bonus issues).",
+  "fixed": [
+   "A dividend or bonus dated before any shares were held made an empty 'sold out' row; it is now refused with the line and date (tests added)",
+   "Market value repeated 'no price for ...' after 'Add prices to see it' when no price was typed (caught by a test, fixed)"
+  ],
+  "drop": false
+ },
+ "android/notes": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked: 'oil' matches Shopping (cooking oil) and Car (Oil changed) whatever the case; 'oil -#car' leaves only Shopping; the phrase \"family dinner\" matches but \"dinner family\" does not; '#BILLS 22nd' finds Bills to pay; #bills written twice in one note counts once; the Car snippet is the first 60 characters with an ellipsis; words are counted title plus body ('Milk / buy 2 litres' = 4). Limits: notes are plain text separated by blank lines and kept in the app's storage (no sync, no dates per note); 200,000 characters at most.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/simple-calendar-notes": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked the December 2026 grid by hand: 1 Jan 2026 is a Thursday, 334 days later 1 Dec is a Tuesday, so 16 Dec is a Wednesday; 7 notes on 6 days (16 Dec has 2), next 7 days only Fri 18 Dec; March 2027 starts on a Monday; the yearly 03-14 birthday's next date is Sun 14 Mar 2027; a yearly 02-29 note shows on 28 Feb 2027. Limits: no reminders or alarms (the framework has none); a note is one line; the grid shows only whether a day has notes.",
+  "fixed": [
+   "'12-25-2026: Christmas' (day-first style) was read as a yearly 25 Dec note with text '-2026: ...'; a space or colon after the date is now required, so it is refused (test added)",
+   "'1 note on 1 days' wording fixed"
+  ],
+  "drop": false
+ },
+ "android/password-free-bookmarks": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked defaults: tags government 3 (FBR, NADRA, IRIS), news/shopping/tax 2 each; https://www.dawn.com and https://dawn.com/ are found as the same page (lines 1 and 8); www.daraz.pk gets https:// added; 'tax' matches FBR and IRIS. Refused on purpose: links with user:password@, or with password=, pin=, otp=, token=, access_token (also after #), so the list stays password-free. Limits: only http and https links; links are not opened or checked online; long-press in the result to copy a link (there is no tap-to-open in this framework).",
+  "fixed": [
+   "The same-page check ignored a query with no slash (dawn.com?x=1 matched dawn.com) and dropped the port; it now compares the full path and query and keeps the port (test added)",
+   "Ports above 65535 and IP addresses with a part above 255 were accepted; now refused (tests added)"
+  ],
+  "drop": false
+ },
+ "android/parking-spot-saver": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: parked 14:20, now 16:25 = 2 h 05 min, 3 started hours at Rs 50 + 2 x 30 = Rs 110; a 3-hour ticket runs to 17:20 (55 min left). 23:30 to 00:45 = 1 h 15 min (Rs 80) with a 1-hour ticket out at 00:30. Walk back from 31.4720, 74.2700 to 31.4697, 74.2728: 0.0023 deg = 255.8 m south, 0.0028 deg x cos 31.47 = 265.6 m east, about 368.7 m (shown 370 m) south-east, 5 min at 5 km/h; one degree of latitude = 111.2 km due north. Limits: no GPS, camera or alarm in this framework, so the user pastes coordinates from a maps app and sets their own alarm; stays over 24 hours are not handled; fee model is first hour + each started hour with an optional daily cap.",
+  "fixed": [
+   "Hours paid typed as 1,5 was read as 15 hours by the shared parser (comma stripped) and accepted; comma decimals are now refused while 1,000 still works (test added)"
+  ],
+  "drop": false
+ },
+ "android/periodic-table-mobile": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked against standard tables: Fe 55.845, period 4 group 8, [Ar] 3d6 4s2, shells 2, 8, 14, 2; Cl 1s2 2s2 2p6 3s2 3p5, 7 valence electrons, halogen, gas; exceptions Cr [Ar] 3d5 4s1, Cu [Ar] 3d10 4s1, Pd [Kr] 4d10, Gd [Xe] 4f7 5d1 6s2, Au [Xe] 4f14 5d10 6s1, U [Rn] 5f3 6d1 7s2, Lr [Rn] 5f14 7s2 7p1; Og shells 2, 8, 18, 32, 32, 18, 8; period sizes 2, 8, 8, 18, 18, 32, 32; groups 1 and 18 have 7 elements, group 2 has 6; Hg and Br liquid. All 118 symbols unique and electron totals equal Z (test). Limits: masses are abridged IUPAC values; for 104-118 the bracketed mass numbers and configurations are predictions and marked so; lanthanides/actinides get no group number (tables disagree on La/Lu); category borders (Po, At) follow one common convention.",
+  "fixed": [
+   "A unique short start of a name (like 'Io' for iodine) was refused by a 3-letter minimum; any unique start now works after exact symbol and name matches"
+  ],
+  "drop": false
+ },
+ "android/travel-documents-vault": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked defaults on 16 Dec 2026, trip 10-24 Jan 2027: return + 6 months = 24 Jul 2027, so Ali's passport (10 May 2027) must be renewed; Sana's visa ends 20 Jan, before the return; the trip is 15 days and starts in 25 days; the return flight is in 39 days. Masking checked by hand: AB1234567 -> •••••4567, 35202-1234567-1 -> •••••-••••567-1, PNR X7K2LM -> ••••LM, flight 'PK-757 LHE-JED' left readable. Without a trip, a passport is checked against today + 6 months and other papers warn within 90 days. Limits (honest): the framework cannot encrypt, so this is plain text on the phone and the note says so; the 6-month rule and visa rules differ by country, so the months are an input and the note says to check with the embassy; the tagline's 'vault' is a document list with hidden numbers, not a secure store.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/offline-notes-for-trips": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked Hunza defaults: 7 notes, costs 12,000 + 1,000 + 2,500 + 3,000 = Rs 18,500 of which 2,500 is done (boat ride), one sight left (Baltit Fort); the trip sheet lists Stay, Transport, See, Food, Contact, Tip in that order. Overview: Hunza 18,500, Skardu 25,000, Lahore 0 = 43,500; 3 open sights. 'sk' picks Skardu; 'H' with Hunza and Hyderabad asks which. Limits: plain-text notes; 'still to do' counts only See, Do and Buy notes; costs are planned rupees, not a full trip budget.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/family-calendar": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked the two weeks from Wed 16 Dec 2026 by hand: football 16 and 23 Dec (weekly), PTM and dentist on Fri 18 Dec (Ammi clashes 09:30 < 10:00), mehndi Sun 20, Quran Mon 21 and 28, Quaid-e-Azam Day Fri 25, dinner Sat 26 = 9 events on 8 days; Ahmed busiest with 5 (two family-wide days count for everyone). Monthly from 31 Jan falls on 28 Feb and 31 Mar; yearly 29 Feb shows on 28 Feb 2027; back-to-back 9-10 and 10-11 is not a clash. Limits (honest): 'shared' means Copy result to paste the plan into a family chat; there is no online sync or notification; no 'every 2 weeks' or end date for repeats; a time with no end counts as one hour for clashes.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/screen-time-notes": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: this week 190 + 170 + 255 + 210 + 165 + 160 + 150 = 1,300 min / 7 = 3:06 a day, goal 3:00 met on 4 days; the week before 1,740 / 7 = 248.6, so 1:03 less a day (25% down); YouTube 505 min = 8:25 (1:12 a day), over its 1:00 limit on 4 days; 185.7 min x 365 = 1,130 hours, 47 days a year; streak 3 (14-16 Dec). With today not yet logged, the week is 6 days at 3:05 and the streak still counts to yesterday. Limits (honest): the app cannot read phone usage (no such permission in this framework); times are typed from Digital Wellbeing. Averages use logged days only.",
+  "fixed": [],
+  "drop": false
+ },
+ "android/hiit-interval-timer": {
+  "useful": 6,
+  "complete": 7,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 3:00 warm-up + 2 sets x 8 x (40 + 20 s) + 1:00 between sets + 2:00 cool-down = 22:00; work 16 x 40 = 10:40 (48%); set 2 round 1 starts at 12:00, cool-down at 20:00. Tabata 8 x (20 + 10) = 4:00, work 2:40 (67%), 2 : 1. Limits (honest, the tagline promises beeps): this framework has no live timer, sound or notifications, so the app builds the full interval plan with start times to follow on the phone's stopwatch or to type into the phone's own timer; the note says it cannot beep. Every round is work then rest (Tabata-style), with an optional extra rest between sets.",
+  "fixed": [
+   "Settings within each field's limits (20 sets x 50 rounds x 5 min) made a 89-hour, 2,000-row plan; sessions over 4 hours are now refused with the length shown (test added)"
+  ],
+  "drop": false
+ },
+ "android/tasbeeh-counter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 45 counted in Tasbeeh-e-Fatimah = 33 SubhanAllah done + 12 of 33 Alhamdulillah (21 to go), 45% of 100; 45 on a 33-bead tasbih = 1 round + 12 beads, 100 = 3 rounds + 1; today Istighfar 100 (done, 3 days in a row), Durood 33 of 100 (67 left), all-targets streak 2 days; last 7 days 300 + 300 + 133 = 733. 107 counted shows complete (+7 extra). Limits: the screen cannot count taps, so the user types the count from beads or a hand counter (stated in the note).",
+  "fixed": [
+   "Daily and weekly totals were summed as Int: a big log (e.g. 3,000 lines of 1,000,000, allowed by the limits) wrapped to a negative number and showed the target as not met; sums are now Long (test added)"
+  ],
+  "drop": false
+ },
+ "android/flashcards-mobile": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand with waits 1, 2, 4, 8, 16 on 16 Dec 2026: #1 box 3 from 12 Dec + 4 = 16 Dec (due), #2 box 1 from 15 Dec (due), #4 box 2 from 14 Dec (due), #6 new (due), #3 box 5 from 5 Dec + 16 = 21 Dec, #5 18 Dec, #7 17 Dec. Marking 1, 2, 6 right and 4 wrong: 3 of 4 (75%), #1 -> box 4 next 24 Dec, #4 -> box 1 next 17 Dec. New check: #3 studied ahead and right stays in box 5 with next 16 + 16 = 1 Jan 2027. No bug found. Limits: the deck is updated by copying the result back into the deck box (the framework keeps form text only).",
+  "fixed": [
+   "No bug found; added a test for studying a card ahead in the top box and for a deck whose boxes no longer fit fewer intervals (clear message for card 3)"
+  ],
+  "drop": false
+ },
+ "android/math-quiz": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: hand-checked 7 + 8 = 15, 10 - 7 = 3, 7 x 8 = 56, 63 / 7 = 9; 1:15 = 75 s; every quiz question for every operation and level is re-solved from its printed text in the test (divisions exact, no negative answers); 8 of 9 right = 89%, 90 s / 9 = 10 s, 4 s over a 6 s target; one answer in 7 s = 0:07 for 1 answer. Quizzes are seeded by the quiz number, so they do not change on every keystroke. Limits: no live timer (time is typed from the stopwatch); answers like 1,250 must be typed without the comma (help says so).",
+  "fixed": [
+   "The clock part of the time used the phone's default locale ('%02d'.format), which can print non-Latin digits on some phones; now Locale.US (as the house rule says)",
+   "Typing a time before any answer said 'Add your time to see your speed'; it now says to type the answers (test added)",
+   "'for 1 answers' wording fixed"
+  ],
+  "drop": false
+ }
+}

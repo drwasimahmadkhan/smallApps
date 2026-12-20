@@ -23,3 +23,16 @@ test('rejects negative, text, overflow and unknown units', () => {
   assert.throws(() => run('1e306', 'mw', 'btuh'), /too large/);
   assert.throws(() => run('1', 'kw', 'gw'), /convert to/);
 });
+test('re-audit by hand: 1 AC ton = 12,000 BTU/h exactly = 3.5168528 kW (IT BTU = 1055.05585262 J)', () => {
+  const r = run('1', 'ton', 'btuh');
+  assert.equal(r.items[0].value, '12,000');
+  assert.equal(r.table.rows.find(x => x[0] === 'Kilowatts')[1], '3.5168528');
+  assert.match(r.note, /AC ton is cooling output/);
+  assert.equal(run('1', 'kw', 'w').note, '');
+});
+test('re-audit: a 1 HP pump motor plate (746 W) is 0.746 kW; 1 kW = 860.42 kcal/h', () => {
+  assert.equal(run('1', 'ehp', 'kw').items[0].value, '0.746');
+  assert.equal(run('1', 'kw', 'kcalh').items[0].value, '860.42065');
+  assert.throws(() => run('1', 'toString', 'kw'), /Choose a valid unit to convert from/);
+  assert.throws(() => run('', 'kw', 'w'), /valid number/);
+});

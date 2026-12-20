@@ -8,9 +8,10 @@ Monthly amount needed to reach a goal by a target date.
 
 ## Features
 
-- Counts what you already saved
-- Optional profit/return on savings
-- Month-by-month plan
+- Counts what you already saved, and the profit it earns until the target date
+- Optional yearly return on savings (for example a savings account or fund), compounded monthly
+- Deposits at the end of each whole month before the target date, so the goal is reached on time
+- Month-by-month plan with the balance after each deposit
 
 ## Run
 

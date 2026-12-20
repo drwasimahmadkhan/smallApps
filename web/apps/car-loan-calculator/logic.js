@@ -25,10 +25,10 @@
     compute(v) {
       const opt = (x, label) => (x === undefined || x === null || String(x).trim() === '') ? 0 : L.num(x, label, { min: 0, max: 1e13 });
       const price = L.num(v.price, 'Car price', { positive: true, max: 1e13 });
-      const dIn = L.num(v.down, 'Down payment', { min: 0 });
-      const down = v.downType === 'pct' ? (dIn > 100 ? L.fail('Down payment percent must be 100 or less.') : price * dIn / 100) : dIn;
-      const years = Number(v.years);
-      if (!Number.isInteger(years) || years < 1 || years > 7) L.fail('Choose a loan length of 1 to 7 years.');
+      const downType = L.choice({ pct: 'pct', amt: 'amt' }, v.downType, 'way to give the down payment (percent or amount)');
+      const dIn = L.num(v.down, 'Down payment', { min: 0, max: 1e13 });
+      const down = downType === 'pct' ? (dIn > 100 ? L.fail('Down payment percent must be 100 or less.') : price * dIn / 100) : dIn;
+      const years = L.choice({ 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7 }, String(v.years), 'loan length of 1 to 7 years');
       const months = years * 12;
       const r = loan(price, down, opt(v.trade, 'Trade-in value'), L.num(v.rate, 'Interest rate', { min: 0, max: 60 }), months);
       const ins = opt(v.yearly, 'Insurance per year'), fee = opt(v.fee, 'Processing fee');

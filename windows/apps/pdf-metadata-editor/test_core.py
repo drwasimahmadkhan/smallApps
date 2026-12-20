@@ -89,3 +89,18 @@ def test_bad_inputs(tmp_path):
         app.compute(base(src, title="x" * 2001))
     with pytest.raises(InputError, match="what to do"):
         app.compute(base(src, mode="Delete"))
+
+
+def test_restricted_pdf_is_reported(tmp_path):
+    from pypdf import PdfWriter
+
+    src = make_pdf(tmp_path / "a.pdf", ["x"])
+    w = PdfWriter(clone_from=str(src))
+    w.encrypt(user_password="", owner_password="owner-secret", permissions_flag=0)  # opens freely, no printing
+    with open(tmp_path / "locked.pdf", "wb") as f:
+        w.write(f)
+    r = app.compute(base(tmp_path / "locked.pdf", title="Exam paper"))
+    assert dict(r.items)["Restrictions"] == "removed in the copy" and "restrictions" in r.note
+    assert core.read_meta(Path(r.items[0][1]))["title"] == "Exam paper"
+    plain = app.compute(base(src, title="T"))
+    assert dict(plain.items)["Restrictions"] == "none"

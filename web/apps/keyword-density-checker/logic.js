@@ -6,7 +6,8 @@
   const meta = { slug: 'keyword-density-checker', name: 'Keyword Density Checker', tagline: 'Most used words and phrases in an article',
     features: ['Top words, 2-word and 3-word phrases', 'Skips common filler words (English)', 'Checks a target keyword', 'Works with Urdu and other scripts'] };
   const STOP = new Set('a an the and or but if of to in on at by for with from as is are was were be been being it its this that these those i you he she we they them his her our your their my me us not no so than then there here what which who whom when where why how all any both each few more most other some such only own same too very can will just do does did has have had into over under about after before up down out off again further once also may might must shall should would could'.split(' '));
-  function tokens(text) { return (String(text).toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu) || []); }
+  // \p{M} keeps vowel signs and diacritics inside words (Hindi, Urdu with aerab, accents typed as combining marks).
+  function tokens(text) { return (String(text).toLowerCase().match(/[\p{L}\p{N}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu) || []); }
   function ngrams(tok, n, skipStop) {
     const counts = new Map();
     for (let i = 0; i + n <= tok.length; i++) {

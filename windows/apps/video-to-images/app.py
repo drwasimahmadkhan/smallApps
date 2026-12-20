@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 
 import core
+from smallapps_win.files import write_error_message
 from smallapps_win.spec import Input, Result, fail, number
 
 MODES = ["Distinct pictures (slides)", "One image every N seconds"]
@@ -54,19 +55,21 @@ def compute(v: dict) -> Result:
             r = core.extract_images(str(video), str(out), settings)
     except core.Cancelled:
         fail("Cancelled.")
+    except core.WriteError as e:
+        fail(write_error_message(Path(e.path), e.error))
     except (OSError, RuntimeError, ValueError, cv2_error()) as e:
         fail(f"Could not read the video: {e}")
     rows = []
     for p in r.saved_files:
         n = int(Path(p).name.split("_")[1])          # image_<n>_at_...
         c = r.candidates[n - 1]
-        rows.append([n, f"{int(c.start_s // 60):02d}:{c.start_s % 60:05.2f}",
+        rows.append([n, core.clock(c.start_s),
                      f"{c.duration:.1f}s" if mode == MODES[0] else "—", Path(p).name])
     dropped = ", ".join(f"{k}: {n}" for k, n in r.dropped.items() if n) or "none"
     hint = ("Try a higher sensitivity or a shorter minimum time." if mode == MODES[0]
             else "The video may be empty or unreadable.")
     return Result(
-        items=[("Images saved", str(len(r.saved_files))), ("Folder", str(out)),
+        items=[("Images saved", str(len(r.saved_files))), ("Folder", str(out) if r.saved_files else "— (nothing saved)"),
                ("Video length", f"{int(r.video_seconds // 60)}m {int(r.video_seconds % 60)}s"),
                ("Skipped", dropped)],
         columns=["#", "Appears at", "On screen", "File"], rows=rows,

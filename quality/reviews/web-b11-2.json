@@ -1,0 +1,223 @@
+{
+ "web/income-tax-estimator-pakistan": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked Rs 150,000 a month = 1.8m a year: 6,000 + 11% of 600,000 = 72,000 a year, 6,000 a month, 4.00% effective; the fixed amounts 6,000 / 116,000 / 346,000 / 616,000 at 1.2m / 2.2m / 3.2m / 4.1m match the Finance Act 2025 salaried table; 12m a year = 616,000 + 35% of 7.9m = 3,381,000 plus 9% surcharge 304,290. Honest limits: slabs and surcharge are editable labelled examples for tax year 2026, not a promise of current law; tax credits and non-salaried rules are not covered.",
+  "fixed": [
+   "Re-checked every slab boundary against the Finance Act table and the surcharge threshold; no change needed"
+  ],
+  "drop": false
+ },
+ "web/pricing-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked cost 800 + 200 extra at a 25% margin: 1,000 / 0.75 = 1,333.33, +18% GST = 1,573.33, rounded up to 1,580; 1,580 / 1.18 = 1,338.98 before tax, profit 338.98 = 25.32% kept. 10% fee: 1,000 / (1 - 0.25 - 0.10) = 1,538.46. 25% markup = 1,250. Limits: one item at a time; GST rate is an editable example.",
+  "fixed": [
+   "Re-checked that rounding is always up and that the kept margin is recomputed after rounding; no change needed"
+  ],
+  "drop": false
+ },
+ "web/payroll-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked Ali: 50,000 + 20,000 = 70,000 gross, 10% PF 5,000 + EOBI 370 + tax 1,000 = 6,370 off, net 63,630, employer cost 70,000 + 5,000 + 1,850 = 76,850; Sara with 10 h overtime at 600 = 116,000 gross, net 99,130; team net 162,760. Limits: income tax per person is typed in (not worked out here); EOBI amounts are labelled examples to check against the current minimum wage.",
+  "fixed": [
+   "Re-checked totals row and that deductions above gross pay are refused; no change needed"
+  ],
+  "drop": false
+ },
+ "web/sales-commission-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 8,
+  "note": "Checked marginal tiers 0-500k 2%, 500k-1m 4%, 1m+ 6%: 1.2m = 10,000 + 20,000 + 12,000 = 42,000 (3.50%); 450,000 = 9,000; team 51,000 on 1,650,000 = 3.09%. Whole-amount method: 1.2m x 6% = 72,000, exactly 500,000 reaches the 4% tier, 499,999 stays at 2%. Tiers not starting at 0 earn nothing below the first tier.",
+  "fixed": [
+   "Re-checked tier edges (exactly on a boundary) for both methods; no change needed"
+  ],
+  "drop": false
+ },
+ "web/startup-cost-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 500,000 + 200,000 one-time + (80,000 + 120,000) x 6 months = 1,900,000, +10% = 2,090,000; with 1,500,000 available the gap is 590,000 and (1,500,000 - 700,000) / 200,000 = 4.0 months covered. Limits: months covered ignore the contingency and any sales coming in (said in the note).",
+  "fixed": [
+   "Re-checked funds below one-time costs and no monthly costs; no change needed"
+  ],
+  "drop": false
+ },
+ "web/customer-lifetime-value": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 2,000 a month x 60% = 1,200 profit, 5% churn = 20 months, CLV 24,000; CAC 6,000 gives 4.00 : 1 and a 5-month payback; first year 0.95^12 = 54.0% still active, 1,200 x (1 - 0.54036) / 0.05 = 11,031.36 earned. Yearly: 50,000 x 40% / 25% = 80,000 over 4 years. Limits: constant churn, no discounting (said in the note).",
+  "fixed": [
+   "Re-checked zero and tiny churn are refused instead of giving Infinity; no change needed"
+  ],
+  "drop": false
+ },
+ "web/churn-rate-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 1,000 start + 150 new - 1,050 end = 100 lost, churn 10%, retention (1,050 - 150) / 1,000 = 90%, yearly 1 - 0.9^12 = 71.76%, lifetime 10 months; quarter with 27% churn = 1 - 0.73^(1/3) = 9.96% a month; projection 1,050 x 0.9 + 150 = 1,095 levelling off at 150 / 0.1 = 1,500.",
+  "fixed": [
+   "When more customers were lost than the period started with, the refusal wrongly said 'the counts do not add up'; it now explains that new customers left too and suggests a shorter period (test updated)"
+  ],
+  "drop": false
+ },
+ "web/conversion-rate-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 250 sales from 10,000 visitors = 2.50%, 40 visitors per sale, AOV 1,000,000 / 250 = 4,000, 100 per visitor; at 3% = 300 sales (50 more), 1,200,000 revenue; funnel cart 12%, checkout 400 / 1,200 = 33.33%, sales 250 / 400 = 62.5%, weakest step visitors to cart. Limit: assumes one order per visitor at most (sales above visitors are refused).",
+  "fixed": [
+   "Re-checked zero sales, blank optional fields and steps out of order; no change needed"
+  ],
+  "drop": false
+ },
+ "web/ad-spend-roi-roas": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked Facebook 200,000 / 50,000 = 4x, CPA 1,250, profit 40% x 200,000 - 50,000 = 30,000, ROI 60%; totals 260,000 / 80,000 = 3.25x, CPA 80,000 / 55 = 1,454.55, profit 24,000; break-even ROAS 100 / 40 = 2.5x so Google at 2x loses 6,000; 30,000 fees give 2.36x and a 6,000 loss.",
+  "fixed": [
+   "Re-checked zero spend and zero margin give dashes, never Infinity; no change needed"
+  ],
+  "drop": false
+ },
+ "web/gross-margin-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked tea 100 x 500 = 50,000 revenue, 30,000 cost, 40%; range revenue 100,000, COGS 73,000, margin 27% (not the 23.3% simple average), tea's share of profit 20,000 / 27,000 = 74.1%; rice sold at 300 with cost 320 = -6.67% and flagged as a loss.",
+  "fixed": [
+   "A product sold at a loss drew a bar as long as a positive margin of the same size; a loss now draws an empty bar and still shows its negative margin (test added)"
+  ],
+  "drop": false
+ },
+ "web/unit-economics-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked price 1,000 with 400 + 50 + 150 + 2% fee = 620 variable, contribution 380 (38%), break-even 190,000 / 380 = 500 units (190,001 needs 501); at 800 units profit 800 x 380 - 190,000 = 114,000, full cost 620 + 237.50 = 857.50; at 300 units a 76,000 loss; price 500 never breaks even.",
+  "fixed": [
+   "Re-checked break-even rounding up and zero units; no change needed"
+  ],
+  "drop": false
+ },
+ "web/working-capital-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 8,
+  "note": "Checked assets 200,000 + 300,000 + 500,000 = 1,000,000 against 500,000 liabilities: working capital 500,000, current 2.00, quick 1.00, cash 0.40; days 300,000 / 3,650,000 x 365 = 30, stock 500,000 / 2,920,000 x 365 = 62.5, payables 50, cash conversion cycle 42.5; payables 1,200,000 give a 300,000 shortfall and a 0.77 ratio.",
+  "fixed": [
+   "Re-checked no liabilities and blank optional fields; no change needed"
+  ],
+  "drop": false
+ },
+ "web/loan-amortization-for-business": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked 1,200,000 at 12% for 12 months: 1% a month, annuity 106,618.55, first row interest 12,000 and principal 94,618.55; quarterly 1,000,000 at 16% over 2 years: 4% a quarter, 148,527.83 with no grace, or 2 interest-only quarters of 40,000 then 190,761.90; dates clamp 31 Jan to 28 Feb. Limits: fixed rate only (KIBOR resets are not modelled, said in the note).",
+  "fixed": [
+   "The schedule did not round to the paisa, so the printed installments did not add up to the total repaid; installments and interest are now rounded to the paisa and the last row clears the leftover (tests check the table adds up and the year split sums to total interest)"
+  ],
+  "drop": false
+ },
+ "web/freelance-project-estimator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked 33 to 47 hours at 3,000: high 141,000 + 15% buffer 21,150 + 5,000 expenses = 167,150, / 0.9 for a 10% platform fee = 185,722.22 (fee 18,572.22, 50% deposit 92,861.11); low 132,055.56; kept rate (167,150 - 5,000) / 47 = 3,450 an hour. Limit: the buffer is applied to labour only, not to expenses (the table shows it as its own line).",
+  "fixed": [
+   "Re-checked high below low and all-zero hours are refused; no change needed"
+  ],
+  "drop": false
+ },
+ "web/cash-flow-forecast": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked opening 100,000 with sales 300,000 a month, rent 50,000, salaries 200,000, advance tax 60,000 every 3 months from month 3 and 150,000 equipment in month 2: Jan closes 150,000, Feb 50,000, Mar 40,000 (the lowest), year end 310,000 on 3,600,000 in and 3,390,000 out; starting with 0 in Nov 2027 runs out in Dec 2027 by 50,000; 10% growth gives 100,000 then 121,000 two months on.",
+  "fixed": [
+   "Re-checked month labels crossing into the next year and quarterly lines; no change needed"
+  ],
+  "drop": false
+ },
+ "web/car-loan-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Checked 6,500,000 with 30% down: loan 4,550,000 at 16% for 60 months, EMI 110,647.16, interest 2,088,829.59 = 60 x 110,647.16 - 4,550,000; with 120,000 a year insurance 120,647.16 a month; 1,500,000 with 20% down at 0% for 1 year = 100,000 a month and no interest.",
+  "fixed": [
+   "An unknown 'down payment is' value was silently treated as an amount; it is now refused with a friendly message",
+   "Loan length is now checked with the shared option check (2.5 years refused) and the down payment amount has a cap",
+   "Added tests for these and for a 0% loan"
+  ],
+  "drop": false
+ },
+ "web/case-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Checked 'the lord of the rings' -> 'The Lord of the Rings', 'THE LORD OF THE RINGS' with keep acronyms on -> 'The Lord of the Rings', 'a NASA and PDF guide' -> 'A NASA and PDF Guide', sentence case \"i think i'm right, i.e., it works\" -> \"I think I'm right, i.e., it works\". Limit: a run of 3 or more capital words is treated as shouting, so three acronyms in a row are lower-cased; 'e.g. word' still starts a new sentence.",
+  "fixed": [
+   "With 'keep acronyms' on (the default) ALL-CAPS text was left unchanged in Title and Sentence case; all-caps text and runs of 3+ capital words are now converted",
+   "Title case slowed to a crawl on long text (200,000 characters took 4.5 s, 5,000,000 would hang) because it rescanned everything before each word; it now checks only the gap since the last word (4.8 million characters in about 1 s)",
+   "Sentence case turned 'i.e.' into 'I.e.'; a lone i becomes I only when it is a word on its own",
+   "Added tests for all three"
+  ],
+  "drop": false
+ },
+ "web/chmod-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit. Checked 755 <-> rwxr-xr-x, 4755 = rwsr-xr-x = u=rwxs,g=rx,o=rx, 1777 = rwxrwxrwt = u=rwx,g=rwx,o=rwxt, 2640 = rw-r-S---, drwxrwsr-x = 2775, -rw-r--r-- = 644; command for 'my file' is chmod 666 'my file'.",
+  "fixed": [
+   "The 'Same, in letters' form dropped setuid, setgid and sticky, so u=rwx,g=rx,o=rx for 4755 would have cleared setuid; it now adds s and t",
+   "A 10-character input dropped any first character; it must now be a real file type (- d l b c p s)",
+   "File names were quoted only for spaces, quotes and $; any shell-special character (; & * etc.) is now quoted, and a name starting with - gets -- so chmod does not read it as an option",
+   "On a world-writable folder with the sticky bit (/tmp) it warned that everyone can delete files; it now explains the sticky bit protects other people's files",
+   "File or folder is checked with the shared option check",
+   "Added tests"
+  ],
+  "drop": false
+ },
+ "web/color-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Checked hsl(120,100%,50%) = #00ff00, hsl(-120,100%,50%) = #0000ff, rgba(0,0,0,.5) = #00000080, CMYK of #3554d1: k = 1 - 209/255 = 18%, c = (1 - 53/255 - .18) / .82 = 75%; 50% tint and shade of red = #ff8080 and #800000.",
+  "fixed": [
+   "Malformed numbers like hsl(1.2.3, 50%, 50%) passed the pattern and produced NaN colours, and an alpha of 0.5.5 was silently read as 0.5; numbers must now be plain decimals and are refused otherwise",
+   "Negative hues (valid CSS) were refused; they now wrap round",
+   "Added tests"
+  ],
+  "drop": false
+ }
+}

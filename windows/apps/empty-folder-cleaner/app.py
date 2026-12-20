@@ -14,7 +14,8 @@ def compute(v: dict) -> Result:
         fail("Choose a folder inside the drive, not the whole drive. Programs keep some empty folders on purpose.")
     found = core.find_empty(root, v["junk"])
     rows = [[str(p.relative_to(root)), _depth(p, root)] for p in found]
-    top = sum(1 for p in found if p.parent == root or p.parent not in found)
+    found_set = set(found)
+    top = sum(1 for p in found if p.parent not in found_set)
     if v["remove"] and found:
         n, bad = core.remove(found)
         note = f"{bad} folder(s) could not be removed (in use, no permission, or no longer empty)." if bad else ""

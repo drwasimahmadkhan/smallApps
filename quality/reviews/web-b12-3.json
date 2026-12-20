@@ -1,0 +1,232 @@
+{
+ "web/ovulation-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: period starting Thu 1 Jan 2026, 28-day cycle, 14-day luteal phase -> next period 29 Jan, ovulation 15 Jan (cycle day 15), fertile window 10-15 Jan, peak 13-15 Jan. 32-day cycle -> ovulation day 19; cycle 2 starts 2 Feb and ovulates 20 Feb. Luteal 12 from 20 Feb -> ovulation 8 Mar. Limits: a calendar estimate only (says so, and not as birth control); cycle 20-45 days, luteal 9-18.",
+  "fixed": [
+   "Luteal phase so long that ovulation would land in the period (e.g. 20-day cycle, 16-day luteal) is refused with a clear message (test added)"
+  ],
+  "drop": false
+ },
+ "web/macro-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: man 30 y, 70 kg, 175 cm: Mifflin-St Jeor 1,648.75 kcal x 1.55 = 2,556 kcal; protein 1.6 g/kg = 112 g (448 kcal), fat 25% = 639 kcal = 71 g, carbs 1,469 kcal = 367 g. Woman 40 y 60 kg 160 cm sedentary minus 500 = 987 kcal, flagged under the 1,200 kcal floor. Own 2,000 kcal target, 2 g/kg, 30% fat -> 140 g / 210 g / 67 g. Limits: formula estimate for healthy adults; goal is a fixed kcal offset.",
+  "fixed": [
+   "Protein plus fat above the calorie target used to give negative carbs; now refused with a message naming both (test added)",
+   "Optional calorie target refuses unreadable text such as '2k' instead of ignoring it (test added)"
+  ],
+  "drop": false
+ },
+ "web/blood-pressure-log": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked against the ACC/AHA 2017 table: 118/76 Normal, 125/78 Elevated, 128/85 Stage 1 (diastolic decides), 150/95 Stage 2, 185/100 crisis; 180/120 exactly is Stage 2 (crisis is above 180 and/or above 120). ESC/ESH 2018: 135/82 high normal, 165/92 grade 2, 150/112 grade 3. Default log average (128+135+122)/3 = 128 over 82 -> Stage 1, pulse 72. Last-7-days counts back from the newest reading. Limits: readings are kept only in this browser's storage; whole numbers only.",
+  "fixed": [
+   "Swapped top and bottom numbers (80/120) are caught with a hint instead of being categorised",
+   "Rows are sorted by date and time before 'last 7 days' is applied (test added)"
+  ],
+  "drop": false
+ },
+ "web/blood-sugar-log": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 110 fasting, 160 and 200 after meals, 65 random -> mean 133.75 mg/dL = 7.4 mmol/L (/18.0182), eA1c (133.75 + 46.7)/28.7 = 6.3%; 2 of 4 in ADA target, 1 low, 1 high. ADAG table points: 154 mg/dL = 7%, 126 = 6%. 7.0 mmol/L fasting = 126 mg/dL: in ADA range, high without diabetes. Limits: estimated A1c is a rough guide (the note says lab HbA1c is the real number); targets are three fixed presets.",
+  "fixed": [
+   "A reading of 6.5 entered in mg/dL mode (likely mmol/L) is refused with a 'change the unit' hint, and the reverse too (tests added)",
+   "Status is judged on the whole mg/dL value shown, so a converted 179.6 is not 'in target' while displaying 180",
+   "Exactly 180 after a meal counts as high (ADA target is below 180) (test added)"
+  ],
+  "drop": false
+ },
+ "web/medicine-schedule-planner": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand for waking 07:00 to bedtime 22:00 (15 h): twice a day 07:00 and 19:00 (12 h apart fits); 3 times a day 07:00, 14:30, 22:00 (8-hourly would need 16 h, so 15 h / 2); 4 times 07:00, 12:00, 17:00, 22:00; every 8 h 07:00, 15:00, 23:00 and every 6 h adds 01:00, both flagged as while asleep. Default 7-day chart: Panadol 3x for 3 days + Amoxicillin every 8 h for 7 days + weekly Vitamin D = 9 + 21 + 1 = 31 ticks; day 4 (Thu 24 Dec) shows only the three Amoxicillin boxes. Limits: up to 12 medicines and 90 days; it arranges times only and says to follow the prescription.",
+  "fixed": [
+   "'Last dose day' for a once-a-week medicine pointed at the end of the chart instead of the last weekly dose (day 8 of 10 now; test added)",
+   "A medicine running longer than the chart is refused with a 'raise Days to chart' hint instead of being cut off silently (test added)"
+  ],
+  "drop": false
+ },
+ "web/baby-feeding-log": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked one day by hand: breastfeed 20 min, bottles 90 + 120 ml, sleep 90 min, wet, dirty, and a wet-and-dirty diaper -> 3 feeds, 210 ml, 20 min nursing, 1 h 30 min sleep, 2 wet, 2 dirty; last feed 12:00 with a 3-hour gap -> next around 15:00. A 23:00 feed with a 2.5 h gap rolls to 01:30 the next day. 3 + 4 + 3 fl oz over two days averages 5.0 fl oz. Limits: sleep is counted on the day it started; the log lives in this browser only.",
+  "fixed": [
+   "Average sleep could read '0 h 60 min' from rounding; minutes are now rounded before splitting into hours",
+   "An amount on a non-bottle row (including solids) was silently ignored; now refused with a hint (test added)"
+  ],
+  "drop": false
+ },
+ "web/ramadan-hydration-planner": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: iftar 18:00, bed 23:00, wake 03:30, sehri ends 04:30, 2.5 L in 250 ml glasses = 10: one at 18:00, seven from 18:30 to 22:30 every 40 min, two at 03:30 and 04:20; fast 04:30 to 18:00 = 13 h 30 min. Iftar 7:10 pm with a 00:30 bedtime and 2 L in 300 ml glasses = 7 (6.67 rounded up): 19:10, then 19:40 to 00:00 every 65 min, 04:00. 3 L / 250 ml is exactly 12 glasses (no extra). Limits: the split (one at iftar, about a quarter at sehri) is a sensible rule of thumb, not a medical prescription; the target is a labelled example.",
+  "fixed": [
+   "Plans that would crowd glasses under 20 minutes apart are refused with advice instead of being printed (test added)",
+   "Times out of order (waking for sehri before bedtime) are caught with a clear message (test added)"
+  ],
+  "drop": false
+ },
+ "web/calorie-counter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 1.5 cups rice (205 each) + 1 cup daal (230) = 537.5 kcal -> 538 eaten, 1,463 left of 2,000 (27%); the day before: paratha 260 + 2 eggs x 78 + karahi 450 + 2 roti x 120 = 1,106; two-day average 822. Built-in values are typical USDA-style portions, labelled approximate, used only when calories are left blank. Limits: about 20 built-in foods; any other food needs its calories typed in (the message lists the built-in names).",
+  "fixed": [
+   "Unknown food with blank calories is refused with the list of built-in foods rather than counted as zero (test added)",
+   "Lookups use own keys only, so a food called 'constructor' does not match a built-in (test added)"
+  ],
+  "drop": false
+ },
+ "web/mood-tracker": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand for 1-7 Dec with moods 2,3,3,4,4,5,4: average 25/7 = 3.6 (Good); last 3 days 4.3 vs 3.3 before (+1.0); least-squares slope 11/28 per day = +2.8 points a week; tags: family 5.0 (+1.4), exercise 4.5 (+0.9), work 2.5 (-1.1). Two entries on one day are averaged; gaps count toward the span (2 of 10 days logged). Limits: tags show association only (the note says so); weekday averages are in the copyable text.",
+  "fixed": [
+   "Tags are matched case-insensitively ('Exercise' and 'exercise' are one tag) (test added)",
+   "A trend from fewer than 3 days now says 'not enough days yet' instead of a misleading slope (test added)"
+  ],
+  "drop": false
+ },
+ "web/period-tracker": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: starts 3 Aug, 31 Aug, 30 Sep, 27 Oct, 25 Nov 2026 -> cycles 28, 30, 27, 29, average 28.5; next period 25 Nov + 29 = Thu 24 Dec, 7 days after 17 Dec (cycle day 23); later periods at 57 and 86 days = 21 Jan and 19 Feb 2027; ovulation 10 Dec, fertile 5-10 Dec. A 92-day gap is left out of the average and listed; cycles of 23 and 39 days are flagged as varying by 16. 'Stored privately' is honest: the log is kept only in this browser's local storage and never uploaded. Limits: averages the last 6 cycles; ovulation assumed 14 days before the period.",
+  "fixed": [
+   "Later predictions used repeated rounded steps (drifting a day every two cycles); they now use whole multiples of the exact average (test added)",
+   "Two starts only a few days apart (likely day 1 and day 3 of one period) are refused with a hint (test added)"
+  ],
+  "drop": false
+ },
+ "web/time-duration-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 09:15 to 17:45 = 8 h 30 min, minus a 30-minute break = 8 h = 8.00 h = 480 min = 28,800 s. 10 pm to 6:30 am = 8 h 30 min overnight (noted). 10:00:15 to 10:45:00 = 44 min 45 s = 0.75 h. 17 Dec 09:00 to 19 Dec 17:30 = 2 days 8 h 30 min = 56.50 h; 28 Feb to 1 Mar 2024 = 2 days (leap year). 12:30 am = 00:30 and 12 pm = noon. Same start and end is 0, not 24 h; 24:00 is accepted as end of day.",
+  "fixed": [
+   "Giving only one of the two dates is refused instead of guessing (test added)",
+   "A break longer than the span is refused rather than giving a negative duration (test added)"
+  ],
+  "drop": false
+ },
+ "web/speed-distance-time": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 120 km in 1:30 = 80 km/h = 22.22 m/s = 49.71 mph (80/1.609344) = 43.2 knots, pace 0:45 per km. 60 km/h for 2:15 = 135 km = 83.885 miles. 100 km at 80 km/h = 1:15:00; a marathon (42.195 km) at 12 km/h = 3:30:58.5 -> 3:30:59, pace 5:00/km. 10 miles in 0.5 h = 20 mph = 32.19 km/h; 1,500 m in 4:00 = 6.25 m/s. Limits: the field being solved for is ignored; '1:30' always means hours:minutes (the help says so).",
+  "fixed": [
+   "Minutes or seconds of 60 or more in a time like 1:75 are refused instead of being added up (test added)",
+   "Absurd results (faster than light) are refused (test added)"
+  ],
+  "drop": false
+ },
+ "web/grade-calculator-weighted": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: quizzes 18/20 x 10% = 9, mid-term 32/40 x 30% = 24, assignments 45/50 x 20% = 18 -> 51 of 60 = 85% so far (A on the HEC-style scale); 80% overall needs (80-51)/40 = 72.5% on the final; best possible 91%. With 30/50 on the final: 75% = B+ (3.3), C on the simple scale. 95% target needs 110% (not reachable). Limits: the HEC-style and A-F scales are labelled examples; universities set their own cut-offs.",
+  "fixed": [
+   "Weights not adding to 100% are refused with the actual total (test added)",
+   "Marks above the total are refused (test added)",
+   "Letter grade uses a tiny tolerance so 84.99999999 from floating point counts as 85 (A), matching the shown 85.0%"
+  ],
+  "drop": false
+ },
+ "web/recipe-scaler": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand, 4 to 6 servings (x1.5): 1 1/2 kg chicken -> 2.25 kg, 250 g yoghurt -> 375 g, 2 cups rice -> 3, ½ tsp salt -> 3/4, 3 eggs -> 4 1/2, 2-3 green chillies -> 3-4 1/2, ⅓ cup oil -> 1/2, 'Salt to taste' unchanged. Halving ⅓ cup gives 1/6, which no kitchen fraction matches within 5%, so it shows 0.17. 1,000 ml x 0.5 = 500 ml. Limits: only the amount at the start of a line is scaled; units are not converted (16 tbsp stays tbsp).",
+  "fixed": [
+   "'2nd layer: cream' was read as an amount of 2; a number followed directly by letters now counts only for known units like 500g (test added)",
+   "Amounts with no close kitchen fraction (1/6 cup) were rounded to 1/8 (25% off); they now show as a decimal (test added)",
+   "A zero denominator such as 1/0 is refused with the line number (test added)"
+  ],
+  "drop": false
+ },
+ "web/date-to-day-finder": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked against known dates: 14 Aug 1947 Thursday (2nd Thursday of August, day 226), 25 Dec 1876 Monday, 1 Jan 2000 Saturday (ISO week 52 of 1999, day 1 of 366), 17 Dec 2026 Thursday (week 51, day 351), 29 Dec 2026 week 53 (2026 starts on a Thursday), 31 Dec 2026 is the 5th and last Thursday. 29 Feb 2024 in 2025 shows 'no 29 February' with 28 Feb a Friday; 2028-02-29 Tuesday. Cross-checked with Python's calendar. Limits: years 1 to 9999 in the Gregorian calendar extended backwards (noted for dates before 1583).",
+  "fixed": [
+   "29 February in non-leap later years now shows that the date does not exist (and the weekday of 28 Feb) instead of rolling into March (test added)"
+  ],
+  "drop": false
+ },
+ "web/jwt-decoder": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Decoded the jwt.io sample (alg HS256, sub 1234567890, name John Doe, iat 1516239022) and a token with exp 1700000000 = 2023-11-14T22:13:20Z: not expired with 2 h left at 20:13, expired a day later; exp equal to now counts as expired and nbf in the future as not yet valid (RFC 7519). Limits: the signature is not verified (said in the note).",
+  "fixed": [
+   "A pasted 'Bearer ' prefix or line breaks inside the token made it fail; they are now stripped (test added)",
+   "A header that decodes to null crashed with a generic error; now refused as not a JSON object (test added)",
+   "An unreal check date like 2023-02-30T10:00 rolled over silently to 2 March; now refused, as is 24:30 (test added)",
+   "Five-part encrypted tokens (JWE) get a clear message instead of 'three parts' (test added)"
+  ],
+  "drop": false
+ },
+ "web/land-area-calculator-marla-kanal": {
+  "useful": 10,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Checked by hand: 1 kanal at 225 sq ft marla = 4,500 sq ft = 500 gaz = 418.06 m²; at 272.25 = 5,445 sq ft = 605 gaz; 8 revenue kanal = 1 acre = 43,560 sq ft; 30 x 75 ft = 10 marla; 35 x 70 ft = 10 marla 8 sarsai; 20 x 20 m = 4,305.56 sq ft = 19.1358 marla. Limits: three marla sizes offered; the user must check which one their papers use (the note says so).",
+  "fixed": [
+   "Plot unit 'constructor' (an inherited object key) passed the unit check and gave NaN; the unit is now read with L.choice (test added)",
+   "Removed an unverified claim that 'older DHA' uses a 250 sq ft marla from the option label"
+  ],
+  "drop": false
+ },
+ "web/lcm-and-hcf-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit. Checked by hand: 12, 18, 30 -> HCF 6 = 2 x 3, LCM 180 = 2^2 x 3^2 x 5; 252 and 105 by Euclid: 252 = 2 x 105 + 42, 105 = 2 x 42 + 21, 42 = 2 x 21 + 0 -> HCF 21, LCM 1,260; 123456789012345678 = 2 x 3^3 x 21491747 x 106377431. Limits: up to 100 numbers of up to 30 digits; very hard factorisations are left marked as not split.",
+  "fixed": [
+   "Factoring a 30-digit number made of two 15-digit primes froze the page for about 25 seconds on every keystroke; Pollard's rho now has a step budget and marks the part as too large to split quickly (test added)",
+   "Added Euclid's division steps as a second way to show the working, useful for school homework (test added)"
+  ],
+  "drop": false
+ },
+ "web/length-converter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit. Checked against exact definitions: 1 m = 3.2808399 ft (1/0.3048) = 3 ft 3.4 in; 1 mile = 1.609344 km; 1 gaz = 3 ft; 5 ft = 152.4 cm; 6 ft = 1.8288 m = 182.88 cm; 100 gaz = 91.44 m; 1 nautical mile = 1,852 m; 1.75 m = 5 ft 8.9 in. Limits: feet-and-inches is shown as a result but cannot be typed as an input (5'8\").",
+  "fixed": [
+   "A value so small that one unit underflowed to 0 (1e-320 micrometres in km) showed '0'; now refused as too small (test added)"
+  ],
+  "drop": false
+ }
+}

@@ -21,4 +21,22 @@ class LogicTest {
         assertThrows(InputError::class.java) { run(mapOf("log" to "yesterday: 20")) }
         assertThrows(InputError::class.java) { run(mapOf("today" to "2026-11-01")) }
     }
+
+    @Test fun goalDayAndNearlyDone() {
+        // Finish by today with 170 pages left: they all have to be read today, not "Date passed".
+        assertEquals("All 170 pages today", run(mapOf("goal" to "2026-12-16")).items[3].second)
+        // 319 of 320 is 99.7%, shown as 99% so an unfinished book never reads 100%; one page is left.
+        val o = run(mapOf("log" to "319"))
+        assertEquals("319 of 320 pages (99%)", o.items[0].second); assertEquals("1 page a day", o.items[3].second)
+    }
+    @Test fun datedLinesAreChecked() {
+        // "2026-12-17 10" is tomorrow (today is 16 Dec); "2026-11-30: 10" is before the 1 Dec start.
+        val future = assertThrows(InputError::class.java) { run(mapOf("log" to "2026-12-01: 20\n\n2026-12-17 10")) }
+        assertEquals("The date on line 3 is after today.", future.message)
+        assertThrows(InputError::class.java) { run(mapOf("log" to "2026-11-30: 10")) }
+        assertThrows(InputError::class.java) { run(mapOf("log" to "2026-12-01: 20: 5")) }
+        // A space works in place of the colon, and grouped numbers are read whole: 1,200 pages caps at the book's 320.
+        val o = run(mapOf("log" to "2026-12-02 1,200"))
+        assertEquals("Finished", o.items[2].second); assertTrue(o.note.startsWith("You logged 1200 pages"))
+    }
 }

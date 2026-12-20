@@ -57,3 +57,16 @@ def test_bad_inputs(tmp_path):
         app.compute({**base, "rows": "0"})
     r = app.compute({**base, "rows": "20", "cols": "2"})  # 10 px tall image cannot make 20 rows
     assert r.items[0] == ("Tiles", "0") and "too small" in r.rows[0][1]
+
+
+def test_16_bit_scan_tiles_keep_their_values(tmp_path):
+    import numpy as np
+    from PIL import Image
+
+    Image.fromarray(np.full((40, 60), 40000, dtype=">u2")).save(tmp_path / "scan.tif")  # big-endian 16-bit TIFF
+    app.compute({"files": str(tmp_path / "scan.tif"), "rows": "2", "cols": "2", "out": str(tmp_path / "t")})
+    tile = Image.open(tmp_path / "t" / "scan r2c2.tif")
+    assert tile.size == (30, 20) and tile.getextrema() == (40000, 40000)  # was clipped to plain white before
+    r = app.compute({"files": str(tmp_path / "scan.tif"), "rows": "3", "cols": "3", "naming": core.NAMING[1],
+                     "out": str(tmp_path / "ig")})
+    assert "image 3:4 in shape" in r.note  # 3×3 tiles of 3:4 need a 9:12 = 3:4 image
