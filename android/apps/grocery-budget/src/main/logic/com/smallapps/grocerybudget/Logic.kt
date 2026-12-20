@@ -10,6 +10,59 @@ import com.smallapps.common.fail
 import com.smallapps.common.Dates
 import java.time.YearMonth
 
+private fun normalizeNumber(raw: String, label: String): String {
+    val t = raw.trim()
+    if (t.isEmpty()) fail("Enter a valid number for $label.")
+    val m = Regex("""^([+-]?)(\d[\d,]*(?:\.\d+)?)$""").matchEntire(t) ?: return t
+    val sign = m.groupValues[1]; val body = m.groupValues[2]
+    if (!body.contains(',')) return t
+    fun groupsOk(gs: List<String>): Boolean {
+        if (gs.any { it.isEmpty() || !it.all { c -> c.isDigit() } }) return false
+        if (gs.size == 1) return true
+        val western = gs.first().length in 1..3 && gs.drop(1).all { it.length == 3 }
+        val southAsian = gs.first().length in 1..3 && gs.subList(1, gs.size - 1).all { it.length == 2 } && gs.last().length == 3
+        return western || southAsian
+    }
+    if (body.contains('.')) {
+        val dot = body.indexOf('.')
+        val whole = body.substring(0, dot); val frac = body.substring(dot + 1)
+        val gs = whole.split(',')
+        if (!groupsOk(gs)) fail("Enter a valid number for $label.")
+        return sign + gs.joinToString("") + "." + frac
+    }
+    val gs = body.split(',')
+    if (gs.any { it.isEmpty() || !it.all { c -> c.isDigit() } }) fail("Enter a valid number for $label.")
+    if (gs.size == 2 && gs[1].length != 3) return sign + gs[0] + "." + gs[1]
+    if (!groupsOk(gs)) fail("Enter a valid number for $label.")
+    return sign + gs.joinToString("")
+}
+
+private fun splitNameAmount(line: String, lineNo: Int): Pair<String, String> {
+    val t = line.trim()
+    if (t.startsWith("\"")) {
+        val name = StringBuilder(); var i = 1; var closed = false
+        while (i < t.length) {
+            val c = t[i]
+            if (c == '"') {
+                if (i + 1 < t.length && t[i + 1] == '"') { name.append('"'); i += 2; continue }
+                closed = true; i++; break
+            }
+            name.append(c); i++
+        }
+        if (!closed) fail("Line $lineNo: close the quote around the name.")
+        val rest = t.substring(i).trim()
+        if (!rest.startsWith(",")) fail("Line $lineNo: put a comma before the amount, like \"Vegetables, 1800\".")
+        val amount = rest.drop(1).trim()
+        if (name.isBlank() || amount.isEmpty()) fail("Line $lineNo: put a name and amount, like \"Vegetables, 1800\".")
+        return name.toString().trim() to amount
+    }
+    val k = t.indexOf(',')
+    if (k <= 0) fail("Line $lineNo: put a comma before the amount, like \"Vegetables, 1800\".")
+    val name = t.substring(0, k).trim(); val amount = t.substring(k + 1).trim()
+    if (name.isEmpty() || amount.isEmpty()) fail("Line $lineNo: put a name and amount, like \"Vegetables, 1800\".")
+    return name to amount
+}
+
 fun buildSpec() = AppSpec(
     title = "Grocery Budget",
     tagline = "Monthly grocery spending",
@@ -24,8 +77,9 @@ fun buildSpec() = AppSpec(
     val ym = try { YearMonth.parse(v["month"]?.trim() ?: "") } catch (e: Exception) { fail("Enter the month as YYYY-MM.") }
     val day = Num.parseInt(v["today"], "Day of the month", min = 1, max = ym.lengthOfMonth())
     val items = v["spent"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val k = line.lastIndexOf(',').takeIf { it > 0 } ?: fail("Line ${i + 1}: put a comma before the amount, like \"Vegetables, 1800\".")
-        line.substring(0, k).trim() to Num.parse(line.substring(k + 1), "Amount on line ${i + 1}", min = 0.0, max = 1e12)
+        val (name, amountText) = splitNameAmount(line, i + 1)
+        val label = "Amount on line ${i + 1}"
+        name to Num.parse(normalizeNumber(amountText, label), label, min = 0.0, max = 1e12)
     }
     val spent = items.sumOf { it.second }
     val left = budget - spent

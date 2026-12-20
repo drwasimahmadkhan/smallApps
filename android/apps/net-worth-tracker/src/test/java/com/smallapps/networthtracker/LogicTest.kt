@@ -20,6 +20,9 @@ class LogicTest {
         val o = spec.compute(mapOf("assets" to "Cash, 100", "debts" to "Loan, 300", "previous" to "-100"))
         assertEquals("-200", o.items[0].second); assertEquals("−100 (100.0%)", o.items[4].second); assertEquals(4, spec.compute(spec.defaults() + ("previous" to "")).items.size)
     }
+    @Test fun thousandsInValues() {
+        assertEquals(listOf("Car" to 1800000.0, "Gold" to 125000.0), items("Car, 1,800,000\nGold, 1,25,000", "Asset"))
+    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { items("Bank 5000", "Asset") }
         assertThrows(InputError::class.java) { items("Bank, -5", "Asset") }

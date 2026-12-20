@@ -45,6 +45,12 @@ class LogicTest {
         assertEquals("Nothing left", o.items[4].second); assertTrue(o.note.startsWith("Everything"))
     }
 
+    @Test fun decimalCommaQuantity() {
+        val item = parseList("Milk, 1,5, 220")[0]
+        assertEquals("Milk", item.name); assertEquals(1.5, item.qty, 0.0)
+        assertEquals("Other", item.category); assertEquals(220.0, item.price!!, 0.0)
+        assertEquals(listOf("Milk", "1.5", "Other", "330", "To buy"), run(mapOf("list" to "Milk, 1,5, 220")).rows[0])
+    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseList("") }
         assertThrows(InputError::class.java) { parseList("Tea, 0, Grocery, 900") }

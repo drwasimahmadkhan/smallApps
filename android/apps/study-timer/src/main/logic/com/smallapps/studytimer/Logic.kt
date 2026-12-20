@@ -43,12 +43,19 @@ fun parseLog(text: String?, today: LocalDate): List<Session> {
 }
 
 /** "Maths 6, Physics 4.5" -> hours a week per subject (lowercase name). */
-fun parseTargets(text: String?): Map<String, Double> =
-    text.orEmpty().split(",", "\n").map { it.trim() }.filter { it.isNotEmpty() }.associate { t ->
+fun parseTargets(text: String?): Map<String, Double> {
+    val out = LinkedHashMap<String, Double>()
+    text.orEmpty().split(",", "\n").map { it.trim() }.filter { it.isNotEmpty() }.forEach { t ->
         val k = t.lastIndexOf(' ')
         if (k <= 0) fail("Write each target as subject and hours, like \"Maths 6\".")
-        t.substring(0, k).trim().lowercase() to Num.parse(t.substring(k + 1).removeSuffix("h"), "Target hours for ${t.substring(0, k).trim()}", positive = true, max = 100.0)
+        val subject = t.substring(0, k).trim()
+        if (subject.isEmpty()) fail("Write each target as subject and hours, like \"Maths 6\".")
+        val key = subject.lowercase()
+        if (out.containsKey(key)) fail("$subject is listed twice; write one target per subject.")
+        out[key] = Num.parse(t.substring(k + 1).removeSuffix("h"), "Target hours for $subject", positive = true, max = 100.0)
     }
+    return out
+}
 
 fun hm(m: Int): String = when { m >= 60 && m % 60 != 0 -> "${m / 60} h ${m % 60} min"; m >= 60 -> "${m / 60} h"; else -> "$m min" }
 

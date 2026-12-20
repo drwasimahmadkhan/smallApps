@@ -11,11 +11,13 @@ data class Spend(val trip: String, val category: String, val rupees: Double)
 
 /** Rate lines like "SAR, 75": rupees for one unit of that currency. */
 fun parseRates(text: String?): Map<String, Double> {
-    val m = HashMap<String, Double>()
+    val m = LinkedHashMap<String, Double>()
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size != 2 || !Regex("[A-Za-z]{2,4}").matches(p[0])) fail("Rate line ${i + 1}: write the currency code and its rate in rupees, like \"SAR, 75\".")
-        m[p[0].uppercase()] = Num.parse(p[1], "Rate for ${p[0].uppercase()}", positive = true, max = 100000.0)
+        val code = p[0].uppercase()
+        if (m.containsKey(code)) fail("Rate line ${i + 1}: $code is listed twice; keep one rate per currency.")
+        m[code] = Num.parse(p[1], "Rate for $code", positive = true, max = 100000.0)
     }
     return m
 }
@@ -58,7 +60,9 @@ fun buildSpec() = AppSpec(
     v["budgets"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
         val p = line.split(",").map { it.trim() }
         if (p.size !in 2..3 || p[0].isEmpty()) fail("Budget line ${i + 1}: write trip, budget, travellers, like \"Murree, 50000, 4\" (no commas inside numbers).")
-        budgets[p[0].lowercase()] = Num.parse(p[1], "Budget on budget line ${i + 1}", min = 0.0, max = 1e10) to
+        val tripKey = p[0].lowercase()
+        if (budgets.containsKey(tripKey)) fail("Budget line ${i + 1}: ${p[0]} is listed twice; keep one budget per trip.")
+        budgets[tripKey] = Num.parse(p[1], "Budget on budget line ${i + 1}", min = 0.0, max = 1e10) to
             (p.getOrNull(2)?.let { Num.parseInt(it, "Travellers on budget line ${i + 1}", min = 1, max = 500) } ?: 1)
     }
     if (spend.isEmpty() && budgets.isEmpty()) fail("Add some spending or a trip budget.")

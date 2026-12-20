@@ -7,11 +7,49 @@ import com.smallapps.common.Num
 import com.smallapps.common.Output
 import com.smallapps.common.fail
 
+private fun normalizeNumber(raw: String, label: String): String {
+    val t = raw.trim()
+    if (t.isEmpty()) fail("Enter a valid number for $label.")
+    val m = Regex("""^([+-]?)(\d[\d,]*(?:\.\d+)?)$""").matchEntire(t) ?: return t
+    val sign = m.groupValues[1]; val body = m.groupValues[2]
+    if (!body.contains(',')) return t
+    fun groupsOk(gs: List<String>): Boolean {
+        if (gs.any { it.isEmpty() || !it.all { c -> c.isDigit() } }) return false
+        if (gs.size == 1) return true
+        val western = gs.first().length in 1..3 && gs.drop(1).all { it.length == 3 }
+        val southAsian = gs.first().length in 1..3 && gs.subList(1, gs.size - 1).all { it.length == 2 } && gs.last().length == 3
+        return western || southAsian
+    }
+    if (body.contains('.')) {
+        val dot = body.indexOf('.')
+        val whole = body.substring(0, dot); val frac = body.substring(dot + 1)
+        val gs = whole.split(',')
+        if (!groupsOk(gs)) fail("Enter a valid number for $label.")
+        return sign + gs.joinToString("") + "." + frac
+    }
+    val gs = body.split(',')
+    if (gs.any { it.isEmpty() || !it.all { c -> c.isDigit() } }) fail("Enter a valid number for $label.")
+    if (gs.size == 2 && gs[1].length != 3) return sign + gs[0] + "." + gs[1]
+    if (!groupsOk(gs)) fail("Enter a valid number for $label.")
+    return sign + gs.joinToString("")
+}
+
+private fun splitNameValue(line: String): Pair<String, String>? {
+    val t = line.trim()
+    for ((k, c) in t.withIndex()) {
+        if (c != ',' || k == 0) continue
+        val name = t.substring(0, k).trim()
+        val rest = t.substring(k + 1).trim()
+        if (name.isNotEmpty() && Regex("""^[+-]?\d[\d,]*(?:\.\d+)?$""").matches(rest)) return name to rest
+    }
+    return null
+}
+
 fun items(text: String?, what: String): List<Pair<String, Double>> =
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val k = line.lastIndexOf(',')
-        if (k <= 0) fail("$what line ${i + 1}: write name, value, like \"Bank account, 250000\".")
-        line.substring(0, k).trim() to Num.parse(line.substring(k + 1), "Value on $what line ${i + 1}", min = 0.0, max = 1e13)
+        val (name, value) = splitNameValue(line) ?: fail("$what line ${i + 1}: write name, value, like \"Bank account, 250000\".")
+        val label = "Value on $what line ${i + 1}"
+        name to Num.parse(normalizeNumber(value, label), label, min = 0.0, max = 1e13)
     }
 
 fun buildSpec() = AppSpec(

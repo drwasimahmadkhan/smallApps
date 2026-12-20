@@ -10,6 +10,38 @@ import com.smallapps.common.fail
 
 data class Cost(val name: String, val total: Double, val paid: Double)
 
+private val FIELD_COMMA = Regex(""",\s+""")
+
+private fun normalizeNumber(raw: String, label: String): String {
+    val t = raw.trim()
+    if (t.isEmpty()) fail("Enter a valid number for $label.")
+    val m = Regex("""^([+-]?)(\d[\d,]*(?:\.\d+)?)$""").matchEntire(t) ?: return t
+    val sign = m.groupValues[1]; val body = m.groupValues[2]
+    if (!body.contains(',')) return t
+    fun groupsOk(gs: List<String>): Boolean {
+        if (gs.any { it.isEmpty() || !it.all { c -> c.isDigit() } }) return false
+        if (gs.size == 1) return true
+        val western = gs.first().length in 1..3 && gs.drop(1).all { it.length == 3 }
+        val southAsian = gs.first().length in 1..3 && gs.subList(1, gs.size - 1).all { it.length == 2 } && gs.last().length == 3
+        return western || southAsian
+    }
+    if (body.contains('.')) {
+        val dot = body.indexOf('.')
+        val whole = body.substring(0, dot); val frac = body.substring(dot + 1)
+        val gs = whole.split(',')
+        if (!groupsOk(gs)) fail("Enter a valid number for $label.")
+        return sign + gs.joinToString("") + "." + frac
+    }
+    val gs = body.split(',')
+    if (gs.any { it.isEmpty() || !it.all { c -> c.isDigit() } }) fail("Enter a valid number for $label.")
+    if (gs.size == 2 && gs[1].length != 3) return sign + gs[0] + "." + gs[1]
+    if (!groupsOk(gs)) fail("Enter a valid number for $label.")
+    return sign + gs.joinToString("")
+}
+
+private fun splitFields(line: String): List<String> =
+    (if (FIELD_COMMA.containsMatchIn(line)) line.split(FIELD_COMMA) else line.split(",")).map { it.trim() }
+
 fun buildSpec() = AppSpec(
     title = "Wedding Expense Tracker",
     tagline = "Track wedding spending",
@@ -25,10 +57,12 @@ fun buildSpec() = AppSpec(
     val wedding = v["date"]?.takeIf { it.isNotBlank() }?.let { Dates.parse(it, "Wedding date") }
     val today = Dates.parse(v["today"], "Today")
     val costs = v["costs"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = splitFields(line)
         if (p.size !in 2..3) fail("Line ${i + 1}: write item, total cost, paid so far.")
-        val total = Num.parse(p[1], "Cost on line ${i + 1}", min = 0.0, max = 1e11)
-        val paid = p.getOrNull(2)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it, "Paid on line ${i + 1}", min = 0.0, max = 1e11) } ?: 0.0
+        val costLabel = "Cost on line ${i + 1}"
+        val total = Num.parse(normalizeNumber(p[1], costLabel), costLabel, min = 0.0, max = 1e11)
+        val paidLabel = "Paid on line ${i + 1}"
+        val paid = p.getOrNull(2)?.takeIf { it.isNotEmpty() }?.let { Num.parse(normalizeNumber(it, paidLabel), paidLabel, min = 0.0, max = 1e11) } ?: 0.0
         if (paid > total) fail("Line ${i + 1}: paid is more than the cost.")
         Cost(p[0].ifEmpty { "Item ${i + 1}" }, total, paid)
     }

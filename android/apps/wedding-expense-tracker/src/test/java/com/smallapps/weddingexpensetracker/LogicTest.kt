@@ -21,6 +21,13 @@ class LogicTest {
         val o = spec.compute(d + ("date" to "2027-03-16")); assertEquals("90", o.items[4].second); assertEquals("116,154", o.items[5].second)
         assertEquals("Already passed", spec.compute(d + ("date" to "2026-12-01")).items[4].second)
     }
+    @Test fun decimalCommaCosts() {
+        val o = spec.compute(d + ("costs" to "Venue, 100,5"))
+        assertEquals("0", o.items[1].second); assertEquals("0", o.rows[0][2])
+        val p = spec.compute(d + ("costs" to "Venue, 100,5, 50,25"))
+        assertEquals("50", p.items[1].second); assertEquals("50", p.rows[0][2])
+        assertEquals("50", p.rows[0][3])
+    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { spec.compute(d + ("costs" to "Dress, 100, 200")) }
         assertThrows(InputError::class.java) { spec.compute(d + ("costs" to "")) }

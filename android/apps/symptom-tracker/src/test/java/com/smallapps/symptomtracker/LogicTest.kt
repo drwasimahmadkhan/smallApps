@@ -44,6 +44,14 @@ class LogicTest {
         assertEquals("No entries in the last 14 days", o.items[0].second); assertEquals("14 of 14", o.items[2].second); assertEquals(0, o.rows.size)
     }
 
+    @Test fun decimalCommaSeverity() {
+        val today = LocalDate.of(2026, 12, 16)
+        val e = parseLog("2026-12-07, Headache, 6,5", today)[0]
+        assertEquals(6.5, e.severity, 0.0); assertEquals("", e.note)
+        val o = run(mapOf("log" to "2026-12-07, Headache, 6,5"))
+        assertEquals("Headache 6.5/10 on Mon 7 Dec", o.items[1].second)
+        assertEquals(listOf("Headache", "1", "6.5", "6.5", "6.5 on Mon 7 Dec", "Too few entries"), o.rows[0])
+    }
     @Test fun badInput() {
         val today = LocalDate.of(2026, 12, 16)
         assertThrows(InputError::class.java) { parseLog("2026-12-07, Headache", today) }

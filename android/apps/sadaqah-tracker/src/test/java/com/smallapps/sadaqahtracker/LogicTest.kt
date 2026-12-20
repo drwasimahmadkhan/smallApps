@@ -28,6 +28,11 @@ class LogicTest {
         assertEquals("0", o.items[0].second); assertEquals("6,000", o.items[2].second); assertEquals(1, o.rows.size); assertNull(o.text)
     }
     @Test fun targets() { assertEquals(3000.0, monthlyTarget("2.5%", 120000.0)!!, 1e-9); assertNull(monthlyTarget(" ", null)); assertNull(monthlyTarget("0", null)) }
+    @Test fun decimalCommaAmount() {
+        val g = parseGifts("2026-12-01, 3,5, Box")[0]
+        assertEquals(3.5, g.amount, 0.0); assertEquals("Box", g.to)
+        assertEquals(3000.0, parseGifts("2026-12-01, 3,000, Box")[0].amount, 0.0)
+    }
     @Test fun bad() {
         val e = assertThrows(InputError::class.java) { monthlyTarget("5%", null) }
         assertEquals("Enter your monthly income to use a percent target.", e.message)

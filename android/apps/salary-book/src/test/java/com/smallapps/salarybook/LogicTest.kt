@@ -22,6 +22,12 @@ class LogicTest {
         assertEquals("+1,600", s.compute(s.defaults() + ("staff" to "Ali, 24000, 0, 0, 10") + ("ot" to "1.5") + ("days" to "30") + ("hours" to "7.5")).rows[0][3])
     }
     @Test fun advanceBig() { val o = s.compute(s.defaults() + ("staff" to "Ali, 10000, 0, 12000")); assertEquals("Advance not fully covered" to "Ali still owes 2,000", o.items[6]) }
+    @Test fun decimalCommaFields() {
+        val a = parseStaff("Ali, 30000, 0,5, 0")[0]
+        assertEquals(0.0, a.absent, 0.0); assertEquals(0.5, a.advance, 0.0); assertEquals(0.0, a.overtime, 0.0)
+        val b = parseStaff("Ali, 30000, 0, 1,50,000, 0")[0]
+        assertEquals(150000.0, b.advance, 0.0)
+    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseStaff("Ali") }
         assertThrows(InputError::class.java) { parseStaff("Ali, 1000, 40") }
