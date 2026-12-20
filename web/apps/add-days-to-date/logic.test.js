@@ -21,3 +21,18 @@ test('rejects bad amounts, bad dates and results past year 9999', () => {
   assert.throws(() => spec.compute({ date: '9999-12-01', n: '100', unit: 'years' }), /9999/);
   assert.throws(() => shift('2026-01-01', 1, 'fortnights'), /Choose what to add/);
 });
+
+test('re-audit: blank start date means today, and a 7-day weekend is refused instead of looping forever', () => {
+  const { spec } = require('./logic.js');
+  const today = L.todayISO();
+  assert.equal(spec.compute({ date: '', n: '0', unit: 'days', weekend: '0,6' }).items[1].value, today);
+  assert.throws(() => spec.compute({ date: '2026-12-15', n: '1', unit: 'business', weekend: '0,1,2,3,4,5,6' }), /weekend days/);
+  assert.throws(() => spec.compute({ date: '2026-12-15', n: '1', unit: 'business', weekend: 'toString' }), /weekend days/);
+  assert.throws(() => shift('2026-12-15', 1, 'business', [0, 1, 2, 3, 4, 5, 6]), /working day/);
+});
+test('re-audit: Friday-Saturday weekend: Thursday 17 Dec 2026 + 2 business days = Monday 21 Dec (Sun 20 is day 1); 31 Jan + 1 month = 28 Feb 2027', () => {
+  const { spec } = require('./logic.js');
+  assert.equal(spec.compute({ date: '2026-12-17', n: '2', unit: 'business', weekend: '5,6' }).items[0].value, 'Monday, 21 December 2026');
+  assert.equal(spec.compute({ date: '2027-01-31', n: '1', unit: 'months', weekend: '0,6' }).items[1].value, '2027-02-28');
+  assert.equal(spec.compute({ date: '2026-12-15', n: '-2', unit: 'weeks', weekend: '0,6' }).items[2].value, '-14');
+});

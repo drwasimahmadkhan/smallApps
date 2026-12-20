@@ -65,3 +65,35 @@ def test_unreadable_images(tmp_path):
         app.compute({"files": "", "folder": str(tmp_path), "order": "As listed", "page": "A4",
                      "orientation": "Auto", "margin": "10", "out": ""})
     assert core.natural_key(Path("a10.png")) > core.natural_key(Path("A9.png"))
+
+
+def test_16_bit_scan_is_not_white_and_bad_orientation_refused(tmp_path):
+    from PIL import Image
+
+    Image.new("I;16", (60, 60), 16384).save(tmp_path / "scan16.png")  # a quarter of 65535 -> about 64 of 255
+    page = core.page_for(core.open_image(tmp_path / "scan16.png"), "Same as each image", 0, "Auto")
+    assert page.mode == "RGB" and 62 <= page.getpixel((30, 30))[0] <= 66
+    with pytest.raises(InputError, match="orientation"):
+        app.compute({"files": str(tmp_path / "scan16.png"), "folder": "", "order": "As listed", "page": "A4",
+                     "orientation": "Sideways", "margin": "10", "out": ""})
+    r = app.compute({"files": str(tmp_path / "scan16.png"), "folder": "", "order": "As listed", "page": "A4",
+                     "orientation": "Portrait", "margin": "10", "out": ""})
+    assert r.items[0] == ("Pages", "1")
+    assert not list(tmp_path.glob("*.part"))  # no half-written file left behind
+
+
+def test_same_as_image_uses_the_pictures_own_dpi(tmp_path):
+    """A 300 dpi scan of an A4 page must come out A4, not twice as big at the 150 dpi default."""
+    from PIL import Image
+    from pypdf import PdfReader
+
+    # 600 x 300 px saved at 200 dpi = 3 x 1.5 inches = 216 x 108 pt
+    Image.new("RGB", (600, 300), "blue").save(tmp_path / "scan.png", dpi=(200, 200))
+    # no dpi saved: the chosen quality (150 dpi) is used -> 600 / 150 x 72 = 288 x 144 pt
+    Image.new("RGB", (600, 300), "green").save(tmp_path / "plain.jpg")
+    r = app.compute({"files": f"{tmp_path / 'scan.png'};{tmp_path / 'plain.jpg'}", "folder": "",
+                     "order": "As listed", "page": "Same as each image", "orientation": "Auto", "margin": "0",
+                     "out": str(tmp_path / "both.pdf")})
+    pages = PdfReader(r.items[1][1]).pages
+    assert [[round(float(x)) for x in p.mediabox[2:]] for p in pages] == [[216, 108], [288, 144]]
+    assert core.own_dpi(Image.new("RGB", (1, 1)), 150) == 150

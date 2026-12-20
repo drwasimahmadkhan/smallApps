@@ -37,4 +37,9 @@ def convert_image(img, style: str, threshold: int = 128, autocontrast: bool = Fa
 
 
 def convert(path, style: str, threshold: int = 128, autocontrast: bool = False):
-    return convert_image(open_image(path), style, threshold, autocontrast)
+    """(converted image, EXIF bytes or None). Camera details and the date taken are kept; the
+    orientation tag is dropped because the picture has already been turned upright."""
+    img = open_image(path)
+    exif = img.getexif()
+    exif.pop(0x0112, None)
+    return convert_image(img, style, threshold, autocontrast), (exif.tobytes() if len(exif) else None)

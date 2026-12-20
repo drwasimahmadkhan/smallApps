@@ -67,3 +67,58 @@ def test_bad_prefix_and_no_images(tmp_path):
         app.compute(base(tmp_path, folder=""))
     with pytest.raises(InputError, match="pattern"):
         core.plan([tmp_path / "a.jpg"], "yyyy", core.NO_DATE[0])
+
+
+def _exif_image(path, tags_sub=None, tags_main=None):
+    from PIL import Image
+
+    ex = Image.Exif()
+    for k, val in (tags_main or {}).items():
+        ex[k] = val
+    for k, val in (tags_sub or {}).items():
+        ex.get_ifd(0x8769)[k] = val
+    Image.new("RGB", (20, 20), (9, 9, 9)).save(path, exif=ex.tobytes())
+    return path
+
+
+def test_date_fields_in_order_and_clockless_cameras(tmp_path):
+    # No DateTimeOriginal: the digitised date is used and named; a camera with no clock (0000:00:00) has no date.
+    a = _exif_image(tmp_path / "a.jpg", {0x9004: "2022:01:02 03:04:05"})
+    b = _exif_image(tmp_path / "b.jpg", {0x9003: "0000:00:00 00:00:00"}, {0x0132: "2021:06:07 08:09:10"})
+    c = _exif_image(tmp_path / "c.jpg", {0x9003: "0000:00:00 00:00:00"})
+    moves = {o.name: (n.name if n else None, why) for o, n, why in core.plan([a, b, c], "2024-05-06 07.08.09",
+                                                                            core.NO_DATE[0])}
+    assert moves["a.jpg"] == ("2022-01-02 03.04.05.jpg", "date digitised")
+    assert moves["b.jpg"] == ("2021-06-07 08.09.10.jpg", "EXIF date (may be an edit date)")
+    assert moves["c.jpg"] == (None, "no date taken")
+
+
+def test_every_failure_is_reported_and_nothing_replaced(tmp_path):
+    make_test_image(tmp_path / "IMG_1.jpg", exif_orientation=1, taken="2025:03:04 05:06:07")
+    make_test_image(tmp_path / "IMG_2.jpg", exif_orientation=1, taken="2025:03:04 05:06:08")
+    moves = core.plan(sorted(tmp_path.glob("*.jpg")), "2024-05-06 07.08.09", core.NO_DATE[0])
+    (tmp_path / "2025-03-04 05.06.08.jpg").write_bytes(b"someone else's file")   # appears after the preview
+    errors = {}
+    assert core.apply(moves, tmp_path / "log.txt", errors) == (1, 1)
+    assert errors == {tmp_path / "IMG_2.jpg": "2025-03-04 05.06.08.jpg already exists"}
+    assert (tmp_path / "2025-03-04 05.06.08.jpg").read_bytes() == b"someone else's file"
+    assert (tmp_path / "IMG_2.jpg").exists()
+    assert (tmp_path / "log.txt").read_text(encoding="utf-8").count("\n") == 1   # only the real rename
+
+
+def test_linked_folders_are_not_followed(tmp_path):
+    import os
+
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    make_test_image(outside / "far.jpg", exif_orientation=1)
+    inside = tmp_path / "photos"
+    inside.mkdir()
+    make_test_image(inside / "near.jpg", exif_orientation=1)
+    try:
+        os.symlink(outside, inside / "link", target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("cannot make a folder link here")
+    r = app.compute(base(inside, recursive=True, apply=True))
+    assert dict(r.items)["Photos renamed"] == "1"
+    assert (outside / "far.jpg").exists()          # the photo behind the link was not touched

@@ -47,6 +47,12 @@
       note: note || ''
     };
   }
+  /** Strict decimal (thousands commas only in groups of three, optional exponent): refuses 0x10, 0b1 and 1,5. */
+  function plainNumber(value, label, opts) {
+    const s = String(value === undefined || value === null ? '' : value).trim();
+    if (s !== '' && !/^[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) L.fail(`Enter a plain number for ${label}, like 45 or 1,250.5.`);
+    return L.num(s, label, opts);
+  }
   const spec = {
     inputs: [
       { id: 'value', label: 'Value', type: 'number', value: '1' },
@@ -55,7 +61,7 @@
       { id: 'marla', label: 'Size of one marla', type: 'select', value: '225', options: [{ value: '225', label: '225 sq ft (most housing societies, DHA, Bahria)' }, { value: '272.25', label: '272.25 sq ft (old revenue standard)' }, { value: '250', label: '250 sq ft (some areas)' }] }
     ],
     compute(v) {
-      const x = L.num(v.value, 'Value', { min: 0 });
+      const x = plainNumber(v.value, 'Value', { min: 0 });
       const size = v.marla === undefined || v.marla === '' ? '225' : String(v.marla);
       if (!MARLA_SIZES.includes(size)) L.fail('Choose the size of one marla.');
       const c = convertAll(units(Number(size)), x, v.from, v.to || 'sqft');

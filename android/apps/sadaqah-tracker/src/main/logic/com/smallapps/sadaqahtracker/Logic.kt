@@ -6,52 +6,19 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 import java.time.LocalDate
 import java.time.YearMonth
 
 data class Gift(val date: LocalDate, val amount: Double, val to: String)
 
-private val FIELD_COMMA = Regex(""",\s+""")
-
-private fun normalizeNumber(raw: String, label: String): String {
-    val t = raw.trim()
-    if (t.isEmpty()) fail("Enter a valid number for $label.")
-    val m = Regex("""^([+-]?)(\d[\d,]*(?:\.\d+)?)$""").matchEntire(t) ?: return t
-    val sign = m.groupValues[1]; val body = m.groupValues[2]
-    if (!body.contains(',')) return t
-    fun groupsOk(gs: List<String>): Boolean {
-        if (gs.any { it.isEmpty() || !it.all { c -> c.isDigit() } }) return false
-        if (gs.size == 1) return true
-        val western = gs.first().length in 1..3 && gs.drop(1).all { it.length == 3 }
-        val southAsian = gs.first().length in 1..3 && gs.subList(1, gs.size - 1).all { it.length == 2 } && gs.last().length == 3
-        return western || southAsian
-    }
-    if (body.contains('.')) {
-        val dot = body.indexOf('.')
-        val whole = body.substring(0, dot); val frac = body.substring(dot + 1)
-        val gs = whole.split(',')
-        if (!groupsOk(gs)) fail("Enter a valid number for $label.")
-        return sign + gs.joinToString("") + "." + frac
-    }
-    val gs = body.split(',')
-    if (gs.any { it.isEmpty() || !it.all { c -> c.isDigit() } }) fail("Enter a valid number for $label.")
-    if (gs.size == 2 && gs[1].length != 3) return sign + gs[0] + "." + gs[1]
-    if (!groupsOk(gs)) fail("Enter a valid number for $label.")
-    return sign + gs.joinToString("")
-}
-
-private fun splitFields(line: String): List<String> =
-    (if (FIELD_COMMA.containsMatchIn(line)) line.split(FIELD_COMMA) else line.split(",")).map { it.trim() }
-
 /** Lines like "2026-12-04, 3000, Ration for Bashir" (who or what it was for is optional). */
 fun parseGifts(text: String?): List<Gift> =
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = splitFields(line)
+        val p = Rows.fields(line, 2..3, limit = 3)
         if (p.size < 2) fail("Line ${i + 1}: write date, amount and who it was for, like \"2026-12-04, 3000, Masjid box\".")
-        val amountLabel = "Amount on line ${i + 1}"
-        val amount = Num.parse(normalizeNumber(p[1], amountLabel), amountLabel, positive = true, max = 1e10)
-        Gift(Dates.parse(p[0], "the date on line ${i + 1}"), amount, p.drop(2).joinToString(", ").trim().ifEmpty { null } ?: "—")
+        Gift(Dates.parse(p[0], "the date on line ${i + 1}"), Num.parse(p[1], "Amount on line ${i + 1}", positive = true, max = 1e10), p.getOrNull(2)?.ifEmpty { null } ?: "—")
     }
 
 /** "6000" is a fixed amount a month; "5%" is that share of the monthly income. */

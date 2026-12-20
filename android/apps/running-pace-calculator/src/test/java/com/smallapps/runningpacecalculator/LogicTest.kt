@@ -24,4 +24,18 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseTime("0:00", "time") }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("dist" to "-5")) }
     }
+
+    @Test fun handWorkedHalf() {
+        // Half marathon 21.0975 km in 1:52:30 = 6,750 s: 6,750 / 21.0975 = 319.94 s = 5:20 a km; x 1.609344 = 514.89 s = 8:35 a mile;
+        // 21.0975 / 1.875 h = 11.25 km/h. Riegel 10K: 6,750 x (10 / 21.0975)^1.06 = 6,750 x 0.45323 = 3,059.3 s = 50:59.
+        val o = spec.compute(mapOf("find" to "Pace", "dist" to "21.0975", "time" to "1:52:30", "pace" to ""))
+        assertEquals("5:20", o.items[0].second); assertEquals("8:35", o.items[1].second); assertEquals("11.25 km/h", o.items[4].second)
+        assertEquals(listOf("10K", "50:59"), o.rows[1]); assertEquals(listOf("Half marathon", "1:52:30"), o.rows[2])
+    }
+    @Test fun friendlyMessages() {
+        assertEquals("Enter time as h:mm:ss or mm:ss.", assertThrows(InputError::class.java) { parseTime("55 min", "time") }.message)
+        assertEquals("Time must be more than zero.", assertThrows(InputError::class.java) { parseTime("0:00:00", "time") }.message)
+        // 100 hours at 0:01 a km would be 360,000 km.
+        assertThrows(InputError::class.java) { spec.compute(mapOf("find" to "Distance", "dist" to "", "time" to "100:00:00", "pace" to "0:01")) }
+    }
 }

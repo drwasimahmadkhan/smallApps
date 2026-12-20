@@ -56,3 +56,26 @@ def test_category_folder_blocked_by_a_file(tmp_path):
     assert r.items[0] == ("Files moved", "1")
     assert (tmp_path / "p.jpg").exists() and (tmp_path / "Documents" / "n.txt").exists()
     assert "could not be moved" in r.note
+
+
+def test_office_lock_files_links_and_unfinished_downloads_stay(tmp_path):
+    import os
+
+    for n in ("report.docx", "~$report.docx", "movie.mkv.opdownload", "song.mp3.!ut", "budget.xlsx"):
+        (tmp_path / n).write_text(n)
+    outside = tmp_path.parent / (tmp_path.name + "-outside.jpg")
+    outside.write_text("not in this folder")
+    linked = False
+    try:
+        os.symlink(outside, tmp_path / "linked.jpg")
+        linked = True
+    except (OSError, NotImplementedError):
+        pass  # Windows without symlink rights: the rest of the test still runs
+    r = app.compute({"folder": str(tmp_path), "other": True, "apply": True})
+    assert r.items[0] == ("Files moved", "2")
+    assert (tmp_path / "Documents" / "report.docx").exists() and (tmp_path / "Spreadsheets" / "budget.xlsx").exists()
+    for n in ("~$report.docx", "movie.mkv.opdownload", "song.mp3.!ut"):
+        assert (tmp_path / n).exists()
+    if linked:
+        assert (tmp_path / "linked.jpg").is_symlink() and not (tmp_path / "Images").exists()
+    assert outside.read_text() == "not in this folder"

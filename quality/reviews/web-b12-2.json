@@ -1,0 +1,205 @@
+{
+ "web/family-expense-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the sample by hand: November 45,000 + 22,000 + 9,500 = 76,500 and December 45,000 + 24,000 + 8,000 + 7,200 = 84,200, so 160,700 in all and 80,350 a month; Abbu paid 106,700 = 66.4%; rent 90,000 = 56.0%. December against a 90,000 budget leaves 5,800 (93.6% used); against 80,000 it is 4,200 over (105.3%). Sums are kept in paisa so totals never drift. Limits: one currency (rupees); the log lives only in this browser (Download CSV keeps a copy); payer must be in the members list.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/kids-reward-chart": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: Ali 14x1 + 5x2 + 6x1 = 30 stars, 10 spent, 20 left, so Ice cream (10) and Extra cartoon time (15) now, Trip to the park needs 5 more; Hira 12 + 8 + 7 = 27, next New story book needs 13 more; Brushed teeth earned 26 across both. Spending more stars than earned is refused with the numbers. Limits: counts are entered as totals (times done), not ticked day by day.",
+  "fixed": [
+   "'Ali10' (no space) was split as name 'A' and number 'li10', giving a confusing 'A is not in the list' message; a space, ':' or '=' is now required and the friendly format message is shown (test added)"
+  ],
+  "drop": false
+ },
+ "web/recipe-box": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked scaling by hand: Chicken Karahi 4 -> 6 servings is x1.5, so 1 kg -> 1 1/2 kg, 4 tomatoes -> 6, 1/2 cup oil -> 3/4 cup, 1 1/2 tsp salt -> 2 1/4 tsp; Masoor Daal 4 -> 2 halves 3 cups water to 1 1/2; ranges (2-3 -> 4-6) and ½ / 1½ handled. With lentils, water, onion, salt, turmeric, Masoor Daal is the one recipe you can cook now (5 of 5). Limits: recipes are kept as plain text in this browser (no photos); amounts written as words ('a pinch') are not scaled; ingredient matching is by word start, so 'oil' also matches 'oil-free'.",
+  "fixed": [
+   "The missing-ingredients list showed 'cups flour' and 'tbsp ghee'; units are now stripped so it reads like a shopping list (test added)"
+  ],
+  "drop": false
+ },
+ "web/home-inventory": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 180,000 + 220,000 + 650,000 + 250,000 + 150,000 + 2 x 170,000 = 1,790,000; against 1,500,000 cover that is 290,000 short (83.8% of the list); the gold set (650,000) is over a 300,000 single-item limit; Laptop and Sofa have no receipt. By category: jewellery 650,000, appliances 560,000, electronics 430,000, furniture 150,000. Limits: values are whatever the user enters (no depreciation); the 'average' clause is described as common, not promised; no photos.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/plant-watering-schedule": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked on 17 Dec 2026: Snake plant (21 days from 20 Nov) was due 11 Dec, 6 days overdue; Aloe (14 days from 1 Dec) 2 days overdue; Tulsi (2 days from 15 Dec) due today; Money plant and Rose due Sat 19 Dec. Over 14 days (17-30 Dec): 1 + 1 + 7 + 4 + 2 = 15 waterings. Hot spell 7 -> 5, 2 -> 1, 21 -> 14 days; cool 3 -> 5. Limits: a browser page cannot send a phone notification, so 'reminders' are the today list and the day-by-day plan you open or print; weather factors are rules of thumb and say so.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/utility-meter-log": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: electricity 13,185 - 12,450 = 735 units over 91 days (8.08 a day); latest period 175 units in 30 days = 5.83 a day, about 175 a month, Rs 9,625 at Rs 55; within a 200-unit limit with 25 to spare (6.67 a day). Gas 4,648 - 4,520 = 128 over 91 days; latest 58 at Rs 60 = Rs 3,480; month total Rs 13,105. 1,000 -> 1,300 over 31 days projects 290 units, 90 over 200. Readings typed out of order are sorted. Limits: one flat price per unit (slabs, fixed charges and taxes are not modelled, and the note says so); a replaced meter needs a fresh log; prices are labelled examples.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/rent-receipt-generator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked words by hand: 45,000 = Forty-Five Thousand, 1,25,000 = One Lakh Twenty-Five Thousand, 12,34,567 = Twelve Lakh Thirty-Four Thousand Five Hundred Sixty-Seven, 3,00,00,000 = Three Crore, 18,500.50 = Eighteen Thousand Five Hundred and Fifty Paisa. Three receipts from Nov 2026 on day 31 are dated 30 Nov, 31 Dec, 31 Jan 2027, numbered 41-43, total 135,000. Limits: plain-text receipts (print or copy), no logo or stamp; amounts over 10 crore refused.",
+  "fixed": [
+   "Receipt dates crashed (a date helper the shared library does not export); now built directly in UTC and covered by the month-end test",
+   "An address typed with a full stop printed '..'; trailing stops are trimmed (test added)"
+  ],
+  "drop": false
+ },
+ "web/tenant-rent-tracker": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand to Dec 2026: Kashif from Jul 2025 at 35,000 with 10% a year = 12 x 35,000 + 6 x 38,500 = 651,000 due, 612,500 paid, owes 38,500 (1.0 month); Naila Mar-Dec 10 x 28,000 = 280,000, paid up; shop 3 x 60,000 = 180,000 against 240,000 paid = 60,000 advance. 10,000 at 5% for 3 years = 120,000 + 126,000 + 132,300. Choosing Nov 2026 leaves out the 1 Dec payment and lists it separately. Limits: rent assumed due for the whole of every month from the first month (no part-month or move-out date); one yearly increase rate per tenant.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/school-fee-planner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: Ayesha 12,000 x 12 + 6,000 x 12 + 18,000 = 234,000 (78,000 a term of 3); Hamza 10,000 less 10% = 9,000 x 12 + 15,000 + 14,000 one-off = 137,000; all 371,000, 30,917 a month to set aside, 119,000 a term; next year at 10% = 357,000 x 1.1 = 392,700; discounts save 12,000. 9,000 x 10 months + 2,500 x 4 quarters = 100,000. Limits: per-term figure spreads yearly charges evenly (the note warns that schools often take them at once); fee rise is a single guess.",
+  "fixed": [
+   "Error read 'Choose a valid how often for Tuition'; reworded to 'payment frequency'"
+  ],
+  "drop": false
+ },
+ "web/tuition-fee-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: Sir Usman 2 x 8,000 = 16,000 due, 8,000 paid, owes 8,000, 30 classes = Rs 533 a class; Miss Hina 20 x 500 + 18 x 500 = 19,000 due, 15,000 paid, owes 4,000; Physics 10 h x 1,200 = 12,000 paid up. December fees 29,000, paid 17,000; total owed 12,000. 2.5 hours at 1,000 with 3,000 paid shows 500 in advance. Limits: one row per tutor per month (no per-class dates); balances carry across all months entered.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/electricity-load-planner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: everything = 200 + 4 x 80 + 10 x 12 + 750 + 1,800 + 1,000 + 500 + 1,200 = 5,890 W (25.6 A at 230 V) against 5 kW less 10% = 4,500 W usable. Must-run items 640 W; turn 1 adds pump, AC and iron in priority order = 4,190 W (310 W spare); washing machine and microwave go to turn 2 = 640 + 1,700 = 2,340 W. Start-up peak 4,190 + 2 x 1,800 = 7,790 W is flagged. Limits: a row (e.g. 4 fans) is planned as one block, not unit by unit; motor surge is a typical 3x, not measured; amps assume power factor 1 (stated).",
+  "fixed": [
+   "Must-run appliances showed as 'Turn 1' in the table although they run in every turn; they now read 'Every turn'"
+  ],
+  "drop": false
+ },
+ "web/water-usage-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand for 6 people: 120 + 120 + 48 + 60 + 18 + 300/7 + 10 + 40/7 = 424.6 L a day (93.4 UK gal), 70.8 L each (inside the UN/WHO 50-100 L basic-needs range), 12,737 L a month. A 500 UK gal tank (2,273 L) lasts 5.4 days; 1,000 UK gal tankers: 12,737 / 4,546 = 2.8 a month = Rs 9,806 at Rs 3,500. US gallons: 4.5 days, 3.4 tankers. Limits: litres per use are user estimates (defaults are examples); a month is 30 days.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/guest-list-manager": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 6 parties, 21 adults + 6 children = 27 invited; coming 4 + 2 + 8 = 14; unsure 5 + 2 = 7 at 50% gives 17.5, rounded up to 18; 2 tables of 10 (3 if all unsure come). Veg: 2 confirmed, up to 7 with the Ahmed family; gluten-free 0 confirmed, up to 1. With children not seated and everyone coming: 15 seats, 2 tables. Limits: one row per family (no per-person names); a need written without a number covers the whole party (explained in the note).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/trip-budget-planner": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand for 4 people, 5 days, 4 nights: rooms 8,000 x 2 x 4 = 64,000; food 2,500 x 4 x 5 = 50,000; car 12,000 x 5 = 60,000; fuel 30,000; tickets 3,000 x 4 = 12,000; plan 216,000 + 10% = 237,600, 59,400 each, 47,520 a day; day 1 = 22,000 + 16,000 + 42,000 = 80,000 and the running total ends at 216,000. With 5 nights and no buffer: 232,000, 32,000 over a 200,000 budget (6,400 a day). Limits: one-off costs are placed on day 1; one currency.",
+  "fixed": [
+   "Error read 'Choose a valid how Hotel is counted'; reworded"
+  ],
+  "drop": false
+ },
+ "web/road-trip-fuel-splitter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 600 km at 12 km/L = 50 L x Rs 265 = 13,250 (22.08 a km). 0-300 km shared by 4 (1,656.25 each), 300-450 by 3 (1,104.17), 450-600 by 2 (1,656.25): Hamid and Faraz 4,416.67, Kiran 2,760.42, Usama 1,656.25; plus 500 tolls each; whole rupees 4,917 + 4,917 + 2,156 + 3,260 = 15,250 exactly. Driver not paying: Faraz 7,844, Usama 2,875, Kiran 4,531. Limits: everyone is assumed to start together and riders get off along the way (no mid-route pick-ups); fuel price is a labelled example; tolls are split equally.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/ideal-weight-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 170 cm Asian range 18.5 x 1.7^2 = 53.5 to 22.9 x 1.7^2 = 66.2 kg (118-146 lb); Devine male 50 + 2.3 x 6.93 in = 65.9 kg. New end-to-end feet/inches check: 5 ft 2 in = 62 in = 157.48 cm, standard range 45.9-61.8 kg, Devine female 45.5 + 2.3 x 2 = 50.1, Hamwi female 45.5 + 2.2 x 2 = 49.9. Formula constants match the published Devine, Robinson, Miller and Hamwi values. Limits: adult ranges only (stated); the classic formulas bottom out below 5 ft (stated).",
+  "fixed": [
+   "'5.5 feet 3 inches' was read as 69 inches with no warning; whole feet are now required when inches are given (decimal feet alone still work)",
+   "Feet and inches up to 8 ft 11 in were accepted although centimetres stop at 250; the same 250 cm cap now applies",
+   "An unknown height unit silently fell back to centimetres; now refused with a friendly message",
+   "Tests added for the feet/inches path end to end"
+  ],
+  "drop": false
+ },
+ "web/inflation-impact-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 100,000 at 10% for 10 years: 1.1^10 = 2.59374, cost 259,374.25, buying power 38,554.33, 61.4% lost, prices double in ln2/ln1.1 = 7.3 years. 50,000 at 25% for 3 years: 1.25^3 = 1.953125, cost 97,656.25, buying power 25,600, 48.8% lost, year 1 = 62,500. -10% for a year: cost 90, buying power 111.11 (11.1% gained). Limits: one constant yearly rate; whole years only.",
+  "fixed": [
+   "With deflation the doubling line said 'never (no inflation)'; it now says prices fall each year (test added)"
+  ],
+  "drop": false
+ },
+ "web/json-formatter-and-validator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: checked 2/4-space/tab/minified output, deep key sort, trailing comma at line 3 column 1, and the default summary (object with 3 keys, 7 values, depth 2). Number check now compares each literal with what JSON.parse keeps: 9007199254740993 becomes 9007199254740992 and 1e400 becomes null (warned), while 1234567890123456 (exact below 2^53), 1.50 and 2e3 are not. 200,000 numbers scan in about 0.2 s. Limits: needs well-formed JSON (no comments or JSON5); errors without a position (some browsers) show the browser's message.",
+  "fixed": [
+   "Repeated keys ({\"name\":\"Ali\",\"name\":\"Sara\"}) were silently reduced to the last value in the output; now warned by key name (test added)",
+   "The big-number warning fired for any 16-digit number even when exact, and missed 1e400 turning into null; it now checks whether the value really changes and says what it becomes",
+   "The number scan sliced 400 characters at every position (slow on large files); now a single linear pass",
+   "An error with no position showed a bare engine message; it now starts 'Invalid JSON:'"
+  ],
+  "drop": false
+ },
+ "web/json-to-csv-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: the sample gives columns name, city, address.zip, tags, phone in first-seen order, 'a; b' for the joined list, and RFC 4180 quoting (\"a,b\", doubled quotes); semicolon and tab separators quote only what they must. {\"meta\":{...},\"items\":[25 rows]} takes the items list and says so. Limits: cells starting with = + - @ are written as-is (spreadsheet formula injection is not neutralised); lists of objects inside a row are kept as JSON text.",
+  "fixed": [
+   "The table's Download CSV button saved only the 20 preview rows; the preview now holds every row and shows 20, so both downloads are complete",
+   "An empty nested object ({\"a\":{}}) silently dropped its column; it now keeps an empty column",
+   "A key 'a.b' and a nested a.b collided and one value was lost; the second becomes 'a.b (2)'",
+   "Long numeric IDs (1234567890123456789) were silently rounded in the CSV; now warned",
+   "Unknown separator or list options silently fell back to defaults; now refused",
+   "When rows come from a list inside an object, the app now says which list it used"
+  ],
+  "drop": false
+ }
+}

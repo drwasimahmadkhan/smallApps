@@ -1,0 +1,195 @@
+{
+ "web/simple-interest-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 100,000 at 12% for 3 years = 36,000 interest, 136,000 total, 136,000 / 36 = 3,777.78 a month; 50,000 at 10% for 73 days = 1,000 on a 365-day year and 1,013.89 on a 360-day year; 60,000 at 10% for 18 months = 9,000 split 6,000 + 3,000 in the table. The equivalent reducing-balance rate of a flat loan (21.20% for 12% flat over 36 months) is verified by plugging it back into the EMI formula. Limits: interest is per year only (no per-month rate input); the reducing-rate equivalent assumes equal monthly instalments.",
+  "fixed": [
+   "the equivalent-rate line was relabelled ('Equivalent reducing-balance rate') so it does not read as the loan's own rate"
+  ],
+  "drop": false
+ },
+ "web/loan-comparison-tool": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against standard EMI tables: 1,000,000 at 12% reducing for 60 months = 22,244.45 (334,666.86 interest), at 11% = 21,742.42 (304,545.38 interest, 329,545.38 with 25,000 fees); 8% flat = 400,000 interest and 1,400,000 / 60 = 23,333.33. Bank C saves 5,121.48 against Bank A. True rates are checked by putting them back into the EMI formula on amount minus fees. Limits: fees are upfront only; insurance, tax on fees and variable rates are not modelled; the true rate is a nominal yearly rate (monthly rate x 12).",
+  "fixed": [
+   "offers with different amounts or terms were ranked by total cost, which favours short loans; now ranked by true yearly rate with a plain explanation"
+  ],
+  "drop": false
+ },
+ "web/prepayment-savings-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 1,000,000 at 12% for 60 months has EMI 22,244.4477 and 334,666.86 interest; prepaying 200,000 and keeping the term cuts EMI and interest by exactly 20% (17,795.56, saving 66,933.37). Keeping the EMI, n = -ln(1 - 0.01 x 800,000 / 22,244.45) / ln(1.01) = 44.8, so 45 payments (15 saved) and about 196,440 interest; the app gives 196,458.43 (the last part-payment). At 0%, 500,000 over 50 months with 2,500 extra ends in 40 months. Limits: fixed rate, prepayment made today, prepayment charge as a % of the lump sum only.",
+  "fixed": [
+   "hand check corrected the reference interest to 334,666.86 (exact EMI 22,244.4477); the test now asserts the exact 66,933.37 saving instead of a loose tolerance"
+  ],
+  "drop": false
+ },
+ "web/depreciation-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked textbook cases for cost 100,000, salvage 10,000, 5 years: straight-line 18,000 a year; double declining 40%: 40,000, 24,000, 14,400, 8,640, then 2,960 to reach salvage (same as Excel DDB/VDB); 150% declining: 30,000, 21,000, 14,700, then straight-line 12,150 twice; written-down value 20% with no salvage leaves 100,000 x 0.8^5 = 32,768. Limits: full years only (no part first year), no sum-of-years-digits or units-of-production, and it is not a tax computation.",
+  "fixed": [
+   "the switch-to-straight-line year was guessed by comparing amounts, which could mislabel the capped final year; now tracked directly",
+   "a one-year life showed a 200% rate; the rate is capped at 100%"
+  ],
+  "drop": false
+ },
+ "web/wedding-budget-planner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Defaults checked by hand: catering 300 guests x 2,000 = 600,000 plus other costs 1,490,000 = 2,090,000 planned of 2,500,000, leaving 410,000 (16.4%); paid 380,000, still to pay 1,710,000; 6,967 a guest; catering is 28.7% of spending. Over-budget and overpaid categories are flagged. Limits: one currency, no per-event split (mehndi, barat, walima) beyond what you type as categories.",
+  "fixed": [
+   "catering payments were silently ignored (even unreadable text) when there were no guests; now validated and refused with a clear message"
+  ],
+  "drop": false
+ },
+ "web/price-per-unit-comparator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: rice 1 kg for 450 = 450/kg, 500 g for 250 = 500/kg, 5 kg for 2,100 = 420/kg, so the 5 kg bag is cheapest and the others are 7.1% and 19.0% dearer; 6 x 250 ml for 600 = 400 a litre vs 1.5 l for 420 = 280 a litre; a dozen eggs for 360 equals 30 for 900 (30 each, shown as a tie). Limits: no ounces or pounds; mixing weight with volume is refused rather than guessed.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/pay-raise-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 15% on 100,000 a month = 115,000 (1,380,000 a year, +180,000); with 10% inflation the real raise is 1.15 / 1.10 - 1 = 4.55% and 110,000 is needed just to keep up; a 5% raise with 12% inflation is 1.05 / 1.12 - 1 = -6.25%; 1,200,000 a year + 60,000 = 5%. Inflation is an editable example figure. Limits: before tax.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/hourly-to-salary-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 1,000 an hour, 8 hours x 6 days x 52 weeks = 2,496 hours: 8,000 a day, 48,000 a week, 2,496,000 a year, 208,000 a month; 100,000 a month at 40 hours x 52 weeks = 1,200,000 / 2,080 = 576.92 an hour; 960,000 a year over 48 paid weeks of 40 hours = 500 an hour. Limits: before tax, no overtime rates.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/number-to-words": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 12,34,567.50 = Rupees Twelve Lakh Thirty-Four Thousand Five Hundred Sixty-Seven and Fifty Paisa Only, and One Million Two Hundred Thirty-Four Thousand Five Hundred Sixty-Seven in the international system; 10,00,00,000 = Ten Crore; 10^12 = One Lakh Crore = One Trillion; 12.1 = Twelve and Ten Paisa; 250.01 dollars = One Cent. Digits are parsed as text, so 15-digit amounts are exact. Limits: no arab/kharab wording (crore is repeated, as banks do); 'and' is only offered after hundred.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/number-to-urdu-words": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "All 1-99 words checked against a standard Urdu counting table (e.g. 49 انچاس, 59 انسٹھ, 67 سڑسٹھ, 69 انہتر, 79 اناسی, 99 ننانوے). Hand examples: 1,25,000 = ایک لاکھ پچیس ہزار روپے; 12,34,567.50 = بارہ لاکھ چونتیس ہزار پانچ سو سڑسٹھ روپے اور پچاس پیسے; 1 = ایک روپیہ; 0.01 = ایک پیسہ; 10^9 = ایک ارب; 10^11 = ایک کھرب. Urdu digits typed in are understood. Limits: words are written without aerab and some numbers have accepted spelling variants; no Roman Urdu output.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/morse-code-translator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against the ITU table: SOS = ... --- ..., 'Help me' = .... . .-.. .--. / -- .; PARIS is 43 units plus the 7-unit word gap = the standard 50; SOS is 27 units = 1.62 s at 20 WPM (60 ms dot). Decoding accepts / or | or double spaces between words and • – symbols; unknown codes show as * and are listed. Audio: plays with the browser's Web Audio when 'Play sound' is ticked (untick and tick to replay); the framework has no play button, so it does not replay on every keystroke. Limits: no prosigns or Farnsworth spacing; characters without Morse are skipped and listed.",
+  "fixed": [
+   "double spaces were always read as word breaks, so letters spaced with two spaces in code that also used / were split into words; word breaks now follow / or | when present"
+  ],
+  "drop": false
+ },
+ "web/rot13-caesar-cipher": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked known examples: Caesar 3 ATTACK AT DAWN = DWWDFN DW GDZQ; ROT13 Hello, World! = Uryyb, Jbeyq!; ROT47 Hello = w6==@; Atbash Wizard = Draziw; shift 29 = shift 3. The cracker ranks all 25 shifts by chi-squared distance from English letter frequencies and recovers a shift-7 sentence. Limits: English letters A-Z only; short texts may be ranked wrongly (the app says so and lists every shift).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/word-frequency-counter": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 'The cat and the hat. And THE bat!' = the 3 (37.5%), and 2 (running 62.5%), bat/cat/hat 1 each sharing rank 3; 8 words, 5 different, 3 used once, variety 62.5%; case-sensitive gives 8 different forms; ignoring common words leaves 3. Urdu words are counted. Limits: overlaps with the Keyword Density Checker, but this gives the full ranked list with tie ranks, running totals and custom exclusions rather than top phrases; no stemming (run and running are different words).",
+  "fixed": [],
+  "drop": false
+ },
+ "web/invisible-character-detector": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 'a<ZWSP>b<NBSP>c' has a zero-width space at line 1 column 2 and a no-break space at column 4, cleaned to 'ab c'; a BOM at 1:1 and a right-to-left override at 2:3 are found; Urdu ZWNJ and emoji ZWJ are kept by default (removing them breaks Urdu words and family emoji). Columns count characters, so an emoji is one column. Limits: look-alike letters (homoglyphs) are not detected; tag characters are removed even inside regional flag emoji (the note says so).",
+  "fixed": [
+   "line and paragraph separators were turned into spaces when cleaning; now line breaks",
+   "added a note that tag characters are part of some flag emoji"
+  ],
+  "drop": false
+ },
+ "web/meeting-cost-calculator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 3 developers at 2,000 an hour + a manager on 880,000 a month / 176 hours = 5,000 an hour, so 11,000 an hour, 183.33 a minute and 8,250 for 45 minutes; 4 times a month = 33,000, 396,000 a year. 1,200,000 a year = 568.18 an hour at 176 hours, 710.23 with 25% overhead. Honest limit: the framework recomputes on input only, so there is no ticking clock; the app shows cost per minute and the running cost at 5, 15, 30 and 60 minutes instead, and says so. Paid hours a month is an editable example.",
+  "fixed": [
+   "'1 times' wording in the monthly line"
+  ],
+  "drop": false
+ },
+ "web/budget-planner-50-30-20": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 150,000 splits into 75,000 / 45,000 / 30,000; 1,000 with needs 600 and wants 200 is over by 100 and under by 100, leaving 200 (20%), exactly the savings target; 100,000 with 60,000 + 35,000 spent leaves 5,000, which is 15,000 short of the 20,000 target. Limits: one month at a time, no category breakdown inside needs or wants.",
+  "fixed": [
+   "'0x32' was read as 50 by the shared number parser; plain decimals only now",
+   "spending exactly on plan showed 'Under by 0'; now 'On plan'",
+   "added a savings-vs-target line when both actual amounts are entered",
+   "percentages capped at 100 and actual spending at a sane maximum"
+  ],
+  "drop": false
+ },
+ "web/emergency-fund-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 6 x 120,000 = 720,000 target; 200,000 covers 200,000 / 120,000 = 1.7 months and is 27.8% of the target; 520,000 still needed, 43,333.33 a month over 12 months; 9-month case 1,080,000. Limits: no return on the savings while you build them.",
+  "fixed": [
+   "the progress bar was always drawn full width (a single bar is scaled to itself) and showed a bare number; now saved and target bars on one money scale plus a % line",
+   "'0x10' style input was accepted; now refused"
+  ],
+  "drop": false
+ },
+ "web/fuel-cost-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 380 km x 2 / 12 km per litre = 63.3 litres x 265 = 16,783.33, 22.08 per km; 8 litres per 100 km over 200 km = 16 litres; 12 km per litre = 100 / 12 = 8.3 litres per 100 km; a 2 km trip needs 0.17 litres. Fuel price is the user's own figure, not a claim of today's price.",
+  "fixed": [
+   "fuel price had no upper limit, so absurd prices could overflow; capped",
+   "very short trips showed 0.2 or 0 litres; small amounts now keep 2 decimals",
+   "'0x10' style input was accepted; now refused",
+   "added the average in the other unit (km/l and l/100 km)"
+  ],
+  "drop": false
+ }
+}

@@ -3,12 +3,12 @@
   else root.SmallApp = factory(root.SmallLib);
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
-  const meta = { slug: 'energy-converter', name: 'Energy Converter', tagline: 'Joules, calories, kWh and BTU', features: ['Electricity units (kWh) and food calories', 'BTU for air conditioners', 'All units at once'] };
+  const meta = { slug: 'energy-converter', name: 'Energy Converter', tagline: 'Joules, calories, kWh and BTU', features: ['Electricity units (kWh) and food calories', 'BTU, and MMBtu for gas prices', 'All units at once'] };
   const UNITS = [
     { id: 'j', label: 'Joules', factor: 1 }, { id: 'kj', label: 'Kilojoules', factor: 1000 }, { id: 'cal', label: 'Calories (small)', factor: 4.184 },
     { id: 'kcal', label: 'Kilocalories (food Calories)', factor: 4184 }, { id: 'wh', label: 'Watt-hours', factor: 3600 },
     { id: 'kwh', label: 'Kilowatt-hours (units)', factor: 3.6e6 }, { id: 'btu', label: 'BTU', factor: 1055.05585262 },
-    { id: 'ev', label: 'Electronvolts', factor: 1.602176634e-19 }];
+    { id: 'ev', label: 'Electronvolts', factor: 1.602176634e-19 }, { id: 'mmbtu', label: 'MMBtu (million BTU, gas)', factor: 1055055852.62 }];
   const OPTIONS = UNITS.map(u => ({ value: u.id, label: u.label }));
   const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
   /** Readable number: about 8 significant digits, powers of ten for very small or very large values. */
@@ -49,7 +49,7 @@
       const c = convertAll(UNITS, x, v.from, v.to || 'kcal');
       const joules = c.rows.find(r => r.id === 'j').value;
       return result(c, v.from, [{ label: 'Runs a 100 W bulb for', value: show(joules / 100 / 3600) + ' hours' }],
-        'One electricity unit on your bill is 1 kWh. Food labels use kilocalories (kcal), written as Calories.');
+        'One electricity unit on your bill is 1 kWh. Food labels use kilocalories (kcal), written as Calories. Gas prices in Pakistan are set in rupees per MMBtu (million BTU).');
     }
   };
   return { meta, spec, UNITS, show };

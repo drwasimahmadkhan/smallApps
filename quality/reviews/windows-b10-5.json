@@ -1,0 +1,166 @@
+{
+ "windows/json-viewer-desktop": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: {name, items:[{id:1, price:1.10},{id:2}], ok:true, x:null} holds 10 values (root, name, items, 2 items, id, price, id, ok, x) and nests 3 levels deep ($.items[0].id); depth 1 lists 5 rows, depth 2 adds items[0] and items[1] = 7; items[-1] opens $.items[1]; price shows 1.10 (not 1.1) and a 5000-digit number keeps every digit; '{\"a\": 1,\\n \"b\": 2,}' is refused at line 2, column 8 (the stray comma). JSON Lines and UTF-16 files open; duplicate keys and NaN/Infinity are reported. Honest limits: the framework has no expandable tree widget, so the 'tree' is an indented table opened a branch at a time with 'Start at path' and 'Levels to show' (paths are copied from the first column); files up to 100 MB because the whole document is parsed into memory; at most 5000 rows per view.",
+  "fixed": [
+   "a 50 MB string was copied whole just to show 120 characters (now cut before quoting)",
+   "the size cap was lowered from 200 to 100 MB: parsed JSON takes several times its file size in memory",
+   "a negative index like items[-1] showed a negative path in the table (now turned into the real index)"
+  ],
+  "drop": false
+ },
+ "windows/log-file-viewer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on a 10-line log: INFO x3, DEBUG x1, WARN x1, ERROR on line 4 with its 'Traceback' line 5 and indented line 6 counted as ERROR, plus a lower-case 'error' on line 9 = 4 errors; 'Errors only' lists lines 4, 5, 6, 9 and with 'last 2' lines 6 and 9; 'Warnings and errors' = 5 lines; 'errors were not found' is not the level word ERROR. A 200,000-line file returns its last 3 lines numbered 199998-200000. CRLF and UTF-16 logs read correctly. Honest limits: 'tail' means the last N lines when you press Show; there is no live follow (the framework has no timer), so press Show again to refresh. The whole file is read once per Show (fast, constant memory), but a single line of hundreds of MB with no line breaks would be read into memory. Levels are guessed from words like ERROR/WARN in the first 100 characters of a line.",
+  "fixed": [
+   "'FAILURE' and 'FINE' were treated as level words, so 'Login failure' or 'all fine' lines were mis-levelled (removed)"
+  ],
+  "drop": false
+ },
+ "windows/regex-tester-desktop": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 7,
+  "note": "Checked by hand: \\b03\\d{2}-?\\d{7}\\b on 'Call 0300-1234567 or 03211234567.' finds 0300-1234567 at line 1 column 6 ('Call ' is 5 characters) and 03211234567 at column 22, plus line 3 column 7 = 3 matches on 2 lines; named group net=0300; \\g<net>-XXXXXXX gives 0321-XXXXXXX; i/m/s flags change 'Error ERROR error' from 1 to 3 matches, ^\\w+ on 'a\\nb' from 1 to 2, a.b on 'a\\nb' from 0 to 1; CRLF files do not hide $. Bad patterns report Python's reason and position; a replacement using \\3 with one group is refused before running. Honest limits: Python's regex flavour only; Python cannot stop a running regex, so a pattern with catastrophic backtracking on a big file can keep the window busy (files are capped at 20 MB); files are only read, the replacement is a preview.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/csv-editor": {
+  "useful": 7,
+  "complete": 6,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand on Name,City,Phone,Price with 4 rows: replace \"Lhr\" with \"Lahore\" in City changes 2 cells; delete rows where Phone is empty removes Bilal; set 1 Price = 300; add row Hina; sort by Price desc puts \"1,500\" > 1200 > 300 > 75 (as numbers; as text 75 would lead); the saved file was compared byte for byte, keeps 03001234567's leading zero, CRLF endings and the quoted \"1,500\". A BOM + semicolon file with Urdu round-trips unchanged; blank or repeated headings show as 'Column 2' / 'Name (2)' but are saved exactly as written. Honest limits: the framework's table is read-only, so the 'grid' shows the file with row numbers and the edits are typed as short commands (set/add/delete/rename/sort/replace) applied in order, which is the closest honest version of grid editing; files up to 50 MB; quoting is rewritten minimally (values unchanged). Saving over the original needs a tick and keeps a .bak; another existing file is never replaced.",
+  "fixed": [
+   "blank and repeated headings broke the grid (duplicate column ids) and blank ones were saved back as 'Column 3'; they now show unique names but are saved unchanged",
+   "'sort by Price asc' was read as a column called 'Price asc'"
+  ],
+  "drop": false
+ },
+ "windows/base64-file-encoder": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked against RFC 4648 section 10 vectors: '' -> '', f -> Zg==, fo -> Zm8=, foo -> Zm9v, foob -> Zm9vYg==, fooba -> Zm9vYmE=, foobar -> Zm9vYmFy, and back; bytes FB FF -> +/8= (standard) and -_8= (URL-safe). 57 bytes make exactly one 76-character MIME line, the 58th byte starts a second ('YQ=='); a 4-byte PNG header -> data:image/png;base64,iVBORw==; 2560 bytes -> 4 x ceil(2560/3) = 3416 characters, 33.4% bigger. Decoding names the file from .b64.txt, a data URI type or the file signature (GIF89a -> .gif, %PDF -> .pdf), reads Notepad 'Unicode' files and never overwrites. Bad Base64 names the first bad character and its position. Limits: 100 MB per file, 400 MB per run; results over 1,000,000 characters are saved rather than shown.",
+  "fixed": [
+   "a run over many big files kept every file and its Base64 in memory at once (now one file at a time, with a total cap)",
+   "Base64 saved by Notepad as 'Unicode' (UTF-16) could not be decoded",
+   "with 'save' ticked the Base64 of a single small file was saved but no longer shown for copying"
+  ],
+  "drop": false
+ },
+ "windows/hash-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked against published vectors: 'abc' -> MD5 900150983cd24fb0d6963f7d28e17f72, SHA-1 a9993e36...9cd0d89d, SHA-256 ba7816bf...f20015ad; empty file -> d41d8cd9...8427e and e3b0c442...7852b855; one million 'a' -> SHA-1 34aa973c...6534016f and SHA-256 cdc76e5c...c7112cd0, the same when read in 4 KB blocks. A pasted hash with spaces and capitals is matched to the right file and its length picks the algorithm (64 -> SHA-256) even if that box was unticked. Saved checksums.sha256 is in sha256sum format ('hash *sub/e.txt') and is not hashed on the next run. Links and junctions in a folder are not followed. Limits: 10,000 files per run; MD5/SHA-1 are flagged as not for security.",
+  "fixed": [
+   "a file picked in the list and also inside the chosen folder was hashed and listed twice"
+  ],
+  "drop": false
+ },
+ "windows/code-line-counter": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: a 10-line Python file (shebang, two-line docstring, blank, 'import os  # comment', blank, def, a two-line string assigned to s, return) = 3 comment, 2 blank, 5 code (the assigned triple-quoted string is code, not a docstring); a JS file with '/* block ... */ let x = 1;', a '/*' inside a string, and code before a trailing '/*' = 4 comment, 1 blank, 3 code; Batch REM/::, Lua --[[ ]] and HTML <!-- --> handled; project total 8 code lines, Python 62.5% (5/8), 7 comment lines = 88 per 100 code lines. node_modules, .min.js and files over 5 MB are skipped and reported. Honest limits: a fast line classifier like cloc, not a parser: multi-line JS template strings, regex literals containing /* and Ruby =begin blocks can be mis-counted; 40 languages by file extension only.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/todo-comment-finder": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand on a Python and a JS file: '# TODO(ali): handle Urdu names' -> TODO, line 1, who=ali, note 'handle Urdu names'; '# FIXME - off by one' -> FIXME line 3; '/* HACK: ... */' drops the closing */; ' * BUG[sara] ...' inside a block comment is found with who=sara; print('TODO list') is not a note (tag in a string before any comment mark) unless 'Only in comments' is off; 'todo' only with match case off; TODOS never. node_modules skipped; binary files counted as skipped. Honest limits: 'in a comment' means a comment mark of the file's language appears earlier on the same line, so a tag inside a string after a // inside that string still counts, and tags inside Python docstrings are missed when 'Only in comments' is on.",
+  "fixed": [
+   "the comment marks ' ; and -- applied to every language, so print('TODO') in Python or a-- in C counted as comments; they now apply only to VB, INI/ASM and SQL/Lua files"
+  ],
+  "drop": false
+ },
+ "windows/build-artifact-cleaner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand on a projects folder: __pycache__ (100 B), pkg.egg-info (2 B) and build next to setup.py (8 B), bin and obj next to App.csproj (1000 + 10 B), target next to Cargo.toml (50 B) are found = 6 folders, 1170 B = 1.1 KB; docs/build with no project file beside it is ignored; web/dist that itself holds a package.json is listed as Kept; nothing inside node_modules is entered. Deleting removed the 6 folders, and a folder link inside __pycache__ pointing outside was removed as a link only: the file it pointed to is still there. Listing never deletes; deleting needs the tick plus a confirmation. Honest limits: deletion is permanent (not the Recycle Bin, which the framework cannot reach portably); 'build' next to package.json is deliberately not included because old Vue/webpack templates keep config source there; a generic 'dist' next to package.json may be a committed library build.",
+  "fixed": [
+   "'build' next to package.json was treated as output, but old Vue/webpack templates keep build scripts there (rule removed)",
+   "a 'build' or 'bin' folder that is itself a project (holds .git, package.json, a .csproj ...) is now left alone"
+  ],
+  "drop": false
+ },
+ "windows/node-modules-cleaner": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand with a fixed clock: old-shop's own newest file is 90 days old (npm's 1-day-old files inside node_modules do not count), its node_modules holds 3000 + 1000 B = 3.9 KB including a nested node_modules (part of the same folder, not listed twice); new-app (2 days) is left out by the 30-day limit; a node_modules with no package.json beside it (like AppData\\\\Roaming\\\\npm) is listed as Kept and never deleted; 0.002 MB (2097 B) keeps only old-shop. Deleting removed old-shop/node_modules, kept src/, and a linked package (npm link) was unlinked without touching its target. Honest limits: deletion is permanent (npm install brings it back); 'last changed' looks at up to 20,000 of the project's own files.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/batch-image-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: a big-endian 16-bit TIFF (values 0, 32896, 65535, 16448, as scanners write) saved as PNG stays 16-bit with the same values; as BMP it becomes 0, 128, 255, 64 (v x 255 / 65535); a 32-bit TIFF holding 0..100000 is scaled by its maximum (70000 -> 45874 in 16-bit, 178 in 8-bit) instead of clipping; every format still round-trips 2 images; orientation-6 JPG saved upright 40x60 with orientation 1 and the camera name kept. Recursive scans skip junctions/links and the app's own 'converted ...' folders, so a second run converts 2 images again, not 4. Limits: animated GIFs keep the first frame; float TIFFs become 8-bit.",
+  "fixed": [
+   "big-endian 16-bit TIFFs and 32-bit images came out pure white when converted to PNG or TIFF (Pillow turned them to RGB, clipping); now kept as 16-bit",
+   "32-bit images with values above 65535 were clipped to white in JPG/BMP/WebP; now scaled by their maximum",
+   "'Include subfolders' walked into Windows junctions (Path.rglob) and re-converted the 'converted ...' folders made by earlier runs"
+  ],
+  "drop": false
+ },
+ "windows/batch-image-resizer": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 4000x3000 fit 1920x1080 -> 1440x1080; 3000x2000 fit 800x800 -> 800x533; height 500 -> 750x500; a 16x4 big-endian 16-bit TIFF (left 1028, right 59881) halved to 8x2 gives the same pixels as the little-endian copy, 1028 and 59881 at the far edges, saved as 16-bit TIFF; as BMP 4 and 233 (1028 x 255/65535 = 4, 59881 x 255/65535 = 233). Before, big-endian 16-bit images resampled to wrong values and saved white. Recursive runs skip junctions/links and the 'resized' folders from earlier runs. An unknown 'Save as' format is refused.",
+  "fixed": [
+   "big-endian 16-bit TIFFs were resampled with wrong values and saved as white RGB; 32-bit and float TIFFs saved white or black",
+   "'Include subfolders' walked into junctions and resized the 'resized' folder from the previous run again",
+   "an unknown 'Save as' value silently kept the original format"
+  ],
+  "drop": false
+ },
+ "windows/exif-cleaner": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: a phone-style JPG (photo with GPS followed by a second, GPS-tagged picture after its end marker, like an MPF depth map) now comes out as one picture ending at its own EOI, pixels identical, in both modes; the end-of-image scan skips stuffed FF 00 and restart markers (a 16-byte sample ends at byte 13). A TIFF with XMP holding GPSLatitude and IPTC city 'Lahore' in 'location only' mode keeps the camera name but neither XMP nor IPTC (as JPGs already did). A PNG text note with a home address is dropped and reported as 'text notes'. Earlier checks still pass: orientation kept as a tag on JPG with pixels byte-identical, TIFF date taken 2024:05:06 07:08:09 kept in location-only mode. Recursive scans skip junctions and 'cleaned' folders.",
+  "fixed": [
+   "pictures appended after the main JPG (phone depth maps and previews) kept their own EXIF with GPS: they and their MPF index are now dropped",
+   "'Remove location only' on TIFF kept the XMP and IPTC blocks, which can hold GPS and place names",
+   "PNG text notes and WebP/PNG XMP were removed but reported as 'nothing found'",
+   "'Include subfolders' walked into junctions and cleaned the previous run's 'cleaned' folder again"
+  ],
+  "drop": false
+ },
+ "windows/file-organizer-by-date": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: modified 2020-02-29, 2020-03-01, 2021-03-31 -> 2020-02, 2020-03, 2021-03; EXIF 2019:07:04 10:00 beats an mtime of 2021-02-03; two a.txt -> a.txt and a (2).txt and a second recursive run moves nothing. New: a folder link (junction on Windows) to a Documents folder holding tax.pdf from 2019 is not followed, so the PDF stays where it is (before, Path.rglob walked into junctions and would have moved it into a 2019-04 folder); with Copy ticked, running again copies nothing new (identical copy recognised) while a different file with the same name still becomes 'a (2).jpg'. Unknown layouts are refused instead of silently using Year / Month; files that could not be read or moved are now named in the note. Limits: HEIC dates come from the file date (Pillow cannot read HEIC).",
+  "fixed": [
+   "'Include subfolders' walked into Windows junctions, so files stored elsewhere could be moved into the date folders",
+   "with 'Copy instead of move', every rerun made another 'name (2)' copy of every file",
+   "an unknown layout silently fell back to Year / Month",
+   "unreadable files and files that failed to move were only counted, not named"
+  ],
+  "drop": false
+ }
+}

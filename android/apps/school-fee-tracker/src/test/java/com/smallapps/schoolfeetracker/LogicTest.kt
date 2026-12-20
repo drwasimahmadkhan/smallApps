@@ -30,6 +30,13 @@ class LogicTest {
         assertThrows(InputError::class.java) { run(mapOf("kids" to "Ali, -5, 2")) }
         // 14 months paid in a 12-month year used to be accepted and silently capped.
         assertEquals("Ali has 14 months paid, more than the 12 months in the school year.", assertThrows(InputError::class.java) { run(mapOf("kids" to "Ali, 100, 14")) }.message)
-        assertThrows(InputError::class.java) { run(mapOf("kids" to "Ali, 12,500, 5")) }
+        assertThrows(InputError::class.java) { run(mapOf("kids" to "Ali, 12,50, 5")) }   // badly grouped fee
+    }
+
+    @Test fun groupedFeesAreRead() {
+        // The same children as the defaults with the fees written 12,500 / 9,800 / 7,500 give the same totals.
+        val o = run(mapOf("kids" to "Ali, 12,500, 5\nFatima, 9,800, 6\nHassan, 7,500, 4", "annual" to "8,000"))
+        assertEquals("27,500", o.items[0].second); assertEquals("29,800", o.items[1].second); assertEquals("381,600", o.items[2].second)
+        assertEquals(run().items, o.items); assertEquals(run().rows, o.rows)
     }
 }

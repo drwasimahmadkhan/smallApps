@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { convert, spec, toDelimited } = require('./logic.js');
+const { convert, spec, toDelimited, lossyNumber } = require('./logic.js');
 
 test('columns from all rows, nested flattened', () => {
   const t = convert('[{"a":1,"b":{"c":2}},{"a":3,"d":null,"e":"x"}]');
@@ -9,7 +9,7 @@ test('columns from all rows, nested flattened', () => {
 test('arrays joined or JSON', () => { assert.equal(convert('[{"t":["a","b"]}]', { arrays: 'join' }).rows[0][0], 'a; b'); assert.equal(convert('[{"t":["a"]}]', { arrays: 'json' }).rows[0][0], '["a"]'); });
 test('object wrapping an array, and plain values', () => {
   assert.equal(convert('{"data":[{"x":1},{"x":2}]}').rows.length, 2);
-  assert.deepEqual(convert('[1,"two"]'), { columns: ['value'], rows: [[1], ['two']] });
+  assert.deepEqual(convert('[1,"two"]'), { columns: ['value'], rows: [[1], ['two']], from: '' });
 });
 test('defaults: 2 rows, 5 columns in first-seen order', () => {
   const r = spec.compute({ json: '[{"name":"Ali","city":"Lahore","address":{"zip":"54000"},"tags":["a","b"]},{"name":"Sara","city":"Karachi","phone":"0300"}]', arrays: 'join', delimiter: ',' });
@@ -29,4 +29,23 @@ test('bad JSON, empty array and empty input', () => {
   assert.throws(() => convert('{bad'), /not valid JSON/);
   assert.throws(() => convert('[]'), /empty/);
   assert.throws(() => convert('   '), /Paste some JSON/);
+});
+test('empty objects keep their column and clashing dotted names keep both values', () => {
+  assert.deepEqual(convert('[{"a":{},"b":1}]'), { columns: ['a', 'b'], rows: [['', 1]], from: '' });
+  assert.deepEqual(convert('[{"a.b":1,"a":{"b":2}}]').columns, ['a.b', 'a.b (2)']);
+  assert.deepEqual(convert('[{"a.b":1,"a":{"b":2}}]').rows, [[1, 2]]);
+});
+test('says which list was used, keeps every row for the CSV download and warns about long IDs', () => {
+  const rows = Array.from({ length: 25 }, (_, i) => ({ id: i + 1 }));
+  const r = spec.compute({ json: JSON.stringify({ meta: { n: 25 }, items: rows }), arrays: 'join', delimiter: ',' });
+  assert.equal(r.items[2].value, 'the "items" list');
+  assert.equal(r.table.rows.length, 25);
+  assert.equal(r.table.limit, 20);
+  assert.equal(lossyNumber('[{"id":1234567890123456789,"s":"9999999999999999999"}]'), '1234567890123456789');
+  assert.equal(lossyNumber('[{"id":123456789012,"x":0.5,"y":-2e3}]'), '');
+  assert.match(spec.compute({ json: '[{"id":1234567890123456789}]', arrays: 'join', delimiter: ',' }).note, /1234567890123456789 is too long/);
+});
+test('refuses unknown separators and list styles', () => {
+  assert.throws(() => spec.compute({ json: '[{"a":1}]', arrays: 'join', delimiter: '|' }), /Choose a valid separator/);
+  assert.throws(() => spec.compute({ json: '[{"a":1}]', arrays: 'xml', delimiter: ',' }), /Choose a valid way to write lists/);
 });

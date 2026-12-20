@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -13,10 +14,10 @@ data class Spend(val date: java.time.LocalDate, val category: String, val amount
 /** Lines like "2026-12-01, Food, 850, lunch" (date, category, amount, optional note). */
 fun parseSpends(text: String?): List<Spend> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3..4, limit = 4)
         if (p.size < 3) fail("Line ${i + 1}: write date, category, amount, like \"2026-12-01, Food, 850\".")
-        Spend(Dates.parse(p[0], "the date on line ${i + 1}"), p[1].ifEmpty { "Other" }.replaceFirstChar { it.uppercase() },
-            Num.parse(p[2], "Amount on line ${i + 1}", positive = true, max = 1e12), p.drop(3).joinToString(", "))
+        Spend(Dates.parse(p[0], "the date on line ${i + 1}"), p[1].ifEmpty { "Other" }.take(40).replaceFirstChar { it.uppercase() },
+            Num.parse(p[2], "Amount on line ${i + 1}", positive = true, max = 1e12), p.getOrElse(3) { "" })
     }
     if (out.isEmpty()) fail("Add at least one expense.")
     return out

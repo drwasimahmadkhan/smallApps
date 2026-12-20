@@ -4,7 +4,7 @@ Move photos and files into year/month folders.
 
 - **Platform:** Windows 10/11 (also runs on macOS/Linux with Python)
 - **Category:** Files & Folders
-- **Extra libraries:** Pillow
+- **Extra libraries:** Pillow==13.0.0
 
 ## Options
 

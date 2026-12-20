@@ -11,10 +11,14 @@ import com.smallapps.common.fail
 data class Line(val name: String, val amount: Double)
 
 fun parseLines(text: String?, basic: Double, what: String): List<Line> =
-    text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
+    text.orEmpty().lines().withIndex().filter { it.value.isNotBlank() }.map { (i, raw) ->
+        val line = raw.trim()
         val m = Regex("""^(.*?)\s*([\d,.]+)\s*(%?)$""").matchEntire(line) ?: fail("$what line ${i + 1}: write a name then an amount, like \"Medical 3000\" or \"Fund 8%\".")
+        // "Arrears -500" would otherwise be read as a name "Arrears -" and a positive 500.
+        if (m.groupValues[1].trimEnd().endsWith("-") || m.groupValues[1].trimEnd().endsWith("−"))
+            fail("$what line ${i + 1}: amounts cannot be negative. Put money taken off under deductions.")
         val n = Num.parse(m.groupValues[2], "$what line ${i + 1}", min = 0.0, max = 1e10)
-        Line(m.groupValues[1].ifBlank { "$what ${i + 1}" }, if (m.groupValues[3] == "%") basic * n / 100 else n)
+        Line(m.groupValues[1].trim().ifBlank { "$what ${i + 1}" }, if (m.groupValues[3] == "%") basic * n / 100 else n)
     }
 
 fun buildSpec() = AppSpec(

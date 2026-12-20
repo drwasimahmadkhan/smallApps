@@ -17,8 +17,7 @@ def compute(v: dict) -> Result:
     color = core.parse_color(v["color"])
     paths = collect(v["files"], v["folder"], bool(v["recursive"]))
     out = output_dir(v["out"], paths[0], "with border")
-    rows, ok = run_batch(paths, out,
-                         lambda p: (core.add_border(p, value, v["unit"], color, shape), p.suffix.lower(), 92))
+    rows, ok = run_batch(paths, out, lambda p: core.border_job(p, value, v["unit"], color, shape))
     return Result(items=[("Images", f"{ok} of {len(paths)}"), ("Colour", "#%02x%02x%02x" % color),
                          ("Folder", str(out))],
                   columns=["Image", "Saved as", "Size", "File size"], rows=rows)

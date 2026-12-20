@@ -1,0 +1,153 @@
+{
+ "windows/hidden-files-viewer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand on a fake USB drive: desktop.ini (hidden+system, 100 B), a hidden 'photos' folder holding 1000 + 500 + 250 B, photos.lnk next to it, docs/~$report.docx (hidden, 162 B) and runme.vbs (hidden, 50 B) -> 4 items, 3 files / 1 folder, 1 system, photos shown as 1.7 KB with 3 files inside and flagged as the USB shortcut virus, space used 100 + 1750 + 162 + 50 = 2062 B = 2.0 KB; top level only drops ~$report.docx and gives 1.9 KB; 'System only' lists just desktop.ini; a real hidden file is found on this system (Hidden flag on Windows, dot name elsewhere). Limits: outside Windows nothing is a system file and only dot names count as hidden; sizes are file lengths, not size on disk; the 'What it is' hints cover common Windows/Mac/Office/USB-virus names only; links and junctions are listed but not opened.",
+  "fixed": [
+   "With 'Include subfolders' off, hidden folders were not sized, so 'Space used by hidden files' undercounted: hidden folders are now always measured (test)",
+   "Junction check trusted the directory listing's reparse tag; it now looks again with lstat when the tag is missing"
+  ],
+  "drop": false
+ },
+ "windows/file-timestamp-editor": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: '06/05/2024 2:30 pm' = 6 May 2024 14:30 (day first), '-1d 3h' = -97,200 s, '-1:30' = -5,400 s, '+1 week, 2 days' = 9 days; two files set to 2024-05-06 14:30 (preview leaves 2020-03-01 12:00 untouched, apply changes both, a re-run says 'already right'); a folder shift of -1d 3h moves IMG_1.JPG from T0 to T0 - 97,200 s and leaves notes.txt alone; -15000 days would land in 1979 so both files are skipped; a JPEG with EXIF DateTimeOriginal 2023:12:25 08:15:00 gets that modified date, a .txt is skipped. Limits: the created date can only be changed on Windows (SetFileTime; its test runs on Windows CI only), elsewhere the app refuses it plainly; dates are local time; folders' own dates are not changed; dates are limited to 1980-2099.",
+  "fixed": [
+   "The date parser turned dots into colons, which broke dates such as 06.05.2024; removed"
+  ],
+  "drop": false
+ },
+ "windows/file-attribute-manager": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand (USB shortcut-virus repair): photos (H+S folder), docs (H+S+A folder), docs/inner.txt (H+A), a.txt (R+A) and three plain files; Clear Hidden + Clear System -> 7 matching, 3 will change (docs -HSA -> ---A, docs/inner.txt -H-A -> ---A, photos -HS- -> ----), 4 already right; preview changes nothing; apply changes files before folders and a second run finds 0 to change; Set Read-only on *.docx (Files only) really removes write permission from report.docx and sub/Old.DOCX but not notes.txt, and Clear restores it. Limits: hidden, system and archive exist only on Windows (elsewhere each such change is reported as failed per item); SetFileAttributesW is exercised only on Windows CI; links and junctions are never changed; the Windows folder, Program Files, ProgramData and a whole system drive are refused.",
+  "fixed": [
+   "Rows were in walk order (a subfolder's items after later siblings); now sorted by path",
+   "The 'can break Windows' guard only applied with subfolders on; choosing C:\\ top level could still clear System on pagefile.sys and System Volume Information, so it now always applies"
+  ],
+  "drop": false
+ },
+ "windows/batch-file-copier": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: a.pdf 100 B, b.docx 200 B, c.txt, ~$b.docx (excluded), sub/d.pdf 300 B, sub/deeper/a.pdf 400 B with *.pdf; *.DOCX -> 4 files, 1000 B; copy keeps the tree and the original modified date; flat copy with 'Keep both' gives a.pdf and 'a (2).pdf' (the deeper one), with 'Skip' the second a.pdf is skipped as 'same name as a.pdf'; second run with Skip skips all 4; 'Replace if newer' replaces a.pdf edited an hour later but not b.docx touched 1 s later (2-second FAT slack); a target inside the source is left out of the search; a symlinked folder is not followed. Limits: name patterns only (no folder patterns or size/date filters); paths over 260 characters need Windows long-path support turned on, otherwise those copies are reported as failed.",
+  "fixed": [
+   "Each copy went through 'NAME.part', which would have overwritten a user's own file of that name in the target; the temporary name is now unique"
+  ],
+  "drop": false
+ },
+ "windows/path-copier": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: picked 'b report.pdf;a.txt' -> two full paths in picked order, character count equals the text length; Name A to Z + quotes + semicolons -> \"...a.txt\";\"...b report.pdf\"; folder with subfolders in folder-then-name order: names 'a.txt, b report.pdf, c.pdf', stems 'a, b report, c', relative 'a.txt', 'b report.pdf', 'sub/c.pdf' (with the system's separator), forward slashes, and a file link ending /Client%20Files/b%20report.pdf; space-separated list quotes only 'b report.pdf'; picked files without a folder are made relative to the folder they share; duplicates are removed. Limits: the clipboard is set with the Windows clipboard API (tests replace it, so only Windows users exercise it; elsewhere the list is shown to copy by hand); it cannot be added to Explorer's right-click menu.",
+  "fixed": [
+   "The fallback message told users to copy the text, but the window's Copy button also copies the summary lines; it now says to select the list and press Ctrl+C"
+  ],
+  "drop": false
+ },
+ "windows/image-folder-gallery-exporter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: b.jpg 400x200 -> 100x50 thumbnail, rot.jpg 300x200 with EXIF orientation 6 -> upright 67x100, broken.jpg skipped, notes.txt ignored; links ../Eid%202024/a.png etc. resolve to the originals; 'Smaller copies' with date order puts b (10 Apr) before rot (11 Apr) and a.png (no EXIF, file date) last, keeps rot at 200x300 (never enlarged); title '<Eid & Family>' is escaped; a non-empty output folder gets a new 'gallery' subfolder; a 16-bit grey scan (32768) gives a thumbnail pixel near 127.5 instead of white; a second run does not pick up the first gallery's thumbnails. Limits: one page with thumbnails linking to full photos (no slideshow); HEIC and RAW photos are not read; 'link to originals' galleries only work on this computer, the copy options make a portable folder.",
+  "fixed": [
+   "Thumbnails were numbered by position in the folder, leaving gaps after unreadable photos; they are numbered by photos added",
+   "Full-size copies now keep their dates (copy2)"
+  ],
+  "drop": false
+ },
+ "windows/media-library-indexer": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand with files built from the format specs: MP3 with ID3v2.3 (Latin-1 title, UTF-16 Urdu artist, UTF-8 album, year) and a Xing header of 3000 frames -> 3000 x 1152 / 44100 = 78.4 s = 1:18; a constant 128 kbit/s MP3 of 300 x 417-byte frames with an ID3v1 tag -> 125,100 x 8 / 128,000 = 7.8 s = 0:08, title/artist/year from ID3v1; M4A mvhd 44100 x 215 -> 3:35 with iTunes title/artist/year; FLAC STREAMINFO 44100 Hz x 185 s -> 3:05 with Vorbis TITLE/ARTIST/DATE; WAV 16,000 frames at 8 kHz -> 0:02; AVI 3000 frames x 40 ms -> 2:00; music total 488.2 s = 8:08, 4 artists; CSV saved as 'list (2).csv' beside an existing list.csv (never replaced), UTF-8 with BOM for Excel; empty, noisy, cut and lying headers give a blank length without stopping the scan. Limits: no length for MKV, WebM, OGG, Opus, WMA (no standard-library reader), so they show blank; VBR MP3 without a Xing/VBRI header is estimated from the first frame's bit rate; QuickTime-style .mov tags are not read.",
+  "fixed": [
+   "Big AVI files (OpenDML, over 1 GB) showed only the first segment's length; the dmlh total frame count is now used"
+  ],
+  "drop": false
+ },
+ "windows/file-hash-database": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: the saved list holds 'ba7816bf...f20015ad,3,1700000000.000,a.txt' for a.txt = 'abc' (the FIPS 180-2 SHA-256 example); Thumbs.db is skipped and the list file in the folder is never counted as new; after editing b.txt (5 -> 11 bytes, new date), changing one byte of c.txt with size and date kept, deleting d.txt, moving e.txt to sub/e2.txt and adding f.txt: c.txt 'Changed, date not' (listed first, possible damage), b.txt 'size 5 -> 11 bytes', d.txt Missing, sub/e2.txt 'Moved or renamed, was e.txt', f.txt New, 1 unchanged; quick mode cannot see c.txt (as its label warns); renaming a.txt to A.TXT counts as unchanged (Windows names ignore case). Limits: SHA-256 only; the list stores relative paths, so it follows the folder if moved; 'Save' replaces an earlier list at the same place after a confirmation.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/disk-usage-report": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: Movies 3000 + 1000, R&D 500 + 250, loose.zip 200 + readme 50, Empty folder -> total 5000 B (4.9 KB), Movies 80.0%, R&D 750 B 15.0%, loose files 5.0%, Empty 0 B; 6 files in 4 folders; kinds Videos 4000, Documents 750, Archives 200, Other 50; largest 3000, 1000, 500; the HTML escapes R&amp;D, draws the Movies bar at width 80.0%, has no outside links, shows the fixed date 16 Dec 2026 10:30; an existing report.html is kept and 'report (2).html' written; a symlink loop is not followed (1 link noted). Limits: sizes are file lengths, not size on disk; only the top level is broken down by folder (types and the largest files cover the whole tree); the report is a snapshot, not live.",
+  "fixed": [
+   "A junction at the top level was listed as an empty 0 B folder; links are now left out of the folder list"
+  ],
+  "drop": false
+ },
+ "windows/folder-sync-mirror": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: source a.txt (new), b.txt 4 B vs backup 2 B, c.txt same, d.txt same bytes saved an hour later, sub/e.txt (new), emptydir, Thumbs.db skipped; backup-only old.txt and gone/f.txt -> preview: 2 new, 2 changed, 2 extra files + 1 extra folder, 1 same, 3 + 5 + 4 + 4 = 16 B to copy, nothing changed; Mirror now updates b to 4 B, keeps d's new date, creates emptydir, moves old.txt and gone/f.txt into '_removed by mirror/2026-12-16 103000', removes the empty 'gone', leaves the backup's Thumbs.db; a second preview finds 5 the same and nothing to do; Keep leaves extras, Delete removes them; content mode finds a one-byte change that size-and-date misses; file-vs-folder clashes are reported and left alone; an unreadable source folder never makes its backup copy 'extra'. Limits: one way only (changes made in the backup are overwritten); no scheduling (run it yourself or use Task Scheduler); a name that differs only in case keeps the backup's spelling; long paths need Windows long-path support.",
+  "fixed": [
+   "A source subfolder that could not be read made its whole backup copy look 'extra', so Delete would have removed it: such files are now never treated as extra (test)",
+   "The 'top of a drive' guard came after the 'one inside the other' check, so it could never trigger for a backup on the same drive; reordered (test)",
+   "A file whose name differed only in case was copied from the backup's spelling, which does not exist on case-sensitive systems; each operation now carries the source path",
+   "Files inside a source folder whose name is a file in the backup were tried and failed; they are now reported as conflicts"
+  ],
+  "drop": false
+ },
+ "windows/large-file-finder": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: sizes 5, 500, 50, 5000 with top 2 -> 5000, 500, 4 files and 5555 bytes scanned; a 2 MiB file shows as 2.0 MB and 100.0% of 2,097,153 scanned bytes; movie.MP4 3000 B + disc.iso 2000 B with filter '*.mp4, .iso' -> total 5000 B = 4.9 KB, 2 scanned, 40 days ago; a folder linking back to its parent is skipped (1 link noted) so the 3000-byte file is counted once (2.9 KB); ages: 59 days -> '59 days ago', 60 -> '2 months ago', a date in the future -> 'in the future (clock was wrong)'. Limits: hard links to the same file are listed twice; sizes are file lengths, not size on disk.",
+  "fixed": [
+   "os.walk walked into Windows junctions, so files outside the folder were counted and a junction loop could run forever: junctions and links are now skipped and counted (test with a reparse-tag stat and a symlink loop)",
+   "A file dated in the future showed 'today'; it now says the clock was wrong (test)",
+   "Unreadable folders and files were dropped silently; the note now gives their count"
+  ],
+  "drop": false
+ },
+ "windows/file-search-by-content": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 'invoice' in UTF-8 notes.txt (line 1 once, line 3 twice), Windows-1252 'Café invoices', UTF-16 Notepad file line 2, old-Mac CR file line 2 and sub/old.log -> 5 files, 6 lines, 7 matches, the PNG skipped as binary; match case keeps notes.txt:1 and unicode.txt:2; whole word drops 'invoices'; Urdu 'روپے' on line 1; regex Rs\\s*[\\d,]+ -> 'total due: Rs 5,000'; a 1.6 MB file over a 1 MB limit is skipped with a note; a UTF-8 file with one damaged byte still shows 'قیمت invoice' while a real ANSI 'Café' still reads as Windows-1252; a linked folder outside is not searched. Limits: .docx/.xlsx/.pdf are compressed and skipped as binary (the note says so); UTF-16 without a BOM is treated as binary.",
+  "fixed": [
+   "The walk skipped symlinks with DirEntry.is_symlink(), which is False for Windows junctions, so it searched folders outside the chosen one and could loop: junctions are now detected from the reparse tag (test)",
+   "A UTF-8 file with a single damaged byte fell back to Windows-1252 as a whole, garbling Urdu text so it could not be found; such files now stay UTF-8 (test)"
+  ],
+  "drop": false
+ },
+ "windows/folder-compare": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: same.txt equal, changed.txt 3 vs 4 bytes, newer.txt same bytes but A an hour newer, Photo.JPG vs photo.jpg, only_a.txt, only_b.txt, sub/ (3 + 5 bytes) only in A -> Same 2, Changed 2, Only in A '1 file(s), 1 folder(s)' with sub/ '2 file(s) inside, 8 B', Only in B 1, Differences 5; content mode: 3 same, 1 changed, and a same-size same-date one-byte change is caught only there; 2 s apart = same (FAT), 3 s = 'B is newer'; a file 'report' in A against a folder 'report/' in B gives one 'Only in A' and one 'Folder only in B' (2 differences); a linked folder is not compared. Limits: size-and-date mode trusts equal size and time; FAT drives that store local time can show every file 1 hour apart after a daylight-saving change (not an issue in Pakistan).",
+  "fixed": [
+   "Junctions were detected with DirEntry.is_junction(), which exists only from Python 3.12, so older Pythons walked into them; the reparse tag is now checked directly (test)",
+   "Added a test for a file in A facing a folder of the same name in B"
+  ],
+  "drop": false
+ }
+}

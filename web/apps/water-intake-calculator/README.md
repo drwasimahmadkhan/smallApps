@@ -11,7 +11,7 @@ Daily water target from weight and activity.
 - Daily target from body weight
 - Adds for exercise and hot weather
 - In litres and glasses
-- Spread across your waking hours
+- Spread across your waking hours, with a warning above 1 litre an hour
 
 ## Run
 

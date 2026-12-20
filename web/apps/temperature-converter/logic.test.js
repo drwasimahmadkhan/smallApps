@@ -28,5 +28,20 @@ test('rejects text, huge values, bad decimals and unknown units', () => {
   assert.throws(() => run('warm', 'c'), /valid number/);
   assert.throws(() => run('1e12', 'c'), /at most/);
   assert.throws(() => run('1', 'c', false, '9'), /at most 4/);
-  assert.throws(() => run('1', 'x'), /Choose a unit/);
+  assert.throws(() => run('1', 'x'), /Choose a valid unit/);
+  assert.throws(() => run('1', '__proto__'), /Choose a valid unit/);
+  assert.throws(() => run('1', 'constructor', true), /Choose a valid unit/);
+  assert.throws(() => run('', 'c'), /valid number/);
+});
+test('lowest possible reading and whole-degree rounding (hand-worked)', () => {
+  // -459.67 °F is absolute zero: (-459.67 - 32) x 5/9 = -273.15 °C = 0 K
+  const z = run('-459.67', 'f');
+  assert.equal(z.items[0].value, '-273.15 °C'); assert.equal(z.items[2].value, '0 K');
+  assert.throws(() => run('-459.7', 'f'), /absolute zero/);
+  // 36.6 °C = 97.88 °F = 309.75 K; shown to 0 places as 37 / 98 / 310, but still 0.4 °C below 37
+  const r = run('36.6', 'c', false, '0');
+  assert.deepEqual(r.items.slice(0, 3).map(i => i.value), ['37 °C', '98 °F', '310 K']);
+  assert.equal(r.items[3].value, '0.4 °C cooler');
+  // a change of 5 K is 5 °C and 9 °F
+  assert.deepEqual(run('5', 'k', true).items.slice(0, 3).map(i => i.value), ['5 °C', '9 °F', '5 K']);
 });

@@ -45,12 +45,6 @@ class LogicTest {
         assertEquals("Nothing left", o.items[4].second); assertTrue(o.note.startsWith("Everything"))
     }
 
-    @Test fun decimalCommaQuantity() {
-        val item = parseList("Milk, 1,5, 220")[0]
-        assertEquals("Milk", item.name); assertEquals(1.5, item.qty, 0.0)
-        assertEquals("Other", item.category); assertEquals(220.0, item.price!!, 0.0)
-        assertEquals(listOf("Milk", "1.5", "Other", "330", "To buy"), run(mapOf("list" to "Milk, 1,5, 220")).rows[0])
-    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseList("") }
         assertThrows(InputError::class.java) { parseList("Tea, 0, Grocery, 900") }
@@ -59,5 +53,18 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseList("Tea, 1, Grocery, 900, extra") }
         val e = assertThrows(InputError::class.java) { run(mapOf("budget" to "abc")) }
         assertTrue(e.message!!.contains("Budget"))
+    }
+
+    @Test fun groupedPriceIsRead() {
+        val i = parseList("Atta 20 kg, 1, Grocery, 2,450, got")[0]
+        assertEquals(2450.0, i.price!!, 0.0); assertEquals("Grocery", i.category); assertTrue(i.got)
+    }
+
+    @Test fun priceWithoutCategory() {
+        // "Milk, 2, 220": no category, so 220 is the price each (2 x 220 = 440), not a category named "220".
+        val i = parseList("Milk, 2, Rs 1,220")[0]
+        assertEquals("Other", i.category); assertEquals(1220.0, i.price!!, 0.0)
+        assertEquals(listOf("Milk", "2", "Other", "440", "To buy"), run(mapOf("list" to "Milk, 2, 220")).rows[0])
+        assertEquals("Dairy", parseList("Milk, 2, Dairy")[0].category); assertEquals(null, parseList("Milk, 2, Dairy")[0].price)
     }
 }

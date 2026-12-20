@@ -20,3 +20,15 @@ test('bad grades, empty list and half-filled CGPA are refused', () => {
   assert.throws(() => spec.compute({ courses, prevGpa: '3.1', prevCredits: '' }), /both your previous CGPA/);
   assert.throws(() => spec.compute({ courses, prevGpa: '4.5', prevCredits: '30' }), /at most 4/);
 });
+
+test('re-audit: hex or exponent grades and credits are refused; errors name the row you see', () => {
+  assert.equal(points('0x3'), null);
+  assert.equal(points('1e0'), null);
+  assert.equal(points('.5'), 0.5);
+  const blank = { name: '', grade: '', credits: '' };
+  assert.throws(() => spec.compute({ courses: [blank, courses[0], { name: 'Lab', grade: 'Q', credits: '1' }], prevGpa: '', prevCredits: '' }), /Row 3: grade "Q"/);
+  assert.throws(() => spec.compute({ courses: [{ name: 'X', grade: 'A', credits: '0x3' }], prevGpa: '', prevCredits: '' }), /valid number for Row 1 credit hours/);
+  assert.throws(() => spec.compute({ courses, prevGpa: '3.2', prevCredits: '0b11' }), /valid number for Credit hours completed/);
+  // F counts with its credits: A x3 + F x3 = 12 / 6 = 2.00
+  assert.equal(spec.compute({ courses: [{ grade: 'A', credits: '3' }, { grade: 'F', credits: '3' }], prevGpa: '', prevCredits: '' }).items[0].value, '2.00');
+});

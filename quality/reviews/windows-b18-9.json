@@ -1,0 +1,113 @@
+{
+  "windows/barcode-label-maker": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Re-checked by hand: EAN-13 400638133393 -> check 1 (sum 89); UPC-A 036000291452 already ends in its own check digit 2, so typing those 12 digits is now refused as ambiguous (type 0036000291452 for that UPC, or the 13 digits of a new EAN-13) instead of silently adding a second check digit and printing a wrong code; 12345678 as EAN-13 refused; Code 128 of 12345678 is Start C 12 34 56 78, check 47. CSV rows 'SKU-1,Soap,100,30' are accepted, while an unquoted grouped price like 8,400 or 1,25,000 is refused with a hint to quote it or put a space after the separating comma. Limits: only EAN-13, EAN-8 and Code 128; label sizes are the built-in sheet layouts; a PNG save failure leaves the PDF in place and says so.",
+    "fixed": [
+      "12 digits ending in a valid UPC check digit are refused as ambiguous with both 13-digit choices named",
+      "grouped-number check no longer rejects plain comma-separated fields like SKU-1,Soap,100,30",
+      "check-digit error suggests Code 128 for a shop's own number",
+      "PNG save failure message says the PDF was saved",
+      "two new tests (grouped prices, UPC ambiguity)"
+    ],
+    "drop": false
+  },
+  "windows/base64-file-encoder": {
+    "useful": 7,
+    "complete": 9,
+    "correct": 10,
+    "edges": 9,
+    "note": "Checked by hand: 'foo' encodes to Zm9v and 'fo' to Zm8= (a.txt.b64.txt, b.txt.b64.txt); decoding notes.txt.b64.txt now gives back the .txt name, saved as 'notes (2).txt' because notes.txt is still there (it came back as notes.bin before); report.pdf.b64 gives report.pdf; a bare .b64 with no name inside gets an extension guessed from the first bytes. Encode and decode both write through a .part file and move_no_replace, so an existing file is never overwritten and a disk-full error leaves nothing behind. Limits: whole file held in memory; extension guessing covers only common signatures.",
+    "fixed": [
+      "decoded_name strips .b64.txt/.base64.txt/.b64/.base64 so the original name comes back",
+      "encode and decode share save_new (.part + move_no_replace + friendly messages)",
+      "two new tests"
+    ],
+    "drop": false
+  },
+  "windows/battery-health-report": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: XML report 48,450 / 57,000 mWh = 85%; HTML report 32,000 / 50,000 = 64%; a two-battery HTML report gives 17,610 / 23,480 = 75% and 11,600 / 23,200 = 50%, both now read (before only the first battery was read). Cycle count 0 shows '0 (many batteries do not report cycles)'; capacity history rows are sorted by date. Limits: relies on the English powercfg /batteryreport layout; desktops with no battery get a clear message, not a report.",
+    "fixed": [
+      "parse_html reads every battery column in multi-battery reports",
+      "cycle count 0 explained",
+      "history sorted by date",
+      "two-battery test added"
+    ],
+    "drop": false
+  },
+  "windows/bill-reminder-desktop": {
+    "useful": 9,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: a monthly Committee bill due 31-Dec-2026 paid early on 16-Dec-2026 (8,400) logs 'Paid,8400' and moves the next due date to 31-Jan-2027; notes '+92 300 1234567 (collector)' and '=paid by JazzCash' are stored with a leading ' and read back exactly as typed. A hand-typed book row with an unquoted 9,150 (one cell too many) is now refused with the row number and a hint to quote it; quoted \"9,150\" reads as 9150. Limits: reminders show only while the app is open; no recurring-bill calendar sync.",
+    "fixed": [
+      "read_book refuses rows wider than the header (unquoted grouped amounts) instead of misreading them",
+      "text fields accept text starting with = + @ (cell_out guards it on write)",
+      "round-trip and too-wide-row tests added"
+    ],
+    "drop": false
+  },
+  "windows/bookmark-manager-desktop": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: importing a browser HTML export keeps titles like '=cmd...' and '@ali on X' and folder '@Work' exactly (they used to be stripped) and the saved book guards them with a leading '; localhost:3000/admin is accepted as a link; export writes through a .part file and never replaces an existing file; a book row with an extra cell is refused with its row number. Limits: no live browser sync, no dead-link checking, duplicates found by exact URL only.",
+    "fixed": [
+      "import no longer strips = + @ from titles and folders",
+      "url_of accepts localhost:port addresses",
+      "export goes through .part + move_no_replace",
+      "read_book refuses rows wider than the header",
+      "round-trip and too-wide tests added"
+    ],
+    "drop": false
+  },
+  "windows/broken-shortcut-cleaner": {
+    "useful": 7,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: an existing target is OK, a missing file on a present drive is BROKEN, and an empty target, an unexpanded %MissingVar% path or one whose existence cannot be checked (an unreadable E: drive) is now UNKNOWN ('target cannot be read or checked') and never offered for removal. Moving broken shortcuts writes a log with csv_safe_cell and reports if the log could not be written; recycle uses FOF_WANTNUKEWARNING so Windows warns before deleting outright (flags 0x4454 = 0x4 + 0x10 + 0x40 + 0x400 + 0x4000). Limits: network targets are left as UNKNOWN; only .lnk files, not .url.",
+    "fixed": [
+      "classify is tri-state; unreadable targets are UNKNOWN, not BROKEN",
+      "move_to returns and reports a log write failure, log cells are formula-safe",
+      "recycle asks Windows to warn before permanent deletion",
+      "app reports how many could not be removed",
+      "two tests added"
+    ],
+    "drop": false
+  },
+  "windows/business-dashboard-csv": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Checked by hand: a ';' separated file with 8,400 and 1,25,000 gives Net Rs 133,400 over 2 sales, average Rs 66,700; the per-month Average sale now uses sales before returns / count like the top KPI (December: one sale of 1,500 and a 450 return gives net Rs 1,050 and average Rs 1,500; it showed Rs 1,050 as the average before). Overall 4,400 net from 6 sales of 4,850 = Rs 808.33 average. An unquoted 8,400 in a comma file is refused with the row number instead of shifting columns. The dashboard file is written through a .part file and an existing file is kept. Limits: one currency per file; dates must be day-first or ISO.",
+    "fixed": [
+      "per-period average uses gross/count consistently with the KPI",
+      "rows wider than the header are refused",
+      "dashboard saved via .part + move_no_replace",
+      "two tests added"
+    ],
+    "drop": false
+  },
+  "windows/calculator-with-history": {
+    "useful": 8,
+    "complete": 8,
+    "correct": 9,
+    "edges": 9,
+    "note": "Re-checked by hand: tape 100 / -5 / (-5) / x2 / total gives 100, 95, -5, -10, 85; 1,00,00,000 + 12.5% = 1,12,50,000 (One Crore Twelve Lakh Fifty Thousand); -0.004 shows 0, not -0; 200 + 10% = 220 and 2^3^2 = 512 still hold. A total beyond the safe range is refused with 'The total is too large' instead of printing an overflowed number. Limits: a line starting with - continues the tape; no scientific functions.",
+    "fixed": [
+      "running total and group totals refuse overflow with a clear message",
+      "test for negatives, carry, crore percent and -0 added"
+    ],
+    "drop": false
+  }
+}

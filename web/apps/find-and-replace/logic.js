@@ -7,7 +7,7 @@
     features: ['Several find → replace pairs at once', 'Plain text or regular expressions with $1 groups', 'Match case and whole-word options', 'Counts every change'] };
   function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   function parsePairs(text) {
-    return L.lines(text).filter(l => l.trim() !== '').map((l, i) => {
+    return L.lines(text).map((l, i) => [l, i]).filter(([l]) => l.trim() !== '').map(([l, i]) => {
       const k = l.indexOf('=>');
       if (k < 0) L.fail(`Line ${i + 1}: write each pair as  find => replace`);
       return [l.slice(0, k).replace(/^ /, '').replace(/ $/, ''), l.slice(k + 2).replace(/^ /, '').replace(/ $/, '')];
@@ -32,8 +32,11 @@
         return rep.replace(/\$(\$|&|\d{1,2})/g, (m, g) => {
           if (g === '$') return '$';
           if (g === '&') return args[0];
-          const k = Number(g);
+          let k = Number(g), rest = '';
+          // Like String.replace: "$10" with fewer than 10 groups means group 1 followed by "0".
+          if (g.length === 2 && k > groups.length && Number(g[0]) >= 1) { k = Number(g[0]); rest = g[1]; }
           if (k < 1 || k > groups.length) return m; // no such group: keep "$9" as typed, like String.replace
+          if (rest) return (groups[k - 1] === undefined ? '' : groups[k - 1]) + rest;
           return groups[k - 1] === undefined ? '' : groups[k - 1];
         });
       });
@@ -50,6 +53,7 @@
       { id: 'whole', label: 'Whole words only', type: 'checkbox', value: false }
     ],
     compute(v) {
+      if (String(v.text === undefined || v.text === null ? '' : v.text) === '') L.fail('Paste the text to change.');
       const pairs = parsePairs(v.pairs);
       if (!pairs.length) L.fail('Add at least one pair like  old => new');
       const r = replaceAll(v.text, pairs, v);

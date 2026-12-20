@@ -1,0 +1,117 @@
+{
+ "windows/resume-formatter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: the sample (Ayesha Khan, 2 jobs, B.Com, 3 skills, Languages) renders on one A4 page (595x842 pt) and reads back from the PDF in the typed order; Helvetica width of 'Hi' at 10 pt = (722+222)/100 = 9.44 pt from the Adobe AFM; 12 jobs of 8 bullets break onto several Letter pages with 'page 1 of N' footers. Limits: one clean single-column template; built-in PDF fonts hold Western letters only, so Urdu text is refused with the line number (write the resume in English); no photo.",
+  "fixed": [
+   "very long names ran off the page: the name now wraps",
+   "the default file name is made safe for Windows when the name has / or :",
+   "removed sample jobs from the default Experience box so they cannot end up in a real resume"
+  ],
+  "drop": false
+ },
+ "windows/table-extractor-from-pdf": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: a two-page test PDF (sales table with '1,800.00' and '=SUM(C2:C3)', then a bank statement with empty Debit/Credit cells) gives exactly Item/Qty/Price rows, the formula cell saved as '=SUM... with an apostrophe, a blank row between tables and the empty cells kept in place; a fee schedule in plain layout text with one blank line inside gives 4 rows x 3 columns. Limits: text PDFs only (scans need OCR, which it says), a cell that wraps onto two lines becomes two rows, tables separated only by drawn lines with tiny gaps need 'Spaces between columns' lowered to 2.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/scanned-page-cleaner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand: a typed test page turned 3 degrees anticlockwise is found as -3.0 (and -1.5 as +1.5, 7 degrees capped by a 3 degree limit, a blank page as level); with a 45% camera shadow the cleaned black-and-white page has white paper at both edges, the 2x2 speck gone, and the first text line level again with a clean gap under it. Scanned PDFs: the picture on each page is cleaned and the pages come out as one PDF. Limits: pages upside down or sideways are not turned, no automatic crop of the scanner bed.",
+  "fixed": [
+   "shadowed pages got a dark seam after straightening because the white corners met grey paper: the paper is now evened out first and turned afterwards",
+   "an angle within one fine step (0.1 degree) of level is left alone instead of a needless resample"
+  ],
+  "drop": false
+ },
+ "windows/background-remover-simple": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: a 100x80 off-white picture with a 40x40 red square removes (8000-1600)/8000 = 80% with the white hole inside the square kept; without 'only touching the edges' the hole goes too (81.25%); a 16-bit picture keeps its dark object dark (10000/65535*255 = 39), not white; a half-black/half-white border is flagged as not plain. Limits: colour keying, not AI, so it needs a plain, even background (it says so and flags busy borders).",
+  "fixed": [
+   "large photos used several float64 copies of the picture to measure colour distance: now one float32 array, channel by channel"
+  ],
+  "drop": false
+ },
+ "windows/mp3-tag-editor": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand with hand-built tag bytes: an ID3v2.3 file gets TIT2 = 00 'Tere Bina' (Latin-1), its COMM and APIC frames byte for byte, the audio bytes untouched and its ID3v1 title/artist/year rewritten with the track kept; a v2.4 Urdu title is stored as UTF-8 (encoding 03) and a v2.3 Urdu album as UTF-16 with BOM FF FE; '02_Dil_Dil_Pakistan.mp3' with {name} gives 'Dil Dil Pakistan' and track 2/2. Limits: title/artist/album/year/track only (no cover art or lyrics editing), ID3v2.2 tags are reported and left alone, the file's modified date changes.",
+  "fixed": [
+   "a damaged or cut-off tag was going to be rewritten with only the frames that could be read: such files are now reported and left unchanged",
+   "an empty .mp3 (no sound) is refused instead of being given a tag"
+  ],
+  "drop": false
+ },
+ "windows/audio-normalizer": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked against ITU-R BS.1770-4: a 0 dBFS 1 kHz sine reads -3.01 LUFS in one channel and 0.0 in two; half amplitude reads -9.03 at 48 and 44.1 kHz; an independent sample-by-sample run of the standard 48 kHz K-weighting biquads agrees within 0.05 LU. Normalizing the -9.03 LUFS sine to -16 gives peak 0.5*10^(-6.97/20)*32767 = 7335; peak mode to -1 dBFS gives 0.8913 of full scale. Limits: WAV (8/16/24/32-bit PCM) only, MP3 cannot be decoded (said in the tagline note and the file picker); sample peaks, not true peaks; no limiter, so the gain is reduced when the target would clip.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/slideshow-maker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 3 photos at 1 s with 0.4 s fades at 25 fps = 3x25 + 2x10 = 95 frames, read back from the MP4 with the right colour in each hold and a red-to-green mix (6/11 green) in the middle of the first fade; a 100x300 photo fitted into 320x180 is 60 px wide at x 130-189 with black bars; date-taken order puts a 2023 photo before a 2024 one; an Urdu-named output folder works. Limits: no sound (OpenCV cannot add music), MP4 uses the mp4v codec (MPEG-4 Part 2), which some sharing apps convert.",
+  "fixed": [
+   "0.5 s at 25 fps gave 12 frames because Python's round() rounds halves to even: frames now round halves up",
+   "OpenCV cannot open non-English folder names on Windows: the video is written under a plain temporary name and moved into place"
+  ],
+  "drop": false
+ },
+ "windows/mind-map-maker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: the shop outline (4 branches holding 2, 2, 2 and 1 ideas, 7 in all) puts Stock and Money on the right (4 >= 3.5) and Shop and People on the left; no two of the 12 boxes overlap, a parent sits halfway between its first and last child, and 'R&D <shelves>' is escaped in the SVG. The .mm file opens again to the same outline. Limits: a form, not a drag-and-drop canvas: the map is edited as an indented outline (.txt) and redrawn; in the PNG, Urdu letters may not join (the SVG is right), which the result says.",
+  "fixed": [
+   "leaving the example outline in the box blocked opening a chosen file: the file is used when the box still holds the example"
+  ],
+  "drop": false
+ },
+ "windows/markdown-editor": {
+  "useful": 7,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked against hand-written HTML: '# Hello *world*' -> <h1 id=\"hello-world\">Hello <em>world</em></h1>, nested lists, task items, an aligned pipe table, fenced code with &lt; escaped, setext headings and backslash escapes; <script> shows as text, javascript: and data: links are removed and listed; heading jumps and unclosed fences are reported with their line numbers. Honest limit (the framework is a form with a Run button): this is not a live editor; Preview writes a page that reloads itself every few seconds, so an open browser tab follows each Preview, and Save writes the box to the .md file (replacing only when ticked, with a .bak).",
+  "fixed": [
+   "a hard line break added an empty line in the HTML",
+   "a task item made every bullet in its list disappear: the class is now per item",
+   "every Preview opened a new browser tab: it now opens only when the page is first made"
+  ],
+  "drop": false
+ },
+ "windows/password-manager-local": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked: the vault on disk holds no site, user name, password or master password (only scrypt N=2^17 salt, 12-byte nonce and AES-256-GCM data); a wrong master password or a changed header byte is refused; strength rules worked by hand ('password123' weak for a common password, 'abcdefghij' weak for one kind of character, 'Tr0ub4dor&3x!' strong at 13 characters with 4 kinds); reused passwords are listed against each other; generated passwords have every character kind and no O/0/I/l/1. Limits: no browser autofill or import; the GUI framework keeps no input values between runs, and password boxes are shown as dots; the Copy button copies a shown password to the clipboard, which the result warns about.",
+  "fixed": [
+   "changing a login when the site had two user names could pick the wrong one: matching is now by site and user name, asking for the name when two logins share a site",
+   "after a master-password change the .bak still opened with the old password: the .bak is now rewritten from the new vault",
+   "a password made for the very first login was not shown"
+  ],
+  "drop": false
+ }
+}

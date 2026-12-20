@@ -14,7 +14,7 @@ import java.time.LocalDateTime
 fun clock(s: String?, label: String): Pair<Int, Int> {
     val m = Regex("""^(\d{1,2}):(\d{2})$""").matchEntire(s?.trim() ?: "") ?: fail("Enter $label as HH:MM (24-hour), for example 21:40.")
     val h = m.groupValues[1].toInt(); val mi = m.groupValues[2].toInt()
-    if (h > 23 || mi > 59) fail("$label is not a real time.")
+    if (h > 23 || mi > 59) fail("$label is not a real time; use 00:00 to 23:59.")
     return h to mi
 }
 
@@ -45,8 +45,14 @@ fun buildSpec() = AppSpec(
     val reach = dep.minusHours(early); val leave = reach.minusMinutes(drive)
     val fmt = java.time.format.DateTimeFormatter.ofPattern("EEE d MMM, HH:mm", java.util.Locale.US)
     Output(
-        items = listOf("Departure in" to if (dep.isAfter(now)) span(Duration.between(now, dep)) else "Departed",
-            "Leave home by" to leave.format(fmt), "Time until you leave" to if (leave.isAfter(now)) span(Duration.between(now, leave)) else "Leave now",
+        items = listOf("Departure in" to when { dep.isAfter(now) -> span(Duration.between(now, dep)); dep == now -> "Departing now"; else -> "Departed " + span(Duration.between(now, dep)) },
+            "Leave home by" to leave.format(fmt),
+            "Time until you leave" to when {
+                !dep.isAfter(now) -> "—"
+                leave.isAfter(now) -> span(Duration.between(now, leave))
+                leave == now -> "Leave now"
+                else -> "Leave now (" + span(Duration.between(leave, now)) + " late)"
+            },
             "Reach airport by" to reach.format(fmt),
             "Online check-in usually opens" to dep.minusHours(24).format(fmt),
             "Counter check-in usually closes" to dep.minusHours(1).format(fmt)),

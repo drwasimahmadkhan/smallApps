@@ -3,12 +3,14 @@
   else root.SmallApp = factory(root.SmallLib);
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
-  const meta = { slug: 'volume-converter', name: 'Volume Converter', tagline: 'Litres, gallons, cups and more', features: ['US and UK (imperial) gallons', 'Kitchen cups and spoons', 'Cubic metres and feet'] };
+  const meta = { slug: 'volume-converter', name: 'Volume Converter', tagline: 'Litres, gallons, cups and more', features: ['US and UK (imperial) gallons, pints and fluid ounces', 'Kitchen cups (metric 250 ml and US 236.6 ml) and spoons', 'Cubic metres, feet and inches', 'Weight of the same volume of water'] };
   const UNITS = [
     { id: 'l', label: 'Litres', factor: 1 }, { id: 'ml', label: 'Millilitres', factor: 0.001 }, { id: 'm3', label: 'Cubic metres', factor: 1000 },
     { id: 'galus', label: 'US gallons', factor: 3.785411784 }, { id: 'galuk', label: 'UK gallons', factor: 4.54609 }, { id: 'ft3', label: 'Cubic feet', factor: 28.316846592 },
     { id: 'cup', label: 'Cups (metric, 250 ml)', factor: 0.25 }, { id: 'tbsp', label: 'Tablespoons (15 ml)', factor: 0.015 }, { id: 'tsp', label: 'Teaspoons (5 ml)', factor: 0.005 },
-    { id: 'floz', label: 'US fluid ounces', factor: 0.0295735295625 }];
+    { id: 'floz', label: 'US fluid ounces', factor: 0.0295735295625 }, { id: 'cupus', label: 'US cups (236.6 ml)', factor: 0.2365882365 },
+    { id: 'ptus', label: 'US pints', factor: 0.473176473 }, { id: 'ptuk', label: 'UK pints', factor: 0.56826125 }, { id: 'flozuk', label: 'UK fluid ounces', factor: 0.0284130625 },
+    { id: 'in3', label: 'Cubic inches', factor: 0.016387064 }];
   const OPTIONS = UNITS.map(u => ({ value: u.id, label: u.label }));
   const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
   /** Readable number: about 8 significant digits, powers of ten for very small or very large values. */
@@ -49,7 +51,7 @@
       const c = convertAll(UNITS, x, v.from, v.to || 'galus');
       const litres = c.rows.find(r => r.id === 'l').value;
       return result(c, v.from, [{ label: 'Weight if it were water', value: show(litres) + ' kg' }],
-        'A US gallon (3.785 L) is smaller than a UK gallon (4.546 L). Cups here are metric (250 ml); a US cup is about 237 ml.');
+        'A US gallon (3.785 L) is smaller than a UK gallon (4.546 L), and a US pint (473 ml) is smaller than a UK pint (568 ml). Recipes from Pakistan and most of the world use the metric cup (250 ml); American recipes use the US cup (236.6 ml).');
     }
   };
   return { meta, spec, UNITS, show };

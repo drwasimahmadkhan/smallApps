@@ -15,3 +15,14 @@ test('compute counts entities and rejects bad modes', () => {
   assert.equal(d.text, '<&bogus;A'); assert.equal(d.items[1].value, '2'); assert.equal(d.items[2].value, '1');
   assert.throws(() => spec.compute({ text: 'x', mode: 'zip', all: false }), /escape or unescape/);
 });
+test('HTML4 named set and Windows-1252 numeric codes (WHATWG table)', () => {
+  // &#150; is how old Word text wrote an en dash; browsers show U+2013, as do &#x80; (euro) and &#153; (trade mark).
+  assert.equal(decode('&#150; &#x80; &#153; &#147;hi&#148;'), '– € ™ “hi”');
+  assert.equal(decode('caf&eacute; &rsquo; &alpha;&beta; &hearts; &nbsp;|'), 'café ’ αβ ♥  |');
+  // Names are case-sensitive and must not reach object built-ins.
+  assert.equal(decode('&AMP; &toString; &constructor;'), '&AMP; &toString; &constructor;');
+});
+test('a lone surrogate is written as the replacement character', () => {
+  assert.equal(encode('a\uD800b', true), 'a&#65533;b');
+  assert.equal(encode('😀', true), '&#128512;'); // a proper pair stays one code point
+});

@@ -15,7 +15,7 @@ def test_read_gps(tmp_path):
     r = app.compute({"file": str(tmp_path / "p.jpg")})
     d = dict(r.items)
     assert d["Pixels"] == "120 × 80" and d["Location"] == "31.500000, 74.333333"
-    assert d["Taken"] == "2024:05:06 07:08:09" and d["Camera"] == "TestCam"
+    assert d["Taken"] == "2024-05-06 07:08:09" and d["Camera"] == "TestCam"
     assert "location" in r.note
     assert ["Location", "GPSLatitudeRef", "N"] in r.rows
 
@@ -58,3 +58,50 @@ def test_zero_over_zero_gps_is_ignored():
     assert core.dms_to_deg(("x", 0, 0), "N") is None
     assert core.clean(float("nan")) == "—"
     assert core.dms_to_deg((10, 30, 0), "E") == 10.5
+
+
+def test_csv_does_not_let_excel_run_text_from_the_photo(tmp_path):
+    from PIL import Image
+
+    ex = Image.Exif()
+    ex[0x010E] = '=HYPERLINK("http://example.invalid","click")'  # ImageDescription written by someone else
+    ex[0x010F] = "Canon\x00"
+    Image.new("RGB", (100, 50)).save(tmp_path / "trap.jpg", exif=ex.tobytes())
+    r = app.compute({"file": str(tmp_path / "trap.jpg"), "maker": False, "csv": str(tmp_path / "trap")})
+    text = (tmp_path / "trap.csv").read_text(encoding="utf-8-sig")
+    assert "'=HYPERLINK" in text and ",=HYPERLINK" not in text
+    assert ["Image", "Make", "Canon"] in r.rows  # trailing NUL removed
+    # 100 x 50 = 5,000 pixels = 0.005 MP, not a misleading "0.0"
+    assert dict(r.items)["Megapixels"] == "0.005"
+    assert core.cell("-33.868000, -70.500000") == "-33.868000, -70.500000" and core.cell("-5 m") == "-5 m"
+    assert core.cell("+92 300") == "'+92 300"
+
+
+def test_very_large_picture_header_is_still_read(tmp_path):
+    """Pillow refuses to open pictures over about 179 megapixels; the viewer only reads the header."""
+    from PIL import Image
+
+    big = tmp_path / "huge.png"
+    Image.new("1", (20000, 20000)).save(big)  # 400 MP, tiny on disk
+    r = app.compute({"file": str(big)})
+    assert dict(r.items)["Pixels"] == "20000 × 20000" and dict(r.items)["Megapixels"] == "400.0"
+    assert Image.MAX_IMAGE_PIXELS is not None  # the guard is back on afterwards
+    with pytest.raises(InputError, match="not a readable image"):
+        (tmp_path / "half.png").write_bytes(big.read_bytes()[:30])
+        app.compute({"file": str(tmp_path / "half.png")})
+
+
+def test_orientation_is_explained(tmp_path):
+    """EXIF orientation 6 means the stored picture must be turned 90 degrees clockwise to be upright."""
+    from PIL import Image
+
+    ex = Image.Exif()
+    ex[0x0112] = 6
+    ex[0x0132] = "2025:01:02 03:04:05"
+    Image.new("RGB", (40, 30)).save(tmp_path / "turned.jpg", exif=ex.tobytes())
+    r = app.compute({"file": str(tmp_path / "turned.jpg")})
+    d = dict(r.items)
+    assert d["Orientation"] == "6: rotate 90° clockwise to view (upright 30 × 40)"
+    assert d["Date in file"] == "2025-01-02 03:04:05" and d["Pixels"] == "40 × 30"
+    assert ["Image", "Orientation", "6"] in r.rows
+    assert core.exif_time("not a date") == "not a date"

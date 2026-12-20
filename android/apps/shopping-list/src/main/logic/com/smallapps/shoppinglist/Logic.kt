@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Item(val name: String, val qty: Double, val category: String, val price: Double?, val got: Boolean, val line: Int) {
@@ -12,43 +13,8 @@ data class Item(val name: String, val qty: Double, val category: String, val pri
 }
 
 private val TICK = setOf("got", "done", "bought", "x", "✓")
-private val FIELD_COMMA = Regex(""",\s+""")
-private val RS_PREFIX = Regex("""^(?i)rs\.?\s*""")
-
-private fun normalizeNumber(raw: String, label: String): String {
-    val t = raw.trim()
-    if (t.isEmpty()) fail("Enter a valid number for $label.")
-    val m = Regex("""^([+-]?)(\d[\d,]*(?:\.\d+)?)$""").matchEntire(t) ?: return t
-    val sign = m.groupValues[1]; val body = m.groupValues[2]
-    if (!body.contains(',')) return t
-    fun groupsOk(gs: List<String>): Boolean {
-        if (gs.any { it.isEmpty() || !it.all { c -> c.isDigit() } }) return false
-        if (gs.size == 1) return true
-        val western = gs.first().length in 1..3 && gs.drop(1).all { it.length == 3 }
-        val southAsian = gs.first().length in 1..3 && gs.subList(1, gs.size - 1).all { it.length == 2 } && gs.last().length == 3
-        return western || southAsian
-    }
-    if (body.contains('.')) {
-        val dot = body.indexOf('.')
-        val whole = body.substring(0, dot); val frac = body.substring(dot + 1)
-        val gs = whole.split(',')
-        if (!groupsOk(gs)) fail("Enter a valid number for $label.")
-        return sign + gs.joinToString("") + "." + frac
-    }
-    val gs = body.split(',')
-    if (gs.any { it.isEmpty() || !it.all { c -> c.isDigit() } }) fail("Enter a valid number for $label.")
-    if (gs.size == 2 && gs[1].length != 3) return sign + gs[0] + "." + gs[1]
-    if (!groupsOk(gs)) fail("Enter a valid number for $label.")
-    return sign + gs.joinToString("")
-}
-
-private fun splitFields(line: String): MutableList<String> =
-    (if (FIELD_COMMA.containsMatchIn(line)) line.split(FIELD_COMMA) else line.split(",")).map { it.trim() }.toMutableList()
-
-private fun stripRs(s: String) = s.replace(RS_PREFIX, "").trim()
-
-private fun looksLikePrice(raw: String): Boolean =
-    Regex("""^[+-]?\d[\d,]*(?:\.\d+)?$""").matches(stripRs(raw))
+private val RS = Regex("""^(?i)rs\.?\s*""")
+private val PRICE = Regex("""^[+-]?\d[\d,]*(?:\.\d+)?$""")
 
 /** Lines like "Atta 10 kg, 1, Grocery, 1250" (item, quantity, category, price each); add ", got" once it is in the basket. */
 fun parseList(text: String?): List<Item> {
@@ -56,24 +22,16 @@ fun parseList(text: String?): List<Item> {
     if (lines.isEmpty()) fail("Add at least one item, like \"Atta 10 kg, 1, Grocery, 1250\".")
     if (lines.size > 300) fail("Keep the list to 300 items or fewer.")
     return lines.mapIndexed { i, line ->
-        val p = splitFields(line)
+        val p = Rows.fields(line, 1..5).toMutableList()
         val got = p.size > 1 && p.last().lowercase() in TICK
         if (got) p.removeAt(p.size - 1)
         if (p.size > 4) fail("Line ${i + 1}: write item, quantity, category, price each (and \"got\" when bought).")
-        if (p.isEmpty() || p[0].isEmpty()) fail("Line ${i + 1}: the item name is missing.")
-        val qtyLabel = "Quantity on line ${i + 1}"
-        val qty = p.getOrNull(1)?.takeIf { it.isNotEmpty() }?.let { Num.parse(normalizeNumber(it, qtyLabel), qtyLabel, positive = true, max = 10000.0) } ?: 1.0
-        val third = p.getOrNull(2)?.takeIf { it.isNotEmpty() }
-        val fourth = p.getOrNull(3)?.takeIf { it.isNotEmpty() }
-        val categoryRaw: String?; val priceRaw: String?
-        if (p.size == 3 && third != null && looksLikePrice(third)) {
-            categoryRaw = null; priceRaw = third
-        } else {
-            categoryRaw = third; priceRaw = fourth
-        }
-        val priceLabel = "Price on line ${i + 1}"
-        val price = priceRaw?.let { Num.parse(normalizeNumber(stripRs(it), priceLabel), priceLabel, min = 0.0, max = 1e7) }
-        Item(p[0], qty, categoryRaw ?: "Other", price, got, i)
+        if (p[0].isEmpty()) fail("Line ${i + 1}: the item name is missing.")
+        val qty = p.getOrNull(1)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it, "Quantity on line ${i + 1}", positive = true, max = 10000.0) } ?: 1.0
+        // "Milk, 2, 220" leaves out the category: a third field that is a price is the price, not a category named "220".
+        if (p.size == 3 && PRICE.matches(p[2].replace(RS, ""))) p.add(2, "")
+        val price = p.getOrNull(3)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it.replace(RS, ""), "Price on line ${i + 1}", min = 0.0, max = 1e7) }
+        Item(p[0], qty, p.getOrNull(2)?.takeIf { it.isNotEmpty() } ?: "Other", price, got, i)
     }
 }
 

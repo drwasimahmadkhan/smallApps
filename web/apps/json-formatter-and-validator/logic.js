@@ -4,12 +4,12 @@
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
   const meta = { slug: 'json-formatter-and-validator', name: 'JSON Formatter & Validator', tagline: 'Pretty-print, minify and find errors in JSON',
-    features: ['Pretty print with 2 or 4 spaces or tabs', 'Minify', 'Sort keys', 'Exact line and column of syntax errors'] };
+    features: ['Pretty print with 2 or 4 spaces or tabs', 'Minify', 'Sort keys', 'Exact line and column of syntax errors', 'Warns about repeated keys and numbers that would lose digits'] };
 
   /** Turn a JSON.parse error into a line/column message. */
   function locate(text, err) {
     const m = /position (\d+)/.exec(err.message) || /at (\d+)/.exec(err.message);
-    if (!m) return err.message.replace(/^JSON\.parse: /, '');
+    if (!m) return 'Invalid JSON: ' + err.message.replace(/^JSON\.parse: /, '');
     const pos = Number(m[1]);
     const before = text.slice(0, pos);
     const line = before.split('\n').length;
@@ -40,21 +40,58 @@
     return { top, values, depth: d };
   }
 
-  /** First number literal (outside strings) too long to survive JSON.parse exactly. */
+  /** A number written as 0.digits x 10^exp, so "1.50", "15e-1" and "1.5" compare equal. */
+  function normNumber(lit) {
+    const neg = lit[0] === '-';
+    const [m, e] = lit.replace(/^[-+]/, '').toLowerCase().split('e');
+    const [ip, fp = ''] = m.split('.');
+    let digits = ip + fp, exp = (e ? Number(e) : 0) + ip.length;
+    const lead = digits.length - digits.replace(/^0+/, '').length;
+    digits = digits.slice(lead).replace(/0+$/, ''); exp -= lead;
+    return digits ? (neg ? '-' : '') + digits + 'e' + exp : '0';
+  }
+
+  /**
+   * First number literal (outside strings) that JSON.parse cannot keep exactly: too many digits,
+   * too big (becomes Infinity, written as null) or too small (becomes 0). Returns { literal, becomes } or null.
+   */
   function bigNumbers(text) {
-    const s = String(text);
-    let inStr = false;
+    const s = String(text), num = /-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
     for (let i = 0; i < s.length; i++) {
       const c = s[i];
-      if (inStr) { if (c === '\\') i++; else if (c === '"') inStr = false; continue; }
-      if (c === '"') { inStr = true; continue; }
-      const m = /^-?\d+(\.\d+)?([eE][+-]?\d+)?/.exec(s.slice(i, i + 400));
-      if (m && /[\d]/.test(c)) {
-        if (m[0].replace(/^-|\.|[eE].*$/g, '').replace(/^0+/, '').length > 15) return m[0];
-        i += m[0].length - 1;
+      if (c === '"') { i++; while (i < s.length && s[i] !== '"') { if (s[i] === '\\') i++; i++; } continue; }
+      if (c !== '-' && (c < '0' || c > '9')) continue;
+      num.lastIndex = i;
+      const m = num.exec(s);
+      if (!m) continue;
+      const n = Number(m[0]), back = JSON.stringify(n);
+      if (!Number.isFinite(n) || normNumber(m[0]) !== normNumber(String(n))) return { literal: m[0], becomes: back };
+      i += m[0].length - 1;
+    }
+    return null;
+  }
+
+  /** First key that appears twice in the same object (JSON.parse silently keeps only the last). Text must already be valid JSON. */
+  function duplicateKey(text) {
+    const s = String(text), stack = [];
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i], top = stack[stack.length - 1];
+      if (c === '{') stack.push({ obj: true, keys: new Set(), wantKey: true });
+      else if (c === '[') stack.push({ obj: false });
+      else if (c === '}' || c === ']') stack.pop();
+      else if (c === ',' && top && top.obj) top.wantKey = true;
+      else if (c === '"') {
+        const from = i;
+        i++;
+        while (i < s.length && s[i] !== '"') { if (s[i] === '\\') i++; i++; }
+        if (top && top.obj && top.wantKey) {
+          const key = JSON.parse(s.slice(from, i + 1));
+          if (top.keys.has(key)) return key;
+          top.keys.add(key); top.wantKey = false;
+        }
       }
     }
-    return '';
+    return null;
   }
 
   function format(text, indent, sort) {
@@ -76,13 +113,15 @@
       if (!['2', '4', 'tab', 'min'].includes(String(v.indent))) L.fail('Choose an output style.');
       const out = format(v.json, v.indent, v.sort);
       const s = summary(JSON.parse(out));
-      const big = bigNumbers(v.json);
+      const big = bigNumbers(v.json), dup = duplicateKey(v.json);
       return {
         items: [{ label: 'Status', value: 'Valid JSON' }, { label: 'Top level', value: s.top }, { label: 'Values inside', value: String(s.values) }, { label: 'Deepest nesting', value: String(s.depth) }],
         text: out, filename: 'formatted.json', mime: 'application/json',
-        note: `${out.length.toLocaleString('en-US')} characters` + (big ? ` · Warning: ${big} has more than 15 digits and cannot be stored exactly as a JSON number; quote it as a string to keep every digit.` : '')
+        note: `${out.length.toLocaleString('en-US')} characters` +
+          (dup !== null ? ` · Warning: the key "${dup}" appears twice in one object. JSON keeps only the last value, so the earlier one is not in the output.` : '') +
+          (big ? ` · Warning: the number ${big.literal} cannot be stored exactly and becomes ${big.becomes} in the output; quote it as a string to keep every digit.` : '')
       };
     }
   };
-  return { meta, spec, format, sortKeys, summary, bigNumbers };
+  return { meta, spec, format, sortKeys, summary, bigNumbers, duplicateKey };
 });

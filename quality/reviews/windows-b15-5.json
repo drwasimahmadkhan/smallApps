@@ -1,0 +1,123 @@
+{
+ "windows/service-manager": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked by hand against Microsoft's sc.exe codes: 'STATE : 4 RUNNING' -> Running, 'START_TYPE : 2 AUTO_START (DELAYED)' -> Automatic (delayed start), start types map to sc config start= auto/delayed-auto/demand/disabled; Restart of Print Spooler typed by display name runs sc stop Spooler then sc start Spooler and reads the state back. Error codes 5, 1051, 1056, 1058, 1060, 1062 give plain advice (admin, dependants, disabled...). Core services (RpcSs, DcomLaunch, LSM...) are never stopped or disabled; Defender/Firewall/Update get a warning in the confirmation. Limits: the list uses PowerShell Get-CimInstance (1-3 s); pause/resume and dependency trees are not offered; not run on a real Windows PC in this environment (fake SCM in tests).",
+  "fixed": [
+   "A service typed by its display name in other letter case was shown with the typed spelling; the real display name is now read back from Windows",
+   "Refused display names with a slash, such as 'TCP/IP NetBIOS Helper'; only control characters are refused now (arguments are passed as a list, never through a shell)",
+   "PowerShell launch failures and timeouts now give a friendly message instead of 'Unexpected error'",
+   "Windows PowerShell 5.1's {value, Count} array wrapper is unwrapped"
+  ],
+  "drop": false
+ },
+ "windows/startup-apps-manager": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Uses Task Manager's own StartupApproved values. Checked by hand: 1970-01-01 UTC is FILETIME 116444736000000000 = 0x019DB1DED53E8000, so disabling then writes 03 00 00 00 00 80 3E D5 DE B1 9D 01; first byte 02/06 = enabled, 03 = disabled; HKLM 32-bit items use StartupApproved\\Run32 and Startup-folder shortcuts use StartupFolder. Nothing is deleted, so every change is reversible here or in Task Manager. Leftover entries whose program file is gone are flagged. Limits: scheduled-task and service autostarts and Store apps' startup tasks are not covered (said in the app); shortcut targets are not resolved; all-users items need administrator rights.",
+  "fixed": [
+   "Ambiguous names (the same name in two places, e.g. OneDrive for this user and 32-bit all users) are refused with the item numbers instead of picking one"
+  ],
+  "drop": false
+ },
+ "windows/port-killer": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked with a hand-written netstat -ano sample (English and German): for port 3000 only node.exe PID 8120, which LISTENS on 127.0.0.1:3000 and [::1]:3000, is picked; Teams using local port 3000 for an outgoing connection and Chrome talking TO a remote port 3000 are not. Listening is detected by remote port 0, so state words in any language do not matter. taskkill /PID n /F is shown in the confirmation, then the port is re-checked. System (PID 4), svchost, lsass and other core processes, and the app itself, are never stopped. Limits: a process run by a service may restart itself (the result says so); stopping another user's or an elevated process needs administrator rights.",
+  "fixed": [
+   "Programs with no services were read as running a service called 'Nicht zutreffend' on German Windows; the 'N/A' word is now taken from PID 0/4, and service names with spaces (Bonjour Service) are kept",
+   "A pasted address such as http://localhost:5173/app is now accepted as port 5173"
+  ],
+  "drop": false
+ },
+ "windows/open-ports-viewer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked with a hand-written netstat sample: TCP 135 on 0.0.0.0 and [::] counts once, 8 listening (protocol, port) pairs, 6 open to other devices after leaving out 127.0.0.1:5939 and [::1]:49669; 3389 is labelled Remote Desktop with service TermService and flagged, with 135 and 445, as worth checking. Port names follow IANA. A French sample with ÉTABLIE reads the same. Read only. Limits: it does not read firewall rules, so 'all networks' means reachable unless the firewall blocks it (said on screen); program paths are not shown, only names and services.",
+  "fixed": [
+   "Processes missing from tasklist were labelled 'run as administrator', which was wrong (tasklist lists every process); they are now shown as ended"
+  ],
+  "drop": false
+ },
+ "windows/dns-changer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 7,
+  "edges": 8,
+  "note": "Checked: Cloudflare with IPv6 on adapter 'wi-fi' (index 12) builds Set-DnsClientServerAddress -InterfaceIndex 12 -ServerAddresses @('1.1.1.1','1.0.0.1','2606:4700:4700::1111','2606:4700:4700::1001'); Clear-DnsClientCache, and Automatic builds -ResetServerAddresses. Only an integer and addresses parsed by ipaddress go into the script, which is passed with -EncodedCommand. Preset addresses are each provider's published resolvers (Cloudflare, Google, Quad9, OpenDNS, AdGuard). Shows whether DNS is fixed by you or automatic (registry NameServer). Limits: the confirmation lists adapters with PowerShell, so the window pauses 1-2 s; setting IPv4 and IPv6 in one call follows Microsoft's cmdlet but was not run on a real PC here; needs administrator rights (explained when refused).",
+  "fixed": [
+   "Windows' placeholder fec0:0:0:ffff::1 IPv6 DNS entries were shown as if real; they are hidden",
+   "Custom servers with only IPv4 told the user to tick the IPv6 box, which does nothing for custom servers; the hint now says to type IPv6 servers",
+   "Windows PowerShell 5.1's {value, Count} array wrapper is unwrapped"
+  ],
+  "drop": false
+ },
+ "windows/firewall-rule-helper": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked: blocking C:\\Program Files\\Game Studio\\game.exe both ways creates two New-NetFirewallRule calls (Outbound and Inbound, -Action Block -Profile Any) in the group 'smallApps Firewall Rule Helper', reads them back, and Unblock removes only this app's rules for that program by rule name. The path goes into a PowerShell single-quoted string with ' and the typographic quotes ‘ ’ ‚ ‛ doubled (PowerShell ends strings at all of them), and is sent with -EncodedCommand. svchost/lsass and other Windows parts are refused, Windows-folder programs get a warning, and the result warns when the firewall is off for a profile. 'One click' is: pick the .exe, press Go, confirm. Limits: Microsoft Store apps cannot be blocked by .exe and are refused with advice; already-open connections may continue until the program restarts (said on screen); needs administrator rights.",
+  "fixed": [
+   "Paths containing a typographic apostrophe could end the PowerShell string early; all quote characters PowerShell accepts are now doubled",
+   "Store apps under WindowsApps would get a rule that does not block them; they are refused with a clear message"
+  ],
+  "drop": false
+ },
+ "windows/keep-awake": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 7,
+  "note": "Checked flags against Microsoft's constants: ES_CONTINUOUS|ES_SYSTEM_REQUIRED = 0x80000001, with the screen 0x80000003. 'Until 1:15 am' at 22:00 gives 01:15 tomorrow; 90 minutes at 10:00 ends 11:30; a time equal to now means tomorrow. Status shows time awake/left, power source and battery (GetSystemPowerStatus) and, as administrator, other programs keeping the PC awake from powercfg /requests ('None.' in any language is ignored). No power setting is changed, so nothing needs undoing. Limits: it works while the window is open (closing ends it, said on screen); the lid, power button and Start > Sleep still sleep the PC; not run on real Windows here.",
+  "fixed": [
+   "The keeper treated SetThreadExecutionState's return value (the previous state, which can be 0) as failure and could stop at once; it no longer does"
+  ],
+  "drop": false
+ },
+ "windows/uptime-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 7,
+  "edges": 7,
+  "note": "Worked by hand in PKT (UTC+5) from a sample System log: 16 Dec on 09:00-13:00, asleep, woke 14:00 (Power-Troubleshooter WakeTime), shut down 23:30 = 13 h 30; 17 Dec on from 08:00 to now 12:00 = 4 h; 2-day total 17 h 30, average 8 h 45. A period across midnight is split between days. A run that ended in a crash is listed but not counted; a missing sleep event is closed at the wake event's SleepTime. Uptime/awake time come from GetTickCount64 and QueryUnbiasedInterruptTime. Limits: which events Windows logs around Fast Startup varies between PCs (the app explains that Shut down is a hibernate there); times use the PC's current UTC offset (no DST in Pakistan; elsewhere a DST change inside the window can shift times by an hour).",
+  "fixed": [
+   "With an empty or cleared log, today showed 0 h although the PC was on; the current session now comes from Windows' awake counter (sleep not counted)",
+   "Time before the first event read (PC already on when the window began) was dropped; it is now counted from the window start",
+   "A note sentence was missing its f-string and showed braces"
+  ],
+  "drop": false
+ },
+ "windows/login-event-viewer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 7,
+  "note": "Checked with a hand-written Security log: Ayesha at the keyboard (two 4624 events a second apart, the elevated twin, shown once), unlock (type 7), bilal by Remote Desktop (type 10) from 192.168.1.20 / BILAL-LAPTOP = 3 sign-ins; SYSTEM, DWM-1 and DESKTOP-PK$ hidden; 7 failures with 0xC000006A = wrong password and 0xC0000234 = account locked out (Microsoft's 4625 codes); 6 failures for administrator from 203.0.113.9 raise the 'look into' warning. Without administrator rights it falls back to the System log's Winlogon 7001/7002 with SIDs turned into names by Windows, and says what is missing. Limits: Security-log details need 'Run as administrator'; only the newest 5,000 events are read (said when reached); lock/unlock events need an audit policy that is off by default.",
+  "fixed": [
+   "Unknown failure codes printed an awkward 'code 0X0'; the status code is used when the sub-status is empty or zero"
+  ],
+  "drop": false
+ },
+ "windows/wifi-device-scanner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Checked with hand-written ipconfig /all (English and German) and arp -a samples: the PC 192.168.1.5/255.255.255.0 with router 192.168.1.1 gives 254 addresses 192.168.1.1-254; the phone at .20 that ignores ping is still found through the ARP table and flagged as a private random MAC (0xDA has the 0x02 bit); broadcast and multicast entries are dropped; 'Destination host unreachable' is not counted as a reply (TTL= only). Only private ranges are scanned, at most 1,024 addresses. The known-devices CSV marks known/NEW devices, is only appended to (old bytes unchanged), guards names against Excel formulas and is put back if it cannot be read after writing. Limits: maker names are not shown (the IEEE vendor list is not bundled); phones asleep may be missed; name lookup is opt-in because it asks the PC's DNS server, which may be outside the network.",
+  "fixed": [
+   "Reverse name lookups could reach a public DNS server; they are now opt-in with a label saying where the question goes",
+   "This PC itself was counted as a NEW device on the first scan",
+   "Names saved with the formula guard came back with the apostrophe; it is removed on read-back"
+  ],
+  "drop": false
+ }
+}

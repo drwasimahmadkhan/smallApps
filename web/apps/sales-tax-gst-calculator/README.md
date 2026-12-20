@@ -10,6 +10,8 @@ Add or remove tax from a price at any rate.
 
 - Add tax to a net price
 - Extract tax from a tax-inclusive price
+- Rounds tax to the paisa like an invoice
+- Compares the same amount at other rates
 
 ## Run
 

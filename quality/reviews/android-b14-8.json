@@ -1,0 +1,196 @@
+{
+ "android/hours-worked-log": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the default week by hand: Mon 09:00-18:15 less 60 = 495 min, Tue 595, Wed 455, Thu 610, Fri 240 = 2,395 min = 39 h 55; overtime above 8 h a day 15 + 115 + 130 = 4 h 20; 10 h at Rs 500 with 1.5x overtime = 4,000 + 1,500 = 5,500. Night shift 22:00-07:00 less 60 = 8 h. Limits: overtime is counted per day, not per week (the note says so); times are 24-hour only.",
+  "fixed": [
+   "A shift whose start and end were the same said 'the break is longer than the shift' even with no break; it now says the times are the same",
+   "Lines are split with Rows.fields so a stray grouping comma cannot shift fields; empty day labels are refused",
+   "Normal hours like 7.99 were cut down (truncated) to whole minutes; now rounded, and the average per day is rounded to the nearest minute instead of cut",
+   "Pay is now shown as normal-time pay, overtime pay and total pay, plus normal time and days logged",
+   "Log capped at 1,000 lines; tests now cover pay split, double time, half-hour normal days, rounding and more bad input"
+  ],
+  "drop": false
+ },
+ "android/hydration-for-ramadan": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Defaults checked by hand: 2.5 L / 250 ml = 10 glasses; awake 17:30-23:30 (360 min) + 04:15-05:15 (60) = 420 min, a glass every 42 min at the middle of each slot: first 17:51, second 18:33, last 39 min after waking = 04:54. 2 L in 230 ml glasses rounds up to 9 glasses = 2.07 L. Limits: the water goal is the user's own (no medical target is claimed); the note advises asking a doctor with kidney or heart problems.",
+  "fixed": [
+   "A wake time before the sleep time inside the night (wake 22:00, sleep 23:30) was silently ignored and the plan spread water over the sleeping hours; it is now refused with a clear message",
+   "Added total water, awake time for drinking and the gap between glasses, and a note when the plan asks for a glass less than every 10 minutes",
+   "Tests strengthened: second glass time, awake minutes, total water, unreadable goal and the wake-before-sleep mistake"
+  ],
+  "drop": false
+ },
+ "android/kids-pocket-money": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Defaults checked by hand: 30% of Rs 500 a week = 150 saved, 350 to spend; (6,000 - 1,200) / 150 = 32 weeks = 224 days, about 7.4 months; 150 x 52 = 7,800 a year; table every 6 weeks, 1,200 + 900 = 2,100 after 6 weeks. Daily Rs 100 at 50% = 96 days; monthly Rs 100 at 30% = 160 months, about 13.3 years. Limits: a year is 52 weeks / 12 months / 365 days, as the note says.",
+  "fixed": [
+   "'1 weeks' and similar plural mistakes fixed (1 week)",
+   "The label read 'Time to Cricket bat'; now 'Time to save for Cricket bat', with a rough months or years reading for long waits",
+   "Added 'Still needed' result; goal name capped at 60 characters",
+   "Tests now cover monthly mode, singular period, years conversion and unreadable goal"
+  ],
+  "drop": false
+ },
+ "android/loan-emi-calculator-mobile": {
+  "useful": 10,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked against the standard EMI formula and textbook cases: 1,000 at 12% for 12 months = 88.85; 500,000 at 18% for 36 months = 18,076.20 with month-1 interest 7,500 and principal 10,576.20; defaults 1,000,000 at 12% for 5 years = 22,244.45 a month, interest 334,666.86 (33.47% of the loan), month 1 = 10,000 interest + 12,244.45 principal, balance 987,755.55. Limits: fixed rate, equal installments, no fees; fractional years are rounded to the nearest month (the note says so).",
+  "fixed": [
+   "(1+r)^n - 1 lost its digits for very small rates; now worked out with expm1/log1p so a near-zero rate gives P / n",
+   "Tenure in months like 12.5 was silently rounded; now refused as not a whole number; tenure capped at 50 years / 600 months before rounding",
+   "Schedule table gained a Principal column; added 'Interest as % of loan' and a note on rounding and bank fees",
+   "Tests check the first schedule row and month-unit tenure"
+  ],
+  "drop": false
+ },
+ "android/maid-attendance": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "November 2026 checked with a calendar: 1 Nov is a Sunday, so 5 Sundays and 25 working days, Rs 25,000 / 25 = 1,000 a day; absent 6, 7, 20 with 2 paid leaves = 1 unpaid day, pay 24,000; half day on Thursday 12th makes 3.5 days off, 1.5 unpaid, pay 23,500; February 2027 has 24 working days = 1,041.67 a day. Limits: pay per day is monthly pay / working days of that month (stated in the note); some households use / 30 instead.",
+  "fixed": [
+   "Added half days, a common real case (each counts as half a day off); a day listed both absent and half is refused",
+   "Months like 0026-11 were accepted; years are now limited to 1900-2200",
+   "'1 unpaid days' grammar fixed; note now explains how the per-day rate is worked out and counts every listed day that fell on the day off",
+   "Blank 'extra days' is read as 0; tests cover half days, February and more bad input"
+  ],
+  "drop": false
+ },
+ "android/milk-delivery-log": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "November 2026 checked by hand: 30 days, 27 usual days x 2 L = 54 L, day 4 none, days 15 and 16 at 3 L = 6 L, total 60 L x Rs 220 = 13,200; 29 delivery days, 60 / 29 = 2.07 L; paying 14,000 leaves 800 in advance. February 2027 (28 days) x 1.5 L x 220 = 9,240. Limits: one price per litre for the month.",
+  "fixed": [
+   "Months like 1850-01 or 0026-11 were accepted; years now limited to 1900-2200",
+   "The table listed only the changed days, so it did not add up to the bill; it now ends with an 'Other N days at 2 L' row and a month total row",
+   "Average per delivery day no longer divides by a stand-in 1 when there were no deliveries (shows 0 L clearly)",
+   "Tests cover half litres, a month with no milk, an unreadable amount and an out-of-range year"
+  ],
+  "drop": false
+ },
+ "android/net-worth-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Defaults checked by hand: assets 350,000 + 40,000 + 1,250,000 + 1,800,000 + 120,000 = 3,560,000; liabilities 650,000 + 45,000 + 100,000 = 795,000; net 2,765,000; debt to assets 22.3%; +265,000 (10.6%) since 2,500,000 on 30 June; +465,000 over 11 whole months since 1 January = 42,273 a month. Limits: values are what the user types (the note asks for today's selling value).",
+  "fixed": [
+   "Real bug: a value written with grouping commas was cut at its last comma, so 'Gold, 1,250,000' was read as an item 'Gold, 1,250' worth 0, a silent wrong answer; lines are now read with Rows.fields so 1,250,000 and 18,00,000 work and '12,5' is refused",
+   "The tagline promises 'over time' but only one previous figure was kept; there is now a list of earlier dated net worth records with change since the last one, the average change per whole month and a net-worth-over-time text",
+   "Earlier records in the future or with the same date twice are refused; lists capped at 500 lines",
+   "Tests cover grouped values, lakh grouping, history and bad dates"
+  ],
+  "drop": false
+ },
+ "android/newspaper-bill-log": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "November 2026 checked with a calendar: 5 Sundays (1, 8, 15, 22, 29); missing Tuesdays 3 and 17 leaves 23 weekdays x Rs 40 = 920 + 5 x 50 = 250 = 1,170 + 100 delivery = 1,270, and 80 saved by the missed days; February 2027 (4 Sundays) = 24 x 40 + 4 x 50 + 100 = 1,260. Limits: one paper with one weekday and one Sunday price.",
+  "fixed": [
+   "Months outside 1900-2200 are refused",
+   "A blank delivery charge or blank 'already paid' crashed into a 'valid number' error; both now count as 0",
+   "The table now also shows the missed days and the bill total so it adds up",
+   "Tests cover February, duplicate missed days, blank fields, month 13 and a half day number"
+  ],
+  "drop": false
+ },
+ "android/percentage-calculator-mobile": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 15% of 2,400 = 360; 30 of 200 = 15%; 250 to 200 = -20% (difference -50); 2,000 + 17% = 2,340 with a 340 tax part; 2,000 less 25% = 1,500; 1,170 that already includes 17% was 1,170 / 1.17 = 1,000 (170 tax). Limits: numbers up to 1e12.",
+  "fixed": [
+   "'From 80 to 80' was described as 'an increase of 0%'; now 'no change'",
+   "Added the common sum that was missing: working back from a price that already includes a percentage (sales tax, markup), refusing -100% or less",
+   "Add, subtract and work-back modes now show the percentage part itself (the tax or discount amount); change mode shows the difference",
+   "Tests cover the new mode, the 0% change wording and a typed '%' sign"
+  ],
+  "drop": false
+ },
+ "android/period-and-cycle-tracker": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Default dates checked by hand: gaps 28, 29, 27, 29 average 28.25, rounded to 28; 24 Nov + 28 = Tuesday 22 Dec 2026, ending 26 Dec for a 5-day period; ovulation 14 days earlier on 8 Dec, fertile window 3-9 Dec (5 days before to 1 day after, the usual textbook window). On 28 Dec it shows 22 Dec, 6 days late; on 10 Jan 2027 (47 days unlogged) it projects 19 Jan. Limits: estimates only, not contraception (said in the note).",
+  "fixed": [
+   "Real bug: a period only a few days late jumped the prediction a whole cycle ahead (28 Dec showed 19 Jan) while the note said it was late; now the expected date stays, marked 'N days late', and it only projects forward after more than 15 days without a logged start",
+   "Start dates after today are refused",
+   "Added the expected end of the period and the shortest and longest cycle; note explains the 14-day ovulation estimate",
+   "List capped at 200 dates; tests cover lateness, projection, duplicates and wrong date formats"
+  ],
+  "drop": false
+ },
+ "android/petrol-cost-splitter": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 60 km at 12 km/L = 5 L x Rs 265 = 1,325 shared by 4 = 331.25 each (332 rounded up), driver collects 3 x 332 = 996, 22.08 a km; 120 km, 250 a litre and 100 tolls = 2,600 / 4 = 650; driver not paying, 2 passengers pay 1,300 each. Limits: fuel only plus tolls/parking, no wear and tear.",
+  "fixed": [
+   "Added a share rounded up to whole rupees and what the driver collects from passengers, which is what people actually hand over",
+   "Note that city driving uses more fuel than the car's average",
+   "Tests cover the driver-not-paying total, rounding of exact and inexact shares, the distance cap and a price typed with 'Rs'"
+  ],
+  "drop": false
+ },
+ "android/pill-count-tracker": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 45 tablets at 2 a day counted on 1 Dec last 22 full days (1-22 Dec), run out on 23 Dec, so refill 5 days before = Friday 18 Dec; a 30-day supply needs 60 - 45 = 15 more; 10 days later 25 left, 12 days; half a tablet 3 times a day = 1.5 a day, 10 tablets = 6 days. Limits: assumes every dose is taken on time from the count date (the note says to count again after a missed dose).",
+  "fixed": [
+   "Floating-point bug: 0.6 tablets at 0.2 a day showed 2 days instead of 3; whole days now use a tiny allowance",
+   "The fixed 'Tablets for 30 more days' is now a 'Refill to last (days)' input (1-365) with a clearer label",
+   "Two limit messages both said 'Refill days'; they now name the right field",
+   "Added tablets a day; help says 0.5 doses a day means every other day; tests cover the supply length and wrong date format"
+  ],
+  "drop": false
+ },
+ "android/pregnancy-week-tracker": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked against Naegele's rule: LMP 1 Jan 2026 + 280 days = Thursday 8 Oct 2026; on 12 Mar it is 70 days = 10 weeks 0 days, the 11th week, trimester 1 (ACOG: 1st to 13w6d, 2nd to 27w6d), 210 days to go, 25% of 40 weeks, conception about 15 Jan. A 32-day cycle moves the due date 4 days to 12 Oct (9 weeks 3 days on 12 Mar). Size comparisons checked against BabyCenter's chart (8 wk 1.6 cm, 16 wk 11.6 cm crown-rump; 20 wk 25 cm, 24 wk 30 cm, 32 wk 42 cm crown-heel). Limits: dating by period only; a scan may change it (note says so).",
+  "fixed": [
+   "The code comment said all sizes were crown-to-heel; the 8 and 16 week figures are crown-to-rump. The comment now says so and names the sources followed (BabyCenter sizes, NHS scan windows, ACOG term definitions)",
+   "Scan milestones reworded to match NHS windows (first scan around 11-14 weeks, anomaly scan usually 18-21 weeks)",
+   "Added week of pregnancy, estimated conception date and share of 40 weeks; the note says when dates were moved for a cycle other than 28 days",
+   "Default date now built from the shared today() helper; tests cover the new lines and a wrong date format"
+  ],
+  "drop": false
+ },
+ "android/profit-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: cost 800, price 1,000 = profit 200, margin 20% of price, markup 25% of cost; 10 sold = 2,000 profit on 10,000 sales and 8,000 cost; 30% margin needs 800 / 0.7 = 1,142.86. With 100 other costs per item: full cost 900, margin 10%, markup 11.11%, 30% margin price 900 / 0.7 = 1,285.71. Limits: per-item costs only, no fixed overheads.",
+  "fixed": [
+   "Sellers (Daraz, Instagram shops) pay packing, delivery and platform fees per item, which made the margin look better than it is; added 'Other costs per item' that feeds profit, margin, markup and the target price",
+   "Added total cost and a note defining margin versus markup",
+   "Tests cover other costs, free stock (markup shown as a dash), a blank target and a 100% target"
+  ],
+  "drop": false
+ }
+}

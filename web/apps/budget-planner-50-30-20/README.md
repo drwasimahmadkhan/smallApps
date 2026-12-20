@@ -9,7 +9,8 @@ Split monthly income into needs, wants and savings.
 ## Features
 
 - Classic 50/30/20 or your own split
-- Compare your actual spending to the plan
+- Compare your actual needs and wants spending to the plan
+- Shows what is left to save and whether it meets the savings target
 
 ## Run
 

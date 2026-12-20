@@ -1,0 +1,2 @@
+# Shared reminder notifications that fire while the app is closed (adds the notification and restart permissions)
+reminders

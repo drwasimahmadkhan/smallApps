@@ -21,16 +21,18 @@ class LogicTest {
         val o = spec.compute(d + ("date" to "2027-03-16")); assertEquals("90", o.items[4].second); assertEquals("116,154", o.items[5].second)
         assertEquals("Already passed", spec.compute(d + ("date" to "2026-12-01")).items[4].second)
     }
-    @Test fun decimalCommaCosts() {
-        val o = spec.compute(d + ("costs" to "Venue, 100,5"))
-        assertEquals("0", o.items[1].second); assertEquals("0", o.rows[0][2])
-        val p = spec.compute(d + ("costs" to "Venue, 100,5, 50,25"))
-        assertEquals("50", p.items[1].second); assertEquals("50", p.rows[0][2])
-        assertEquals("50", p.rows[0][3])
-    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { spec.compute(d + ("costs" to "Dress, 100, 200")) }
         assertThrows(InputError::class.java) { spec.compute(d + ("costs" to "")) }
         assertThrows(InputError::class.java) { spec.compute(d + ("date" to "next spring")) }
+    }
+
+    @Test fun groupedAmountsAreRead() {
+        // The default items written with lakh grouping give the same totals as without commas.
+        val grouped = "Venue (barat), 6,50,000, 2,00,000\nVenue (walima), 5,50,000, 1,50,000\nCatering extra dishes, 1,80,000, 0\nBridal dress, 3,20,000, 3,20,000\n" +
+            "Jewellery, 4,50,000, 2,50,000\nPhotography, 1,50,000, 50,000\nCards and gifts, 90,000, 30,000\nDecor and lights, 1,20,000, 0"
+        val o = spec.compute(d + mapOf("costs" to grouped, "budget" to "25,00,000"))
+        assertEquals("2,510,000 of 2,500,000", o.items[0].second); assertEquals("1,000,000", o.items[1].second)
+        assertEquals(spec.compute(d).items, o.items); assertEquals(spec.compute(d).rows, o.rows)
     }
 }

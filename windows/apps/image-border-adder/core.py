@@ -6,6 +6,15 @@ import re
 from smallapps_win.images import open_image
 from smallapps_win.spec import fail
 
+
+def to_8bit(img):
+    """16/32-bit grayscale (scanners, medical and astro PNG/TIFF) scaled to 8-bit.
+
+    A plain convert('RGB') clips every value above 255 to white, so a mid-grey 16-bit image came out white."""
+    if img.mode in ("I;16", "I;16L", "I;16B", "I;16N", "I"):
+        return img.convert("I").point(lambda v: v * (255 / 65535)).convert("L")
+    return img
+
 UNITS = ["% of shorter side", "pixels"]
 SHAPES = ["Even border all round", "Pad to a square (for Instagram)"]
 NAMES = {"white": "ffffff", "black": "000000", "grey": "808080", "gray": "808080", "silver": "c0c0c0",
@@ -47,9 +56,22 @@ def add_border(path, value: float, unit: str, color: tuple[int, int, int], shape
     return add_border_image(open_image(path), value, unit, color, shape)
 
 
+def border_job(path, value: float, unit: str, color: tuple[int, int, int], shape: str = SHAPES[0]):
+    """(bordered image, suffix, JPEG quality, EXIF) for run_batch. The camera details and date taken are kept;
+    the orientation tag is reset because the picture has already been turned upright."""
+    img = open_image(path)
+    exif = None
+    ex = img.getexif()
+    if ex:
+        ex[0x0112] = 1
+        exif = ex.tobytes()
+    return add_border_image(img, value, unit, color, shape), path.suffix.lower(), 92, exif
+
+
 def add_border_image(img, value: float, unit: str, color: tuple[int, int, int], shape: str = SHAPES[0]):
     from PIL import Image
 
+    img = to_8bit(img)
     if img.mode not in ("RGB", "RGBA"):
         transparent = "A" in img.getbands() or (img.mode == "P" and "transparency" in img.info)
         img = img.convert("RGBA" if transparent else "RGB")

@@ -1,0 +1,86 @@
+{
+ "windows/folder-watcher": {
+  "useful": 7, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked by hand in tests: first check notes 2 files (baseline, logged as 'Started watching'); then a.txt grows 5 -> 10 bytes, b.txt deleted, c.txt added -> Added c.txt (3 bytes), Changed a.txt 'size 5 -> 10 bytes (+5)', Removed b.txt, log row '2026-12-17 09:05:00, Added, c.txt, 3'. A 30-second watch every 10 s makes exactly 3 more checks; report.docx moved into sub/ is logged once as 'Renamed or moved ... was report.docx'. Limits: the shared window runs one job at a time, so 'watching' is a polling loop of up to 12 hours inside one run (not a background service) and the window is busy meanwhile; changes are detected by size and last-change time, so a same-size save within the same timestamp tick is missed; a file renamed AND edited between checks shows as removed + added.",
+  "fixed": ["rename pairing compared every added file with every other (slow on big folders); now counted once per size/time signature",
+            "a watched folder that disappears mid-watch reported every file as removed; now stops with a clear message (earlier changes stay in the log)",
+            "an existing CSV that is not a Folder Watcher log is refused instead of being appended to",
+            "the log, its snapshot file and Excel's ~$ lock file are never reported as changes when the log sits inside the watched folder",
+            "unticking 'Include subfolders' started a new snapshot instead of reporting every deeper file as removed"],
+  "drop": false
+ },
+ "windows/symlink-creator": {
+  "useful": 7, "complete": 8, "correct": 9, "edges": 9,
+  "note": "Checked: 7-line batch gives ready, ready (own name 'Pics'), 'target not found', duplicate name refused, existing 'Taken' never replaced, relative path refused, 'CON' refused as a device name; a hard link makes st_nlink 2 and an edit through the link shows in the original; Command Prompt equivalents printed exactly as mklink /J \"link\" \"target\" and mklink /D for folders. Junctions are made with Python's own _winapi.CreateJunction (same as mklink /J), symbolic links with os.symlink, hard links with os.link; no shell is involved, so names with & or % are safe. Limits: symbolic links need administrator rights or Developer Mode (explained when Windows refuses, error 1314); the junction path is only exercised with a stand-in maker on Linux CI.",
+  "fixed": ["a folder link placed inside its own target (endless loop for backup and search tools) is refused",
+            "hard links across drives and junctions to network shares are refused before trying",
+            "trailing dot/space and reserved device names are refused because Windows cannot open them"],
+  "drop": false
+ },
+ "windows/photo-deduplicator-visual": {
+  "useful": 7, "complete": 8, "correct": 8, "edges": 8,
+  "note": "Different from Image Duplicate Finder (which keeps the largest copy by dHash): this groups burst shots and retakes by a DCT pHash plus an optional time window and keeps the SHARPEST photo (variance of the Laplacian). Hand-checked: Laplacian variance of a 4x4 with one bright pixel = 68 (inner values -16, 4, 4, 0); hashes 0b1011 vs 0b0001 differ by 2 bits. On test scenes: a Gaussian-blurred copy and a half-size copy group with the original at 0 bits while a different scene is 30 bits away; the original is kept, the blurred shot scores under 50%. Retakes 81 s apart split with a 10 s window and join with 100 s. Limits: sharpness is a heuristic (a sharp but badly framed shot can win); EXIF dates have no time zone; only list or move, never delete.",
+  "fixed": ["a smaller copy looked sharper only because it had fewer pixels; every photo is now scaled to the same 512-pixel side before measuring",
+            "single-link grouping chained slowly changing photos into one huge set; each photo is now compared with the set's first photo",
+            "grouping was pure Python O(n x sets) and would take hours for 20,000 photos; now vectorised with numpy bitwise_count",
+            "plain frames (black pocket shot vs white wall) could hash alike from float noise; coefficients are rounded and brightness must be within 48 grey levels",
+            "16-bit PNGs and transparent images are read through the shared to_8bit/flatten helpers instead of turning white"],
+  "drop": false
+ },
+ "windows/file-version-keeper": {
+  "useful": 7, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked: saving Budget.xlsx at 2026-12-17 14:05:09 writes 'Budget 2026-12-17 14-05-09.xlsx' (Windows forbids ':'), saving again unchanged makes no copy (SHA-256 compare), a changed file at 16:05:09 becomes version 1 and is marked 'same as the file now'; two saves in the same second give '(2)' and sort newest first; keep-2 with delete ticked removes only the oldest of this app's own names and leaves 'my notes.txt' and 'plan final.docx'; restore #2 as a copy writes 'notes (restored 2026-12-17 14-05-09).txt', restore in place first saves the unsaved Wednesday text as a new version. Limits: one file at a time and versions are made when the user presses Save (no automatic watching); two different files with the same name sharing one custom versions folder would mix.",
+  "fixed": ["the versions folder may not be the file's own folder (version names would clutter it and could be mistaken for the file)",
+            "restoring in place when the file is unchanged now says which version already holds it",
+            "listing never deletes; the delete option asks first and only touches names this app made"],
+  "drop": false
+ },
+ "windows/temp-files-cleaner": {
+  "useful": 8, "complete": 8, "correct": 9, "edges": 9,
+  "note": "Checked: a Temp folder with old.log (3,000 B, 10 days), setup\\big.cab (5,000 B, 30 days) and fresh.tmp (12 hours) at a 2-day cut-off lists 8,000 B = 7.8 KB in 2 files, biggest first, leaves fresh.tmp alone; deleting also removes 'setup' (it held only the old file) but keeps an empty folder made 12 hours ago. A symlink inside Temp pointing at Documents is not followed (thesis.docx survives a 0-day clean). Age uses the later of last change and creation time, so files just unpacked from an old archive count as new. Limits: Windows\\Temp needs 'Run as administrator' (reported as not readable otherwise); files in use are kept, not forced; deletion is permanent, not to the Recycle Bin (said in the confirmation).",
+  "fixed": ["deleting a folder's old files gave the folder a fresh change time, so emptied folders were never removed; folders emptied in this run are now removed",
+            "a %TEMP% variable pointing at a wrong folder (Documents) was trusted; every folder's own name must now say temp/tmp, and drives, home and Windows folders are refused",
+            "each file is looked at again right before deletion and kept if it changed meanwhile"],
+  "drop": false
+ },
+ "windows/recycle-bin-reporter": {
+  "useful": 6, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked against the $I layout (version 1: 520-byte path; version 2: length + path) with FILETIMEs worked out by hand: 2026-12-01 00:00 UTC = 134,405,568,000,000,000 (1,767,225,600 s for 1 Jan 2026 + 334 days). At 2026-12-17 12:00 UTC a folder deleted 1 Jun (2,000,000 B) is 199 days old, a .docx deleted 1 Dec (1,500 B) 16 days, a .zip deleted 15 Dec (300 B, $R missing) 2 days; total 2,001,800 B = 1.9 MB; age buckets 1/1/0/1; biggest kinds folder, docx, zip; a garbage $I file is counted as unreadable. Read only by design (tagline is a report). Limits: only the signed-in user's bins are read on 'This computer' (found with whoami); times are shown in Windows' local time without a time-zone database.",
+  "fixed": ["probing drive letters could pop up 'insert a disk' for empty card readers; only drives in use are probed, with critical-error boxes switched off",
+            "records with an unknown version, a path longer than the record or an impossible date are skipped and counted instead of crashing"],
+  "drop": false
+ },
+ "windows/backup-scheduler": {
+  "useful": 8, "complete": 8, "correct": 9, "edges": 8,
+  "note": "Checked: backing up Docs (a.txt 5 B, sub/b.txt 6 B) at 2026-12-17 21:05 makes 'Docs 2026-12-17 2105' with both files (11 B) and the log row '2026-12-17 21:05, <src>, Docs 2026-12-17 2105, 2, 11'; a zip holds exactly a.txt and sub/b.txt and a second zip in the same minute becomes '(2)'; keep 2 + delete deletes only the oldest of three own backups, never 'Docs old' or 'Photos ...'. Schedule command for Weekly Friday 9.30 is /SC WEEKLY /D FRI /ST 09:30; the .cmd line doubles % ('D:\\100%% Docs'); 'Create' runs schtasks /Create without /F so an existing task is never replaced; the --run command line backs up with exit code 0. Limits: full copies only (no incremental), empty folders are not copied, the task runs only while the user is signed in, and a scheduled run that fails (drive unplugged) only shows in Task Scheduler's last result.",
+  "fixed": ["a backup folder inside the source (or equal to it) is refused: each backup would copy the previous one",
+            "relative folder paths are made absolute so the scheduled task (which starts in another folder) finds them",
+            "a half-written backup keeps a .part name and is removed when the disk fills, so it never looks complete",
+            "a /TR longer than schtasks' 261 characters is refused with a message instead of a confusing schtasks error"],
+  "drop": false
+ },
+ "windows/shortcut-creator": {
+  "useful": 7, "complete": 7, "correct": 8, "edges": 9,
+  "note": "Checked: a 9-line batch gives accounts.xlsx.lnk, a named folder shortcut and daraz.pk.url ready, and refuses a missing file, a relative path, 'https://', an existing old.lnk, a duplicate name and a name with ':'; a .url file is exactly '[InternetShortcut]\\r\\nURL=https://example.com/a?b=1\\r\\n' and is never replaced; the PowerShell script doubles ' and typographic ’ quotes (\"Ali's 100% file.txt\") and splits 16 shortcuts into batches of 15; output lines OK/ERR are mapped back and a shortcut the script did not mention is reported as not made. .lnk files are made by Windows' own IShellLinkW (Unicode, so Urdu names stay right) through Add-Type; there is no pure-Python .lnk writer. Limits: the .lnk path itself only runs on Windows (tested here with a stand-in for PowerShell's output); no arguments or custom icons; PowerShell in Constrained Language mode would refuse Add-Type (reported per shortcut).",
+  "fixed": ["WScript.Shell mangles characters outside the ANSI code page, so the Unicode IShellLinkW is used instead",
+            "PowerShell treats typographic single quotes as string ends; they are now doubled too",
+            "result matching used text search ('|1' also matched '|10'); output is now parsed per line and per batch"],
+  "drop": false
+ },
+ "windows/broken-shortcut-cleaner": {
+  "useful": 7, "complete": 8, "correct": 8, "edges": 9,
+  "note": "Checked with .lnk files built byte by byte from MS-SHLLINK: LocalBasePath 'C:\\Program Files\\App\\app.exe' and a Unicode-only Urdu path read back exactly; NetName '\\\\SHOP-PC\\Accounts' + suffix '2026\\ledger.xlsx' joins correctly; an environment block '%ProgramFiles%\\Tally\\tally.exe' expands case-insensitively; a relative '..\\Tools\\calc.exe' resolves next to the shortcut. Classification: drive present + file missing = broken; F: not plugged in = 'drive not connected' (kept unless ticked); network and item-list-only shortcuts are never called broken. Moving puts Gone.lnk in the chosen folder with a CSV of where it was. Limits: shortcuts that only have an item list (This PC, Control Panel) are not judged; the Recycle Bin option uses SHFileOperation and is Windows-only.",
+  "fixed": ["Windows Installer 'advertised' shortcuts (HasDarwinID) carry a path that says nothing about whether they work; they are no longer judged",
+            "checking a drive letter could pop up 'insert a disk' for an empty card reader; existence checks now switch off critical-error boxes",
+            "the folder for moved shortcuts is skipped when scanning, so moved ones are not found again"],
+  "drop": false
+ },
+ "windows/permission-auditor": {
+  "useful": 7, "complete": 7, "correct": 8, "edges": 8,
+  "note": "Checked on icacls-format text: 'BUILTIN\\Users:(I)(OI)(CI)(RX)' = Read, inherited; '(RD,WD,AD)' = Write; '(IO)' entries do not apply to the item; a DENY of full control cancels the same group's allow; '*S-1-1-0' is Everyone in any language. A shop folder with 'Shared Docs' Everyone:(M), its file inheriting it, readme.txt Authenticated Users:(R), private.txt admins only and locked.txt 'Access is denied.' gives 3 shared, 2 changeable, 5 checked, 1 unreadable, and lists only where access is set (Shared Docs, readme) unless 'List every item' is ticked. Lines are matched to paths the app walked itself, so names with spaces split correctly. Limits: Windows only (icacls); localized group names beyond the default list must be added by the user; deny entries narrower than full/modify are not subtracted; no group membership expansion.",
+  "fixed": ["paths and account names both contain spaces, so splitting icacls lines by spaces was ambiguous; lines are now matched to known paths (longest first), also with the console code page's '?' substitutions",
+            "items a wildcard listing leaves out (hidden files on some systems) are asked about one by one (up to 500) instead of being reported unreadable",
+            "children that only inherit their folder's access flooded the table; they are counted but listed only on request"],
+  "drop": false
+ }
+}

@@ -9,7 +9,7 @@
     UNITS.push({ id: p + 'B', label: p + 'B (decimal)', factor: Math.pow(1000, i + 1) });
     UNITS.push({ id: p + 'iB', label: p + 'iB (binary)', factor: Math.pow(1024, i + 1) });
   });
-  UNITS.push({ id: 'Mb', label: 'Megabits', factor: 125000 }, { id: 'Gb', label: 'Gigabits', factor: 125000000 });
+  UNITS.push({ id: 'Mb', label: 'Megabits', factor: 125000 }, { id: 'Gb', label: 'Gigabits', factor: 125000000 }, { id: 'kb', label: 'Kilobits', factor: 125 });
   const OPTIONS = UNITS.map(u => ({ value: u.id, label: u.label }));
   /** Seconds as a short readable duration. */
   function duration(sec) {

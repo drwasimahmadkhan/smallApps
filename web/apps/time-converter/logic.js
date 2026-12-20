@@ -59,7 +59,8 @@
       const x = L.num(v.value, 'Value', { min: 0 });
       const c = convertAll(UNITS, x, v.from, v.to || 'min');
       const sec = c.rows.find(r => r.id === 's').value;
-      const extra = sec < 1e13 ? [{ label: 'Days, hours, minutes, seconds', value: breakdown(sec) }] : [];
+      // Only for a minute or more: below that it repeats the seconds line, and tiny values would round to "0 s".
+      const extra = sec >= 60 && sec < 1e13 ? [{ label: 'Days, hours, minutes, seconds', value: breakdown(sec) }] : [];
       return result(c, v.from, extra, 'Months and years use calendar averages; use Date Difference for exact dates.');
     }
   };

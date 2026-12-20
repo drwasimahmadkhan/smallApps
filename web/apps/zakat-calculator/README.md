@@ -8,8 +8,8 @@ Zakat due on cash, gold, silver, stock and receivables with nisab check.
 
 ## Features
 
-- Gold and silver by gram or tola
-- Nisab check on the silver or gold standard
+- Gold and silver by gram or tola, priced per gram or per tola (as the sarafa quotes it)
+- Nisab check on the silver (612.36 g = 52.5 tola) or gold (87.48 g = 7.5 tola) standard
 - Deducts debts due now
 - 2.5% of net zakatable wealth
 

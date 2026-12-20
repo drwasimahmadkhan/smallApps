@@ -19,3 +19,13 @@ test('tints and shades table: 50% of #ff0000 is #ff8080 and #800000', () => {
   assert.equal(r.items[3].value, 'cmyk(0%, 100%, 100%, 0%)');
   assert.throws(() => require('./logic.js').spec.compute({ picker: '#ff0000', text: '', steps: '7' }), /tints and shades/);
 });
+test('malformed numbers are refused instead of giving NaN; negative hue wraps round', () => {
+  assert.throws(() => parse('hsl(1.2.3, 50%, 50%)'), /Enter a colour/);
+  assert.throws(() => parse('hsl(120, 5.5.5%, 50%)'), /Enter a colour/);
+  assert.throws(() => parse('rgba(0, 0, 0, 0.5.5)'), /Enter a colour/);
+  assert.throws(() => parse('rgba(0, 0, 0, 150%)'), /Alpha must be 0 to 1/);
+  // -120deg is the same hue as 240deg: pure blue
+  assert.equal(formats(parse('hsl(-120, 100%, 50%)')).hex, '#0000ff');
+  assert.equal(formats(parse('hsla(240, 100%, 50%, 50%)')).hex, '#0000ff80');
+  assert.equal(formats(parse('hsl(.5, 0%, 100%)')).hex, '#ffffff');
+});

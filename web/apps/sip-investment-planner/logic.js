@@ -4,7 +4,7 @@
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
   const meta = { slug: 'sip-investment-planner', name: 'SIP Investment Planner', tagline: 'Future value of a monthly investment plan at an expected return',
-    features: ['Monthly investment with optional yearly step-up', 'Year-by-year growth table', 'Shows amount invested vs gains'] };
+    features: ['Monthly investment at the start of each month, compounded monthly (the usual SIP formula)', 'Optional yearly step-up of the monthly amount', 'Year-by-year growth table', 'Shows amount invested against gains (or losses at a negative return)'] };
   /** Year-end balances for monthly deposits made at the start of each month. */
   function project(monthly, annualPct, years, stepUpPct) {
     const r = annualPct / 1200;
@@ -25,7 +25,7 @@
       { id: 'step', label: 'Yearly increase in investment (%)', type: 'number', value: '0', help: 'Step-up: raise your monthly amount every year, e.g. 10%.' }
     ],
     compute(v) {
-      const m = L.num(v.monthly, 'Monthly investment', { positive: true });
+      const m = L.num(v.monthly, 'Monthly investment', { positive: true, max: 1e10 });
       const rate = L.num(v.rate, 'Expected return', { min: -50, max: 100 });
       const years = L.num(v.years, 'Years', { integer: true, min: 1, max: 60 });
       const step = L.num(v.step, 'Yearly increase', { min: 0, max: 100 });
@@ -35,7 +35,7 @@
         items: [{ label: 'Value after ' + years + ' years', value: L.fmt(last.balance) }, { label: 'Amount invested', value: L.fmt(last.invested) }, { label: 'Estimated gains', value: L.fmt(last.balance - last.invested) }],
         bars: [{ label: 'Invested', value: last.invested, display: L.fmt(last.invested, 0) }, { label: 'Gains', value: last.balance - last.invested, display: L.fmt(last.balance - last.invested, 0) }],
         table: { caption: 'Year by year', columns: ['Year', 'Monthly amount', 'Total invested', 'Value'], rows: rows.map(r => [r.year, L.fmt(r.deposit), L.fmt(r.invested), L.fmt(r.balance)]) },
-        note: 'Returns are not guaranteed; this assumes the same return every month.'
+        note: `Returns are not guaranteed. This assumes the same return every month: ${L.fmtSmart(rate, 4)}% a year is taken as ${L.fmtSmart(rate / 12, 4)}% a month, with each investment made at the start of the month.`
       };
     }
   };

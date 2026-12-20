@@ -6,6 +6,7 @@
   const meta = { slug: 'contrast-checker', name: 'Contrast Checker', tagline: 'WCAG contrast ratio for text and background',
     features: ['WCAG 2.x contrast ratio', 'Pass/fail for AA and AAA, normal and large text', 'Suggests a darker or lighter text colour that passes'] };
   function rgb(hex, label) {
+    if (hex === undefined || hex === null || String(hex).trim() === '') L.fail(`${label} is empty: enter a hex colour like #1a1a1a.`);
     const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex).trim());
     if (!m) L.fail(`${label} must be a hex colour like #1a1a1a.`);
     let h = m[1]; if (h.length === 3) h = h.split('').map(c => c + c).join('');
@@ -33,7 +34,7 @@
     ],
     compute(v) {
       const size = v.size === undefined || v.size === '' ? 'normal' : v.size;
-      if (size !== 'normal' && size !== 'large') L.fail('Choose normal or large text.');
+      L.choice({ normal: 1, large: 1 }, size, 'text size (normal or large text)');
       const fg = rgb(v.fg, 'Text colour'), bg = rgb(v.bg, 'Background colour'), r = ratio(fg, bg);
       const pf = t => r >= t ? 'Pass' : 'Fail';
       const aa = size === 'large' ? 3 : 4.5, aaa = size === 'large' ? 4.5 : 7;

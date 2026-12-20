@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 import com.smallapps.common.Dates
@@ -16,7 +17,7 @@ data class Reading(val date: LocalDate, val value: Double)
 /** Lines like "2026-11-01 12345". */
 fun parseReadings(text: String?): List<Reading> {
     val out = text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(Regex("""[\s,]+"""))
+        val p = Rows.words(line, 2)
         if (p.size != 2) fail("Line ${i + 1}: write the date and the meter reading, like \"2026-11-01 12345\".")
         Reading(Dates.parse(p[0], "the date on line ${i + 1}"), Num.parse(p[1], "Reading on line ${i + 1}", min = 0.0, max = 1e12))
     }.sortedBy { it.date }
@@ -45,12 +46,12 @@ fun buildSpec() = AppSpec(
     val avgRate = (rs.last().value - rs.first().value) / ChronoUnit.DAYS.between(rs.first().date, rs.last().date)
     Output(
         items = listOf("Used since last reading" to "${Num.fmtSmart(rs.last().value - rs[rs.size - 2].value, 2)} $unit",
-            "Per day lately" to Num.fmt(lastRate, 1), "Per day overall" to Num.fmt(avgRate, 1), "30-day estimate" to "${Num.fmt(lastRate * 30, 0)} $unit",
+            "Per day lately" to "${Num.fmt(lastRate, 1)} $unit", "Per day overall" to "${Num.fmt(avgRate, 1)} $unit", "30-day estimate" to "${Num.fmt(lastRate * 30, 0)} $unit",
             "Total used" to "${Num.fmtSmart(rs.last().value - rs.first().value, 2)} $unit over ${ChronoUnit.DAYS.between(rs.first().date, rs.last().date)} days",
-            "Expected reading 30 days after the last" to Num.fmt(rs.last().value + lastRate * 30, 0)) +
+            "Expected reading on ${rs.last().date.plusDays(30)}" to Num.fmt(rs.last().value + lastRate * 30, 0)) +
             (if (price != null) listOf("30-day cost estimate" to Num.fmt(lastRate * 30 * price)) else emptyList()),
         columns = listOf("From", "To", "Days", "Used", "Per day"),
         rows = periods.map { (a, b, d) -> listOf(a.date.toString(), b.date.toString(), "$d", Num.fmtSmart(b.value - a.value, 2), Num.fmt((b.value - a.value) / d, 1)) },
-        note = "Bills use slabs and taxes, so a flat price per unit is only a rough guide.",
+        note = "Estimates use the daily rate between the last two readings. Bills use slabs and taxes, so a flat price per unit is only a rough guide.",
     )
 }

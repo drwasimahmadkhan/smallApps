@@ -60,3 +60,24 @@ def test_locked_file_refused(tmp_path):
     (tmp_path / "x.txt").write_text("x")
     with pytest.raises(InputError, match="not a PDF"):
         app.compute({"files": f"{a};{tmp_path / 'x.txt'}", "order": "As listed", "bookmarks": True, "out": ""})
+
+
+def test_damaged_outline_falls_back_without_doubling_pages(tmp_path, monkeypatch):
+    from pypdf import PdfWriter
+
+    a = make_pdf(tmp_path / "a.pdf", ["A1", "A2"])
+    b = make_pdf(tmp_path / "b.pdf", ["B1", "B2", "B3"])
+    real_append = PdfWriter.append
+
+    def broken_append(self, reader, *args, **kw):
+        if "b.pdf" in str(getattr(reader, "stream", "")) or len(reader.pages) == 3:
+            for page in reader.pages[:2]:  # adds some pages, then trips over the outline
+                self.add_page(page)
+            raise ValueError("bad outline")
+        return real_append(self, reader, *args, **kw)
+
+    monkeypatch.setattr(PdfWriter, "append", broken_append)
+    r = app.compute({"files": f"{a};{b}", "order": "As listed", "bookmarks": True, "out": str(tmp_path / "m.pdf")})
+    assert pdf_texts(tmp_path / "m.pdf") == ["A1", "A2", "B1", "B2", "B3"]
+    assert r.rows[1] == [2, "b.pdf", 3, "3-5"]
+    assert not list(tmp_path.glob("*.part"))

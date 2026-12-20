@@ -28,11 +28,6 @@ class LogicTest {
         assertEquals("0", o.items[0].second); assertEquals("6,000", o.items[2].second); assertEquals(1, o.rows.size); assertNull(o.text)
     }
     @Test fun targets() { assertEquals(3000.0, monthlyTarget("2.5%", 120000.0)!!, 1e-9); assertNull(monthlyTarget(" ", null)); assertNull(monthlyTarget("0", null)) }
-    @Test fun decimalCommaAmount() {
-        val g = parseGifts("2026-12-01, 3,5, Box")[0]
-        assertEquals(3.5, g.amount, 0.0); assertEquals("Box", g.to)
-        assertEquals(3000.0, parseGifts("2026-12-01, 3,000, Box")[0].amount, 0.0)
-    }
     @Test fun bad() {
         val e = assertThrows(InputError::class.java) { monthlyTarget("5%", null) }
         assertEquals("Enter your monthly income to use a percent target.", e.message)
@@ -40,5 +35,12 @@ class LogicTest {
         assertThrows(InputError::class.java) { parseGifts("2026-12-01, -500, Edhi") }
         assertThrows(InputError::class.java) { s.compute(d + ("month" to "12-2026")) }
         assertThrows(InputError::class.java) { monthlyTarget("150%", 1000.0) }
+    }
+
+    @Test fun groupedAmountIsRead() {
+        // With split(",", limit = 3) "3,000" became 3 and the note "000, Masjid box".
+        val g = parseGifts("2026-12-04, 3,000, Masjid box, for Ali, Ahmed")[0]
+        assertEquals(3000.0, g.amount, 0.0); assertEquals("Masjid box, for Ali, Ahmed", g.to)
+        assertEquals(125000.0, parseGifts("2026-12-04, 1,25,000")[0].amount, 0.0)
     }
 }

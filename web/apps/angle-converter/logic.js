@@ -46,6 +46,12 @@
       note: note || ''
     };
   }
+  /** Strict decimal (thousands commas only in groups of three, optional exponent): refuses 0x10, 0b1 and 1,5. */
+  function plainNumber(value, label, opts) {
+    const s = String(value === undefined || value === null ? '' : value).trim();
+    if (s !== '' && !/^[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) L.fail(`Enter a plain number for ${label}, like 45 or 1,250.5.`);
+    return L.num(s, label, opts);
+  }
   const spec = {
     inputs: [
       { id: 'value', label: 'Value', type: 'number', value: '90' },
@@ -53,7 +59,7 @@
       { id: 'to', label: 'To', type: 'select', value: 'rad', options: OPTIONS }
     ],
     compute(v) {
-      const x = L.num(v.value, 'Value', { min: -1e15, max: 1e15 });
+      const x = plainNumber(v.value, 'Value', { min: -1e15, max: 1e15 });
       const c = convertAll(UNITS, x, v.from, v.to || 'rad');
       const deg = c.rows.find(r => r.id === 'deg').value;
       return result(c, v.from, [{ label: 'Degrees, minutes, seconds', value: dms(deg) }, { label: 'Same direction as (0–360°)', value: show(normalise(deg)) + '°' }],

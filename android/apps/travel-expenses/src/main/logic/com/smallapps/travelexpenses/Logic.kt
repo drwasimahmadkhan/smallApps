@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Spend(val trip: String, val category: String, val rupees: Double)
@@ -13,7 +14,7 @@ data class Spend(val trip: String, val category: String, val rupees: Double)
 fun parseRates(text: String?): Map<String, Double> {
     val m = LinkedHashMap<String, Double>()
     text.orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2)
         if (p.size != 2 || !Regex("[A-Za-z]{2,4}").matches(p[0])) fail("Rate line ${i + 1}: write the currency code and its rate in rupees, like \"SAR, 75\".")
         val code = p[0].uppercase()
         if (m.containsKey(code)) fail("Rate line ${i + 1}: $code is listed twice; keep one rate per currency.")
@@ -58,7 +59,7 @@ fun buildSpec() = AppSpec(
     }
     val budgets = LinkedHashMap<String, Pair<Double, Int>>()
     v["budgets"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEachIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 2..3)
         if (p.size !in 2..3 || p[0].isEmpty()) fail("Budget line ${i + 1}: write trip, budget, travellers, like \"Murree, 50000, 4\" (no commas inside numbers).")
         val tripKey = p[0].lowercase()
         if (budgets.containsKey(tripKey)) fail("Budget line ${i + 1}: ${p[0]} is listed twice; keep one budget per trip.")

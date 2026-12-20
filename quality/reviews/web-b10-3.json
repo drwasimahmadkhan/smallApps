@@ -1,0 +1,241 @@
+{
+ "web/electricity-bill-estimator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 250 units on slabs 100@22, 200@28, 300@33, above@50: stepped = 2,200 + 2,800 + 50 x 33 = Rs 6,650 (Rs 26.60 a unit); single-rate = 250 x 33 = Rs 8,250; 100 units stays in slab 1 (2,200), 101 crosses (2,228 stepped, 2,828 single); 450 stepped = 15,800; 100 units with -2/unit adjustment, Rs 75 fixed and Rs 35 untaxed fee = Rs 2,110; duty 2% then 10% tax on 2,040 = Rs 2,244. Honest limits: tariffs, fuel adjustments, duty and tax rules change and differ by company and consumer type, so every rate is an input with labelled example defaults and the note says so; the tax base (sales tax on energy + adjustment + fixed charge + duty) is a simplification of real bills, and arrears, surcharges and late fees are not modelled.",
+  "fixed": [
+   "slab rows and every charge use a strict decimal check (0x10 and '1,5' are refused)",
+   "units above a closed last slab are refused with advice instead of being charged nothing",
+   "a negative fuel adjustment that pushes charges below zero is refused",
+   "my own 450-unit test expectation was wrong (14,150); recomputed by hand as 15,800"
+  ],
+  "drop": false
+ },
+ "web/byte-size-converter": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 1 TB = 10^12 bytes = 931.32 GiB; 500 GB = 465.66 GiB; in 1024 mode plain '1 GB' = 1,073,741,824 bytes = 1.07 GB; 3 KiB = 3,072; the default list 1.4 GB + 850 MB + 2 GiB + 524,288 B = 4,398,007,936 bytes = 4.4 GB = 4.1 GiB, fitting 16 GB with 11.6 GB spare (27.5% used); 1 GiB shown in MB = 1,073.74 MB; 0.1 KiB is marked as about 102 bytes. Overlaps the older Data Size Converter, so this one is built around a list of sizes with labels, a total and a capacity check. Limits: works in bytes only (bit units are refused with a message, the other app covers them), 'Mb' is read as megabytes, totals are capped at about 9 PB so byte counts stay exact.",
+  "fixed": [
+   "lines that use bit units (Mbps, kbit) are refused instead of being read as bytes",
+   "tiny values in a forced large unit show '< 0.000001 TB' instead of a misleading 0",
+   "capacity of 0 is refused"
+  ],
+  "drop": false
+ },
+ "web/table-to-markdown": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 'Name\\tQty / Tea\\t2 / Coffee\\t10' gives '| Name   | Qty |', '| ------ | --: |', '| Tea    |   2 |', '| Coffee |  10 |' (widths 6 and 3, number column right-aligned); psql output with ----+---- and '(2 rows)' and a MySQL +----+ box with '1 row in set' both reduce to their data rows; quoted CSV 'x, y' stays one cell; terminal columns split on 2+ spaces keep 'web-1'; short rows are padded; a pipe in a cell becomes \\|. Overlaps the Markdown Table Generator's paste box, so this one adds terminal/psql/MySQL output, delimiter choice and automatic number alignment. Limits: a data row made only of dashes ('| - | - |') in pipe mode is taken for a border; numbers are detected by pattern (Rs, $, %, (200) and thousands commas).",
+  "fixed": [
+   "psql and MySQL row-count footers are no longer turned into a table row",
+   "unknown delimiter values (e.g. 'constructor') are refused via Object.hasOwn",
+   "the preview table shows cells unescaped while the Markdown escapes pipes"
+  ],
+  "drop": false
+ },
+ "web/string-length-counter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 'h\\u00e9llo\\n😀' = 7 characters, 7 code points, 8 UTF-16 units, 11 UTF-8 bytes (1+2+1+1+1+1+4), 16 UTF-16 bytes, 2 lines, longest 5; '👋🏽' = 1 character, 2 code points, 4 units, 8 bytes; 'سلام' = 8 UTF-8 bytes; '€' = 3; a lone surrogate counts 3 bytes as TextEncoder writes U+FFFD; 'a\\n' = 1 line and 1 break (like wc -l); 'a\\r\\nb' = 2 lines, 1 break, 3 characters, 4 code points; 'hello' against a 3-byte limit is too long by 2. Limit: the browser textarea turns CRLF into LF, which the note explains.",
+  "fixed": [
+   "'characters without spaces' is counted on the text with whitespace removed (CRLF no longer subtracts twice)",
+   "the limit must be a whole number typed as digits; unknown units refused with Object.hasOwn"
+  ],
+  "drop": false
+ },
+ "web/license-picker": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked against choosealicense.com and the license texts: no conditions -> Unlicense; permissive -> MIT, or Apache-2.0 when a patent grant is wanted, or BSD-3-Clause for the no-endorsement clause; file-level copyleft -> MPL-2.0; library copyleft -> LGPL-3.0-or-later; strong -> GPL-3.0-or-later, or AGPL-3.0-or-later when network use must count. Patent grants (Apache, MPL, LGPL/GPL/AGPL v3 yes; MIT/BSD/Unlicense no explicit grant) and SPDX identifiers verified. The MIT text is the standard text with holder and year filled; the Unlicense header leaves out the copyright line. Limits: only full MIT text is produced (others get the SPDX header line and the official SPDX link) so no license text is misquoted; GPL-2.0-only compatibility is flagged in the note rather than modelled; not legal advice.",
+  "fixed": [
+   "Unlicense output no longer adds a contradictory copyright line",
+   "wishes that a license cannot meet (a hosted-service clause with a permissive license, a patent grant with the Unlicense) are explained in the reason",
+   "Apache wording no longer claims to be the only permissive license with a patent grant"
+  ],
+  "drop": false
+ },
+ "web/paragraph-counter": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 'The bus was late. We waited for an hour! / Dr. Ali arrived. Was it 3.5 hours? / Thanks' = 3 paragraphs, 5 sentences, 17 words (4+5, 3+4, 1), average 3.4 words a sentence, 1.7 sentences and 5.7 words per paragraph; the default text = 3 paragraphs, 6 sentences, 42 words, average 7. 'Dr. Ali met Mr. Khan at 9 a.m. today. It cost Rs 2.5 lakh.' = 2 sentences; 'The answer is no. See No. 5 on p. 12 now.' = 2; Urdu ۔ and ؟ end sentences; blank lines with spaces separate paragraphs. Limits: automatic splitting can miss rare abbreviations, and a sentence ending in 'a.m.'/'p.m.' joins the next one.",
+  "fixed": [
+   "'no.' only counts as an abbreviation before a number, so 'The answer is no.' ends a sentence",
+   "a paragraph without an end mark (a heading) counts as one sentence"
+  ],
+  "drop": false
+ },
+ "web/email-template-builder": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: subject 'Invoice {{Invoice No}}' with values 'first name = Sara, invoice_no = INV-7, amount = 1,200, due-date = Friday' fills to 'Invoice INV-7' / 'Dear Sara, Pay Rs 1,200 by Friday.' (names match across case, spaces, _ and -); '{{name|Customer}}' with a blank value uses Customer; a CSV with Email,Name,Amount gives one email per row with 'To:' lines, quoted 'Sara, Jr.' kept whole, and shared values filling the rest; 'time: 10:30' and 'url = a=b' keep everything after the first separator. Missing values stop the output and name every missing placeholder (with the CSV row number), so nothing half-filled is produced. Limit: it builds text to copy; it does not send email.",
+  "fixed": [
+   "a one-row CSV now shows the recipients table instead of the shared-values table",
+   "the email column is not reported as an unused value"
+  ],
+  "drop": false
+ },
+ "web/text-summarizer-extractive": {
+  "useful": 6,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand on 'Solar panels cut electricity bills. My cat sleeps. Solar panels need sunlight.': solar and panels appear twice (weight 1), every other content word once (0.5); scores 3.5/sqrt(5) = 1.565, 1/sqrt(2) = 0.707, 3/2 = 1.5, so keeping 2 gives sentences 1 and 3 (12 words to 9, 25% shorter); ignoring 'solar, panels' still keeps sentence 1 (1.5/sqrt(3) = 0.866 > 0.707). On the default article the off-topic 'neighbour bought a car' sentence ranks last. Honest limits: frequency-based, no stemming (bill/bills differ), English stop words only, and it cannot judge meaning, which the note says.",
+  "fixed": [
+   "a one-sentence text is refused instead of 'summarised' to itself",
+   "ties keep the earlier sentence so results are stable",
+   "my own expected values (11 words, 0.71) were wrong and were recomputed by hand (12 words, 0.50)"
+  ],
+  "drop": false
+ },
+ "web/hashtag-generator": {
+  "useful": 6,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: \"Lahore food, street food, biryani, #Karachi, 2024, mom's kitchen, Street Food\" gives '#LahoreFood #StreetFood #Biryani #Karachi #MomsKitchen' (54 characters: 11+11+8+8+12 plus 4 spaces), with 2024 skipped (numbers only) and the second Street Food skipped as a duplicate; lowercase style gives '#lahorefood ...'; Urdu 'پاکستان زندہ باد' becomes '#پاکستانزندہباد'; single-word option adds #Street #Food #Lahore #Best #Biryani and skips 'of' and 'the'; a limit of 2 keeps the first two and lists the rest. Limits: it does not suggest trending or related tags (that needs online data); CamelCase capitalises a leading lowercase brand ('iPhone' -> 'IPhone'), use 'As typed' for those.",
+  "fixed": [
+   "apostrophes are removed rather than splitting words (mom's -> Moms)",
+   "number-only tags are skipped with a reason",
+   "limit above 30 warns about Instagram's 30-hashtag cap"
+  ],
+  "drop": false
+ },
+ "web/working-days-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: December 2026 starts on a Tuesday, so 31 days = 4 weeks + Tue/Wed/Thu = 23 weekdays; minus Friday 25 December (Quaid-e-Azam Day) = 22 working days, 8 weekend days, 4 weeks and 2 days; Sunday-only weekend: 31 - 4 Sundays = 27; Friday-Saturday weekend: 31 - 8 = 23 and the 25th is reported as already a weekend; Mon 14 to Fri 18 Dec = 5 (4 without the start date); a Saturday-Sunday range = 0. Default holidays are only the fixed-date Pakistani ones (5 Feb, 23 Mar, 1 May, 14 Aug, 25 Dec); moon-sighting holidays must be added, as the help text says.",
+  "fixed": [
+   "a duplicate holiday line without a name no longer wipes the earlier name",
+   "'2027-03-23: Pakistan Day' (colon after the date) is accepted",
+   "blank dates mean today; unknown weekend values refused with Object.hasOwn"
+  ],
+  "drop": false
+ },
+ "web/week-number-finder": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: Wednesday 16 Dec 2026 -> its Thursday is day 351, (351-1)/7+1 = week 51, 2026-W51, Mon 14 to Sun 20 Dec, day 350 of the year; 1 Jan 2021 (Friday) is 2020-W53; 30 Dec 2024 (Monday) is 2025-W01; 1 Jan 2026 (Thursday) is 2026-W01; 2026, 2015 and 2020 have 53 weeks, 2027 and 2024 have 52; 2026-W53 runs 28 Dec 2026 to 3 Jan 2027; US week (Excel WEEKNUM type 1): 1 and 2 Jan 2027 are week 1, Sunday 3 Jan starts week 2, 16 Dec 2026 is week 51. Limit: years 1583 to 9998 (Gregorian calendar only).",
+  "fixed": [
+   "week 53 in a 52-week year is refused with the year's real week count",
+   "half-filled reverse lookups are refused instead of silently ignored",
+   "blank date means today (no stale saved default)"
+  ],
+  "drop": false
+ },
+ "web/time-zone-meeting-planner": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: on 16 Dec 2026 Lahore (UTC+5) 09-17 and London (UTC+0) 09-17 share 14:00-17:00 Lahore time = 09:00-12:00 London, 3 h; on 15 Jul 2026 London is on summer time (UTC+1) so the overlap is 13:00-17:00, 4 h; adding New York (UTC-5) 09-17 leaves no common slot and the best is 2 of 3 (Lahore 14:00, London 09:00, New York 04:00); night shifts Lahore 22:00-06:00 and London 17:00-01:00 overlap all 8 hours, shown as 00:00-06:00 and 22:00-00:00 (next day); Kathmandu (UTC+5:45) 10-18 with Lahore gives 09:15-17:00; Dubai 08:00-13:30 leaves only 30 shared minutes, so a 60-minute meeting is reported as not fitting. Daylight saving comes from the browser's time-zone database for the chosen date. Limits: a fixed list of 26 common zones, 15-minute steps, weekends and public holidays are not considered.",
+  "fixed": [
+   "shared windows are now real overlap clipped to the chosen day; earlier the window total added meeting length past midnight (8 h 45 min instead of 8 h)",
+   "a shared window shorter than the meeting is shown but the meeting is reported as not fitting",
+   "local-time lookups are cached so 12 people and long meetings stay fast"
+  ],
+  "drop": false
+ },
+ "web/timesheet-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: Mon 09:00-17:30 less 30 = 8:00, Tue 08:45-17:15 less 45 = 7:45, Wed night 22:00-06:00 = 8:00, total 23:45 = 23.75 h, average 7:55; defaults 8 + 7.75 + 8 (9 am-6 pm less 60) + 7.5 + 4 = 35:15; five 9-hour days at Rs 1,000 with a 40 h limit and 1.5x = 40 x 1,000 + 5 x 1,500 = 47,500 (7,500 overtime); 12 am = 00:00, 12:15 pm = 12:15, 5:30 p.m. = 17:30. The overtime limit and multiplier are inputs with example defaults since rules differ by contract and law. Limit: overtime is weekly only, not daily.",
+  "fixed": [
+   "a break as long as the shift is refused",
+   "hourly rate uses a strict number check (abc and 0x refused)",
+   "half-filled rows are refused rather than skipped"
+  ],
+  "drop": false
+ },
+ "web/hours-and-minutes-calculator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 2:30 + 1h 15m - 45m = 3:00 = 3.00 h = 180 min; defaults 2:30 + 1:45 - 0:20 + 0:50 = 4:45 = 4.75 h; 1:20:30 + 0:40:45 = 2:01:15; 1.5 h = 5,400 s; '2 hours 15 minutes' = 8,100 s; 1d 2h = 93,600 s; 30h + 20h = 2 days, 2 hours; 7:45 x 22 days = 170:30 = 170.50 h; 1:15 - 2:00 = -0:45 (minus 45 minutes). Limit: durations only, not clock times (25:30 means 25 hours 30 minutes, as the note says).",
+  "fixed": [
+   "2:75 is refused with a hint instead of being read as 3:15 silently",
+   "the same unit twice on a line ('1h 2h') is refused",
+   "a bare minus sign is refused; the multiplier uses a strict decimal check"
+  ],
+  "drop": false
+ },
+ "web/sleep-calculator": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: wake at 06:30 with 15 minutes to fall asleep: 5 cycles (7 h 30) -> bed 22:45, 6 cycles (9 h) -> 21:15, 4 cycles -> 00:15, 3 -> 01:45; bed at 23:00 -> asleep 23:15 -> wake 06:45 (5 cycles), 08:15 (6), 03:45 (3); 100-minute cycles from 22:00 with no latency: only 5 cycles (8 h 20) meets 7-9 h, wake 06:20. The 7-9 hours for adults follows common sleep-medicine guidance. Honest limits: 90-minute cycles are an average and vary between people and through the night, which the help text and note say; it gives timing suggestions, not medical advice.",
+  "fixed": [
+   "the main suggestion is the option nearest 8 hours (5 cycles) instead of always the longest",
+   "12-hour input (6:30 am, 12 am) accepted and checked"
+  ],
+  "drop": false
+ },
+ "web/add-days-to-date": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 15 Dec 2026 + 90 days = 15 Mar 2027 (16 + 31 + 28 + 15), a Monday; 15 Dec + 10 business days = 29 Dec; Fri 18 Dec + 1 business day = Mon 21 Dec; with a Friday-Saturday weekend Thu 17 Dec + 2 business days = Mon 21 Dec (Fri and Sat skipped, Sun 20 is day 1); 31 Jan 2027 + 1 month = 28 Feb 2027; 29 Feb 2024 + 1 year = 28 Feb 2025; -2 weeks = -14 days.",
+  "fixed": [
+   "a weekend value covering all seven days (only possible by crafted input) made the business-day loop run forever; weekends are now limited to the listed options and a 7-day weekend is refused",
+   "the start date default was today's date at load time, which came back stale from saved values; it is now blank and blank means today"
+  ],
+  "drop": false
+ },
+ "web/age-calculator": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: born 15 Jun 1990, on 15 Dec 2026 = 36 years 6 months 0 days, 13,332 days (36 x 365 + 9 leap days + 183), next birthday Tuesday 15 Jun 2027 in 182 days, born a Friday; born 31 Jan 2000 on 1 Mar 2026 = 26 years 1 month 1 day (month ends clamp: 31 Jan + 313 months = 28 Feb 2026), 9,526 days (26 x 365 + 7 leap days + 29); 29 Feb 2004 birthday next falls on 28 Feb 2027.",
+  "fixed": [
+   "the 'age on' default was today's date at load time and came back stale from saved values; it is now blank and blank means today",
+   "someone born on the 'age on' date was told 'Today! Happy birthday' and 'Turning 0 today'; it now says born today and gives the first birthday",
+   "a note explains that 29 February birthdays are counted on 28 February in other years"
+  ],
+  "drop": false
+ },
+ "web/angle-converter": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 90° = π/2 = 1.5707963 rad = 100 gradians = 0.25 turn; π rad = 180°; 1 turn = 400 gradians; 1 rad = 180/π = 57.29578° = 57° 17′ 44.81″; 200 gradians = 180°; -30.5125° = -30° 30′ 45″ pointing the same way as 329.4875°; -90° = 270°; 1,800° = 5 turns.",
+  "fixed": [
+   "L.num read '0x10' as 16 and '1,5' as 15 without a word; a strict decimal check now refuses them (thousands commas and exponents like 3.6e2 still work)"
+  ],
+  "drop": false
+ },
+ "web/area-converter": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Re-audit, checked by hand: 1 kanal at 225 sq ft a marla = 4,500 sq ft = 500 gaz = 418.06368 m²; 5 marla = 1,125 sq ft = 125 gaz = 104.51592 m² (1,125 x 0.09290304); 1 acre = 43,560 sq ft = 193.6 marla = 9 kanal 13.6 marla; 10,890 sq ft = 2 kanal at the 272.25 sq ft revenue marla; 1 ha = 2.4710538 acres.",
+  "fixed": [
+   "L.num read '0x10' as 16 and '2,5' as 25 without a word; a strict decimal check now refuses them"
+  ],
+  "drop": false
+ }
+}

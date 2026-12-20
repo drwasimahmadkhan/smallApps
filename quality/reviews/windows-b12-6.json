@@ -1,0 +1,167 @@
+{
+ "windows/matrix-solver": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: the textbook system 2x+y-z=8, -3x-y+2z=-11, -2x+y+2z=-3 gives (2, 3, -1) and det = 2(-4) - 1(-2) - 1(-5) = -1; inverse of [[4,7],[2,6]] = (1/10)[[6,-7],[-2,4]]; [[1,2],[3,4]] x [[5,6],[7,8]] = [[19,22],[43,50]]; [[1,1],[1,0]]^10 = [[89,55],[55,34]] (Fibonacci); rank of [[1,2,3],[2,4,6],[1,0,1]] is 2 with RREF [[1,0,1],[0,1,1],[0,0,0]]. All arithmetic is exact fractions, so singular matrices are detected exactly. Limits: up to 12 x 12, real numbers only (no complex entries), no eigenvalues; very long fractions are shown as ~decimals.",
+  "fixed": [
+   "An empty k box for k x A or the power gave the confusing message '\"x\" is not a number'; it now asks for k or n plainly.",
+   "Huge results (10^600) are formatted with Decimal, never float, so they cannot overflow to inf."
+  ],
+  "drop": false
+ },
+ "windows/equation-solver": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 2x+3y=13, x-y=-1 -> (2, 3); x+y+z=6, 2y+5z=-4, 2x+5y-z=27 -> (5, 3, -2); x/2 + y/3 = 2, 3x - y = 1 -> x = 14/9, y = 11/3. Quadratics: x^2-5x+6 -> 2 and 3, vertex (2.5, -0.25); 3x^2-5x+1 -> D = 13, (5 +- sqrt 13)/6 = 0.232408, 1.434259; 2x^2+4x+10 -> D = -64, -1 +- 2i; x^2 - 1e8 x + 1 keeps the tiny root 1e-8 through the stable formula. Parallel lines report no solution; dependent equations give the general solution in terms of the free unknown. Limits: brackets around sums must be multiplied out first (refused, not misread); variables are single letters with optional digits; up to 10 equations; quadratics only (no cubics), as the tagline says.",
+  "fixed": [
+   "2(x+1) = 4 was silently read as 2x + 1 = 4 because brackets were skipped; any bracket other than around a fraction coefficient, (1/2)x, is now refused with a clear message.",
+   "2xy was read as one unknown called xy; unknowns are now single letters (with optional digits), so x*y terms are refused as not linear.",
+   "Complex roots in Decimal form crashed the formatter; fixed and tested."
+  ],
+  "drop": false
+ },
+ "windows/quran-reading-tracker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: Juz 1 (148 ayahs) + 2:142-2:252 (111) + 2:253-3:92 (34 + 92 = 126) = 385 of 6,236 = 6.17% (shown 6.1%, rounded down), 3 juz done, continue from 3:93 in Juz 4; the 3-day average 128.3 ayahs leaves 5,851 / 128.33 = 45.6 -> 46 days, i.e. 1 Feb 2027 from 17 Dec 2026; finishing by 31 Dec (15 days) needs ceil(5,851/15) = 391 a day. Reference data checked: the 114 surah counts add to 6,236; Juz 1 = 148 and Juz 30 = 564 ayahs. Repeated ayahs count once; reading 1:1-114:6 completes a khatm and restarts the count. Limits: counts ayahs, not pages (page counts differ between the 13-, 15- and 16-line mushafs); a reading that wraps past 114:6 must be logged as two readings (the app says so).",
+  "fixed": [
+   "Positions were saved as bare 1:7, which Excel turns into the time 01:07 when the log is opened and saved; they are now saved as 1:7 (Al-Fatihah), and the name is ignored when reading back.",
+   "Unused finish-date argument removed from the progress calculation."
+  ],
+  "drop": false
+ },
+ "windows/study-planner-desktop": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: Maths (exam Fri 8 Jan, 4h) and English (exam Mon 11 Jan, 3h) at 2h a day from Mon 4 Jan with 1 revision day: Thu 7 is Maths revision, Sun 10 English revision, Fri 8 an exam day; the four study days give 8h for 7h needed, worked out half hour by half hour (Mon all Maths since 8/12 > 6/16, Tue and Wed 1h each, English's last hour on Sat) with 1h spare. 10h of Maths before Wed 6 Jan at 2h a day reports 6h short; 12h of Urdu over 4-11 Jan with Sundays off = 7 days x 2h = 14h, 2h spare. A worst case of 25 subjects over 380 days plans in under a second. Limits: plans in half-hour blocks; revision days are calendar days (a day off inside them stays off); it plans hours, not chapters.",
+  "fixed": [
+   "Giving each half hour to the subject most behind could starve a subject with an earlier exam in tight cases; each choice is now checked against an earliest-deadline-first feasibility test, so every subject is finished whenever the hours allow it.",
+   "The per-subject daily limit is broken only when keeping it would leave a subject unfinished (tested).",
+   "Capacity was recounted day by day for every half hour (slow for long plans); it now uses a binary search."
+  ],
+  "drop": false
+ },
+ "windows/exam-timetable-maker": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: papers Maths, English, Urdu (9A and 9B), Physics (9A), Biology (9B) from Mon 4 Jan 2027 with Sundays off: Maths, English and Urdu clash with four papers each and go Mon, Tue, Wed; Physics and Biology share no class and sit together on Thu (4 exam days, equal to the lower limit of 4 papers for 9A). With one free day: Mon 4, Wed 6, Fri 8, then Mon 11 (Sun 10 off). With one paper per session Biology moves to Fri 8; with two sessions it fits in 2 days. A 20-class, 36-paper school is checked so that no class has two papers on one day. Limits: greedy (most-constrained first), so the sheet is short but not proven shortest; the lower limit is shown beside it; hall seats are limited by papers per session, not by student counts.",
+  "fixed": [
+   "A fixed paper that broke the free-days rule was reported as a 'clash'; the message now names every rule that can block it.",
+   "Removed a dead check on the start date being a day off (such a day is simply skipped)."
+  ],
+  "drop": false
+ },
+ "windows/class-timetable-generator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: two classes with Maths 6, English 5 and Chemistry 4 (shared Science Lab) in a 5 x 6 week: all 30 periods placed, English exactly once a day (5 over 5 days), Maths at most ceil(6/5) = 2 a day, the lab and Mr Ali (12 periods, typed once as 'mr ali') never double booked; Mr Ali unavailable on Friday gets an empty Friday. A 12-class school (35 periods each) fits a 6 x 6 week in which the computer teacher and room are busy 36 of 36 periods. An impossible week (Maths only on Thu/Fri, English not on Mon, one period a day) correctly reports 1 English period that did not fit, worked out by hand. Overloaded teachers, classes and rooms are refused before planning with the counts. Limits: heuristic search with a fixed number of deterministic restarts, so a very tight but possible week can still be reported as not fitting; no double periods, combined classes or teacher gap rules.",
+  "fixed": [
+   "The fallback after failed restarts re-ran an attempt that could stop early, so the 'did not fit' list could be incomplete; the plain order is now always carried through and its full list shown.",
+   "'1 periods', '1 classes' wording fixed.",
+   "Teacher names differing only in capitals are treated as one teacher (otherwise one person could be double booked)."
+  ],
+  "drop": false
+ },
+ "windows/markdown-to-pdf": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: text widths follow the Adobe AFM tables (Hello at 10 pt = 22.78 pt in Helvetica, 24.45 pt in Helvetica-Bold, Courier 6 pt a letter), so wrapped lines never run past the margin. A sample note with headings, bold/italic/code, a link, a hard line break, nested bullet, task and numbered lists, a quote, a code block, a right/centre aligned table and a setext heading was rendered to PNG and looked right; its text extracts in reading order and the headings form nested bookmarks (Physics Notes > Lists, Setext Heading). A 120-row table flows over pages with the header repeated; existing PDFs are never replaced. Limits: the built-in PDF fonts are Western (Windows-1252) only, so Urdu or emoji are refused with their line number or printed as ? (the user chooses); images show their alt text only; links are printed, not clickable; HTML is shown as text.",
+  "fixed": [
+   "Bold and bold-italic markers were matched with wrong group numbers, so **bold** came out as italic with stray asterisks; named groups now pair each opening marker with its closer (tested).",
+   "List bullets were written after the item text, so copied text read 'First point•'; the label is now drawn first.",
+   "Removed leftover variables in the code block drawing."
+  ],
+  "drop": false
+ },
+ "windows/invoice-generator-desktop": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 10 x 6,250 + 6 x 2,875.50 + 40 x 152.75 = 62,500 + 17,253 + 6,110 = 85,863; 2% discount 1,717.26 leaves 84,145.74; 17% tax = 14,304.7758 -> 14,304.78; total 98,450.52; 50,000 received leaves 48,450.52 due; invoice dated 17 Dec 2026 with 15 days' terms is due 01 Jan 2027; total in words 'Ninety Eight Thousand Four Hundred Fifty Rupees and 52 Paisa'. The PDF was rendered to PNG and checked; a 90-line invoice runs over pages with the totals on the last. The CSV register numbers invoices in turn (INV-0099 -> INV-0100), refuses a used number, and is rolled back if the PDF cannot be written; no file is overwritten. Limits: built-in PDF font, so names must be in English letters (Urdu is refused, not garbled); the tax rate is whatever the user types (an example, not a current rate); one tax rate per invoice; payments after the invoice are not tracked (the register records what was received at invoicing).",
+  "fixed": [
+   "The PDF said 'Amount in words' under a balance-due line, which could be read as the balance; it now says 'Total in words'.",
+   "The received amount is refused when it is more than the invoice total, instead of printing a negative balance."
+  ],
+  "drop": false
+ },
+ "windows/math-worksheet-printer": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 9,
+  "note": "Checked by hand: 7 x 8 = 56; 12 x 4 = 48 gives the exact division 48 / 4 = 12; 3 and 10 in subtraction become 10 - 3 = 7, or 3 - 10 = -7 when negative answers are allowed. For every operation, 200 problems were re-checked independently from the printed problem text (sums, differences never below zero, products and exact quotients within the chosen ranges), and 200 addition problems over 10-99 + 2-12 have no repeats. Same sheet number gives the same sheet, a new number a new one. Rendered pages checked: across layout (45 problems on one page) and column layout with long-division brackets; the answer key is a separate last page. Limits: whole numbers only (no decimals or fractions), division without remainders, A4 only; the built-in PDF font means titles in English letters.",
+  "fixed": [
+   "Division in the column layout was stacked like a sum (115 over a divide sign and 5); it is now drawn as long division, 5 ) 115 with a bar over the dividend.",
+   "A division sheet whose divisors started at 0 is refused with a plain message instead of dividing by zero."
+  ],
+  "drop": false
+ },
+ "windows/question-paper-generator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: a plan of 8 MCQs x 1, short 'attempt 6 of 9' x 2 and long '2 of 3' x 5 totals 8 + 12 + 10 = 30 marks with 20 questions printed, and the PDF heads read (8 x 1 = 8), Attempt any 6 (6 x 2 = 12), Attempt any 2 (2 x 5 = 10). Four MCQs over four chapters take one from each; eight short questions take two from each; a chapter filter keeps to that chapter; no question repeats in a paper; every MCQ key letter points at the option starred in the bank after shuffling. The same paper number gives the same paper, sets A and B differ. The PDF was rendered and checked; the Word file is valid XML and carries Urdu right-to-left. Limits: the PDF's built-in font is English-only (Urdu is refused with advice to choose Word); no pictures or equations in questions; the bank is a text or CSV file (an Excel .xlsx is refused with advice to save it as CSV).",
+  "fixed": [
+   "The MCQ answer key numbered questions per section but did not say which section, so a paper with two MCQ sections gave an ambiguous key; each key line now names the set and the section."
+  ],
+  "drop": false
+ },
+ "windows/photo-rotator-by-exif": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited. Folder scans go through collect/files.walk_files, so links and Windows junctions are never followed. Checked by hand: a 3x2 picture with a red top-left pixel lands where it should for all seven tags (e.g. tag 6 -> 2x3 with red at (1,0), tag 8 -> red at (0,2)); a 120x80 photo tagged 6 or 8 comes out 80x120 with the tag reset to 1 and the camera model kept; ICC profile kept; 16-bit grey PNG stays 16-bit. Originals are never touched and same names get 'name (2)'. Limits: JPG photos are re-encoded (not a lossless turn), so quality 95+ is advised in the note; DPI stored only in the JFIF header is not carried over (shared save_image has no dpi option); HEIC is not read.",
+  "fixed": [
+   "When every file was unreadable the note said 'Every photo is already upright', which was false; unreadable files are now counted in their own line and the note says what really happened.",
+   "With 'Include subfolders', copies saved by an earlier run (the 'upright' folder or the chosen save folder) were picked up again and listed as more photos; they are now left out.",
+   "With subfolders the 'upright' folder was made inside whichever subfolder held the first photo; it now goes inside the chosen folder, and the table shows each photo's subfolder so two IMG_1.jpg rows can be told apart.",
+   "The note now warns that JPG photos are saved again at the chosen quality."
+  ],
+  "drop": false
+ },
+ "windows/thumbnail-generator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited. Folder scans go through collect/files.walk_files (junction-safe). Checked by hand: 1000x500 at 300 -> 300x150 and at 100 -> 100x50; 200x800 -> 25x100; 3000x1001 at 300 -> 300x100 (100.1 rounds down); a 40x60 picture is never enlarged and squares to 40x40; a sideways 120x80 photo tagged 6 becomes 67x100 (80*100/120 = 66.7); GPS is not copied into thumbnails. Limits: thumbnails of animated GIFs use the first frame; JPG quality is fixed at 85.",
+  "fixed": [
+   "16-bit grey scans (PNG/TIFF) were skipped with 'image has wrong mode' unless square crop was on, because Pillow's fast pre-shrink refuses those modes; they are now shrunk in one Lanczos step and come out with proper 8-bit (JPG) or 16-bit (PNG) tones.",
+   "A save folder chosen inside the source folder was scanned again on a re-run with subfolders, making thumbnails of thumbnails; it is now left out (the old check only knew folders named 'thumbnails').",
+   "A save path that is a file now gives a plain message, and with subfolders the 'thumbnails' folder goes inside the chosen folder instead of the first picture's subfolder.",
+   "The table now shows each picture's subfolder, so 'a/same.jpg' and 'b/same.jpg' (saved as same_thumb.jpg and same_thumb (2).jpg) can be told apart; a note says originals are unchanged and camera details are not copied."
+  ],
+  "drop": false
+ },
+ "windows/video-to-images": {
+  "useful": 9,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audited. No folder walking (it reads one video and only lists the output folder), so the junction issue does not apply. Checked by hand on a made-up talk: A 0-1.5 s, B 1.5-3 s, black 3-4 s, 0.5 s cross-fade, C 4.5-6 s, A again 6-7.5 s gives three images at 00:00.00, 00:01.50 and 00:04.50, with 'blank: 1, repeat: 1' skipped and length 0m 7s; every-1.5 s on a 6 s video gives frames at 0, 1.5, 3 and 4.5 s (A, A, B, C). A second run never overwrites: it uses 'talk images (2)'. Limits: frames are chosen by picture changes, so a presenter moving in front of a slide can split or hide it; very slow pans are treated as motion; no OCR.",
+  "fixed": [
+   "An unreadable video left a full temporary copy of the file in %TEMP% each time (the clean-up never ran because the error came from the constructor); the copy is now removed.",
+   "Images are written through a .part file, and a full disk or a save folder that cannot be made now gives the plain 'Cannot write ...' message instead of 'Could not read the video: [Errno 28]'.",
+   "A video with nothing to save no longer leaves an empty '<name> images' folder behind.",
+   "'Appears at' could show 00:60.00 for a time like 59.996 s; times are now rounded first (01:00.00)."
+  ],
+  "drop": false
+ }
+}

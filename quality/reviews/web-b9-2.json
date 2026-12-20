@@ -1,0 +1,201 @@
+{
+ "web/gold-price-calculator": {
+  "useful": 9,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand-checked: 2 tola of 22K at Rs 250,000 per tola (24K) = 2 x 22/24 = 1.8333 tola pure -> 458,333.33, 10% making 45,833.33, total 504,166.67; 22K rate per tola 229,166.67. 10 g of 24K at 200,000 per 10 g plus 500/g making = 205,000. 1 ratti 18K at 20,000/g = 0.121498 g x 0.75 x 20,000 = 1,822.47. 1 tola = 11.6638038 g (180 grains), 12 masha, 96 ratti. Limits: the 24K rate is an input with an example default, not a live rate; value assumes purity pricing (karat/24); selling-side deductions (khot) are only mentioned in a note.",
+  "fixed": [
+   "Weight-unit and rate-basis lookups accepted names like 'constructor' (object prototype) and gave NaN; now own-property checks refuse them"
+  ],
+  "drop": false
+ },
+ "web/invoice-late-fee-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Hand-checked: 100,000 due 2026-01-01 paid 2026-03-02 = 31+28+1 = 60 days; 18% a year simple: 100,000 x 0.18 x 60/365 = 2,958.90; plus 2,000 fee = 104,958.90. Grace 5 with interest after grace, paid 9 days late: 4 days = 197.26. 1.5% a month treated as 18% a year: 50,000 over Feb 1 -> Mar 3 (30 days) = 739.73. Projection table for 15-365 days late. Limits: simple interest only (no monthly compounding or 'per month or part of a month' rule), one invoice at a time.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/dividend-yield-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand-checked: OGDC 100 @ 200 with 50% of Rs 10 face value paid quarterly = 5 x 4 = 20 a year -> 2,000, yield 10%; HBL 50 @ 250, Rs 4.5 quarterly = 18 -> 900, 7.2%; portfolio 32,500, income 2,900, yield 8.92%, 15% tax 435 -> 2,465 a year, 205.42 a month. Yield on cost 10 on 100 = 10%. Limits: withholding tax is an example input (rate varies by filer status and company); uses the dividends typed in, no forecasts; Zakat deduction on dividends not modelled.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/rule-of-72-calculator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand-checked: 12% yearly: rule 72/12 = 6.00 years, exact ln2/ln1.12 = 6.116 (about 6 years 1 month), rule 1.9% short; rate to double in 6 years = 2^(1/6)-1 = 12.25%. 8%: 9.006 years. Monthly 12%: ln2/(12 ln1.01) = 5.805. Continuous 10%: 6.931. 4x at 12% = 12.23 years. Limits: returns above 100% are refused (the rule is meaningless there); before tax and inflation.",
+  "fixed": [
+   "Compounding lookup used 'in', so 'toString' was accepted and gave NaN; now an own-property check"
+  ],
+  "drop": false
+ },
+ "web/lease-vs-loan-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand-checked with the closed-form annuity: 36-month lease 50,000 + 25,000 x 36 = 950,000; loan 800,000 at 12% for 36 months EMI 26,571.45, net = 200,000 + 956,572.12 - 600,000 resale = 556,572.12 -> loan cheaper by 393,427.88. 60-month loan: balance after 36 payments = 17,795.56 x (1-1.01^-24)/0.01 = 378,037.93, net 618,678.03. 12 x 1,000 at 12% discount = 11,255.08 today. Limits: resale value is the user's estimate; taxes, registration and ijarah-specific terms are not modelled unless entered as costs.",
+  "fixed": [
+   "A test expectation worked by hand was wrong (916,572.12 is still below the lease's 950,000); corrected and added a case where leasing wins (resale 200,000)"
+  ],
+  "drop": false
+ },
+ "web/pocket-money-planner": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Hand-checked: Rs 500 a week, save 40% = 200, give 10% = 50, spend 250. Cycle 3,000: 15th allowance, 5 Jan 2026 + 14 weeks = 13 Apr; bat 2,000 more: 25th allowance = 22 Jun 2026, nothing left over. With 1,000 already saved and 150 a week: first goal covered now, second needs ceil(500/150) = 4 weeks -> 26 Jan, 100 left. 333 x 33% = 109.89 worked in paisa. Limits: weekly allowance only; goals are bought in the order listed.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/expense-category-analyzer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Hand-checked sample month: Utilities 8,450 + 2,300 = 10,750; Eating out 2,230; Groceries 12,300; Transport 1,050; Fuel 5,000; Subscriptions 1,100; unmatched Daraz 3,499; total 35,929, groceries 34.2%. Bank statement with -1,500, +50,000 salary, (2,000): spending 3,500, salary left out. Debit/Credit columns: debits always counted. Limits: keywords match as substrings (Metro also matches Metropolitan); an unquoted comma paste like 'qty, 5, 250' may join 5 and 250 as 5,250; dates are not used for monthly splits.",
+  "fixed": [
+   "Debit/Withdrawal columns were judged by the sign rule and could be dropped as income; they now always count and Credit columns are left out",
+   "Header detection now needs a row with no amounts, so a data line whose description is a word like 'Item' is not taken as a header",
+   "Lakh-grouped amounts such as 12,50,000 were not read as amounts; now accepted (a comma-separated paste still needs them in quotes)"
+  ],
+  "drop": false
+ },
+ "web/currency-converter-offline-rates": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Hand-checked: 100 USD at 280 = 28,000 PKR and 28,000 PKR back = 100 USD; 100 USD to EUR at 280/305 = 91.80 (1 USD = 0.918033 EUR); SAR 375.34; 1.5% margin on 28,000 = 420 -> 27,580. Rates accept 'USD = 280', '1 USD = 280 PKR', 'USD: 280'. Limits: rates are only what the user enters (example defaults are labelled as not current); cross rates go through the base currency.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/json-schema-validator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 9,
+  "note": "Hand-checked against JSON Schema rules: sample with age 31.5 (type integer) and repeated tags gives exactly two problems; missing 'name', -1 below minimum 0, 'nope' not an email, 'Quetta' not in enum and an extra property under additionalProperties:false are each reported with their path; exclusiveMinimum 0 rejects 0 and -2; multipleOf 0.1 accepts 0.3 (float-safe) and rejects 0.35; 2026-02-29 is not a date, 2028-02-29 is; minLength counts the emoji as one character. Limits: own validator for the common keywords of drafts 4 to 2020-12; only local $ref; dependentRequired, unevaluated*, propertyNames and remote refs are not checked but are listed as 'not checked' rather than skipped silently.",
+  "fixed": [
+   "JSON syntax errors relied on the engine's message, which gives no position for some mistakes; the app now finds the line and column itself",
+   "Unknown keywords were only found where the data reached; the whole schema is now scanned so a typo like 'minimun' is always listed",
+   "items:false or extra tuple items gave one error per extra item; now one clear message"
+  ],
+  "drop": false
+ },
+ "web/bill-reminder-planner": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand-checked December 2026: 1 Dec 2026 is a Tuesday, so the PTCL bill on the 5th is a Saturday with a reminder on 2 Dec; monthly bills total 8,000 + 2,500 + 3,500 + 15,000 = 29,000; quarterly water (from January) falls in October (30,800 that month); average to set aside 29,000 + 1,800/3 + 45,000/12 = 33,350. A bill due on 31 Jan falls on 28 Feb 2026, 31 Mar and 29 Feb 2028 (counted from the first date, not chained). Calendar grid checked for February 2026 (starts on a Sunday). Limits: the calendar is text (the framework shows text, not a drawn calendar); no notifications, it only lists reminder dates.",
+  "fixed": [
+   "Repeat lookup used 'in', so an odd value like 'toString' was accepted and gave NaN; now an own-property check"
+  ],
+  "drop": false
+ },
+ "web/subscription-cost-auditor": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand-checked sample: 1,100x12 + 479x12 + 5,000x12 + 3,000 + 300x12 = 85,548 a year (7,129 a month); gym 5,000/2 uses = 2,500 per use over the 500 limit and the unused magazine are flagged: saving 63,600; Netflix and YouTube both 'Video' are marked to review; cloud 3,000 a year = 250 a month, 8.33 per use. Weekly paper 100 x 52 = 5,200. Limits: verdicts are rules of thumb (unused, over your cost-per-use limit, same kind twice); usage is the user's estimate.",
+  "fixed": [
+   "Billing-cycle lookup accepted 'toString' (object prototype) and gave NaN; now an own-property check"
+  ],
+  "drop": false
+ },
+ "web/epoch-batch-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Hand-checked well-known values: 1,700,000,000 s = 2023-11-14T22:13:20Z = 2023-11-15 03:13:20 +05:00 (Wednesday); 1,000,000,000 = 2001-09-09T01:46:40Z; -1 = 1969-12-31T23:59:59Z; 86,400,000 s forced = 1972-09-27. 13/16/19-digit values keep every digit (…20.123456789Z) using BigInt. 2026-12-16 00:00 at +05:00 = 1,797,379,200 - 18,000 = 1,797,361,200. Limits: auto-detection is by digit count, so 12-digit millisecond values from before 1973 must use the unit choice; fixed offsets do not follow daylight saving.",
+  "fixed": [
+   "The help said '0 for UTC' but an unsigned offset like 0 or 5 was refused; now accepted"
+  ],
+  "drop": false
+ },
+ "web/text-escape-tool": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Hand-checked: Ali's \"quote\" with a newline, C:\\temp and a tab -> JSON \"Ali's \\\"quote\\\"\\nPath: C:\\\\temp\\tdone\" (5 escapes); JS single quotes escape the apostrophe instead; SQL O'Brien -> 'O''Brien'; MySQL escapes \\ ' \" and newline; template literal escapes ` and ${. NUL before a digit becomes \\x00 (not an octal-looking \\01). Round trips for every target with emoji, U+2028 and a lone surrogate. Limits: SQL output is for literals only; the app recommends parameterised queries.",
+  "fixed": [
+   "Target lookup accepted 'constructor' (object prototype); now refused with a friendly message"
+  ],
+  "drop": false
+ },
+ "web/api-request-builder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Hand-checked output: default POST gives curl 'https://api.example.com/v1/orders?notify=true' with Accept and an added Content-Type: application/json and --data-raw of the 32-byte body, no needless -X POST; HEAD uses -I (curl -X HEAD waits for a body); q=chai & biscuits encodes to chai%20%26%20biscuits and joins an existing ?page=2 with &; it's quotes as 'it'\\''s' in bash and 'it''s' in PowerShell. Limits: bash/zsh and PowerShell 7.3+ only (Windows PowerShell 5.1 drops embedded double quotes, which the note says); no file uploads (-F) or cookies.",
+  "fixed": [
+   "A URL ending in '?' got a second '?' when parameters were added"
+  ],
+  "drop": false
+ },
+ "web/env-file-validator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 9,
+  "note": "Hand-checked sample: PORT on lines 3 and 6 reported as a duplicate with a different value; 'PORT = 3000' warned for spaces around =; 2FA_SECRET (starts with a digit) and 'SMTP HOST' (space) are bad keys; API_KEY=changeme flagged as a placeholder; unquoted 'Hello there' warned; DEBUG= empty noted; REDIS_URL missing from the required list. Multi-line double-quoted values, inline # comments and export are read like dotenv. Values never appear in the problem table. Limits: follows dotenv-style rules; variable expansion (${VAR}) is not checked.",
+  "fixed": [],
+  "drop": false
+ },
+ "web/markdown-previewer": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 8,
+  "edges": 8,
+  "note": "Re-audit: CommonMark/GFM reference outputs still match (headings, fences, lists, tables, safety). Hand-counted the default trip plan as 48 visible words (3+8+2+12+7+7+9); the old count was 57 because it counted URL parts, the link title and split 45,000 into two words. Reading view of 'See [the map](https://example.com/map)' now gives 'See the map (https://example.com/map)'. Limits: own parser, not a full CommonMark implementation; raw HTML is shown as text on purpose; e-mail addresses without <> are not linked.",
+  "fixed": [
+   "Reading view dropped link targets, image alt text and quote markers; now shows 'text (url)', '[image: alt]' and '> ' lines",
+   "Word count counted URLs, link titles and split 45,000; now counts only what a reader sees",
+   "Reading view was quadratic (5,000 list items took 2.6 s); rebuilt with a piece list, now about 0.1 s"
+  ],
+  "drop": false
+ },
+ "web/sql-formatter": {
+  "useful": 8,
+  "complete": 7,
+  "correct": 8,
+  "edges": 8,
+  "note": "Re-audit: the hand-laid default (clauses, lists, AND, BETWEEN, JOIN) and subquery/CASE layouts still match. Found: N'Ali' and e'it\\'s' were split into N 'Ali' and e '...', which turns the prefix into a column alias and changes the query; now prefixes E, N, X, B stay attached. MySQL 'O\\'Brien' used to fail as an unclosed quote; when standard quoting cannot close a string the formatter now retries with backslash escapes and says so in the note, while standard 'C:\\' stays a complete string. Limits: CREATE TABLE column lists stay on one line; no dialect choice.",
+  "fixed": [
+   "String prefixes (N'..', E'..', X'..', B'..') were separated from their quotes, changing the SQL",
+   "MySQL backslash-escaped quotes are understood as a fallback instead of an unclosed-quote error",
+   "ESCAPE added to the keyword list so it gets the chosen keyword case"
+  ],
+  "drop": false
+ },
+ "web/css-gradient-generator": {
+  "useful": 7,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit: red to blue middle = #800080 (127.5 rounds to 128), 25% = #bf0040; Pakistan green #01411c to white middle #80a08e; red to transparent at 50% = rgba(255, 0, 0, 0.5) (premultiplied). Found: for a repeating gradient red 0% -> blue 20%, 'colour at 50%' showed blue, but the pattern repeats every 20%, so 50% is halfway through a repeat = #800080; 45% = #bf0040. Only 38 colour names were known (darkgreen, rebeccapurple were refused); now all 148 CSS Color 4 names, checked against the CSS Color 4 table. Limits: linear gradients only; positions in % only (px now gets a clear message).",
+  "fixed": [
+   "Repeating gradients reported the colour as if the pattern did not repeat",
+   "Only 38 of 148 CSS colour names were recognised",
+   "Names like 'constructor' or 'toString' crashed (object prototype lookup) instead of a friendly message; directions too",
+   "A px position gave 'not a colour'; now says to use %"
+  ],
+  "drop": false
+ }
+}

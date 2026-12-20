@@ -22,16 +22,24 @@ class LogicTest {
         assertEquals("+1,600", s.compute(s.defaults() + ("staff" to "Ali, 24000, 0, 0, 10") + ("ot" to "1.5") + ("days" to "30") + ("hours" to "7.5")).rows[0][3])
     }
     @Test fun advanceBig() { val o = s.compute(s.defaults() + ("staff" to "Ali, 10000, 0, 12000")); assertEquals("Advance not fully covered" to "Ali still owes 2,000", o.items[6]) }
-    @Test fun decimalCommaFields() {
-        val a = parseStaff("Ali, 30000, 0,5, 0")[0]
-        assertEquals(0.0, a.absent, 0.0); assertEquals(0.5, a.advance, 0.0); assertEquals(0.0, a.overtime, 0.0)
-        val b = parseStaff("Ali, 30000, 0, 1,50,000, 0")[0]
-        assertEquals(150000.0, b.advance, 0.0)
-    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseStaff("Ali") }
         assertThrows(InputError::class.java) { parseStaff("Ali, 1000, 40") }
         assertThrows(InputError::class.java) { parseStaff(", 1000") }
         assertThrows(InputError::class.java) { s.compute(s.defaults() + ("days" to "15")) }
+    }
+
+    @Test fun groupedAmountsAreRead() {
+        val s = parseStaff("Imran, 32,000, 2, 5,000, 6")[0]
+        assertEquals(32000.0, s.salary, 0.0); assertEquals(2.0, s.absent, 0.0); assertEquals(5000.0, s.advance, 0.0); assertEquals(6.0, s.overtime, 0.0)
+    }
+
+    @Test fun halfDaysAndTooManyAbsences() {
+        // 26-day month: 26,000 / 26 = 1,000 a day; 1.5 days absent = 1,500; 4 h overtime at 1,000 / 8 x 1.5 = 750; 26,000 - 1,500 + 750 = 25,250.
+        val o = s.compute(mapOf("staff" to "Bilal, 26,000, 1.5, 0, 4", "days" to "26", "hours" to "8", "ot" to "1.5"))
+        assertEquals(listOf("Bilal", "26,000", "−1,500", "+750", "0", "25,250"), o.rows[0])
+        // 28 days absent in a 26-day month used to be cut to 26 without a word.
+        val e = assertThrows(InputError::class.java) { s.compute(mapOf("staff" to "Ali, 20000\n\nBilal, 26000, 28", "days" to "26", "hours" to "8", "ot" to "1")) }
+        assertEquals("Line 3: Bilal has 28 days absent, more than the 26 days counted per month.", e.message)
     }
 }

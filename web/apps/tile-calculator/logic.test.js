@@ -30,3 +30,13 @@ test('rejects bad sizes, bad box counts, negative price and unknown choices', ()
   assert.throws(() => run({ waste: '50' }), /extra/);
   assert.throws(() => run({ unit: 'yd' }), /metres or feet/);
 });
+test('small rooms: warns when whole rows and columns need more than the estimate', () => {
+  // 1.3 x 1.3 m = 1.69 m² / 0.36 = 4.69 x 1.1 = 5.16 -> 6 tiles; but 3 rows x 3 columns of 60 cm tiles = 9
+  const r = run({ l: '1.3', w: '1.3', box: '', price: '' });
+  assert.equal(r.items[0].value, '6');
+  assert.match(r.items.find(i => i.label === 'Warning').value, /buy for 9 tiles/);
+  assert.equal(run({}).items.find(i => i.label === 'Warning'), undefined); // 35 <= 37: no warning
+});
+test('a price without tiles per box is refused rather than ignored', () => {
+  assert.throws(() => run({ box: '' }), /tiles per box/);
+});

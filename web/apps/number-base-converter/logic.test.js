@@ -15,3 +15,23 @@ test("two's complement: -1 is FF at 8 bits, -128 is 80, 255 at 16 bits", () => {
   assert.equal(r.items[5].value, '1111 1111 1111 1110');
   assert.throws(() => twos(-129n, 8), /does not fit in 8 bits/);
 });
+test('re-audit by hand: 200 at 8 bits is C8, which read as signed is 200 - 256 = -56', () => {
+  const r = spec.compute({ value: '200', from: '10', custom: '', width: '8' });
+  assert.equal(r.items[4].value, 'C8');
+  assert.equal(r.items[6].value, '-56 / 200');
+  const m = spec.compute({ value: '-1', from: '0', custom: '', width: '32' });
+  assert.equal(m.items[4].value, 'FFFFFFFF');
+  assert.equal(m.items[6].value, '-1 / 4,294,967,295');
+  // 0x7FFF = 32,767 is the largest positive 16-bit value: same both ways
+  assert.equal(spec.compute({ value: '0x7fff', from: '0', custom: '', width: '16' }).items[6].value, '32,767 / 32,767');
+});
+test('re-audit: a plus sign is accepted; decimals, garbage choices and huge inputs are refused', () => {
+  assert.equal(parse('+1010', 2), 10n);
+  assert.throws(() => parse('10.5', 10), /Only whole numbers/);
+  assert.throws(() => parse('1,000', 10), /Only whole numbers/);
+  assert.throws(() => parse('1'.repeat(2001), 2), /at most 2,000 digits/);
+  assert.throws(() => spec.compute({ value: '5', from: 'abc', custom: '', width: '' }), /valid base to read from/);
+  assert.throws(() => spec.compute({ value: '5', from: '10', custom: '', width: '12' }), /valid width/);
+  assert.throws(() => spec.compute({ value: '5', from: '10', custom: '37', width: '' }), /at most 36/);
+  assert.throws(() => spec.compute({ value: '256', from: '10', custom: '', width: '8' }), /does not fit in 8 bits/);
+});

@@ -29,7 +29,7 @@ fun buildSpec() = AppSpec(
     val share = total / n
     val paid = if (step == null) share else ceil(share / step - 1e-9) * step
     Output(
-        items = listOf("Total with tip" to Num.fmt(total), "Each person pays" to Num.fmt(paid), "Tip" to Num.fmt(tip)) +
+        items = listOf("Total with tax and tip" to Num.fmt(total), "Each person pays" to Num.fmt(paid), "Tip" to Num.fmt(tip)) +
             (if (step != null && paid * n - total > 0.005) listOf("Extra from rounding" to Num.fmt(paid * n - total)) else emptyList()),
         columns = listOf("Part", "Amount"), rows = listOf(listOf("Bill", Num.fmt(bill)), listOf("Tax / service", Num.fmt(tax)), listOf("Tip", Num.fmt(tip)), listOf("Exact share", Num.fmt(share)),
             listOf("Collected", Num.fmt(paid * n))),

@@ -5,6 +5,7 @@ import com.smallapps.common.Field
 import com.smallapps.common.FieldType
 import com.smallapps.common.Num
 import com.smallapps.common.Output
+import com.smallapps.common.Rows
 import com.smallapps.common.fail
 
 data class Child(val name: String, val fee: Double, val paidMonths: Int)
@@ -20,7 +21,7 @@ fun buildSpec() = AppSpec(
     ),
 ) { v ->
     val kids = v["kids"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }.mapIndexed { i, line ->
-        val p = line.split(",").map { it.trim() }
+        val p = Rows.fields(line, 3)
         if (p.size != 3) fail("Line ${i + 1}: write name, monthly fee, months paid, like \"Ali, 12500, 5\" (no commas inside the fee).")
         Child(p[0].ifEmpty { "Child ${i + 1}" }, Num.parse(p[1], "Fee on line ${i + 1}", min = 0.0, max = 1e9), Num.parseInt(p[2], "Months paid on line ${i + 1}", min = 0, max = 24))
     }

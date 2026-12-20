@@ -25,3 +25,14 @@ test('rejects negative, text, overflow and unknown units', () => {
   assert.throws(() => run('1e307', 'm3', 'tsp'), /too large/);
   assert.throws(() => run('1', 'l', 'barrel'), /convert to/);
 });
+test('re-audit: US and UK pints, cups and ounces from their legal definitions', () => {
+  assert.equal(run('1', 'cupus', 'ml').items[0].value, '236.58824'); // 1 US cup = 8 US fl oz = 236.5882365 ml
+  assert.equal(run('1', 'ptus', 'cupus').items[0].value, '2');
+  assert.equal(run('1', 'galus', 'floz').items[0].value, '128');
+  assert.equal(run('1', 'galuk', 'ptuk').items[0].value, '8');
+  assert.equal(run('1', 'ptuk', 'flozuk').items[0].value, '20');
+  assert.equal(run('1', 'ptuk', 'ml').items[0].value, '568.26125');
+  assert.equal(run('1', 'in3', 'ml').items[0].value, '16.387064'); // (2.54 cm)³
+  assert.throws(() => run('1', 'bucket', 'l'), /convert from/);
+  assert.throws(() => run('', 'l', 'ml'), /valid number for Value/);
+});

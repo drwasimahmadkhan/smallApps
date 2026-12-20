@@ -1,0 +1,162 @@
+{
+ "windows/password-generator-desktop": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: lower-case + digits at length 2 gives 36^2 - 26^2 - 10^2 = 520 passwords with both kinds (inclusion-exclusion), 10 lower-case letters = 10 x log2(26) = 47.0 bits (Fair), 60 bits averages 2^59 / 1e11 = 66.7 days to crack. A 4000-draw run with sets {a,b},{c} gives each of ac, ca, bc, cb about a quarter of the time, so rejection sampling keeps the choice uniform. Limits: the crack-time figure assumes 1e11 guesses a second and says so; there is no word-based (passphrase) mode.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/file-encryptor": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked a 430-byte file in 100-byte chunks: 43-byte header + 430 + 5 x 16 tag bytes = 553 bytes, and the file decrypts with an independent reader built from the documented format and Python's own hashlib.scrypt. Flipped byte, cut file, lost chunk and added bytes are all refused with no half-written output; wrong password says so. Originals are never changed; outputs never overwrite (photo (2).jpg). Limits: no folder mode (choose many files), scrypt costs about 128 MB and a third of a second per run.",
+  "fixed": [
+   "A crafted header could ask for 2 GB of scrypt memory (2^20 x 16 x 128); headers asking for more than 256 MB are now refused before any key work, with a test",
+   "The temporary .part file could overwrite a user's own file of that name; it now gets a unique name, with a test",
+   "A password holding half of an emoji (surrogate pair from the Windows text box) crashed the UTF-8 encode; pairs are joined and broken ones refused with a friendly message, with a test"
+  ],
+  "drop": false
+ },
+ "windows/text-encryptor-desktop": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked a 30-character message: 32-byte header + 30 + 16-byte tag = 78 bytes, decrypted independently with hashlib.scrypt + AESGCM following the documented layout. Text wrapped at 40 characters by an e-mail app still decrypts; one changed character, a cut line and a wrong password are refused. Urdu and emoji survive the round trip. Limits: only text up to 1,000,000 characters; both sides need this app (the format is documented in core.py).",
+  "fixed": [
+   "Emoji that Tk hands over as two UTF-16 halves crashed encryption; they are now joined (the emoji encrypts as one character) and broken halves are refused, with a test",
+   "A changed header could ask for 2 GB of scrypt memory; capped at 256 MB, with a test"
+  ],
+  "drop": false
+ },
+ "windows/2fa-code-generator-totp": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 10,
+  "edges": 8,
+  "note": "Checked against RFC 4226 Appendix D (755224, 287082, 359152, 520489) and every RFC 6238 Appendix B SHA1/SHA256/SHA512 vector (94287082 at t=59 ... 65353130 at t=20000000000); a Google Authenticator export payload built by hand and a generated QR picture read back the same codes. The vault stores keys AES-GCM encrypted (the key text is not in the file) and keeps a .bak. Limits: the window does not tick live, so the user presses Generate again and the codes are only as right as the PC clock (the note says so); HOTP counter codes are refused, not made.",
+  "fixed": [
+   "A damaged vault header could ask for 2 GB of scrypt memory; capped at 256 MB, with a test",
+   "A vault password with half an emoji crashed; it is now joined or refused with a friendly message, and a MemoryError while deriving the key gives a plain message"
+  ],
+  "drop": false
+ },
+ "windows/hash-verifier-for-downloads": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked with the FIPS 180 / RFC 1321 digests of 'abc' (SHA-256 ba7816bf..., MD5 900150..., SHA-1 a9993e..., SHA-512 ddaf35...): a page text with the SHA-256 in 8 groups is joined and verified, a SHA256SUMS file inside a PGP-signed message gives MISMATCH / VERIFIED / NOT LISTED for three files, and a BSD 'SHA512 (name) = ...' line verifies a renamed download. Differs from Checksum Verifier by reading hashes out of any pasted page text and by checking the newest file in Downloads. Limits: the Downloads folder is taken as the user folder's Downloads (a moved Downloads folder needs the file chosen); a hash cannot prove the page itself is honest (the note says so).",
+  "fixed": [
+   "A page giving two bare hashes (say SHA-256 and MD5) that both differ from the file was reported NOT LISTED instead of a mismatch; with one file and no file names in the text it is now MISMATCH ('none of the 2 pasted hashes match'), with a test"
+  ],
+  "drop": false
+ },
+ "windows/sensitive-data-finder": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked by hand: 4111111111111111 passes Luhn (sum 30) and is Visa while ...1112 fails and is not reported; PK36SCBL0000001123456702 (the registry's Pakistan IBAN example) passes mod 97 and fails with check digits 37 or one character short; CNIC 35202-1234567-1 is found and masked as 35202-*******-1. A folder with a .docx, a 2-page PDF, a UTF-16 CSV, a JPEG and a symlink to outside gives exactly the four expected findings and skips the link (walk_files, junction-safe). Files are only read; the report shows numbers masked. Limits: old .doc/.xls and scanned PDFs are not read; 13-digit numbers without dashes are only 'possible' CNICs; card numbers Excel stored as numbers lose digits in the file itself.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/random-key-generator": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked the RFC 4648 vectors (foobar -> Zm9vYmFy, MZXW6YTBOI, 666f6f626172), eight 0xFF bytes by hand (Base64 //////////8=, Base32 7777777777776), 256 bits in Base64 = 44 characters and Base32 = 52; the Ed25519 pair from the RFC 8032 test-1 seed gives the RFC public key inside the ssh-ed25519 blob, and saved keys load back with cryptography's OpenSSH reader. Existing key files are never overwritten. Limits: SSH keys are saved without a passphrase (the note gives the ssh-keygen -p command to add one).",
+  "fixed": [
+   "Writing a key first deleted any existing 'id_ed25519.part' file; the temporary file now gets a unique name and nothing is deleted, with a test",
+   "A comment in Urdu (or any non-ASCII text) crashed the save because the file was written as ASCII; it is written as UTF-8 and control characters are refused, with a test"
+  ],
+  "drop": false
+ },
+ "windows/uuid-and-token-generator": {
+  "useful": 7,
+  "complete": 9,
+  "correct": 10,
+  "edges": 8,
+  "note": "Rebuilt the RFC 9562 Appendix A v7 example 017F22E2-79B0-7CC3-98C4-DC0C0C07398F from its fields and read its time (2022-02-22 19:22:22 UTC, 0x017F22E279B0 ms); the RFC's v1 and v6 examples read the same time. uuid5/uuid3 of python.org in the DNS namespace match the Python documentation (886313e1-..., 6fa459ea-...). ULID by hand: 1 ms is the 10th character, a '1' in the 2nd character is 2^40 ms = 2004-11-03 19:53:47.776 UTC. Tokens: 32 bytes URL-safe = 43 characters. Limits: v7 and ULIDs made in one run share one millisecond and are sorted, not counter-incremented.",
+  "fixed": [
+   "Built app.py and tests on the existing core (an earlier run stopped after core.py); my first ULID test expectation (2^45 ms) was wrong by hand and corrected to 2^40 after rechecking the bit positions"
+  ],
+  "drop": false
+ },
+ "windows/timestamp-converter": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 0 = 1970-01-01 (a Thursday), 1234567890 = 2009-02-13 23:31:30 UTC, 2147483647 = 2038-01-19 03:14:07 UTC; 2026-12-17 14:30 in Pakistan (+05:00) = 1,735,689,600 + 715 days + 9.5 h = 1797499800, read the same from 17/12/2026 2:30 PM, 17 Dec 2026 14:30, an RFC 2822 date and 13:30+04:00; Excel day of 1700000000 at +05:00 = 25569 + (1700000000 + 18000)/86400 = 45245.134259; FILETIME of 1970 = 116444736000000000. Kept in integer nanoseconds, so 1700000000.123 stays exact. Limits: named zones with summer time are not built in (fixed offsets, or 'local' for this PC's zone); Auto reads 12-digit numbers as milliseconds, so seconds after the year 5138 need the unit chosen.",
+  "fixed": [
+   "Relative time first used 365-day years ('56 years 364 days ago' for 1970); it now gives exact days with an 'about N years/months' hint",
+   "Weekday and year formatting used strftime, whose %A and %Y differ between Windows and Linux; written out directly instead"
+  ],
+  "drop": false
+ },
+ "windows/diff-tool": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 8,
+  "note": "Checked a household budget by hand: electricity 4200 -> 5100, milk added, total 95700 -> 102600 gives 2 changed / 0 removed / 1 added, 8 lines the same and 2 x 8 / (10 + 11) = 76.2% alike, with the word-level change shown. The saved .diff matches the standard unified format (--- / +++ / @@ -1,2 +1,2 @@). UTF-8 BOM vs UTF-16 and CRLF vs LF are reported as 'same text, different bytes'; .docx paragraphs are compared; binary files are compared byte by byte. Limits: the window shows the two sides as table columns (no colouring; the saved web page is coloured); files up to 20 MB / 50,000 lines; a long stretch made only of the same few repeated lines is shown as changed as a whole (the note says so).",
+  "fixed": [
+   "difflib alone took minutes on 50,000-line files with repeated lines; matching now anchors on unique (then rare) lines (patience diff) and finishes in well under a second, with a 30,000-line test",
+   "'Ignore spaces' only squeezed runs of spaces, so 'Ali,  Lahore' still differed from 'Ali,Lahore'; it now ignores spaces like diff -w, with a test",
+   "Lines treated as the same because of the ignore options were counted only if shown; now counted over the whole file",
+   "A single changed line was reported as '1 line differ'; now '1 line differs'"
+  ],
+  "drop": false
+ },
+ "windows/pdf-page-numberer": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit. Checked placement by hand: on an A4 page turned 90° the visible page is 842 wide, so '1' at 10 pt (Helvetica width 556/1000 x 10 = 5.56 pt) sits at x = (842 - 5.56)/2 = 418.2, y = 28, which is what the output holds; on a page cropped to x 100-400 it sits at 100 + (300 - 5.56)/2 = 247.2, y = 100 + 28 = 128. 'Page 1 of N' with the cover skipped gives 'Page 1 of 2' / 'Page 2 of 2' on a 3-page file; ranges '2-3, 2, 3' number each page once; roman numerals checked against the standard forms (iv, xl, cd, mcmxciv). Opens files only, writes a new '<name> numbered.pdf' (never overwrites). No folder walking, so the junction issue does not apply. Limits: the built-in Helvetica has only Latin letters (Urdu prefixes are refused with a message); 'of N' counts the numbered pages from the start value, not the whole file.",
+  "fixed": [],
+  "drop": false
+ },
+ "windows/pdf-page-rotator": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Checked by hand: rotating pages 2-3 of a 3-page file 90° anti-clockwise gives /Rotate [0, 270, 270]; 'even' on 5 pages picks 2 and 4, and a page already at 90 plus 180 = 270; 'Back to normal' resets all to 0 and the text still reads 1..5. A page stored at 270 turned another 180 is 450, i.e. 90 after a full turn, and the output now says 90. Never overwrites ('<name> rotated.pdf', then (2)...). No folder walking, so the junction issue does not apply. Limits: rotates the whole page view (not content inside the page); the 'Back to normal' option undoes /Rotate only, so a scan whose picture itself is sideways stays sideways.",
+  "fixed": [
+   "Turns were simply added, so repeated use stored 450, 540 or -90 (and a damaged value like 45 gave an invalid page); turns are now kept to 0/90/180/270 and a damaged value is read as the nearest quarter turn, with a hand-worked test"
+  ],
+  "drop": false
+ },
+ "windows/pdf-password-protect": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 8,
+  "note": "Re-audit. Protected a 1-page PDF: it is AES-256 encrypted, a wrong password is refused, the right one opens it with the text intact; with printing off and no owner password, the open password gives only user rights (PasswordType.USER_PASSWORD) and the print bit is clear, so the limit really holds. An Urdu password ('میرا پاس ورڈ') round-trips. Passwords over 127 UTF-8 bytes (the PDF 2.0 limit) and an owner password equal to the open one are refused; an already-protected file is refused. No folder walking. Limits: print/copy limits are honoured by well-behaved readers only (the PDF standard cannot enforce them); strength is a rough guide.",
+  "fixed": [
+   "Password strength called every Urdu or Arabic password Weak (those letters have no capitals so counted as no kind at all) and called a 28-letter passphrase only Fair; caseless scripts now count as a kind, long passphrases with enough different characters rate Strong and 20 copies of one letter rate Weak, with tests"
+  ],
+  "drop": false
+ },
+ "windows/pdf-text-extractor": {
+  "useful": 8,
+  "complete": 9,
+  "correct": 9,
+  "edges": 9,
+  "note": "Re-audit. Two PDFs ('Alpha one','Alpha two' and 'Beta') give 3 pages and 5 words, an existing a.txt is kept and the new one saved as 'a (2).txt'; b.txt is exactly '--- Page 1 ---' then 'Beta'. A broken file next to a good one is skipped with its reason while the good one is extracted; a locked PDF needs its password ('not correct' for a wrong one). No folder walking (files are chosen), so the junction issue does not apply. Limits: scanned pages have no text (no OCR; the note says so); layout mode is pypdf's approximation of columns.",
+  "fixed": [
+   "A save folder that could not be made, or a disk/permission error while writing, crashed with a raw OSError and could leave a half .txt; the file is now written through a temporary file and every failure gives a plain message, with a test",
+   "Text with a lone surrogate from a broken font map crashed the UTF-8 save; such characters are now saved as '?', with a test",
+   "Pages whose text pypdf could not read were counted as 'probably scanned'; they are now reported separately as unreadable, with a test",
+   "A relative save folder (resolved against wherever the app was started) is refused; lines are saved with CRLF on every system so Notepad shows them"
+  ],
+  "drop": false
+ }
+}

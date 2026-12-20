@@ -24,18 +24,44 @@ def parse_types(text: str) -> set[str]:
     return out
 
 
-def largest(folder: Path, top: int = 50, min_bytes: int = 0, types: set[str] | None = None):
-    """(top files as (size, path, mtime) biggest first, files scanned, bytes scanned)."""
+def is_link(path: str, st: os.stat_result | None = None) -> bool:
+    """A symlink or a Windows junction. Never followed: os.walk skips symlinks but walks into junctions,
+    so a junction (or a loop of them) would count files outside the chosen folder, or the same files twice."""
+    try:
+        if st is None or (getattr(st, "st_file_attributes", 0) & 0x400 and not getattr(st, "st_reparse_tag", 0)):
+            st = os.lstat(path)
+    except OSError:
+        return True
+    return stat_mod.S_ISLNK(st.st_mode) or getattr(st, "st_reparse_tag", 0) == 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT
+
+
+def largest(folder: Path, top: int = 50, min_bytes: int = 0, types: set[str] | None = None, stats: dict | None = None):
+    """(top files as (size, path, mtime) biggest first, files scanned, bytes scanned).
+
+    If `stats` is given it receives 'unreadable' (folders/files that could not be read) and 'links' (skipped)."""
     if not folder.is_dir():
         fail(f"Folder not found: {folder}")
     heap: list[tuple[int, str, float]] = []
-    scanned = scanned_bytes = 0
-    for dirpath, _dirs, files in os.walk(folder):
+    scanned = scanned_bytes = unreadable = links = 0
+
+    def on_error(_err):
+        nonlocal unreadable
+        unreadable += 1
+
+    for dirpath, dirs, files in os.walk(folder, onerror=on_error):
+        keep = []
+        for d in dirs:
+            if is_link(os.path.join(dirpath, d)):
+                links += 1
+            else:
+                keep.append(d)
+        dirs[:] = keep
         for name in files:
             p = os.path.join(dirpath, name)
             try:
                 st = os.stat(p, follow_symlinks=False)
             except OSError:
+                unreadable += 1
                 continue
             if not stat_mod.S_ISREG(st.st_mode):
                 continue  # links and special files
@@ -50,11 +76,15 @@ def largest(folder: Path, top: int = 50, min_bytes: int = 0, types: set[str] | N
                 heapq.heappush(heap, item)
             elif item > heap[0]:
                 heapq.heapreplace(heap, item)
+    if stats is not None:
+        stats.update(unreadable=unreadable, links=links)
     return [(s, Path(p), m) for s, p, m in sorted(heap, reverse=True)], scanned, scanned_bytes
 
 
 def age_text(mtime: float, now: float | None = None) -> str:
     days = int(((now if now is not None else datetime.now().timestamp()) - mtime) // 86400)
+    if days < 0:
+        return "in the future (clock was wrong)"
     if days < 1:
         return "today"
     if days < 60:

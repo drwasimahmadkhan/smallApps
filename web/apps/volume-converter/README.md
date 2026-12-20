@@ -8,9 +8,10 @@ Litres, gallons, cups and more.
 
 ## Features
 
-- US and UK (imperial) gallons
-- Kitchen cups and spoons
-- Cubic metres and feet
+- US and UK (imperial) gallons, pints and fluid ounces
+- Kitchen cups (metric 250 ml and US 236.6 ml) and spoons
+- Cubic metres, feet and inches
+- Weight of the same volume of water
 
 ## Run
 

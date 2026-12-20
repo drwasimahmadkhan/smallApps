@@ -42,3 +42,14 @@ test('reports unknown people, duplicates, negatives and empty lists', () => {
   assert.throws(() => app.spec.compute({ people: 'A', expenses: [] }), /two people/);
   assert.throws(() => app.spec.compute({ people: 'A, B', expenses: [] }), /at least one expense/);
 });
+test('re-audit by hand: 1,000.50 paid by Ali for Ali and Bilal only, 299.99 by Sara for all three', () => {
+  // 299.99 / 3 = 99.99 each with 2 cents left over, which go to the first two sharers (Ali, Sara): 100.00, 100.00, 99.99
+  // Ali: paid 1,000.50, share 500.25 + 100.00 = 600.25 -> gets back 400.25
+  // Sara: paid 299.99, share 100.00 -> gets back 199.99; Bilal: share 500.25 + 99.99 = 600.24 -> owes 600.24
+  const r = app.spec.compute({ people, expenses: [{ what: 'Hotel', payer: 'Ali', amount: '1,000.50', among: 'Ali, Bilal' }, { what: 'Snacks', payer: 'Sara', amount: '299.99' }] });
+  assert.equal(r.items[0].value, '1,300.49');
+  assert.equal(r.items[2].value, 'paid 1,000.50, share 600.25, gets back 400.25');
+  assert.equal(r.items[3].value, 'paid 299.99, share 100.00, gets back 199.99');
+  assert.equal(r.items[4].value, 'paid 0.00, share 600.24, owes 600.24');
+  assert.deepEqual(r.table.rows, [['Bilal', 'Ali', '400.25'], ['Bilal', 'Sara', '199.99']]);
+});

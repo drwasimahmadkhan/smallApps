@@ -25,6 +25,10 @@ test('insurance and fee are added to the monthly figure and total cost', () => {
 test('down payment as an amount and trade-in reduce the loan', () => {
   const r = spec.compute({ ...form, down: '1,000,000', downType: 'amt', trade: '500,000' });
   assert.equal(r.items[1].value, '5,000,000.00');
+  // 1,200,000 left at 0% for 1 year is simply 100,000 a month with no interest
+  const z = spec.compute({ ...form, price: '1,500,000', down: '20', rate: '0', years: '1' });
+  assert.equal(z.items[0].value, '100,000.00');
+  assert.equal(z.items[3].value, '0.00');
 });
 test('rejects covered price, bad percent, negative trade-in and bad length', () => {
   assert.throws(() => loan(100, 60, 40, 10, 12), /cover/);
@@ -32,4 +36,7 @@ test('rejects covered price, bad percent, negative trade-in and bad length', () 
   assert.throws(() => spec.compute({ ...form, trade: '-500' }), /at least 0/);
   assert.throws(() => spec.compute({ ...form, years: '9' }), /1 to 7 years/);
   assert.throws(() => spec.compute({ ...form, price: 'abc' }), /valid number/);
+  assert.throws(() => spec.compute({ ...form, downType: 'lakh' }), /percent or amount/);
+  assert.throws(() => spec.compute({ ...form, years: '2.5' }), /1 to 7 years/);
+  assert.throws(() => spec.compute({ ...form, down: '7,000,000', downType: 'amt' }), /cover the price/);
 });
