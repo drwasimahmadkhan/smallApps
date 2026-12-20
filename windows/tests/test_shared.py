@@ -112,3 +112,372 @@ def test_image_bomb_is_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 1000)
     with pytest.raises(ValueError, match="too large"):
         open_image(p)
+
+
+# ---------- junction-safe folder walking ----------
+
+def _symlink(target, link, is_dir=False):
+    import os
+
+    try:
+        os.symlink(target, link, target_is_directory=is_dir)
+    except (OSError, NotImplementedError):
+        pytest.skip("this system cannot make symlinks (Windows needs Developer Mode or admin)")
+
+
+def test_is_link_stat_reparse_tags():
+    import stat
+    from types import SimpleNamespace
+
+    from smallapps_win.files import is_link_stat
+
+    reg_dir = stat.S_IFDIR | 0o755
+    assert is_link_stat(SimpleNamespace(st_mode=stat.S_IFLNK | 0o777)) is True
+    assert is_link_stat(SimpleNamespace(st_mode=reg_dir, st_reparse_tag=0xA0000003)) is True   # junction
+    assert is_link_stat(SimpleNamespace(st_mode=reg_dir, st_reparse_tag=0xA000000C)) is True   # symlink
+    assert is_link_stat(SimpleNamespace(st_mode=reg_dir, st_reparse_tag=0x9000001A)) is False  # OneDrive file
+    assert is_link_stat(SimpleNamespace(st_mode=reg_dir)) is False                             # no tag (Linux)
+
+
+def test_walk_skips_links_loops_and_output_folders(tmp_path):
+    import os
+
+    from smallapps_win.files import WalkStats, walk_files
+
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "secret.jpg").write_text("x")
+    root = tmp_path / "root"
+    (root / "sub").mkdir(parents=True)
+    (root / "a.jpg").write_text("x")
+    (root / "sub" / "b.jpg").write_text("x")
+    for name in ("Resized", "resized (2)", "Out"):
+        (root / name).mkdir()
+        (root / name / "old.jpg").write_text("x")
+    (root / "Resized copy").mkdir()                      # only the exact name and "name (n)" are skipped
+    (root / "Resized copy" / "c.jpg").write_text("x")
+    _symlink(outside, root / "to outside", is_dir=True)  # would leave the folder
+    _symlink(root, root / "sub" / "loop", is_dir=True)   # would loop for ever
+    _symlink(outside / "secret.jpg", root / "linked.jpg")
+
+    st = WalkStats()
+    got = list(walk_files(root, skip=[str(root / "Out")], skip_names=["Resized"], stats=st))
+    rel = sorted(p.relative_to(root).as_posix() for p in got)
+    assert rel == ["Resized copy/c.jpg", "a.jpg", "sub/b.jpg"]
+    assert (st.links, st.skipped, st.unreadable) == (3, 3, 0)
+
+    st = WalkStats()                                    # one level: folders (and folder links) are not entered
+    assert sorted(p.name for p in walk_files(root, recursive=False, stats=st)) == ["a.jpg"]
+    assert (st.links, st.skipped, st.unreadable) == (1, 0, 0)  # only the linked file counts
+    assert os.path.isdir(root / "to outside")            # nothing was touched
+
+
+def test_walk_counts_unreadable_folders(tmp_path, monkeypatch):
+    import os
+
+    from smallapps_win import files
+
+    (tmp_path / "ok").mkdir()
+    (tmp_path / "ok" / "x.png").write_text("x")
+    (tmp_path / "locked").mkdir()
+    (tmp_path / "locked" / "y.png").write_text("x")
+    real = os.scandir
+
+    def scandir(path):
+        if os.path.basename(path) == "locked":
+            raise PermissionError(13, "Access is denied", path)
+        return real(path)
+
+    monkeypatch.setattr(files.os, "scandir", scandir)
+    st = files.WalkStats()
+    assert [p.name for p in files.walk_files(tmp_path, stats=st)] == ["x.png"]
+    assert (st.links, st.skipped, st.unreadable) == (0, 0, 1)
+
+
+def test_walk_entry_without_cached_reparse_tag_is_checked_again(monkeypatch):
+    from types import SimpleNamespace
+    import stat
+
+    from smallapps_win import files
+
+    entry = SimpleNamespace(path="C:/x/junction", is_symlink=lambda: False,
+                            stat=lambda follow_symlinks=True: SimpleNamespace(st_mode=stat.S_IFDIR, st_file_attributes=0x410,
+                                                                              st_reparse_tag=0))
+    monkeypatch.setattr(files, "is_link", lambda p: p == "C:/x/junction")
+    assert files._entry_is_link(entry) is True
+    plain = SimpleNamespace(path="C:/x/plain", is_symlink=lambda: False,
+                            stat=lambda follow_symlinks=True: SimpleNamespace(st_mode=stat.S_IFDIR, st_file_attributes=0x10))
+    assert files._entry_is_link(plain) is False
+
+
+@pytest.mark.skipif(__import__("sys").platform != "win32", reason="junctions exist only on Windows")
+def test_walk_skips_real_windows_junction(tmp_path):
+    import _winapi
+
+    from smallapps_win.files import WalkStats, is_link, walk_files
+
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "o.jpg").write_text("x")
+    root = tmp_path / "root"
+    root.mkdir()
+    (root / "r.jpg").write_text("x")
+    _winapi.CreateJunction(str(outside), str(root / "jn"))
+    _winapi.CreateJunction(str(root), str(root / "loop"))
+    assert is_link(root / "jn")
+    st = WalkStats()
+    assert [p.name for p in walk_files(root, stats=st)] == ["r.jpg"]
+    assert st.links == 2
+
+
+def test_collect_recursive_is_junction_safe_and_skips_old_output(tmp_path):
+    from smallapps_win.files import WalkStats
+    from smallapps_win.images import collect, make_test_image
+
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    make_test_image(outside / "far.png")
+    root = tmp_path / "photos"
+    (root / "trip").mkdir(parents=True)
+    (root / "Thumbnails (2)").mkdir()
+    make_test_image(root / "A.jpg")
+    make_test_image(root / "trip" / "b.png")
+    make_test_image(root / "Thumbnails (2)" / "A.jpg")
+    _symlink(outside, root / "jump", is_dir=True)
+    st = WalkStats()
+    got = collect("", str(root), True, skip_names=["Thumbnails"], stats=st)
+    assert [p.relative_to(root).as_posix() for p in got] == ["A.jpg", "trip/b.png"]
+    assert (st.links, st.skipped) == (1, 1)
+    # without skip_names earlier results are still found (old behaviour), but the link is never followed
+    assert len(collect("", str(root), True)) == 3
+
+
+def test_collect_accepts_none_and_keeps_case_distinct_names(tmp_path):
+    import sys
+
+    from smallapps_win.images import collect, make_test_image
+
+    make_test_image(tmp_path / "a.png")
+    assert [p.name for p in collect(None, str(tmp_path))] == ["a.png"]  # used to crash: None.strip()
+    with pytest.raises(InputError):
+        collect(None, None)
+    if sys.platform != "win32":  # Linux: a.png and A.png are two files and both are kept
+        make_test_image(tmp_path / "A.png")
+        assert sorted(p.name for p in collect("", str(tmp_path))) == ["A.png", "a.png"]
+
+
+# ---------- 16-bit and 32-bit pictures ----------
+
+def _px(img):
+    return [img.getpixel((x, 0)) for x in range(img.width)]
+
+
+def _gray(mode, values):
+    import struct
+
+    from PIL import Image
+
+    fmt = {"I;16": "<%dH", "I;16B": ">%dH", "I": "<%di", "F": "<%df"}[mode]
+    return Image.frombytes(mode, (len(values), 1), struct.pack(fmt % len(values), *values))
+
+
+def test_to_8bit_scales_instead_of_clipping():
+    from smallapps_win.images import flatten, to_8bit
+
+    # 16-bit: v * 255 / 65535, rounded: 257 -> 1, 32768 -> 127.50 -> 128
+    assert _px(to_8bit(_gray("I;16", [0, 257, 32768, 65535]))) == [0, 1, 128, 255]
+    assert _px(to_8bit(_gray("I;16B", [0, 257, 32768, 65535]))) == [0, 1, 128, 255]  # not clipped at 255
+    assert to_8bit(_gray("I;16B", [1])).mode == "L"
+    # "I" holding 8-bit values stays as it is; 16-bit values scale by 255/65535 (1000 -> 3.89 -> 4)
+    assert _px(to_8bit(_gray("I", [0, 100, 200, 255]))) == [0, 100, 200, 255]
+    assert _px(to_8bit(_gray("I", [0, 1000, 65535]))) == [0, 4, 255]
+    # bigger than 16-bit: by its own maximum (100000 / 200000 * 255 = 127.5 -> 128)
+    assert _px(to_8bit(_gray("I", [0, 100000, 200000]))) == [0, 128, 255]
+    # negative values: stretched from min to max ((0 + 100) / 200 * 255 = 127.5 -> 128)
+    assert _px(to_8bit(_gray("I", [-100, 0, 100]))) == [0, 128, 255]
+    # floats 0..1: * 255 (0.25 -> 63.75 -> 64)
+    assert _px(to_8bit(_gray("F", [0.0, 0.25, 0.5, 1.0]))) == [0, 64, 128, 255]
+    rgb = flatten(_gray("I;16B", [32768]))
+    assert rgb.mode == "RGB" and rgb.getpixel((0, 0)) == (128, 128, 128)  # was white
+
+
+def test_to_16bit():
+    from smallapps_win.images import to_16bit
+
+    out = to_16bit(_gray("I;16B", [0, 257, 32768, 65535]))
+    assert out.mode == "I;16" and _px(out) == [0, 257, 32768, 65535]
+    assert _px(to_16bit(_gray("I", [0, 1000, 65535]))) == [0, 1000, 65535]
+    assert _px(to_16bit(_gray("I", [0, 100, 255]))) == [0, 25700, 65535]  # 8-bit data * 257
+    assert _px(to_16bit(_gray("F", [0.0, 0.5, 1.0]))) == [0, 32768, 65535]  # 32767.5 -> 32768
+
+
+def test_save_image_deep_pictures(tmp_path):
+    from PIL import Image
+
+    from smallapps_win.images import save_image
+
+    mid16 = _gray("I;16B", [32768] * 16)
+    jpg = Image.open(save_image(mid16, tmp_path / "a.jpg"))
+    assert jpg.mode == "L" and abs(jpg.getpixel((0, 0)) - 128) <= 1
+    webp = Image.open(save_image(mid16, tmp_path / "a.webp", quality=100))
+    assert abs(webp.convert("L").getpixel((0, 0)) - 128) <= 2
+    png = Image.open(save_image(mid16, tmp_path / "a.png"))           # 16-bit stays 16-bit by default
+    assert png.mode == "I;16" and png.getpixel((0, 0)) == 32768
+    tif = Image.open(save_image(mid16, tmp_path / "a.tif"))
+    assert tif.mode == "I;16" and tif.getpixel((0, 0)) == 32768
+    png8 = Image.open(save_image(mid16, tmp_path / "b.png", keep_depth=False))
+    assert png8.mode == "L" and png8.getpixel((0, 0)) == 128
+    deep32 = _gray("I", [40000] * 4)
+    assert Image.open(save_image(deep32, tmp_path / "c.png")).getpixel((0, 0)) == 156  # 155.65 -> 156, 8-bit
+    kept = Image.open(save_image(deep32, tmp_path / "d.png", keep_depth=True))
+    assert kept.mode == "I;16" and kept.getpixel((0, 0)) == 40000
+    flt = Image.open(save_image(_gray("F", [0.5] * 4), tmp_path / "e.tif", keep_depth=True))
+    assert flt.mode == "I;16" and flt.getpixel((0, 0)) == 32768
+    bmp = Image.open(save_image(_gray("F", [0.5] * 4), tmp_path / "e.bmp"))
+    assert bmp.getpixel((0, 0)) == 128
+
+
+# ---------- colour profiles ----------
+
+def _icc(space: bytes) -> bytes:
+    return b"\0" * 16 + space + b"XYZ " + b"\0" * 104
+
+
+def test_save_image_keeps_matching_icc_profile(tmp_path):
+    from PIL import Image
+
+    from smallapps_win.images import save_image
+
+    rgb_icc, gray_icc, cmyk_icc = _icc(b"RGB "), _icc(b"GRAY"), _icc(b"CMYK")
+    img = Image.new("RGB", (8, 8), (10, 200, 30))
+    img.info["icc_profile"] = rgb_icc
+    for ext in (".jpg", ".webp", ".png", ".tif"):
+        assert Image.open(save_image(img, tmp_path / f"rgb{ext}")).info.get("icc_profile") == rgb_icc, ext
+    assert "icc_profile" not in Image.open(save_image(img, tmp_path / "drop.jpg", icc_profile=b"")).info
+    rgba = Image.new("RGBA", (8, 8), (1, 2, 3, 100))
+    assert Image.open(save_image(rgba, tmp_path / "given.jpg", icc_profile=rgb_icc)).info.get("icc_profile") == rgb_icc
+    gray = Image.new("L", (8, 8), 90)
+    gray.info["icc_profile"] = gray_icc
+    assert Image.open(save_image(gray, tmp_path / "g.jpg")).info.get("icc_profile") == gray_icc
+    assert "icc_profile" not in Image.open(save_image(gray, tmp_path / "g.webp")).info  # WebP is RGB inside
+    cmyk = Image.new("CMYK", (8, 8), (0, 50, 100, 0))
+    cmyk.info["icc_profile"] = cmyk_icc
+    for ext in (".jpg", ".png"):  # turned into RGB, so a CMYK profile would be wrong
+        assert "icc_profile" not in Image.open(save_image(cmyk, tmp_path / f"c{ext}")).info, ext
+
+
+# ---------- save failures ----------
+
+def test_save_image_disk_full_and_long_path_are_friendly(tmp_path, monkeypatch):
+    import errno
+
+    from PIL import Image
+
+    from smallapps_win.images import save_image
+
+    img = Image.new("RGB", (4, 4))
+    real_save = Image.Image.save
+
+    def failing(err):
+        def save(self, fp, *a, **k):
+            real_save(self, fp, *a, **k)  # half-written file left behind
+            raise err
+        return save
+
+    monkeypatch.setattr(Image.Image, "save", failing(OSError(errno.ENOSPC, "No space left on device")))
+    with pytest.raises(InputError, match="disk is full"):
+        save_image(img, tmp_path / "a.jpg")
+    monkeypatch.setattr(Image.Image, "save", failing(OSError(errno.ENAMETOOLONG, "File name too long")))
+    with pytest.raises(InputError, match="path is too long"):
+        save_image(img, tmp_path / "b.jpg")
+    monkeypatch.setattr(Image.Image, "save", failing(OSError("encoder error -2")))  # not a file-system error
+    with pytest.raises(OSError, match="encoder error"):
+        save_image(img, tmp_path / "c.jpg")
+    assert list(tmp_path.iterdir()) == []  # no .part files and no results
+
+
+def test_write_error_message_windows_codes(tmp_path):
+    from smallapps_win.files import is_write_error, write_error_message
+
+    class WinError(OSError):
+        def __init__(self, code):
+            super().__init__(None, "x")
+            self.winerror = code
+
+    p = tmp_path / "a.pdf"
+    assert "disk is full" in write_error_message(p, WinError(112))
+    assert "path is too long" in write_error_message(p, WinError(206))
+    assert "folder was not found" in write_error_message(p, WinError(3))
+    assert is_write_error(WinError(112)) and not is_write_error(OSError("cannot write mode X"))
+    assert not is_write_error(ValueError("x"))
+
+
+def test_pdf_save_failures_remove_partial_file(tmp_path):
+    import errno
+
+    from smallapps_win.pdf import save
+
+    class Writer:
+        def __init__(self, err):
+            self.err = err
+
+        def write(self, f):
+            f.write(b"%PDF-1.4 partial")
+            raise self.err
+
+    with pytest.raises(InputError, match="disk is full"):
+        save(Writer(OSError(errno.ENOSPC, "No space left on device")), tmp_path / "a.pdf")
+    with pytest.raises(InputError, match="Close it if it is open"):
+        save(Writer(PermissionError(errno.EACCES, "denied")), tmp_path / "b.pdf")
+    with pytest.raises(ValueError):
+        save(Writer(ValueError("broken object")), tmp_path / "c.pdf")
+    assert list(tmp_path.iterdir()) == []
+
+
+# ---------- output names ----------
+
+def test_output_file_keeps_allowed_extensions(tmp_path):
+    from smallapps_win.files import output_file
+
+    d = tmp_path / "in.jpg"
+    assert output_file(str(tmp_path / "photo.jpeg"), d, ".jpg").name == "photo.jpeg"   # was photo.jpeg.jpg
+    assert output_file(str(tmp_path / "PHOTO.JPG"), d, ".jpg").name == "PHOTO.JPG"
+    assert output_file(str(tmp_path / "scan.tiff"), d, ".tif").name == "scan.tiff"
+    assert output_file(str(tmp_path / "r.htm"), d, ".html").name == "r.htm"
+    assert output_file(str(tmp_path / "x.png"), d, ".jpg").name == "x.png.jpg"          # not allowed: added
+    assert output_file(str(tmp_path / "x.png"), d, ".jpg", allowed=(".png",)).name == "x.png"
+    assert output_file(str(tmp_path / "v1.2"), d, ".pdf").name == "v1.2.pdf"
+    (tmp_path / "photo.jpeg").write_text("x")
+    assert output_file(str(tmp_path / "photo.jpeg"), d, ".jpg").name == "photo (2).jpeg"
+
+
+# ---------- test images ----------
+
+def test_make_test_image_taken_alone(tmp_path):
+    from PIL import Image
+
+    from smallapps_win.images import make_test_image
+
+    def taken(p):
+        return Image.open(p).getexif().get_ifd(0x8769).get(0x9003)
+
+    assert taken(make_test_image(tmp_path / "a.jpg", taken="2020:01:02 03:04:05")) == "2020:01:02 03:04:05"
+    assert taken(make_test_image(tmp_path / "b.jpg", exif_orientation=6)) == "2024:05:06 07:08:09"
+    assert len(Image.open(make_test_image(tmp_path / "c.jpg")).getexif()) == 0  # no EXIF unless asked
+
+
+# ---------- result window ----------
+
+def test_table_rows_note_and_clipboard_text():
+    from smallapps_win.spec import MAX_TABLE_ROWS, Result, clipboard_text, table_rows_note, with_rows_note
+
+    assert MAX_TABLE_ROWS == 5000
+    assert table_rows_note(5000) == "" and with_rows_note("Done.", 10) == "Done."
+    assert table_rows_note(5001) == ("Showing the first 5,000 of 5,001 rows; 1 more row is not shown here. "
+                                     "Copy and Export CSV include every row.")
+    assert with_rows_note("Done.", 12345) == ("Done. Showing the first 5,000 of 12,345 rows; 7,345 more rows are "
+                                               "not shown here. Copy and Export CSV include every row.")
+    assert with_rows_note("", 3, shown=2).startswith("Showing the first 2 of 3 rows")
+    r = Result(items=[("Files", "2")], text="hello", columns=["a", "b"], rows=[[1, 2], ["x", None]])
+    assert clipboard_text(r) == "Files: 2\nhello\na\tb\n1\t2\nx\tNone"
+    assert clipboard_text(Result(items=[("Total", "5")])) == "Total: 5"

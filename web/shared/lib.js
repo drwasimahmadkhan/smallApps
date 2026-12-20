@@ -16,29 +16,88 @@
 
   function fail(message) { throw new InputError(message); }
 
-  /** Parse a number from a user-supplied value. Accepts "1,234.5". */
+  /**
+   * A label made fit to start a sentence: "the date on line 3" -> "The date on line 3".
+   * A one-letter name ("a", "x") or a word with its own capitals ("pH", "eBay") is kept as written.
+   */
+  function sentence(s) {
+    const t = s === undefined || s === null || s === '' ? 'Value' : String(s);
+    const word = t.split(' ')[0];
+    if (word.length < 2 || /[A-Z]/.test(word.slice(1))) return t;
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
+  // Plain decimal: optional sign, digits with an optional decimal point, and an
+  // optional exponent (converter apps rely on "1e300" and "3.6e2"). Commas are
+  // allowed only as thousands grouping (1,234,567) or lakh grouping (1,23,45,678).
+  const PLAIN_NUMBER = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+  const GROUPED_INT = /^(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})$/;
+
+  /**
+   * Read a user-typed number. Returns { value } with the number (NaN for blank)
+   * or { error: 'invalid' | 'comma' } when the text is not a plain decimal number.
+   */
+  function readNumber(value) {
+    if (typeof value === 'number') return { value };
+    if (value === null || value === undefined) return { value: NaN };
+    const s = String(value).trim();
+    if (s === '') return { value: NaN };
+    let t = s;
+    if (s.indexOf(',') !== -1) {
+      const m = /^([+-]?)([\d,]*)((?:\.\d*)?(?:[eE][+-]?\d+)?)$/.exec(s);
+      if (!m || !GROUPED_INT.test(m[2])) return { error: /^[+-]?[\d,.]+$/.test(s) ? 'comma' : 'invalid' };
+      t = m[1] + m[2].replace(/,/g, '') + m[3];
+    }
+    if (!PLAIN_NUMBER.test(t)) return { error: 'invalid' };
+    const n = Number(t);
+    return Number.isFinite(n) ? { value: n } : { error: 'invalid' };
+  }
+
+  /** Parse a number from a user-supplied value. Accepts "1,234.5"; NaN when blank or unreadable. */
   function toNumber(value) {
-    if (typeof value === 'number') return value;
-    if (value === null || value === undefined) return NaN;
-    const s = String(value).trim().replace(/,/g, '');
-    if (s === '') return NaN;
-    return Number(s);
+    const r = readNumber(value);
+    return r.error ? NaN : r.value;
+  }
+
+  function badNumber(value, label) {
+    const r = readNumber(value);
+    const name = label || 'this field';
+    if (r.error === 'comma') fail(`Commas in ${name} may only group thousands, like 1,234,567 or 1,23,45,678. Use a point for decimals, like 1.5.`);
+    fail(`Enter a valid number for ${name}.`);
   }
 
   function num(value, label, opts) {
     const o = opts || {};
     const n = toNumber(value);
-    if (!Number.isFinite(n)) fail(`Enter a valid number for ${label}.`);
-    if (o.min !== undefined && n < o.min) fail(`${label} must be at least ${o.min}.`);
-    if (o.max !== undefined && n > o.max) fail(`${label} must be at most ${o.max}.`);
-    if (o.positive && n <= 0) fail(`${label} must be greater than 0.`);
-    if (o.integer && !Number.isInteger(n)) fail(`${label} must be a whole number.`);
+    if (!Number.isFinite(n)) badNumber(value, label);
+    if (o.min !== undefined && n < o.min) fail(`${sentence(label)} must be at least ${o.min}.`);
+    if (o.max !== undefined && n > o.max) fail(`${sentence(label)} must be at most ${o.max}.`);
+    if (o.positive && n <= 0) fail(`${sentence(label)} must be greater than 0.`);
+    if (o.integer && !Number.isInteger(n)) fail(`${sentence(label)} must be a whole number.`);
     return n;
   }
 
-  function optionalNum(value, fallback) {
-    const n = toNumber(value);
-    return Number.isFinite(n) ? n : fallback;
+  /**
+   * Optional number: blank means "not given" and returns fallback; text that is
+   * not a number is refused (naming label when given) instead of being ignored.
+   */
+  function optionalNum(value, fallback, label, opts) {
+    if (value === null || value === undefined || (typeof value === 'number' && Number.isNaN(value))) return fallback;
+    if (typeof value === 'string' && value.trim() === '') return fallback;
+    return num(value, label, opts);
+  }
+
+  // ---- Safe lookups in option tables ----
+  /** True only for the object's own keys, so "constructor" or "toString" never match. */
+  function hasOwn(obj, key) { return obj !== null && obj !== undefined && Object.prototype.hasOwnProperty.call(obj, key); }
+
+  /** obj[key] for an own key, otherwise fallback (undefined when not given). */
+  function own(obj, key, fallback) { return hasOwn(obj, key) ? obj[key] : fallback; }
+
+  /** obj[key] for an own key, otherwise a friendly "Choose ..." error naming label. */
+  function choice(obj, key, label) {
+    if (!hasOwn(obj, key)) fail(`Choose a valid ${label || 'option'}.`);
+    return obj[key];
   }
 
   function round(n, decimals) {
@@ -47,18 +106,39 @@
     return Math.round((n + Number.EPSILON) * f) / f;
   }
 
-  /** Format a number with thousands separators. */
-  function fmt(n, decimals) {
+  /**
+   * Format a number with thousands separators and exactly `decimals` places.
+   * Never shows "-0.00". A value that rounds to zero shows as 0.00 (right for
+   * money); pass keepTiny = true to show a tiny non-zero value like fmtSmart does.
+   */
+  function fmt(n, decimals, keepTiny) {
     const d = decimals === undefined ? 2 : decimals;
     if (!Number.isFinite(n)) return '—';
-    return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const s = n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    if (!/^-?[0.]*$/.test(s)) return s;
+    return keepTiny && n !== 0 ? fmtSmart(n, d) : s.replace(/^-/, '');
   }
 
-  /** Format a number dropping needless trailing zeros (max decimals). */
+  const SUPERSCRIPT = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+
+  /**
+   * Format a number dropping needless trailing zeros (max decimals). A non-zero
+   * value too small for maxDecimals keeps 3 significant figures (0.000000123)
+   * instead of collapsing to 0; below 1e-9 it is shown as 1.23 × 10⁻¹². Never "-0".
+   */
   function fmtSmart(n, maxDecimals) {
     const d = maxDecimals === undefined ? 6 : maxDecimals;
     if (!Number.isFinite(n)) return '—';
-    return n.toLocaleString('en-US', { maximumFractionDigits: d });
+    // Below 1e-12 a value is almost always floating-point noise (0.1 + 0.2 - 0.3), so it shows as 0.
+    if (n === 0 || Math.abs(n) < 1e-12) return '0';
+    const s = n.toLocaleString('en-US', { maximumFractionDigits: d });
+    if (!/^-?[0.]*$/.test(s)) return s;
+    const a = Math.abs(n);
+    if (a < 1e-9) {
+      const p = n.toExponential(2).split('e');
+      return String(Number(p[0])) + ' × 10' + String(Number(p[1])).replace(/./g, c => SUPERSCRIPT[c]);
+    }
+    return n.toLocaleString('en-US', { maximumSignificantDigits: 3 });
   }
 
   function money(n, currency) {
@@ -66,7 +146,8 @@
     return (c ? c + ' ' : '') + fmt(n, 2);
   }
 
-  function pct(n, decimals) { return fmt(n, decimals === undefined ? 2 : decimals) + '%'; }
+  /** Percentage text; '—' (no % sign) when the value is not a number. */
+  function pct(n, decimals) { return Number.isFinite(n) ? fmt(n, decimals === undefined ? 2 : decimals) + '%' : '—'; }
 
   function sum(arr) { return arr.reduce((a, b) => a + b, 0); }
 
@@ -81,21 +162,29 @@
   // ---- Dates (always UTC to avoid timezone/DST off-by-one bugs) ----
   const DAY_MS = 86400000;
 
-  function parseDate(value, label) {
+  /**
+   * Parse a YYYY-MM-DD date as UTC midnight. Years 0001 to 9999 are read as
+   * written (Date.UTC alone would turn 0001-0099 into 1901-1999). Optional
+   * opts.minYear / opts.maxYear refuse years outside a range with a clear message.
+   */
+  function parseDate(value, label, opts) {
+    const o = opts || {};
     const s = String(value || '').trim();
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
     if (!m) fail(`Enter a valid date for ${label || 'date'} (YYYY-MM-DD).`);
     const y = +m[1], mo = +m[2], d = +m[3];
-    const t = Date.UTC(y, mo - 1, d);
-    const dt = new Date(t);
+    const minYear = o.minYear === undefined ? 1 : Math.max(1, o.minYear);
+    const maxYear = o.maxYear === undefined ? 9999 : o.maxYear;
+    if (y < minYear || y > maxYear) fail(`${sentence(label || 'Date')} must be between the years ${minYear} and ${maxYear}.`);
+    const dt = utcDate(y, mo - 1, d);
     if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
-      fail(`${label || 'Date'} is not a real calendar date.`);
+      fail(`${sentence(label || 'Date')} is not a real calendar date.`);
     }
     return dt;
   }
 
   function formatDate(dt) {
-    const y = dt.getUTCFullYear();
+    const y = String(dt.getUTCFullYear()).padStart(4, '0');
     const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
     const d = String(dt.getUTCDate()).padStart(2, '0');
     return `${y}-${m}-${d}`;
@@ -112,7 +201,9 @@
   function addDays(dt, n) { return new Date(dt.getTime() + n * DAY_MS); }
 
   function isLeapYear(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
-  function daysInMonth(y, m0) { return new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate(); }
+  /** UTC midnight for year/month (0-based)/day; unlike Date.UTC, years 0-99 stay as given. */
+  function utcDate(y, m0, d) { const dt = new Date(0); dt.setUTCFullYear(y, m0, d); return dt; }
+  function daysInMonth(y, m0) { return utcDate(y, m0 + 1, 0).getUTCDate(); }
 
   /** Add calendar months, clamping the day (Jan 31 + 1 month = Feb 28/29). */
   function addMonths(dt, n) {
@@ -121,7 +212,7 @@
     const ty = y + Math.floor(m / 12);
     const tm = ((m % 12) + 12) % 12;
     const d = Math.min(dt.getUTCDate(), daysInMonth(ty, tm));
-    return new Date(Date.UTC(ty, tm, d));
+    return utcDate(ty, tm, d);
   }
 
   /**
@@ -241,7 +332,7 @@
 
   return {
     convertUnits, unitConverterSpec,
-    InputError, fail, toNumber, num, optionalNum, round, fmt, fmtSmart, money, pct, sum, pmt,
+    InputError, fail, toNumber, readNumber, num, optionalNum, hasOwn, own, choice, sentence, round, fmt, fmtSmart, money, pct, sum, pmt,
     parseDate, formatDate, longDate, daysBetween, addDays, addMonths, ymdDiff, isLeapYear, daysInMonth, todayISO,
     WEEKDAYS, MONTHS, csvEscape, toCSV, parseCSV, lines, rng, randInt, shuffle, DAY_MS
   };

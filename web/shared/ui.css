@@ -45,6 +45,11 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .sa-btn-primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 .sa-btn-primary:hover { background: #2a46b8; }
 .sa-btn-ghost { background: transparent; }
+.sa-btn-danger { background: var(--err); border-color: var(--err); color: #fff; }
+.sa-btn-danger:hover { background: #8f1c13; }
+.sa-actions [hidden] { display: none; }
+.sa-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sa-confirm-text { font-size: .9rem; color: var(--ink); }
 .sa-icon-btn { border: 0; background: transparent; font-size: 1.2rem; color: var(--muted); cursor: pointer; padding: 2px 8px; border-radius: 8px; }
 .sa-icon-btn:hover { background: var(--err-soft); color: var(--err); }
 .sa-items { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

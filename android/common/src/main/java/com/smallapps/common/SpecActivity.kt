@@ -56,7 +56,8 @@ abstract class SpecActivity : Activity() {
         super.onCreate(savedInstanceState)
         title = spec.title
         val prefs = getSharedPreferences("values", Context.MODE_PRIVATE)
-        spec.fields.forEach { f -> values[f.id] = prefs.getString(f.id, f.default) ?: f.default }
+        // A saved SELECT value that is no longer an option falls back to the field's default.
+        values.putAll(spec.restore(spec.fields.associate { f -> f.id to prefs.getString(f.id, null) }))
 
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(12), dp(16), dp(24)) }
         root.addView(text(spec.tagline, 15f, muted).apply { setPadding(0, 0, 0, dp(12)) })
