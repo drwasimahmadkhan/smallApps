@@ -1,5 +1,6 @@
 package com.smallapps.pdfviewerlite
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
@@ -133,6 +134,9 @@ class MainActivity : SpecActivity() {
         }
     }
 
+    // FLAG_PERSISTABLE is Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION (API 19), written as its value so the file
+    // compiles against the API 16 stubs; lint cannot tell it is one of the allowed flags.
+    @SuppressLint("WrongConstant")
     private fun pick() {
         if (Build.VERSION.SDK_INT < 21) { say("Showing PDFs needs Android 5 or newer.", bad = true); return }
         val open = Intent("android.intent.action.OPEN_DOCUMENT").addCategory(Intent.CATEGORY_OPENABLE).setType("application/pdf")
