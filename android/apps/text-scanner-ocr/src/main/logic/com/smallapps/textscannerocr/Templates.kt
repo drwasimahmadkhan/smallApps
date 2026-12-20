@@ -5,7 +5,7 @@ package com.smallapps.textscannerocr
  * (Liberation Sans and Serif regular and bold, DejaVu Sans and Serif, FreeSans, FreeSerif) at 26 and 48 pixels,
  * sharp and slightly blurred, putting each through the same threshold and feature steps as a photo
  * (Ocr.features), and storing the 132 features as letters 0-63 (Ocr.encode). One string per typeface, size and
- * blur; records are separated by spaces. Made by TemplateMaker (in the tests folder); do not edit by hand.
+ * blur; records are separated by spaces. Made by TemplateMaker (in src/jvmTest); do not edit by hand.
  */
 object Templates {
     val DATA: Array<String> = arrayOf(

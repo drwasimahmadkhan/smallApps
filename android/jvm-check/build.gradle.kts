@@ -10,7 +10,8 @@ java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaV
 
 sourceSets {
     main { kotlin.srcDirs(listOf(androidRoot.resolve("common/src/main/logic")) + apps.map { it.resolve("src/main/logic") }) }
-    test { kotlin.srcDirs(listOf(androidRoot.resolve("common/src/test/java")) + apps.map { it.resolve("src/test/java") }) }
+    // src/jvmTest holds tests that need desktop-only Java classes (Java2D), so they run here and not in the Android unit tests.
+    test { kotlin.srcDirs(listOf(androidRoot.resolve("common/src/test/java")) + apps.map { it.resolve("src/test/java") } + apps.map { it.resolve("src/jvmTest/java") }) }
     create("ui") {
         kotlin.srcDirs(listOf(androidRoot.resolve("common/src/main/java"), androidRoot.resolve("features/reminders/java")) + apps.map { it.resolve("src/main/java") })
         compileClasspath += sourceSets["main"].output
