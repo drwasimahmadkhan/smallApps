@@ -4,6 +4,7 @@ from __future__ import annotations
 import codecs
 import csv
 import io
+import math
 import re
 import shutil
 from pathlib import Path
@@ -148,9 +149,15 @@ def _rows_list(t: Table, spec: str, no: int) -> set[int]:
 
 def _number(s: str):
     try:
-        return float(s.replace(",", "").strip())
+        x = float(s.replace(",", "").strip())
     except ValueError:
         return None
+    return x if math.isfinite(x) else None
+
+
+def _no_number(s: str) -> bool:
+    """A blank cell, or NaN as other programs write a missing number."""
+    return s.strip().casefold() in ("", "nan")
 
 
 QUOTED = r'"((?:[^"]|"")*)"'
@@ -257,10 +264,11 @@ def _do_add_column(t, m, no):
 
 def _do_sort(t, m, no):
     c, desc = _col(t, m.group(1), no), (m.group(2) or "").lower() == "desc"
-    vals = [row[c].strip() for row in t.rows if row[c].strip()]
+    vals = [row[c].strip() for row in t.rows if not _no_number(row[c])]
     numeric = bool(vals) and all(_number(v) is not None for v in vals)
-    filled = [row for row in t.rows if row[c].strip()]
-    empty = [row for row in t.rows if not row[c].strip()]
+    last = _no_number if numeric else (lambda s: not s.strip())
+    filled = [row for row in t.rows if not last(row[c])]
+    empty = [row for row in t.rows if last(row[c])]
     key = (lambda row: _number(row[c])) if numeric else (lambda row: row[c].strip().casefold())
     t.rows = sorted(filled, key=key, reverse=desc) + empty  # blanks always last; sort is stable
     return f"Sorted by {t.header[c]} ({'numbers' if numeric else 'text'}, {'largest' if desc else 'smallest'} first)"

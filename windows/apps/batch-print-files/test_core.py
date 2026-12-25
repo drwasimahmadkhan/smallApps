@@ -109,3 +109,14 @@ def test_bad_input_is_refused_with_a_message(tmp_path):
         PdfWriter().write(f)                                 # a valid PDF with no pages prints nothing
     res = core.run({"files": str(d / "empty.pdf"), "dry_run": True}, Fake())
     assert res.rows[0][4] == "NOT printed: the PDF has no pages" and dict(res.items)["Files to print"] == "0 of 1"
+
+
+def test_a_failure_part_way_through_the_copies_says_how_many_were_sent(tmp_path):
+    d = docs(tmp_path)
+    fake = Fake()
+    first = fake.print_file
+    fake.print_file = lambda path, printer: first(path, printer) if len(fake.sent) < 2 else "the printer is offline"
+    res = core.run({"files": str(d / "Chapter 2.pdf"), "copies": "3", "pause": "0"}, fake)
+    assert len(fake.sent) == 2
+    assert res.rows[0][4] == "only 2 of 3 copies sent: the printer is offline"
+    assert dict(res.items)["Files sent to the printer"] == "0 of 1" and "Some files were not printed" in res.note

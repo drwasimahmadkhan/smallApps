@@ -54,9 +54,13 @@ def fmt(c: float | None, unit: str) -> str:
 
 
 def zone_key(name: str) -> str:
-    """'ACPI\\ThermalZone\\THM0_0' and '\\_TZ.THM0' are the same zone: THM0."""
-    last = re.split(r"[\\.]", str(name or "").strip())[-1]
-    return re.sub(r"_\d+$", "", last).upper() or "?"
+    """'ACPI\\ThermalZone\\THM0_0' and '\\_TZ.THM0' are the same zone: THM0.
+    Only the ACPI list numbers its instances (THM0_0); in the counters TZ_0 and TZ_1 are different zones."""
+    name = str(name or "").strip()
+    last = re.split(r"[\\.]", name)[-1]
+    if name.upper().startswith("ACPI\\"):
+        last = re.sub(r"_\d+$", "", last)
+    return last.upper() or "?"
 
 
 def _items(x) -> list:

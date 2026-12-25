@@ -103,3 +103,21 @@ def test_bad_input_is_refused(tmp_path):
     with pytest.raises(InputError, match="File not found"):
         app.compute(form(file=str(tmp_path / "missing.md")), NOW)
     assert app.confirm(form(action=app.SAVE, replace=True, file=str(tmp_path / "a.md"))) is None
+
+
+def test_bold_italic_nests_properly():
+    assert core.to_html("***both***")[0] == '<p dir="auto"><em><strong>both</strong></em></p>\n'
+    assert core.to_html("a ___both___ b")[0] == '<p dir="auto">a <em><strong>both</strong></em> b</p>\n'
+
+
+def test_double_underscores_inside_a_word_are_kept():
+    assert core.to_html("my__long__name and __bold__")[0] == '<p dir="auto">my__long__name and <strong>bold</strong></p>\n'
+
+
+def test_an_escaped_backtick_does_not_start_code():
+    assert core.to_html(r"\`plain\` and `co\de`")[0] == '<p dir="auto">`plain` and <code>co\\de</code></p>\n'
+
+
+def test_escaped_pipe_in_a_table_cell_is_a_plain_pipe_even_in_code():
+    out = core.to_html("| a |\n|---|\n| `x\\|y` |\n| p\\|q |")[0]
+    assert "<td><code>x|y</code></td>" in out and "<td>p|q</td>" in out

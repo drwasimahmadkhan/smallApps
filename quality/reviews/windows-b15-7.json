@@ -93,8 +93,12 @@
   "complete": 7,
   "correct": 8,
   "edges": 8,
-  "note": "Checked against hand-written HTML: '# Hello *world*' -> <h1 id=\"hello-world\">Hello <em>world</em></h1>, nested lists, task items, an aligned pipe table, fenced code with &lt; escaped, setext headings and backslash escapes; <script> shows as text, javascript: and data: links are removed and listed; heading jumps and unclosed fences are reported with their line numbers. Honest limit (the framework is a form with a Run button): this is not a live editor; Preview writes a page that reloads itself every few seconds, so an open browser tab follows each Preview, and Save writes the box to the .md file (replacing only when ticked, with a .bak).",
+  "note": "Checked against hand-written HTML: '# Hello *world*' -> <h1 id=\"hello-world\">Hello <em>world</em></h1>, nested lists, task items, an aligned pipe table, fenced code with &lt; escaped, setext headings and backslash escapes; <script> shows as text, javascript: and data: links are removed and listed; heading jumps and unclosed fences are reported with their line numbers. Honest limit (the framework is a form with a Run button): this is not a live editor; Preview writes a page that reloads itself every few seconds, so an open browser tab follows each Preview, and Save writes the box to the .md file (replacing only when ticked, with a .bak). Re-audit: ***both*** nests correctly, my__long__name keeps its underscores, \\` does not start code, and \\| in a table cell shows as |.",
   "fixed": [
+   "bold italic made badly nested HTML",
+   "double underscores inside words became bold",
+   "escaped backticks started code",
+   "escaped pipes showed their backslash in table code",
    "a hard line break added an empty line in the HTML",
    "a task item made every bullet in its list disappear: the class is now per item",
    "every Preview opened a new browser tab: it now opens only when the page is first made"

@@ -93,8 +93,10 @@ class Converter:
             t = f' title="{html.escape(title, quote=True)}"' if title else ""
             return keep(f'<a href="{html.escape(u, quote=True)}"{t}>' + inner + "</a>")
 
-        def code(m):
-            body = m.group(2)
+        def code_or_escape(m):
+            if m.group(1):
+                return keep(html.escape(m.group(1)))
+            body = m.group(3)
             if body.startswith(" ") and body.endswith(" ") and body.strip():
                 body = body[1:-1]
             return keep("<code>" + html.escape(body.replace("\n", " ")) + "</code>")
@@ -127,8 +129,9 @@ class Converter:
             return link(href, title, self.inline(m.group(1), line, store))
 
         text = text.replace("\x00", "")
-        text = re.sub(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", code, text, flags=re.S)
-        text = re.sub(r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~])", lambda m: keep(html.escape(m.group(1))), text)
+        # one pass from the left, so \\` does not start code and a backslash inside code stays as typed
+        text = re.sub(r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~])|(?<!`)(`+)(?!`)(.+?)(?<!`)\2(?!`)", code_or_escape,
+                      text, flags=re.S)
         text = re.sub(r"<((?:https?|mailto|ftp|tel):[^\s<>]+)>", lambda m: link(m.group(1), "", html.escape(m.group(1))),
                       text)
         text = re.sub(r"<([^\s@<>]+@[^\s@<>]+\.[A-Za-z]{2,})>",
@@ -141,7 +144,10 @@ class Converter:
         text = re.sub(r"(?<![\w/\"'=@])(https?://[^\s<>\x00]*[^\s<>\x00.,:;\"')\]!?*_~])",
                       lambda m: link(m.group(1), "", html.escape(m.group(1))), text)
         text = html.escape(text, quote=False)
-        text = re.sub(r"(\*\*|__)(?=\S)(.+?)(?<=\S)\1", r"<strong>\2</strong>", text, flags=re.S)
+        text = re.sub(r"(?<!\*)\*\*\*(?=[^\s*])(.+?)(?<=[^\s*])\*\*\*(?!\*)", r"<em><strong>\1</strong></em>", text, flags=re.S)
+        text = re.sub(r"(?<!\w)___(?=[^\s_])(.+?)(?<=[^\s_])___(?!\w)", r"<em><strong>\1</strong></em>", text, flags=re.S)
+        text = re.sub(r"\*\*(?=[^\s*])(.+?)(?<=\S)\*\*(?!\*)", r"<strong>\1</strong>", text, flags=re.S)
+        text = re.sub(r"(?<![^\W_])__(?=[^\s_])(.+?)(?<=\S)__(?!\w)", r"<strong>\1</strong>", text, flags=re.S)
         text = re.sub(r"(?<![\w*])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![*\w])", r"<em>\1</em>", text, flags=re.S)
         text = re.sub(r"(?<![\w_])_(?=[^\s_])(.+?)(?<=[^\s_])_(?![_\w])", r"<em>\1</em>", text, flags=re.S)
         text = re.sub(r"~~(?=\S)(.+?)(?<=\S)~~", r"<del>\1</del>", text, flags=re.S)
@@ -364,7 +370,7 @@ class Converter:
             s = s[1:]
         if s.endswith("|") and not s.endswith("\\|"):
             s = s[:-1]
-        return [c.strip() for c in re.split(r"(?<!\\)\|", s)]
+        return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", s)]
 
     def table(self, lines: list[str], i: int, first: int) -> tuple[str | None, int]:
         head = self.cells(lines[i])

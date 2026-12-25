@@ -155,7 +155,7 @@ def run(v: dict, tools, mtime=None) -> Result:
             rows.append([step, d.path.name, d.kind, size, "will print" + (f" x{copies}" if copies > 1 else ""),
                          str(d.path)])
             continue
-        errs = []
+        errs, copies_sent = [], 0
         for c in range(copies):
             if sent or failed or errs:
                 tools.wait(pause)
@@ -163,9 +163,11 @@ def run(v: dict, tools, mtime=None) -> Result:
             if err:
                 errs.append(err)
                 break
+            copies_sent += 1
         if errs:
             failed += 1
-            rows.append([step, d.path.name, d.kind, size, f"NOT printed: {errs[0]}", str(d.path)])
+            what = f"only {copies_sent} of {copies} copies sent" if copies_sent else "NOT printed"
+            rows.append([step, d.path.name, d.kind, size, f"{what}: {errs[0]}", str(d.path)])
         else:
             sent += 1
             rows.append([step, d.path.name, d.kind, size, f"sent{f' x{copies}' if copies > 1 else ''}", str(d.path)])

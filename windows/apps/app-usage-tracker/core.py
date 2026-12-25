@@ -217,14 +217,36 @@ class Tracker:
         self.totals: Counter = Counter()          # seconds per app in this session (Away included)
         self.rows: list[list] = []                # finished rows waiting to be written
         self.not_counted = 0.0                    # seconds of gaps (sleep, frozen window)
+        self.touched: float | None = None         # when the keyboard or mouse was last used (steady clock)
+        # rows closed since then, as (stretch, its end, row): held back, as they become Away if nobody comes back
+        self.recent: list[tuple[dict, float, list]] = []
 
-    def _close(self) -> None:
+    @staticmethod
+    def _row(s: dict) -> list:
+        end = s["start"] + timedelta(seconds=s["secs"])
+        return [f"{s['start']:%Y-%m-%d}", f"{s['start']:%H:%M:%S}", f"{end:%H:%M:%S}", str(int(round(s["secs"]))),
+                s["app"], s["title"]]
+
+    def _recent_to_away(self) -> None:
+        """Move the part of the held-back rows after the last touch to Away."""
+        for s, end_mono, row in self.recent:
+            end = s["start"] + timedelta(seconds=s["secs"])
+            back = min(s["secs"], end_mono - self.touched)
+            s["secs"] -= back
+            self.totals[s["app"]] -= back
+            self.totals[AWAY] += back
+            i = next(k for k, r in enumerate(self.rows) if r is row)
+            parts = [s, {"app": AWAY, "title": "", "start": end - timedelta(seconds=back), "secs": back}]
+            self.rows[i:i + 1] = [self._row(p) for p in parts if round(p["secs"]) >= 1]
+        self.recent = []
+
+    def _close(self, ends_at_touch: bool = False) -> None:
         s = self.seg
         self.seg = None
         if s and round(s["secs"]) >= 1:
-            end = s["start"] + timedelta(seconds=s["secs"])
-            self.rows.append([f"{s['start']:%Y-%m-%d}", f"{s['start']:%H:%M:%S}", f"{end:%H:%M:%S}",
-                              str(int(round(s["secs"]))), s["app"], s["title"]])
+            self.rows.append(self._row(s))
+            if not ends_at_touch and s["app"] != AWAY and None not in (self.touched, self.last_mono) and self.last_mono > self.touched:
+                self.recent.append((s, self.last_mono, self.rows[-1]))
 
     def _open(self, app: str, title: str, start: datetime) -> None:
         self.seg = {"app": app, "title": title, "start": start, "secs": 0.0}
@@ -245,7 +267,11 @@ class Tracker:
             else:
                 self._add(dt)
         self.last_mono = mono
+        self.touched = mono - idle_secs if self.idle_limit else None
+        self.recent = [r for r in self.recent if self.touched is not None and r[1] > self.touched]
         away = bool(self.idle_limit) and idle_secs >= self.idle_limit
+        if away:
+            self._recent_to_away()
         app = AWAY if away else ((sample.app.strip() or UNKNOWN) if sample else UNKNOWN)
         title = "" if away or not (self.titles and sample) else " ".join(sample.title.split())[:200]
         s = self.seg
@@ -260,7 +286,7 @@ class Tracker:
             back = min(idle_secs, s["secs"])
             s["secs"] -= back
             self.totals[s["app"]] -= back
-            self._close()
+            self._close(ends_at_touch=True)
             self._open(app, title, local - timedelta(seconds=back))
             self._add(back)
             return
@@ -271,6 +297,7 @@ class Tracker:
         """Recording paused: the open stretch becomes a row (counted up to the last sample)."""
         self._close()
         self.last_mono = None
+        self.recent = []
 
     def take_rows(self, flush: bool = False) -> list[list]:
         if flush and self.seg:
@@ -278,7 +305,11 @@ class Tracker:
             nxt = s["start"] + timedelta(seconds=s["secs"])
             self._close()
             self._open(app, title, nxt)
-        rows, self.rows = self.rows, []
+        if flush:
+            self.recent = []
+        held = [row for _, _, row in self.recent]
+        rows = [r for r in self.rows if not any(r is h for h in held)]
+        self.rows = held
         return rows
 
 

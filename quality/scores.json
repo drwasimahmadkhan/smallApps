@@ -15639,15 +15639,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 25,
+    "tests": 6,
+    "asserts": 28,
     "errors": 6,
     "validate": 9,
     "inputs": 7,
     "outputs": 3,
     "readme": 952
    },
-   "note": "Checked by hand: 'Chapter 2' sorts before 'Chapter 10'; with 2 copies of Chapter 2.pdf (1 page), Chapter 10.pdf (3 pages) and a picture (1 page) the count is (1 + 3 + 1) x 2 = 10 pages plus cover.txt not counted; an empty .docx and a .exe are reported as not printed; files go out one by one with the chosen pause before every file after the first (two 5-second waits for three printable files); each copy is sent before the next file. Limits, said in the app: Windows prints through each file type's own program, so the order holds only if the pause is long enough; PDFs need a PDF reader with a print command (Edge alone has none); pictures open Windows' Print Pictures window for each file.",
+   "note": "Checked by hand: 'Chapter 2' sorts before 'Chapter 10'; with 2 copies of Chapter 2.pdf (1 page), Chapter 10.pdf (3 pages) and a picture (1 page) the count is (1 + 3 + 1) x 2 = 10 pages plus cover.txt not counted; an empty .docx and a .exe are reported as not printed; files go out one by one with the chosen pause before every file after the first (two 5-second waits for three printable files); each copy is sent before the next file. Limits, said in the app: Windows prints through each file type's own program, so the order holds only if the pause is long enough; PDFs need a PDF reader with a print command (Edge alone has none); pictures open Windows' Print Pictures window for each file. Re-audit: when the third of 3 copies fails the table says 2 of 3 copies were sent, not that nothing was printed.",
    "problems": []
   },
   {
@@ -17087,7 +17087,7 @@
     "outputs": 3,
     "readme": 1395
    },
-   "note": "Checked by hand: countdown 5 s and 3 photos every 10 s from a press at 100 s gives shots at 105, 115 and 125 s; the window shows 5, then 3 (amber) at 102.5 s; files are named 'Class 9 2026-12-18 14-05-05 001.jpg' etc. and are real JPEGs, saved into an Urdu-named folder. The camera turns on only after Start and is released after the last photo, on Stop, on errors and when the window is closed; gaps of 30 s or more turn it off between photos. Honest limits: the framework's live window shows text only, so there is no live preview to frame the shot (Test camera reports size and brightness instead); camera behaviour with real drivers was not run here (fake camera in tests).",
+   "note": "Checked by hand: countdown 5 s and 3 photos every 10 s from a press at 100 s gives shots at 105, 115 and 125 s; the window shows 5, then 3 (amber) at 102.5 s; files are named 'Class 9 2026-12-18 14-05-05 001.jpg' etc. and are real JPEGs, saved into an Urdu-named folder. The camera turns on only after Start and is released after the last photo, on Stop, on errors and when the window is closed; gaps of 30 s or more turn it off between photos. Honest limits: the framework's live window shows text only, so there is no live preview to frame the shot (Test camera reports size and brightness instead); camera behaviour with real drivers was not run here (fake camera in tests). Re-audit: 3 s countdown and 3 photos 10 s apart are taken at 3, 13 and 23 s; no new problems found in the logic. Not re-tested with a real camera.",
    "problems": []
   },
   {
@@ -18583,15 +18583,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 25,
-    "errors": 7,
+    "tests": 7,
+    "asserts": 29,
+    "errors": 9,
     "validate": 15,
     "inputs": 6,
     "outputs": 3,
     "readme": 1122
    },
-   "note": "Checked by hand: 12,500,000 bytes in 2 s = 100 megabits / 2 = 50.0 Mbps; 20 Mbps = 2.50 MB/s and a 1 GB file takes 8,000 / 20 = 400 s = 6.7 minutes; 15 of a 20 Mbps plan = 75%. With a clock ticking 0.5 s per reading, a 131,072-byte download read as 65,536 + 65,536 + end is timed at 2.0 s (0.524288 Mbps) and the upload of exactly 2,000,000 bytes arrives whole at a local 127.0.0.1 test server (16 megabits in 0.5 s = 32 Mbps). Only addresses the user types are contacted (no default server); ftp://, file://, addresses without http(s), passwords in the address and redirects to non-web addresses are refused; timeouts on every request; loopback addresses bypass the proxy. Limits: one connection, so a fast line to a far server reads low (said in the app); the user needs a server with a large file (and one that accepts POST for upload), which is less convenient than commercial speed tests but is what the brief allows.",
+   "note": "Checked by hand: 12,500,000 bytes in 2 s = 100 megabits / 2 = 50.0 Mbps; 20 Mbps = 2.50 MB/s and a 1 GB file takes 8,000 / 20 = 400 s = 6.7 minutes; 15 of a 20 Mbps plan = 75%. With a clock ticking 0.5 s per reading, a 131,072-byte download read as 65,536 + 65,536 + end is timed at 2.0 s (0.524288 Mbps) and the upload of exactly 2,000,000 bytes arrives whole at a local 127.0.0.1 test server (16 megabits in 0.5 s = 32 Mbps). Only addresses the user types are contacted (no default server); ftp://, file://, addresses without http(s), passwords in the address and redirects to non-web addresses are refused; timeouts on every request; loopback addresses bypass the proxy. Limits: one connection, so a fast line to a far server reads low (said in the app); the user needs a server with a large file (and one that accepts POST for upload), which is less convenient than commercial speed tests but is what the brief allows. Re-audit: a server that does not speak HTTP gets a clear message, and 400 of 1,000 promised bytes is reported as broken off.",
    "problems": []
   },
   {
@@ -18847,7 +18847,7 @@
     "outputs": 3,
     "readme": 704
    },
-   "note": "Worked by hand in PKT (UTC+5) from a sample System log: 16 Dec on 09:00-13:00, asleep, woke 14:00 (Power-Troubleshooter WakeTime), shut down 23:30 = 13 h 30; 17 Dec on from 08:00 to now 12:00 = 4 h; 2-day total 17 h 30, average 8 h 45. A period across midnight is split between days. A run that ended in a crash is listed but not counted; a missing sleep event is closed at the wake event's SleepTime. Uptime/awake time come from GetTickCount64 and QueryUnbiasedInterruptTime. Limits: which events Windows logs around Fast Startup varies between PCs (the app explains that Shut down is a hibernate there); times use the PC's current UTC offset (no DST in Pakistan; elsewhere a DST change inside the window can shift times by an hour).",
+   "note": "Worked by hand in PKT (UTC+5) from a sample System log: 16 Dec on 09:00-13:00, asleep, woke 14:00 (Power-Troubleshooter WakeTime), shut down 23:30 = 13 h 30; 17 Dec on from 08:00 to now 12:00 = 4 h; 2-day total 17 h 30, average 8 h 45. A period across midnight is split between days. A run that ended in a crash is listed but not counted; a missing sleep event is closed at the wake event's SleepTime. Uptime/awake time come from GetTickCount64 and QueryUnbiasedInterruptTime. Limits: which events Windows logs around Fast Startup varies between PCs (the app explains that Shut down is a hibernate there); times use the PC's current UTC offset (no DST in Pakistan; elsewhere a DST change inside the window can shift times by an hour). Re-audit: on 04:00-09:00 and 20:00-02:00 UTC gives 5 h and 6 h, all of the second on the next day at UTC+5; no new problems.",
    "problems": []
   },
   {
@@ -19071,7 +19071,7 @@
     "outputs": 3,
     "readme": 1173
    },
-   "note": "Checked by hand: 'Chrome.exe = 30%' sets chrome to 0.30, 'master = +10' raises the master by 0.10, 'vlc = - 5' lowers by 0.05, 'spotify=mute'/'unmute'/'toggle' work; with the master at 50% an app at 20% is reported as about 10% heard, and a muted app as '0% (muted)'. Numbers go to the C# helper with InvariantCulture so a PC using a decimal comma still gets 0.5. Limits: per-app volume uses the Core Audio COM interfaces through a small C# helper compiled by PowerShell Add-Type, which was not run on a real PC here and takes about a second each time; only apps currently playing sound (with an audio session) can be changed; default output device only.",
+   "note": "Checked by hand: 'Chrome.exe = 30%' sets chrome to 0.30, 'master = +10' raises the master by 0.10, 'vlc = - 5' lowers by 0.05, 'spotify=mute'/'unmute'/'toggle' work; with the master at 50% an app at 20% is reported as about 10% heard, and a muted app as '0% (muted)'. Numbers go to the C# helper with InvariantCulture so a PC using a decimal comma still gets 0.5. Limits: per-app volume uses the Core Audio COM interfaces through a small C# helper compiled by PowerShell Add-Type, which was not run on a real PC here and takes about a second each time; only apps currently playing sound (with an audio session) can be changed; default output device only. Re-audit: 'zoom.exe=100%, chrome = -20; master=mute' reads as three changes; no new problems found in the logic. Not re-tested on Windows.",
    "problems": []
   },
   {
@@ -19479,15 +19479,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 23,
+    "tests": 6,
+    "asserts": 25,
     "errors": 3,
     "validate": 9,
     "inputs": 4,
     "outputs": 3,
     "readme": 810
    },
-   "note": "Checked by hand: 3010 tenths of a kelvin = 301.0 - 273.15 = 27.85 C (the classic fixed firmware value), 3732 = 100.05 C shutdown point, 55.05 C = 131.1 F; readings 3282/3332/3232 give lowest 50.0, average 55.0, highest 60.0 C. Reads MSAcpi_ThermalZoneTemperature (needs admin) and the Thermal Zone Information counter (no admin), merges the same zone (THM0_0 and \\_TZ.THM0), flags a zone that never changes over 3+ readings as possibly fixed, refuses impossible values (65535 tenths, 0 K), warns at a user threshold and within 5 C of the shutdown point. Honest about the tagline: Windows does not expose per-core CPU sensors without a driver, so this shows the ACPI thermal zones (one of which follows the CPU on many laptops) and says plainly 'not reported by this PC' (with 'run as administrator' only when access was denied). The PowerShell reading runs only on Windows; the Linux tests use realistic sample JSON.",
+   "note": "Checked by hand: 3010 tenths of a kelvin = 301.0 - 273.15 = 27.85 C (the classic fixed firmware value), 3732 = 100.05 C shutdown point, 55.05 C = 131.1 F; readings 3282/3332/3232 give lowest 50.0, average 55.0, highest 60.0 C. Reads MSAcpi_ThermalZoneTemperature (needs admin) and the Thermal Zone Information counter (no admin), merges the same zone (THM0_0 and \\_TZ.THM0), flags a zone that never changes over 3+ readings as possibly fixed, refuses impossible values (65535 tenths, 0 K), warns at a user threshold and within 5 C of the shutdown point. Honest about the tagline: Windows does not expose per-core CPU sensors without a driver, so this shows the ACPI thermal zones (one of which follows the CPU on many laptops) and says plainly 'not reported by this PC' (with 'run as administrator' only when access was denied). The PowerShell reading runs only on Windows; the Linux tests use realistic sample JSON. Re-audit: counter zones TZ_0 (27.85 \u00b0C) and TZ_1 (87.85 \u00b0C) stay apart; the second one used to be dropped.",
    "problems": []
   },
   {
@@ -19767,15 +19767,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 25,
+    "tests": 7,
+    "asserts": 29,
     "errors": 8,
     "validate": 27,
     "inputs": 7,
     "outputs": 3,
     "readme": 1140
    },
-   "note": "Checked by hand on Name,City,Phone,Price with 4 rows: replace \"Lhr\" with \"Lahore\" in City changes 2 cells; delete rows where Phone is empty removes Bilal; set 1 Price = 300; add row Hina; sort by Price desc puts \"1,500\" > 1200 > 300 > 75 (as numbers; as text 75 would lead); the saved file was compared byte for byte, keeps 03001234567's leading zero, CRLF endings and the quoted \"1,500\". A BOM + semicolon file with Urdu round-trips unchanged; blank or repeated headings show as 'Column 2' / 'Name (2)' but are saved exactly as written. Honest limits: the framework's table is read-only, so the 'grid' shows the file with row numbers and the edits are typed as short commands (set/add/delete/rename/sort/replace) applied in order, which is the closest honest version of grid editing; files up to 50 MB; quoting is rewritten minimally (values unchanged). Saving over the original needs a tick and keeps a .bak; another existing file is never replaced.",
+   "note": "Checked by hand on Name,City,Phone,Price with 4 rows: replace \"Lhr\" with \"Lahore\" in City changes 2 cells; delete rows where Phone is empty removes Bilal; set 1 Price = 300; add row Hina; sort by Price desc puts \"1,500\" > 1200 > 300 > 75 (as numbers; as text 75 would lead); the saved file was compared byte for byte, keeps 03001234567's leading zero, CRLF endings and the quoted \"1,500\". A BOM + semicolon file with Urdu round-trips unchanged; blank or repeated headings show as 'Column 2' / 'Name (2)' but are saved exactly as written. Honest limits: the framework's table is read-only, so the 'grid' shows the file with row numbers and the edits are typed as short commands (set/add/delete/rename/sort/replace) applied in order, which is the closest honest version of grid editing; files up to 50 MB; quoting is rewritten minimally (values unchanged). Saving over the original needs a tick and keeps a .bak; another existing file is never replaced. Re-audit: a number column holding NaN sorts 1, 9, 10, 100 with NaN and blanks last.",
    "problems": []
   },
   {
@@ -20087,15 +20087,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 36,
+    "tests": 9,
+    "asserts": 41,
     "errors": 6,
     "validate": 18,
     "inputs": 8,
     "outputs": 3,
     "readme": 1108
    },
-   "note": "Checked against hand-written HTML: '# Hello *world*' -> <h1 id=\"hello-world\">Hello <em>world</em></h1>, nested lists, task items, an aligned pipe table, fenced code with &lt; escaped, setext headings and backslash escapes; <script> shows as text, javascript: and data: links are removed and listed; heading jumps and unclosed fences are reported with their line numbers. Honest limit (the framework is a form with a Run button): this is not a live editor; Preview writes a page that reloads itself every few seconds, so an open browser tab follows each Preview, and Save writes the box to the .md file (replacing only when ticked, with a .bak).",
+   "note": "Checked against hand-written HTML: '# Hello *world*' -> <h1 id=\"hello-world\">Hello <em>world</em></h1>, nested lists, task items, an aligned pipe table, fenced code with &lt; escaped, setext headings and backslash escapes; <script> shows as text, javascript: and data: links are removed and listed; heading jumps and unclosed fences are reported with their line numbers. Honest limit (the framework is a form with a Run button): this is not a live editor; Preview writes a page that reloads itself every few seconds, so an open browser tab follows each Preview, and Save writes the box to the .md file (replacing only when ticked, with a .bak). Re-audit: ***both*** nests correctly, my__long__name keeps its underscores, \\` does not start code, and \\| in a table cell shows as |.",
    "problems": []
   },
   {
@@ -20823,15 +20823,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 22,
+    "tests": 7,
+    "asserts": 27,
     "errors": 5,
     "validate": 25,
     "inputs": 7,
     "outputs": 3,
     "readme": 1213
    },
-   "note": "Checked by hand with explicit samples every 5 s and away after 1 min: chrome 10:00:00-10:00:10 (10 s); Word from 10:00:10 with the last key press at 10:00:40; at 10:01:40 the 60 untouched seconds are moved to Away, so Word gets 30 s and Away 10:00:40-10:01:50 70 s; a 890 s gap (PC asleep) counts only one 5 s interval and 885 s are reported as not counted; a 10 min stretch in one program is written as two 300 s rows. Log: formula-looking names (=cmd.exe) are written with a leading apostrophe and read back exactly; columns moved in Excel stay under their headings. Summary of a hand-made log: chrome 3600+900 = 1 h 15 min and Word 1800+2700 = 1 h 15 min, 50.0% each of 2 h 30 min active, away 15 min, 2 days, average 1 h 15 min; two bad rows named. Privacy: titles only when ticked, nothing sent anywhere, says it records only while open. Limits: records only while its window is open and recording (no service, no start with Windows); Store apps may all show as ApplicationFrameHost.exe; the first 'away' minutes of a stretch already written to the log (rows are cut every 5 min) are not moved back; time across midnight goes to the day the stretch began.",
+   "note": "Checked by hand with explicit samples every 5 s and away after 1 min: chrome 10:00:00-10:00:10 (10 s); Word from 10:00:10 with the last key press at 10:00:40; at 10:01:40 the 60 untouched seconds are moved to Away, so Word gets 30 s and Away 10:00:40-10:01:50 70 s; a 890 s gap (PC asleep) counts only one 5 s interval and 885 s are reported as not counted; a 10 min stretch in one program is written as two 300 s rows. Log: formula-looking names (=cmd.exe) are written with a leading apostrophe and read back exactly; columns moved in Excel stay under their headings. Summary of a hand-made log: chrome 3600+900 = 1 h 15 min and Word 1800+2700 = 1 h 15 min, 50.0% each of 2 h 30 min active, away 15 min, 2 days, average 1 h 15 min; two bad rows named. Privacy: titles only when ticked, nothing sent anywhere, says it records only while open. Limits: records only while its window is open and recording (no service, no start with Windows); Store apps may all show as ApplicationFrameHost.exe; the first 'away' minutes of a stretch already written to the log (rows are cut every 5 min) are not moved back; time across midnight goes to the day the stretch began. Re-audit: Word untouched from 100 s with away after 5 minutes gave only 100 s of away time at 400 s, because the first 300 s row was already closed; it now gives Word 100 s, away 300 s.",
    "problems": []
   },
   {
@@ -22135,15 +22135,15 @@
     "edges": 7
    },
    "measured": {
-    "tests": 5,
-    "asserts": 33,
+    "tests": 6,
+    "asserts": 35,
     "errors": 4,
     "validate": 7,
     "inputs": 4,
     "outputs": 3,
     "readme": 850
    },
-   "note": "Checked by hand on a realistic sample (Run keys, a Startup shortcut with an Urdu name, scheduled tasks, services): powershell -nop -w hidden -enc scores 3 + 2 = 5 High; a1b2c3d4.exe in AppData\\Local\\Temp, unsigned, scores 3 + 2 + 2 = 7 High; Downloads\\<name>.pdf.exe unsigned 1 + 2 + 2 = 5 High; mshta http://... 2 + 2 = 4 High; ProgramData\\WinHlp\\svchost.exe with a broken signature 1 + 3 + 3 = 7 High; signed OneDrive in AppData, Google Update, svchost/spoolsv in System32 stay OK; a missing file is reported but not scored. Command lines are split the way Windows does (quoted, unquoted with spaces, %windir%, \\SystemRoot\\, \\??\\). Every heuristic is explained in the row. It never changes or deletes anything and says it is not an antivirus. Limits: the PowerShell collection (Get-Item on the Run keys, WScript.Shell for shortcuts, Get-ScheduledTask, Win32_Service, Get-AuthenticodeSignature) can only run on Windows and is not exercised by the Linux tests (the parsing and scoring are); it does not cover other persistence places (Winlogon, IFEO, WMI subscriptions, drivers, browser extensions); heuristics can flag honest unsigned tools as Medium.",
+   "note": "Checked by hand on a realistic sample (Run keys, a Startup shortcut with an Urdu name, scheduled tasks, services): powershell -nop -w hidden -enc scores 3 + 2 = 5 High; a1b2c3d4.exe in AppData\\Local\\Temp, unsigned, scores 3 + 2 + 2 = 7 High; Downloads\\<name>.pdf.exe unsigned 1 + 2 + 2 = 5 High; mshta http://... 2 + 2 = 4 High; ProgramData\\WinHlp\\svchost.exe with a broken signature 1 + 3 + 3 = 7 High; signed OneDrive in AppData, Google Update, svchost/spoolsv in System32 stay OK; a missing file is reported but not scored. Command lines are split the way Windows does (quoted, unquoted with spaces, %windir%, \\SystemRoot\\, \\??\\). Every heuristic is explained in the row. It never changes or deletes anything and says it is not an antivirus. Limits: the PowerShell collection (Get-Item on the Run keys, WScript.Shell for shortcuts, Get-ScheduledTask, Win32_Service, Get-AuthenticodeSignature) can only run on Windows and is not exercised by the Linux tests (the parsing and scoring are); it does not cover other persistence places (Winlogon, IFEO, WMI subscriptions, drivers, browser extensions); heuristics can flag honest unsigned tools as Medium. Re-audit: every shortening of -EncodedCommand and -WindowStyle Hidden that PowerShell accepts is now flagged High (3 + 2).",
    "problems": []
   },
   {

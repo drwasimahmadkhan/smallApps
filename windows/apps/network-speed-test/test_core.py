@@ -132,3 +132,48 @@ def test_bad_addresses_and_settings_are_refused(server):
     port = server.rsplit(":", 1)[1]
     with pytest.raises(InputError, match="refused|Could not reach"):
         core.download("http://127.0.0.1:1/x" if port != "1" else "http://127.0.0.1:2/x", 1000, 5, timeout=5)
+
+
+@pytest.fixture()
+def raw_server():
+    """A server that answers every connection with the bytes set in `reply`, then hangs up."""
+    import socket
+    s = socket.create_server(("127.0.0.1", 0))
+    box = {"reply": b"", "url": f"http://127.0.0.1:{s.getsockname()[1]}/x"}
+
+    def serve():
+        while True:
+            try:
+                c, _ = s.accept()
+            except OSError:
+                return
+            with c:
+                c.recv(65536)
+                c.sendall(box["reply"])
+                c.shutdown(socket.SHUT_WR)
+                c.settimeout(5)
+                try:
+                    while c.recv(65536):
+                        pass
+                except OSError:
+                    pass
+    threading.Thread(target=serve, daemon=True).start()
+    yield box
+    s.close()
+
+
+def test_a_server_that_does_not_speak_http_gets_a_friendly_message(raw_server):
+    raw_server["reply"] = b"SSH-2.0-OpenSSH_9.6\r\n"
+    with pytest.raises(InputError, match="did not answer like a web server"):
+        core.download(raw_server["url"], 10**6, 10)
+    with pytest.raises(InputError, match="did not answer like a web server"):
+        core.upload(raw_server["url"], 1000)
+
+
+def test_a_download_cut_short_is_reported(raw_server):
+    # 1,000 bytes are promised and 400 arrive before the server hangs up
+    raw_server["reply"] = b"HTTP/1.1 200 OK\r\nContent-Length: 1000\r\n\r\n" + b"x" * 400
+    m = core.download(raw_server["url"], 10**6, 10)
+    assert (m.bytes, m.stopped) == (400, "the connection broke off")
+    raw_server["reply"] = b"HTTP/1.1 200 OK\r\nContent-Length: 400\r\n\r\n" + b"x" * 400
+    assert core.download(raw_server["url"], 10**6, 10).stopped == ""
