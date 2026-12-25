@@ -28,6 +28,7 @@ fun windows(iftar: Int, sehri: Int, sleep: Int, wake: Int): List<Pair<Int, Int>>
     val end = after(sehri).let { if (it == 0) fail("Iftar and sehri can't be the same time.") else it }
     val s = after(sleep); val w = after(wake)
     if (s in 1 until end && w in 1 until s) fail("You wake for sehri (${hhmm(wake)}) before you go to sleep (${hhmm(sleep)}). Check the two times.")
+    if (s == 0 && w >= end) return emptyList()   // asleep from iftar until after sehri
     return when {
         s < w && w <= end -> listOf(0 to s, w to end)   // sleep, then wake for sehri
         s in 1 until end && w > end -> listOf(0 to s)   // sleeps through sehri

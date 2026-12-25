@@ -16,7 +16,12 @@ fun attendance(attended: Int, held: Int, targetPct: Double): Attendance {
     val t = targetPct / 100
     val pct = if (held == 0) 0.0 else attended * 100.0 / held
     if (t >= 1.0 && attended < held) return Attendance(pct, Int.MAX_VALUE, 0)
-    val need = if (attended >= t * held) 0 else Math.ceil((t * held - attended) / (1 - t) - 1e-9).toInt()
+    val need = if (attended >= t * held) 0 else {
+        val raw = (t * held - attended) / (1 - t)
+        val nearest = Math.rint(raw)
+        val rounded = if (Math.abs(raw - nearest) <= 1e-9 * maxOf(1.0, Math.abs(raw))) nearest else Math.ceil(raw)
+        when { rounded > 100000.0 -> 100001; else -> rounded.toInt() }
+    }
     val miss = if (t == 0.0) Int.MAX_VALUE else maxOf(0, Math.floor(attended / t - held + 1e-9).toInt())
     return Attendance(pct, need, miss)
 }

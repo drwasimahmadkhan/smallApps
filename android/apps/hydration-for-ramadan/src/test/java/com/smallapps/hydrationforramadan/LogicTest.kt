@@ -29,6 +29,14 @@ class LogicTest {
         // 8 litres in 50 ml sips over 420 minutes is a sip every 2.6 minutes, which the note flags.
         assertTrue(run(mapOf("goal" to "8", "glass" to "50")).note.startsWith("That is a glass less than every 10 minutes"))
     }
+    @Test fun sleepAtIftarThroughSehriHasNoAwakeTime() {
+        // Asleep from iftar (17:30) until 06:00, after sehri (05:15): no awake window, so no glasses are planned.
+        val e = assertThrows(InputError::class.java) { plan(17 * 60 + 30, 5 * 60 + 15, 17 * 60 + 30, 6 * 60, 2) }
+        assertEquals("There is no time awake between iftar and sehri. Check the times.", e.message)
+        assertEquals(0, awakeMinutes(17 * 60 + 30, 5 * 60 + 15, 17 * 60 + 30, 6 * 60))
+        // Waking before sehri leaves just the awake stretch from wake to sehri.
+        assertEquals(60, awakeMinutes(17 * 60 + 30, 5 * 60 + 15, 17 * 60 + 30, 4 * 60 + 15))
+    }
     @Test fun badTime() {
         assertThrows(InputError::class.java) { run(mapOf("iftar" to "25:00")) }
         assertThrows(InputError::class.java) { plan(300, 300, 0, 0, 2) }

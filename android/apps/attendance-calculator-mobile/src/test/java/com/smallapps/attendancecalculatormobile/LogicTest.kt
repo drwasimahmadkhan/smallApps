@@ -28,6 +28,15 @@ class LogicTest {
         // 0 of 100,000 at a 99.99% target would need (99,990) / 0.0001 = about 1e9 classes in a row.
         assertEquals("Over 100,000 classes: not realistic", spec.compute(mapOf("attended" to "0", "held" to "100000", "target" to "99.99", "left" to "")).items[1].second)
     }
+    @Test fun nearHundredTargetDoesNotOverflow() {
+        // Target 99.996% from 0 of 100,000 needs 2,499,900,000 classes: report it as impractical, not "Not possible".
+        val a = attendance(0, 100000, 99.996)
+        assertTrue(a.needToAttend > 100000); assertTrue(a.needToAttend != Int.MAX_VALUE)
+        val o = spec.compute(mapOf("attended" to "0", "held" to "100000", "target" to "99.996", "left" to ""))
+        assertEquals("Over 100,000 classes: not realistic", o.items[1].second)
+        // Already exactly at 99.996% (99,996 of 100,000) needs no more classes.
+        assertEquals(0, attendance(99996, 100000, 99.996).needToAttend)
+    }
     @Test fun invalid() {
         assertThrows(InputError::class.java) { attendance(5, 4, 75.0) }
         assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("target" to "0")) }

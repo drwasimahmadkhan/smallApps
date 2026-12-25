@@ -30,6 +30,12 @@ class LogicTest {
         val e = assertThrows(InputError::class.java) { spec.compute(spec.defaults() + ("from" to "JPY")) }
         assertTrue(e.message!!.contains("No rate for JPY"))
     }
+    @Test fun duplicateRateRejected() {
+        val e = assertThrows(InputError::class.java) { parseRates("PKR 280\npkr 281", "USD") }
+        assertEquals("Rate line 2: PKR is listed twice. Keep one rate for it.", e.message)
+        // The base currency listed once at rate 1 is harmless, not a duplicate.
+        assertEquals(2, parseRates("USD 1\nPKR 280", "USD").size)
+    }
     @Test fun badLine() {
         assertThrows(InputError::class.java) { parseRates("PKR", "USD") }
         assertThrows(InputError::class.java) { parseRates("USD 1.1", "USD") }

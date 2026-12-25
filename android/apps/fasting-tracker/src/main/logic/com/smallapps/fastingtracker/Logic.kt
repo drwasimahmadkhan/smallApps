@@ -65,7 +65,8 @@ fun buildSpec() = AppSpec(
     val now = at(v["nowDate"], v["nowTime"], "Now")
     val done = ChronoUnit.MINUTES.between(start, now)
     if (done > 72 * 60) fail("This fast started more than 3 days ago; check the start date and time.")
-    val goalEnd = start.plusMinutes(goal); val windowEnd = goalEnd.plusHours(24L - hours)
+    val eatingHours = (24 - hours).coerceAtLeast(0)
+    val goalEnd = start.plusMinutes(goal); val windowEnd = goalEnd.plusHours(eatingHours.toLong())
     val log = parseLog(v["log"])
     val met = log.count { it.minutes >= goal }
     val streak = log.reversed().takeWhile { it.minutes >= goal }.size
@@ -80,7 +81,7 @@ fun buildSpec() = AppSpec(
                 done < goal -> "${dur(goal - done)}, until ${goalEnd.format(stamp)}"
                 else -> "Goal reached ${if (done == goal) "just now" else "${dur(done - goal)} ago"}"
             },
-            "Eating window" to "${goalEnd.format(stamp)} to ${windowEnd.format(stamp)} (${24 - hours} h)",
+            "Eating window" to "${goalEnd.format(stamp)} to ${windowEnd.format(stamp)} ($eatingHours h)",
             "Past fasts" to if (log.isEmpty()) "None logged" else "${log.size} logged, average ${dur(log.sumOf { it.minutes } / log.size)}",
             "Goal met" to "$met of ${log.size} ($hours h or more)",
             "Streak" to "$streak fast${if (streak == 1) "" else "s"} in a row",
