@@ -14,6 +14,30 @@ permissions:
   contents: read
 
 jobs:
+  # Private repositories pay for every minute, so a platform is tested only when its files changed.
+  # A manual run (Actions > CI > Run workflow) tests everything.
+  changes:
+    name: Changed platforms
+    runs-on: ubuntu-latest
+    outputs:
+      web: ${{ steps.diff.outputs.web }}
+      windows: ${{ steps.diff.outputs.windows }}
+      android: ${{ steps.diff.outputs.android }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE" ] && files=$(git diff --name-only "$BASE...HEAD"); then :; else files=.github/workflows/ci.yml; fi
+          has() { if grep -qE "$1" <<<"$files"; then echo true; else echo false; fi; }
+          {
+            echo "web=$(has '^(web/|site/|catalog/|index\.html|\.gitattributes|\.github/workflows/ci\.yml)')"
+            echo "windows=$(has '^(windows/|catalog/|\.gitattributes|\.github/workflows/ci\.yml)')"
+            echo "android=$(has '^(android/|\.gitattributes|\.github/workflows/ci\.yml)')"
+          } | tee -a "$GITHUB_OUTPUT"
+
   catalog:
     name: Catalog consistency
     runs-on: ubuntu-latest
@@ -33,6 +57,8 @@ jobs:
 
   web:
     name: Web apps (Node)
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: web } }
     steps:
@@ -44,6 +70,8 @@ jobs:
 
   windows-apps:
     name: Windows apps (${{ matrix.os }})
+    needs: changes
+    if: needs.changes.outputs.windows == 'true'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -65,19 +93,21 @@ jobs:
           $base = if ($env:GITHUB_BASE_REF) { "origin/$env:GITHUB_BASE_REF" } else { "${{ github.event.before }}" }
           $apps = python tools/changed_apps.py $base
           foreach ($a in $apps) { if ($a) { cmd /c build.bat $a; if ($LASTEXITCODE -ne 0) { exit 1 } } }
-      # The build above is the check. Pull-request builds are kept 3 days for testing, and a full artifact
-      # storage quota on the account must not turn a passing build red (release.yml keeps its uploads strict).
+      # The build above is the check. Builds are uploaded only on a manual run and kept 1 day, because they
+      # fill the account's artifact storage; a full quota must not turn a passing build red.
       - uses: actions/upload-artifact@v4
-        if: matrix.os == 'windows-latest'
+        if: matrix.os == 'windows-latest' && github.event_name == 'workflow_dispatch'
         continue-on-error: true
         with:
           name: windows-exe
           path: windows/dist/*.exe
           if-no-files-found: ignore
-          retention-days: 3
+          retention-days: 1
 
   android-logic:
     name: Android logic (JVM)
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -101,8 +131,9 @@ jobs:
       - name: Unit tests, lint and release APKs for every app
         run: ./gradlew testDebugUnitTest lintDebug assembleRelease --console=plain
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
         continue-on-error: true
         with:
           name: android-apk
           path: android/apps/*/build/outputs/apk/release/*.apk
-          retention-days: 3
+          retention-days: 1

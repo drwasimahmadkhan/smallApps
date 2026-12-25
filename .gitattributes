@@ -1,0 +1,3 @@
+# Generators and --check compare exact text, so every checkout uses LF, on Windows too.
+* text=auto eol=lf
+*.bat text eol=crlf
