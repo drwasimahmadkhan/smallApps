@@ -59,4 +59,12 @@ class LogicTest {
         val i = parseList("Atta 20 kg, 1, Grocery, 2,450, got")[0]
         assertEquals(2450.0, i.price!!, 0.0); assertEquals("Grocery", i.category); assertTrue(i.got)
     }
+
+    @Test fun priceWithoutCategory() {
+        // "Milk, 2, 220": no category, so 220 is the price each (2 x 220 = 440), not a category named "220".
+        val i = parseList("Milk, 2, Rs 1,220")[0]
+        assertEquals("Other", i.category); assertEquals(1220.0, i.price!!, 0.0)
+        assertEquals(listOf("Milk", "2", "Other", "440", "To buy"), run(mapOf("list" to "Milk, 2, 220")).rows[0])
+        assertEquals("Dairy", parseList("Milk, 2, Dairy")[0].category); assertEquals(null, parseList("Milk, 2, Dairy")[0].price)
+    }
 }

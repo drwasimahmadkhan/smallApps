@@ -13,6 +13,8 @@ data class Item(val name: String, val qty: Double, val category: String, val pri
 }
 
 private val TICK = setOf("got", "done", "bought", "x", "✓")
+private val RS = Regex("""^(?i)rs\.?\s*""")
+private val PRICE = Regex("""^[+-]?\d[\d,]*(?:\.\d+)?$""")
 
 /** Lines like "Atta 10 kg, 1, Grocery, 1250" (item, quantity, category, price each); add ", got" once it is in the basket. */
 fun parseList(text: String?): List<Item> {
@@ -26,7 +28,9 @@ fun parseList(text: String?): List<Item> {
         if (p.size > 4) fail("Line ${i + 1}: write item, quantity, category, price each (and \"got\" when bought).")
         if (p[0].isEmpty()) fail("Line ${i + 1}: the item name is missing.")
         val qty = p.getOrNull(1)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it, "Quantity on line ${i + 1}", positive = true, max = 10000.0) } ?: 1.0
-        val price = p.getOrNull(3)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it.replace(Regex("""^(?i)rs\.?\s*"""), ""), "Price on line ${i + 1}", min = 0.0, max = 1e7) }
+        // "Milk, 2, 220" leaves out the category: a third field that is a price is the price, not a category named "220".
+        if (p.size == 3 && PRICE.matches(p[2].replace(RS, ""))) p.add(2, "")
+        val price = p.getOrNull(3)?.takeIf { it.isNotEmpty() }?.let { Num.parse(it.replace(RS, ""), "Price on line ${i + 1}", min = 0.0, max = 1e7) }
         Item(p[0], qty, p.getOrNull(2)?.takeIf { it.isNotEmpty() } ?: "Other", price, got, i)
     }
 }

@@ -44,6 +44,11 @@ class LogicTest {
 
     @Test fun targets() { assertEquals(mapOf("pak studies" to 3.0, "maths" to 6.5), parseTargets("Pak Studies 3, Maths 6.5h")) }
 
+    @Test fun duplicateTargetsRejected() {
+        val e = assertThrows(InputError::class.java) { parseTargets("Maths 6, maths 4") }
+        assertTrue(e.message!!.contains("listed twice"))
+        assertEquals(mapOf("maths" to 6.0), parseTargets("Maths 6"))
+    }
     @Test fun bad() {
         assertThrows(InputError::class.java) { parseLog("", today) }
         assertThrows(InputError::class.java) { parseLog("2026-12-17, Maths, 30", today) }

@@ -3,6 +3,7 @@ package com.smallapps.travelexpenses
 import com.smallapps.common.InputError
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LogicTest {
@@ -26,6 +27,13 @@ class LogicTest {
     @Test fun plannedTrip() {
         val o = s.compute(mapOf("spend" to "", "budgets" to "Hunza, 120000, 3", "rates" to ""))
         assertEquals(listOf("Hunza", "0", "120,000", "120,000 left", "0", "—"), o.rows[0]); assertEquals("—", o.items[2].second); assertEquals(null, o.text)
+    }
+    @Test fun duplicatesRejected() {
+        val r = assertThrows(InputError::class.java) { parseRates("SAR, 75\nsar, 80") }
+        assertTrue(r.message!!.contains("SAR"))
+        assertEquals(mapOf("SAR" to 75.0), parseRates("sar, 75"))
+        val b = assertThrows(InputError::class.java) { s.compute(s.defaults() + ("budgets" to "Murree, 50000, 4\nmurree, 60000, 4")) }
+        assertTrue(b.message!!.contains("listed twice"))
     }
     @Test fun bad() {
         val e = assertThrows(InputError::class.java) { toRupees("USD 20", mapOf("SAR" to 75.0), 3) }
