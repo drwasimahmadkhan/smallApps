@@ -124,7 +124,7 @@
   "complete": 8,
   "correct": 9,
   "edges": 9,
-  "note": "Re-audit: weights 1+1+2+1 = 5 so karahi 40%; 4,000 seeded draws at 1:3 land near 75%. Found that the weight pattern matched any x followed by a number, so 'Matrix 4' became option 'Matri' with weight 4 and 'Xbox 360' was refused; and a name typed twice made 'All, in random order' crash (empty list) and showed the wrong chance. Now 'Biryani' twice = one option with weight 2 (2 of 3 = 67%).",
+  "note": "Re-audit: weights 1+1+2+1 = 5 so karahi 40%; 4,000 seeded draws at 1:3 land near 75%. Found that the weight pattern matched any x followed by a number, so 'Matrix 4' became option 'Matri' with weight 4 and 'Xbox 360' was refused; and a name typed twice made 'All, in random order' crash (empty list) and showed the wrong chance. Now 'Biryani' twice = one option with weight 2 (2 of 3 = 67%). Re-audit: Biryani, Pizza, Karahi x2, Burgers give 20%, 20%, 40%, 20%; no new problems.",
   "fixed": [
    "Weight needs a space before x: 'Matrix 4', 'Box 5' and 'Xbox 360' are names again",
    "Repeated options are merged, fixing the shuffle-all crash and wrong chance",
@@ -150,7 +150,7 @@
   "complete": 8,
   "correct": 9,
   "edges": 8,
-  "note": "Re-audit: bought 4,500 + 2,200 = 6,700; plan 24,800 against 25,000 leaves 200; 18,100 still to buy for 4 gifts; a 20,000 budget is 4,800 over. Formulas correct. Only issue: '4,500' in a price split the line and gave a vague error; the message now says to write prices without commas.",
+  "note": "Re-audit: bought 4,500 + 2,200 = 6,700; plan 24,800 against 25,000 leaves 200; 18,100 still to buy for 4 gifts; a 20,000 budget is 4,800 over. Formulas correct. Only issue: '4,500' in a price split the line and gave a vague error; the message now says to write prices without commas. Re-audit: the default list is 24,800 of 25,000, 6,700 spent, 18,100 for 4 gifts to buy; no new problems.",
   "fixed": [
    "Clearer error when a price is written with a thousands comma"
   ],

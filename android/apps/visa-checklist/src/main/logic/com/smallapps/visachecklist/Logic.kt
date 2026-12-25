@@ -70,6 +70,8 @@ fun applyBy(travel: LocalDate, workingDays: Int): LocalDate {
     return d
 }
 
+private fun days(n: Long) = if (n == 1L) "1 day" else "$n days"
+
 fun buildSpec() = AppSpec(
     title = "Visa Checklist",
     tagline = "Documents per visa type",
@@ -116,10 +118,14 @@ fun buildSpec() = AppSpec(
             "Passport check" to passport,
             "Apply by" to when {
                 toTravel < 0 -> "The travel date has passed"
-                toApply < 0 -> "$lastDay: already late by ${-toApply} days for $processing working days of processing. Ask about urgent service"
-                else -> "$lastDay (in $toApply days), for $processing working days of processing before you fly"
+                toApply < 0 -> "$lastDay: already late by ${days(-toApply)} for $processing working days of processing. Ask about urgent service"
+                else -> "$lastDay (in ${days(toApply)}), for $processing working days of processing before you fly"
             },
-            "Trip" to "${ChronoUnit.DAYS.between(travel, back) + 1} days, leaving in $toTravel days",
+            "Trip" to "${days(ChronoUnit.DAYS.between(travel, back) + 1)}, " + when {
+                toTravel < 0 -> "left ${days(-toTravel)} ago"
+                toTravel == 0L -> "leaving today"
+                else -> "leaving in ${days(toTravel)}"
+            },
             "Bank statement should cover" to "${today.minusMonths(6)} to $today",
         ),
         columns = listOf("#", "Document", "Status"),

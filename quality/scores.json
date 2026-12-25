@@ -24063,7 +24063,7 @@
     "outputs": 7,
     "readme": 595
    },
-   "note": "Checked by hand: a 2 Hz bounce of 3 m/s\u00b2 for 10 s gives 20 steps at both 50 and 100 samples a second; a 20 Hz buzz (about 15% left after the 0.06 s smoothing, 0.45 < 1 m/s\u00b2) and a 0.8 m/s\u00b2 sway give none. 6000 steps x 0.70 m in 50 min = 4.20 km, 5.04 km/h, 11:54 per km, 120 steps a minute; ACSM walking VO2 = 0.1 x 84 + 3.5 = 11.9 mL/kg/min -> 208 kcal total, 147 above resting for 70 kg; running (200 m/min) uses 0.2 v + 3.5 -> 685 kcal. Honest limits: Android's own step sensor needs the ACTIVITY_RECOGNITION permission, which the shared manifest does not have, so steps are detected from the accelerometer only while the app is open and counting (screen kept on); the detector is tuned on simulated signals, not real walking data, and vehicle vibration near walking pace can add steps; calories are an estimate for level ground.",
+   "note": "Checked by hand: a 2 Hz bounce of 3 m/s\u00b2 for 10 s gives 20 steps at both 50 and 100 samples a second; a 20 Hz buzz (about 15% left after the 0.06 s smoothing, 0.45 < 1 m/s\u00b2) and a 0.8 m/s\u00b2 sway give none. 6000 steps x 0.70 m in 50 min = 4.20 km, 5.04 km/h, 11:54 per km, 120 steps a minute; ACSM walking VO2 = 0.1 x 84 + 3.5 = 11.9 mL/kg/min -> 208 kcal total, 147 above resting for 70 kg; running (200 m/min) uses 0.2 v + 3.5 -> 685 kcal. Honest limits: Android's own step sensor needs the ACTIVITY_RECOGNITION permission, which the shared manifest does not have, so steps are detected from the accelerometer only while the app is open and counting (screen kept on); the detector is tuned on simulated signals, not real walking data, and vehicle vibration near walking pace can add steps; calories are an estimate for level ground. Re-audit: 6,000 steps of 70 cm in 50 min = 4.2 km, 84 m/min, VO2 11.9, so 208 kcal at 70 kg; no new problems. Not re-tested on a phone.",
    "problems": []
   },
   {
@@ -24191,7 +24191,7 @@
     "outputs": 10,
     "readme": 630
    },
-   "note": "Checked by hand: 3:00 warm-up + 2 sets x 8 x (40 + 20 s) + 1:00 between sets + 2:00 cool-down = 22:00; work 16 x 40 = 10:40 (48%); set 2 round 1 starts at 12:00, cool-down at 20:00. Tabata 8 x (20 + 10) = 4:00, work 2:40 (67%), 2 : 1. Limits (honest, the tagline promises beeps): this framework has no live timer, sound or notifications, so the app builds the full interval plan with start times to follow on the phone's stopwatch or to type into the phone's own timer; the note says it cannot beep. Every round is work then rest (Tabata-style), with an optional extra rest between sets.",
+   "note": "Checked by hand: 3:00 warm-up + 2 sets x 8 x (40 + 20 s) + 1:00 between sets + 2:00 cool-down = 22:00; work 16 x 40 = 10:40 (48%); set 2 round 1 starts at 12:00, cool-down at 20:00. Tabata 8 x (20 + 10) = 4:00, work 2:40 (67%), 2 : 1. Limits (honest, the tagline promises beeps): this framework has no live timer, sound or notifications, so the app builds the full interval plan with start times to follow on the phone's stopwatch or to type into the phone's own timer; the note says it cannot beep. Every round is work then rest (Tabata-style), with an optional extra rest between sets. Re-audit: 2 sets of 8 x 40/20 with 3:00, 1:00 and 2:00 is 22:00; no wrong results. The tagline still promises beeps that the app does not make (the note says so).",
    "problems": []
   },
   {
@@ -24255,7 +24255,7 @@
     "outputs": 7,
     "readme": 633
    },
-   "note": "Re-audit: defaults (136/86, 132/84, 128/82, 126/80, 124/79) average 129.2/82.2 -> 129/82, stage 1 by ACC/AHA 2017 because the bottom is 80-89; first two vs last two top numbers 134 -> 125 = going down; pulse 365/5 = 73. Boundaries checked against the 2017 table: 129/79 elevated, 120/80 stage 1, 139/89 stage 1, 140/70 and 110/90 stage 2, 150/121 very high. Limits: no date-in-future check (there is no today field); the trend compares first and second half of all readings.",
+   "note": "Re-audit: defaults (136/86, 132/84, 128/82, 126/80, 124/79) average 129.2/82.2 -> 129/82, stage 1 by ACC/AHA 2017 because the bottom is 80-89; first two vs last two top numbers 134 -> 125 = going down; pulse 365/5 = 73. Boundaries checked against the 2017 table: 129/79 elevated, 120/80 stage 1, 139/89 stage 1, 140/70 and 110/90 stage 2, 150/121 very high. Limits: no date-in-future check (there is no today field); the trend compares first and second half of all readings. Re-audit: the five default readings average 129/82, stage 1, and the trend from 134 to 125 is going down; no new problems.",
    "problems": []
   },
   {
@@ -24543,7 +24543,7 @@
     "outputs": 7,
     "readme": 625
    },
-   "note": "Checked by hand: 09:00-17:00 every 20 min = 24 steps, the one at 17:00 is the end of work -> 23 breaks (09:20 to 16:40), 23 x 20 s = 7 min 40 s; 20 ft = 6.1 m; night shift 22:00-06:00 every 30 min -> 15 breaks, last 05:30 next day. Live timer: 20 minutes of work, beep, 20-second look-away countdown, beep, saves the break, repeats; 'Break now' jumps to a break. Honest limit (in the app's note): with no notification or alarm permission it cannot remind you in the background, so it works when left open on the desk while you use a computer or read; the screen stays on while it runs.",
+   "note": "Checked by hand: 09:00-17:00 every 20 min = 24 steps, the one at 17:00 is the end of work -> 23 breaks (09:20 to 16:40), 23 x 20 s = 7 min 40 s; 20 ft = 6.1 m; night shift 22:00-06:00 every 30 min -> 15 breaks, last 05:30 next day. Live timer: 20 minutes of work, beep, 20-second look-away countdown, beep, saves the break, repeats; 'Break now' jumps to a break. Honest limit (in the app's note): with no notification or alarm permission it cannot remind you in the background, so it works when left open on the desk while you use a computer or read; the screen stays on while it runs. Re-audit: 09:00 to 17:00 every 20 minutes is 23 breaks (none at 17:00 itself), 7 min 40 s in all; no new problems. Not re-tested on a phone.",
    "problems": []
   },
   {
@@ -26975,7 +26975,7 @@
     "outputs": 5,
     "readme": 594
    },
-   "note": "Re-audit: weights 1+1+2+1 = 5 so karahi 40%; 4,000 seeded draws at 1:3 land near 75%. Found that the weight pattern matched any x followed by a number, so 'Matrix 4' became option 'Matri' with weight 4 and 'Xbox 360' was refused; and a name typed twice made 'All, in random order' crash (empty list) and showed the wrong chance. Now 'Biryani' twice = one option with weight 2 (2 of 3 = 67%).",
+   "note": "Re-audit: weights 1+1+2+1 = 5 so karahi 40%; 4,000 seeded draws at 1:3 land near 75%. Found that the weight pattern matched any x followed by a number, so 'Matrix 4' became option 'Matri' with weight 4 and 'Xbox 360' was refused; and a name typed twice made 'All, in random order' crash (empty list) and showed the wrong chance. Now 'Biryani' twice = one option with weight 2 (2 of 3 = 67%). Re-audit: Biryani, Pizza, Karahi x2, Burgers give 20%, 20%, 40%, 20%; no new problems.",
    "problems": []
   },
   {
@@ -27007,7 +27007,7 @@
     "outputs": 8,
     "readme": 614
    },
-   "note": "Re-audit. Rotation: epoch day 20,803 mod 23 = 11, the 12th quote (Mandela, Long Walk to Freedom); Faith only: 20,803 mod 4 = 3, Qur'an 20:114. Checked every built-in quote's wording and source against well-known records: Roosevelt 1933 inaugural, Kennedy 1961 inaugural, Newton to Hooke 1676, Einstein (Viereck 1929; letter to Eduard 1930), Franklin's Poor Richard 1737 and 1748, Churchill at Harrow 1941, King's Strength to Love 1963, Mandela 1994, Jobs at Stanford 2005, Kay at PARC 1971, Gretzky in The Hockey News 1983, Bacon 1597; the four verses match the Sahih International translation (94:6, 2:286, 13:11, 20:114). Limits: Android home-screen widgets are not possible in this framework, so it is an in-app quote of the day (the note says so honestly).",
+   "note": "Re-audit. Rotation: epoch day 20,803 mod 23 = 11, the 12th quote (Mandela, Long Walk to Freedom); Faith only: 20,803 mod 4 = 3, Qur'an 20:114. Checked every built-in quote's wording and source against well-known records: Roosevelt 1933 inaugural, Kennedy 1961 inaugural, Newton to Hooke 1676, Einstein (Viereck 1929; letter to Eduard 1930), Franklin's Poor Richard 1737 and 1748, Churchill at Harrow 1941, King's Strength to Love 1963, Mandela 1994, Jobs at Stanford 2005, Kay at PARC 1971, Gretzky in The Hockey News 1983, Bacon 1597; the four verses match the Sahih International translation (94:6, 2:286, 13:11, 20:114). Limits: Android home-screen widgets are not possible in this framework, so it is an in-app quote of the day (the note says so honestly). Re-audit: the quote moves on by one each day and wraps round, also with a single own quote; no new problems.",
    "problems": []
   },
   {
@@ -27263,7 +27263,7 @@
     "outputs": 9,
     "readme": 579
    },
-   "note": "Re-audit: bought 4,500 + 2,200 = 6,700; plan 24,800 against 25,000 leaves 200; 18,100 still to buy for 4 gifts; a 20,000 budget is 4,800 over. Formulas correct. Only issue: '4,500' in a price split the line and gave a vague error; the message now says to write prices without commas.",
+   "note": "Re-audit: bought 4,500 + 2,200 = 6,700; plan 24,800 against 25,000 leaves 200; 18,100 still to buy for 4 gifts; a 20,000 budget is 4,800 over. Formulas correct. Only issue: '4,500' in a price split the line and gave a vague error; the message now says to write prices without commas. Re-audit: the default list is 24,800 of 25,000, 6,700 spent, 18,100 for 4 gifts to buy; no new problems.",
    "problems": []
   },
   {
@@ -27991,15 +27991,15 @@
     "edges": 7
    },
    "measured": {
-    "tests": 6,
-    "asserts": 52,
+    "tests": 8,
+    "asserts": 56,
     "errors": 3,
     "validate": 4,
     "inputs": 4,
     "outputs": 13,
     "readme": 649
    },
-   "note": "Pure-Kotlin OCR (Sauvola threshold, projection-profile deskew, blob lines, split-by-recognition for touching letters, nearest-example classifier over 2,656 stored examples from 8 free typefaces). Measured in the JVM test on 36 rendered lines in each of 4 typefaces (Liberation Sans 22 px, Liberation Serif 30 px, DejaVu Sans 20 px, and Carlito 26 px which is not among the stored examples), turned 1.2 to 3 degrees, with blur, uneven light and grain: digits 100% (760 of 760), letters 99.3 to 99.8%. In development, unseen Caladea (serif) 26 px at 3.5 degrees read 98.9% digits / 95.9% letters and unseen Inter 100%. Hand-checked: tidy-up of a 6-line scan gives 19 words, 113 characters (100 without spaces), 20471 + 12,450 + 3 = 32,924, phone/date/time kept out of the sum; Otsu of a 40/200 picture is (40 + 199) / 2 = 119; dashes drawn at tan 3 degrees read as 3.0 degrees. Limits, said in the app: printed English letters, digits and common signs only (no handwriting, Urdu, italics or decorative fonts); small blurred serif print (capitals under about 12 px) reads badly, so the app asks for capitals of about 16 px; two-column pages come out line by line across both columns; the camera mode reads a 1280 x 720 preview frame, so whole pages go through Pick photo. The form below is a tidy-up tool (hyphen joins, paragraphs, O/0 and l/1 fixes inside numbers, phone/CNIC/date/amount finder) and its sum note warns that quantities are added too.",
+   "note": "Pure-Kotlin OCR (Sauvola threshold, projection-profile deskew, blob lines, split-by-recognition for touching letters, nearest-example classifier over 2,656 stored examples from 8 free typefaces). Measured in the JVM test on 36 rendered lines in each of 4 typefaces (Liberation Sans 22 px, Liberation Serif 30 px, DejaVu Sans 20 px, and Carlito 26 px which is not among the stored examples), turned 1.2 to 3 degrees, with blur, uneven light and grain: digits 100% (760 of 760), letters 99.3 to 99.8%. In development, unseen Caladea (serif) 26 px at 3.5 degrees read 98.9% digits / 95.9% letters and unseen Inter 100%. Hand-checked: tidy-up of a 6-line scan gives 19 words, 113 characters (100 without spaces), 20471 + 12,450 + 3 = 32,924, phone/date/time kept out of the sum; Otsu of a 40/200 picture is (40 + 199) / 2 = 119; dashes drawn at tan 3 degrees read as 3.0 degrees. Limits, said in the app: printed English letters, digits and common signs only (no handwriting, Urdu, italics or decorative fonts); small blurred serif print (capitals under about 12 px) reads badly, so the app asks for capitals of about 16 px; two-column pages come out line by line across both columns; the camera mode reads a 1280 x 720 preview frame, so whole pages go through Pick photo. The form below is a tidy-up tool (hyphen joins, paragraphs, O/0 and l/1 fixes inside numbers, phone/CNIC/date/amount finder) and its sum note warns that quantities are added too. Re-audit: House 12B stays 12B (it became 128), and 'infor-' / 'mation. It' gives 'information.' then 'It'.",
    "problems": []
   },
   {
@@ -28471,15 +28471,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 28,
+    "tests": 6,
+    "asserts": 31,
     "errors": 6,
     "validate": 11,
     "inputs": 4,
     "outputs": 12,
     "readme": 566
    },
-   "note": "Checked by hand on the sample notes: 4 tasks, 1 done, 2 plain points, 36 words; per person Sara 1 open 1 done, Usman 1 open, Bilal 1 open; share text in numbered, bullet and plain styles. Drawing maths tested: Ramer-Douglas-Peucker keeps the corner of an L (distance 20/sqrt 2 = 14.1) and drops a 1-unit wobble; smoothing midpoints; save/load round trip and damaged saves refused. Live part: finger drawing in 4 colours and an eraser, thin/thick, undo, hold-to-clear, saved on the phone, Share notes (text) and Share drawing. Limits: Share drawing saves the picture through MediaStore, which needs no permission only on Android 10+; on Android 8-9 the app says so and suggests a screenshot. No multi-page boards.",
+   "note": "Checked by hand on the sample notes: 4 tasks, 1 done, 2 plain points, 36 words; per person Sara 1 open 1 done, Usman 1 open, Bilal 1 open; share text in numbered, bullet and plain styles. Drawing maths tested: Ramer-Douglas-Peucker keeps the corner of an L (distance 20/sqrt 2 = 14.1) and drops a 1-unit wobble; smoothing midpoints; save/load round trip and damaged saves refused. Live part: finger drawing in 4 colours and an eraser, thin/thick, undo, hold-to-clear, saved on the phone, Share notes (text) and Share drawing. Limits: Share drawing saves the picture through MediaStore, which needs no permission only on Android 10+; on Android 8-9 the app says so and suggests a screenshot. No multi-page boards. Re-audit: a stroke to 1000 and back to 50 along one line was simplified to 0-50, so most of it vanished on lifting the finger; the turn is now kept.",
    "problems": []
   },
   {
@@ -30743,15 +30743,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 23,
+    "tests": 5,
+    "asserts": 27,
     "errors": 5,
     "validate": 14,
     "inputs": 9,
     "outputs": 9,
     "readme": 585
    },
-   "note": "Defaults on 16 Dec 2026: tourist checklist has 17 documents; travel Mon 15 Mar 2027 with 15 working days of processing means apply by Mon 22 Feb 2027 (counted back weekday by weekday from Fri 12 Mar), 68 days away; return 29 Mar + 6 months = 29 Sep 2027 but the passport ends 10 Aug 2027, so it is flagged too short; bank statement window 16 Jun to 16 Dec 2026. Schengen list includes EUR 30,000 insurance, Umrah list the meningitis ACWY certificate, all lists the polio certificate needed to leave Pakistan. Honest limit stated in the app: embassy lists vary and change, so these are common documents, the passport rule (months) is an input, and extra embassy items can be added.",
+   "note": "Defaults on 16 Dec 2026: tourist checklist has 17 documents; travel Mon 15 Mar 2027 with 15 working days of processing means apply by Mon 22 Feb 2027 (counted back weekday by weekday from Fri 12 Mar), 68 days away; return 29 Mar + 6 months = 29 Sep 2027 but the passport ends 10 Aug 2027, so it is flagged too short; bank statement window 16 Jun to 16 Dec 2026. Schengen list includes EUR 30,000 insurance, Umrah list the meningitis ACWY certificate, all lists the polio certificate needed to leave Pakistan. Honest limit stated in the app: embassy lists vary and change, so these are common documents, the passport rule (months) is an input, and extra embassy items can be added. Re-audit: a trip already under way showed 'leaving in -5 days'; it now says 'left 5 days ago', and one day is written '1 day'.",
    "problems": []
   },
   {

@@ -48,4 +48,12 @@ class LogicTest {
         val e = assertThrows(InputError::class.java) { run(mapOf("travel" to "next week")) }
         assertEquals("Enter Travel date as YYYY-MM-DD.", e.message)
     }
+
+    @Test fun tripThatHasStartedDoesNotLeaveInMinusDays() {
+        // 15 to 29 March is 15 days. On 20 March the trip left 5 days ago; on 15 March it leaves today; on 14 March tomorrow.
+        assertEquals("15 days, left 5 days ago", run(mapOf("today" to "2027-03-20")).items[4].second)
+        assertEquals("15 days, leaving today", run(mapOf("today" to "2027-03-15")).items[4].second)
+        assertEquals("15 days, leaving in 1 day", run(mapOf("today" to "2027-03-14")).items[4].second)
+        assertEquals("1 day, left 1 day ago", run(mapOf("today" to "2027-03-16", "back" to "2027-03-15")).items[4].second)
+    }
 }

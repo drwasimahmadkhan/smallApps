@@ -64,4 +64,12 @@ class LogicTest {
         assertThrows(InputError::class.java) { decode("9 30 0 0 1 1") }
         assertThrows(InputError::class.java) { decode("0 30 0 zero 1 1") }
     }
+
+    @Test fun aStrokeDrawnBackOverItselfKeepsItsLength() {
+        // Right to 1000 and back to 50 along one line: the turn at 1000 must stay, or the line shrinks to 50 long.
+        assertEquals(listOf(0 to 0, 1000 to 0, 50 to 0), simplify(listOf(0 to 0, 500 to 0, 1000 to 0, 400 to 0, 50 to 0), 15.0))
+        // Past the end of the piece from (0,0) to (20,0) the distance is to its end: from (23,4) that is 3-4-5, so 5.
+        assertEquals(5.0, distance(23 to 4, 0 to 0, 20 to 0), 1e-9)
+        assertEquals(5.0, distance(-3 to 4, 0 to 0, 20 to 0), 1e-9)
+    }
 }
