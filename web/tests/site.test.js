@@ -84,3 +84,22 @@ test('home page sets a restrictive CSP and referrer policy', () => {
   assert.match(html, /http-equiv="Content-Security-Policy" content="[^"]*default-src 'self'/);
   assert.match(html, /name="referrer" content="no-referrer"/);
 });
+
+test('the suites on the home page exist, and say truthfully how many apps and tools they hold', () => {
+  const doc = new JSDOM(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')).window.document;
+  const cards = [...doc.querySelectorAll('a.suite')];
+  assert.ok(cards.length >= 1);
+  for (const a of cards) {
+    const file = path.join(ROOT, a.getAttribute('href'));
+    assert.ok(fs.existsSync(file), file);
+    const { tools, meta } = require(path.join(path.dirname(file), 'tools.js'));
+    const { appsOf } = require('../shared/suite-core.js');
+    assert.equal(a.querySelector('h3').textContent, meta.name);
+    assert.ok(a.textContent.includes(`${appsOf(tools).length} calculators and converters in ${tools.length} tools`), a.textContent);
+  }
+});
+
+test('the website is published with everything its pages load', () => {
+  const yml = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'pages.yml'), 'utf8');
+  for (const dir of ['web/apps', 'web/suites', 'web/shared']) assert.ok(yml.includes(dir), dir);
+});

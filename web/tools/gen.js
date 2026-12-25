@@ -93,5 +93,38 @@ for (const slug of fs.existsSync(appsDir) ? fs.readdirSync(appsDir).sort() : [])
   }
   count++;
 }
+
+// Suites (web/suites/<id>): the page loads every app the tools are made of, so the list always matches tools.js.
+function suiteHtml(id, tools, scripts) {
+  const { appsOf } = require('../shared/suite-core.js');
+  const src = ['../../shared/lib.js', '../../shared/suite-collect.js'].concat(appsOf(tools.tools).map(a => `../../apps/${a}/logic.js`), ['../../shared/suite-core.js', '../../shared/suite.js'], scripts);
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>${esc(tools.meta.name)} · smallApps</title>
+  <meta name="description" content="${esc(tools.meta.description)}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../../../site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/suite.css">
+</head>
+<body>
+  <div id="app"><noscript>This page needs JavaScript.</noscript></div>
+${src.map(x => `  <script src="${x}"></script>`).join('\n')}
+</body>
+</html>
+`;
+}
+const suitesDir = path.join(WEB, 'suites');
+for (const id of fs.existsSync(suitesDir) ? fs.readdirSync(suitesDir).sort() : []) {
+  const dir = path.join(suitesDir, id);
+  if (!fs.existsSync(path.join(dir, 'tools.js'))) continue;
+  const tools = require(path.join(dir, 'tools.js')), p = path.join(dir, 'index.html');
+  const content = suiteHtml(id, tools, tools.meta.scripts), cur = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
+  if (cur === content) continue;
+  if (check) stale.push(`web/suites/${id}/index.html`); else fs.writeFileSync(p, content);
+}
 if (stale.length) { console.error('Stale generated files (run `npm run gen`):\n' + stale.join('\n')); process.exit(1); }
 console.log(`${check ? 'checked' : 'generated'} ${count} web apps`);
