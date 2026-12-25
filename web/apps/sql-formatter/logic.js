@@ -15,10 +15,21 @@
     ['block', 'SELECT DISTINCT'], ['block', 'SELECT'], ['block', 'FROM'], ['block', 'WHERE'], ['block', 'GROUP BY'], ['block', 'ORDER BY'], ['block', 'HAVING'], ['block', 'WINDOW'], ['block', 'QUALIFY'],
     ['block', 'VALUES'], ['block', 'SET'], ['block', 'RETURNING'], ['block', 'WITH RECURSIVE'], ['block', 'WITH'], ['block', 'UPDATE'], ['block', 'DELETE FROM'], ['block', 'INSERT INTO'],
     ['setop', 'UNION ALL'], ['setop', 'UNION'], ['setop', 'INTERSECT'], ['setop', 'EXCEPT'], ['setop', 'MINUS'],
-    ['line', 'LIMIT'], ['line', 'OFFSET'], ['line', 'FETCH'], ['line', 'ON CONFLICT'],
+    ['line', 'LIMIT'], ['line', 'OFFSET'], ['line', 'FETCH'], ['line', 'ON CONFLICT'], ['line', 'FOR UPDATE'], ['line', 'FOR SHARE'],
     ['join', 'LEFT OUTER JOIN'], ['join', 'RIGHT OUTER JOIN'], ['join', 'FULL OUTER JOIN'], ['join', 'INNER JOIN'], ['join', 'LEFT JOIN'], ['join', 'RIGHT JOIN'], ['join', 'FULL JOIN'],
     ['join', 'CROSS JOIN'], ['join', 'NATURAL JOIN'], ['join', 'JOIN']
   ].map(([kind, p]) => ({ kind, words: p.split(' ') }));
+
+  // Operators of two or more characters, longest first. A space inside one of them would break the query.
+  const OPS = ['->>', '#>>', '<=>', '<->', '<#>', '!~*', '~~*', '!~~', '<=', '>=', '<>', '!=', '||', '::', '->', ':=', '==', '=>', '<<', '>>', '!~', '~*', '~~', '&&', '@>', '<@', '@@', '#>', '#-', '?|', '?&',
+    '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^='];
+  function operatorAt(s, i) {
+    const op = OPS.find(o => s.startsWith(o, i));
+    const next = op && s[i + op.length] || '';
+    if (/@$/.test(op || '') && /[\p{L}_@]/u.test(next)) return ''; // x<@name and @@name are T-SQL variables
+    if (op === '?|' && next === '|') return '';                    // ?||'x' joins text to a placeholder
+    return op || '';
+  }
 
   /** Split SQL into tokens, keeping strings, quoted names and comments whole. */
   function tokenize(sql, backslash) {
@@ -60,9 +71,9 @@
       else if (c === '[' ) { end = closeQuote(']', i, 'bracketed name'); type = 'ident'; }
       else if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(s[i + 1] || ''))) { const m = /^(0x[0-9a-f]+|(\d+\.?\d*|\.\d+)(e[-+]?\d+)?)/i.exec(s.slice(i)); end = i + m[0].length; type = 'number'; }
       else if (/^[eEnNxXbB]'/.test(s.slice(i, i + 2))) { end = closeQuote("'", i + 1, 'text in quotes'); type = 'string'; }   // E'..', N'..', X'..', B'..' prefixes stay attached
+      else if (operatorAt(s, i)) { end = i + operatorAt(s, i).length; type = 'op'; }
       else if (/[\p{L}_@$#]/u.test(c) || (c === ':' && /[\p{L}_]/u.test(s[i + 1] || ''))) { let j = i + 1; while (j < s.length && /[\p{L}\p{N}_$#@]/u.test(s[j])) j++; end = j; type = 'word'; }
       else if (c === '?') { end = i + 1; type = 'word'; }
-      else if (['<=', '>=', '<>', '!=', '||', '::', '->', ':=', '==', '<<', '>>', '!~', '~*'].includes(c2)) { end = i + (s.slice(i, i + 3) === '->>' ? 3 : 2); type = 'op'; }
       else if ('(),;.'.includes(c)) { end = i + 1; type = c; }
       else { end = i + 1; type = 'op'; }
       out.push({ type, text: s.slice(i, end), space, at: i });
@@ -100,8 +111,8 @@
       if (forceNew) newline(level);
       const p = prev();
       const empty = !p;
-      const tight = (opts && opts.tight) || empty || unary || /[(.]$/.test(p) || p.endsWith('::') ||
-        [',', ')', '.', ';'].includes(text) || text === '::' || (t && t.type === '(' && !t.space && /[\p{L}\p{N}_"`\]]$/u.test(p) && !(opts && opts.kw));
+      const tight = !(/-$/.test(p) && text[0] === '-') && ((opts && opts.tight) || empty || unary || /[(.]$/.test(p) || p.endsWith('::') ||
+        [',', ')', '.', ';'].includes(text) || text === '::' || (t && t.type === '(' && !t.space && /[\p{L}\p{N}_"`\]]$/u.test(p) && !(opts && opts.kw)));   // "- -3" must not become a "--" comment
       line = (tight ? line.replace(/\s+$/, '') + (empty ? '' : '') : line.replace(/\s+$/, '') + ' ') + text;
       if (empty && !line.startsWith(unit.repeat(level))) line = unit.repeat(level) + text;
       unary = false;
@@ -112,13 +123,14 @@
     for (let i = 0; i < toks.length; i++) {
       const t = toks[i], before = toks[i - 1];
       const afterDot = before && before.type === '.';
-      if (t.type === 'lcomment') { if (prev()) line += ' '; else line = unit.repeat(level); line += t.text; forceNew = true; continue; }
+      if (t.type === 'lcomment') { if (forceNew) newline(level); if (prev()) line += ' '; else line = unit.repeat(level); line += t.text; forceNew = true; continue; }
       if (t.type === 'bcomment') { write(t.text, t); continue; }
       sawContent = true;
       if (t.type === 'word' && !afterDot) {
         // multi-word clause phrase?
         let hit = null, used = 0;
-        if (!inInline()) {
+        const isDistinctFrom = isWord(t, 'FROM') && isWord(before, 'DISTINCT') && (isWord(toks[i - 2], 'IS') || isWord(toks[i - 2], 'NOT'));
+        if (!inInline() && !isDistinctFrom) {
           for (const ph of PHRASES) {
             let k = i, ok = true;
             for (const w of ph.words) { const tk = toks[k]; if (!isWord(tk, w)) { ok = false; break; } k++; }

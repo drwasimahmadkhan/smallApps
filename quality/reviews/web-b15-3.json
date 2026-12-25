@@ -31,7 +31,7 @@
  },
  "web/thumbnail-maker": {
   "useful": 7, "complete": 7, "correct": 8, "edges": 7,
-  "note": "Checked by hand: 1280 × 720 JPEG (YouTube's recommended size); the band layout's accent #d62828 at 230/255 over green (0, 200, 0) gives 193, 56, 36; the overlay darkens white by 35% to 166; the split panel starts at x 704; title sizes 120 / 96 / 76 px by length (Urdu counted by letters) and 0.75 of that in the side panel; the title box ends at x 1048, clear of the timestamp corner. Limits: text is wrapped by the browser's canvas, and the badge width is estimated (0.62 em per letter); a single very long word can run past its box (said in the note). Four fixed layouts, no free placement.",
+  "note": "Checked by hand: 1280 × 720 JPEG (YouTube's recommended size); the band layout's accent #d62828 at 230/255 over green (0, 200, 0) gives 193, 56, 36; the overlay darkens white by 35% to 166; the split panel starts at x 704; title sizes 120 / 96 / 76 px by length (Urdu counted by letters) and 0.75 of that in the side panel; the title box ends at x 1048, clear of the timestamp corner. Limits: text is wrapped by the browser's canvas, and the badge width is estimated (0.62 em per letter); a single very long word can run past its box (said in the note). Four fixed layouts, no free placement. Re-audit: a two-line 96 px title (2 x 104 = 208 px) fits the 230 px band; no new problems.",
   "fixed": ["Title y-position was set as 330 plus a hidden 30 offset for three layouts; now set directly to the centre line 360"],
   "drop": false
  },

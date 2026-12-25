@@ -38,8 +38,9 @@
     "complete": 7,
     "correct": 8,
     "edges": 8,
-    "note": "Sample household expenses sorted by Amount descending gives Electricity bill, Petrol, Groceries, Internet, Lunch, Rickshaw; Amount total 23,019.5 across 5 numeric rows (one blank skipped) checked by hand. Delimiter detection (comma, semicolon, tab, pipe) by steady count, quoted fields per RFC 4180, ragged rows reported, numbers with 1,234 and % understood, blanks sorted last. Limits: sorting is chosen with inputs (column + direction), not by clicking headers; table shows the first rows only for very large files; dates must be ISO-like to sort as dates.",
+    "note": "Sample household expenses sorted by Amount descending gives Electricity bill, Petrol, Groceries, Internet, Lunch, Rickshaw; Amount total 23,019.5 across 5 numeric rows (one blank skipped) checked by hand. Delimiter detection (comma, semicolon, tab, pipe) by steady count, quoted fields per RFC 4180, ragged rows reported, numbers with 1,234 and % understood, blanks sorted last. Limits: sorting is chosen with inputs (column + direction), not by clicking headers; table shows the first rows only for very large files; dates must be ISO-like to sort as dates. Re-audit: a file with CR-only line endings (old Mac) gave one long row; it now gives its real rows. Fixed in the shared CSV reader.",
     "fixed": [
+      "CR-only line endings glued all rows together",
       "Delimiter ties picked the wrong separator; replaced with steady-count detection",
       "Math.max spread could overflow the stack on huge files; uses reduce"
     ],
@@ -59,8 +60,11 @@
     "complete": 7,
     "correct": 8,
     "edges": 8,
-    "note": "Hand-checked the sample: h1/h2 to #/##, strong/em to **/_ , links inline or reference style, nested ul/ol indented, pre with language class to fenced code, GFM table with | escaped, br to two-space hard break, entities decoded, and Markdown characters in text escaped so they stay literal. Code spans use longer backtick fences when the code contains backticks (CommonMark rule). Limits: colspan/rowspan and nested tables are flattened, inline styles and classes are dropped, scripts/styles skipped; not a full HTML5 parser but forgiving of unclosed p/li/td.",
+    "note": "Hand-checked the sample: h1/h2 to #/##, strong/em to **/_ , links inline or reference style, nested ul/ol indented, pre with language class to fenced code, GFM table with | escaped, br to two-space hard break, entities decoded, and Markdown characters in text escaped so they stay literal. Code spans use longer backtick fences when the code contains backticks (CommonMark rule). Limits: colspan/rowspan and nested tables are flattened, inline styles and classes are dropped, scripts/styles skipped; not a full HTML5 parser but forgiving of unclosed p/li/td. Re-audit: <pre> with three blank lines keeps them; a table written without </td></tr> gives all its rows; <strong>b<br></strong> gives **b** then the break.",
     "fixed": [
+      "blank lines in code blocks were removed",
+      "table rows lost when end tags are left out",
+      "bold ending in a line break came out broken",
       "Paragraph followed by a list now separated by a blank line",
       "Text starting with < before a letter is escaped",
       "Empty result now gives a clear message instead of blank output"
@@ -72,7 +76,7 @@
     "complete": 7,
     "correct": 8,
     "edges": 8,
-    "note": "Spot-checked against the IANA registry and common practice: 22 SSH, 53 DNS TCP/UDP, 443 HTTPS, 3306 MySQL, 5432 PostgreSQL, 6379 Redis, 27017 MongoDB, 3389 RDP; RFC 6335 classes (0-1023 system, 1024-49151 user, 49152-65535 dynamic) applied to any number typed. Search by number, range or service name with protocol and category filters; gives an 'ss -tulpn | grep :PORT' check. Limits: about 110 well-known entries, not the full IANA list; ports marked 'convention' (e.g. 8080, 3000) are habits, not registrations.",
+    "note": "Spot-checked against the IANA registry and common practice: 22 SSH, 53 DNS TCP/UDP, 443 HTTPS, 3306 MySQL, 5432 PostgreSQL, 6379 Redis, 27017 MongoDB, 3389 RDP; RFC 6335 classes (0-1023 system, 1024-49151 user, 49152-65535 dynamic) applied to any number typed. Search by number, range or service name with protocol and category filters; gives an 'ss -tulpn | grep :PORT' check. Limits: about 110 well-known entries, not the full IANA list; ports marked 'convention' (e.g. 8080, 3000) are habits, not registrations. Re-audit: 49000-50000 crosses 49151, so it is now shown as registered and dynamic ports.",
     "fixed": [],
     "drop": false
   },
@@ -152,7 +156,7 @@
     "complete": 7,
     "correct": 8,
     "edges": 8,
-    "note": "Default school leave 18-21 December 2026 counted by hand: Fri 18 to Mon 21 = 4 days inclusive, 2 of them Monday to Friday; subject \"Application for 4 days' leave\"; subject, 'Respected Sir/Madam', 'Yours obediently' for school, 'Yours faithfully' for formal complaints and 'Yours sincerely' when a name is given, as taught in Pakistani schools and offices. Text wrapped at 80 columns, date as 16 December 2026. Limits: four letter types only, English only, does not know public holidays when counting working days.",
+    "note": "Default school leave 18-21 December 2026 counted by hand: Fri 18 to Mon 21 = 4 days inclusive, 2 of them Monday to Friday; subject \"Application for 4 days' leave\"; subject, 'Respected Sir/Madam', 'Yours obediently' for school, 'Yours faithfully' for formal complaints and 'Yours sincerely' when a name is given, as taught in Pakistani schools and offices. Text wrapped at 80 columns, date as 16 December 2026. Limits: four letter types only, English only, does not know public holidays when counting working days. Re-audit: 18 to 21 December 2026 (Friday to Monday) is 4 days, 2 of them weekdays; no new problems.",
     "fixed": [],
     "drop": false
   },

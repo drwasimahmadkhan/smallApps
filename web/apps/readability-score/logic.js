@@ -11,7 +11,8 @@
     if (w.length <= 3) return 1;
     // Silent endings: -es after most consonants (makes) but not after s, x, z, c, g, h (boxes, pages);
     // -ed except after t or d (jumped, but wanted); a final silent e (make, but not table).
-    w = w.replace(/eau/g, 'o').replace(/(?:[^laeiouysxzcgh]es|(?<![td])ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+    // After a vowel the e of -le and -les is silent too (file, whole), unlike in table and simple.
+    w = w.replace(/eau/g, 'o').replace(/([aeiouy]l)es?$/, '$1').replace(/(?:[^laeiouysxzcgh]es|(?<![td])ed|[^laeiouy]e)$/, '').replace(/^y/, '');
     const m = w.match(/[aeiouy]{1,2}/g);
     return Math.max(1, m ? m.length : 1);
   }

@@ -57,3 +57,9 @@ test('refuses empty input, unknown columns and broken quotes with friendly messa
   assert.throws(() => spec.compute({ ...defaults(), sortBy: '9' }), /no column "9"/);
   assert.throws(() => load('a,"b\n1,2', { header: true }), /unclosed quote/);
 });
+test('a file with old Mac line endings (CR only) keeps its rows', () => {
+  const t = load('name,qty\rAli,2\rSara,3\r', { delimiter: 'auto', header: true });
+  assert.deepEqual(t.columns, ['name', 'qty']);
+  assert.deepEqual(t.rows, [['Ali', '2'], ['Sara', '3']]);
+  assert.deepEqual(load('a,b\r\n1,2\r\n', { delimiter: 'auto', header: true }).rows, [['1', '2']]);
+});

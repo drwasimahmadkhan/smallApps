@@ -65,8 +65,15 @@
       if (tag === 'li') closeOpen(new Set(['li']), new Set(['ul', 'ol']));
       if (tag === 'dt' || tag === 'dd') closeOpen(new Set(['dt', 'dd']), new Set(['dl']));
       if (tag === 'td' || tag === 'th') closeOpen(new Set(['td', 'th']), new Set(['tr', 'table']));
-      if (tag === 'tr') closeOpen(new Set(['tr', 'td', 'th']), new Set(['table', 'thead', 'tbody', 'tfoot']));
-      if (tag === 'thead' || tag === 'tbody' || tag === 'tfoot') closeOpen(new Set(['thead', 'tbody', 'tfoot', 'tr', 'td', 'th']), new Set(['table']));
+      if (tag === 'tr') { // an open cell first, then its row
+        closeOpen(new Set(['td', 'th']), new Set(['tr', 'table']));
+        closeOpen(new Set(['tr']), new Set(['table', 'thead', 'tbody', 'tfoot']));
+      }
+      if (tag === 'thead' || tag === 'tbody' || tag === 'tfoot') {
+        closeOpen(new Set(['td', 'th']), new Set(['tr', 'table']));
+        closeOpen(new Set(['tr']), new Set(['table', 'thead', 'tbody', 'tfoot']));
+        closeOpen(new Set(['thead', 'tbody', 'tfoot']), new Set(['table']));
+      }
       const node = { tag, attrs: parseAttrs(m[3]), children: [] };
       top().children.push(node);
       if (RAW.has(tag)) {
@@ -102,8 +109,8 @@
     const f = '`'.repeat(n);
     return f + (/^`|`$|^ .* $/.test(t) && t.trim() ? ' ' + t + ' ' : t) + f;
   }
-  function wrapMarks(inner, mark) {
-    const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(inner);
+  function wrapMarks(inner, mark) { // spaces and line breaks (BR) at the edges go outside the marks, or Markdown ignores them
+    const m = /^([\s\0]*)([\s\S]*?)([\s\0]*)$/.exec(inner);
     return m[2] ? m[1] + mark + m[2] + mark + m[3] : inner;
   }
   function url(u) { const s = String(u).trim(); return /[\s()<>]/.test(s) ? '<' + s.replace(/</g, '%3C').replace(/>/g, '%3E') + '>' : s; }
@@ -238,7 +245,7 @@
       links: o.links || 'inline', refs: new Map(), stats: { headings: 0, links: 0, images: 0, lists: 0, tables: 0, code: 0 } };
     if (!['-', '*', '+'].includes(ctx.bullet)) L.fail('Choose a bullet character: -, * or +.');
     if (!['inline', 'reference'].includes(ctx.links)) L.fail('Choose inline or reference links.');
-    let md = join(blocks(parse(html).children, ctx)).replace(/\n{3,}/g, '\n\n').trim();
+    let md = join(blocks(parse(html).children, ctx)).replace(/^\n+|\s+$/g, '');
     if (!md) L.fail('No text, links or images found in this HTML (only empty tags, scripts, styles or comments).');
     if (ctx.refs.size) md += '\n\n' + [...ctx.refs.values()].map(r => `[${r.n}]: ${url(r.href)}${title(r.title)}`).join('\n');
     return { markdown: md, stats: ctx.stats };

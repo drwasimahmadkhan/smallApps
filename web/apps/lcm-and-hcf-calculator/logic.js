@@ -21,15 +21,30 @@
     return true;
   }
   function gcdB(a, b) { while (b) [a, b] = [b, a % b]; return a < 0n ? -a : a; }
-  /** Pollard's rho within a shared step budget, so a hard 30-digit number cannot freeze the page. */
+  /**
+   * Pollard's rho within a shared step budget, so a hard 30-digit number cannot freeze the page. A BigInt GCD costs far
+   * more than a step, so the differences of up to 128 steps are multiplied together and share one GCD.
+   */
   function rho(n, budget) {
     if (n % 2n === 0n) return 2n;
+    const diff = (a, b) => (a > b ? a - b : b - a);
     for (let c = 1n; c < 50n; c++) {
       let x = 2n, y = 2n, d = 1n;
       const f = v => (v * v + c) % n;
       while (d === 1n) {
-        if (budget.left-- <= 0) return null;
-        x = f(x); y = f(f(y)); d = gcdB(x > y ? x - y : y - x, n);
+        if (budget.left <= 0) return null;
+        const x0 = x, y0 = y;
+        let product = 1n, steps = 0;
+        while (steps < 128 && budget.left > 0) {
+          budget.left--; steps++;
+          x = f(x); y = f(f(y)); product = product * diff(x, y) % n;
+        }
+        d = gcdB(product, n);
+        budget.gcds = (budget.gcds || 0) + 1;
+        if (d === n) { // several factors fell in the same batch: walk it again one step at a time
+          x = x0; y = y0; d = 1n;
+          while (d === 1n) { x = f(x); y = f(f(y)); d = gcdB(diff(x, y), n); }
+        }
       }
       if (d !== n) return d;
     }
@@ -100,5 +115,5 @@
       return { items, table };
     }
   };
-  return { meta, spec, calc, parse, factor, euclid };
+  return { meta, spec, calc, parse, factor, rho, euclid };
 });

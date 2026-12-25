@@ -46,3 +46,8 @@ test('re-audit: very easy text is clamped to ease 100 and grade 0', () => {
   assert.match(c.items[0].value, /^100 · Very easy/);
   assert.equal(c.items[1].value, '0.0');
 });
+test('the e in -ile, -ole and -ule is silent, but -ble and -ple are a syllable', () => {
+  const count = s => s.split(' ').map(syllables);
+  assert.deepEqual(count('file files while whole smile rule sale'), [1, 1, 1, 1, 1, 1, 1]);
+  assert.deepEqual(count('table tables people little simple'), [2, 2, 2, 2, 2]);
+});

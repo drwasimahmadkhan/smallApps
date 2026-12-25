@@ -35,7 +35,7 @@
   "complete": 8,
   "correct": 9,
   "edges": 8,
-  "note": "Checked by hand with a test clock: start at 1.000 s, lap at 63.450 s = 1:02.45, lap at 125.000 s = 2:04.00 total, lap 2 = 124.00 - 62.45 = 1:01.55 (fastest), average 1:02.00; pausing at 130 s holds 2:09.00 while paused; a lap press when paused is ignored; reset while running restarts from zero. Laps are stamped at the click (captured before the page's redraw delay) from the steady performance clock. Limits: the framework has only checkboxes, so Lap and Reset are toggles (each tick or untick counts once), not buttons; reloading clears the stopwatch. The page's own Reset button only unticks Running (pausing), it does not clear laps; the app's own 'Reset to zero' toggle does that.",
+  "note": "Checked by hand with a test clock: start at 1.000 s, lap at 63.450 s = 1:02.45, lap at 125.000 s = 2:04.00 total, lap 2 = 124.00 - 62.45 = 1:01.55 (fastest), average 1:02.00; pausing at 130 s holds 2:09.00 while paused; a lap press when paused is ignored; reset while running restarts from zero. Laps are stamped at the click (captured before the page's redraw delay) from the steady performance clock. Limits: the framework has only checkboxes, so Lap and Reset are toggles (each tick or untick counts once), not buttons; reloading clears the stopwatch. The page's own Reset button only unticks Running (pausing), it does not clear laps; the app's own 'Reset to zero' toggle does that. Re-audit: laps at 10 s and 25 s give 10 s and 15 s, average 12.5 s; no new problems.",
   "fixed": [],
   "drop": false
  },
