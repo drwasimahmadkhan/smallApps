@@ -1,0 +1,33 @@
+name: Android APK download page
+
+# Push a tag like apk-v1 to build every Android app and attach all APKs to one GitHub release, for testing on a phone.
+# The APKs go straight to the release, not to Actions artifact storage, so a full artifact quota cannot stop it.
+on:
+  push:
+    tags: ["apk-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  apks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build all APKs
+        working-directory: android
+        run: |
+          ./gradlew assembleRelease --console=plain
+          mkdir -p ../apk && for f in apps/*/build/outputs/apk/release/*.apk; do cp "$f" "../apk/$(echo "$f" | cut -d/ -f2).apk"; done
+          ls ../apk | wc -l
+      - name: Attach the APKs to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --prerelease \
+            --title "smallApps Android test build ${GITHUB_REF_NAME}" \
+            --notes "All Android apps from this commit, for testing on a phone. Signed with a test key, so Android asks to allow installs from this source. Not yet checked on a real phone."
+          gh release upload "${GITHUB_REF_NAME}" apk/*.apk --repo "${GITHUB_REPOSITORY}"
