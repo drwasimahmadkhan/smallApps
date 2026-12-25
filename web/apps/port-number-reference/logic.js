@@ -130,6 +130,14 @@
     return 'Dynamic (private) port, 49152-65535: used for temporary outgoing connections, not assigned to services';
   }
 
+  /** The kind of ports in a range, naming each kind it runs through. */
+  function rangeClass(a, b) {
+    const kinds = [['system ports (0-1023)', 0, 1023], ['registered ports (1024-49151)', 1024, 49151], ['dynamic ports (49152-65535)', 49152, 65535]]
+      .filter(([, from, to]) => a <= to && b >= from).map(k => k[0]);
+    if (kinds.length === 1) return portClass(a).split(':')[0];
+    return `Starts in the ${kinds[0]} and runs into ${kinds.slice(1).join(' and ')}`;
+  }
+
   function port(s, label) {
     if (!/^\d{1,5}$/.test(s)) L.fail(`${label} "${s}" is not a port number.`);
     return L.num(s, label, { integer: true, min: 0, max: 65535 });
@@ -183,7 +191,7 @@
         items.push({ label: 'Check it is open (Linux)', value: `ss -tulpn | grep :${query.p}` });
       } else if (query.kind === 'range') {
         items.push({ label: 'Range size', value: `${query.b - query.a + 1} ports` });
-        items.push({ label: 'Range type', value: query.a <= 1023 && query.b > 1023 ? 'Starts in the system ports (0-1023) and runs into registered ports' : portClass(query.a).split(':')[0] });
+        items.push({ label: 'Range type', value: rangeClass(query.a, query.b) });
       } else {
         items.push({ label: 'Port ranges', value: 'System 0-1023, registered 1024-49151, dynamic 49152-65535' });
         items.push({ label: 'Tip', value: 'Type a number to see its range and how to check it' });

@@ -14,7 +14,7 @@
    * failing that, the one used most on the first line. Ties go to tab, then semicolon, pipe, comma.
    */
   function detectDelimiter(text) {
-    const lines = String(text).replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim()).slice(0, 10);
+    const lines = String(text).replace(/^\uFEFF/, '').split(/\r\n|\r|\n/).filter(l => l.trim()).slice(0, 10);
     const order = ['\t', ';', '|', ','];
     const count = (line, d) => { let q = false, n = 0; for (const ch of line) { if (ch === '"') q = !q; else if (!q && ch === d) n++; } return n; };
     const stats = order.map(d => { const c = lines.map(l => count(l, d)); return { d, first: c[0] || 0, steady: c[0] > 0 && c.every(x => x === c[0]) }; });

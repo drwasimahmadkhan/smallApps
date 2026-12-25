@@ -2071,15 +2071,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 8,
-    "asserts": 25,
+    "tests": 12,
+    "asserts": 33,
     "errors": 6,
     "validate": 9,
     "inputs": 3,
     "outputs": 6,
     "readme": 774
    },
-   "note": "Re-audit: the hand-laid default (clauses, lists, AND, BETWEEN, JOIN) and subquery/CASE layouts still match. Found: N'Ali' and e'it\\'s' were split into N 'Ali' and e '...', which turns the prefix into a column alias and changes the query; now prefixes E, N, X, B stay attached. MySQL 'O\\'Brien' used to fail as an unclosed quote; when standard quoting cannot close a string the formatter now retries with backslash escapes and says so in the note, while standard 'C:\\' stays a complete string. Limits: CREATE TABLE column lists stay on one line; no dialect choice.",
+   "note": "Re-audit: the hand-laid default (clauses, lists, AND, BETWEEN, JOIN) and subquery/CASE layouts still match. Found: N'Ali' and e'it\\'s' were split into N 'Ali' and e '...', which turns the prefix into a column alias and changes the query; now prefixes E, N, X, B stay attached. MySQL 'O\\'Brien' used to fail as an unclosed quote; when standard quoting cannot close a string the formatter now retries with backslash escapes and says so in the note, while standard 'C:\\' stays a complete string. Limits: CREATE TABLE column lists stay on one line; no dialect choice. Re-audit: @>, <=>, &&, => and other multi-character operators stay whole; - -3 no longer becomes the comment --3; comment lines are not joined; IS DISTINCT FROM and FOR UPDATE stay together.",
    "problems": []
   },
   {
@@ -2999,15 +2999,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 6,
-    "asserts": 28,
+    "tests": 7,
+    "asserts": 31,
     "errors": 4,
     "validate": 6,
     "inputs": 7,
     "outputs": 10,
     "readme": 842
    },
-   "note": "Sample household expenses sorted by Amount descending gives Electricity bill, Petrol, Groceries, Internet, Lunch, Rickshaw; Amount total 23,019.5 across 5 numeric rows (one blank skipped) checked by hand. Delimiter detection (comma, semicolon, tab, pipe) by steady count, quoted fields per RFC 4180, ragged rows reported, numbers with 1,234 and % understood, blanks sorted last. Limits: sorting is chosen with inputs (column + direction), not by clicking headers; table shows the first rows only for very large files; dates must be ISO-like to sort as dates.",
+   "note": "Sample household expenses sorted by Amount descending gives Electricity bill, Petrol, Groceries, Internet, Lunch, Rickshaw; Amount total 23,019.5 across 5 numeric rows (one blank skipped) checked by hand. Delimiter detection (comma, semicolon, tab, pipe) by steady count, quoted fields per RFC 4180, ragged rows reported, numbers with 1,234 and % understood, blanks sorted last. Limits: sorting is chosen with inputs (column + direction), not by clicking headers; table shows the first rows only for very large files; dates must be ISO-like to sort as dates. Re-audit: a file with CR-only line endings (old Mac) gave one long row; it now gives its real rows. Fixed in the shared CSV reader.",
    "problems": []
   },
   {
@@ -3223,15 +3223,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 7,
-    "asserts": 26,
+    "tests": 10,
+    "asserts": 30,
     "errors": 4,
     "validate": 5,
     "inputs": 5,
     "outputs": 10,
     "readme": 888
    },
-   "note": "Hand-checked the sample: h1/h2 to #/##, strong/em to **/_ , links inline or reference style, nested ul/ol indented, pre with language class to fenced code, GFM table with | escaped, br to two-space hard break, entities decoded, and Markdown characters in text escaped so they stay literal. Code spans use longer backtick fences when the code contains backticks (CommonMark rule). Limits: colspan/rowspan and nested tables are flattened, inline styles and classes are dropped, scripts/styles skipped; not a full HTML5 parser but forgiving of unclosed p/li/td.",
+   "note": "Hand-checked the sample: h1/h2 to #/##, strong/em to **/_ , links inline or reference style, nested ul/ol indented, pre with language class to fenced code, GFM table with | escaped, br to two-space hard break, entities decoded, and Markdown characters in text escaped so they stay literal. Code spans use longer backtick fences when the code contains backticks (CommonMark rule). Limits: colspan/rowspan and nested tables are flattened, inline styles and classes are dropped, scripts/styles skipped; not a full HTML5 parser but forgiving of unclosed p/li/td. Re-audit: <pre> with three blank lines keeps them; a table written without </td></tr> gives all its rows; <strong>b<br></strong> gives **b** then the break.",
    "problems": []
   },
   {
@@ -3287,15 +3287,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 31,
+    "tests": 6,
+    "asserts": 34,
     "errors": 5,
     "validate": 7,
     "inputs": 3,
     "outputs": 11,
     "readme": 872
    },
-   "note": "Spot-checked against the IANA registry and common practice: 22 SSH, 53 DNS TCP/UDP, 443 HTTPS, 3306 MySQL, 5432 PostgreSQL, 6379 Redis, 27017 MongoDB, 3389 RDP; RFC 6335 classes (0-1023 system, 1024-49151 user, 49152-65535 dynamic) applied to any number typed. Search by number, range or service name with protocol and category filters; gives an 'ss -tulpn | grep :PORT' check. Limits: about 110 well-known entries, not the full IANA list; ports marked 'convention' (e.g. 8080, 3000) are habits, not registrations.",
+   "note": "Spot-checked against the IANA registry and common practice: 22 SSH, 53 DNS TCP/UDP, 443 HTTPS, 3306 MySQL, 5432 PostgreSQL, 6379 Redis, 27017 MongoDB, 3389 RDP; RFC 6335 classes (0-1023 system, 1024-49151 user, 49152-65535 dynamic) applied to any number typed. Search by number, range or service name with protocol and category filters; gives an 'ss -tulpn | grep :PORT' check. Limits: about 110 well-known entries, not the full IANA list; ports marked 'convention' (e.g. 8080, 3000) are habits, not registrations. Re-audit: 49000-50000 crosses 49151, so it is now shown as registered and dynamic ports.",
    "problems": []
   },
   {
@@ -3735,15 +3735,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 9,
-    "asserts": 29,
+    "tests": 10,
+    "asserts": 31,
     "errors": 2,
     "validate": 3,
     "inputs": 2,
     "outputs": 13,
     "readme": 676
    },
-   "note": "Re-audit. Rechecked 'The cat sat on the mat today. It was a very happy cat.' = 13 words, 16 syllables, ease 96.11, grade 1.47, and 'Dogs bark. Cats run quickly.' = 5 words, 6 syllables, ease 102.78 (shown clamped to 100) and grade -0.46 (shown 0.0). Syllables remain a heuristic, so scores can differ slightly from other tools; abbreviations like 'Dr.' still end a sentence.",
+   "note": "Re-audit. Rechecked 'The cat sat on the mat today. It was a very happy cat.' = 13 words, 16 syllables, ease 96.11, grade 1.47, and 'Dogs bark. Cats run quickly.' = 5 words, 6 syllables, ease 102.78 (shown clamped to 100) and grade -0.46 (shown 0.0). Syllables remain a heuristic, so scores can differ slightly from other tools; abbreviations like 'Dr.' still end a sentence. Re-audit: file, while and whole are 1 syllable (were 2), table and people stay 2.",
    "problems": []
   },
   {
@@ -4703,7 +4703,7 @@
     "outputs": 7,
     "readme": 836
    },
-   "note": "Default school leave 18-21 December 2026 counted by hand: Fri 18 to Mon 21 = 4 days inclusive, 2 of them Monday to Friday; subject \"Application for 4 days' leave\"; subject, 'Respected Sir/Madam', 'Yours obediently' for school, 'Yours faithfully' for formal complaints and 'Yours sincerely' when a name is given, as taught in Pakistani schools and offices. Text wrapped at 80 columns, date as 16 December 2026. Limits: four letter types only, English only, does not know public holidays when counting working days.",
+   "note": "Default school leave 18-21 December 2026 counted by hand: Fri 18 to Mon 21 = 4 days inclusive, 2 of them Monday to Friday; subject \"Application for 4 days' leave\"; subject, 'Respected Sir/Madam', 'Yours obediently' for school, 'Yours faithfully' for formal complaints and 'Yours sincerely' when a name is given, as taught in Pakistani schools and offices. Text wrapped at 80 columns, date as 16 December 2026. Limits: four letter types only, English only, does not know public holidays when counting working days. Re-audit: 18 to 21 December 2026 (Friday to Monday) is 4 days, 2 of them weekdays; no new problems.",
    "problems": []
   },
   {
@@ -5247,7 +5247,7 @@
     "outputs": 11,
     "readme": 884
    },
-   "note": "Checked by hand with a test clock: start at 1.000 s, lap at 63.450 s = 1:02.45, lap at 125.000 s = 2:04.00 total, lap 2 = 124.00 - 62.45 = 1:01.55 (fastest), average 1:02.00; pausing at 130 s holds 2:09.00 while paused; a lap press when paused is ignored; reset while running restarts from zero. Laps are stamped at the click (captured before the page's redraw delay) from the steady performance clock. Limits: the framework has only checkboxes, so Lap and Reset are toggles (each tick or untick counts once), not buttons; reloading clears the stopwatch. The page's own Reset button only unticks Running (pausing), it does not clear laps; the app's own 'Reset to zero' toggle does that.",
+   "note": "Checked by hand with a test clock: start at 1.000 s, lap at 63.450 s = 1:02.45, lap at 125.000 s = 2:04.00 total, lap 2 = 124.00 - 62.45 = 1:01.55 (fastest), average 1:02.00; pausing at 130 s holds 2:09.00 while paused; a lap press when paused is ignored; reset while running restarts from zero. Laps are stamped at the click (captured before the page's redraw delay) from the steady performance clock. Limits: the framework has only checkboxes, so Lap and Reset are toggles (each tick or untick counts once), not buttons; reloading clears the stopwatch. The page's own Reset button only unticks Running (pausing), it does not clear laps; the app's own 'Reset to zero' toggle does that. Re-audit: laps at 10 s and 25 s give 10 s and 15 s, average 12.5 s; no new problems.",
    "problems": []
   },
   {
@@ -6679,15 +6679,15 @@
     "edges": 9
    },
    "measured": {
-    "tests": 8,
-    "asserts": 19,
+    "tests": 10,
+    "asserts": 26,
     "errors": 4,
     "validate": 4,
     "inputs": 2,
     "outputs": 8,
     "readme": 647
    },
-   "note": "Re-audit. Checked by hand: 12, 18, 30 -> HCF 6 = 2 x 3, LCM 180 = 2^2 x 3^2 x 5; 252 and 105 by Euclid: 252 = 2 x 105 + 42, 105 = 2 x 42 + 21, 42 = 2 x 21 + 0 -> HCF 21, LCM 1,260; 123456789012345678 = 2 x 3^3 x 21491747 x 106377431. Limits: up to 100 numbers of up to 30 digits; very hard factorisations are left marked as not split.",
+   "note": "Re-audit. Checked by hand: 12, 18, 30 -> HCF 6 = 2 x 3, LCM 180 = 2^2 x 3^2 x 5; 252 and 105 by Euclid: 252 = 2 x 105 + 42, 105 = 2 x 42 + 21, 42 = 2 x 21 + 0 -> HCF 21, LCM 1,260; 123456789012345678 = 2 x 3^3 x 21491747 x 106377431. Limits: up to 100 numbers of up to 30 digits; very hard factorisations are left marked as not split. Re-audit: factoring a hard 30-digit number took 5-6 s on a slow computer; steps now share one GCD per batch of 128 (2,344 GCDs instead of 300,000), about 5 times faster with the same factors.",
    "problems": []
   },
   {
@@ -12159,7 +12159,7 @@
     "outputs": 10,
     "readme": 1144
    },
-   "note": "Checked by hand: a 60 s, 7,500,000-byte recording shows 7.15 MB (7,500,000 / 1,048,576) and 1.00 Mbit/s (7,500,000 x 8 / 60); WebM (VP9, Opus) and Safari's MP4 keep their own extension; the time limit (1-120 whole minutes) and frame rate reach getDisplayMedia when Start is pressed. The runtime test checks the red notice and tab title while recording, the microphone being added and mixed, and the stop when sharing ends (fake getDisplayMedia/MediaRecorder). Honest limits stated in the app: desktop Chrome, Edge, Firefox and Safari 13+ on a Mac only; most phones cannot; browsers write WebM without a stored length, so some players cannot seek it (no WebM repair is attempted); the video is held in memory until downloaded. Not tried with a real screen here.",
+   "note": "Checked by hand: a 60 s, 7,500,000-byte recording shows 7.15 MB (7,500,000 / 1,048,576) and 1.00 Mbit/s (7,500,000 x 8 / 60); WebM (VP9, Opus) and Safari's MP4 keep their own extension; the time limit (1-120 whole minutes) and frame rate reach getDisplayMedia when Start is pressed. The runtime test checks the red notice and tab title while recording, the microphone being added and mixed, and the stop when sharing ends (fake getDisplayMedia/MediaRecorder). Honest limits stated in the app: desktop Chrome, Edge, Firefox and Safari 13+ on a Mac only; most phones cannot; browsers write WebM without a stored length, so some players cannot seek it (no WebM repair is attempted); the video is held in memory until downloaded. Not tried with a real screen here. Re-audit: 1,500,000 bytes in 12 s is 1 Mbit/s; no new problems found in the logic. Not re-tested with a real recording.",
    "problems": []
   },
   {
@@ -12511,7 +12511,7 @@
     "outputs": 7,
     "readme": 975
    },
-   "note": "Checked by hand: 1280 \u00d7 720 JPEG (YouTube's recommended size); the band layout's accent #d62828 at 230/255 over green (0, 200, 0) gives 193, 56, 36; the overlay darkens white by 35% to 166; the split panel starts at x 704; title sizes 120 / 96 / 76 px by length (Urdu counted by letters) and 0.75 of that in the side panel; the title box ends at x 1048, clear of the timestamp corner. Limits: text is wrapped by the browser's canvas, and the badge width is estimated (0.62 em per letter); a single very long word can run past its box (said in the note). Four fixed layouts, no free placement.",
+   "note": "Checked by hand: 1280 \u00d7 720 JPEG (YouTube's recommended size); the band layout's accent #d62828 at 230/255 over green (0, 200, 0) gives 193, 56, 36; the overlay darkens white by 35% to 166; the split panel starts at x 704; title sizes 120 / 96 / 76 px by length (Urdu counted by letters) and 0.75 of that in the side panel; the title box ends at x 1048, clear of the timestamp corner. Limits: text is wrapped by the browser's canvas, and the badge width is estimated (0.62 em per letter); a single very long word can run past its box (said in the note). Four fixed layouts, no free placement. Re-audit: a two-line 96 px title (2 x 104 = 208 px) fits the 230 px band; no new problems.",
    "problems": []
   },
   {
@@ -14327,15 +14327,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 25,
+    "tests": 7,
+    "asserts": 36,
     "errors": 4,
     "validate": 5,
     "inputs": 5,
     "outputs": 10,
     "readme": 958
    },
-   "note": "Checked by hand: certutil output for smallapps-setup-1.4.2.exe against a two-line SHA256SUMS list picks the setup line and matches; changing character 10 gives '1 of 64 characters differ, first at character 10'; the portable file's hash is reported as belonging to the other file; a 40-character SHA-1 against a SHA-256 is called a different kind of hash. Reads PowerShell Get-FileHash tables, shasum/sha256sum lines, BSD 'SHA256 (name) = hash', certutil's spaced bytes and upper case. Honest limit: the framework's file input reads files as text, so the page cannot hash a downloaded program itself; it gives the exact command for Windows, macOS or Linux and compares that command's output. The file input is used for loading a SHA256SUMS list.",
+   "note": "Checked by hand: certutil output for smallapps-setup-1.4.2.exe against a two-line SHA256SUMS list picks the setup line and matches; changing character 10 gives '1 of 64 characters differ, first at character 10'; the portable file's hash is reported as belonging to the other file; a 40-character SHA-1 against a SHA-256 is called a different kind of hash. Reads PowerShell Get-FileHash tables, shasum/sha256sum lines, BSD 'SHA256 (name) = hash', certutil's spaced bytes and upper case. Honest limit: the framework's file input reads files as text, so the page cannot hash a downloaded program itself; it gives the exact command for Windows, macOS or Linux and compares that command's output. The file input is used for loading a SHA256SUMS list. Re-audit: 'HASH  setup (1).zip' is read as setup (1).zip, not 1, and app-sha256.zip is read whole; brackets, quotes and $ are escaped in the commands.",
    "problems": []
   },
   {

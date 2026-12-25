@@ -294,8 +294,9 @@
       }
       if (c === '"' && field === '') { inQuotes = true; i++; continue; }
       if (c === delim) { row.push(field); field = ''; i++; continue; }
-      if (c === '\r') { i++; continue; }
-      if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; i++; continue; }
+      // A CR before the line's LF is dropped; a CR on its own ends the line (old Mac files).
+      if (c === '\r' && /[\r\n]/.test(s[i + 1] || '')) { i++; continue; }
+      if (c === '\n' || c === '\r') { row.push(field); rows.push(row); row = []; field = ''; i++; continue; }
       field += c; i++;
     }
     if (inQuotes) fail('The CSV has an unclosed quote.');

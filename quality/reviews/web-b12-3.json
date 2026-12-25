@@ -211,8 +211,9 @@
   "complete": 9,
   "correct": 10,
   "edges": 9,
-  "note": "Re-audit. Checked by hand: 12, 18, 30 -> HCF 6 = 2 x 3, LCM 180 = 2^2 x 3^2 x 5; 252 and 105 by Euclid: 252 = 2 x 105 + 42, 105 = 2 x 42 + 21, 42 = 2 x 21 + 0 -> HCF 21, LCM 1,260; 123456789012345678 = 2 x 3^3 x 21491747 x 106377431. Limits: up to 100 numbers of up to 30 digits; very hard factorisations are left marked as not split.",
+  "note": "Re-audit. Checked by hand: 12, 18, 30 -> HCF 6 = 2 x 3, LCM 180 = 2^2 x 3^2 x 5; 252 and 105 by Euclid: 252 = 2 x 105 + 42, 105 = 2 x 42 + 21, 42 = 2 x 21 + 0 -> HCF 21, LCM 1,260; 123456789012345678 = 2 x 3^3 x 21491747 x 106377431. Limits: up to 100 numbers of up to 30 digits; very hard factorisations are left marked as not split. Re-audit: factoring a hard 30-digit number took 5-6 s on a slow computer; steps now share one GCD per batch of 128 (2,344 GCDs instead of 300,000), about 5 times faster with the same factors.",
   "fixed": [
+   "slow factoring of hard 30-digit numbers",
    "Factoring a 30-digit number made of two 15-digit primes froze the page for about 25 seconds on every keystroke; Pollard's rho now has a step budget and marks the part as too large to split quickly (test added)",
    "Added Euclid's division steps as a second way to show the working, useful for school homework (test added)"
   ],

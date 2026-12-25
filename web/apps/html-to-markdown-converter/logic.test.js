@@ -57,3 +57,14 @@ test('refuses empty input and unknown options with friendly messages', () => {
   assert.throws(() => convert('<b></b><script>x()</script>'), /No text, links or images/);
   assert.equal(md('plain text, no tags'), 'plain text, no tags');
 });
+test('blank lines inside a code block are kept exactly', () => {
+  assert.equal(convert('<p>x</p><pre>a\n\n\n\nb</pre>').markdown, 'x\n\n```\na\n\n\n\nb\n```');
+});
+test('table rows survive when </td>, </tr> and </thead> are left out, as HTML allows', () => {
+  const want = '| A | B |\n| --- | --- |\n| 1 | 2 |\n| 3 | 4 |';
+  assert.equal(convert('<table><tr><th>A<th>B<tr><td>1<td>2<tr><td>3<td>4</table>').markdown, want);
+  assert.equal(convert('<table><thead><tr><th>A<th>B<tbody><tr><td>1<td>2<tr><td>3<td>4</table>').markdown, want);
+});
+test('a line break at the edge of bold text stays outside the ** marks, or the bold would not work', () => {
+  assert.equal(convert('<p>a <strong>b<br></strong>c</p>').markdown, 'a **b**  \nc');
+});

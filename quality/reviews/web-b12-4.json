@@ -120,8 +120,10 @@
   "complete": 6,
   "correct": 9,
   "edges": 8,
-  "note": "Checked by hand: certutil output for smallapps-setup-1.4.2.exe against a two-line SHA256SUMS list picks the setup line and matches; changing character 10 gives '1 of 64 characters differ, first at character 10'; the portable file's hash is reported as belonging to the other file; a 40-character SHA-1 against a SHA-256 is called a different kind of hash. Reads PowerShell Get-FileHash tables, shasum/sha256sum lines, BSD 'SHA256 (name) = hash', certutil's spaced bytes and upper case. Honest limit: the framework's file input reads files as text, so the page cannot hash a downloaded program itself; it gives the exact command for Windows, macOS or Linux and compares that command's output. The file input is used for loading a SHA256SUMS list.",
+  "note": "Checked by hand: certutil output for smallapps-setup-1.4.2.exe against a two-line SHA256SUMS list picks the setup line and matches; changing character 10 gives '1 of 64 characters differ, first at character 10'; the portable file's hash is reported as belonging to the other file; a 40-character SHA-1 against a SHA-256 is called a different kind of hash. Reads PowerShell Get-FileHash tables, shasum/sha256sum lines, BSD 'SHA256 (name) = hash', certutil's spaced bytes and upper case. Honest limit: the framework's file input reads files as text, so the page cannot hash a downloaded program itself; it gives the exact command for Windows, macOS or Linux and compares that command's output. The file input is used for loading a SHA256SUMS list. Re-audit: 'HASH  setup (1).zip' is read as setup (1).zip, not 1, and app-sha256.zip is read whole; brackets, quotes and $ are escaped in the commands.",
   "fixed": [
+   "file names with brackets or a hash name in them were misread",
+   "shell characters in file names broke the command",
    "Names in PowerShell output lost the colon in C:\\ (every : was replaced); only leading and trailing separators are now trimmed",
    "A match was described as 'safe to open'; it now says only that the file was not damaged or swapped, since a hash cannot vouch for the publisher's file",
    "Hashes written in groups of four or with colons between bytes were not found; such lines are now joined"

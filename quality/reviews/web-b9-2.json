@@ -176,8 +176,12 @@
   "complete": 7,
   "correct": 8,
   "edges": 8,
-  "note": "Re-audit: the hand-laid default (clauses, lists, AND, BETWEEN, JOIN) and subquery/CASE layouts still match. Found: N'Ali' and e'it\\'s' were split into N 'Ali' and e '...', which turns the prefix into a column alias and changes the query; now prefixes E, N, X, B stay attached. MySQL 'O\\'Brien' used to fail as an unclosed quote; when standard quoting cannot close a string the formatter now retries with backslash escapes and says so in the note, while standard 'C:\\' stays a complete string. Limits: CREATE TABLE column lists stay on one line; no dialect choice.",
+  "note": "Re-audit: the hand-laid default (clauses, lists, AND, BETWEEN, JOIN) and subquery/CASE layouts still match. Found: N'Ali' and e'it\\'s' were split into N 'Ali' and e '...', which turns the prefix into a column alias and changes the query; now prefixes E, N, X, B stay attached. MySQL 'O\\'Brien' used to fail as an unclosed quote; when standard quoting cannot close a string the formatter now retries with backslash escapes and says so in the note, while standard 'C:\\' stays a complete string. Limits: CREATE TABLE column lists stay on one line; no dialect choice. Re-audit: @>, <=>, &&, => and other multi-character operators stay whole; - -3 no longer becomes the comment --3; comment lines are not joined; IS DISTINCT FROM and FOR UPDATE stay together.",
   "fixed": [
+   "operators split in two broke the query",
+   "- -3 turned into a comment",
+   "comment lines joined into one",
+   "IS DISTINCT FROM and FOR UPDATE split across clauses",
    "String prefixes (N'..', E'..', X'..', B'..') were separated from their quotes, changing the SQL",
    "MySQL backslash-escaped quotes are understood as a fallback instead of an unclosed-quote error",
    "ESCAPE added to the keyword list so it gets the chosen keyword case"

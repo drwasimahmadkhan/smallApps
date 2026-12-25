@@ -53,3 +53,10 @@ test('refuses bad ports and ranges with friendly messages', () => {
   assert.throws(() => search('80', 'ICMP', 'all'), /TCP, UDP or any/);
   assert.deepEqual(svc('no such service'), []);
 });
+test('a range that crosses from registered into dynamic ports says so', () => {
+  const kind = q => spec.compute({ q, proto: 'any', cat: 'all' }).items.find(i => i.label === 'Range type').value;
+  // Registered ports end at 49151 (RFC 6335).
+  assert.match(kind('49000-50000'), /registered ports \(1024-49151\).*dynamic ports/);
+  assert.match(kind('0-65535'), /system ports.*registered.*dynamic ports/);
+  assert.match(kind('8000-8100'), /^Registered \(user\) port, 1024-49151$/);
+});

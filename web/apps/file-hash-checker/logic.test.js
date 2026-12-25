@@ -54,3 +54,23 @@ test('refuses missing or ambiguous hashes with a clear message', () => {
   assert.throws(() => run({ mine: `${SETUP}\n${PORT}` }), /more than one hash/);
   assert.throws(() => run({ os: 'amiga' }), /Choose a valid computer/);
 });
+test('file names with brackets or a hash name in them are read whole', () => {
+  const h = '0123456789abcdef'.repeat(4);
+  const name = line => extractHashes(line)[0].name;
+  assert.equal(name(`${h}  setup (1).zip`), 'setup (1).zip');
+  assert.equal(name(`${h} *app-sha256.zip`), 'app-sha256.zip');
+  assert.equal(name(`SHA256 (setup (1).zip) = ${h}`), 'setup (1).zip');
+  assert.equal(name(`SHA2-256(a.zip)= ${h}`), 'a.zip');
+  assert.equal(name(`a.zip SHA256: ${h}`), 'a.zip');
+  assert.equal(name(`${h} (SHA-256)`), null); // a label, not a file
+  assert.equal(name(`Hash      : ${h}`), null); // Get-FileHash | Format-List
+});
+test('a second download, "setup (1).zip", is found in the list and its command is safe to paste', () => {
+  const a = 'a'.repeat(64), b = 'b'.repeat(64);
+  const r = spec.compute({ published: `${a}  setup (1).zip\n${b}  other.zip`, sumsFile: '', name: 'setup (1).zip', os: 'linux', mine: a });
+  assert.match(r.items[0].value, /^MATCH: your file/);
+  // A shell stops at a bare bracket, so each special character has a backslash.
+  assert.deepEqual(command('linux', 'setup (1).zip', 'SHA-256'), ['Terminal:  sha256sum ~/Downloads/setup\\ \\(1\\).zip']);
+  assert.deepEqual(command('mac', "Ali's $5 & co.zip", 'SHA-256'), ["Terminal:  shasum -a 256 ~/Downloads/Ali\\'s\\ \\$5\\ \\&\\ co.zip"]);
+  assert.match(command('windows', 'a$b.zip', 'SHA-256')[1], /a`\$b\.zip"/);
+});

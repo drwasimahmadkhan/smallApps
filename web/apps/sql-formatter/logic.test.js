@@ -59,3 +59,24 @@ test("re-audit: MySQL backslash-escaped quotes are understood when standard quot
   assert.equal(std.backslash, false);
   assert.match(spec.compute({ sql: "select 'O\\'Brien'", case: 'upper', indent: '2' }).note, /MySQL-style backslash escapes/);
 });
+test('operators of several characters are never split: that would break the query', () => {
+  const f = s => format(s, { case: 'upper', indent: '2' }).text;
+  for (const op of ['@>', '<@', '#>', '#>>', '<=>', '<->', '&&', '!~*', '~~*', '?|', '?&', '->', '->>', '||', '<>']) {
+    assert.equal(f(`select a ${op} b`), `SELECT\n  a ${op} b\n`, op);
+  }
+  assert.equal(f('select f(x => 1)'), 'SELECT\n  f(x => 1)\n');
+  // The same characters next to a T-SQL variable or a ? placeholder are two tokens.
+  assert.equal(f('select a from t where x<@p'), 'SELECT\n  a\nFROM\n  t\nWHERE\n  x < @p\n');
+  assert.equal(f("select ?||'x', @@rowcount"), "SELECT\n  ? || 'x',\n  @@rowcount\n");
+});
+test('two minus signs never become a -- comment', () => {
+  assert.equal(format('select - -3', { case: 'upper', indent: '2' }).text, 'SELECT\n  - -3\n');
+});
+test('comment lines one after the other stay on their own lines', () => {
+  assert.equal(format('-- one\n-- two\nselect 1', { case: 'upper', indent: '2' }).text, '-- one\n-- two\nSELECT\n  1\n');
+});
+test('IS DISTINCT FROM and FOR UPDATE are not mistaken for new clauses', () => {
+  const f = s => format(s, { case: 'upper', indent: '2' }).text;
+  assert.equal(f('select 1 from t where a is not distinct from b and c = 1'), 'SELECT\n  1\nFROM\n  t\nWHERE\n  a IS NOT DISTINCT FROM b\n  AND c = 1\n');
+  assert.equal(f('select a from t for update'), 'SELECT\n  a\nFROM\n  t\nFOR UPDATE\n');
+});

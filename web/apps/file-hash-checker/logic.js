@@ -13,6 +13,18 @@
   const OS = { windows: 'Windows', mac: 'macOS', linux: 'Linux' };
   const str = x => String(x === undefined || x === null ? '' : x);
 
+  /** The file name written on the same line as a hash, or '' if there is only a label such as "SHA256:". */
+  function nameBeside(line, hex) {
+    const at = line.indexOf(hex);
+    const before = line.slice(0, at).trim(), after = line.slice(at + hex.length).trim();
+    const bsd = /^[\w/-]+\s*\((.+)\)\s*=$/.exec(before); // SHA256 (name) = hash
+    if (bsd) return bsd[1];
+    const label = '\\(?(?:sha(?:2-|-)?(?:1|256|384|512)|md5)\\)?';
+    const strip = s => s.replace(new RegExp(`^${label}(?=[\\s:=]|$)`, 'i'), '').replace(new RegExp(`(^|\\s)${label}[\\s:=]*$`, 'i'), '').replace(/^[\s*=:]+|[\s*=:]+$/g, '');
+    const name = strip(after) || strip(before);
+    return /^(hash|checksum|digest)$/i.test(name) ? '' : name;
+  }
+
   /** Every hash in a block of text, with the file name written on the same line (or in a certutil "hash of NAME:" line). */
   function extractHashes(text) {
     const out = [];
@@ -22,16 +34,14 @@
       if (!line || line.startsWith('#')) continue;
       const of = /hash of (.+?):?\s*$/i.exec(line);
       if (of && !/[0-9a-f]{32,}/i.test(line)) { pending = of[1].trim(); continue; }
-      let hex = null, rest = line;
+      let hex = null, name = '';
       const joined = line.replace(/[\s:]+/g, '');
-      if (/^[0-9a-f]{2,8}([\s:]+[0-9a-f]{2,8})+$/i.test(line) && L.hasOwn(ALGOS, joined.length)) { hex = joined; rest = ''; }
+      if (/^[0-9a-f]{2,8}([\s:]+[0-9a-f]{2,8})+$/i.test(line) && L.hasOwn(ALGOS, joined.length)) hex = joined;
       else {
         const runs = (line.match(/[0-9a-f]+/gi) || []).filter(r => L.hasOwn(ALGOS, r.length));
-        if (runs.length) { hex = runs[0]; rest = line.replace(hex, ' '); }
+        if (runs.length) { hex = runs[0]; name = nameBeside(line, hex); }
       }
       if (!hex || !L.hasOwn(ALGOS, hex.length)) continue;
-      const bsd = /\((.+)\)/.exec(rest);
-      let name = bsd ? bsd[1] : rest.replace(/\b(sha-?(1|256|384|512)|md5)\b/gi, ' ').replace(/^[\s*=:]+|[\s*=:]+$/g, '').replace(/\s{2,}/g, ' ');
       if (!name) name = pending;
       pending = null;
       out.push({ hash: hex.toLowerCase(), name: name || null, algo: ALGOS[hex.length] });
@@ -41,14 +51,16 @@
 
   const base = n => String(n || '').split(/[\\/]/).pop().toLowerCase();
 
+  /** The command that prints a file's hash, with characters the shell would act on escaped in the file name. */
   function command(os, name, algo) {
     const file = name || 'your-file.zip';
+    const shFile = file.replace(/[^\p{L}\p{N}._+,@%\/:=-]/gu, '\\$&');
     const a = algo.replace('-', '');
     if (os === 'windows') return [`Command Prompt:  certutil -hashfile "%USERPROFILE%\\Downloads\\${file}" ${algo === 'SHA-1' ? 'SHA1' : a}`,
-      `PowerShell:      Get-FileHash "$HOME\\Downloads\\${file}" -Algorithm ${a}`];
+      `PowerShell:      Get-FileHash "$HOME\\Downloads\\${file.replace(/[`$]/g, '`$&')}" -Algorithm ${a}`];
     const bits = algo === 'MD5' ? null : algo.split('-')[1] === '1' ? '1' : algo.split('-')[1];
-    if (os === 'mac') return [`Terminal:  ${bits ? `shasum -a ${bits}` : 'md5'} ~/Downloads/${file.replace(/ /g, '\\ ')}`];
-    return [`Terminal:  ${bits ? `sha${bits}sum` : 'md5sum'} ~/Downloads/${file.replace(/ /g, '\\ ')}`];
+    if (os === 'mac') return [`Terminal:  ${bits ? `shasum -a ${bits}` : 'md5'} ~/Downloads/${shFile}`];
+    return [`Terminal:  ${bits ? `sha${bits}sum` : 'md5sum'} ~/Downloads/${shFile}`];
   }
 
   function firstDiff(a, b) { for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return i; return -1; }
