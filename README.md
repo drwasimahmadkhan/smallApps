@@ -15,6 +15,7 @@ Each idea is listed on the showcase website with its status. An idea is marked *
 
 ## Using the apps
 
+- **[Calculator & Converter suite](web/suites/calculator-converter/)** merges 65 of the web apps into 15 tools with one search box. Open `web/suites/calculator-converter/index.html`, or use it on the website.
 - **Web apps** open in any browser, work offline and keep your data on your device. Open `web/apps/<app>/index.html` directly. The showcase website (GitHub Pages) is ready to deploy but is **not live yet**: GitHub Pages needs the repository to be public, or a paid GitHub plan for a private one.
 - **Windows apps** build into single `.exe` files. There is no GitHub release yet. Until there is:
   - **Download from CI:** open the **Actions** tab, pick the newest green **CI** run on `main`, and download the `windows-exe` artifact at the bottom of the run page (you need to be signed in to GitHub). It is a zip holding the `.exe` of every app changed in that push. Artifacts are kept for 90 days.
@@ -27,7 +28,7 @@ Each idea is listed on the showcase website with its status. An idea is marked *
 | Folder | What is in it |
 |---|---|
 | `catalog/` | The 1000 ideas (`source/*.txt`) and the generated `ideas.json` the site reads |
-| `web/` | Web apps (`apps/<slug>/logic.js` + tests) and the shared form runtime |
+| `web/` | Web apps (`apps/<slug>/logic.js` + tests), suites that merge them (`suites/<id>/`) and the shared form runtime |
 | `windows/` | Windows apps (`apps/<slug>/core.py`, `app.py`, tests) and the shared tkinter shell |
 | `android/` | Android apps (Kotlin) and the shared form activity |
 | `site/`, `index.html` | The showcase website |

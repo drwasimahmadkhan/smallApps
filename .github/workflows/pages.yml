@@ -31,7 +31,7 @@ jobs:
           cp index.html _site/
           cp -r site _site/site
           cp catalog/ideas.json _site/catalog/
-          cp -r web/apps web/shared _site/web/
+          cp -r web/apps web/suites web/shared _site/web/
           find _site -name '*.test.js' -delete
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
