@@ -106,3 +106,27 @@ def test_bad_settings_and_files_are_refused(tmp_path):
         core.summary({"log": str(tmp_path / "none.csv"), "group": "By app"})
     with pytest.raises(InputError, match="before the From date"):
         core.summary({"log": str(tmp_path / "none.csv"), "group": "By app", "from": "2026-12-10", "to": "2026-12-01"})
+
+
+def test_away_time_is_moved_even_when_the_row_was_already_closed():
+    # Word in front from 10:00:00, last key press at 100 s, "away" after 5 minutes = at 400 s. Rows are closed every
+    # 300 s, so the untouched time is spread over two rows: 100-300 s and 300-400 s. By hand: Word 100 s, away 300 s.
+    tr = core.Tracker(*core.settings("5", "5"), titles=False)
+    for m in range(0, 401, 5):
+        tr.step(m, at(m), WORD, idle_secs=max(0, m - 100))
+        if m == 350:
+            assert tr.take_rows() == []      # not written yet: it may turn out to be away time
+    tr.stop()
+    assert tr.take_rows() == [["2026-12-18", "10:00:00", "10:01:40", "100", "WINWORD.EXE", ""],
+                              ["2026-12-18", "10:01:40", "10:05:00", "200", core.AWAY, ""],
+                              ["2026-12-18", "10:05:00", "10:06:40", "100", core.AWAY, ""]]
+    assert (tr.totals["WINWORD.EXE"], tr.totals[core.AWAY]) == (100, 300)
+
+
+def test_a_row_is_written_as_soon_as_the_pc_is_touched_again():
+    tr = core.Tracker(*core.settings("5", "5"), titles=False)
+    for m in range(0, 351, 5):
+        tr.step(m, at(m), WORD, idle_secs=max(0, m - 100))   # untouched for 250 s: reading, not away
+    tr.step(355, at(355), WORD, idle_secs=0)
+    assert tr.take_rows() == [["2026-12-18", "10:00:00", "10:05:00", "300", "WINWORD.EXE", ""]]
+    assert tr.totals[core.AWAY] == 0

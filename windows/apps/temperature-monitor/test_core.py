@@ -85,3 +85,11 @@ def test_bad_settings_are_refused():
     if app.os.name != "nt":
         with pytest.raises(InputError, match="Windows only"):
             app.compute({"readings": "1", "every": "1", "unit": "°C", "warn": "85"})
+
+
+def test_two_counter_zones_that_differ_only_in_their_number_stay_apart():
+    # Only the ACPI list adds "_0" to a name; in the counters "TZ_0" and "TZ_1" are two zones. 301.0 K = 27.85 °C.
+    assert core.zone_key("ACPI\\ThermalZone\\TZ_1_0") == core.zone_key("\\_TZ.TZ_1") == "TZ_1"
+    zones = core.collect([{"Perf": [{"Name": "\\_TZ.TZ_0", "HighPrecisionTemperature": 3010},
+                                    {"Name": "\\_TZ.TZ_1", "HighPrecisionTemperature": 3610}]}])
+    assert [(z.key, z.readings) for z in zones] == [("TZ_0", [27.85]), ("TZ_1", [87.85])]

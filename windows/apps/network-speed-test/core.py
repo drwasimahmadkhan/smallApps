@@ -13,6 +13,7 @@ through it (except for this PC's own addresses, 127.x.x.x / localhost).
 """
 from __future__ import annotations
 
+import http.client
 import ipaddress
 import os
 import socket
@@ -104,6 +105,8 @@ def _friendly(e: Exception, url: str) -> str:
     host = urllib.parse.urlsplit(url).netloc
     if isinstance(e, urllib.error.HTTPError):
         return f"The server at {host} answered {e.code} {e.reason}. Check the address."
+    if isinstance(e, http.client.HTTPException) and not isinstance(e, OSError):
+        return f"{host} did not answer like a web server. Check the address and the port."
     reason = getattr(e, "reason", e)
     if isinstance(reason, (socket.timeout, TimeoutError)) or isinstance(e, (socket.timeout, TimeoutError)):
         return f"{host} did not answer in time. Check the address and your connection."
@@ -120,7 +123,7 @@ def download(url: str, max_bytes: int, max_seconds: float, timeout: float = 15, 
     t0 = clock()
     try:
         resp = opener_for(url).open(req, timeout=timeout)
-    except (urllib.error.URLError, OSError, ValueError) as e:
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as e:
         fail("Download: " + _friendly(e, url))
     got, stopped = 0, ""
     with resp:
@@ -131,6 +134,8 @@ def download(url: str, max_bytes: int, max_seconds: float, timeout: float = 15, 
                 part = resp.read(min(CHUNK, max_bytes - got))
                 now = clock()
                 if not part:
+                    if resp.length:            # the server promised more bytes than it sent
+                        stopped = "the connection broke off"
                     break
                 if first is None:
                     first = now
@@ -141,7 +146,7 @@ def download(url: str, max_bytes: int, max_seconds: float, timeout: float = 15, 
                 if now - t1 >= max_seconds:
                     stopped = "time limit reached"
                     break
-        except (OSError, ValueError) as e:
+        except (http.client.HTTPException, OSError, ValueError) as e:
             if got == 0:
                 fail("Download: " + _friendly(e, url))
             stopped = "the connection broke off"
@@ -167,7 +172,7 @@ def upload(url: str, size: int, timeout: float = 15, clock=time.perf_counter) ->
         with opener_for(url).open(req, timeout=timeout) as resp:
             t1 = clock()
             resp.read(64 * 1024)
-    except (urllib.error.URLError, OSError, ValueError) as e:
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as e:
         fail("Upload: " + _friendly(e, url) + " (the server must accept uploads, e.g. an HTTP POST endpoint).")
     return Measure("Upload", size, max(0.0, t1 - t0), (t1 - t0) * 1000)
 

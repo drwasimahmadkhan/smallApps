@@ -97,3 +97,15 @@ def test_blank_and_repeated_headings_shown_but_saved_unchanged(tmp_path):
     r = run(tmp_path, "set 1 #3 = z", data, "h.csv", save_to=str(out))
     assert r.columns == ["#", "Name", "Column 2", "Name (2)"]
     assert out.read_bytes() == b"Name,,Name\r\na,b,z\r\n"
+
+
+def test_nan_cells_do_not_scramble_a_number_sort(tmp_path):
+    # Numbers in order, cells that hold no number (NaN, as other programs export gaps) last with the blanks.
+    t = core.parse("n\n10\nNaN\n9\n\"\"\n1\nnan\n100\n")
+    assert core.apply(t, "sort by n") == ["Sorted by n (numbers, smallest first)"]
+    assert [r[0] for r in t.rows] == ["1", "9", "10", "100", "NaN", "", "nan"]
+    core.apply(t, "sort by n desc")
+    assert [r[0] for r in t.rows] == ["100", "10", "9", "1", "NaN", "", "nan"]
+    t = core.parse("n\nb\nnan\na\n")          # not a number column: nan is just a word
+    core.apply(t, "sort by n")
+    assert [r[0] for r in t.rows] == ["a", "b", "nan"]

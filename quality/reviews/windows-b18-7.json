@@ -37,7 +37,7 @@
   },
   "windows/volume-mixer-shortcuts": {
     "useful": 7, "complete": 7, "correct": 8, "edges": 8,
-    "note": "Checked by hand: 'Chrome.exe = 30%' sets chrome to 0.30, 'master = +10' raises the master by 0.10, 'vlc = - 5' lowers by 0.05, 'spotify=mute'/'unmute'/'toggle' work; with the master at 50% an app at 20% is reported as about 10% heard, and a muted app as '0% (muted)'. Numbers go to the C# helper with InvariantCulture so a PC using a decimal comma still gets 0.5. Limits: per-app volume uses the Core Audio COM interfaces through a small C# helper compiled by PowerShell Add-Type, which was not run on a real PC here and takes about a second each time; only apps currently playing sound (with an audio session) can be changed; default output device only.",
+    "note": "Checked by hand: 'Chrome.exe = 30%' sets chrome to 0.30, 'master = +10' raises the master by 0.10, 'vlc = - 5' lowers by 0.05, 'spotify=mute'/'unmute'/'toggle' work; with the master at 50% an app at 20% is reported as about 10% heard, and a muted app as '0% (muted)'. Numbers go to the C# helper with InvariantCulture so a PC using a decimal comma still gets 0.5. Limits: per-app volume uses the Core Audio COM interfaces through a small C# helper compiled by PowerShell Add-Type, which was not run on a real PC here and takes about a second each time; only apps currently playing sound (with an audio session) can be changed; default output device only. Re-audit: 'zoom.exe=100%, chrome = -20; master=mute' reads as three changes; no new problems found in the logic. Not re-tested on Windows.",
     "fixed": ["a muted app was reported as still heard at its slider level; it now shows 0% (muted)"],
     "drop": false
   },
