@@ -89,7 +89,13 @@ abstract class SpecActivity : Activity() {
         root.addView(form)
         results = card()
         root.addView(results, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(14) })
-        setContentView(ScrollView(this).apply { setBackgroundColor(bg); addView(root) })
+        // targetSdk 35 draws edge to edge on Android 15: fitsSystemWindows pads the screen for the
+        // navigation bar and the keyboard, so the last field and the Copy button are never hidden behind them.
+        setContentView(ScrollView(this).apply {
+            setBackgroundColor(bg)
+            fitsSystemWindows = true
+            addView(root)
+        })
         render()
     }
 
@@ -113,6 +119,12 @@ abstract class SpecActivity : Activity() {
         val e = getSharedPreferences("values", Context.MODE_PRIVATE).edit()
         spec.toSave(values).forEach { (k, v) -> if (v == null) e.remove(k) else e.putString(k, v) }
         e.apply()
+    }
+
+    override fun onDestroy() {
+        // Drop a pending recompute or permission answer, so nothing runs on (or keeps alive) a closed screen.
+        handler.removeCallbacksAndMessages(null)
+        super.onDestroy()
     }
 
     /** Called when the user presses Reset, before the screen is rebuilt; live parts clear their own data here. */
