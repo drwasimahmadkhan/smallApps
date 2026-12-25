@@ -49,6 +49,6 @@ fun buildSpec() = AppSpec(
         note = (if (late in 1..15) "Today is $late days past the expected start; add the start date once your period comes. " else "") +
             (if (late > 15) "No start has been logged for ${day - 1} days, so the next date is projected from your average cycle. " else "") +
             (if (spread > 7) "Your cycle length varies by $spread days, so these dates are rougher than usual. " else "") +
-            "Fertile days assume ovulation about 14 days before the next period (the usual textbook estimate). Predictions are estimates and are not birth control. Everything stays on this phone.",
+            "Fertile days assume ovulation about 14 days before the next period (the usual textbook estimate). Predictions are estimates and are not birth control. Android cloud backup is disabled for your cycle data.",
     )
 }

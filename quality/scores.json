@@ -24311,8 +24311,8 @@
     "edges": 9
    },
    "measured": {
-    "tests": 4,
-    "asserts": 19,
+    "tests": 5,
+    "asserts": 20,
     "errors": 6,
     "validate": 7,
     "inputs": 3,
@@ -24663,8 +24663,8 @@
     "edges": 8
    },
    "measured": {
-    "tests": 5,
-    "asserts": 23,
+    "tests": 6,
+    "asserts": 24,
     "errors": 5,
     "validate": 7,
     "inputs": 3,

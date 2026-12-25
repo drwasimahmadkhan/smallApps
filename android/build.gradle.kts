@@ -165,11 +165,44 @@ subprojects {
                     java.srcDirs(rootDir.resolve("features/reminders/java"))
                 }
             }
+            // Release signing comes from environment variables so no keystore or password is committed:
+            // RELEASE_KEYSTORE_PATH (absolute, or relative to android/), RELEASE_KEYSTORE_PASSWORD,
+            // RELEASE_KEY_ALIAS and RELEASE_KEY_PASSWORD. When they are absent or incomplete the release
+            // variant falls back to the debug signing config so ordinary and CI builds still install.
+            val keystorePath = System.getenv("RELEASE_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+            val keystorePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() }
+            val keyAlias = System.getenv("RELEASE_KEY_ALIAS")?.takeIf { it.isNotBlank() }
+            val keyPassword = System.getenv("RELEASE_KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+            val missingSigningVars = listOf(
+                "RELEASE_KEYSTORE_PATH" to keystorePath,
+                "RELEASE_KEYSTORE_PASSWORD" to keystorePassword,
+                "RELEASE_KEY_ALIAS" to keyAlias,
+                "RELEASE_KEY_PASSWORD" to keyPassword,
+            ).filter { it.second == null }.map { it.first }
+            val keystoreFile = keystorePath?.let { rootProject.file(it) }
+            val useReleaseSigning = missingSigningVars.isEmpty() && keystoreFile != null && keystoreFile.isFile
+            if (!useReleaseSigning && !rootProject.extra.has("releaseSigningFallbackLogged")) {
+                rootProject.extra["releaseSigningFallbackLogged"] = true
+                val reason = when {
+                    missingSigningVars.isNotEmpty() -> "missing env ${missingSigningVars.joinToString(", ")}"
+                    else -> "keystore file not found"
+                }
+                logger.warn("Release signing not configured ($reason); release builds fall back to debug signing.")
+            }
+            if (useReleaseSigning) {
+                signingConfigs.create("release") {
+                    storeFile = keystoreFile
+                    storePassword = keystorePassword
+                    this.keyAlias = keyAlias
+                    this.keyPassword = keyPassword
+                }
+            }
             buildTypes {
                 getByName("release") {
-                    isMinifyEnabled = false
-                    // Unsigned-by-default builds are signed with the debug key so they install for testing.
-                    signingConfig = signingConfigs.getByName("debug")
+                    isMinifyEnabled = true
+                    isShrinkResources = true
+                    proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+                    signingConfig = if (useReleaseSigning) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
                 }
             }
             compileOptions {

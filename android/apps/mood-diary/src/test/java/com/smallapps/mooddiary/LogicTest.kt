@@ -10,6 +10,10 @@ import java.time.LocalDate
 class LogicTest {
     private fun run(m: Map<String, String> = emptyMap()) = buildSpec().let { it.compute(it.defaults() + ("today" to "2026-12-16") + m) }
 
+    @Test fun privacyNote() {
+        assertTrue(run().note.contains("Android cloud backup is disabled for your diary."))
+    }
+
     @Test fun week() {
         // 10 to 16 Dec: 3 + 4 + 5 + 4 + 2 + 3 + 4 = 25 / 7 = 3.57 -> 3.6 (good). The week before has 8 Dec (3) and 9 Dec (2) = 2.5, so +1.1.
         val o = run()

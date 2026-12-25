@@ -9,6 +9,10 @@ import org.junit.Test
 class LogicTest {
     // Gaps 28, 29, 27, 29 -> average 28 (rounded from 28.25). 24 Nov + 28 days = 22 Dec; ovulation 8 Dec, fertile 3 to 9 Dec.
     private fun run(m: Map<String, String> = emptyMap()) = buildSpec().let { it.compute(it.defaults() + ("today" to "2026-12-16") + m) }
+    @Test fun privacyNote() {
+        assertTrue(run().note.contains("Android cloud backup is disabled for your cycle data."))
+    }
+
     @Test fun next() {
         val o = run()
         assertEquals("Tuesday, 22 December 2026", o.items[0].second); assertEquals("28 days", o.items[1].second); assertEquals("23", o.items[2].second)
