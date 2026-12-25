@@ -100,7 +100,7 @@
   "complete": 7,
   "correct": 8,
   "edges": 8,
-  "note": "Defaults on 16 Dec 2026: tourist checklist has 17 documents; travel Mon 15 Mar 2027 with 15 working days of processing means apply by Mon 22 Feb 2027 (counted back weekday by weekday from Fri 12 Mar), 68 days away; return 29 Mar + 6 months = 29 Sep 2027 but the passport ends 10 Aug 2027, so it is flagged too short; bank statement window 16 Jun to 16 Dec 2026. Schengen list includes EUR 30,000 insurance, Umrah list the meningitis ACWY certificate, all lists the polio certificate needed to leave Pakistan. Honest limit stated in the app: embassy lists vary and change, so these are common documents, the passport rule (months) is an input, and extra embassy items can be added.",
+  "note": "Defaults on 16 Dec 2026: tourist checklist has 17 documents; travel Mon 15 Mar 2027 with 15 working days of processing means apply by Mon 22 Feb 2027 (counted back weekday by weekday from Fri 12 Mar), 68 days away; return 29 Mar + 6 months = 29 Sep 2027 but the passport ends 10 Aug 2027, so it is flagged too short; bank statement window 16 Jun to 16 Dec 2026. Schengen list includes EUR 30,000 insurance, Umrah list the meningitis ACWY certificate, all lists the polio certificate needed to leave Pakistan. Honest limit stated in the app: embassy lists vary and change, so these are common documents, the passport rule (months) is an input, and extra embassy items can be added. Re-audit: a trip already under way showed 'leaving in -5 days'; it now says 'left 5 days ago', and one day is written '1 day'.",
   "fixed": [],
   "drop": false
  },

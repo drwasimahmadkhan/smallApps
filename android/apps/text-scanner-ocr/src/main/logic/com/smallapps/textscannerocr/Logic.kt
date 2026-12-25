@@ -30,22 +30,26 @@ const val LIMITS = "Reads clean printed English letters (A-Z, a-z), digits and t
 /** A run of characters that could be a number with letters misread inside it (O for 0, l for 1). */
 private val TOKEN = Regex("""[0-9A-Za-z|][0-9A-Za-z|,./:-]*""")
 
+/** "12B", "10D." or "35/14B": a letter after a house or flat number, not a misread digit. */
+private val HOUSE = Regex("""[\d/-]*\d[BD][,.:/-]*""")
+
 private val TO_DIGIT = mapOf('O' to '0', 'o' to '0', 'D' to '0', 'I' to '1', 'l' to '1', '|' to '1', 'S' to '5', 'B' to '8')
 
 /**
  * Inside a word that is mostly digits (at least two digits, more digits than letters, and every letter one that is
  * often a misread digit) the letters become digits: "1O,5OO" -> "10,500", "O3OO-l234567" -> "0300-1234567".
- * Words such as "BOOK", "Rs" or "A4" are left alone.
+ * Words such as "BOOK", "Rs" or "A4" are left alone, and so are house numbers such as "12B" or "35/14D".
  */
 fun fixNumbers(text: String): String = TOKEN.replace(text) { m ->
     val t = m.value
+    if (HOUSE.matches(t)) return@replace t
     val digits = t.count { it.isDigit() }
     val letters = t.filter { it.isLetter() || it == '|' }
     if (digits >= 2 && digits > letters.length && letters.all { it in TO_DIGIT }) t.map { TO_DIGIT[it] ?: it }.joinToString("") else t
 }
 
 private val SPLIT_END = Regex("""([A-Za-z]+)-$""")
-private val NEXT_START = Regex("""^([a-z]+)(.*)$""")
+private val NEXT_START = Regex("""^([a-z]\S*)(.*)$""") // with its full stop or comma
 
 /** Lines as scanned, but a word cut with a hyphen at a line's end ("infor-" / "mation is") is put back together. */
 fun joinHyphens(lines: List<String>): List<String> {

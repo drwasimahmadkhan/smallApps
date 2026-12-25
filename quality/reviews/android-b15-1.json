@@ -61,7 +61,7 @@
   "complete": 7,
   "correct": 9,
   "edges": 8,
-  "note": "Checked by hand: 09:00-17:00 every 20 min = 24 steps, the one at 17:00 is the end of work -> 23 breaks (09:20 to 16:40), 23 x 20 s = 7 min 40 s; 20 ft = 6.1 m; night shift 22:00-06:00 every 30 min -> 15 breaks, last 05:30 next day. Live timer: 20 minutes of work, beep, 20-second look-away countdown, beep, saves the break, repeats; 'Break now' jumps to a break. Honest limit (in the app's note): with no notification or alarm permission it cannot remind you in the background, so it works when left open on the desk while you use a computer or read; the screen stays on while it runs.",
+  "note": "Checked by hand: 09:00-17:00 every 20 min = 24 steps, the one at 17:00 is the end of work -> 23 breaks (09:20 to 16:40), 23 x 20 s = 7 min 40 s; 20 ft = 6.1 m; night shift 22:00-06:00 every 30 min -> 15 breaks, last 05:30 next day. Live timer: 20 minutes of work, beep, 20-second look-away countdown, beep, saves the break, repeats; 'Break now' jumps to a break. Honest limit (in the app's note): with no notification or alarm permission it cannot remind you in the background, so it works when left open on the desk while you use a computer or read; the screen stays on while it runs. Re-audit: 09:00 to 17:00 every 20 minutes is 23 breaks (none at 17:00 itself), 7 min 40 s in all; no new problems. Not re-tested on a phone.",
   "fixed": [
    "Three-button row overflowed on narrow phones; buttons now shrink and long labels wrap"
   ],
@@ -94,8 +94,9 @@
   "complete": 7,
   "correct": 8,
   "edges": 8,
-  "note": "Checked by hand on the sample notes: 4 tasks, 1 done, 2 plain points, 36 words; per person Sara 1 open 1 done, Usman 1 open, Bilal 1 open; share text in numbered, bullet and plain styles. Drawing maths tested: Ramer-Douglas-Peucker keeps the corner of an L (distance 20/sqrt 2 = 14.1) and drops a 1-unit wobble; smoothing midpoints; save/load round trip and damaged saves refused. Live part: finger drawing in 4 colours and an eraser, thin/thick, undo, hold-to-clear, saved on the phone, Share notes (text) and Share drawing. Limits: Share drawing saves the picture through MediaStore, which needs no permission only on Android 10+; on Android 8-9 the app says so and suggests a screenshot. No multi-page boards.",
+  "note": "Checked by hand on the sample notes: 4 tasks, 1 done, 2 plain points, 36 words; per person Sara 1 open 1 done, Usman 1 open, Bilal 1 open; share text in numbered, bullet and plain styles. Drawing maths tested: Ramer-Douglas-Peucker keeps the corner of an L (distance 20/sqrt 2 = 14.1) and drops a 1-unit wobble; smoothing midpoints; save/load round trip and damaged saves refused. Live part: finger drawing in 4 colours and an eraser, thin/thick, undo, hold-to-clear, saved on the phone, Share notes (text) and Share drawing. Limits: Share drawing saves the picture through MediaStore, which needs no permission only on Android 10+; on Android 8-9 the app says so and suggests a screenshot. No multi-page boards. Re-audit: a stroke to 1000 and back to 50 along one line was simplified to 0-50, so most of it vanished on lifting the finger; the turn is now kept.",
   "fixed": [
+   "strokes drawn back over themselves lost most of their length",
    "An e-mail address in a task (ali@gmail.com) was read as a person 'gmail.com'; mentions now need @ at the start of a word, with a test",
    "Strokes dragged past the board edge could save points that failed to load and wiped the board; points are now kept on the board",
    "Very long single strokes are capped so simplifying cannot recurse too deep"

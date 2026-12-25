@@ -116,7 +116,7 @@
   "complete": 7,
   "correct": 9,
   "edges": 9,
-  "note": "Checked by hand: 3:00 warm-up + 2 sets x 8 x (40 + 20 s) + 1:00 between sets + 2:00 cool-down = 22:00; work 16 x 40 = 10:40 (48%); set 2 round 1 starts at 12:00, cool-down at 20:00. Tabata 8 x (20 + 10) = 4:00, work 2:40 (67%), 2 : 1. Limits (honest, the tagline promises beeps): this framework has no live timer, sound or notifications, so the app builds the full interval plan with start times to follow on the phone's stopwatch or to type into the phone's own timer; the note says it cannot beep. Every round is work then rest (Tabata-style), with an optional extra rest between sets.",
+  "note": "Checked by hand: 3:00 warm-up + 2 sets x 8 x (40 + 20 s) + 1:00 between sets + 2:00 cool-down = 22:00; work 16 x 40 = 10:40 (48%); set 2 round 1 starts at 12:00, cool-down at 20:00. Tabata 8 x (20 + 10) = 4:00, work 2:40 (67%), 2 : 1. Limits (honest, the tagline promises beeps): this framework has no live timer, sound or notifications, so the app builds the full interval plan with start times to follow on the phone's stopwatch or to type into the phone's own timer; the note says it cannot beep. Every round is work then rest (Tabata-style), with an optional extra rest between sets. Re-audit: 2 sets of 8 x 40/20 with 3:00, 1:00 and 2:00 is 22:00; no wrong results. The tagline still promises beeps that the app does not make (the note says so).",
   "fixed": [
    "Settings within each field's limits (20 sets x 50 rounds x 5 min) made a 89-hour, 2,000-row plan; sessions over 4 hours are now refused with the length shown (test added)"
   ],

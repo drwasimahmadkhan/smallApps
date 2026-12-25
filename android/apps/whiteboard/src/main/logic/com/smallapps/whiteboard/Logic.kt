@@ -24,12 +24,15 @@ data class Stroke(val pen: Int, val width: Int, val points: List<Pair<Int, Int>>
 /** Most points a board keeps (after simplifying), so saving stays quick. */
 const val MAX_POINTS = 30_000
 
-/** Distance from [p] to the line through [a] and [b] (to [a] itself when they are the same point). */
+/** Distance from [p] to the straight piece between [a] and [b]: beyond one of its ends, the distance to that end. */
 fun distance(p: Pair<Int, Int>, a: Pair<Int, Int>, b: Pair<Int, Int>): Double {
     val dx = (b.first - a.first).toDouble(); val dy = (b.second - a.second).toDouble()
+    val px = (p.first - a.first).toDouble(); val py = (p.second - a.second).toDouble()
     val len = hypot(dx, dy)
-    if (len == 0.0) return hypot((p.first - a.first).toDouble(), (p.second - a.second).toDouble())
-    return abs(dy * (p.first - a.first) - dx * (p.second - a.second)) / len
+    val along = if (len == 0.0) 0.0 else (px * dx + py * dy) / len // how far along the piece p lies
+    if (along <= 0.0) return hypot(px, py)
+    if (along >= len) return hypot(px - dx, py - dy)
+    return abs(dy * px - dx * py) / len
 }
 
 /**

@@ -149,7 +149,7 @@
   "complete": 7,
   "correct": 9,
   "edges": 8,
-  "note": "Re-audit: defaults (136/86, 132/84, 128/82, 126/80, 124/79) average 129.2/82.2 -> 129/82, stage 1 by ACC/AHA 2017 because the bottom is 80-89; first two vs last two top numbers 134 -> 125 = going down; pulse 365/5 = 73. Boundaries checked against the 2017 table: 129/79 elevated, 120/80 stage 1, 139/89 stage 1, 140/70 and 110/90 stage 2, 150/121 very high. Limits: no date-in-future check (there is no today field); the trend compares first and second half of all readings.",
+  "note": "Re-audit: defaults (136/86, 132/84, 128/82, 126/80, 124/79) average 129.2/82.2 -> 129/82, stage 1 by ACC/AHA 2017 because the bottom is 80-89; first two vs last two top numbers 134 -> 125 = going down; pulse 365/5 = 73. Boundaries checked against the 2017 table: 129/79 elevated, 120/80 stage 1, 139/89 stage 1, 140/70 and 110/90 stage 2, 150/121 very high. Limits: no date-in-future check (there is no today field); the trend compares first and second half of all readings. Re-audit: the five default readings average 129/82, stage 1, and the trend from 134 to 125 is going down; no new problems.",
   "fixed": [
    "the first result said only 'Average' although it averages the last N readings; now labelled 'Average of the last N'",
    "added boundary tests for each category"

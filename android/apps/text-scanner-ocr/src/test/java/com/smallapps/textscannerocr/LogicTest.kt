@@ -129,4 +129,14 @@ class LogicTest {
         assertEquals(0, Ocr.read(GreyImage(0, 0, ByteArray(0))).lines)
     }
 
+    @Test fun houseNumbersKeepTheirLetter() {
+        assertEquals("House 12B, Block 10D. Flat 35/14B", fixNumbers("House 12B, Block 10D. Flat 35/14B"))
+        // Letters inside a number, or that no address uses, are still fixed.
+        assertEquals("Rs 1,850 and 250", fixNumbers("Rs 1,B50 and 25O"))
+    }
+
+    @Test fun punctuationMovesUpWithTheRestOfASplitWord() {
+        assertEquals(listOf("the information.", "It is here"), joinHyphens(listOf("the infor-", "mation. It is here")))
+        assertEquals("the information, and more", tidy("the infor-\nmation, and more", JOIN, true, true).text)
+    }
 }
