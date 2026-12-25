@@ -30,6 +30,8 @@ val allowedPermissions = listOf(
     "android.permission.CAMERA",
     "android.permission.POST_NOTIFICATIONS",
     "android.permission.VIBRATE",
+    "android.permission.ACCESS_BACKGROUND_LOCATION",
+    "android.permission.ACCESS_NOTIFICATION_POLICY",
 )
 
 // Hardware a permission implies, declared as not required so the app still installs on phones without it.
@@ -47,6 +49,9 @@ fun appPermissions(file: java.io.File): List<String> {
     }
     if ("android.permission.ACCESS_FINE_LOCATION" in names && "android.permission.ACCESS_COARSE_LOCATION" !in names) {
         throw GradleException("$file: android.permission.ACCESS_FINE_LOCATION needs android.permission.ACCESS_COARSE_LOCATION on its own line too")
+    }
+    if ("android.permission.ACCESS_BACKGROUND_LOCATION" in names && "android.permission.ACCESS_FINE_LOCATION" !in names) {
+        throw GradleException("$file: android.permission.ACCESS_BACKGROUND_LOCATION needs android.permission.ACCESS_FINE_LOCATION too")
     }
     return names
 }

@@ -18,7 +18,7 @@ Review (scored by a reviewer against the app's purpose, 40 points), from quality
 
 An app passes when it meets every automated minimum, has a review, and scores at least 70.
 
-**991 of 991 built apps pass. Average score 93.5/100.**
+**1000 of 1000 built apps pass. Average score 93.5/100.**
 
 Regenerate with `python quality/score.py`. CI runs `python quality/score.py --check`.
 
@@ -75,7 +75,9 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Device Info | android | 92 | pass |
 | Digital Detox Timer | android | 92 | pass |
 | Discount Calculator (mobile) | android | 96 | pass |
+| Do Not Disturb Scheduler | android | 93 | pass |
 | Doctor Visit Notes | android | 93 | pass |
+| Document Scanner | android | 94 | pass |
 | Donation Tracker | android | 96 | pass |
 | Electricity Bill Calculator (PK) | android | 91 | pass |
 | Emergency SOS | android | 94 | pass |
@@ -110,6 +112,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | HIIT Interval Timer | android | 91 | pass |
 | Habit Breaker | android | 93 | pass |
 | Habit Tracker | android | 93 | pass |
+| Hadith of the Day | android | 92 | pass |
 | Hajj & Umrah Guide | android | 91 | pass |
 | Health Records Vault | android | 93 | pass |
 | Heart Rate Zones | android | 94 | pass |
@@ -123,6 +126,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Income Tax Calculator (PK) | android | 94 | pass |
 | Inventory (mobile) | android | 93 | pass |
 | Invoice Maker (mobile) | android | 93 | pass |
+| Islamic Duas Collection | android | 92 | pass |
 | Islamic Inheritance (mobile) | android | 92 | pass |
 | Journal | android | 91 | pass |
 | Kids ABC | android | 93 | pass |
@@ -155,6 +159,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Notes | android | 94 | pass |
 | Offline Notes for Trips | android | 92 | pass |
 | Order Book | android | 94 | pass |
+| PDF Viewer (lite) | android | 93 | pass |
 | Packing Checklist | android | 93 | pass |
 | Packing List | android | 91 | pass |
 | Parking Spot Saver | android | 91 | pass |
@@ -197,6 +202,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Receipts Keeper | android | 91 | pass |
 | Recipe Book | android | 92 | pass |
 | Recurring Deposit Calculator | android | 92 | pass |
+| Reminder by Location | android | 92 | pass |
 | Rent Tracker | android | 93 | pass |
 | Rental Tracker | android | 92 | pass |
 | Road Trip Splitter | android | 93 | pass |
@@ -238,6 +244,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Tailor Measurements | android | 93 | pass |
 | Tasbeeh Counter | android | 94 | pass |
 | Tenant Manager | android | 94 | pass |
+| Text Scanner (OCR) | android | 90 | pass |
 | Time Tracker | android | 94 | pass |
 | Time Zone Helper | android | 95 | pass |
 | Timer Presets | android | 92 | pass |
@@ -369,6 +376,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Distance Calculator | web | 94 | pass |
 | Dividend Yield Calculator | web | 93 | pass |
 | Dockerfile Linter | web | 92 | pass |
+| Dosage by Weight Calculator | web | 94 | pass |
 | Drawing Pad | web | 92 | pass |
 | EXIF Remover | web | 92 | pass |
 | EXIF Viewer | web | 93 | pass |
@@ -943,6 +951,7 @@ Regenerate with `python quality/score.py`. CI runs `python quality/score.py --ch
 | Report Card Generator | windows | 94 | pass |
 | Requirements Checker | windows | 93 | pass |
 | Restaurant Order Taker | windows | 93 | pass |
+| Restore Point Creator | windows | 92 | pass |
 | Resume Formatter | windows | 93 | pass |
 | SQLite Browser (lite) | windows | 94 | pass |
 | SSH Key Generator | windows | 93 | pass |

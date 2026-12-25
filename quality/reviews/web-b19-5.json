@@ -1,0 +1,19 @@
+{
+ "web/dosage-by-weight-calculator": {
+  "useful": 8,
+  "complete": 8,
+  "correct": 9,
+  "edges": 9,
+  "note": "Checked by hand: 15 mg/kg x 12 kg = 180 mg; 120 mg/5 mL = 24 mg/mL so 7.5 mL exact, 7.4 mL on 0.2 mL marks (37 whole marks), 177.6 mg given, 720 mg a day in 4 doses. 33 lb x 0.45359237 = 14.9685 kg -> 224.53 mg -> 9.355 mL -> 9.3 mL on 0.1 marks. 40 mg/kg/day x 10 kg in 3 doses = 133.33 mg = 2.667 mL of 250 mg/5 mL -> 2.6 mL. Over-maximum cases (300 mg vs 250 mg single; 1,200 mg vs 1,000 mg daily) show only the red warning with no volume; exactly at the maximum is allowed. All figures in tests are made-up arithmetic examples, not doses for any medicine. Limits: no medicine names or doses are built in by design, so the app cannot catch a wrong mg/kg typed from a prescription; the red warning is the framework's error box (the only red display), so other numbers are hidden while it shows; liquids only (no tablets or splitting); inputs are remembered in the browser, so a caregiver must update the weight each time; mg/kg is capped at 100 per dose and 400 per day, doses a day at 12, one dose at 100 mL, weight at 150 kg.",
+  "fixed": [
+   "Floating point would round 2.4 mL on 0.2 mL marks down to 2.2 mL (2.4/0.2 = 11.999...); rounding now allows a tiny tolerance, with tests for 2.4/0.2 and 0.7/0.1",
+   "A dose smaller than one syringe mark would have rounded to 0 mL; it is now refused with advice to use finer markings",
+   "A per-day mg/kg split into few doses could pass the per-day ceiling yet exceed 100 mg/kg per dose; now refused",
+   "A maximum single dose larger than the maximum daily dose (a typing slip) is refused",
+   "No number has a default, so the app never shows a suggested dose; with nothing typed it explains what to enter instead of erroring",
+   "Implausible volumes over 100 mL per dose (usually a mistyped strength) are refused",
+   "The safety line is in every result note, in every warning, and in the feature list"
+  ],
+  "drop": false
+ }
+}
