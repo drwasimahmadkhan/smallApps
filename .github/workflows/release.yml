@@ -12,6 +12,10 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
+    # Optional Authenticode signing secrets. When they are absent the signing step is skipped.
+    env:
+      WINDOWS_CERTIFICATE_BASE64: ${{ secrets.WINDOWS_CERTIFICATE_BASE64 }}
+      WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,6 +26,25 @@ jobs:
           pip install -r requirements-dev.txt
           python -m pytest
           cmd /c build.bat all
+      # Signed only when both repository secrets are configured; never commit a certificate or key.
+      - name: Sign executables (optional; skipped unless signing secrets exist)
+        if: ${{ env.WINDOWS_CERTIFICATE_BASE64 != '' && env.WINDOWS_CERTIFICATE_PASSWORD != '' }}
+        working-directory: windows
+        shell: pwsh
+        run: |
+          $cert = Join-Path $env:RUNNER_TEMP 'smallapps-sign.pfx'
+          try {
+            [IO.File]::WriteAllBytes($cert, [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE_BASE64))
+            $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" -ErrorAction SilentlyContinue |
+              Sort-Object FullName -Descending | Select-Object -First 1
+            if (-not $signtool) { throw 'signtool.exe was not found in the Windows SDK' }
+            Get-ChildItem -Path dist\*.exe -File | ForEach-Object {
+              & $signtool.FullName sign /fd SHA256 /f $cert /p $env:WINDOWS_CERTIFICATE_PASSWORD /tr http://timestamp.digicert.com /td SHA256 $_.FullName
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
+          } finally {
+            Remove-Item -Force -ErrorAction SilentlyContinue $cert
+          }
       - uses: actions/upload-artifact@v4
         with: { name: windows-exe, path: windows/dist/*.exe }
 
@@ -32,6 +55,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
+      # APK signing is intentionally left disabled: it would need repository secrets
+      # (keystore, passwords and alias) and is skipped/not configured unless they exist.
       - name: Test then build all APKs
         working-directory: android
         run: |
@@ -47,7 +72,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { path: out }
+      - name: Create SHA-256 checksums for release artifacts
+        run: |
+          cd out
+          sha256sum windows-exe/*.exe android-apk/*.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" out/windows-exe/*.exe out/android-apk/*.apk --repo "${GITHUB_REPOSITORY}" --title "smallApps ${GITHUB_REF_NAME}" --generate-notes
+        run: gh release create "${GITHUB_REF_NAME}" out/windows-exe/*.exe out/android-apk/*.apk out/SHA256SUMS.txt --repo "${GITHUB_REPOSITORY}" --title "smallApps ${GITHUB_REF_NAME}" --generate-notes

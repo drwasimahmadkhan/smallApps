@@ -56,9 +56,12 @@
     const cell = v => v === undefined || v === null ? '' : v;
     return { columns: cols, rows: rows.map(r => cols.map(c => cell(r[c]))), from };
   }
-  /** CSV text with any separator; quotes a cell holding the separator, a quote or a line break. */
+  /**
+   * CSV text with any separator; quotes a cell holding the separator, a quote or a line break.
+   * Text that a spreadsheet would run as a formula (=, +, -, @) gets a leading apostrophe; plain numbers are kept.
+   */
   function toDelimited(columns, rows, sep) {
-    const esc = x => { const s = x === null || x === undefined ? '' : String(x); return (s.includes(sep) || /["\n\r]/.test(s)) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const esc = x => { const s = L.csvSafeCell(x); return (s.includes(sep) || /["\n\r]/.test(s)) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     return [columns, ...rows].map(r => r.map(esc).join(sep)).join('\n');
   }
   const spec = {

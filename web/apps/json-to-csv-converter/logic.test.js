@@ -49,3 +49,9 @@ test('refuses unknown separators and list styles', () => {
   assert.throws(() => spec.compute({ json: '[{"a":1}]', arrays: 'join', delimiter: '|' }), /Choose a valid separator/);
   assert.throws(() => spec.compute({ json: '[{"a":1}]', arrays: 'xml', delimiter: ',' }), /Choose a valid way to write lists/);
 });
+test('formula-like cells are defused in CSV output; plain numbers are kept', () => {
+  const r = spec.compute({ json: '[{"a":"=1+1","b":"+cmd","c":"-3","d":"@cmd","e":-4}]', arrays: 'join', delimiter: ',' });
+  assert.equal(r.text, '\ufeffa,b,c,d,e\n\'=1+1,\'+cmd,-3,\'@cmd,-4');
+  assert.equal(toDelimited(['h'], [['=x;y']], ';'), 'h\n"\'=x;y"');
+  assert.equal(toDelimited(['h'], [['plain']], ','), 'h\nplain');
+});

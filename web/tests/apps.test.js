@@ -90,3 +90,13 @@ for (const slug of slugs) {
 test('catalog lists every built web app', () => {
   for (const slug of slugs) assert.equal(ideas.get(slug).status, 'built', `${slug} marked built in ideas.json`);
 });
+
+test('every generated web app sets CSP and referrer policy', () => {
+  for (const slug of slugs) {
+    const html = fs.readFileSync(path.join(appsDir, slug, 'index.html'), 'utf8');
+    assert.match(html, /http-equiv="Content-Security-Policy" content="[^"]*default-src 'self'/, slug);
+    // Image, audio and video inputs preview the chosen file through a blob: URL.
+    assert.match(html, /img-src 'self' data: blob:;[^"]*media-src 'self' blob:/, slug);
+    assert.match(html, /name="referrer" content="no-referrer"/, slug);
+  }
+});

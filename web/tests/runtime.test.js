@@ -932,3 +932,41 @@ test('a button app says when a chosen video is ready, and grabs only when the bu
   assert.equal(w.SmallRuntime.lastResult().items[0].value, '10');
   w.close();
 });
+
+test('a value saved before its input became noSave is wiped from storage on load', () => {
+  const spec = {
+    inputs: [
+      { id: 'pw', label: 'Password', type: 'text', value: 'example', noSave: true },
+      { id: 'n', label: 'Count', type: 'number', value: '1' }
+    ],
+    compute: v => ({ items: [{ label: 'Echo', value: v.n }] })
+  };
+  const w = boot(spec, { pw: 'old secret', n: '4' });
+  assert.deepEqual(stored(w), { n: '4' });
+  assert.ok(!JSON.stringify(storageOf(w)).includes('old secret'));
+  w.close();
+});
+
+test('the JWT decoder never keeps a token in this browser', () => {
+  const jwt = require('../apps/jwt-decoder/logic.js');
+  assert.equal(jwt.spec.inputs.find(i => i.id === 'token').noSave, true);
+});
+
+test('a rows input is a labelled group, and removing a row keeps keyboard focus in it', () => {
+  const spec = {
+    inputs: [{ id: 'items', label: 'Items', type: 'rows', columns: [{ id: 'name', label: 'Name' }], value: [] }],
+    compute: v => ({ items: [{ label: 'Rows', value: v.items.length }] })
+  };
+  const w = boot(spec, { items: [{ name: 'A' }, { name: 'B' }] });
+  const d = w.document;
+  const group = d.querySelector('.sa-rows');
+  assert.equal(group.getAttribute('role'), 'group');
+  const label = d.getElementById(group.getAttribute('aria-labelledby'));
+  assert.equal(label.textContent, 'Items');
+  assert.equal(label.getAttribute('for'), null);
+  d.querySelectorAll('tbody .sa-icon-btn')[1].click();   // remove the last row: focus moves to the row before it
+  assert.equal(d.activeElement, d.querySelector('tbody .sa-icon-btn'));
+  d.querySelector('tbody .sa-icon-btn').click();          // remove the only row left: focus moves to Add
+  assert.ok(d.activeElement.classList.contains('sa-add-row'));
+  w.close();
+});

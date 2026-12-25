@@ -1,6 +1,6 @@
 /* smallApps shared UI — light, calm, professional. */
 :root {
-  --bg: #f6f7fb; --card: #ffffff; --ink: #1d2433; --muted: #5d6679; --line: #e3e7ef;
+  --bg: #f6f7fb; --card: #ffffff; --ink: #1d2433; --muted: #5d6679; --line: #e3e7ef; --control-line: #7b8699;
   --brand: #3554d1; --brand-ink: #ffffff; --brand-soft: #eef1fd; --ok: #18794e; --err: #b42318; --err-soft: #fef3f2;
   --radius: 14px; --shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
@@ -31,7 +31,7 @@ body { font-family: var(--font); background: var(--bg); color: var(--ink); line-
 .sa-label { font-weight: 600; font-size: .92rem; }
 .sa-help { color: var(--muted); font-size: .82rem; }
 input[type=text], input[type=date], input[type=time], input[type=number], input[type=color], input[type=datetime-local], select, textarea {
-  font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; width: 100%; transition: border-color .15s, box-shadow .15s;
+  font: inherit; color: inherit; background: #fff; border: 1px solid var(--control-line); border-radius: 10px; padding: 9px 11px; width: 100%; transition: border-color .15s, box-shadow .15s;
 }
 textarea { font-family: var(--mono); font-size: .9rem; resize: vertical; }
 input[type=color] { padding: 3px; height: 42px; }

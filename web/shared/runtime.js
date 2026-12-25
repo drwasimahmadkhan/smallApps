@@ -115,6 +115,11 @@
       else localStorage.removeItem(editedKey);
     } catch (e) { /* private mode */ }
   }
+  // A value saved before its input was marked noSave (an old JWT, say) is wiped on load, not left behind.
+  try {
+    const old = JSON.parse(localStorage.getItem(storeKey) || 'null');
+    if (old && typeof old === 'object' && [...noSaveIds].some(k => L.hasOwn(old, k))) save();
+  } catch (e) { /* ignore broken storage */ }
 
   // ---------- layout ----------
   document.title = (meta.name || 'App') + ' · smallApps';
@@ -142,7 +147,7 @@
   function fieldId(id) { return 'f_' + id; }
 
   function renderRows(inp) {
-    const wrap = el('div', { class: 'sa-rows' });
+    const wrap = el('div', { class: 'sa-rows', role: 'group' });
     function redraw() {
       wrap.textContent = '';
       const table = el('table', { class: 'sa-rows-table' });
@@ -161,12 +166,18 @@
           }
           tr.appendChild(el('td', null, [control]));
         });
-        tr.appendChild(el('td', null, [el('button', { type: 'button', class: 'sa-icon-btn', title: 'Remove row', 'aria-label': 'Remove row', text: '×', onclick: () => { values[inp.id].splice(ri, 1); redraw(); changed(inp.id); } })]));
+        tr.appendChild(el('td', null, [el('button', { type: 'button', class: 'sa-icon-btn', title: 'Remove row', 'aria-label': 'Remove row', text: '×', onclick: () => {
+          values[inp.id].splice(ri, 1); redraw(); changed(inp.id);
+          // Keep keyboard focus in the table: on the next row's Remove button, or on Add when none is left.
+          const remaining = wrap.querySelectorAll('tbody .sa-icon-btn');
+          const next = remaining.length ? remaining[Math.min(ri, remaining.length - 1)] : wrap.querySelector('.sa-add-row');
+          if (next) next.focus();
+        } })]));
         body.appendChild(tr);
       });
       table.appendChild(body);
       wrap.appendChild(el('div', { class: 'sa-table-scroll' }, [table]));
-      wrap.appendChild(el('button', { type: 'button', class: 'sa-btn sa-btn-ghost', text: '+ Add ' + (inp.rowName || 'row'), onclick: () => {
+      wrap.appendChild(el('button', { type: 'button', class: 'sa-btn sa-btn-ghost sa-add-row', text: '+ Add ' + (inp.rowName || 'row'), onclick: () => {
         const r = {}; inp.columns.forEach(c => { r[c.id] = c.value !== undefined ? c.value : ''; });
         values[inp.id].push(r); redraw(); changed(inp.id);
       } }));
@@ -245,7 +256,9 @@
         control.value = v;
       }
     }
-    const label = el('label', { for: inp.type === 'rows' || inp.type === 'draw' || inp.type === 'record' ? null : id, class: 'sa-label', text: inp.label });
+    const labelId = 'l_' + inp.id;
+    if (inp.type === 'rows') control.setAttribute('aria-labelledby', labelId); // a group of rows has no single control to label
+    const label = el('label', { for: inp.type === 'rows' || inp.type === 'draw' || inp.type === 'record' ? null : id, id: labelId, class: 'sa-label', text: inp.label });
     const row = el('div', { class: 'sa-field sa-field-' + (inp.type || 'text') + (inp.wide ? ' sa-wide' : '') }, [
       inp.type === 'checkbox' ? el('div', { class: 'sa-check' }, [control, label]) : label,
       inp.type === 'checkbox' ? null : control,
