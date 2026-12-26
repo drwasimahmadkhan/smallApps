@@ -5,7 +5,7 @@
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
   const meta = { id: 'calculator-converter', name: 'Calculator & Converter', tagline: 'One place for every sum, unit and measurement',
-    description: 'Scientific calculator, unit converter with marla, kanal and tola, percentages, dates, room and electricity planners. Works offline.', others: [{ name: 'Money Planner', href: '../money/index.html' }],
+    description: 'Scientific calculator, unit converter with marla, kanal and tola, percentages, dates, room and electricity planners. Works offline.', others: [{ name: 'Money Planner', href: '../money/index.html' }, { name: 'Health Planner', href: '../health/index.html' }],
     scripts: ['../../shared/suite-math.js', 'units.js', 'answer.js', 'tools.js', 'screens.js'] };
 
   const text = x => String(x === undefined || x === null ? '' : x).trim();

@@ -7,7 +7,7 @@
   'use strict';
   const meta = { id: 'money', name: 'Money Planner', icon: 'wallet', words: true, tagline: 'Enter your income, costs and debts once; every plan uses them',
     description: 'Monthly budget, zakat, net worth, a plan to clear debts, loans, savings goals, investments, salary and tax. Works offline; nothing leaves your device.',
-    apps: ['scientific-calculator'], others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }],
+    apps: ['scientific-calculator'], others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Health Planner', href: '../health/index.html' }],
     scripts: ['../../shared/suite-math.js', 'tools.js', 'answer.js', 'screens.js'] };
 
   const text = x => String(x === undefined || x === null ? '' : x).trim();

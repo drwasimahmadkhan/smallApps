@@ -110,7 +110,7 @@ test('charts draw the figures of the table and can be read with the keyboard', a
 });
 
 test('damaged storage does no harm', async () => {
-  for (const me of [5, [], { income: 7, costs: 'x', owe: { a: 1 } }, { constructor: 'x', costs: [] }, null]) {
+  for (const me of [5, [], { income: 7, costs: 'x', owe: { a: 1 } }, { constructor: 'x', costs: [] }, { costs: [null, 5, {}], owe: [[1]] }, null]) {
     const w = await boot('#/budget/budget', { me }); await goTo(w, '#/wealth/own'); await goTo(w, '#/'); assert.deepEqual(w.problems, [], JSON.stringify(me)); w.close();
   }
 });

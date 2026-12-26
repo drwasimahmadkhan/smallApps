@@ -23,7 +23,8 @@
   }
 
   /**
-   * chart: { x: column, y: [columns], names: { column: shown name }, title }. table: the app's own table, whose figures are drawn.
+   * chart: { x: column, y: [columns], names: { column: shown name }, title, near }. table: the app's own table, whose figures are drawn.
+   * near: the axis starts near the lowest figure, for readings that never come close to 0 (blood pressure).
    * Returns a figure, or null when there are fewer than two points.
    */
   function lines(chart, table) {
@@ -44,9 +45,10 @@
       const W = Math.max(240, Math.round(box.clientWidth || 460));
       if (W === drawn) return;
       drawn = W;
-      const all = rows.flatMap(r => r.v), lo = Math.min(0, ...all), hi = Math.max(0, ...all), marks = ticks(lo, hi, 3), step = marks.length > 1 ? marks[1] - marks[0] : 0;
+      const all = rows.flatMap(r => r.v), lo = chart.near ? Math.min(...all) : Math.min(0, ...all), hi = chart.near ? Math.max(...all) : Math.max(0, ...all), marks = ticks(lo, hi, 3), step = marks.length > 1 ? marks[1] - marks[0] : 0;
       if (step && marks[marks.length - 1] + step - hi < step * 0.4) marks.push(marks[marks.length - 1] + step); // a line just under a round figure gets that figure on the axis
-      const max = Math.max(hi, marks[marks.length - 1] || 1), min = Math.min(lo, marks[0] || 0);
+      if (chart.near && marks.length > 0) { const st = step || 1; if (marks[0] > lo) marks.unshift(marks[0] - st); if (marks[marks.length - 1] < hi) marks.push(marks[marks.length - 1] + st); }
+      const max = Math.max(hi, marks.length ? marks[marks.length - 1] : 1), min = Math.min(lo, marks.length ? marks[0] : 0);
       const left = 8 + 6.6 * Math.max(...marks.map(m => short(m).length)), right = 10, x = i => left + (W - left - right) * i / (rows.length - 1), y = v => top + (H - top - bottom) * (max - v) / (max - min || 1);
       const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', tabindex: '0', 'aria-label': `${chart.title}. ` + names.map((n, k) => `${n}: ${short(rows[0].v[k])} at first, ${short(rows[rows.length - 1].v[k])} at the end`).join('. ') + '. All figures are under Details.' });
       marks.forEach(m => { s.append(svg('line', { x1: left, x2: W - right, y1: y(m), y2: y(m), class: m === 0 ? 'su-axis' : 'su-grid' }), svg('text', { x: left - 6, y: y(m) + 4, 'text-anchor': 'end' }, short(m))); });
@@ -54,7 +56,7 @@
       rows.forEach((r, i) => { const last = i === rows.length - 1; if (last || (i % every === 0 && rows.length - 1 - i >= every * 0.6)) s.append(svg('text', { x: x(i), y: H - 6, 'text-anchor': i === 0 ? 'start' : last ? 'end' : 'middle' }, (i === 0 ? chart.x + ' ' : '') + r.x)); });
       names.forEach((n, k) => {
         const path = rows.map((r, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(r.v[k]).toFixed(1)).join('');
-        if (names.length === 1) s.append(svg('path', { d: `${path}L${x(rows.length - 1).toFixed(1)} ${y(0).toFixed(1)}L${x(0).toFixed(1)} ${y(0).toFixed(1)}Z`, class: 'su-wash su-s' + (k + 1) }));
+        if (names.length === 1 && !chart.near) s.append(svg('path', { d: `${path}L${x(rows.length - 1).toFixed(1)} ${y(0).toFixed(1)}L${x(0).toFixed(1)} ${y(0).toFixed(1)}Z`, class: 'su-wash su-s' + (k + 1) }));
         s.append(svg('path', { d: path, class: 'su-line su-s' + (k + 1) }));
       });
       const hair = svg('line', { y1: top, y2: H - bottom, class: 'su-hair', visibility: 'hidden' }), dots = names.map((n, k) => svg('circle', { r: 4.5, class: 'su-dot su-s' + (k + 1), cx: x(rows.length - 1), cy: y(rows[rows.length - 1].v[k]) }));
@@ -101,5 +103,28 @@
     return fig;
   }
 
-  window.SuiteChart = { lines, split, ticks, short };
+  /**
+   * Where a value stands on a scale of ranges: { at, min, max, bands: [{ to, label, good }], now: the number of its range, title, text }. The good range is coloured,
+   * every range is named under the bar, and the value itself is written on the pointer.
+   */
+  function scale(o) {
+    const place = v => Math.max(0, Math.min(100, (v - o.min) / (o.max - o.min) * 100));
+    const fig = html('figure', 'su-chart su-scale'), bar = html('div', 'su-bands'), pin = html('div', 'su-pin'), names = html('div', 'su-bandnames');
+    if (o.title) fig.appendChild(html('figcaption', '', o.title));
+    let from = o.min, now = '';
+    o.bands.forEach((b, k) => {
+      const to = Math.min(b.to, o.max), w = place(to) - place(from), seg = html('i', b.good ? 'su-good' : ''), n = html('span', '', b.label);
+      seg.style.width = n.style.width = w + '%'; if (b.good) n.className = 'su-good';
+      if (k === o.now) { now = b.label; n.classList.add('su-here'); }
+      bar.appendChild(seg); names.appendChild(n); from = to;
+    });
+    pin.appendChild(html('b', '', o.text)); pin.style.left = place(o.at) + '%';
+    if (place(o.at) > 85) pin.classList.add('su-end-pin'); else if (place(o.at) < 15) pin.classList.add('su-start-pin');
+    bar.appendChild(pin);
+    bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', `${o.text}: ${now}`);
+    fig.append(bar, names);
+    return fig;
+  }
+
+  window.SuiteChart = { lines, split, scale, ticks, short };
 })();
