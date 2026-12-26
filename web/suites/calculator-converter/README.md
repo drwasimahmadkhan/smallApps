@@ -20,7 +20,7 @@ The sums are not copied: every tool calls the tested `compute` of the single app
 | `units.js` | The one converter, and the reader for typed amounts |
 | `answer.js` | Answers for the search box and the calculator |
 | `screens.js` | The calculator and converter screens |
-| `../../shared/suite-core.js`, `suite-math.js`, `suite-chart.js`, `suite.js`, `suite.css` | Shared by all suites |
+| `../../shared/suite-core.js`, `suite-math.js`, `suite-chart.js`, `suite-timer.js`, `suite.js`, `suite.css` | Shared by all suites |
 | `index.html` | Made by `npm run gen` in `web/`; do not edit it |
 
 To make another suite, add `web/suites/<id>/tools.js` with its own `meta.scripts`, then run `npm run gen`.
