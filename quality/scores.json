@@ -25687,15 +25687,15 @@
     "edges": 8
    },
    "measured": {
-    "tests": 4,
-    "asserts": 28,
+    "tests": 5,
+    "asserts": 40,
     "errors": 8,
     "validate": 13,
     "inputs": 7,
     "outputs": 10,
     "readme": 633
    },
-   "note": "Checked against the FBR fixed-plus-% form of the tax year 2026 salaried slabs: 150,000 a month = 1,800,000 a year -> 6,000 + 11% x 600,000 = 72,000 (6,000 a month, 4.00%); 12,000,000 a year -> 616,000 + 35% x 7,900,000 = 3,381,000 + 9% surcharge 304,290 = 3,685,290; 600,000 -> 0; 1,200,000 -> 6,000; with 30,000 already deducted and 6 months left -> 7,000 a month. Slabs, surcharge rate and threshold are editable inputs labelled as examples, not claimed to be current. Limits: salaried only; user must enter taxable salary (after exempt allowances); no tax credits or bonus handling.",
+   "note": "Checked against the FBR fixed-plus-% form of the tax year 2026 salaried slabs: 150,000 a month = 1,800,000 a year -> 6,000 + 11% x 600,000 = 72,000 (6,000 a month, 4.00%); 12,000,000 a year -> 616,000 + 35% x 7,900,000 = 3,381,000 + 9% surcharge 304,290 = 3,685,290; 600,000 -> 0; 1,200,000 -> 6,000; with 30,000 already deducted and 6 months left -> 7,000 a month. Slabs, surcharge rate and threshold are editable inputs labelled as examples, not claimed to be current. Limits: salaried only; user must enter taxable salary (after exempt allowances); no tax credits or bonus handling. The slabs were those of tax year 2026; now tax year 2027 (Finance Act 2026), with the surcharge off for salaried persons. Checked each fixed amount as the sum of the slabs below it, and 12m a year by hand.",
    "problems": []
   },
   {
