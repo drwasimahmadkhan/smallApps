@@ -15,9 +15,18 @@ test('slab tax matches the published fixed-plus-rate formulas', () => {
   assert.equal(annualTax(5000000, s), 1015000);         // 700,000 + 35% of 900,000
 });
 
-test('defaults by hand: gross 160,000, tax 10,000, PF 10,000, EOBI 370, net 139,630', () => {
-  // taxable = 100,000 + 45,000 + 5,000 = 150,000 a month = 1,800,000 a year -> tax 120,000 a year
+test('defaults by hand (tax year 2027): tax 6,000 a month, net 143,630', () => {
+  // 1,800,000 a year: 6,000 + 11% of 600,000 = 72,000 a year; 160,000 - 6,000 - 10,000 - 370
   const r = spec.compute(defaults());
+  assert.equal(r.items[0].value, 'Rs 143,630');
+  assert.equal(r.items[2].value, 'Rs 6,000 (Rs 72,000 a year)');
+  const s = parseSlabs(defaults().slabs);
+  assert.equal(Math.round(annualTax(7000000, s)), 1424000); // the fixed amount of the top slab
+});
+
+test('older slabs by hand: gross 160,000, tax 10,000, PF 10,000, EOBI 370, net 139,630', () => {
+  // taxable = 100,000 + 45,000 + 5,000 = 150,000 a month = 1,800,000 a year -> tax 120,000 a year
+  const r = spec.compute({ ...defaults(), slabs: SLABS });
   assert.equal(r.items[0].value, 'Rs 139,630');
   assert.equal(r.items[1].value, 'Rs 160,000');
   assert.equal(r.items[2].value, 'Rs 10,000 (Rs 120,000 a year)');
