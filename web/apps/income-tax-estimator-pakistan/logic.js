@@ -10,15 +10,17 @@
     features: ['Annual and monthly tax from a monthly or yearly salary', 'Slab table you can edit when the budget changes', 'Surcharge on high incomes', 'Slab-by-slab breakdown and effective rate']
   };
 
-  // Example slabs for salaried individuals from the Finance Act 2025 (tax year 2026,
-  // July 2025 to June 2026). Each row: income above this amount is taxed at this rate.
+  // Slabs for salaried individuals after the Finance Act 2026 (tax year 2027, July 2026 to
+  // June 2027). Each row: income above this amount is taxed at this rate.
   const EXAMPLE_SLABS = [
     { over: '0', rate: '0' },
     { over: '600,000', rate: '1' },
     { over: '1,200,000', rate: '11' },
-    { over: '2,200,000', rate: '23' },
-    { over: '3,200,000', rate: '30' },
-    { over: '4,100,000', rate: '35' }
+    { over: '2,200,000', rate: '20' },
+    { over: '3,200,000', rate: '25' },
+    { over: '4,100,000', rate: '29' },
+    { over: '5,600,000', rate: '32' },
+    { over: '7,000,000', rate: '35' }
   ];
 
   const blank = x => x === undefined || x === null || String(x).trim() === '';
@@ -61,10 +63,10 @@
       { id: 'salary', label: 'Taxable salary', type: 'number', value: '150,000', help: 'Salary that is taxable, after any exempt allowances.' },
       { id: 'period', label: 'Salary is', type: 'select', value: 'month', options: [{ value: 'month', label: 'Per month' }, { value: 'year', label: 'Per year' }] },
       { id: 'bonus', label: 'Bonus or other taxable pay this year', type: 'number', value: '0' },
-      { id: 'surcharge', label: 'Surcharge on tax (%)', type: 'number', value: '9', help: 'Example: 9% for salaried income above Rs 10 million in tax year 2026.' },
+      { id: 'surcharge', label: 'Surcharge on tax (%)', type: 'number', value: '0', help: 'None on salaries since July 2026. It was 9% above Rs 10 million in tax year 2026.' },
       { id: 'surchargeOver', label: 'Surcharge applies above (yearly income)', type: 'number', value: '10,000,000' },
       { id: 'slabs', label: 'Tax slabs (yearly)', type: 'rows', rowName: 'slab', wide: true,
-        help: 'Example slabs from the Finance Act 2025 (tax year 2026). Check the current slabs on fbr.gov.pk and edit these rows when the budget changes.',
+        help: 'Slabs of tax year 2027 (July 2026 to June 2027). Check them on fbr.gov.pk and edit these rows when the budget changes.',
         columns: [{ id: 'over', label: 'Income above (Rs)', type: 'number' }, { id: 'rate', label: 'Rate on the part above (%)', type: 'number' }],
         value: EXAMPLE_SLABS }
     ],
@@ -93,7 +95,7 @@
           columns: ['Slab', 'Rate', 'Income in slab', 'Tax'],
           rows: r.parts.map(p => [isFinite(p.upTo) ? `${L.fmt(p.over, 0)} to ${L.fmt(p.upTo, 0)}` : `Above ${L.fmt(p.over, 0)}`, L.fmtSmart(p.rate) + '%', L.fmt(p.inSlab, 0), L.fmt(p.tax, 0)])
         },
-        note: 'An estimate for salaried individuals only. The slabs and surcharge are editable examples (Finance Act 2025, tax year 2026), not a guarantee of the current law; check FBR before filing. Tax credits (such as for donations or pension funds) are not included.'
+        note: 'An estimate for salaried individuals only. The slabs are those of tax year 2027 (July 2026 to June 2027) and can be edited; they are not official advice, so check FBR before filing. Tax credits (such as for donations or pension funds) are not included.'
       };
     }
   };

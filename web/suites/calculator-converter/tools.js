@@ -5,8 +5,8 @@
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
   const meta = { id: 'calculator-converter', name: 'Calculator & Converter', tagline: 'One place for every sum, unit and measurement',
-    description: 'Scientific calculator, unit converter with marla, kanal and tola, percentages, dates, room and electricity planners. Works offline.',
-    scripts: ['units.js', 'answer.js', 'tools.js', 'screens.js'] };
+    description: 'Scientific calculator, unit converter with marla, kanal and tola, percentages, dates, room and electricity planners. Works offline.', others: [{ name: 'Money Planner', href: '../money/index.html' }],
+    scripts: ['../../shared/suite-math.js', 'units.js', 'answer.js', 'tools.js', 'screens.js'] };
 
   const text = x => String(x === undefined || x === null ? '' : x).trim();
   const number = x => { const n = Number(text(x).replace(/,/g, '')); return text(x) !== '' && Number.isFinite(n) ? n : null; };
@@ -115,7 +115,7 @@
         labels: () => ({ len: 'Length', wid: 'Width', ht: 'Height', dia: 'Diameter' }) }] }] },
     { id: 'kitchen', name: 'Kitchen', icon: 'kitchen', group: 'Home', blurb: 'Cups to grams by ingredient, and recipes for more people', words: 'cooking baking recipe', tabs: [
       { id: 'cups', name: 'Cups to grams', words: 'cup spoon tablespoon teaspoon flour sugar atta rice', parts: [{ app: 'cooking-measurement-converter' }] },
-      { id: 'recipe', name: 'Scale a recipe', words: 'servings guests people ingredients', parts: [{ app: 'recipe-scaler' }] }] },
+      { id: 'recipe', name: 'Scale a recipe', words: 'servings guests people ingredients', parts: [{ app: 'recipe-scaler', lead: 'text' }] }] },
     { id: 'sizes', name: 'Shoe & clothing sizes', icon: 'shirt', group: 'Home', blurb: 'UK, US, EU and Pakistani sizes', words: 'shoes dress shirt trousers', tabs: [
       { id: 'shoes', name: 'Shoes', words: 'shoe size', parts: [{ app: 'shoe-size-converter' }] },
       { id: 'clothes', name: 'Clothes', words: 'clothing dress shirt suit trousers', parts: [{ app: 'clothing-size-converter', when: { measure: is('cat', 'shirts', 'suits', 'trousers') } }] }] },

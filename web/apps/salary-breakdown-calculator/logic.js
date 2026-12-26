@@ -73,8 +73,8 @@
       { id: 'slabs', label: 'Yearly income tax slabs (marginal rate on the part of income in each slab)', type: 'rows', rowName: 'slab', columns: [
         { id: 'upTo', label: 'Yearly taxable income up to (Rs, blank = no limit)', type: 'number' },
         { id: 'rate', label: 'Rate (%)', type: 'number' }],
-        value: [{ upTo: '600,000', rate: '0' }, { upTo: '1,200,000', rate: '5' }, { upTo: '2,200,000', rate: '15' }, { upTo: '3,200,000', rate: '25' }, { upTo: '4,100,000', rate: '30' }, { upTo: '', rate: '35' }],
-        help: 'Example: Pakistan salaried slabs for tax year 2025 (FY 2024-25). Rates change every budget, so check and edit them.' }
+        value: [{ upTo: '600,000', rate: '0' }, { upTo: '1,200,000', rate: '1' }, { upTo: '2,200,000', rate: '11' }, { upTo: '3,200,000', rate: '20' }, { upTo: '4,100,000', rate: '25' }, { upTo: '5,600,000', rate: '29' }, { upTo: '7,000,000', rate: '32' }, { upTo: '', rate: '35' }],
+        help: 'Pakistan salaried slabs of tax year 2027 (July 2026 to June 2027). Rates change every budget, so check and edit them.' }
     ],
     compute(v) {
       const basic = L.num(v.basic, 'Basic salary', { min: 0, max: 1e11 });

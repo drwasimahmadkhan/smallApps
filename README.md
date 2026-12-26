@@ -16,6 +16,7 @@ Each idea is listed on the showcase website with its status. An idea is marked *
 ## Using the apps
 
 - **[Calculator & Converter suite](web/suites/calculator-converter/)** merges 65 of the web apps into 15 tools with one search box. Open `web/suites/calculator-converter/index.html`, or use it on the website.
+- **[Money Planner suite](web/suites/money/)** merges 46 of the web apps into 12 tools: budget, zakat, debts, loans, savings, salary and tax.
 - **Web apps** open in any browser, work offline and keep your data on your device. Open `web/apps/<app>/index.html` directly. The showcase website (GitHub Pages) is ready to deploy but is **not live yet**: GitHub Pages needs the repository to be public, or a paid GitHub plan for a private one.
 - **Windows apps** build into single `.exe` files. There is no GitHub release yet. Until there is:
   - **Download from CI:** open the **Actions** tab, pick the newest green **CI** run on `main`, and download the `windows-exe` artifact at the bottom of the run page (you need to be signed in to GitHub). It is a zip holding the `.exe` of every app changed in that push. Artifacts are kept for 90 days.
