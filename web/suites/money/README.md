@@ -29,7 +29,7 @@ The sums are not copied: every tool calls the tested `compute` of the single app
 | `tools.js` | Which tools there are, which apps each one merges, and `PROFILE`: what a person enters once |
 | `answer.js` | Answers for the search box |
 | `screens.js` | The summary on the first page |
-| `../../shared/suite-core.js`, `suite-math.js`, `suite-chart.js`, `suite.js`, `suite.css` | Shared by all suites |
+| `../../shared/suite-core.js`, `suite-math.js`, `suite-chart.js`, `suite-timer.js`, `suite.js`, `suite.css` | Shared by all suites |
 | `index.html` | Made by `npm run gen` in `web/`; do not edit it |
 
 The apps for discounts, sales tax, tips and trip fuel are in the [Calculator & Converter](../calculator-converter/) suite; the search box links to them.

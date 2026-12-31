@@ -33,7 +33,7 @@ module.exports = function suitePage(dir) {
     async everyPage(w, paths) {
       for (const p of paths) {
         await this.goTo(w, '#/' + p);
-        assert.ok($(w, '.su-main strong, .su-units b, .su-calc-in, .su-go'), p);
+        assert.ok($(w, '.su-main strong, .su-units b, .su-calc-in, .su-go, .su-ringtext strong:not([hidden])'), p);
         assert.equal($$(w, '.su-problem:not([hidden])').map(x => x.textContent).join(), '', p);
         const ids = $$(w, '[id]').map(x => x.id); assert.equal(new Set(ids).size, ids.length, 'ids on ' + p);
         for (const c of $$(w, 'main input, main select, main textarea')) assert.ok(c.getAttribute('aria-label') || (c.labels && c.labels.length), `${p}: a field without a name`);

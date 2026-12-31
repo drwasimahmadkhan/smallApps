@@ -97,7 +97,7 @@ for (const slug of fs.existsSync(appsDir) ? fs.readdirSync(appsDir).sort() : [])
 // Suites (web/suites/<id>): the page loads every app the tools are made of, so the list always matches tools.js.
 function suiteHtml(id, tools, scripts) {
   const { appsOf } = require('../shared/suite-core.js');
-  const src = ['../../shared/lib.js', '../../shared/suite-collect.js'].concat(appsOf(tools.tools, tools.meta.apps).map(a => `../../apps/${a}/logic.js`), ['../../shared/suite-core.js', '../../shared/suite-chart.js', '../../shared/suite.js'], scripts);
+  const src = ['../../shared/lib.js', '../../shared/suite-collect.js'].concat(appsOf(tools.tools, tools.meta.apps).map(a => `../../apps/${a}/logic.js`), ['../../shared/suite-core.js', '../../shared/suite-chart.js'].concat(tools.tools.some(t => (t.tabs || []).some(x => x.live)) ? ['../../shared/suite-timer.js'] : [], ['../../shared/suite.js']), scripts);
   return `<!doctype html>
 <html lang="en">
 <head>

@@ -8,10 +8,15 @@
 //   part: { app, name, from(shared, own, me), hide: [ids], fix: { id: value }, own: { id: { label, help, value } }, when: { id: v => shown }, labels(v), short: { id: { value: name } } }
 //         (short: the choices of that input lose their explanation in brackets, or get the name given here)
 //         also: id (when one app is used twice in a tab), ask: [input] (questions of our own, for `from`), after(result, shared, own, me),
-//         sum(shared, own, me) instead of `app` for a small sum no app does, and chart / split: how the result is drawn
+//         sum(shared, own, me) instead of `app` for a small sum no app does, need(shared, own, me): what is still missing, said quietly,
+//         and chart / split / scale / open: how the result is drawn (see drawResult in suite.js)
+//         log: { id, to, any: [columns], first }: the list `id` goes to the app's input `to`, oldest row first, without rows whose
+//         columns `any` are all empty; `first` says what to add while there is none ("a reading")
+//   tab.live: a timer. The apps in it have a Start tick box (its id is `key`); the page shows one Start button and a ring for each part.
 //   input: a normal input, or { use: 'app-slug/input-id', ...changes } to borrow one from an app.
 //         me: 'key' makes it one of the things a person enters once for the whole suite (their income, their debts);
-//         fromMe(me) starts it with something worked out from those.
+//         fromMe(me) starts it with something worked out from those. read(text) turns what was typed into the app's figure ("5'9" -> 175.3 cm)
+//         and say(text) repeats it beside the box. log: a list that grows day by day; recent: how many of its rows are shown at first.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./lib.js'));
   else root.SuiteCore = factory(root.SmallLib);
@@ -60,7 +65,8 @@
   function plain(inputs, values) {
     const out = Object.assign({}, values);
     inputs.forEach(i => {
-      if (i.type === 'number') out[i.id] = readAmount(values[i.id]);
+      if (i.read) out[i.id] = i.read(values[i.id]);
+      else if (i.type === 'number') out[i.id] = readAmount(values[i.id]);
       else if (i.type === 'rows' && Array.isArray(values[i.id])) out[i.id] = values[i.id].map(r => { const c = Object.assign({}, r); i.columns.forEach(k => { if (k.type === 'number' && L.hasOwn(c, k.id)) c[k.id] = readAmount(c[k.id]); }); return c; });
     });
     return out;
@@ -79,7 +85,7 @@
     if (!part.app) return ask;
     const inputs = app(part.app).spec.inputs;
     const given = part.from ? Object.keys(part.from(defaults(sharedInputs(tab, app), me), Object.assign(defaults(inputs), defaults(ask, me)), me || {})) : [];
-    const gone = new Set(given.concat(part.hide || [], Object.keys(part.fix || {})));
+    const gone = new Set(given.concat(part.log ? part.log.to : [], part.hide || [], Object.keys(part.fix || {})));
     return ask.concat(inputs.filter(i => !gone.has(i.id)).map(i => Object.assign({}, i, L.own(part.own || {}, i.id, {}),
       L.hasOwn(part.short || {}, i.id) ? { options: i.options.map(o => ({ value: o.value, label: part.short[i.id][o.value] || o.label.replace(/\s*[(,].*$/, '') })) } : {})));
   }
@@ -87,8 +93,13 @@
   const shown = (part, id, own) => { const w = L.own(part.when || {}, id); return !w || !!w(own); };
 
   /** The app's result for these values. Inputs that do not matter now are passed blank (or at their default for a choice). */
-  function compute(part, tab, app, sharedTyped, ownTyped, me) {
+  function compute(part, tab, app, sharedTyped, ownTyped, me, live) {
     const mine = ownInputs(part, tab, app, me), shared = plain(sharedInputs(tab, app), sharedTyped), own = plain(mine, ownTyped);
+    let list = null;
+    const filled = r => part.log.any.some(k => String(r[k] === undefined || r[k] === null ? '' : r[k]).trim() !== '');
+    if (part.log) { const all = own[part.log.id] || shared[part.log.id] || []; list = all.map((row, i) => ({ row, i })).filter(x => filled(x.row)); if ((mine.concat(sharedInputs(tab, app)).find(i => i.id === part.log.id) || {}).recent) list.reverse(); }
+    const missing = list && !list.length ? `Add ${part.log.first} to see this.` : part.need ? part.need(shared, own, me || {}) : '';
+    if (missing) { const e = new L.InputError(missing); e.quiet = true; throw e; } // nothing is wrong, something is still to be entered
     if (part.check) part.check(shared, own, me || {});
     if (part.sum) return part.sum(shared, own, me || {});
     const spec = app(part.app).spec, v = defaults(spec.inputs);
@@ -97,7 +108,13 @@
       else if (i.type !== 'select' && i.type !== 'checkbox') v[i.id] = i.type === 'rows' ? [] : '';
     });
     (part.ask || []).forEach(i => { delete v[i.id]; });
-    const r = spec.compute(Object.assign(v, part.fix || {}, part.from ? part.from(shared, own, me || {}) : {}));
+    Object.assign(v, part.fix || {}, part.from ? part.from(shared, own, me || {}) : {}, list ? { [part.log.to]: list.map(x => x.row) } : {}, live || {});
+    let r;
+    try { r = spec.compute(v); } catch (e) {
+      // "Row 2" of the app is the second row it was given; the person counts from the top of the page.
+      if (list && e.name === 'InputError') e.message = e.message.replace(/\b(row )(\d+)/gi, (all, word, n) => (list[n - 1] ? word + (list[n - 1].i + 1) : all));
+      throw e;
+    }
     return part.after ? part.after(r, shared, own, me || {}) : r;
   }
 

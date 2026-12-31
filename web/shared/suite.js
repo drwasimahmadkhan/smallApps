@@ -29,6 +29,12 @@
     wallet: 'M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H6a2 2 0 0 1-2-.5zM16 13.5h.01', scales: 'M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.7 2.7 0 0 0 5 0zM19 7l-2.5 6a2.7 2.7 0 0 0 5 0z',
     unlink: 'M4 6h9M4 11h7M4 16h5M14.5 15.5l2.5 2.5 4-5', bill: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', bank: 'M4 9l8-5 8 5zM5.5 9v8M10 9v8M14 9v8M18.5 9v8M4 20h16', target: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM12 12h.01',
     grow: 'M4 19h16M6 15l4-4 3 3 6-7M15 7h4v4', shares: 'M5 20V10M10 20V5M15 20v-8M20 20V8', salary: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16', tag: 'M4 4h8l8 8-8 8-8-8zM8 8h.01', people: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M15.5 5.3a3 3 0 0 1 0 5.4M17 14.3c2 .6 3.5 2.3 3.5 4.7',
+    heart: 'M12 20C7 16.5 4 13.5 4 9.7A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 8 2.1C20 13.5 17 16.5 12 20z', body: 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 9.5l5 1v4L8.5 21M19 9.5l-5 1v4l1.5 6.5M10 14.5h4',
+    food: 'M7 4v7M4.5 4v4.5a2.5 2.5 0 0 0 5 0V4M7 11v9M17 20v-6M17 14c-2.2 0-3-1.5-3-4.5S15.5 4 17 4z', drop: 'M12 4c3.5 4.2 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2-5.8 5.5-10zM9.5 14.5a2.5 2.5 0 0 0 2 2.3',
+    walk: 'M13 5.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12.5 8.5 10 14l3.5 2.5L14.5 21M10 14l-3 7M12.5 8.5 8.5 10.5 7.5 14M12.5 8.5l2.5 3 3 1', dumbbell: 'M7 7v10M17 7v10M4 9.5v5M20 9.5v5M7 12h10',
+    moon: 'M19 14.5A7.5 7.5 0 1 1 10.5 4.5a6 6 0 0 0 8.5 10z', desk: 'M4 5h16v10H4zM12 15v4M8.5 19h7M9 10l2 2 4-4', pulse: 'M3 12h4l2-6 4 12 2.5-6H21', pill: 'M5.5 12.5l7-7a4.24 4.24 0 0 1 6 6l-7 7a4.24 4.24 0 0 1-6-6zM9 9l6 6',
+    diary: 'M6 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM5 17.5a2 2 0 0 1 2-1.5h12M9 8h6M9 11.5h4', cycle: 'M19.5 9A8 8 0 0 0 5.5 7.5L4 9.5M4 5v4.5h4.5M4.5 15a8 8 0 0 0 14 1.5l1.5-2M20 19v-4.5h-4.5',
+    child: 'M12 19.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM9.5 11h.01M14.5 11h.01M9.5 14.5a3.5 3.5 0 0 0 5 0M12 4.5c0 1.5 1 2 2 1.5',
     home: 'M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5', search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4.5 4.5',
     star: 'M12 4l2.5 5.2 5.6.8-4.1 4 1 5.7-5-2.7-5 2.7 1-5.7-4.1-4 5.6-.8z', swap: 'M7 4v14M3.5 14.5 7 18l3.5-3.5M17 20V6M13.5 9.5 17 6l3.5 3.5', theme: 'M12 4a8 8 0 1 0 8 8 6 6 0 0 1-8-8z', back: 'M20 6H9l-5 6 5 6h11zM12.5 9.5l5 5M17.5 9.5l-5 5'
   };
@@ -44,12 +50,13 @@
     let data = {};
     try { const d = JSON.parse(localStorage.getItem(key) || '{}'); if (d && typeof d === 'object' && !Array.isArray(d)) data = d; } catch (e) { /* damaged or private mode: start empty */ }
     const save = () => { try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) { /* private mode or full */ } };
-    return { get: (k, d) => L.own(data, k, d), set(k, v) { if (v === undefined) delete data[k]; else data[k] = v; save(); } };
+    return { get: (k, d) => L.own(data, k, d), set(k, v) { if (v === undefined) delete data[k]; else data[k] = v; save(); }, keys: () => Object.keys(data), replace(d) { data = JSON.parse(JSON.stringify(d)); save(); } };
   }
 
   let copyNote = null;
   function copy(text, button) {
-    const done = ok => { const old = button.textContent; clearTimeout(copyNote); button.textContent = ok ? 'Copied' : 'Press Ctrl+C'; copyNote = setTimeout(() => { button.textContent = old === 'Copied' || old === 'Press Ctrl+C' ? 'Copy' : old; }, 1400); };
+    if (!/^(Copied|Press Ctrl)/.test(button.textContent)) button.setAttribute('data-text', button.textContent);
+    const done = ok => { const old = button.textContent; clearTimeout(copyNote); button.textContent = ok ? 'Copied' : 'Press Ctrl+C'; copyNote = setTimeout(() => { button.textContent = button.getAttribute('data-text') || (old === 'Copied' || old === 'Press Ctrl+C' ? 'Copy' : old); }, 1400); };
     const byHand = () => { const t = el('textarea', { class: 'su-sr' }); t.value = text; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* not allowed */ } t.remove(); button.focus(); done(ok); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => done(true), byHand); else byHand();
   }
@@ -59,20 +66,20 @@
   /** One labelled input. onchange(value) runs on every edit. Returns { node, input, setLabel(text), show(bool), set(value) }. */
   function field(input, value, onchange) {
     const id = 'su' + (++nextId), opts = (input.options || []).map(o => (typeof o === 'object' ? o : { value: o, label: String(o) }));
-    const name = el('span', { text: input.label }), words = showWords && input.type === 'number' ? el('small', { class: 'su-words' }) : null;
+    const name = el('span', { text: input.label }), words = input.say || showWords && input.type === 'number' ? el('small', { class: 'su-words' }) : null;
     const label = el('label', { for: id, id: id + 'l', class: 'su-label' }, [name, words]);
     // Beside a long amount: 1000000 is "10 lakh", and "10 lakh" is 1,000,000.
-    const say = v => { if (!words) return; const read = Core.readAmount(v), n = Number(String(read).replace(/,/g, '')); words.textContent = !Number.isFinite(n) || String(v).trim() === '' ? '' : /[a-z]/i.test(String(v)) ? L.fmtSmart(n) : Core.inWords(n); };
+    const say = v => { if (!words) return; if (input.say) { words.textContent = input.say(String(v)); return; } const read = Core.readAmount(v), n = Number(String(read).replace(/,/g, '')); words.textContent = !Number.isFinite(n) || String(v).trim() === '' ? '' : /[a-z]/i.test(String(v)) ? L.fmtSmart(n) : Core.inWords(n); };
     let control, set;
     const segmented = input.type === 'select' && opts.length <= 4 && opts.length > 1 && opts.reduce((n, o) => n + o.label.length, 0) <= 18;
     const wide = input.wide || input.type === 'rows' || input.type === 'textarea' || input.type === 'select' && opts.some(o => o.label.length > 24); // long choices get the whole line, so they are not cut
-    if (segmented) {
+    if (segmented) { // nothing is chosen while the value is '', so a person has to choose
       control = el('div', { class: 'su-seg', role: 'radiogroup', 'aria-labelledby': id + 'l' }, opts.map(o => el('label', null, [
         el('input', { type: 'radio', name: id, value: o.value, checked: String(o.value) === String(value), onchange: () => onchange(o.value) }), el('span', { text: o.label })])));
       label.removeAttribute('for');
       set = v => control.querySelectorAll('input').forEach(r => { r.checked = r.value === String(v); });
     } else if (input.type === 'select') {
-      control = el('select', { id, onchange: e => onchange(e.target.value) }, opts.map(o => el('option', { value: o.value, text: o.label })));
+      control = el('select', { id, onchange: e => onchange(e.target.value) }, (value === '' && !opts.some(o => o.value === '') ? [el('option', { value: '', text: 'Choose', disabled: true, hidden: true })] : []).concat(opts.map(o => el('option', { value: o.value, text: o.label }))));
       set = v => { control.value = v; };
     } else if (input.type === 'checkbox') {
       control = el('input', { id, type: 'checkbox', onchange: e => onchange(e.target.checked) });
@@ -85,30 +92,35 @@
       label.removeAttribute('for');
       set = () => {};
     } else {
-      control = el('input', { id, type: ['date', 'time'].includes(input.type) ? input.type : 'text', inputmode: input.type === 'number' ? 'decimal' : null, placeholder: input.placeholder, autocomplete: 'off', oninput: e => { say(e.target.value); onchange(e.target.value); } });
+      control = el('input', { id, type: ['date', 'time', 'datetime-local'].includes(input.type) ? input.type : 'text', inputmode: input.type === 'number' ? 'decimal' : null, placeholder: input.placeholder, autocomplete: 'off', oninput: e => { say(e.target.value); onchange(e.target.value); } });
       set = v => { control.value = v; say(v); };
     }
     set(value);
     const help = input.help ? el('small', { class: 'su-help', id: id + 'h', text: input.help }) : null;
     if (help && !segmented) control.setAttribute('aria-describedby', id + 'h');
     const node = el('div', { class: 'su-field su-field-' + input.type + (wide ? ' su-wide' : '') },
-      input.type === 'checkbox' ? [el('div', { class: 'su-check' }, [control, label]), help] : [label, control, help]);
+      input.type === 'checkbox' ? [el('div', { class: 'su-check' }, [control, label]), help] : [label, control, input.now ? el('button', { type: 'button', class: 'su-link', text: input.now, onclick: () => { const v = nowText(); control.value = v; onchange(v); } }) : null, help]);
     return { node, input: control, set, setLabel: t => { name.textContent = t; }, show: on => { node.hidden = !on; } };
   }
 
+  /** This moment on this device's clock, as a date and time box takes it: 2026-12-26T18:05. */
+  const nowText = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+  /** A list of rows. A log (input.recent) takes new rows at the top and shows only the newest ones until "Show all" is pressed. */
   function rowsField(input, rows, onchange, id) {
     const wrap = el('div', { class: 'su-rows', role: 'group', 'aria-labelledby': id + 'l' });
     const name = input.rowName || 'row';
+    let all = !input.recent;
     function draw() {
       wrap.textContent = '';
       const table = el('table', null, [el('thead', null, [el('tr', null, input.columns.map(c => el('th', { text: c.label })).concat(el('th', null, [el('span', { class: 'su-sr', text: 'Remove' })])))])]);
       const body = el('tbody');
-      rows.forEach((row, i) => {
+      rows.slice(0, all ? rows.length : input.recent).forEach((row, i) => {
         body.appendChild(el('tr', null, input.columns.map(c => {
           let box;
           if (c.type === 'select') {
             box = el('select', { 'aria-label': `${c.label}, ${name} ${i + 1}`, onchange: e => { row[c.id] = e.target.value; onchange(rows); } }, (c.options || []).map(o => el('option', { value: typeof o === 'object' ? o.value : o, text: typeof o === 'object' ? o.label : o })));
-          } else box = el('input', { type: c.type === 'date' || c.type === 'time' ? c.type : 'text', inputmode: c.type === 'number' ? 'decimal' : null, 'aria-label': `${c.label}, ${name} ${i + 1}`, placeholder: c.placeholder, autocomplete: 'off', oninput: e => { row[c.id] = e.target.value; onchange(rows); } });
+          } else box = el('input', { list: c.suggest ? id + c.id : null, type: c.type === 'date' || c.type === 'time' ? c.type : 'text', inputmode: c.type === 'number' ? 'decimal' : null, 'aria-label': `${c.label}, ${name} ${i + 1}`, placeholder: c.placeholder, autocomplete: 'off', oninput: e => { row[c.id] = e.target.value; onchange(rows); } });
           box.value = row[c.id] === undefined ? '' : row[c.id];
           return el('td', { 'data-label': c.label, class: c.type === 'number' ? 'su-num' : c.type === 'select' && (c.options || []).some(o => String(o.label || o).length > 12) ? 'su-long' : null }, [box]);
         }).concat(el('td', { class: 'su-remove' }, [el('button', { type: 'button', class: 'su-x', 'aria-label': `Remove ${name} ${i + 1}`, title: 'Remove', text: '×', onclick: () => {
@@ -117,11 +129,15 @@
         } })]))));
       });
       table.appendChild(body);
-      wrap.append(table, el('button', { type: 'button', class: 'su-btn su-add', text: `Add ${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`, onclick: () => {
-        const r = {}; input.columns.forEach(c => { r[c.id] = c.value !== undefined ? c.value : c.type === 'select' && c.options ? (typeof c.options[0] === 'object' ? c.options[0].value : c.options[0]) : ''; });
-        rows.push(r); draw(); onchange(rows);
-        const last = wrap.querySelector('tbody tr:last-child input'); if (last) last.focus();
-      } }));
+      const add = el('button', { type: 'button', class: 'su-btn su-add', text: `Add ${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`, onclick: () => {
+        const r = {}; input.columns.forEach(c => { r[c.id] = typeof c.value === 'function' ? c.value() : c.value !== undefined ? c.value : c.type === 'select' && c.options ? (typeof c.options[0] === 'object' ? c.options[0].value : c.options[0]) : ''; });
+        if (input.recent) rows.unshift(r); else rows.push(r);
+        draw(); onchange(rows);
+        const made = wrap.querySelector(input.recent ? 'tbody tr' : 'tbody tr:last-child'), box = made && ([...made.querySelectorAll('input')].find(x => !x.value) || made.querySelector('input')); if (box) box.focus();
+      } });
+      input.columns.filter(c => c.suggest).forEach(c => wrap.appendChild(el('datalist', { id: id + c.id }, c.suggest.map(x => el('option', { value: x })))));
+      wrap.append(...(input.recent ? [add] : []), ...(rows.length ? [table] : []), ...(input.recent ? [] : [add]));
+      if (!all && rows.length > input.recent) wrap.appendChild(el('button', { type: 'button', class: 'su-link', text: `Show all ${rows.length}`, onclick: () => { all = true; draw(); } }));
     }
     draw();
     return wrap;
@@ -129,6 +145,7 @@
 
   // ---------- results ----------
   const asText = r => (r.items || []).map(i => `${i.label}: ${i.value}`).concat(r.text ? ['', r.text] : []).join('\n');
+  const tableText = t => [t.columns].concat(t.rows).map(r => r.map(c => String(c === undefined || c === null ? '' : c).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n');
   const dl = items => el('dl', { class: 'su-items' }, items.map(i => el('div', null, [el('dt', { text: i.label }), el('dd', { text: i.value })])));
   function table(t) {
     const max = Math.min(t.limit || 200, 200), rows = t.rows || [];
@@ -145,7 +162,10 @@
     const tidy = v => String(v).replace(/(\d[\d,]*)\.(\d\d)(?![\d%])/g, (m, whole, part) => { const n = Number(whole.replace(/,/g, '') + '.' + part); return part === '00' ? whole : n >= 10000 ? L.fmt(n, 0) : m; });
     return Object.assign({}, r, { items: (r.items || []).map(i => Object.assign({}, i, { value: tidy(i.value) })) });
   }
-  /** Draws a result into `box`. compact: the main answer and two more lines, the rest behind "Details" (kept open if it was). */
+  /**
+   * Draws a result into `box`. compact: the main answer and two more lines, the rest behind "Details" (kept open if it was).
+   * chart, split, scale: a drawing (suite-chart.js); open: 'bars' or 'table' stays outside Details; copyTable: a button for the whole table.
+   */
   function drawResult(box, r, o) {
     const items = r.items || [], open = !!(box.querySelector('details') || {}).open;
     box.textContent = '';
@@ -154,23 +174,25 @@
     // "Rs 1,334,666.80" is also said as "13.35 lakh".
     const amount = showWords && main ? /^(?:Rs )?([−-]?)([\d,]+(?:\.\d+)?)$/.exec(String(main.value)) : null, words = amount ? Core.inWords(Number(amount[2].replace(/,/g, '')) * (amount[1] ? -1 : 1)) : '';
     if (main) box.appendChild(el('div', { class: 'su-main' + (String(main.value).length > 26 ? ' su-long' : String(main.value).length > 14 ? ' su-mid' : '') }, [el('span', { text: main.label }), el('strong', { text: main.value }), words ? el('small', { text: words }) : null]));
-    const drawing = Chart ? [o.split && r.bars ? Chart.split(r.bars, o.split) : null, o.chart && r.table ? Chart.lines(o.chart, r.table) : null].filter(Boolean) : [];
+    const drawing = Chart ? [o.split && r.bars ? Chart.split(r.bars, o.split) : null, o.scale && r.scale ? Chart.scale(r.scale) : null, o.chart && (r.plot || r.table) ? Chart.lines(o.chart, r.plot || r.table) : null, o.open === 'bars' && r.bars ? bars(r.bars) : null, o.open === 'table' && r.table ? table(r.table) : null].filter(Boolean) : [];
     if (r.text && o.lead === 'text') box.appendChild(el('pre', { class: 'su-pre', text: r.text }));
     if (few.length) box.appendChild(dl(few));
     drawing.forEach(d => box.appendChild(d));
-    const extra = [more.length ? dl(more) : null, r.bars && r.bars.length && !o.split ? bars(r.bars) : null, r.table && (r.table.rows || []).length ? table(r.table) : null, r.text && o.lead !== 'text' ? el('pre', { class: 'su-pre', text: r.text }) : null, o.compact && r.note ? el('p', { class: 'su-note', text: r.note }) : null].filter(Boolean);
+    const extra = [more.length ? dl(more) : null, r.bars && r.bars.length && !o.split && o.open !== 'bars' ? bars(r.bars) : null, r.table && (r.table.rows || []).length && o.open !== 'table' ? table(r.table) : null, r.text && o.lead !== 'text' ? el('pre', { class: 'su-pre', text: r.text }) : null, o.compact && r.note ? el('p', { class: 'su-note', text: r.note }) : null].filter(Boolean);
     if (extra.length) { const d = el('details', { class: 'su-more' }, [el('summary', { text: 'Details' })].concat(extra)); d.open = open; box.appendChild(d); }
     if (!o.compact && r.note) box.appendChild(el('p', { class: 'su-note', text: r.note }));
-    if (!o.compact) box.appendChild(el('button', { type: 'button', class: 'su-btn su-copy', text: 'Copy', onclick: e => copy(asText(r), e.currentTarget) }));
+    if (!o.compact && !o.bare) box.appendChild(el('div', { class: 'su-copies' }, [el('button', { type: 'button', class: 'su-btn su-copy', text: 'Copy', onclick: e => copy(asText(r), e.currentTarget) }), o.copyTable && r.table ? el('button', { type: 'button', class: 'su-btn su-copy', text: 'Copy the table', onclick: e => copy(asText(r) + '\n\n' + tableText(r.table), e.currentTarget) }) : null]));
   }
-  function drawProblem(box, message) { box.textContent = ''; box.appendChild(el('p', { class: 'su-problem', role: 'status', text: message })); }
+  function drawProblem(box, message, quiet) { box.textContent = ''; box.appendChild(el('p', { class: quiet ? 'su-empty' : 'su-problem', role: 'status', text: message })); }
 
   // ---------- a tool made of apps ----------
   const sameKind = (a, b) => typeof a === typeof b && Array.isArray(a) === Array.isArray(b);
+  /** A kept value without what cannot be a row (damaged storage, or a copy edited by hand). */
+  const sound = v => (Array.isArray(v) ? v.filter(r => r && typeof r === 'object' && !Array.isArray(r)) : v);
   /** What a person entered once for the whole suite: every key of config.profile, kept or at its example value. */
   function readProfile(store, profile) {
     const kept = store.get('me', {}), me = {}, mine = started(store, profile);
-    Object.keys(profile || {}).forEach(k => { const d = Core.defaultOf(profile[k]), v = L.own(kept || {}, k); me[k] = v !== undefined && sameKind(v, d) ? v : mine ? blankOf(profile, k) : d; });
+    Object.keys(profile || {}).forEach(k => { const d = Core.defaultOf(profile[k]), v = L.own(kept || {}, k); me[k] = v !== undefined && sameKind(v, d) ? sound(v) : mine ? blankOf(profile, k) : d; });
     return me;
   }
   /** The same with amounts in words as digits, for sums. */
@@ -180,12 +202,18 @@
   const isMine = (profile, k) => profile[k].blank !== profile[k].value;
   /** True once a person entered a fact of their own. From then on no example is mixed into their figures. */
   function started(store, profile) { const kept = store.get('me', {}) || {}; return Object.keys(profile || {}).some(k => isMine(profile, k) && sameKind(L.own(kept, k), Core.defaultOf(profile[k]))); }
+  /** Rows that came in a link (from an answer in the search box), as text in the columns this list has; anything else is left out. */
+  function linkRows(input, json, otherwise) {
+    let list; try { list = JSON.parse(json); } catch (e) { return otherwise; }
+    if (!Array.isArray(list)) return otherwise;
+    return list.slice(0, 50).filter(r => r && typeof r === 'object').map(r => { const out = {}; input.columns.forEach(c => { out[c.id] = String(L.own(r, c.id, '')).slice(0, 200); }); return out; });
+  }
   /** The values of one tab, as kept on this device, over the defaults: { shared, parts: [{ part, inputs, own }], me }. */
   function readTab(store, profile, tool, tab, params) {
     const saved = store.get('v:' + tool.id + '/' + tab.id, {}) || {}, typed = readProfile(store, profile), me = readFacts(store, profile); // the boxes keep what was typed
     const fill = (inputs, kept) => {
       const v = Core.defaults(inputs, me);
-      inputs.forEach(i => { const k = i.me ? typed[i.me] : L.own(kept || {}, i.id); if (k !== undefined && sameKind(k, v[i.id])) v[i.id] = k; if (params && L.hasOwn(params, i.id)) v[i.id] = params[i.id]; });
+      inputs.forEach(i => { const k = i.me ? typed[i.me] : L.own(kept || {}, i.id); if (k !== undefined && sameKind(k, v[i.id])) v[i.id] = sound(k); if (params && L.hasOwn(params, i.id)) v[i.id] = i.type === 'rows' ? linkRows(i, params[i.id], v[i.id]) : params[i.id]; });
       return v;
     };
     const sharedList = Core.sharedInputs(tab, app);
@@ -221,14 +249,16 @@
     }
     const personal = sharedList.concat(...parts.map(p => p.inputs)).filter(i => i.me).map(i => i.me);
     let banner = null, begun = started(store, ctx.profile);
+    const examples = i => !!i.log && !begun;
     const many = tab.parts.length > 1 || sharedList.length > 0;
 
+    const drawing = part => ({ compact: many, lead: part.lead || '', chart: part.chart, split: part.split, scale: part.scale, open: part.open, copyTable: part.copyTable });
     function run(p, pressed) {
       if (p.spec.button && !pressed) return;
       p.last = null;
-      try { p.last = Core.compute(p.part, tab, app, shared, p.own, me); if (showWords) p.last = roundMoney(p.last); drawResult(p.box, p.last, { compact: many, lead: p.part.lead || '', chart: p.part.chart, split: p.part.split }); } catch (e) {
+      try { p.last = Core.compute(p.part, tab, app, shared, p.own, me); if (showWords) p.last = roundMoney(p.last); drawResult(p.box, p.last, drawing(p.part)); } catch (e) {
         if (e.name !== 'InputError') { if (window.console) console.error(e); }
-        drawProblem(p.box, e.name === 'InputError' ? e.message : 'Something went wrong with these numbers. Please check them.');
+        drawProblem(p.box, e.name === 'InputError' ? e.message : 'Something went wrong with these numbers. Please check them.', e.quiet);
       }
       if (p.copy) p.copy.hidden = !p.last;
     }
@@ -238,14 +268,14 @@
       if (tab.check) try { tab.check(Core.plain(sharedList, shared), me); } catch (e) { if (e.name !== 'InputError') throw e; bad = e.message; }
       problem.textContent = bad; problem.hidden = !bad;
       if (cards) cards.classList.toggle('su-dim', !!bad);
-      if (!bad) parts.forEach(p => run(p, false));
+      if (clockwork) clockwork.draw(bad); else if (!bad) parts.forEach(p => run(p, false));
     }
     let timer = null;
     const later = fn => { clearTimeout(timer); timer = setTimeout(() => { save(); fn(); }, 90); };
 
     /** The form of one part; fields that do not matter for the chosen values are hidden, and labels follow the choice. */
     function form(p) {
-      const fields = p.inputs.map(i => ({ i, f: field(i, p.own[i.id], v => { p.own[i.id] = v; edited(i, v); tidy(); later(() => (i.me ? runAll() : run(p, false))); }) }));
+      const fields = p.inputs.map(i => ({ i, f: field(i, examples(i) ? [] : p.own[i.id], v => { p.own[i.id] = v; edited(i, v); tidy(); if (clockwork) clockwork.changed(); later(() => (i.me || clockwork ? runAll() : run(p, false))); }) }));
       p.fields = fields;
       function tidy() { const labels = p.part.labels ? p.part.labels(p.own) : {}; fields.forEach(({ i, f }) => { f.show(Core.shown(p.part, i.id, p.own)); f.setLabel(L.own(labels, i.id, i.label)); }); }
       tidy();
@@ -255,14 +285,22 @@
     }
 
     const page = el('div', { class: 'su-tool' });
-    if (tab.personal && !begun) {
+    // The rows of a log are never mixed with examples: the list starts empty, and the example is only shown as a result.
+    const logs = sharedList.concat(...parts.map(p => p.inputs)).filter(examples);
+    if (logs.length) page.appendChild(banner = el('div', { class: 'su-banner' }, [el('p', { text: `This is an example. It goes away when you add your first ${logs[0].rowName || 'row'}.` })]));
+    else if (tab.personal && !begun) {
       banner = el('div', { class: 'su-banner' }, [el('p', { text: 'These are example figures, to show how it works.' }), el('button', { type: 'button', class: 'su-btn su-go', text: 'Enter my own', onclick: () => ctx.startMine(tool.id + '/' + tab.id) })]);
       page.appendChild(banner);
     }
     if (tab.about) page.appendChild(el('p', { class: 'su-about', text: tab.about }));
-    let cards = null;
-    if (many) {
-      const sharedForm = el('form', { class: 'su-form su-shared' + (sharedList.some(i => i.type === 'rows') ? ' su-roomy' : ''), novalidate: true, onsubmit: e => e.preventDefault() }, sharedList.map(i => field(i, shared[i.id], v => { shared[i.id] = v; edited(i, v); later(runAll); }).node));
+    let cards = null, clockwork = null;
+    if (tab.live) {
+      const key = tab.live.key || 'running';
+      clockwork = ctx.clock.board(tool.id + '/' + tab.id, tab.live, parts, (p, on) => Core.compute(p.part, tab, app, shared, p.own, me, { [key]: on }));
+      const sharedForm = sharedList.length ? [el('form', { class: 'su-form', novalidate: true, onsubmit: e => e.preventDefault() }, sharedList.map(i => field(i, shared[i.id], v => { shared[i.id] = v; edited(i, v); clockwork.changed(); later(runAll); }).node))] : [];
+      page.appendChild(el('div', { class: 'su-two' }, [clockwork.node, el('section', { class: 'su-card su-settings' }, [el('h2', { text: 'Settings' })].concat(sharedForm, parts.filter(p => p.inputs.length).map(form), problem))]));
+    } else if (many) {
+      const sharedForm = el('form', { class: 'su-form su-shared' + (sharedList.some(i => i.type === 'rows') ? ' su-roomy' : ''), novalidate: true, onsubmit: e => e.preventDefault() }, sharedList.map(i => field(i, examples(i) ? [] : shared[i.id], v => { shared[i.id] = v; edited(i, v); later(runAll); }).node));
       const board = tab.side ? el('div', { class: 'su-board' }) : page; // side: the answers beside the form on a wide screen
       if (tab.side) page.appendChild(board);
       board.appendChild(el('section', { class: 'su-card' }, [sharedForm, problem]));
@@ -317,7 +355,11 @@
       const [id, sub] = path.split('/'), tool = byId(id), tab = tool.tabs.find(t => t.id === sub), s = readTab(store, config.profile, tool, tab), p = s.parts.find(x => Core.partKey(x.part) === part);
       try { if (tab.check) tab.check(Core.plain(s.sharedList, s.shared), s.me); return { result: roundMoney(Core.compute(p.part, tab, app, s.shared, p.own, s.me)) }; } catch (e) { if (e.name !== 'InputError') throw e; return { problem: e.message }; }
     }
-    const ctx = { store, el, icon, field, copy, drawProblem, go, main, startMine, resultOf, href, profile: config.profile, started: () => started(store, config.profile) };
+    let pageTitle = '', pagePath = '';
+    // A result about money is shown rounded (roundMoney); a timer needs none of that.
+    const clock = window.SuiteTimer ? window.SuiteTimer.create({ el, dl, table, plan: (box, r) => { drawResult(box, r, { bare: true }); }, problem: (box, e) => { if (e.name !== 'InputError' && window.console) console.error(e); drawProblem(box, e.name === 'InputError' ? e.message : 'Something went wrong with these numbers. Please check them.', e.quiet); },
+      open: path => go(path), title: () => pageTitle, path: () => pagePath }) : null;
+    const ctx = { store, el, icon, field, copy, drawProblem, go, main, clock, facts: () => readFacts(store, config.profile), startMine, resultOf, href, profile: config.profile, started: () => started(store, config.profile) };
     function parseHash() {
       const raw = location.hash.replace(/^#\/?/, ''), [path, query] = raw.split('?'), [id, sub] = path.split('/'), params = {};
       try { new URLSearchParams(query || '').forEach((v, k) => { params[k] = v; }); } catch (e) { /* not a query */ }
@@ -336,7 +378,32 @@
         el('div', { class: 'su-hero' }, [el('h1', { tabindex: '-1', text: meta.name }), el('p', { text: 'Type a question above, or pick a tool. Try:' }),
           el('div', { class: 'su-chips' }, config.examples.map(x => el('button', { type: 'button', class: 'su-chip', text: x, onclick: () => ask(x) })))]), top,
         fav.length ? el('section', null, [el('h2', { text: 'Favourites' }), el('div', { class: 'su-tiles' }, fav.map(tile))]) : null
-      ].concat(config.groups.map(g => el('section', null, [el('h2', { text: g }), el('div', { class: 'su-tiles' }, tools.filter(t => t.group === g).map(tile))]))));
+      ].concat(config.groups.map(g => el('section', null, [el('h2', { text: g }), el('div', { class: 'su-tiles' }, tools.filter(t => t.group === g).map(tile))])), config.profile ? backup() : null));
+    }
+
+    /** Everything kept here as a file, and back. A browser that is cleared forgets it all, and a health record or a budget grows for years. */
+    function backup() {
+      const note = el('p', { class: 'su-note', role: 'status' });
+      const save = el('button', { type: 'button', class: 'su-btn', text: 'Save a copy of my data', onclick: () => {
+        const data = {}; store.keys().forEach(k => { data[k] = store.get(k); });
+        const url = URL.createObjectURL(new Blob([JSON.stringify({ suite: meta.id, saved: L.todayISO(), data })], { type: 'application/json' })), a = el('a', { href: url, download: `${meta.id}-${L.todayISO()}.json` });
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        note.textContent = 'Saved as a file on this device. Anyone who has the file can read it.';
+      } });
+      const pick = el('input', { type: 'file', accept: '.json,application/json', class: 'su-sr', tabindex: '-1', 'aria-hidden': 'true', onchange: () => {
+        const f = pick.files[0]; pick.value = '';
+        if (!f) return;
+        if (f.size > 5e6) { note.textContent = 'This file is too large to be a copy made here.'; return; }
+        const reader = new FileReader();
+        reader.onload = () => {
+          let d = null; try { d = JSON.parse(reader.result); } catch (e) { /* said below */ }
+          if (!d || d.suite !== meta.id || !d.data || typeof d.data !== 'object' || Array.isArray(d.data)) { note.textContent = `This is not a copy of ${meta.name} data.`; return; }
+          note.textContent = `A copy from ${/^\d{4}-\d\d-\d\d$/.test(d.saved) ? d.saved : 'an unknown day'}. It takes the place of what is here now.`;
+          note.append(' ', el('button', { type: 'button', class: 'su-link', text: 'Use this copy', onclick: () => { store.replace(d.data); location.hash = '#/'; show(); } }));
+        };
+        reader.readAsText(f);
+      } });
+      return el('section', { class: 'su-backup' }, [el('h2', { text: 'My data' }), el('p', { class: 'su-note', text: 'What you enter is kept in this browser only. Save a copy now and then, or to move to another device.' }), el('div', { class: 'su-copies' }, [save, el('button', { type: 'button', class: 'su-btn', text: 'Bring back a copy', onclick: () => pick.click() }), pick]), note]);
     }
 
     function toolHead(t) {
@@ -352,12 +419,13 @@
       const first = here === null, r = parseHash(), t = byId(r.id);
       const last = here; here = r;
       main.textContent = '';
-      if (!t) { main.appendChild(home()); document.title = meta.name + ' · smallApps'; } else {
+      if (!t) { main.appendChild(home()); pagePath = ''; document.title = pageTitle = meta.name + ' · smallApps'; } else {
         main.appendChild(toolHead(t));
-        document.title = t.name + ' · ' + meta.name;
+        pagePath = t.id; document.title = pageTitle = t.name + ' · ' + meta.name;
         if (t.screen) main.appendChild(config.screens[t.screen](ctx, r.params, r.sub));
         else {
           const tab = t.tabs.find(x => x.id === r.sub) || t.tabs[0];
+          pagePath = t.id + '/' + tab.id;
           if (t.tabs.length > 1) main.appendChild(el('nav', { class: 'su-tabs', 'aria-label': t.name }, t.tabs.map(x => el('a', { href: href(t.id + '/' + x.id), 'aria-current': x === tab ? 'page' : null, text: x.name }))));
           main.appendChild(toolPage(ctx, t, tab, r.params));
           const cur = main.querySelector('.su-tabs [aria-current]'); if (cur && cur.scrollIntoView && !first) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -365,6 +433,7 @@
         // Values from a link are now in the form; without them in the address, a reload keeps later edits.
         if (Object.keys(r.params).length) history.replaceState(null, '', href(r.id + (r.sub ? '/' + r.sub : '')));
       }
+      if (clock) clock.outside();
       document.querySelectorAll('.su-nav a[data-id], .su-bar a').forEach(a => { if (a.getAttribute('data-id') === (t ? t.id : '')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       if (!first && (!last || last.id !== r.id)) { window.scrollTo(0, 0); const h = main.querySelector('h1'); if (h && document.activeElement !== search) h.focus({ preventScroll: true }); }
     }
@@ -403,7 +472,7 @@
       el('a', { class: 'su-skip', href: '#su-page', text: 'Skip to the tool', onclick: e => { e.preventDefault(); const h = main.querySelector('h1'); if (h) h.focus(); } }),
       el('nav', { class: 'su-nav', 'aria-label': 'Tools' }, [el('a', { class: 'su-brand', href: href(''), 'data-id': '' }, [icon(meta.icon || 'calculator'), el('span', { text: meta.name })])]
         .concat(config.groups.map(g => el('div', null, [el('h2', { text: g })].concat(tools.filter(t => t.group === g).map(navLink)))), el('div', { class: 'su-navfoot' }, [themeButton].concat((meta.others || []).map(o => el('a', { href: o.href, text: o.name })), el('a', { href: meta.back || '../../../index.html', text: 'All smallApps' }))))),
-      el('div', { class: 'su-body' }, [el('div', { class: 'su-top' }, [el('div', { class: 'su-searchbox' }, [icon('search'), search, found])]), main,
+      el('div', { class: 'su-body' }, [el('div', { class: 'su-top' }, [el('div', { class: 'su-searchbox' }, [icon('search'), search, found]), clock ? clock.pill : null]), main,
         el('footer', { class: 'su-end', text: 'Everything is worked out on this device. Nothing you type is sent anywhere.' })]),
       el('nav', { class: 'su-bar', 'aria-label': 'Main tools' }, [el('a', { href: href(''), 'data-id': '' }, [icon('home'), el('span', { text: 'Home' })])].concat(bar.map(t => el('a', { href: href(t.id), 'data-id': t.id }, [icon(t.icon), el('span', { text: t.short || t.name })])))));
     document.addEventListener('pointerdown', e => { if (!e.target.closest || !e.target.closest('.su-searchbox')) close(); });
