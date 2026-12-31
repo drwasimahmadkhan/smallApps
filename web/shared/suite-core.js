@@ -8,7 +8,7 @@
 //   part: { app, name, from(shared, own, me), hide: [ids], fix: { id: value }, own: { id: { label, help, value } }, when: { id: v => shown }, labels(v), short: { id: { value: name } } }
 //         (short: the choices of that input lose their explanation in brackets, or get the name given here)
 //         also: id (when one app is used twice in a tab), ask: [input] (questions of our own, for `from`), after(result, shared, own, me),
-//         sum(shared, own, me) instead of `app` for a small sum no app does, and chart / split: how the result is drawn
+//         sum(shared, own, me) instead of `app` for a small sum no app does, chart / split / lead: how the result is drawn, open: its options shown at first
 //   input: a normal input, or { use: 'app-slug/input-id', ...changes } to borrow one from an app.
 //         me: 'key' makes it one of the things a person enters once for the whole suite (their income, their debts);
 //         fromMe(me) starts it with something worked out from those.
