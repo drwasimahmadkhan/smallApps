@@ -7,7 +7,7 @@
   'use strict';
   const meta = { id: 'health', name: 'Health Planner', icon: 'heart', tagline: 'Enter your weight, height and age once; every tool uses them',
     description: 'Body mass index, calories, water, exercise and timers, sleep, blood pressure and sugar records, medicine times, periods, pregnancy and child growth. Works offline; nothing leaves your device.',
-    apps: ['scientific-calculator'], others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Money Planner', href: '../money/index.html' }],
+    apps: ['scientific-calculator'], others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Money Planner', href: '../money/index.html' }, { name: 'Writing Desk', href: '../text-writing/index.html' }],
     scripts: ['../../shared/suite-math.js', 'tools.js', 'answer.js', 'screens.js'] };
 
   const text = x => String(x === undefined || x === null ? '' : x).trim();

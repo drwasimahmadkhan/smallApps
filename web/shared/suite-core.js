@@ -13,6 +13,7 @@
 //         log: { id, to, any: [columns], first }: the list `id` goes to the app's input `to`, oldest row first, without rows whose
 //         columns `any` are all empty; `first` says what to add while there is none ("a reading")
 //   tab.live: a timer. The apps in it have a Start tick box (its id is `key`); the page shows one Start button and a ring for each part.
+//         showOptions: its Options shown open at first
 //   input: a normal input, or { use: 'app-slug/input-id', ...changes } to borrow one from an app.
 //         me: 'key' makes it one of the things a person enters once for the whole suite (their income, their debts);
 //         fromMe(me) starts it with something worked out from those. read(text) turns what was typed into the app's figure ("5'9" -> 175.3 cm)

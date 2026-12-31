@@ -129,6 +129,7 @@ h1:focus-visible { outline: none; }
 .su-note { color: var(--muted); font-size: .88rem; margin-top: 10px; }
 .su-copy { margin-top: 12px; }
 .su-pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: var(--bg); border-radius: 10px; padding: 12px 14px; margin: 8px 0; }
+.su-textbtns { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
 .su-table { margin-top: 10px; }
 .su-table figcaption { font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
 .su-scroll { overflow: auto; max-height: 420px; border: 1px solid var(--line); border-radius: 10px; }

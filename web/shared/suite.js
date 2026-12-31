@@ -36,7 +36,11 @@
     diary: 'M6 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM5 17.5a2 2 0 0 1 2-1.5h12M9 8h6M9 11.5h4', cycle: 'M19.5 9A8 8 0 0 0 5.5 7.5L4 9.5M4 5v4.5h4.5M4.5 15a8 8 0 0 0 14 1.5l1.5-2M20 19v-4.5h-4.5',
     child: 'M12 19.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM9.5 11h.01M14.5 11h.01M9.5 14.5a3.5 3.5 0 0 0 5 0M12 4.5c0 1.5 1 2 2 1.5',
     home: 'M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5', search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4.5 4.5',
-    star: 'M12 4l2.5 5.2 5.6.8-4.1 4 1 5.7-5-2.7-5 2.7 1-5.7-4.1-4 5.6-.8z', swap: 'M7 4v14M3.5 14.5 7 18l3.5-3.5M17 20V6M13.5 9.5 17 6l3.5 3.5', theme: 'M12 4a8 8 0 1 0 8 8 6 6 0 0 1-8-8z', back: 'M20 6H9l-5 6 5 6h11zM12.5 9.5l5 5M17.5 9.5l-5 5'
+    star: 'M12 4l2.5 5.2 5.6.8-4.1 4 1 5.7-5-2.7-5 2.7 1-5.7-4.1-4 5.6-.8z', swap: 'M7 4v14M3.5 14.5 7 18l3.5-3.5M17 20V6M13.5 9.5 17 6l3.5 3.5', theme: 'M12 4a8 8 0 1 0 8 8 6 6 0 0 1-8-8z', back: 'M20 6H9l-5 6 5 6h11zM12.5 9.5l5 5M17.5 9.5l-5 5',
+    pen: 'M4 20l4.5-1L19 8.5a2.1 2.1 0 0 0-3-3L5.5 16zM14.5 7l3 3', lines: 'M5 6h14M5 10h14M5 14h10M5 18h6', gauge: 'M4 17a8 8 0 0 1 16 0M12 17l4-5M3 20h18',
+    sparkle: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18', case: 'M3 18 7.5 6 12 18M4.8 14h5.4M15 10h6M15 14h6M15 18h4',
+    table: 'M4 5h16v14H4zM4 10h16M4 15h16M10 5v14', speaker: 'M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11', mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
+    hash: 'M10 4 8 20M16 4l-2 16M4.5 9h15M4 15h15', puzzle: 'M5 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H5v-4a2 2 0 1 0 0-4z', lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5'
   };
   function icon(name) {
     const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
@@ -87,6 +91,16 @@
     } else if (input.type === 'textarea') {
       control = el('textarea', { id, rows: input.rows || 6, placeholder: input.placeholder, spellcheck: 'false', oninput: e => onchange(e.target.value) });
       set = v => { control.value = v; };
+    } else if (input.type === 'file') {
+      // A text file is read here and handed over as its text, as on the single app's page; it is not kept on the device.
+      control = el('input', { id, type: 'file', accept: input.accept || null, onchange: e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => onchange(String(reader.result));
+        reader.readAsText(f);
+      } });
+      set = () => {};
     } else if (input.type === 'rows') {
       control = rowsField(input, value, onchange, id);
       label.removeAttribute('for');
@@ -144,6 +158,15 @@
   }
 
   // ---------- results ----------
+  /** Saves text as a file the way the single apps do. */
+  function saveText(name, text, mime) {
+    const url = URL.createObjectURL(new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' })), a = el('a', { href: url, download: String(name).replace(/[^\w.-]+/g, '-') });
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  /** The text of a result; with a file name, it can also be copied on its own or saved as that file. */
+  const textOut = r => [el('pre', { class: 'su-pre', text: r.text }), r.filename ? el('div', { class: 'su-textbtns' }, [
+    el('button', { type: 'button', class: 'su-btn', text: 'Copy the text', onclick: e => copy(r.text, e.currentTarget) }),
+    el('button', { type: 'button', class: 'su-btn', text: 'Download ' + r.filename, onclick: () => saveText(r.filename, r.text, r.mime) })]) : null];
   const asText = r => (r.items || []).map(i => `${i.label}: ${i.value}`).concat(r.text ? ['', r.text] : []).join('\n');
   const tableText = t => [t.columns].concat(t.rows).map(r => r.map(c => String(c === undefined || c === null ? '' : c).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n');
   const dl = items => el('dl', { class: 'su-items' }, items.map(i => el('div', null, [el('dt', { text: i.label }), el('dd', { text: i.value })])));
@@ -175,10 +198,10 @@
     const amount = showWords && main ? /^(?:Rs )?([−-]?)([\d,]+(?:\.\d+)?)$/.exec(String(main.value)) : null, words = amount ? Core.inWords(Number(amount[2].replace(/,/g, '')) * (amount[1] ? -1 : 1)) : '';
     if (main) box.appendChild(el('div', { class: 'su-main' + (String(main.value).length > 26 ? ' su-long' : String(main.value).length > 14 ? ' su-mid' : '') }, [el('span', { text: main.label }), el('strong', { text: main.value }), words ? el('small', { text: words }) : null]));
     const drawing = Chart ? [o.split && r.bars ? Chart.split(r.bars, o.split) : null, o.scale && r.scale ? Chart.scale(r.scale) : null, o.chart && (r.plot || r.table) ? Chart.lines(o.chart, r.plot || r.table) : null, o.open === 'bars' && r.bars ? bars(r.bars) : null, o.open === 'table' && r.table ? table(r.table) : null].filter(Boolean) : [];
-    if (r.text && o.lead === 'text') box.appendChild(el('pre', { class: 'su-pre', text: r.text }));
+    if (r.text && o.lead === 'text') textOut(r).forEach(n => { if (n) box.appendChild(n); });
     if (few.length) box.appendChild(dl(few));
     drawing.forEach(d => box.appendChild(d));
-    const extra = [more.length ? dl(more) : null, r.bars && r.bars.length && !o.split && o.open !== 'bars' ? bars(r.bars) : null, r.table && (r.table.rows || []).length && o.open !== 'table' ? table(r.table) : null, r.text && o.lead !== 'text' ? el('pre', { class: 'su-pre', text: r.text }) : null, o.compact && r.note ? el('p', { class: 'su-note', text: r.note }) : null].filter(Boolean);
+    const extra = [more.length ? dl(more) : null, r.bars && r.bars.length && !o.split && o.open !== 'bars' ? bars(r.bars) : null, r.table && (r.table.rows || []).length && o.open !== 'table' ? table(r.table) : null, ...(r.text && o.lead !== 'text' ? textOut(r) : []), o.compact && r.note ? el('p', { class: 'su-note', text: r.note }) : null].filter(Boolean);
     if (extra.length) { const d = el('details', { class: 'su-more' }, [el('summary', { text: 'Details' })].concat(extra)); d.open = open; box.appendChild(d); }
     if (!o.compact && r.note) box.appendChild(el('p', { class: 'su-note', text: r.note }));
     if (!o.compact && !o.bare) box.appendChild(el('div', { class: 'su-copies' }, [el('button', { type: 'button', class: 'su-btn su-copy', text: 'Copy', onclick: e => copy(asText(r), e.currentTarget) }), o.copyTable && r.table ? el('button', { type: 'button', class: 'su-btn su-copy', text: 'Copy the table', onclick: e => copy(asText(r) + '\n\n' + tableText(r.table), e.currentTarget) }) : null]));
@@ -226,7 +249,7 @@
     const parts = state.parts.map(p => Object.assign(p, { spec: p.part.app ? app(p.part.app).spec : {} }));
     const mineChanged = new Set(); // keys of the profile edited on this page; a value that came from a link is not one
     // Only what differs from the default is kept, so a default such as today's date stays fresh.
-    const changed = (inputs, v) => { const d = Core.defaults(inputs, me), out = {}; inputs.forEach(i => { if (!i.me && JSON.stringify(v[i.id]) !== JSON.stringify(d[i.id])) out[i.id] = v[i.id]; }); return out; };
+    const changed = (inputs, v) => { const d = Core.defaults(inputs, me), out = {}; inputs.forEach(i => { if (!i.me && i.type !== 'file' && !i.noSave && JSON.stringify(v[i.id]) !== JSON.stringify(d[i.id])) out[i.id] = v[i.id]; }); return out; };
     function save() {
       const out = { shared: changed(sharedList, shared), parts: {} };
       parts.forEach(p => { const c = changed(p.inputs, p.own); if (Object.keys(c).length) out.parts[Core.partKey(p.part)] = c; });
@@ -307,7 +330,7 @@
       cards = el('div', { class: 'su-cards' }, parts.map(p => {
         p.box = el('div', { class: 'su-result', 'aria-live': 'polite' });
         p.copy = el('button', { type: 'button', class: 'su-link', text: 'Copy', 'aria-label': 'Copy: ' + p.part.name, onclick: e => copy(p.part.name + '\n' + asText(p.last), e.currentTarget) });
-        return el('section', { class: 'su-card' }, [el('div', { class: 'su-cardhead' }, [el('h2', { text: p.part.name }), p.copy]), p.box, p.inputs.length ? el('details', { class: 'su-adjust' }, [el('summary', { text: 'Options' }), form(p)]) : null]);
+        return el('section', { class: 'su-card' }, [el('div', { class: 'su-cardhead' }, [el('h2', { text: p.part.name }), p.copy]), p.box, p.inputs.length ? el('details', { class: 'su-adjust', open: !!p.part.showOptions }, [el('summary', { text: 'Options' }), form(p)]) : null]);
       }));
       board.appendChild(cards);
     } else {
