@@ -40,7 +40,9 @@
     pen: 'M4 20l4.5-1L19 8.5a2.1 2.1 0 0 0-3-3L5.5 16zM14.5 7l3 3', lines: 'M5 6h14M5 10h14M5 14h10M5 18h6', gauge: 'M4 17a8 8 0 0 1 16 0M12 17l4-5M3 20h18',
     sparkle: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18', case: 'M3 18 7.5 6 12 18M4.8 14h5.4M15 10h6M15 14h6M15 18h4',
     table: 'M4 5h16v14H4zM4 10h16M4 15h16M10 5v14', speaker: 'M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11', mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
-    hash: 'M10 4 8 20M16 4l-2 16M4.5 9h15M4 15h15', puzzle: 'M5 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H5v-4a2 2 0 1 0 0-4z', lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5'
+    hash: 'M10 4 8 20M16 4l-2 16M4.5 9h15M4 15h15', puzzle: 'M5 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H5v-4a2 2 0 1 0 0-4z', lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5',
+    clock: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 7.5V12l3 2', globe: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM4 12h16M12 4c2.2 2.2 3.2 4.9 3.2 8s-1 5.8-3.2 8c-2.2-2.2-3.2-4.9-3.2-8s1-5.8 3.2-8z',
+    plane: 'M10.5 13.5 4 11l1.5-1.5 7 .5 4-4a1.8 1.8 0 0 1 2.5 2.5l-4 4 .5 7L14 21l-2.5-6.5-3 3V20l-1.5 1-1-3-3-1 1-1.5h2.5z', bag: 'M5 8h14v12H5zM9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8M9 12v4M15 12v4'
   };
   function icon(name) {
     const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
@@ -97,8 +99,9 @@
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         const reader = new FileReader();
-        reader.onload = () => onchange(String(reader.result));
-        reader.readAsText(f);
+        // binary: the file's bytes (a Uint8Array), as on the single app's page.
+        reader.onload = () => onchange(input.binary ? new Uint8Array(reader.result) : String(reader.result));
+        if (input.binary) reader.readAsArrayBuffer(f); else reader.readAsText(f);
       } });
       set = () => {};
     } else if (input.type === 'rows') {
@@ -106,7 +109,7 @@
       label.removeAttribute('for');
       set = () => {};
     } else {
-      control = el('input', { id, type: ['date', 'time', 'datetime-local'].includes(input.type) ? input.type : 'text', inputmode: input.type === 'number' ? 'decimal' : null, placeholder: input.placeholder, autocomplete: 'off', oninput: e => { say(e.target.value); onchange(e.target.value); } });
+      control = el('input', { id, type: ['date', 'time', 'datetime-local', 'color'].includes(input.type) ? input.type : 'text', inputmode: input.type === 'number' ? 'decimal' : null, placeholder: input.placeholder, autocomplete: 'off', oninput: e => { say(e.target.value); onchange(e.target.value); } });
       set = v => { control.value = v; say(v); };
     }
     set(value);
@@ -164,7 +167,7 @@
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   /** The text of a result; with a file name, it can also be copied on its own or saved as that file. */
-  const textOut = r => [el('pre', { class: 'su-pre', text: r.text }), r.filename ? el('div', { class: 'su-textbtns' }, [
+  const textOut = (r, mono) => [el('pre', { class: mono ? 'su-pre su-mono' : 'su-pre', text: r.text }), r.filename ? el('div', { class: 'su-textbtns' }, [
     el('button', { type: 'button', class: 'su-btn', text: 'Copy the text', onclick: e => copy(r.text, e.currentTarget) }),
     el('button', { type: 'button', class: 'su-btn', text: 'Download ' + r.filename, onclick: () => saveText(r.filename, r.text, r.mime) })]) : null];
   const asText = r => (r.items || []).map(i => `${i.label}: ${i.value}`).concat(r.text ? ['', r.text] : []).join('\n');
@@ -188,6 +191,7 @@
   /**
    * Draws a result into `box`. compact: the main answer and two more lines, the rest behind "Details" (kept open if it was).
    * chart, split, scale: a drawing (suite-chart.js); open: 'bars' or 'table' stays outside Details; copyTable: a button for the whole table.
+   * mono: the text is a laid-out document (columns lined up with spaces), shown in a fixed-width font that scrolls rather than wraps.
    */
   function drawResult(box, r, o) {
     const items = r.items || [], open = !!(box.querySelector('details') || {}).open;
@@ -196,12 +200,16 @@
     const rest = items.filter(i => i !== main), few = o.compact ? rest.slice(0, 2) : rest, more = o.compact ? rest.slice(2) : [];
     // "Rs 1,334,666.80" is also said as "13.35 lakh".
     const amount = showWords && main ? /^(?:Rs )?([−-]?)([\d,]+(?:\.\d+)?)$/.exec(String(main.value)) : null, words = amount ? Core.inWords(Number(amount[2].replace(/,/g, '')) * (amount[1] ? -1 : 1)) : '';
+    if (r.swatch && /^#[0-9a-f]{6}$/i.test(r.swatch)) { const sw = el('div', { class: 'su-swatch', role: 'img', 'aria-label': 'Colour preview ' + r.swatch }); sw.style.background = r.swatch; box.appendChild(sw); }
     if (main) box.appendChild(el('div', { class: 'su-main' + (String(main.value).length > 26 ? ' su-long' : String(main.value).length > 14 ? ' su-mid' : '') }, [el('span', { text: main.label }), el('strong', { text: main.value }), words ? el('small', { text: words }) : null]));
     const drawing = Chart ? [o.split && r.bars ? Chart.split(r.bars, o.split) : null, o.scale && r.scale ? Chart.scale(r.scale) : null, o.chart && (r.plot || r.table) ? Chart.lines(o.chart, r.plot || r.table) : null, o.open === 'bars' && r.bars ? bars(r.bars) : null, o.open === 'table' && r.table ? table(r.table) : null].filter(Boolean) : [];
-    if (r.text && o.lead === 'text') textOut(r).forEach(n => { if (n) box.appendChild(n); });
+    // A picture the app drew (a QR code, a barcode), as on the single app's page: an image, which runs no script; svgDownload adds its own button.
+    if (typeof r.svg === 'string' && r.svg) box.append(...[el('img', { class: 'su-svg', alt: r.svgAlt || 'Picture', src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(r.svg) }),
+      r.svgDownload ? el('div', { class: 'su-textbtns' }, [el('button', { type: 'button', class: 'su-btn', text: 'Download ' + (r.svgFilename || 'picture.svg'), onclick: () => saveText(r.svgFilename || 'picture.svg', r.svg, 'image/svg+xml') })]) : null].filter(Boolean));
+    if (r.text && o.lead === 'text') textOut(r, o.mono).forEach(n => { if (n) box.appendChild(n); });
     if (few.length) box.appendChild(dl(few));
     drawing.forEach(d => box.appendChild(d));
-    const extra = [more.length ? dl(more) : null, r.bars && r.bars.length && !o.split && o.open !== 'bars' ? bars(r.bars) : null, r.table && (r.table.rows || []).length && o.open !== 'table' ? table(r.table) : null, ...(r.text && o.lead !== 'text' ? textOut(r) : []), o.compact && r.note ? el('p', { class: 'su-note', text: r.note }) : null].filter(Boolean);
+    const extra = [more.length ? dl(more) : null, r.bars && r.bars.length && !o.split && o.open !== 'bars' ? bars(r.bars) : null, r.table && (r.table.rows || []).length && o.open !== 'table' ? table(r.table) : null, ...(r.text && o.lead !== 'text' ? textOut(r, o.mono) : []), o.compact && r.note ? el('p', { class: 'su-note', text: r.note }) : null].filter(Boolean);
     if (extra.length) { const d = el('details', { class: 'su-more' }, [el('summary', { text: 'Details' })].concat(extra)); d.open = open; box.appendChild(d); }
     if (!o.compact && r.note) box.appendChild(el('p', { class: 'su-note', text: r.note }));
     if (!o.compact && !o.bare) box.appendChild(el('div', { class: 'su-copies' }, [el('button', { type: 'button', class: 'su-btn su-copy', text: 'Copy', onclick: e => copy(asText(r), e.currentTarget) }), o.copyTable && r.table ? el('button', { type: 'button', class: 'su-btn su-copy', text: 'Copy the table', onclick: e => copy(asText(r) + '\n\n' + tableText(r.table), e.currentTarget) }) : null]));
@@ -275,14 +283,25 @@
     const examples = i => !!i.log && !begun;
     const many = tab.parts.length > 1 || sharedList.length > 0;
 
-    const drawing = part => ({ compact: many, lead: part.lead || '', chart: part.chart, split: part.split, scale: part.scale, open: part.open, copyTable: part.copyTable });
+    const drawing = part => ({ compact: many, lead: part.lead || '', chart: part.chart, split: part.split, scale: part.scale, open: part.open, copyTable: part.copyTable, mono: part.mono });
     function run(p, pressed) {
       if (p.spec.button && !pressed) return;
       p.last = null;
-      try { p.last = Core.compute(p.part, tab, app, shared, p.own, me); if (showWords) p.last = roundMoney(p.last); drawResult(p.box, p.last, drawing(p.part)); } catch (e) {
+      const ticket = p.ticket = (p.ticket || 0) + 1;
+      const fail = e => {
         if (e.name !== 'InputError') { if (window.console) console.error(e); }
         drawProblem(p.box, e.name === 'InputError' ? e.message : 'Something went wrong with these numbers. Please check them.', e.quiet);
-      }
+      };
+      const done = r => { p.last = r; if (showWords) p.last = roundMoney(p.last); drawResult(p.box, p.last, drawing(p.part)); };
+      try {
+        const r = Core.compute(p.part, tab, app, shared, p.own, me);
+        // An app that works in the background (WebCrypto, reading a picture) gives a promise; only the newest answer is drawn,
+        // and the last one stays in view until then, so typing does not make it flicker.
+        if (r && typeof r.then === 'function') {
+          if (!p.box.firstChild) drawProblem(p.box, 'Working…', true);
+          r.then(x => { if (ticket === p.ticket) { done(x); if (p.copy) p.copy.hidden = false; } }, e => { if (ticket === p.ticket) fail(e); });
+        } else done(r);
+      } catch (e) { fail(e); }
       if (p.copy) p.copy.hidden = !p.last;
     }
     const problem = el('p', { class: 'su-problem', role: 'status', hidden: true });
@@ -348,16 +367,19 @@
     } });
     page.appendChild(el('p', { class: 'su-foot' }, [reset]));
     runAll();
+    if (tab.tick && !tab.live) ctx.tick(runAll); // a clock or a countdown: shown again each time its app asks
     return page;
   }
 
   // ---------- the whole page ----------
   /**
    * config: { meta, tools, groups, examples, screens: { id: (ctx, params, sub) => node }, answer(text, me), bar: [tool ids],
-   *   profile: { key: input with `blank` }, top(ctx): a node for the first page, also: [{ name, words, href, note }] in other suites }
+   *   profile: { key: input with `blank` }, top(ctx): a node for the first page, also: [{ name, words, href, note }] in other suites,
+   *   icons: { name: path }, drawings of the suite's own (one already here keeps its drawing) }
    */
   function start(config) {
     const { meta, tools } = config, mount = document.getElementById('app');
+    Object.keys(config.icons || {}).forEach(k => { if (!L.hasOwn(ICONS, k)) ICONS[k] = config.icons[k]; });
     showWords = !!meta.words;
     const store = createStore('smallapps:suite:' + meta.id);
     const byId = id => tools.find(t => t.id === id);
@@ -382,7 +404,11 @@
     // A result about money is shown rounded (roundMoney); a timer needs none of that.
     const clock = window.SuiteTimer ? window.SuiteTimer.create({ el, dl, table, plan: (box, r) => { drawResult(box, r, { bare: true }); }, problem: (box, e) => { if (e.name !== 'InputError' && window.console) console.error(e); drawProblem(box, e.name === 'InputError' ? e.message : 'Something went wrong with these numbers. Please check them.', e.quiet); },
       open: path => go(path), title: () => pageTitle, path: () => pagePath }) : null;
-    const ctx = { store, el, icon, field, copy, drawProblem, go, main, clock, facts: () => readFacts(store, config.profile), startMine, resultOf, href, profile: config.profile, started: () => started(store, config.profile) };
+    // An app that ticks (a clock, a countdown) asks to be worked out again through SmallRuntime.run(): the timers above step,
+    // and the page now shown runs again when its tab says tick.
+    let ticking = null;
+    if (clock || tools.some(t => (t.tabs || []).some(x => x.tick))) { const boards = window.SmallRuntime; window.SmallRuntime = { run() { if (boards) boards.run(); if (ticking) ticking(); } }; }
+    const ctx = { store, el, icon, field, copy, drawProblem, go, main, clock, tick: fn => { ticking = fn; }, facts: () => readFacts(store, config.profile), startMine, resultOf, href, profile: config.profile, started: () => started(store, config.profile) };
     function parseHash() {
       const raw = location.hash.replace(/^#\/?/, ''), [path, query] = raw.split('?'), [id, sub] = path.split('/'), params = {};
       try { new URLSearchParams(query || '').forEach((v, k) => { params[k] = v; }); } catch (e) { /* not a query */ }
@@ -441,7 +467,7 @@
     function show() {
       const first = here === null, r = parseHash(), t = byId(r.id);
       const last = here; here = r;
-      main.textContent = '';
+      main.textContent = ''; ticking = null;
       if (!t) { main.appendChild(home()); pagePath = ''; document.title = pageTitle = meta.name + ' · smallApps'; } else {
         main.appendChild(toolHead(t));
         pagePath = t.id; document.title = pageTitle = t.name + ' · ' + meta.name;

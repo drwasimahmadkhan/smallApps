@@ -9,9 +9,10 @@
 //         (short: the choices of that input lose their explanation in brackets, or get the name given here)
 //         also: id (when one app is used twice in a tab), ask: [input] (questions of our own, for `from`), after(result, shared, own, me),
 //         sum(shared, own, me) instead of `app` for a small sum no app does, need(shared, own, me): what is still missing, said quietly,
-//         and chart / split / scale / open: how the result is drawn (see drawResult in suite.js)
+//         and chart / split / scale / open / mono: how the result is drawn (see drawResult in suite.js)
 //         log: { id, to, any: [columns], first }: the list `id` goes to the app's input `to`, oldest row first, without rows whose
 //         columns `any` are all empty; `first` says what to add while there is none ("a reading")
+//   tab.tick: a clock or a countdown. Each time an app of the page asks to be worked out again (SmallRuntime.run), it is.
 //   tab.live: a timer. The apps in it have a Start tick box (its id is `key`); the page shows one Start button and a ring for each part.
 //         showOptions: its Options shown open at first
 //   input: a normal input, or { use: 'app-slug/input-id', ...changes } to borrow one from an app.
