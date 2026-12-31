@@ -97,8 +97,9 @@
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         const reader = new FileReader();
-        reader.onload = () => onchange(String(reader.result));
-        reader.readAsText(f);
+        // binary: the file's bytes (a Uint8Array), as on the single app's page.
+        reader.onload = () => onchange(input.binary ? new Uint8Array(reader.result) : String(reader.result));
+        if (input.binary) reader.readAsArrayBuffer(f); else reader.readAsText(f);
       } });
       set = () => {};
     } else if (input.type === 'rows') {
@@ -106,7 +107,7 @@
       label.removeAttribute('for');
       set = () => {};
     } else {
-      control = el('input', { id, type: ['date', 'time', 'datetime-local'].includes(input.type) ? input.type : 'text', inputmode: input.type === 'number' ? 'decimal' : null, placeholder: input.placeholder, autocomplete: 'off', oninput: e => { say(e.target.value); onchange(e.target.value); } });
+      control = el('input', { id, type: ['date', 'time', 'datetime-local', 'color'].includes(input.type) ? input.type : 'text', inputmode: input.type === 'number' ? 'decimal' : null, placeholder: input.placeholder, autocomplete: 'off', oninput: e => { say(e.target.value); onchange(e.target.value); } });
       set = v => { control.value = v; say(v); };
     }
     set(value);
@@ -196,6 +197,7 @@
     const rest = items.filter(i => i !== main), few = o.compact ? rest.slice(0, 2) : rest, more = o.compact ? rest.slice(2) : [];
     // "Rs 1,334,666.80" is also said as "13.35 lakh".
     const amount = showWords && main ? /^(?:Rs )?([−-]?)([\d,]+(?:\.\d+)?)$/.exec(String(main.value)) : null, words = amount ? Core.inWords(Number(amount[2].replace(/,/g, '')) * (amount[1] ? -1 : 1)) : '';
+    if (r.swatch && /^#[0-9a-f]{6}$/i.test(r.swatch)) { const sw = el('div', { class: 'su-swatch', role: 'img', 'aria-label': 'Colour preview ' + r.swatch }); sw.style.background = r.swatch; box.appendChild(sw); }
     if (main) box.appendChild(el('div', { class: 'su-main' + (String(main.value).length > 26 ? ' su-long' : String(main.value).length > 14 ? ' su-mid' : '') }, [el('span', { text: main.label }), el('strong', { text: main.value }), words ? el('small', { text: words }) : null]));
     const drawing = Chart ? [o.split && r.bars ? Chart.split(r.bars, o.split) : null, o.scale && r.scale ? Chart.scale(r.scale) : null, o.chart && (r.plot || r.table) ? Chart.lines(o.chart, r.plot || r.table) : null, o.open === 'bars' && r.bars ? bars(r.bars) : null, o.open === 'table' && r.table ? table(r.table) : null].filter(Boolean) : [];
     if (r.text && o.lead === 'text') textOut(r).forEach(n => { if (n) box.appendChild(n); });
@@ -279,10 +281,21 @@
     function run(p, pressed) {
       if (p.spec.button && !pressed) return;
       p.last = null;
-      try { p.last = Core.compute(p.part, tab, app, shared, p.own, me); if (showWords) p.last = roundMoney(p.last); drawResult(p.box, p.last, drawing(p.part)); } catch (e) {
+      const ticket = p.ticket = (p.ticket || 0) + 1;
+      const fail = e => {
         if (e.name !== 'InputError') { if (window.console) console.error(e); }
         drawProblem(p.box, e.name === 'InputError' ? e.message : 'Something went wrong with these numbers. Please check them.', e.quiet);
-      }
+      };
+      const done = r => { p.last = r; if (showWords) p.last = roundMoney(p.last); drawResult(p.box, p.last, drawing(p.part)); };
+      try {
+        const r = Core.compute(p.part, tab, app, shared, p.own, me);
+        // An app that works in the background (WebCrypto, reading a picture) gives a promise; only the newest answer is drawn,
+        // and the last one stays in view until then, so typing does not make it flicker.
+        if (r && typeof r.then === 'function') {
+          if (!p.box.firstChild) drawProblem(p.box, 'Working…', true);
+          r.then(x => { if (ticket === p.ticket) { done(x); if (p.copy) p.copy.hidden = false; } }, e => { if (ticket === p.ticket) fail(e); });
+        } else done(r);
+      } catch (e) { fail(e); }
       if (p.copy) p.copy.hidden = !p.last;
     }
     const problem = el('p', { class: 'su-problem', role: 'status', hidden: true });
