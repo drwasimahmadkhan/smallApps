@@ -1,0 +1,28 @@
+# The Religion & Lifestyle suite: one APK with every Android app of the Religion & Lifestyle category, grouped for the launcher.
+# Edit the groups here, then run: python android/tools/apps.py readme
+
+name: smallApps Religion & Lifestyle
+category: Religion & Lifestyle
+
+[Prayer and remembrance]
+namaz-tracker
+azkar-counter
+99-names-of-allah
+ramadan-timetable
+fasting-days-tracker
+
+[Charity and inheritance]
+sadaqah-tracker
+islamic-inheritance-mobile
+
+[Wellbeing]
+daily-gratitude
+daily-affirmations
+quotes-collection
+kindness-challenge
+life-goals-board
+
+[Phone and habits]
+digital-detox-timer
+screen-time-notes
+habit-breaker

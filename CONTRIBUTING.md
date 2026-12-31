@@ -4,7 +4,7 @@
 2. Create the folder and the required files:
    - **Web** `web/apps/<slug>/`: `logic.js` (UMD, exports `meta`, `inputs`, `compute`) and `logic.test.js`. Run `npm run gen` to create `index.html` and `README.md`.
    - **Windows** `windows/apps/<slug>/`: `core.py` (pure logic), `app.py` (`SPEC`), `test_core.py`. Run `python tools/gen_readme.py`.
-   - **Android** `android/apps/<slug>/`: `src/main/logic/com/smallapps/<pkg>/Logic.kt` with `buildSpec()`, `src/main/java/.../MainActivity.kt`, `src/test/java/.../LogicTest.kt`. Run `python tools/apps.py readme`.
+   - **Android** `android/apps/<slug>/`: `src/main/logic/com/smallapps/<pkg>/Logic.kt` with `buildSpec()`, `src/main/java/.../MainActivity.kt`, `src/test/java/.../LogicTest.kt`. Add the slug to the `suite.txt` of its category in `android/suites/`, then run `python tools/apps.py readme`.
 3. Write tests for normal use, edge cases and invalid input.
 4. Run `python catalog/build_catalog.py` and every test suite. The idea becomes **built** automatically.
 5. Open a pull request. CI and Cursor review it before merge.

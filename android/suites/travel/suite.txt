@@ -1,0 +1,33 @@
+# The Travel suite: one APK with every Android app of the Travel category, grouped for the launcher.
+# Edit the groups here, then run: python android/tools/apps.py readme
+
+name: smallApps Travel
+category: Travel
+
+[Plan the trip]
+trip-planner
+packing-list
+visa-checklist
+travel-documents-vault
+hotel-booking-notes
+offline-notes-for-trips
+flight-countdown
+luggage-weight-check
+
+[Money on the road]
+travel-expenses
+currency-quick-convert
+road-trip-splitter
+fuel-stops-planner
+
+[On the way]
+time-zone-helper
+phrasebook
+parking-timer
+places-visited-log
+
+[Prayer while travelling]
+qibla-finder
+prayer-times
+hijri-calendar
+hajj-and-umrah-guide

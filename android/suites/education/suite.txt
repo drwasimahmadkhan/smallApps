@@ -1,0 +1,47 @@
+# The Education suite: one APK with every Android app of the Education category, grouped for the launcher.
+# Edit the groups here, then run: python android/tools/apps.py readme
+
+name: smallApps Education
+category: Education
+
+[Maths]
+multiplication-tables
+math-quiz
+unit-circle-quiz
+fraction-calculator-mobile
+equation-solver-mobile
+statistics-calculator-mobile
+formula-book
+
+[Science]
+periodic-table-mobile
+chemistry-molar-mass
+physics-solver
+science-facts
+
+[Words and languages]
+vocabulary-builder-mobile
+english-to-urdu-dictionary-offline
+spelling-bee
+typing-practice
+flashcards-mobile
+quiz-maker-mobile
+
+[For young children]
+kids-abc
+kids-counting
+learn-arabic-letters
+
+[Quran, duas and hadith]
+quran-recitation-tracker
+islamic-duas-collection
+hadith-of-the-day
+
+[Grades and study plan]
+gpa-calculator-mobile
+cgpa-calculator-mobile
+attendance-calculator-mobile
+exam-countdown
+class-timetable
+homework-tracker
+study-pomodoro

@@ -1,0 +1,52 @@
+# The Utilities suite: one APK with every Android app of the Utilities category, grouped for the launcher.
+# Edit the groups here, then run: python android/tools/apps.py readme
+
+name: smallApps Utilities
+category: Utilities
+
+[Light and sound]
+flashlight-with-sos
+morse-flashlight
+night-light
+sound-meter
+metronome
+guitar-tuner
+
+[Camera, codes and documents]
+qr-and-barcode-scanner
+qr-code-maker
+wifi-qr-share
+text-scanner-ocr
+document-scanner
+pdf-viewer-lite
+magnifier
+whiteboard
+
+[Measure]
+ruler
+protractor
+spirit-level
+compass
+screen-ruler-for-plots
+area-measure-marla
+speedometer-gps
+altimeter
+
+[Calculators and clocks]
+calculator-with-history
+percentage-calculator-mobile
+unit-converter
+tip-and-split-calculator
+age-calculator-mobile
+date-calculator
+world-clock-mobile
+
+[Counters and chance]
+counter-tally
+tasbeeh-counter
+random-number-and-dice
+
+[About the phone]
+battery-info
+device-info
+storage-cleaner-guide

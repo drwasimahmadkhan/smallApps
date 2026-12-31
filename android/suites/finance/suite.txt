@@ -1,0 +1,52 @@
+# The Finance suite: one APK with every Android app of the Finance category, grouped for the launcher.
+# Edit the groups here, then run: python android/tools/apps.py readme
+
+name: smallApps Finance
+category: Finance
+
+[Spending and budgets]
+expense-tracker
+budget-planner
+wallet-balance-tracker
+wedding-expense-tracker
+receipts-keeper
+kids-pocket-money
+fuel-expense-log
+
+[Bills and due dates]
+bill-reminders
+subscription-tracker
+credit-card-due-tracker
+rent-tracker
+electricity-bill-calculator-pk
+
+[Loans, debts and savings]
+udhaar-credit-book
+committee-bc-tracker
+loan-emi-calculator-mobile
+debt-payoff-planner
+savings-goals
+recurring-deposit-calculator
+net-worth-tracker
+stock-portfolio-notes
+
+[Quick money sums]
+tip-calculator-mobile
+discount-calculator-mobile
+split-bills
+petrol-cost-splitter
+shopping-price-compare
+currency-converter-mobile
+gold-rate-calculator
+cash-counter
+
+[Salary, tax, zakat and charity]
+salary-calculator
+income-tax-calculator-pk
+zakat-calculator-mobile
+donation-tracker
+
+[Shop money]
+daily-sales-book
+invoice-maker-mobile
+profit-calculator

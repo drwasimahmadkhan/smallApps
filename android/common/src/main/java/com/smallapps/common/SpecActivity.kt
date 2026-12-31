@@ -70,7 +70,7 @@ abstract class SpecActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         title = spec.title
-        val prefs = getSharedPreferences("values", Context.MODE_PRIVATE)
+        val prefs = saved("values")
         // A saved SELECT value that is no longer an option falls back to the field's default.
         values.putAll(spec.restore(spec.fields.associate { f -> f.id to prefs.getString(f.id, null) }))
 
@@ -116,7 +116,7 @@ abstract class SpecActivity : Activity() {
         pendingPermission?.sawPause = true
         super.onPause()
         if (resetting) return
-        val e = getSharedPreferences("values", Context.MODE_PRIVATE).edit()
+        val e = saved("values").edit()
         spec.toSave(values).forEach { (k, v) -> if (v == null) e.remove(k) else e.putString(k, v) }
         e.apply()
     }
@@ -134,7 +134,16 @@ abstract class SpecActivity : Activity() {
     protected open fun liveView(): View? = null
 
     /** Small key-value storage of this app, for live parts that keep a count or a log. */
-    protected fun store() = getSharedPreferences("live", Context.MODE_PRIVATE)
+    protected fun store() = saved("live")
+
+    /**
+     * "" when this screen runs as its own app; its own package ("com.smallapps.shopkhata") when it runs inside a suite APK
+     * (android/suites), where many apps share one storage. Saved values, the live store and reminders use it, so every
+     * member of a suite keeps its own data and a single app keeps the names it always had.
+     */
+    protected val storageScope: String by lazy { Suites.storageScope(packageName, componentName.className) }
+
+    private fun saved(base: String) = getSharedPreferences(Suites.prefsName(base, storageScope), Context.MODE_PRIVATE)
 
     /** The form's current values (a copy), for live parts that use a typed setting such as a target or offset. */
     protected fun currentValues(): Map<String, String> = HashMap(values)
@@ -209,7 +218,9 @@ abstract class SpecActivity : Activity() {
         try {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
         } catch (e: Exception) {
-            Toast.makeText(this, "Open Settings > Apps > ${spec.title} > Permissions.", Toast.LENGTH_LONG).show()
+            // In a suite the phone lists the suite's name, not this member's.
+            val name = if (storageScope.isEmpty()) spec.title else applicationInfo.loadLabel(packageManager).toString()
+            Toast.makeText(this, "Open Settings > Apps > $name > Permissions.", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -244,7 +255,7 @@ abstract class SpecActivity : Activity() {
 
     private fun resetAll() {
         resetting = true
-        getSharedPreferences("values", Context.MODE_PRIVATE).edit().clear().apply()
+        saved("values").edit().clear().apply()
         onReset()
         recreate()
     }
