@@ -106,7 +106,7 @@
       label.removeAttribute('for');
       set = () => {};
     } else {
-      control = el('input', { id, type: ['date', 'time', 'datetime-local'].includes(input.type) ? input.type : 'text', inputmode: input.type === 'number' ? 'decimal' : null, placeholder: input.placeholder, autocomplete: 'off', oninput: e => { say(e.target.value); onchange(e.target.value); } });
+      control = el('input', { id, type: ['date', 'time', 'datetime-local', 'color'].includes(input.type) ? input.type : 'text', inputmode: input.type === 'number' ? 'decimal' : null, placeholder: input.placeholder, autocomplete: 'off', oninput: e => { say(e.target.value); onchange(e.target.value); } });
       set = v => { control.value = v; say(v); };
     }
     set(value);
@@ -164,7 +164,7 @@
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   /** The text of a result; with a file name, it can also be copied on its own or saved as that file. */
-  const textOut = r => [el('pre', { class: 'su-pre', text: r.text }), r.filename ? el('div', { class: 'su-textbtns' }, [
+  const textOut = (r, mono) => [el('pre', { class: mono ? 'su-pre su-mono' : 'su-pre', text: r.text }), r.filename ? el('div', { class: 'su-textbtns' }, [
     el('button', { type: 'button', class: 'su-btn', text: 'Copy the text', onclick: e => copy(r.text, e.currentTarget) }),
     el('button', { type: 'button', class: 'su-btn', text: 'Download ' + r.filename, onclick: () => saveText(r.filename, r.text, r.mime) })]) : null];
   const asText = r => (r.items || []).map(i => `${i.label}: ${i.value}`).concat(r.text ? ['', r.text] : []).join('\n');
@@ -188,6 +188,7 @@
   /**
    * Draws a result into `box`. compact: the main answer and two more lines, the rest behind "Details" (kept open if it was).
    * chart, split, scale: a drawing (suite-chart.js); open: 'bars' or 'table' stays outside Details; copyTable: a button for the whole table.
+   * mono: the text is a laid-out document (columns lined up with spaces), shown in a fixed-width font that scrolls rather than wraps.
    */
   function drawResult(box, r, o) {
     const items = r.items || [], open = !!(box.querySelector('details') || {}).open;
@@ -198,10 +199,13 @@
     const amount = showWords && main ? /^(?:Rs )?([−-]?)([\d,]+(?:\.\d+)?)$/.exec(String(main.value)) : null, words = amount ? Core.inWords(Number(amount[2].replace(/,/g, '')) * (amount[1] ? -1 : 1)) : '';
     if (main) box.appendChild(el('div', { class: 'su-main' + (String(main.value).length > 26 ? ' su-long' : String(main.value).length > 14 ? ' su-mid' : '') }, [el('span', { text: main.label }), el('strong', { text: main.value }), words ? el('small', { text: words }) : null]));
     const drawing = Chart ? [o.split && r.bars ? Chart.split(r.bars, o.split) : null, o.scale && r.scale ? Chart.scale(r.scale) : null, o.chart && (r.plot || r.table) ? Chart.lines(o.chart, r.plot || r.table) : null, o.open === 'bars' && r.bars ? bars(r.bars) : null, o.open === 'table' && r.table ? table(r.table) : null].filter(Boolean) : [];
-    if (r.text && o.lead === 'text') textOut(r).forEach(n => { if (n) box.appendChild(n); });
+    // A picture the app drew (a QR code, a barcode), as on the single app's page: an image, which runs no script; svgDownload adds its own button.
+    if (typeof r.svg === 'string' && r.svg) box.append(...[el('img', { class: 'su-svg', alt: r.svgAlt || 'Picture', src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(r.svg) }),
+      r.svgDownload ? el('div', { class: 'su-textbtns' }, [el('button', { type: 'button', class: 'su-btn', text: 'Download ' + (r.svgFilename || 'picture.svg'), onclick: () => saveText(r.svgFilename || 'picture.svg', r.svg, 'image/svg+xml') })]) : null].filter(Boolean));
+    if (r.text && o.lead === 'text') textOut(r, o.mono).forEach(n => { if (n) box.appendChild(n); });
     if (few.length) box.appendChild(dl(few));
     drawing.forEach(d => box.appendChild(d));
-    const extra = [more.length ? dl(more) : null, r.bars && r.bars.length && !o.split && o.open !== 'bars' ? bars(r.bars) : null, r.table && (r.table.rows || []).length && o.open !== 'table' ? table(r.table) : null, ...(r.text && o.lead !== 'text' ? textOut(r) : []), o.compact && r.note ? el('p', { class: 'su-note', text: r.note }) : null].filter(Boolean);
+    const extra = [more.length ? dl(more) : null, r.bars && r.bars.length && !o.split && o.open !== 'bars' ? bars(r.bars) : null, r.table && (r.table.rows || []).length && o.open !== 'table' ? table(r.table) : null, ...(r.text && o.lead !== 'text' ? textOut(r, o.mono) : []), o.compact && r.note ? el('p', { class: 'su-note', text: r.note }) : null].filter(Boolean);
     if (extra.length) { const d = el('details', { class: 'su-more' }, [el('summary', { text: 'Details' })].concat(extra)); d.open = open; box.appendChild(d); }
     if (!o.compact && r.note) box.appendChild(el('p', { class: 'su-note', text: r.note }));
     if (!o.compact && !o.bare) box.appendChild(el('div', { class: 'su-copies' }, [el('button', { type: 'button', class: 'su-btn su-copy', text: 'Copy', onclick: e => copy(asText(r), e.currentTarget) }), o.copyTable && r.table ? el('button', { type: 'button', class: 'su-btn su-copy', text: 'Copy the table', onclick: e => copy(asText(r) + '\n\n' + tableText(r.table), e.currentTarget) }) : null]));
@@ -275,7 +279,7 @@
     const examples = i => !!i.log && !begun;
     const many = tab.parts.length > 1 || sharedList.length > 0;
 
-    const drawing = part => ({ compact: many, lead: part.lead || '', chart: part.chart, split: part.split, scale: part.scale, open: part.open, copyTable: part.copyTable });
+    const drawing = part => ({ compact: many, lead: part.lead || '', chart: part.chart, split: part.split, scale: part.scale, open: part.open, copyTable: part.copyTable, mono: part.mono });
     function run(p, pressed) {
       if (p.spec.button && !pressed) return;
       p.last = null;

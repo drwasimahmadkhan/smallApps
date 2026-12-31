@@ -7,7 +7,7 @@
   'use strict';
   const meta = { id: 'text-writing', name: 'Writing Desk', icon: 'pen', tagline: 'Type your text once; count, check, clean and change it in one place',
     description: 'Word count, readability, cleaning, case, sorting, letters, CV, cover letter, hashtags, Morse, Braille and numbers in words. Works offline; nothing leaves your device.',
-    others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Money Planner', href: '../money/index.html' }, { name: 'Health Planner', href: '../health/index.html' }, { name: 'Family Organiser', href: '../family/index.html' }, { name: 'Study Desk', href: '../study/index.html' }],
+    others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Money Planner', href: '../money/index.html' }, { name: 'Health Planner', href: '../health/index.html' }, { name: 'Family Organiser', href: '../family/index.html' }, { name: 'Study Desk', href: '../study/index.html' }, { name: 'Business Desk', href: '../business/index.html' }],
     scripts: ['tools.js', 'answer.js', 'screens.js'] };
 
   const text = x => String(x === undefined || x === null ? '' : x).trim();
