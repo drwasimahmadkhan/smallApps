@@ -17,6 +17,7 @@ Each idea is listed on the showcase website with its status. An idea is marked *
 
 - **[Calculator & Converter suite](web/suites/calculator-converter/)** merges 65 of the web apps into 15 tools with one search box. Open `web/suites/calculator-converter/index.html`, or use it on the website.
 - **[Money Planner suite](web/suites/money/)** merges 46 of the web apps into 12 tools: budget, zakat, debts, loans, savings, salary and tax.
+- **[Health Planner suite](web/suites/health/)** merges 35 of the web apps into 12 tools: weight, calories, water, exercise timers, sleep, blood pressure, medicines, pregnancy and child growth.
 - **[Writing Desk suite](web/suites/text-writing/)** merges 45 of the web apps into 12 tools: one text box for counting, checking, cleaning and changing text, plus letters, a CV, social posts, word games, codes and numbers in words.
 - **Web apps** open in any browser, work offline and keep your data on your device. Open `web/apps/<app>/index.html` directly. The showcase website (GitHub Pages) is ready to deploy but is **not live yet**: GitHub Pages needs the repository to be public, or a paid GitHub plan for a private one.
 - **Windows apps** build into single `.exe` files. There is no GitHub release yet. Until there is:

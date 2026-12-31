@@ -7,7 +7,7 @@
   'use strict';
   const meta = { id: 'text-writing', name: 'Writing Desk', icon: 'pen', tagline: 'Type your text once; count, check, clean and change it in one place',
     description: 'Word count, readability, cleaning, case, sorting, letters, CV, cover letter, hashtags, Morse, Braille and numbers in words. Works offline; nothing leaves your device.',
-    others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Money Planner', href: '../money/index.html' }],
+    others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Money Planner', href: '../money/index.html' }, { name: 'Health Planner', href: '../health/index.html' }],
     scripts: ['tools.js', 'answer.js', 'screens.js'] };
 
   const text = x => String(x === undefined || x === null ? '' : x).trim();
@@ -30,10 +30,10 @@
 
   /** A part whose answer is a text (the text changed, a letter): it is shown under the main figure, not behind Details. */
   const writes = part => Object.assign({ lead: 'text' }, part);
-  /** A part fed by the one text box. open: its options are shown at once (the only card on its tab). */
+  /** A part fed by the one text box. showOptions: its options are shown at once (the only card on its tab). */
   const onText = (slug, more) => Object.assign({ app: slug, from: s => ({ text: s.text }) }, more);
   /** A tab that works on Your text. */
-  const textTab = (id, name, words, parts) => ({ id, name, words, side: true, shared: [PROFILE.text], check: checkText, parts: parts.length === 1 ? [Object.assign({ open: true }, parts[0])] : parts });
+  const textTab = (id, name, words, parts) => ({ id, name, words, side: true, shared: [PROFILE.text], check: checkText, parts: parts.length === 1 ? [Object.assign({ showOptions: true }, parts[0])] : parts });
   const one = (id, name, words, slug, more) => ({ id, name, words, parts: [Object.assign({ app: slug }, more)] });
 
   const tools = [
@@ -64,11 +64,11 @@
       textTab('wrap', 'Add to each line', 'prefix suffix quotes join comma sql list', [writes(onText('bulk-text-prefix-suffix', { name: 'Each line changed' }))])] },
     { id: 'columns', name: 'Columns & tables', icon: 'table', group: 'Your text', blurb: 'Rows from Excel as a neat table, or split into CSV', words: 'csv tsv excel split delimiter', tabs: [
       { id: 'table', name: 'Rows', words: 'table columns csv split align markdown ascii', shared: [{ use: 'plain-text-table-formatter/text', label: 'Rows (tabs from Excel, commas, pipes or spaces between columns)', rows: 6 }], parts: [
-        writes({ app: 'plain-text-table-formatter', name: 'Lined up as a table', from: s => ({ text: s.text }), open: true }),
+        writes({ app: 'plain-text-table-formatter', name: 'Lined up as a table', from: s => ({ text: s.text }), showOptions: true }),
         writes({ app: 'text-to-columns-splitter', name: 'Split into columns', from: s => ({ text: s.text }), own: { delimiter: { value: 'tab' } } })] }] },
     { id: 'speak', name: 'Read aloud & type', icon: 'speaker', group: 'Your text', blurb: 'Hear your text, time a speech, test your typing speed', words: 'voice audio listen', tabs: [
       textTab('aloud', 'Read aloud & time it', 'text to speech tts listen voice speech timer how long minutes', [
-        onText('text-to-speech-reader', { name: 'Read aloud', open: true }),
+        onText('text-to-speech-reader', { name: 'Read aloud', showOptions: true }),
         { app: 'speech-timer-estimator', name: 'How long the speech takes', from: s => ({ script: s.text }) }]),
       one('typing', 'Typing test', 'typing speed wpm words per minute accuracy', 'typing-speed-test', { lead: 'text',
         check: (s, own) => { if (text(own.typed)) app('typing-speed-test').keystroke(own.typed); } })] }, // the clock starts at the first key, as in the app
