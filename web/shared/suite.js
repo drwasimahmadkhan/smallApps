@@ -40,7 +40,9 @@
     pen: 'M4 20l4.5-1L19 8.5a2.1 2.1 0 0 0-3-3L5.5 16zM14.5 7l3 3', lines: 'M5 6h14M5 10h14M5 14h10M5 18h6', gauge: 'M4 17a8 8 0 0 1 16 0M12 17l4-5M3 20h18',
     sparkle: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18', case: 'M3 18 7.5 6 12 18M4.8 14h5.4M15 10h6M15 14h6M15 18h4',
     table: 'M4 5h16v14H4zM4 10h16M4 15h16M10 5v14', speaker: 'M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11', mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
-    hash: 'M10 4 8 20M16 4l-2 16M4.5 9h15M4 15h15', puzzle: 'M5 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H5v-4a2 2 0 1 0 0-4z', lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5'
+    hash: 'M10 4 8 20M16 4l-2 16M4.5 9h15M4 15h15', puzzle: 'M5 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H5v-4a2 2 0 1 0 0-4z', lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5',
+    clock: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 7.5V12l3 2', globe: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM4 12h16M12 4c2.2 2.2 3.2 4.9 3.2 8s-1 5.8-3.2 8c-2.2-2.2-3.2-4.9-3.2-8s1-5.8 3.2-8z',
+    plane: 'M10.5 13.5 4 11l1.5-1.5 7 .5 4-4a1.8 1.8 0 0 1 2.5 2.5l-4 4 .5 7L14 21l-2.5-6.5-3 3V20l-1.5 1-1-3-3-1 1-1.5h2.5z', bag: 'M5 8h14v12H5zM9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8M9 12v4M15 12v4'
   };
   function icon(name) {
     const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
@@ -348,6 +350,7 @@
     } });
     page.appendChild(el('p', { class: 'su-foot' }, [reset]));
     runAll();
+    if (tab.tick && !tab.live) ctx.tick(runAll); // a clock or a countdown: shown again each time its app asks
     return page;
   }
 
@@ -382,7 +385,11 @@
     // A result about money is shown rounded (roundMoney); a timer needs none of that.
     const clock = window.SuiteTimer ? window.SuiteTimer.create({ el, dl, table, plan: (box, r) => { drawResult(box, r, { bare: true }); }, problem: (box, e) => { if (e.name !== 'InputError' && window.console) console.error(e); drawProblem(box, e.name === 'InputError' ? e.message : 'Something went wrong with these numbers. Please check them.', e.quiet); },
       open: path => go(path), title: () => pageTitle, path: () => pagePath }) : null;
-    const ctx = { store, el, icon, field, copy, drawProblem, go, main, clock, facts: () => readFacts(store, config.profile), startMine, resultOf, href, profile: config.profile, started: () => started(store, config.profile) };
+    // An app that ticks (a clock, a countdown) asks to be worked out again through SmallRuntime.run(): the timers above step,
+    // and the page now shown runs again when its tab says tick.
+    let ticking = null;
+    if (clock || tools.some(t => (t.tabs || []).some(x => x.tick))) { const boards = window.SmallRuntime; window.SmallRuntime = { run() { if (boards) boards.run(); if (ticking) ticking(); } }; }
+    const ctx = { store, el, icon, field, copy, drawProblem, go, main, clock, tick: fn => { ticking = fn; }, facts: () => readFacts(store, config.profile), startMine, resultOf, href, profile: config.profile, started: () => started(store, config.profile) };
     function parseHash() {
       const raw = location.hash.replace(/^#\/?/, ''), [path, query] = raw.split('?'), [id, sub] = path.split('/'), params = {};
       try { new URLSearchParams(query || '').forEach((v, k) => { params[k] = v; }); } catch (e) { /* not a query */ }
@@ -441,7 +448,7 @@
     function show() {
       const first = here === null, r = parseHash(), t = byId(r.id);
       const last = here; here = r;
-      main.textContent = '';
+      main.textContent = ''; ticking = null;
       if (!t) { main.appendChild(home()); pagePath = ''; document.title = pageTitle = meta.name + ' · smallApps'; } else {
         main.appendChild(toolHead(t));
         pagePath = t.id; document.title = pageTitle = t.name + ' · ' + meta.name;
