@@ -9,9 +9,26 @@ import org.junit.Test
 class LogicTest {
     private fun run(m: Map<String, String> = emptyMap()) = buildSpec().let { it.compute(it.defaults() + m) }
 
+    /** Tax year 2026 (July 2025 to June 2026), when a 9% surcharge applied over Rs 10 million. */
+    private val year2026 = mapOf("slabs" to "600000 0%\n1200000 1%\n2200000 11%\n3200000 23%\n4100000 30%\nabove 35%", "surcharge" to "9")
+
+    @Test fun taxYear2027() {
+        // Fixed amounts, slab by slab: 6,000; +110,000 = 116,000; +20% of 1m = 316,000; +25% of 900,000 = 541,000;
+        // +29% of 1.5m = 976,000; +32% of 1.4m = 1,424,000.
+        fun tax(yearly: String) = run(mapOf("salary" to yearly, "period" to "Per year")).items[0].second
+        assertEquals("Rs 0", tax("600000")); assertEquals("Rs 116,000", tax("2200000")); assertEquals("Rs 316,000", tax("3200000"))
+        assertEquals("Rs 541,000", tax("4100000")); assertEquals("Rs 976,000", tax("5600000")); assertEquals("Rs 1,424,000", tax("7000000"))
+        // 12,000,000: 1,424,000 + 35% of 5,000,000 = 3,174,000, and no surcharge.
+        val o = run(mapOf("salary" to "12,000,000", "period" to "Per year"))
+        assertEquals("Rs 3,174,000", o.items[0].second); assertEquals("Rs 264,500", o.items[1].second); assertEquals("35%", o.items[4].second)
+        assertEquals(listOf("4,100,000 to 5,600,000", "29%", "1,500,000", "435,000"), o.rows[5])
+        assertEquals(listOf("Over 7,000,000", "35%", "5,000,000", "1,750,000"), o.rows.last())
+    }
+
     @Test fun middleSalary() {
         // 150,000 x 12 = 1,800,000. FBR form: Rs 6,000 + 11% of the amount over 1,200,000 = 6,000 + 66,000 = 72,000.
-        val o = run()
+        val o = run(year2026)
+        assertEquals("Rs 72,000", run().items[0].second) // the same in tax year 2027
         assertEquals("Rs 72,000", o.items[0].second); assertEquals("Rs 6,000", o.items[1].second)
         assertEquals("Rs 1,800,000", o.items[2].second); assertEquals("4.00%", o.items[3].second)
         assertEquals("11%", o.items[4].second); assertEquals("Rs 144,000", o.items[5].second); assertEquals("Rs 6,000", o.items[6].second)
@@ -22,7 +39,7 @@ class LogicTest {
     @Test fun highSalaryWithSurcharge() {
         // 12,000,000 a year: 616,000 (tax up to 4.1 million) + 35% of 7,900,000 = 2,765,000 -> 3,381,000;
         // over 10 million, so 9% surcharge = 304,290; total 3,685,290; per month 307,107.5.
-        val o = run(mapOf("salary" to "12,000,000", "period" to "Per year"))
+        val o = run(year2026 + mapOf("salary" to "12,000,000", "period" to "Per year"))
         assertEquals("Rs 3,685,290", o.items[0].second); assertEquals("Rs 307,108", o.items[1].second)
         assertEquals("30.71%", o.items[3].second)
         assertEquals("35% + 9% surcharge (Rs 304,290)", o.items[4].second)

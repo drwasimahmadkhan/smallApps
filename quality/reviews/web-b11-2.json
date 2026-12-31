@@ -4,8 +4,9 @@
   "complete": 9,
   "correct": 9,
   "edges": 8,
-  "note": "Checked Rs 150,000 a month = 1.8m a year: 6,000 + 11% of 600,000 = 72,000 a year, 6,000 a month, 4.00% effective; the fixed amounts 6,000 / 116,000 / 346,000 / 616,000 at 1.2m / 2.2m / 3.2m / 4.1m match the Finance Act 2025 salaried table; 12m a year = 616,000 + 35% of 7.9m = 3,381,000 plus 9% surcharge 304,290. Honest limits: slabs and surcharge are editable labelled examples for tax year 2026, not a promise of current law; tax credits and non-salaried rules are not covered.",
+  "note": "Checked Rs 150,000 a month = 1.8m a year: 6,000 + 11% of 600,000 = 72,000 a year, 6,000 a month, 4.00% effective; the fixed amounts 6,000 / 116,000 / 346,000 / 616,000 at 1.2m / 2.2m / 3.2m / 4.1m match the Finance Act 2025 salaried table; 12m a year = 616,000 + 35% of 7.9m = 3,381,000 plus 9% surcharge 304,290. Honest limits: slabs and surcharge are editable labelled examples for tax year 2026, not a promise of current law; tax credits and non-salaried rules are not covered. The slabs were those of tax year 2026; now tax year 2027 (Finance Act 2026), with the surcharge off for salaried persons. Checked: each fixed amount equals the sum of the slabs below it, plus two hand-worked salaries.",
   "fixed": [
+   "The default income tax slabs and the 9% surcharge were a year out of date (now tax year 2027)",
    "Re-checked every slab boundary against the Finance Act table and the surcharge threshold; no change needed"
   ],
   "drop": false
