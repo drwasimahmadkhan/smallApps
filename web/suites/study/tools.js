@@ -7,7 +7,7 @@
   'use strict';
   const meta = { id: 'study', name: 'Study Desk', icon: 'desk', tagline: 'Marks, GPA, maths and science helpers, flashcards, quizzes and a study plan in one place',
     description: 'Marks percentage, GPA and CGPA, attendance, times tables, maths and chemistry solvers, flashcards, quizzes, spelling, typing, exam planner and Hijri dates. Works offline; nothing leaves your device.',
-    others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Money Planner', href: '../money/index.html' }, { name: 'Health Planner', href: '../health/index.html' }, { name: 'Writing Desk', href: '../text-writing/index.html' }],
+    others: [{ name: 'Business Desk', href: '../business/index.html' }, { name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Design Studio', href: '../design-media/index.html' }, { name: 'Developer & Security Toolbox', href: '../dev-security/index.html' }, { name: 'Family Organiser', href: '../family/index.html' }, { name: 'Health Planner', href: '../health/index.html' }, { name: 'Money Planner', href: '../money/index.html' }, { name: 'Planner & Travel', href: '../planner-travel/index.html' }, { name: 'Writing Desk', href: '../text-writing/index.html' }],
     scripts: ['tools.js', 'answer.js', 'screens.js'] };
 
   const text = x => String(x === undefined || x === null ? '' : x).trim();

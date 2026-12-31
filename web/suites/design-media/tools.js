@@ -9,7 +9,7 @@
   'use strict';
   const meta = { id: 'design-media', name: 'Design Studio', icon: 'brush', tagline: 'Pictures, colours, drawing, sound and video in one place',
     description: 'Resize, compress, crop and convert photos, memes, watermarks, collages, EXIF, colours and contrast, CSS buttons, icons, drawing, pixel art, ASCII art, voice and screen recording, audio trimming and video to GIF. Works offline; nothing leaves your device.',
-    others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Money Planner', href: '../money/index.html' }, { name: 'Health Planner', href: '../health/index.html' }, { name: 'Writing Desk', href: '../text-writing/index.html' }],
+    others: [{ name: 'Business Desk', href: '../business/index.html' }, { name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Developer & Security Toolbox', href: '../dev-security/index.html' }, { name: 'Family Organiser', href: '../family/index.html' }, { name: 'Health Planner', href: '../health/index.html' }, { name: 'Money Planner', href: '../money/index.html' }, { name: 'Planner & Travel', href: '../planner-travel/index.html' }, { name: 'Study Desk', href: '../study/index.html' }, { name: 'Writing Desk', href: '../text-writing/index.html' }],
     media: true, styles: ['studio.css'], scripts: ['../../shared/runtime.js', 'tools.js', 'answer.js', 'screens.js'] };
 
   /** A tab: one app. more: { picture: 'img' | 'file', about: a line above it }. */

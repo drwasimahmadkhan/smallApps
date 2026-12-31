@@ -7,7 +7,7 @@
   'use strict';
   const meta = { id: 'family', name: 'Family Organiser', icon: 'home', tagline: 'Home, children, events, chores and shopping in one place',
     description: 'Family spending, school fees, a reward chart, baby names, a family tree, events and guest lists, birthdays and gifts, bills and meters, rent, car service, pets, plants, recipes and laundry symbols. Works offline; nothing leaves your device.',
-    others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Money Planner', href: '../money/index.html' }, { name: 'Health Planner', href: '../health/index.html' }, { name: 'Writing Desk', href: '../text-writing/index.html' }],
+    others: [{ name: 'Business Desk', href: '../business/index.html' }, { name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Design Studio', href: '../design-media/index.html' }, { name: 'Developer & Security Toolbox', href: '../dev-security/index.html' }, { name: 'Health Planner', href: '../health/index.html' }, { name: 'Money Planner', href: '../money/index.html' }, { name: 'Planner & Travel', href: '../planner-travel/index.html' }, { name: 'Study Desk', href: '../study/index.html' }, { name: 'Writing Desk', href: '../text-writing/index.html' }],
     scripts: ['tools.js', 'answer.js', 'screens.js'] };
 
   const text = x => String(x === undefined || x === null ? '' : x).trim();

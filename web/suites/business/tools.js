@@ -7,7 +7,7 @@
   'use strict';
   const meta = { id: 'business', name: 'Business Desk', icon: 'salary', tagline: 'Type your business details once; invoices, prices, stock, staff and plans in one place',
     description: 'Invoices, quotes, receipts, prices and margins, stock, shipping, profit and cash, payroll, leave, hiring, business plans, cards, QR codes and barcodes. Works offline; nothing leaves your device.',
-    others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Money Planner', href: '../money/index.html' }, { name: 'Health Planner', href: '../health/index.html' }, { name: 'Writing Desk', href: '../text-writing/index.html' }],
+    others: [{ name: 'Calculator & Converter', href: '../calculator-converter/index.html' }, { name: 'Design Studio', href: '../design-media/index.html' }, { name: 'Developer & Security Toolbox', href: '../dev-security/index.html' }, { name: 'Family Organiser', href: '../family/index.html' }, { name: 'Health Planner', href: '../health/index.html' }, { name: 'Money Planner', href: '../money/index.html' }, { name: 'Planner & Travel', href: '../planner-travel/index.html' }, { name: 'Study Desk', href: '../study/index.html' }, { name: 'Writing Desk', href: '../text-writing/index.html' }],
     scripts: ['tools.js', 'answer.js', 'screens.js'] };
 
   const text = x => String(x === undefined || x === null ? '' : x).trim();
