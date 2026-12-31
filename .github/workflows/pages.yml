@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      apks:
+        description: "Also build every Android app and put the APKs on the site under /apk/ (takes about 25 minutes)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -34,6 +39,31 @@ jobs:
           cp -r web/apps web/suites web/shared _site/web/
           find _site -name '*.test.js' -delete
           touch _site/.nojekyll
+      - uses: actions/setup-java@v4
+        if: inputs.apks
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        if: inputs.apks
+      - name: Build every Android APK into /apk/ with a download list
+        if: inputs.apks
+        run: |
+          (cd android && ./gradlew assembleRelease --console=plain)
+          mkdir -p _site/apk
+          for f in android/apps/*/build/outputs/apk/release/*.apk; do cp "$f" "_site/apk/$(echo "$f" | cut -d/ -f3).apk"; done
+          python3 - <<'PY'
+          import json, os, html
+          ideas = {i["slug"]: i for i in json.load(open("catalog/ideas.json"))["ideas"] if i["platform"] == "android"}
+          rows = []
+          for f in sorted(os.listdir("_site/apk")):
+              slug = f[:-4]; i = ideas.get(slug, {}); size = os.path.getsize("_site/apk/" + f) // 1024
+              rows.append(f'<li><a href="{html.escape(f)}">{html.escape(i.get("name", slug))}</a> <small>{html.escape(i.get("category", ""))}, {size} KB</small></li>')
+          open("_site/apk/index.html", "w").write(
+              '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+              '<title>smallApps Android test builds</title><style>body{font:16px/1.6 system-ui;max-width:760px;margin:auto;padding:16px}li{margin:6px 0}small{color:#666}</style>'
+              f'<h1>smallApps Android test builds ({len(rows)} apps)</h1>'
+              '<p>Test builds for trying on a phone. They are signed with a test key, so Android asks you to allow installs from your browser. They have not yet been checked on a real phone.</p>'
+              '<ul>' + ''.join(rows) + '</ul>')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
