@@ -12,6 +12,7 @@ module.exports = function suitePage(dir) {
     const dom = new JSDOM(HTML.replace(/<script[^>]*><\/script>/g, ''), { url: `http://localhost/web/suites/${id}/index.html` + (hash || ''), runScripts: 'outside-only', pretendToBeVisual: true });
     const w = dom.window;
     w.scrollTo = () => {};
+    if (!w.TextEncoder) w.TextEncoder = TextEncoder; // as in every browser; jsdom lacks it (the QR code app reads text as UTF-8)
     w.problems = [];
     w.addEventListener('error', e => w.problems.push(String(e.error || e.message)));
     w.console.error = (...a) => w.problems.push(a.map(String).join(' '));
