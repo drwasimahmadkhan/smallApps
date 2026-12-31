@@ -6,13 +6,55 @@
 (function () {
   'use strict';
   const L = window.SmallLib;
-  const app = window.SmallApp;
-  const mount = document.getElementById('app');
-  if (!app || !mount) { if (mount) mount.textContent = 'This app failed to load.'; return; }
 
+  // ---------- images ----------
+  // Pixels are decoded and encoded with a canvas, which every current browser has.
+  // Where there is none (very old browsers, or test DOMs) images are explained, never a crash.
+  const MAX_FILE_BYTES = 60 * 1024 * 1024;
+  function canDraw() { return typeof window.CanvasRenderingContext2D === 'function' && typeof window.ImageData === 'function'; }
+
+  function decodeImage(file) {
+    return new Promise((resolve, reject) => {
+      const bad = msg => reject(new L.InputError(msg));
+      if (file.size > MAX_FILE_BYTES) return bad(`This file is ${L.fileSize(file.size)}. The limit is ${L.fileSize(MAX_FILE_BYTES)}.`);
+      if (!canDraw()) return bad('This browser cannot read images. Try a current version of Chrome, Edge, Firefox or Safari.');
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const w = img.naturalWidth, h = img.naturalHeight;
+          if (!w || !h) return bad('This image has no size the browser can read (an SVG needs a width and height). Try a PNG or JPEG.');
+          if (w * h > L.MAX_IMAGE_PIXELS) return bad(`This image is ${L.fmt(w, 0)} × ${L.fmt(h, 0)} pixels (${L.fmt(w * h / 1e6, 1)} megapixels). The limit is ${L.MAX_IMAGE_PIXELS / 1e6} megapixels; shrink it in another app first.`);
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          if (!ctx) return bad('This browser could not draw the image (it may be out of memory). Try a smaller image.');
+          ctx.drawImage(img, 0, 0);
+          const data = ctx.getImageData(0, 0, w, h).data;
+          resolve({ width: w, height: h, data, name: file.name || 'image', type: file.type || '', size: file.size });
+        } catch (e) { bad('This browser could not read the pixels of this image. Try another file.'); } finally { URL.revokeObjectURL(url); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); bad('This file is not an image this browser can open. Use PNG, JPEG, WebP, GIF or BMP (iPhone HEIC photos need converting to JPEG first).'); };
+      img.src = url;
+    });
+  }
+
+  /**
+   * Shows `app` (its meta and spec) in `mount`: the form, the result and its buttons. A single app's page shows its
+   * one app this way (see the end of this file). A suite page shows several apps, each in its own box, with opts:
+   *   key: where its values are kept; prefix: put before every element id, so two apps never share an id;
+   *   embedded: true leaves out the page's header, title and footer (the suite has its own);
+   *   given: { id: value }, inputs the page supplies itself (one picture for many apps): not shown and not kept.
+   *   ready(handle): called with the handle before the first result is worked out.
+   * Returns { run, getValues, lastResult, reset, give(id, value) }: give changes a given input and works the result out again.
+   */
+  function start(app, mount, opts) {
+  opts = opts || {};
+  const given = Object.assign({}, opts.given);
   const meta = app.meta || {};
   const spec = app.spec || { inputs: [] };
-  const storeKey = 'smallapps:web:' + (meta.slug || document.title);
+  const storeKey = opts.key || 'smallapps:web:' + (meta.slug || document.title);
+  const shownInputs = (spec.inputs || []).filter(i => !L.hasOwn(given, i.id));
+  let decodeId = 0;
 
   function el(tag, attrs, children) {
     const e = document.createElement(tag);
@@ -50,7 +92,7 @@
 
   function defaults() {
     const v = {};
-    for (const inp of spec.inputs || []) v[inp.id] = defaultFor(inp);
+    for (const inp of spec.inputs || []) v[inp.id] = L.hasOwn(given, inp.id) ? given[inp.id] : defaultFor(inp);
     return v;
   }
 
@@ -76,7 +118,7 @@
   // Image inputs hold decoded pixels (megabytes), so they are never saved either; nor are drawings
   // (a signature must not stay behind in the browser): they live only while the page is open.
   // Audio, video and recordings (megabytes of sound and pictures, possibly private) are never saved either.
-  const noSaveIds = new Set((spec.inputs || []).filter(i => i.noSave || i.type === 'image' || i.type === 'draw' || i.type === 'audio' || i.type === 'video' || i.type === 'record').map(i => i.id));
+  const noSaveIds = new Set((spec.inputs || []).filter(i => i.noSave || L.hasOwn(given, i.id) || i.type === 'image' || i.type === 'draw' || i.type === 'audio' || i.type === 'video' || i.type === 'record').map(i => i.id));
   const editedKey = storeKey + ':edited';
   let edited = new Set();
 
@@ -122,7 +164,7 @@
   } catch (e) { /* ignore broken storage */ }
 
   // ---------- layout ----------
-  document.title = (meta.name || 'App') + ' · smallApps';
+  if (!opts.embedded) document.title = (meta.name || 'App') + ' · smallApps';
   const header = el('header', { class: 'sa-header' }, [
     el('a', { class: 'sa-brand', href: '../../../index.html', text: 'smallApps' }),
     el('span', { class: 'sa-crumb', text: '/ Web' })
@@ -141,10 +183,10 @@
   const footer = el('footer', { class: 'sa-footer' }, [
     el('span', { text: 'Runs entirely in your browser. Nothing you type is uploaded.' })
   ]);
-  mount.append(header, hero, card, footer);
+  if (opts.embedded) mount.append(card); else mount.append(header, hero, card, footer);
 
   // ---------- inputs ----------
-  function fieldId(id) { return 'f_' + id; }
+  function fieldId(id) { return 'f_' + (opts.prefix || '') + id; }
 
   function renderRows(inp) {
     const wrap = el('div', { class: 'sa-rows', role: 'group' });
@@ -256,7 +298,7 @@
         control.value = v;
       }
     }
-    const labelId = 'l_' + inp.id;
+    const labelId = 'l_' + (opts.prefix || '') + inp.id;
     if (inp.type === 'rows') control.setAttribute('aria-labelledby', labelId); // a group of rows has no single control to label
     const label = el('label', { for: inp.type === 'rows' || inp.type === 'draw' || inp.type === 'record' ? null : id, id: labelId, class: 'sa-label', text: inp.label });
     const row = el('div', { class: 'sa-field sa-field-' + (inp.type || 'text') + (inp.wide ? ' sa-wide' : '') }, [
@@ -267,7 +309,7 @@
     return row;
   }
 
-  const grid = el('div', { class: 'sa-grid' }, (spec.inputs || []).map(renderInput));
+  const grid = el('div', { class: 'sa-grid' }, shownInputs.map(renderInput));
   form.appendChild(grid);
   const actions = el('div', { class: 'sa-actions' });
   if (spec.button) actions.appendChild(el('button', { type: 'submit', class: 'sa-btn sa-btn-primary', text: spec.button }));
@@ -275,7 +317,7 @@
     decodeId++; // an image still being read is dropped, not put back after the reset
     recorders.forEach(r => r.stop(true)); // a running recording is thrown away, as Reset says
     videos.forEach(v => URL.revokeObjectURL(v.url)); videos.clear(); grabbed.clear();
-    values = defaults(); edited.clear(); save(); grid.textContent = ''; (spec.inputs || []).forEach(i => grid.appendChild(renderInput(i))); run(true);
+    values = defaults(); edited.clear(); save(); grid.textContent = ''; shownInputs.forEach(i => grid.appendChild(renderInput(i))); run(true);
   }
   // Reset asks first (inline, so it works without native dialogs) whenever it
   // would throw away anything: typed values or saved rows.
@@ -557,38 +599,6 @@
     img.onerror = () => problem('This browser could not draw this SVG. It may use features browsers do not draw from a file, such as web fonts or linked images.');
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(o.svg);
     return fig;
-  }
-
-  // ---------- images ----------
-  // Pixels are decoded and encoded with a canvas, which every current browser has.
-  // Where there is none (very old browsers, or test DOMs) images are explained, never a crash.
-  const MAX_FILE_BYTES = 60 * 1024 * 1024;
-  let decodeId = 0;
-  function canDraw() { return typeof window.CanvasRenderingContext2D === 'function' && typeof window.ImageData === 'function'; }
-
-  function decodeImage(file) {
-    return new Promise((resolve, reject) => {
-      const bad = msg => reject(new L.InputError(msg));
-      if (file.size > MAX_FILE_BYTES) return bad(`This file is ${L.fileSize(file.size)}. The limit is ${L.fileSize(MAX_FILE_BYTES)}.`);
-      if (!canDraw()) return bad('This browser cannot read images. Try a current version of Chrome, Edge, Firefox or Safari.');
-      const url = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const w = img.naturalWidth, h = img.naturalHeight;
-          if (!w || !h) return bad('This image has no size the browser can read (an SVG needs a width and height). Try a PNG or JPEG.');
-          if (w * h > L.MAX_IMAGE_PIXELS) return bad(`This image is ${L.fmt(w, 0)} × ${L.fmt(h, 0)} pixels (${L.fmt(w * h / 1e6, 1)} megapixels). The limit is ${L.MAX_IMAGE_PIXELS / 1e6} megapixels; shrink it in another app first.`);
-          const c = document.createElement('canvas'); c.width = w; c.height = h;
-          const ctx = c.getContext('2d');
-          if (!ctx) return bad('This browser could not draw the image (it may be out of memory). Try a smaller image.');
-          ctx.drawImage(img, 0, 0);
-          const data = ctx.getImageData(0, 0, w, h).data;
-          resolve({ width: w, height: h, data, name: file.name || 'image', type: file.type || '', size: file.size });
-        } catch (e) { bad('This browser could not read the pixels of this image. Try another file.'); } finally { URL.revokeObjectURL(url); }
-      };
-      img.onerror = () => { URL.revokeObjectURL(url); bad('This file is not an image this browser can open. Use PNG, JPEG, WebP, GIF or BMP (iPhone HEIC photos need converting to JPEG first).'); };
-      img.src = url;
-    });
   }
 
   const FORMAT_NAME = { 'image/png': 'PNG', 'image/jpeg': 'JPEG', 'image/webp': 'WebP' };
@@ -1304,6 +1314,18 @@
   let timer = null;
   function changed(id) { if (id !== undefined) touch(id); save(); clearTimeout(timer); timer = setTimeout(() => run(false), 120); }
 
-  window.SmallRuntime = { run: () => run(true), getValues: () => values, lastResult: () => lastResult, reset };
+  const handle = { run: () => run(true), getValues: () => values, lastResult: () => lastResult, reset,
+    give(id, value) { if (!L.hasOwn(given, id)) return; given[id] = value; values[id] = value; clearTimeout(timer); run(false); } };
+  if (opts.ready) opts.ready(handle); // before the first result: a running timer's compute looks for window.SmallRuntime
   run(true);
+  return handle;
+  }
+
+  window.SmallEmbed = { mount: start, decodeImage };
+  // A suite page (window.SmallApps, see suite-collect.js) shows its apps itself; a single app's page shows its one app.
+  if (window.SmallApps) return;
+  const app = window.SmallApp;
+  const mount = document.getElementById('app');
+  if (!app || !mount) { if (mount) mount.textContent = 'This app failed to load.'; return; }
+  start(app, mount, { ready: h => { window.SmallRuntime = h; } });
 })();

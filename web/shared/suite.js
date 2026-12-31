@@ -361,10 +361,12 @@
   // ---------- the whole page ----------
   /**
    * config: { meta, tools, groups, examples, screens: { id: (ctx, params, sub) => node }, answer(text, me), bar: [tool ids],
-   *   profile: { key: input with `blank` }, top(ctx): a node for the first page, also: [{ name, words, href, note }] in other suites }
+   *   profile: { key: input with `blank` }, top(ctx): a node for the first page, also: [{ name, words, href, note }] in other suites,
+   *   icons: { name: path }, drawings of the suite's own (one already here keeps its drawing) }
    */
   function start(config) {
     const { meta, tools } = config, mount = document.getElementById('app');
+    Object.keys(config.icons || {}).forEach(k => { if (!L.hasOwn(ICONS, k)) ICONS[k] = config.icons[k]; });
     showWords = !!meta.words;
     const store = createStore('smallapps:suite:' + meta.id);
     const byId = id => tools.find(t => t.id === id);
