@@ -1,0 +1,52 @@
+# The Health & Fitness suite: one APK with every Android app of the Health & Fitness category, grouped for the launcher.
+# Edit the groups here, then run: python android/tools/apps.py readme
+
+name: smallApps Health & Fitness
+category: Health & Fitness
+
+[Medicines and reminders]
+medicine-reminder
+pill-count-tracker
+water-reminder
+hydration-for-ramadan
+posture-reminder-mobile
+eye-exercise-reminder
+
+[Exercise]
+step-counter
+workout-log
+hiit-interval-timer
+push-up-counter
+squat-challenge
+plank-timer
+running-pace-calculator
+heart-rate-zones
+calories-burned-estimator
+
+[Weight and food]
+bmi-and-body-tracker
+weight-loss-goal
+body-measurements-log
+calorie-tracker
+fasting-tracker
+
+[Health records and first aid]
+blood-pressure-diary
+blood-sugar-diary
+symptom-tracker
+mood-diary
+doctor-visit-notes
+health-records-vault
+vaccination-card
+allergy-card
+first-aid-guide-offline
+
+[Cycle, pregnancy and baby]
+period-and-cycle-tracker
+pregnancy-week-tracker
+baby-care-log
+
+[Sleep and calm]
+sleep-timer-and-log
+meditation-timer
+breathing-coach

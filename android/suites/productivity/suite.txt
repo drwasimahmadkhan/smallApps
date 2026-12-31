@@ -1,0 +1,50 @@
+# The Productivity suite: one APK with every Android app of the Productivity category, grouped for the launcher.
+# Edit the groups here, then run: python android/tools/apps.py readme
+
+name: smallApps Productivity
+category: Productivity
+
+[Tasks and plans]
+to-do-and-tasks
+daily-planner
+checklists
+shopping-list
+packing-checklist
+chore-rotation
+goal-tracker
+habit-tracker
+
+[Notes]
+notes
+voice-notes
+meeting-notes
+clipboard-notes
+journal
+simple-calendar-notes
+password-free-bookmarks
+daily-quote-widget
+
+[Timers and hours]
+pomodoro-focus
+stopwatch-and-lap-timer
+timer-presets
+study-timer
+time-tracker
+hours-worked-log
+shift-calendar
+
+[Reminders and dates]
+reminder-by-location
+do-not-disturb-scheduler
+event-countdown
+birthday-reminder
+contact-follow-up
+car-maintenance-log
+parking-spot-saver
+
+[Decisions, people and reading]
+decision-maker
+pros-and-cons
+quick-contacts-dial
+gift-planner
+reading-tracker
