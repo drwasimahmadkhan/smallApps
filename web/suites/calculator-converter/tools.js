@@ -5,7 +5,7 @@
 })(typeof self !== 'undefined' ? self : this, function (L) {
   'use strict';
   const meta = { id: 'calculator-converter', name: 'Calculator & Converter', tagline: 'One place for every sum, unit and measurement',
-    description: 'Scientific calculator, unit converter with marla, kanal and tola, percentages, dates, room and electricity planners. Works offline.', others: [{ name: 'Money Planner', href: '../money/index.html' }, { name: 'Health Planner', href: '../health/index.html' }, { name: 'Writing Desk', href: '../text-writing/index.html' }, { name: 'Family Organiser', href: '../family/index.html' }, { name: 'Study Desk', href: '../study/index.html' }, { name: 'Business Desk', href: '../business/index.html' }, { name: 'Planner & Travel', href: '../planner-travel/index.html' }, { name: 'Design Studio', href: '../design-media/index.html' }],
+    description: 'Scientific calculator, unit converter with marla, kanal and tola, percentages, dates, room and electricity planners. Works offline.', others: [{ name: 'Money Planner', href: '../money/index.html' }, { name: 'Health Planner', href: '../health/index.html' }, { name: 'Writing Desk', href: '../text-writing/index.html' }, { name: 'Family Organiser', href: '../family/index.html' }, { name: 'Study Desk', href: '../study/index.html' }, { name: 'Business Desk', href: '../business/index.html' }, { name: 'Planner & Travel', href: '../planner-travel/index.html' }, { name: 'Design Studio', href: '../design-media/index.html' }, { name: 'Developer & Security Toolbox', href: '../dev-security/index.html' }],
     scripts: ['../../shared/suite-math.js', 'units.js', 'answer.js', 'tools.js', 'screens.js'] };
 
   const text = x => String(x === undefined || x === null ? '' : x).trim();

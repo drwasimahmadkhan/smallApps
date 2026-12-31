@@ -16,6 +16,9 @@ module.exports = function suitePage(dir) {
     w.problems = [];
     w.addEventListener('error', e => w.problems.push(String(e.error || e.message)));
     w.console.error = (...a) => w.problems.push(a.map(String).join(' '));
+    // As in a browser (and as tests/apps.test.js gives the single apps): text to bytes and WebCrypto.
+    w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder;
+    if (!w.crypto || !w.crypto.getRandomValues || !w.crypto.subtle) Object.defineProperty(w, 'crypto', { value: require('crypto').webcrypto, configurable: true });
     if (saved) w.localStorage.setItem(KEY, typeof saved === 'string' ? saved : JSON.stringify(saved));
     w.eval(SCRIPTS);
     return w;
