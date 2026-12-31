@@ -1,0 +1,40 @@
+# The Home & Family suite: one APK with every Android app of the Home & Family category, grouped for the launcher.
+# Edit the groups here, then run: python android/tools/apps.py readme
+
+name: smallApps Home & Family
+category: Home & Family
+
+[Kitchen and shopping]
+family-shopping-list
+recipe-book
+meal-planner-mobile
+grocery-budget
+
+[Children]
+kids-reward-stars
+baby-growth-tracker
+school-fee-tracker
+
+[Household bills and deliveries]
+milk-delivery-log
+newspaper-bill-log
+water-tanker-log
+gas-cylinder-tracker
+utility-meter-readings
+maid-attendance
+laundry-tracker
+tenant-manager
+load-shedding-schedule
+
+[Home care]
+home-maintenance
+plant-care
+pet-care
+wardrobe-organizer
+home-inventory-mobile
+
+[Family, events and safety]
+family-calendar
+party-planner
+family-contacts-card
+emergency-sos

@@ -41,7 +41,7 @@ abstract class ReminderActivity : SpecActivity() {
     private fun formChanged(values: Map<String, String>) {
         formProblem = try {
             val plans = plansFrom(values)
-            if (ReminderEngine.isOn(this)) ReminderEngine.update(this, plans)
+            if (ReminderEngine.isOn(this, storageScope)) ReminderEngine.update(this, plans, storageScope)
             null
         } catch (e: InputError) {
             e.message
@@ -57,7 +57,7 @@ abstract class ReminderActivity : SpecActivity() {
             "Allow ${Permissions.describe(Permissions.POST_NOTIFICATIONS)} in Settings, or press Ask again.") {
             requestPermission(Permissions.POST_NOTIFICATIONS) { showStatus() }
         }.also { box.addView(it) }
-        switchButton = compactButton("") { if (ReminderEngine.isOn(this)) turnOff() else turnOn() }.also {
+        switchButton = compactButton("") { if (ReminderEngine.isOn(this, storageScope)) turnOff() else turnOn() }.also {
             box.addView(it, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(4) })
         }
         box.addView(text("Reminders are set on this phone only; nothing is sent anywhere. To save battery, Android may show " +
@@ -83,23 +83,23 @@ abstract class ReminderActivity : SpecActivity() {
         val plans = try { plansFrom(currentValues()) } catch (e: InputError) {
             formProblem = e.message; showStatus(); return
         }
-        ReminderEngine.turnOn(this, plans)
+        ReminderEngine.turnOn(this, plans, storageScope)
         showStatus()
     }
 
     private fun turnOff() {
-        ReminderEngine.turnOff(this)
+        ReminderEngine.turnOff(this, storageScope)
         showStatus()
     }
 
     private fun showStatus(refused: Boolean = false) {
         val status = statusView ?: return
-        val on = ReminderEngine.isOn(this)
+        val on = ReminderEngine.isOn(this, storageScope)
         val blocked = ReminderEngine.notificationsBlocked(this)
         val lines = ArrayList<String>()
         if (on) {
             val now = System.currentTimeMillis()
-            val plans = ReminderEngine.plans(this)
+            val plans = ReminderEngine.plans(this, storageScope)
             val next = Reminders.next(plans, ReminderEngine.local(now))
             lines += "Reminders are ON."
             lines += if (next == null) "No reminder is left with these settings (every course has ended)."
@@ -120,7 +120,7 @@ abstract class ReminderActivity : SpecActivity() {
     override fun onResume() {
         super.onResume()
         // Sets the alarm again in case Android dropped it (after "Force stop", or a backup restored on a new phone).
-        if (ReminderEngine.isOn(this)) ReminderEngine.run(this)
+        if (ReminderEngine.isOn(this, storageScope)) ReminderEngine.run(this, storageScope)
         clock.removeCallbacks(tick)
         clock.post(tick)
     }
@@ -131,6 +131,6 @@ abstract class ReminderActivity : SpecActivity() {
     }
 
     override fun onReset() {
-        ReminderEngine.turnOff(this)
+        ReminderEngine.turnOff(this, storageScope)
     }
 }

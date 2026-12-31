@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       apks:
-        description: "Also build every Android app and put the APKs on the apk-latest release, listed at /apk/ (takes about 25 minutes)"
+        description: "Also build every Android app and suite and put the APKs on the apk-latest release, listed at /apk/ (takes about 40 minutes)"
         type: boolean
         default: false
 
@@ -44,7 +44,7 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
         if: inputs.apks
-      - name: Build every Android APK and keep them on the apk-latest release
+      - name: Build every Android APK (apps and suites) and keep them on the apk-latest release
         if: inputs.apks
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,9 +52,11 @@ jobs:
           (cd android && ./gradlew assembleRelease --console=plain)
           mkdir -p apk
           for f in android/apps/*/build/outputs/apk/release/*.apk; do cp "$f" "apk/$(echo "$f" | cut -d/ -f3).apk"; done
+          # A suite's file is suite-SLUG.apk (no app folder starts with "suite-"), listed first at /apk/.
+          for f in android/suites/*/build/outputs/apk/release/*.apk; do cp "$f" "apk/suite-$(echo "$f" | cut -d/ -f3).apk"; done
           gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --prerelease --target "$GITHUB_SHA" \
             --title "smallApps Android test builds" \
-            --notes "Every Android app, rebuilt when the Website workflow is run with apks ticked. Signed with a test key. Not yet checked on a real phone."
+            --notes "Every Android app and suite, rebuilt when the Website workflow is run with apks ticked. Signed with a test key. Not yet checked on a real phone."
           gh release upload apk-latest apk/*.apk --clobber
       # Runs on every deploy, so /apk/ survives normal pushes to main: the list links to the files on the release.
       - name: Write the APK download list
@@ -67,18 +69,34 @@ jobs:
           import json, html, os
           repo = os.environ["GITHUB_REPOSITORY"]
           ideas = {i["slug"]: i for i in json.load(open("catalog/ideas.json"))["ideas"] if i["platform"] == "android"}
-          assets = sorted((a for a in json.load(open("assets.json"))["assets"] if a["name"].endswith(".apk")), key=lambda a: a["name"])
+          def suite(slug):  # name and category from android/suites/SLUG/suite.txt
+              keys = {}
+              try:
+                  for line in open(f"android/suites/{slug}/suite.txt", encoding="utf-8"):
+                      k, _, v = line.split("#", 1)[0].partition(":")
+                      if v.strip() and k.strip() in ("name", "category"): keys[k.strip()] = v.strip()
+              except OSError:
+                  pass
+              return {"name": keys.get("name", slug), "category": "Suite: every app of " + keys.get("category", slug)}
+          assets = sorted((a for a in json.load(open("assets.json"))["assets"] if a["name"].endswith(".apk")),
+                          key=lambda a: (not a["name"].startswith("suite-"), a["name"]))
           rows = []
+          suites = 0
           for a in assets:
-              slug = a["name"][:-4]; i = ideas.get(slug, {})
+              slug = a["name"][:-4]
+              if slug.startswith("suite-"):
+                  i = suite(slug[6:]); suites += 1
+              else:
+                  i = ideas.get(slug, {})
               url = f"https://github.com/{repo}/releases/download/apk-latest/{a['name']}"
               rows.append(f'<li><a href="{html.escape(url)}">{html.escape(i.get("name", slug))}</a> <small>{html.escape(i.get("category", ""))}, {a["size"] // 1024} KB</small></li>')
           body = ('<ul>' + ''.join(rows) + '</ul>') if rows else '<p>The APKs have not been built yet.</p>'
+          count = f"{suites} suites and {len(rows) - suites} apps" if suites else f"{len(rows)} apps"
           open("_site/apk/index.html", "w").write(
               '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
               '<title>smallApps Android test builds</title><style>body{font:16px/1.6 system-ui;max-width:760px;margin:auto;padding:16px}li{margin:6px 0}small{color:#666}</style>'
-              f'<h1>smallApps Android test builds ({len(rows)} apps)</h1>'
-              '<p>Test builds for trying on a phone. They are signed with a test key, so Android asks you to allow installs from your browser. They have not yet been checked on a real phone.</p>'
+              f'<h1>smallApps Android test builds ({count})</h1>'
+              '<p>Test builds for trying on a phone. A suite holds every app of one category in one APK; each app is also listed on its own. They are signed with a test key, so Android asks you to allow installs from your browser. They have not yet been checked on a real phone.</p>'
               + body)
           PY
       - uses: actions/configure-pages@v5

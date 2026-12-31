@@ -1,0 +1,33 @@
+# The Business suite: one APK with every Android app of the Business category, grouped for the launcher.
+# Edit the groups here, then run: python android/tools/apps.py readme
+
+name: smallApps Business
+category: Business
+
+[Sales and customers]
+shop-khata
+order-book
+sales-counter
+customer-list
+appointments-book
+tailor-measurements
+
+[Stock and deliveries]
+inventory-mobile
+price-list
+delivery-tracker
+supplier-payments
+rental-tracker
+
+[Cash, quotes and receipts]
+daily-cash-book
+expense-book
+profit-margin-mobile
+quotation-maker-mobile
+receipt-maker
+
+[Staff and field work]
+staff-attendance
+salary-book
+service-job-tracker
+field-visit-log
