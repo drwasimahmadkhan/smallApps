@@ -97,6 +97,9 @@ for (const slug of fs.existsSync(appsDir) ? fs.readdirSync(appsDir).sort() : [])
 // Suites (web/suites/<id>): the page loads every app the tools are made of, so the list always matches tools.js.
 function suiteHtml(id, tools, scripts) {
   const { appsOf } = require('../shared/suite-core.js');
+  // meta.media: the suite shows pictures, sound and video made on the page (blob: addresses, as on a single app's page);
+  // meta.styles: its own stylesheets, after suite.css.
+  const media = !!tools.meta.media;
   const src = ['../../shared/lib.js', '../../shared/suite-collect.js'].concat(appsOf(tools.tools, tools.meta.apps).map(a => `../../apps/${a}/logic.js`), ['../../shared/suite-core.js', '../../shared/suite-chart.js'].concat(tools.tools.some(t => (t.tabs || []).some(x => x.live)) ? ['../../shared/suite-timer.js'] : [], ['../../shared/suite.js']), scripts);
   return `<!doctype html>
 <html lang="en">
@@ -105,11 +108,11 @@ function suiteHtml(id, tools, scripts) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(tools.meta.name)} · smallApps</title>
   <meta name="description" content="${esc(tools.meta.description)}">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:${media ? " blob:; media-src 'self' blob:" : ''}; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="../../../site/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../shared/suite.css">
-</head>
+${(tools.meta.styles || []).map(x => `  <link rel="stylesheet" href="${x}">\n`).join('')}</head>
 <body>
   <div id="app"><noscript>This page needs JavaScript.</noscript></div>
 ${src.map(x => `  <script src="${x}"></script>`).join('\n')}
