@@ -1,0 +1,56 @@
+# Images & Media suite: all 40 Images & Media apps in one window.
+# 'name:' is the suite's title, a line in [brackets] starts a group, every other line is an app
+# folder in windows/apps. Each app is listed once and opens exactly as its own .exe does.
+name: Images & Media
+
+[Batch photo edits]
+batch-image-resizer
+batch-image-converter
+image-compressor
+batch-watermark
+image-cropper-batch
+photo-rotator-by-exif
+image-grayscale-converter
+image-border-adder
+background-remover-simple
+icon-converter-ico
+
+[Photo details]
+photo-renamer-by-exif-date
+exif-cleaner
+image-metadata-viewer
+image-duplicate-finder
+color-palette-extractor
+
+[Layouts and prints]
+thumbnail-generator
+contact-sheet-maker
+image-to-pdf
+gif-maker
+image-splitter-grid
+photo-collage-builder
+photo-print-layout
+passport-photo-maker
+slideshow-maker
+
+[Video]
+video-cutter
+video-merger
+video-compressor
+video-to-images
+video-thumbnail-extractor
+subtitle-shifter
+subtitle-converter
+
+[Audio]
+audio-converter
+audio-normalizer
+mp3-tag-editor
+audio-recorder
+
+[Screen and camera]
+screenshot-tool
+screen-recorder
+screen-color-picker
+webcam-snapshot
+wallpaper-changer

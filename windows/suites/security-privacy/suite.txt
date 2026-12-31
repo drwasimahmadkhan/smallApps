@@ -1,0 +1,39 @@
+# Security & Privacy suite: all 25 Security & Privacy apps in one window.
+# 'name:' is the suite's title, a line in [brackets] starts a group, every other line is an app
+# folder in windows/apps. Each app is listed once and opens exactly as its own .exe does.
+name: Security & Privacy
+
+[Passwords and keys]
+password-manager-local
+password-generator-desktop
+2fa-code-generator-totp
+random-key-generator
+secure-notes-vault
+
+[Encrypt and hide]
+file-encryptor
+text-encryptor-desktop
+encrypted-backup
+steganography-tool
+
+[Clean and erase]
+secure-file-shredder
+browser-history-cleaner
+privacy-cleaner
+secure-clipboard-clear
+sensitive-data-finder
+
+[Check this PC]
+startup-malware-checker
+usb-autorun-guard
+webcam-usage-monitor
+login-event-viewer
+permission-auditor
+hash-verifier-for-downloads
+screen-locker-timer
+
+[Network]
+open-ports-viewer
+firewall-rule-helper
+wifi-device-scanner
+certificate-viewer

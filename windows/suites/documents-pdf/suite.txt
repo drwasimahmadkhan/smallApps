@@ -1,0 +1,49 @@
+# Documents & PDF suite: all 35 Documents & PDF apps in one window.
+# 'name:' is the suite's title, a line in [brackets] starts a group, every other line is an app
+# folder in windows/apps. Each app is listed once and opens exactly as its own .exe does.
+name: Documents & PDF
+
+[PDF pages]
+pdf-merger
+pdf-splitter
+pdf-page-extractor
+pdf-page-rotator
+pdf-page-numberer
+pdf-watermark
+pdf-compressor
+pdf-to-images
+
+[PDF passwords and contents]
+pdf-password-protect
+pdf-unlocker-own-files
+pdf-metadata-editor
+pdf-text-extractor
+table-extractor-from-pdf
+
+[Convert]
+word-to-pdf-batch
+excel-to-csv-batch
+csv-to-excel
+markdown-to-pdf
+e-book-converter-txt-to-epub
+notes-to-text-exporter
+scanned-page-cleaner
+
+[Word documents]
+document-word-counter
+find-and-replace-in-documents
+document-template-filler
+mail-merge-excel-plus-template
+contract-clause-finder
+bulk-document-renamer
+
+[Make and print]
+certificate-generator
+id-card-generator
+invoice-generator-desktop
+resume-formatter
+report-card-generator
+label-printer
+barcode-label-maker
+receipt-printer-thermal
+print-queue-manager

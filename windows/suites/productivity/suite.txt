@@ -1,0 +1,49 @@
+# Productivity suite: all 35 Productivity apps in one window.
+# 'name:' is the suite's title, a line in [brackets] starts a group, every other line is an app
+# folder in windows/apps. Each app is listed once and opens exactly as its own .exe does.
+name: Productivity
+
+[Notes and contacts]
+sticky-notes
+quick-notes-hotkey
+journal-desktop
+password-protected-notes
+mind-map-maker
+bookmark-manager-desktop
+contacts-book
+
+[Tasks and planning]
+to-do-desktop
+daily-planner-desktop
+habit-tracker-desktop
+reminder-popup
+bill-reminder-desktop
+expense-tracker-desktop
+
+[Timers and clocks]
+pomodoro-timer-tray
+break-reminder
+focus-mode-blocker
+meeting-timer
+presentation-timer
+countdown-widget
+alarm-clock
+world-clock-desktop
+time-tracker-desktop
+app-usage-tracker
+
+[Quick tools]
+quick-launcher
+text-expander
+calculator-with-history
+unit-converter-desktop
+typing-speed-test-desktop
+
+[Registers for a shop, school or clinic]
+inventory-manager-shop
+attendance-register
+library-manager
+gym-member-manager
+clinic-appointment-book
+fee-collection-register
+rent-collection-manager

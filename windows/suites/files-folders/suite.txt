@@ -1,0 +1,66 @@
+# Files & Folders suite: all 50 Files & Folders apps in one window.
+# 'name:' is the suite's title, a line in [brackets] starts a group, every other line is an app
+# folder in windows/apps. Each app is listed once and opens exactly as its own .exe does.
+name: Files & Folders
+
+[Find and report]
+duplicate-file-finder
+folder-size-analyzer
+large-file-finder
+recent-files-finder
+file-search-by-content
+long-path-finder
+hidden-files-viewer
+file-type-statistics
+disk-usage-report
+folder-tree-exporter
+file-lister-to-csv
+recycle-bin-reporter
+media-library-indexer
+photo-deduplicator-visual
+
+[Rename and organise]
+bulk-file-renamer
+filename-cleaner
+file-extension-changer
+file-organizer-by-type
+file-organizer-by-date
+downloads-folder-cleaner
+old-file-archiver
+
+[Copy, sync and back up]
+folder-compare
+folder-sync-mirror
+batch-file-copier
+backup-scheduler
+file-version-keeper
+folder-watcher
+checksum-verifier
+file-hash-database
+
+[Zip, split and merge]
+zip-batch-compressor
+archive-extractor
+file-splitter-and-joiner
+text-file-merger
+csv-merger
+csv-splitter
+encoding-converter
+line-ending-converter
+
+[Clean up]
+empty-folder-cleaner
+temp-files-cleaner
+broken-shortcut-cleaner
+file-shredder
+
+[Links, properties and more]
+symlink-creator
+shortcut-creator
+startup-folder-manager
+path-copier
+file-timestamp-editor
+file-attribute-manager
+folder-lock-password
+batch-print-files
+image-folder-gallery-exporter

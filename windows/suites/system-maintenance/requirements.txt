@@ -1,0 +1,2 @@
+# System & Maintenance suite: every package its apps need (union of their requirements.txt).
+# Written by: python windows/tools/suite_build.py --write-requirements

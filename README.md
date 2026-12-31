@@ -19,6 +19,7 @@ Each idea is listed on the showcase website with its status. An idea is marked *
 - **[Money Planner suite](web/suites/money/)** merges 46 of the web apps into 12 tools: budget, zakat, debts, loans, savings, salary and tax.
 - **[Health Planner suite](web/suites/health/)** merges 35 of the web apps into 12 tools: weight, calories, water, exercise timers, sleep, blood pressure, medicines, pregnancy and child growth.
 - **[Writing Desk suite](web/suites/text-writing/)** merges 45 of the web apps into 12 tools: one text box for counting, checking, cleaning and changing text, plus letters, a CV, social posts, word games, codes and numbers in words.
+- **[Windows category suites](windows/suites/)** put the 300 Windows apps into 9 apps, one per category: Business (25 apps), Developer Tools (35), Documents & PDF (35), Education (20), Files & Folders (50), Images & Media (40), Productivity (35), Security & Privacy (25) and System & Maintenance (35). Each opens one window with a search box and the category's apps in groups; choosing one opens that app's own window with every option. `cd windows && build.bat files-folders` builds `FilesFoldersSuite.exe` (`build.bat suites` builds all 9), and `run.bat files-folders` runs it from source. The single-app `.exe` files stay as they are.
 - **Web apps** open in any browser, work offline and keep your data on your device. Open `web/apps/<app>/index.html` directly. The showcase website (GitHub Pages) is ready to deploy but is **not live yet**: GitHub Pages needs the repository to be public, or a paid GitHub plan for a private one.
 - **Windows apps** build into single `.exe` files. There is no GitHub release yet. Until there is:
   - **Download from CI:** open the **Actions** tab, pick the newest green **CI** run on `main`, and download the `windows-exe` artifact at the bottom of the run page (you need to be signed in to GitHub). It is a zip holding the `.exe` of every app changed in that push. Artifacts are kept for 90 days.
@@ -32,7 +33,7 @@ Each idea is listed on the showcase website with its status. An idea is marked *
 |---|---|
 | `catalog/` | The 1000 ideas (`source/*.txt`) and the generated `ideas.json` the site reads |
 | `web/` | Web apps (`apps/<slug>/logic.js` + tests), suites that merge them (`suites/<id>/`) and the shared form runtime |
-| `windows/` | Windows apps (`apps/<slug>/core.py`, `app.py`, tests) and the shared tkinter shell |
+| `windows/` | Windows apps (`apps/<slug>/core.py`, `app.py`, tests), category suites that bundle them (`suites/<suite>/suite.txt`) and the shared tkinter shell |
 | `android/` | Android apps (Kotlin) and the shared form activity |
 | `site/`, `index.html` | The showcase website |
 | `.github/workflows/` | CI, website deploy and release builds |
