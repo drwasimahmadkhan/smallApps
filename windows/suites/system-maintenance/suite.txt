@@ -1,0 +1,49 @@
+# System & Maintenance suite: all 35 System & Maintenance apps in one window.
+# 'name:' is the suite's title, a line in [brackets] starts a group, every other line is an app
+# folder in windows/apps. Each app is listed once and opens exactly as its own .exe does.
+name: System & Maintenance
+
+[System information]
+system-info-viewer
+installed-apps-lister
+battery-health-report
+disk-health-check
+temperature-monitor
+uptime-tracker
+driver-lister
+windows-update-history
+event-log-viewer-errors
+font-viewer
+bluetooth-device-lister
+
+[Network]
+network-speed-test
+ip-address-info
+ping-and-port-checker
+wifi-analyzer
+wifi-password-viewer
+dns-changer
+hosts-file-editor
+internet-usage-monitor
+
+[Programs and settings]
+startup-apps-manager
+process-monitor
+service-manager
+environment-variables-editor
+registry-backup-tool
+restore-point-creator
+
+[Power, display and printers]
+shutdown-timer
+keep-awake
+power-plan-switcher
+brightness-control
+display-resolution-switcher
+printer-manager
+
+[Desktop helpers]
+clipboard-manager
+hotkey-launcher
+window-always-on-top
+volume-mixer-shortcuts

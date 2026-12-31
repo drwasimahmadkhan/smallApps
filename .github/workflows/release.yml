@@ -20,12 +20,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Test then build all apps
+      - name: Test then build all apps and the category suites
         working-directory: windows
         run: |
           pip install -r requirements-dev.txt
           python -m pytest
-          cmd /c build.bat all
+          cmd /c build.bat all; if ($LASTEXITCODE -ne 0) { exit 1 }
+          cmd /c build.bat suites
       # Signed only when both repository secrets are configured; never commit a certificate or key.
       - name: Sign executables (optional; skipped unless signing secrets exist)
         if: ${{ env.WINDOWS_CERTIFICATE_BASE64 != '' && env.WINDOWS_CERTIFICATE_PASSWORD != '' }}

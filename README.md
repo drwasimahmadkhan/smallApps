@@ -26,6 +26,7 @@ Each idea is listed on the showcase website with its status. An idea is marked *
 - **[Design Studio suite](web/suites/design-media/)** merges 35 of the web apps into 13 tools: one picture chosen once for resizing, compressing, cropping, memes, watermarks, mockups and EXIF, plus colours and contrast, CSS, icons, drawing, ASCII art, recording, audio trimming and video to GIF.
 - **[Developer & Security Toolbox suite](web/suites/dev-security/)** merges 74 of the web apps into 14 tools: formatters and validators for JSON, YAML, XML, SQL and CSV, encoders and decoders, regex, hashes, passwords, colours and CSS, cron, network look-ups and privacy checks.
 - **[Android suites](android/suites/)** put all 250 Android apps into 9 APKs, one per category (Business, Education, Finance, Health & Fitness, Home & Family, Productivity, Religion & Lifestyle, Travel, Utilities). Each opens on a searchable list of its apps; every app keeps all its features. The single-app APKs are still built too.
+- **[Windows category suites](windows/suites/)** put the 300 Windows apps into 9 apps, one per category: Business (25 apps), Developer Tools (35), Documents & PDF (35), Education (20), Files & Folders (50), Images & Media (40), Productivity (35), Security & Privacy (25) and System & Maintenance (35). Each opens one window with a search box and the category's apps in groups; choosing one opens that app's own window with every option. `cd windows && build.bat files-folders` builds `FilesFoldersSuite.exe` (`build.bat suites` builds all 9), and `run.bat files-folders` runs it from source. The single-app `.exe` files stay as they are.
 - **Web apps** open in any browser, work offline and keep your data on your device. Open `web/apps/<app>/index.html` directly. The showcase website (GitHub Pages) is ready to deploy but is **not live yet**: GitHub Pages needs the repository to be public, or a paid GitHub plan for a private one.
 - **Windows apps** build into single `.exe` files. There is no GitHub release yet. Until there is:
   - **Download from CI:** open the **Actions** tab, pick the newest green **CI** run on `main`, and download the `windows-exe` artifact at the bottom of the run page (you need to be signed in to GitHub). It is a zip holding the `.exe` of every app changed in that push. Artifacts are kept for 90 days.
@@ -39,7 +40,7 @@ Each idea is listed on the showcase website with its status. An idea is marked *
 |---|---|
 | `catalog/` | The 1000 ideas (`source/*.txt`) and the generated `ideas.json` the site reads |
 | `web/` | Web apps (`apps/<slug>/logic.js` + tests), suites that merge them (`suites/<id>/`) and the shared form runtime |
-| `windows/` | Windows apps (`apps/<slug>/core.py`, `app.py`, tests) and the shared tkinter shell |
+| `windows/` | Windows apps (`apps/<slug>/core.py`, `app.py`, tests), category suites that bundle them (`suites/<suite>/suite.txt`) and the shared tkinter shell |
 | `android/` | Android apps (Kotlin), the shared form activity and the category suites (`suites/<id>/suite.txt`) that bundle them |
 | `site/`, `index.html` | The showcase website |
 | `.github/workflows/` | CI, website deploy and release builds |

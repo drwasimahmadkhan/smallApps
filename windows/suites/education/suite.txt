@@ -1,0 +1,32 @@
+# Education suite: all 20 Education apps in one window.
+# 'name:' is the suite's title, a line in [brackets] starts a group, every other line is an app
+# folder in windows/apps. Each app is listed once and opens exactly as its own .exe does.
+name: Education
+
+[Practise and learn]
+flashcards-desktop
+vocabulary-trainer
+typing-tutor-desktop
+pronunciation-practice
+unit-circle-trainer
+kids-learning-games
+quran-reading-tracker
+
+[Maths and science]
+graph-plotter
+equation-solver
+matrix-solver
+math-worksheet-printer
+periodic-table-desktop
+
+[For teachers]
+quiz-maker-desktop
+question-paper-generator
+exam-timetable-maker
+class-timetable-generator
+marks-sheet-calculator
+student-attendance-desktop
+
+[Plans and notes]
+study-planner-desktop
+lecture-notes-organizer

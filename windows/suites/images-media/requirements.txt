@@ -1,0 +1,5 @@
+# Images & Media suite: every package its apps need (union of their requirements.txt).
+# Written by: python windows/tools/suite_build.py --write-requirements
+numpy==2.5.3
+opencv-python-headless==5.1.0.95
+Pillow==13.0.0

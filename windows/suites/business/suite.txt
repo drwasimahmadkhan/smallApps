@@ -1,0 +1,39 @@
+# Business suite: all 25 Business apps in one window.
+# 'name:' is the suite's title, a line in [brackets] starts a group, every other line is an app
+# folder in windows/apps. Each app is listed once and opens exactly as its own .exe does.
+name: Business
+
+[Billing and sales]
+point-of-sale-pos-lite
+barcode-scanner-billing
+sales-register
+restaurant-order-taker
+quotation-generator-desktop
+delivery-challan-maker
+event-ticket-generator
+
+[Accounts]
+customer-ledger-khata
+supplier-ledger
+cash-book
+expense-book-business
+bank-reconciliation-helper
+gst-sales-tax-report
+payroll-manager
+
+[Customers and orders]
+customer-database
+loyalty-points-tracker
+order-tracker
+workshop-job-cards
+tailor-order-book
+real-estate-listings-manager
+
+[Stock and rentals]
+stock-valuation
+pharmacy-stock-expiry-tracker
+rental-equipment-tracker
+
+[Reports]
+business-dashboard-csv
+school-result-processor

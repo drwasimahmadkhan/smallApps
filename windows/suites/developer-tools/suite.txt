@@ -1,0 +1,49 @@
+# Developer Tools suite: all 35 Developer Tools apps in one window.
+# 'name:' is the suite's title, a line in [brackets] starts a group, every other line is an app
+# folder in windows/apps. Each app is listed once and opens exactly as its own .exe does.
+name: Developer Tools
+
+[View and edit files]
+json-viewer-desktop
+log-file-viewer
+csv-editor
+sqlite-browser-lite
+markdown-editor
+diff-tool
+regex-tester-desktop
+snippet-library
+
+[Web and servers]
+api-tester
+local-web-server
+mock-server
+webhook-receiver
+port-killer
+
+[Generators and converters]
+uuid-and-token-generator
+hash-calculator
+base64-file-encoder
+timestamp-converter
+cron-helper
+ssh-key-generator
+color-picker-for-devs
+character-map
+screenshot-to-code-notes
+
+[Projects]
+git-repo-stats
+code-line-counter
+todo-comment-finder
+dependency-graph-viewer
+project-template-generator
+readme-generator
+license-header-adder
+
+[Environments and clean-up]
+env-switcher
+python-venv-manager
+requirements-checker
+node-modules-cleaner
+build-artifact-cleaner
+database-backup-helper
